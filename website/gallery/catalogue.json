@@ -2748,6 +2748,18 @@
       "name": "Returns and circular flows",
       "summary": "Shows returned products by reason and disposition, with quantities and shares kept separate for each unit.",
       "third": "sketch"
+    },
+    {
+      "id": "causal.loop@1",
+      "title": "Cafe: growth and crowding",
+      "entry": "examples/basics/210-causal-loop.ddn",
+      "view": "cafe",
+      "svg": "gallery/profiles/causal-loop-1.svg",
+      "description": "causal.loop@1: variables joined by causal links with authored polarity and delays, and the reinforcing and balancing loops they form.",
+      "audience": "eng",
+      "name": "Causal-loop diagram",
+      "summary": "Shows which things push each other up or down, and which loops grow or settle.",
+      "third": "sketch"
     }
   ],
   "sheets": [
@@ -9718,6 +9730,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-215-production-flow.ddn.svg"
+    },
+    {
+      "id": "examples-basics-212-scenario-calc.ddn",
+      "entry": "examples/basics/212-scenario-calc.ddn",
+      "title": "What a price change does to a shop",
+      "views": [
+        {
+          "id": "shop",
+          "title": "What a price change does to a shop",
+          "profile": "scenario.calc@1",
+          "elements": 13,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-212-scenario-calc.ddn.svg"
     }
   ],
   "counts": {

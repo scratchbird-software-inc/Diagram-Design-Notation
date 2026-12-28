@@ -1,0 +1,38 @@
+DDN RECIPE production.flow@1: Production and fulfilment flow
+USE FOR: Where is each piece of work in our steps, what limits each step, and how many moved between steps?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Workshop as production.flow@1
+    element S1 as container : Cutting
+        with
+            metadata.x_production.kind step
+        element C1 as object : Two saws, 40 a day
+            with
+                metadata.x_production.kind constraint
+                metadata.x_production.type capacity
+        element W1 as object : Chair frames
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-101"
+                metadata.x_production.quantity 40
+                metadata.x_production.status in-progress
+                metadata.x_production.as_of "2026-03-04"
+    element S2 as container : Assembly
+        with
+            metadata.x_production.kind step
+    element H1 as object
+        with
+            metadata.x_production.kind handoff
+            metadata.x_production.from "Cutting"
+            metadata.x_production.to "Assembly"
+            metadata.x_production.count 40
+
+NOTES:
+- Step = `container` (drawn left to right, in the order written). Inside it: `kind constraint` (`type` capacity, material, time or other; the title is the text) and `kind work` (title = item, `id` unique, `quantity`, `as_of` YYYY-MM-DD, `status` planned, in-progress, blocked or done).
+- Handoff = `object` outside every step with `kind handoff`, `from` and `to` (two different step titles) and the observed `count`; one for each ordered pair.
+- The table counts work by status for each step; work in progress = in-progress + blocked. Nothing is scheduled or optimised.
+- Missing id, quantity, status or date: warning in a draft, error in a review.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

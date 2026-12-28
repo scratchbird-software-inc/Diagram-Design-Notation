@@ -17,6 +17,7 @@ PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.
 * burndown.chart@1 - Burndown chart: Shows the work left on each day of a sprint against the ideal line.
 * check.sheet@1 - Check sheet: Tallies how often each thing happened on each day, with totals for every row and column.
 * chg.log@1 - Change log: Lists each change with its plan, review criteria, recorded approvals, status and outcome.
+* circular.returns@1 - Returns and circular flows: Shows returned products by reason and disposition, with quantities and shares kept separate for each unit.
   cmmn.basic@1 - Case work: Shows work that has no fixed order, such as a legal or care case.
   cmmn.complete@1 - Case work, full: The full set of case-work symbols.
 * cohort.retention@1 - Cohort retention matrix: Shows how many people from each starting group were still active in each later period.
@@ -52,6 +53,8 @@ PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.
 * pdpc.chart@1 - Process decision program chart: Shows the plan's steps, what could go wrong at each, and the countermeasures chosen.
   pert.cpm@1 - Critical path: Finds the chain of tasks that sets the earliest finish date.
 * pm.record@1 - Postmortem record: Lists what happened, the factors the author names, and the follow-up actions with evidence.
+* procurement.flow@1 - Procurement flow: Shows a buying flow from need to supplier, with a weighted comparison of the alternatives and the status of each order.
+* production.flow@1 - Production and fulfilment flow: Shows steps, constraints, work records and handoffs, with counts of work by status.
 * prov.record@1 - Provenance record: Shows what was made, what happened and who was responsible, with the links between them.
 * qfd.house@1 - House of quality: Links what customers want to what we can build, and adds up the importance of each feature.
 * qplan.sheet@1 - Quality plan: Lists what is checked at each step, how, to what limit, by whom and with what proof.
@@ -63,6 +66,7 @@ PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.
 * rrp.plan@1 - Risk response plan: Lists the risks you plan for, what you will do, and how far each risk falls.
 * runlin.record@1 - Run lineage record: Shows which jobs ran, what each run read and wrote, and what happened in each run.
 * scen.board@1 - Scenario board: Compares a baseline with named scenarios: changed assumptions, supplied measures and plain differences.
+* scor.map@1 - Supply chain map: Shows the supply chain from planning to returns on one page, with owners and measures.
 * sipoc.table@1 - SIPOC table: Shows the edges of a process: who supplies it, what goes in, what comes out.
 * slr.review@1 - Service-level review: Compares each service-level target with a supplied or computed observation, met or missed.
 * smap.map@1 - Strategy map: Shows objectives in perspectives and the author's beliefs about which ones help the others.

@@ -62,6 +62,12 @@ import { computeDod } from './dod.js';
 import { computeBurndown } from './burndown.js';
 import { computeSpc } from './spc.js';
 import { computeLineage } from './lineage.js';
+import { computeScor } from './scor.js';
+import { computeProcurement } from './procurement.js';
+import { computeProduction } from './production.js';
+import { computeReturns } from './circular-returns.js';
+import { computeStockFlow } from './stockflow.js';
+import { computeScenarioCalc } from './scenario-calc.js';
 const object = (v) => isRecord(v) ? v : {};
 const array = (v) => Array.isArray(v) ? v : [];
 const text = (v) => typeof v === 'string' ? v : '';
@@ -887,6 +893,60 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const objects = nodes.filter(n => role(n) === 'object'), dims = nodes.filter(n => role(n) === 'container'), option = (name) => getPath(view.record, 'projection.options.' + name);
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeOlap(dims.map(c => { const x = object(meta(c, 'x_olap')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_olap')); return { key: key(n), title: text(n.record.title), kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: membersOf(n) }; }), { rows: option('rows'), columns: option('columns'), measures: option('measures'), slice: option('slice'), totals: option('show_totals') });
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'scor.map@1') {
+        // The categories (a kind, a category word that is missing, unknown or written twice), the kinds inside a category, the names, the values and the targets, and the nesting are the checks of scor.ts: a wrong value is an error; a missing one (a category word, a name, a value) is a warning while drafting and an error in a review; repeated names in one category, a category with nothing in it and no category are warnings. Nothing here compares a value with its target or judges a measure.
+        const objects = nodes.filter(n => role(n) === 'object'), cats = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeScor(cats.map(c => { const x = object(meta(c, 'x_scor')); return { key: key(c), title: text(c.record.title), kind: x.kind, category: x.category, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_scor')); return { key: key(n), title: text(n.record.title), kind: x.kind, owner: x.owner, link: x.link, value: x.value, unit: x.unit, target: x.target, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'procurement.flow@1') {
+        // The kinds, the nesting (an order inside a handoff, the rest outside), the titles, the links (a plan to a need, a handoff to an alternative), the weights, the scores, the status words and the as-of dates are the checks of procurement.ts: a wrong value is an error; a missing one (a kind, a title, a link, a weight, a score, a status, a date) is a warning while drafting and an error in a review; repeated titles, a total weight of 0, nothing written, a matrix with no criterion or no alternative and a handoff with no order are warnings. Nothing here picks a supplier, ranks an alternative or compares a date with today.
+        const objects = nodes.filter(n => role(n) === 'object'), handoffs = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeProcurement(handoffs.map(c => { const x = object(meta(c, 'x_procurement')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, alternative: x.alternative, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_procurement')); return { key: key(n), title: text(n.record.title), kind: x.kind, need: x.need, weight: x.weight, scores: x.scores, status: x.status, as_of: x.as_of, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'production.flow@1') {
+        // The kinds, the constraint types, the work records (id, item, quantity, status, as_of, the same id twice), the handoffs (from, to, count, the same pair twice) and the nesting are the checks of production.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; two steps with one title and no step are warnings. Nothing here judges a plan.
+        const objects = nodes.filter(n => role(n) === 'object'), steps = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeProduction(steps.map(c => { const x = object(meta(c, 'x_production')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_production')); return { key: key(n), title: text(n.record.title), kind: x.kind, type: x.type, id: x.id, quantity: x.quantity, status: x.status, asOf: x.as_of, from: x.from, to: x.to, count: x.count, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'circular.returns@1') {
+        // The kinds, the titles, the quantities and units, the disposition words, the recovery evidence, the repeated titles, the nesting and the empty reasons are the checks of circular-returns.ts: a wrong value is an error; a missing one (a title, a quantity, a unit, a disposition, a recovered unit or evidence) is a warning while drafting and an error in a review; a quantity of 0, repeated titles and an empty reason are warnings. Nothing here decides a credit or a refund, certifies a material or scores circularity.
+        const objects = nodes.filter(n => role(n) === 'object'), reasons = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeReturns(reasons.map(c => { const x = object(meta(c, 'x_returns')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_returns')); return { key: key(n), title: text(n.record.title), kind: x.kind, quantity: x.quantity, unit: x.unit, assessment: x.assessment, disposition: x.disposition, recovered: x.recovered, recovered_unit: x.recovered_unit, evidence: x.evidence, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'stock.flow@1') {
+        // The kinds, the symbols, the numbers, the formulas and rates (they read, name only stocks, auxiliaries, constants and time, and the auxiliaries do not read each other in a loop), the ends of a flow, the options step, horizon and report_every, the nesting and the simulation itself are the checks of stockflow.ts: a wrong value is an error; a missing one (a kind, an initial value, a value, a formula, a rate, step, horizon) is a warning while drafting and an error in a review; a unit mismatch and no stock are warnings. Nothing here judges a model.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc'), option = (name) => getPath(view.record, 'projection.options.' + name);
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeStockFlow(objects.map(n => { const x = object(meta(n, 'x_stock')); return { key: key(n), title: text(n.record.title), kind: x.kind, symbol: x.symbol, initial: x.initial, value: x.value, formula: x.formula, unit: x.unit, note: x.note, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_stock')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, rate: x.rate, name: x.name, unit: x.unit, note: x.note }; }), { step: option('step'), horizon: option('horizon'), reportEvery: option('report_every') });
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'scenario.calc@1') {
+        // The kinds, the names, the numbers, the formulas (they read, name only inputs and calculations, no cycle), the overrides, the observed values, the sweeps (from, to, step or points, at most 200 points, a plot that is a calculation), what cannot be computed and the nesting are the checks of scenario-calc.ts: a wrong value is an error; a missing one (a kind, a name, a value, a formula, an input, a calc, a tool, from, to, step or points, a scenario title) is a warning while drafting and an error in a review; a calculation that cannot be computed at some points of a sweep, a repeated scenario title, a scenario that sets nothing, no input and no calculation are warnings. Nothing here judges a result.
+        const objects = nodes.filter(n => role(n) === 'object'), scenarios = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeScenarioCalc(scenarios.map(c => { const x = object(meta(c, 'x_scenario')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_scenario')); return { key: key(n), title: text(n.record.title), kind: x.kind, name: x.name, formula: x.formula, value: x.value, unit: x.unit, note: x.note, input: x.input, from: x.from, to: x.to, step: x.step, points: x.points, calc: x.calc, tool: x.tool, plot: x.plot, members: membersOf(n) }; }));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
