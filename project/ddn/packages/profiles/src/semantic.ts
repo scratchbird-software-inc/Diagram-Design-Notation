@@ -34,6 +34,7 @@ import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computePconformance } from './pconformance.js';
 import { computeCapability } from './capability.js';
+import { computePerformance } from './pperformance.js';
 import { computeOrgChange } from './orgchange.js';
 import { computeOlap } from './olap.js';
 import { computeStakeholders } from './stakeholder.js';
@@ -621,6 +622,14 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeAttribution(journeys.map(c => { const x = object(meta(c, 'x_attribution')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, value: x.value, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_attribution')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, channel: x.channel, day: x.day, note: x.note, members: membersOf(n) }; }),
             { models: option('attribution_models'), first: option('position_first'), last: option('position_last'), halfLife: option('decay_half_life') });
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'process.performance@1') {
+        // The kind, the case, the activity, the finish and start times, the nesting, events with one finish time in a case, the limits and an empty view are the checks of pperformance.ts: a wrong value is an error; a missing one (a kind, a case, an activity, a finish time) is a warning while drafting and an error in a review; the rest are warnings. Nothing here estimates a time or names a bottleneck.
+        const objects = nodes.filter(n => role(n) === 'object');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computePerformance(objects.map(n => { const x = object(meta(n, 'x_pperformance')); return { key: key(n), title: text(n.record.title), kind: x.kind, case: x.case, activity: x.activity, at: x.at, start: x.start, note: x.note, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

@@ -2810,6 +2810,18 @@
       "third": "sketch"
     },
     {
+      "id": "process.performance@1",
+      "title": "Insurance claims: elapsed time and measured activities",
+      "entry": "examples/basics/224-process-performance.ddn",
+      "view": "claims",
+      "svg": "gallery/profiles/process-performance-1.svg",
+      "description": "process.performance@1: variants, cases and activities of an event log with elapsed times, and durations measured only where a start and a finish are written.",
+      "audience": "flow",
+      "name": "Process performance from events",
+      "summary": "Shows how long cases and activities take, from the times written in an event log.",
+      "third": "sketch"
+    },
+    {
       "id": "org.change@1",
       "title": "Moving customer support to a new ticket system",
       "entry": "examples/basics/219-org-change.ddn",
@@ -9874,6 +9886,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-218-capability-plan.ddn.svg"
+    },
+    {
+      "id": "examples-basics-224-process-performance.ddn",
+      "entry": "examples/basics/224-process-performance.ddn",
+      "title": "Insurance claims: elapsed time and measured activities",
+      "views": [
+        {
+          "id": "claims",
+          "title": "Insurance claims: elapsed time and measured activities",
+          "profile": "process.performance@1",
+          "elements": 20,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-224-process-performance.ddn.svg"
     },
     {
       "id": "examples-basics-219-org-change.ddn",
