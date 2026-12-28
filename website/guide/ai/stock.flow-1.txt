@@ -1,0 +1,42 @@
+DDN RECIPE stock.flow@1: Stock and flow with a simulation
+USE FOR: How does a quantity change over time as it fills and drains, step by step, from the rates you wrote?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Tank as stock.flow@1
+    with
+        projection
+            options
+                step 1
+                horizon 10
+    element Src as object
+        with
+            metadata.x_stock.kind cloud
+    element W as object : Water
+        with
+            metadata.x_stock.kind stock
+            metadata.x_stock.initial 50
+            metadata.x_stock.unit "litres"
+    element Snk as object
+        with
+            metadata.x_stock.kind cloud
+    element K as object : Leak
+        with
+            metadata.x_stock.kind constant
+            metadata.x_stock.value 0.1
+    connect Src to W as assoc
+        with
+            metadata.x_stock.name "Rain"
+            metadata.x_stock.rate "5"
+    connect W to Snk as assoc
+        with
+            metadata.x_stock.rate "Leak * Water"
+
+NOTES:
+- Elements are `object`s with `x_stock.kind`: stock (needs `initial`), cloud (outside source or sink), constant (`value`), auxiliary (`formula`). A flow is an `assoc` connector from the element it takes from to the one it gives to (a stock or a cloud), with a `rate`.
+- Rates and formulas use numbers, symbols, + - * / ^, parentheses, min max abs sqrt exp ln floor ceil round pow, and `time`. A symbol is `x_stock.symbol`, or the title when it is one word.
+- `step` and `horizon` are required (horizon = a whole number of steps, at most 10,000 steps); `report_every` is optional. Fixed-step RK4 only.
+- Nothing is simulated when anything is missing or wrong; the reasons are written. Left out: stiff solvers, delays, events, forecasts.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

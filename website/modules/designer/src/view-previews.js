@@ -100,6 +100,7 @@ const profiles = {
     'okr.tree@1': ['okr'],
     'ost.tree@1': ['ost'],
     'impact.map@1': ['impact'],
+    'stock.flow@1': ['stockflow'],
     'exp.record@1': ['exp'],
     'brain.record@1': ['brain'],
     'affinity.record@1': ['affinity'],
@@ -119,6 +120,7 @@ const profiles = {
     'chg.log@1': ['chg'],
     'slr.review@1': ['slr'],
     'sup.record@1': ['sup'],
+    'procurement.flow@1': ['procurement'],
     'val.plan@1': ['val'],
     'rbac.record@1': ['rbac'],
     'runlin.record@1': ['runlin'],
@@ -128,9 +130,13 @@ const profiles = {
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
     'cohort.retention@1': ['cohort'],
+    'scenario.calc@1': ['scnc'],
     'attribution.record@1': ['attribution'],
+    'production.flow@1': ['production'],
+    'circular.returns@1': ['returns'],
     'olap.cube@1': ['olap'],
     'causal.loop@1': ['causal'],
+    'scor.map@1': ['scor'],
     'spag.diagram@1': ['spag'],
     'a3.sheet@1': ['a3'],
     'force.field@1': ['forcefield'],
@@ -698,6 +704,13 @@ function preview(document, example) {
             [8, 44, 80].forEach((x, i) => { rect(x, 26, 32, 12, colours[(i + 1) % 4], 3); line(60, 14, x + 16, 26, muted, 1); rect(x, 50, 32, 12, colours[2], 3); line(x + 16, 38, x + 16, 50, muted, 1); rect(x, 74, 32, 12, colours[3], 3); line(x + 16, 62, x + 16, 74, muted, 1); });
             break;
         }
+        case 'stockflow': {
+            rect(4, 16, 30, 24, colours[1], 3);
+            rect(80, 16, 30, 24, colours[2], 3);
+            rect(34, 26, 46, 4, colours[0], 1);
+            rect(52, 20, 10, 16, colours[3], 1);
+            break;
+        }
         case 'impact': {
             rect(40, 2, 40, 12, colours[0], 3);
             [8, 44, 80].forEach((x, i) => { rect(x, 26, 32, 12, colours[(i + 1) % 4], 3); line(60, 14, x + 16, 26, muted, 1); rect(x, 50, 32, 12, colours[2], 3); line(x + 16, 38, x + 16, 50, muted, 1); rect(x, 74, 32, 12, colours[3], 3); line(x + 16, 62, x + 16, 74, muted, 1); });
@@ -802,6 +815,13 @@ function preview(document, example) {
             rect(4, 60, 73, 3, muted, 1);
             break;
         }
+        case 'scnc': {
+            [0, 1].forEach(r => [0, 1, 2].forEach(c => rect(4 + c * 26, 4 + r * 10, 24, 8, colours[(r + c) % 2 ? 1 : 2], 1)));
+            line(6, 46, 26, 36, muted, 1.5);
+            line(26, 36, 46, 40, muted, 1.5);
+            line(46, 40, 72, 28, muted, 1.5);
+            break;
+        }
         case 'attribution': {
             [0, 1].forEach(r => [0, 1, 2].forEach(c => { rect(4 + c * 26, 4 + r * 14, 18, 10, colours[(c + r) % 2 === 0 ? 1 : 2], 1); if (c < 2)
                 line(22 + c * 26, 9 + r * 14, 30 + c * 26, 9 + r * 14, muted, 1); }));
@@ -810,6 +830,29 @@ function preview(document, example) {
         }
         case 'olap': {
             [0, 1, 2].forEach(r => [0, 1, 2].forEach(c => rect(4 + c * 26, 4 + r * 12, 24, 10, colours[r * c === 0 ? 1 : 2], 1)));
+            break;
+        }
+        case 'scor': {
+            rect(4, 4, 80, 10, colours[1], 1);
+            rect(4, 17, 80, 10, colours[1], 1);
+            [0, 1, 2, 3].forEach(c => rect(4 + c * 21, 30, 17, 16, colours[2], 1));
+            rect(4, 49, 80, 10, colours[3], 1);
+            break;
+        }
+        case 'procurement': {
+            [0, 1, 2, 3].forEach(c => rect(2 + c * 21, 4 + (c % 2) * 4, 17, 10, colours[1 + c % 3], 2));
+            [0, 1, 2].forEach(c => line(19 + c * 21, 9, 23 + c * 21, 9, muted, 1));
+            [0, 1, 2].forEach(r => [0, 1, 2].forEach(c => rect(24 + c * 18, 22 + r * 10, 16, 8, colours[r === 2 ? 3 : 2], 1)));
+            break;
+        }
+        case 'production': {
+            [0, 1, 2].forEach(c => { rect(4 + c * 26, 4, 22, 8, colours[1], 1); [0, 1].forEach(r => rect(4 + c * 26, 16 + r * 12, 22, 10, colours[2], 1)); });
+            break;
+        }
+        case 'returns': {
+            [0, 1, 2, 3, 4].forEach(c => { rect(2 + c * 16, 4, 13, 12, colours[c % 2 === 0 ? 1 : 2], 1); if (c < 4)
+                line(15 + c * 16, 10, 18 + c * 16, 10, muted, 1); });
+            line(8, 26, 74, 26, muted, 1);
             break;
         }
         case 'qplan': {

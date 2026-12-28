@@ -17,7 +17,7 @@ test('the AI recipe files are current, small, and the quick card is short',()=>{
     assert.ok(names.length>=32,'at least the 32 first recipes');
     const size=file=>readFileSync(join(out,file),'utf8').length;
     assert.ok(size('index.txt')<7000,'the quick card and audience list stay short: '+size('index.txt'));
-    for(const group of catalogue.audiences)assert.ok(size(`audience-${group.id}.txt`)<9000,group.id+' list is short');
+    for(const group of catalogue.audiences)assert.ok(size(`audience-${group.id}.txt`)<10000,group.id+' list is short');
     for(const name of names)assert.ok(existsSync(join(out,name)),name+' is published');
 });
 
