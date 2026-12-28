@@ -32,6 +32,7 @@ import { computeRoleResp } from './role-resp.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computeCapability } from './capability.js';
+import { computeOrgChange } from './orgchange.js';
 import { computeOlap } from './olap.js';
 import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
@@ -601,6 +602,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             objects.map(n => { const x = object(meta(n, 'x_attribution')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, channel: x.channel, day: x.day, note: x.note, members: membersOf(n) }; }),
             { models: option('attribution_models'), first: option('position_first'), last: option('position_last'), halfLife: option('decay_half_life') });
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'org.change@1') {
+        // The kinds, the groups, the impacts (the group each names), the concerns, the interventions (owner, due, status), the outcomes (measure, unit, before, after), the links (an intervention to a concern, once for each pair), the title of the view and the nesting are the checks of orgchange.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a view with nothing written is a warning. Nothing here judges a change.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeOrgChange(objects.map(n => { const x = object(meta(n, 'x_orgchange')); return { key: key(n), title: text(n.record.title), kind: x.kind, group: x.group, raisedBy: x.raised_by, owner: x.owner, due: x.due, status: x.status, measure: x.measure, unit: x.unit, before: x.before, after: x.after, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_orgchange')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, note: x.note }; }), text(view.record.title));
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'olap.cube@1') {

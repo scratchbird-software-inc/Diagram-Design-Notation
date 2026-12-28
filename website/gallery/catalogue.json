@@ -2687,6 +2687,18 @@
       "third": "sketch"
     },
     {
+      "id": "org.change@1",
+      "title": "Moving customer support to a new ticket system",
+      "entry": "examples/basics/219-org-change.ddn",
+      "view": "ticketing",
+      "svg": "gallery/profiles/org-change-1.svg",
+      "description": "org.change@1: one change with its affected groups and impacts, stakeholder concerns, interventions linked to the concerns they address, and an outcome review with plain differences.",
+      "audience": "biz",
+      "name": "Organisation change analysis",
+      "summary": "Records a change, who it affects, their concerns, the interventions, and outcomes before and after.",
+      "third": "sketch"
+    },
+    {
       "id": "olap.cube@1",
       "title": "Shop sales: hardware by region and year",
       "entry": "examples/basics/209-olap-cube.ddn",
@@ -9796,6 +9808,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-218-capability-plan.ddn.svg"
+    },
+    {
+      "id": "examples-basics-219-org-change.ddn",
+      "entry": "examples/basics/219-org-change.ddn",
+      "title": "Moving customer support to a new ticket system",
+      "views": [
+        {
+          "id": "ticketing",
+          "title": "Moving customer support to a new ticket system",
+          "profile": "org.change@1",
+          "elements": 18,
+          "relations": 5
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-219-org-change.ddn.svg"
     }
   ],
   "counts": {
