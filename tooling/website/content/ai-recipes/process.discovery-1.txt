@@ -1,0 +1,29 @@
+TITLE: Process discovery from events
+USE FOR: What does this event log show: which activities follow which, how often, and which sequences (variants) occur?
+EXAMPLE:
+version ddn-next-1
+
+view Orders as process.discovery@1
+    element E1 as object
+        with
+            metadata.x_pdiscovery.kind event
+            metadata.x_pdiscovery.case "A-1"
+            metadata.x_pdiscovery.activity "Register"
+            metadata.x_pdiscovery.at "2026-03-02T09:00"
+    element E2 as object
+        with
+            metadata.x_pdiscovery.kind event
+            metadata.x_pdiscovery.case "A-1"
+            metadata.x_pdiscovery.activity "Approve"
+            metadata.x_pdiscovery.at "2026-03-02T10:30"
+    element E3 as object
+        with
+            metadata.x_pdiscovery.kind event
+            metadata.x_pdiscovery.case "A-2"
+            metadata.x_pdiscovery.activity "Register"
+            metadata.x_pdiscovery.at "2026-03-02T11:00"
+NOTES:
+- Each event is an `object` with `kind event`, a `case`, an `activity` and `at`, its finish time (`YYYY-MM-DD`, `YYYY-MM-DDTHH:MM` or with seconds; read as UTC).
+- Optional: `start` (checked, not used) and `note` (listed under the picture). The title is not drawn.
+- Events are grouped by case and ordered by `at`, then by the order written. At most 500 events, 60 cases, 30 activities.
+- The picture is the directly-follows graph with counts, tables of activities, variants and cases. It is not a process model and says so.
