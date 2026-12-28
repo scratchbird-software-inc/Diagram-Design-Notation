@@ -52,6 +52,7 @@ import { roleResp } from './role-resp.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
 import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
+import { stakeholderMap } from './stakeholder-map.js';
 import { computeCausal, causalCaption, CAUSAL_MAX_VARIABLES } from '../../profiles/src/causal.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
@@ -9784,6 +9785,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(orgChange(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'olap.cube@1')
         return { entries: resolvedText(olapCube(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'stakeholder.map@1')
+        return { entries: resolvedText(stakeholderMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'causal.loop@1')
         return { entries: resolvedText(causalLoop(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'production.flow@1')

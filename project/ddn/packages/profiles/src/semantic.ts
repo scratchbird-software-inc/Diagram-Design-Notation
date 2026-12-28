@@ -34,6 +34,7 @@ import { computeAttribution } from './attribution.js';
 import { computeCapability } from './capability.js';
 import { computeOrgChange } from './orgchange.js';
 import { computeOlap } from './olap.js';
+import { computeStakeholders } from './stakeholder.js';
 import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
@@ -676,6 +677,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeScenarioCalc(scenarios.map(c => { const x = object(meta(c, 'x_scenario')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_scenario')); return { key: key(n), title: text(n.record.title), kind: x.kind, name: x.name, formula: x.formula, value: x.value, unit: x.unit, note: x.note, input: x.input, from: x.from, to: x.to, step: x.step, points: x.points, calc: x.calc, tool: x.tool, plot: x.plot, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'stakeholder.map@1') {
+        // The kinds, the titles, the two numbers and the scale, the dimensions, the ends and type and direction of a relationship, repeats, the limit of lines for one pair, the nesting and the empty case are the checks of stakeholder.ts: a wrong value is an error; a missing one (a title, a value, a relationship type) is a warning while drafting and an error in a review; repeated titles, a repeated relationship, the same name for both dimensions, more than three relationships between one pair and no stakeholder are warnings. Nothing here infers an attitude or judges an assessment.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeStakeholders(objects.map(n => { const x = object(meta(n, 'x_stakeholder')); return { key: key(n), title: text(n.record.title), kind: x.kind, role: x.role, concerns: x.concerns, x: x.x, y: x.y, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_stakeholder')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, type: x.type, direction: x.direction, note: x.note }; }),
+            { x_axis: getPath(view.record, 'projection.options.x_axis'), y_axis: getPath(view.record, 'projection.options.y_axis'), scale_min: getPath(view.record, 'projection.options.scale_min'), scale_max: getPath(view.record, 'projection.options.scale_max') });
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'causal.loop@1') {

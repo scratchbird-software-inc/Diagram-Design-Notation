@@ -1,0 +1,31 @@
+TITLE: Stakeholder map
+USE FOR: Who is involved, what each stakeholder cares about, how interested and influential the author judges them to be, and how they relate to each other?
+EXAMPLE:
+version ddn-next-1
+
+view Move as stakeholder.map@1
+    with
+        title "Office move"
+        projection
+            options
+                x_axis "interest"
+                y_axis "influence"
+    element S1 as object : Facilities manager
+        with
+            metadata.x_stakeholder.role "Runs the building."
+            metadata.x_stakeholder.concerns "The lease end date."
+            metadata.x_stakeholder.x 4
+            metadata.x_stakeholder.y 3
+    element S2 as object : Finance director
+        with
+            metadata.x_stakeholder.x 5
+            metadata.x_stakeholder.y 4
+    connect S2 to S1 as assoc
+        with
+            metadata.x_stakeholder.type "approves the budget of"
+            metadata.x_stakeholder.direction directed
+NOTES:
+- Stakeholder = `object`; relationship = `assoc` between two stakeholders with `type` and `direction` (`directed` runs first end to second; absent means undirected).
+- `x` and `y` are the author's own numbers (at most 2 decimals) on the two dimensions; options `x_axis`, `y_axis` (defaults interest, influence), `scale_min`, `scale_max` (whole numbers, default 1 and 5, at most 10 apart).
+- The picture says "Author's assessment; not a measurement." Corners only say low or high; no attitude is inferred and no quadrant is named.
+- A missing title, value or type is a warning while drafting and an error in review; a value outside the scale is an error.
