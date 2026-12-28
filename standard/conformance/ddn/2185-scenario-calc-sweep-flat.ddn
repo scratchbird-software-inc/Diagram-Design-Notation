@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "x"
+                value 1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "five"
+                formula "5 + x - x"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "never"
+                formula "1 / (x - x)"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Flat"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 1
+                to 3
+                step 1
+                plot "five"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Nothing"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 1
+                to 3
+                step 1
+                plot "never"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "A plot of a value that does not change shows one label on the y axis and a line in the middle; a plot of a calculation that is not computed at any point says that there is no value to plot"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+        projection
+            options
+        background
+            color "#ffffff"

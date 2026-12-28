@@ -1,0 +1,980 @@
+version ddn-next-1
+
+element "conf::gorchestrate" as "container"
+    with
+        id "conf::gorchestrate"
+        metadata
+            x_scor
+                category "orchestrate"
+        members
+            item
+                id "conf::gorchestratem0"
+            item
+                id "conf::gorchestratem1"
+            item
+                id "conf::gorchestratem2"
+            item
+                id "conf::gorchestratem3"
+            item
+                id "conf::gorchestratem4"
+            item
+                id "conf::gorchestratem5"
+            item
+                id "conf::gorchestratem6"
+            item
+                id "conf::gorchestratem7"
+            item
+                id "conf::gorchestratem8"
+            item
+                id "conf::gorchestratem9"
+            item
+                id "conf::gorchestratem10"
+            item
+                id "conf::gorchestratem11"
+            item
+                id "conf::gorchestratem12"
+            item
+                id "conf::gorchestratem13"
+
+element "conf::gorchestratem0" as "object"
+    with
+        id "conf::gorchestratem0"
+        title "Orchestrate process 1"
+        metadata
+            x_scor
+                owner "Owner 1"
+                link "wiki/orchestrate/1"
+
+element "conf::gorchestratem1" as "object"
+    with
+        id "conf::gorchestratem1"
+        title "Orchestrate process 2"
+        metadata
+            x_scor
+                owner "Owner 2"
+                link "wiki/orchestrate/2"
+
+element "conf::gorchestratem2" as "object"
+    with
+        id "conf::gorchestratem2"
+        title "Orchestrate process 3"
+        metadata
+            x_scor
+                owner "Owner 3"
+                link "wiki/orchestrate/3"
+
+element "conf::gorchestratem3" as "object"
+    with
+        id "conf::gorchestratem3"
+        title "Orchestrate process 4"
+        metadata
+            x_scor
+                owner "Owner 4"
+                link "wiki/orchestrate/4"
+
+element "conf::gorchestratem4" as "object"
+    with
+        id "conf::gorchestratem4"
+        title "Orchestrate process 5"
+        metadata
+            x_scor
+                owner "Owner 5"
+                link "wiki/orchestrate/5"
+
+element "conf::gorchestratem5" as "object"
+    with
+        id "conf::gorchestratem5"
+        title "Orchestrate process 6"
+        metadata
+            x_scor
+                owner "Owner 6"
+                link "wiki/orchestrate/6"
+
+element "conf::gorchestratem6" as "object"
+    with
+        id "conf::gorchestratem6"
+        title "Orchestrate process 7"
+        metadata
+            x_scor
+                owner "Owner 7"
+                link "wiki/orchestrate/7"
+
+element "conf::gorchestratem7" as "object"
+    with
+        id "conf::gorchestratem7"
+        title "Orchestrate process 8"
+        metadata
+            x_scor
+                owner "Owner 8"
+                link "wiki/orchestrate/8"
+
+element "conf::gorchestratem8" as "object"
+    with
+        id "conf::gorchestratem8"
+        title "Orchestrate process 9"
+        metadata
+            x_scor
+                owner "Owner 9"
+                link "wiki/orchestrate/9"
+
+element "conf::gorchestratem9" as "object"
+    with
+        id "conf::gorchestratem9"
+        title "Orchestrate process 10"
+        metadata
+            x_scor
+                owner "Owner 10"
+                link "wiki/orchestrate/10"
+
+element "conf::gorchestratem10" as "object"
+    with
+        id "conf::gorchestratem10"
+        title "Orchestrate process 11"
+        metadata
+            x_scor
+                owner "Owner 11"
+                link "wiki/orchestrate/11"
+
+element "conf::gorchestratem11" as "object"
+    with
+        id "conf::gorchestratem11"
+        title "Orchestrate process 12"
+        metadata
+            x_scor
+                owner "Owner 12"
+                link "wiki/orchestrate/12"
+
+element "conf::gorchestratem12" as "object"
+    with
+        id "conf::gorchestratem12"
+        title "Measure 1"
+        metadata
+            x_scor
+                kind "measure"
+                value 10.5
+                unit "%"
+                target 15
+
+element "conf::gorchestratem13" as "object"
+    with
+        id "conf::gorchestratem13"
+        title "Measure 2"
+        metadata
+            x_scor
+                kind "measure"
+                value 100
+
+element "conf::gplan" as "container"
+    with
+        id "conf::gplan"
+        metadata
+            x_scor
+                category "plan"
+        members
+            item
+                id "conf::gplanm0"
+            item
+                id "conf::gplanm1"
+            item
+                id "conf::gplanm2"
+            item
+                id "conf::gplanm3"
+            item
+                id "conf::gplanm4"
+            item
+                id "conf::gplanm5"
+            item
+                id "conf::gplanm6"
+            item
+                id "conf::gplanm7"
+            item
+                id "conf::gplanm8"
+            item
+                id "conf::gplanm9"
+            item
+                id "conf::gplanm10"
+            item
+                id "conf::gplanm11"
+
+element "conf::gplanm0" as "object"
+    with
+        id "conf::gplanm0"
+        title "Plan process 1"
+        metadata
+            x_scor
+                owner "Owner 1"
+                link "wiki/plan/1"
+
+element "conf::gplanm1" as "object"
+    with
+        id "conf::gplanm1"
+        title "Plan process 2"
+        metadata
+            x_scor
+                owner "Owner 2"
+                link "wiki/plan/2"
+
+element "conf::gplanm2" as "object"
+    with
+        id "conf::gplanm2"
+        title "Plan process 3"
+        metadata
+            x_scor
+                owner "Owner 3"
+                link "wiki/plan/3"
+
+element "conf::gplanm3" as "object"
+    with
+        id "conf::gplanm3"
+        title "Plan process 4"
+        metadata
+            x_scor
+                owner "Owner 4"
+                link "wiki/plan/4"
+
+element "conf::gplanm4" as "object"
+    with
+        id "conf::gplanm4"
+        title "Plan process 5"
+        metadata
+            x_scor
+                owner "Owner 5"
+                link "wiki/plan/5"
+
+element "conf::gplanm5" as "object"
+    with
+        id "conf::gplanm5"
+        title "Plan process 6"
+        metadata
+            x_scor
+                owner "Owner 6"
+                link "wiki/plan/6"
+
+element "conf::gplanm6" as "object"
+    with
+        id "conf::gplanm6"
+        title "Plan process 7"
+        metadata
+            x_scor
+                owner "Owner 7"
+                link "wiki/plan/7"
+
+element "conf::gplanm7" as "object"
+    with
+        id "conf::gplanm7"
+        title "Plan process 8"
+        metadata
+            x_scor
+                owner "Owner 8"
+                link "wiki/plan/8"
+
+element "conf::gplanm8" as "object"
+    with
+        id "conf::gplanm8"
+        title "Plan process 9"
+        metadata
+            x_scor
+                owner "Owner 9"
+                link "wiki/plan/9"
+
+element "conf::gplanm9" as "object"
+    with
+        id "conf::gplanm9"
+        title "Plan process 10"
+        metadata
+            x_scor
+                owner "Owner 10"
+                link "wiki/plan/10"
+
+element "conf::gplanm10" as "object"
+    with
+        id "conf::gplanm10"
+        title "Measure 3"
+        metadata
+            x_scor
+                kind "measure"
+                value 20.5
+                unit "%"
+                target 25
+
+element "conf::gplanm11" as "object"
+    with
+        id "conf::gplanm11"
+        title "Measure 4"
+        metadata
+            x_scor
+                kind "measure"
+                value 200
+
+element "conf::gorder" as "container"
+    with
+        id "conf::gorder"
+        metadata
+            x_scor
+                category "order"
+        members
+            item
+                id "conf::gorderm0"
+            item
+                id "conf::gorderm1"
+            item
+                id "conf::gorderm2"
+            item
+                id "conf::gorderm3"
+            item
+                id "conf::gorderm4"
+            item
+                id "conf::gorderm5"
+            item
+                id "conf::gorderm6"
+            item
+                id "conf::gorderm7"
+
+element "conf::gorderm0" as "object"
+    with
+        id "conf::gorderm0"
+        title "Order process 1"
+        metadata
+            x_scor
+                owner "Owner 1"
+                link "wiki/order/1"
+
+element "conf::gorderm1" as "object"
+    with
+        id "conf::gorderm1"
+        title "Order process 2"
+        metadata
+            x_scor
+                owner "Owner 2"
+                link "wiki/order/2"
+
+element "conf::gorderm2" as "object"
+    with
+        id "conf::gorderm2"
+        title "Order process 3"
+        metadata
+            x_scor
+                owner "Owner 3"
+                link "wiki/order/3"
+
+element "conf::gorderm3" as "object"
+    with
+        id "conf::gorderm3"
+        title "Order process 4"
+        metadata
+            x_scor
+                owner "Owner 4"
+                link "wiki/order/4"
+
+element "conf::gorderm4" as "object"
+    with
+        id "conf::gorderm4"
+        title "Order process 5"
+        metadata
+            x_scor
+                owner "Owner 5"
+                link "wiki/order/5"
+
+element "conf::gorderm5" as "object"
+    with
+        id "conf::gorderm5"
+        title "Order process 6"
+        metadata
+            x_scor
+                owner "Owner 6"
+                link "wiki/order/6"
+
+element "conf::gorderm6" as "object"
+    with
+        id "conf::gorderm6"
+        title "Measure 5"
+        metadata
+            x_scor
+                kind "measure"
+                value 30.5
+                unit "%"
+                target 35
+
+element "conf::gorderm7" as "object"
+    with
+        id "conf::gorderm7"
+        title "Measure 6"
+        metadata
+            x_scor
+                kind "measure"
+                value 300
+
+element "conf::gsource" as "container"
+    with
+        id "conf::gsource"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::gsourcem0"
+            item
+                id "conf::gsourcem1"
+            item
+                id "conf::gsourcem2"
+            item
+                id "conf::gsourcem3"
+            item
+                id "conf::gsourcem4"
+            item
+                id "conf::gsourcem5"
+            item
+                id "conf::gsourcem6"
+            item
+                id "conf::gsourcem7"
+
+element "conf::gsourcem0" as "object"
+    with
+        id "conf::gsourcem0"
+        title "Source process 1"
+        metadata
+            x_scor
+                owner "Owner 1"
+                link "wiki/source/1"
+
+element "conf::gsourcem1" as "object"
+    with
+        id "conf::gsourcem1"
+        title "Source process 2"
+        metadata
+            x_scor
+                owner "Owner 2"
+                link "wiki/source/2"
+
+element "conf::gsourcem2" as "object"
+    with
+        id "conf::gsourcem2"
+        title "Source process 3"
+        metadata
+            x_scor
+                owner "Owner 3"
+                link "wiki/source/3"
+
+element "conf::gsourcem3" as "object"
+    with
+        id "conf::gsourcem3"
+        title "Source process 4"
+        metadata
+            x_scor
+                owner "Owner 4"
+                link "wiki/source/4"
+
+element "conf::gsourcem4" as "object"
+    with
+        id "conf::gsourcem4"
+        title "Source process 5"
+        metadata
+            x_scor
+                owner "Owner 5"
+                link "wiki/source/5"
+
+element "conf::gsourcem5" as "object"
+    with
+        id "conf::gsourcem5"
+        title "Source process 6"
+        metadata
+            x_scor
+                owner "Owner 6"
+                link "wiki/source/6"
+
+element "conf::gsourcem6" as "object"
+    with
+        id "conf::gsourcem6"
+        title "Measure 7"
+        metadata
+            x_scor
+                kind "measure"
+                value 40.5
+                unit "%"
+                target 45
+
+element "conf::gsourcem7" as "object"
+    with
+        id "conf::gsourcem7"
+        title "Measure 8"
+        metadata
+            x_scor
+                kind "measure"
+                value 400
+
+element "conf::gtransform" as "container"
+    with
+        id "conf::gtransform"
+        metadata
+            x_scor
+                category "transform"
+        members
+            item
+                id "conf::gtransformm0"
+            item
+                id "conf::gtransformm1"
+            item
+                id "conf::gtransformm2"
+            item
+                id "conf::gtransformm3"
+            item
+                id "conf::gtransformm4"
+            item
+                id "conf::gtransformm5"
+            item
+                id "conf::gtransformm6"
+            item
+                id "conf::gtransformm7"
+
+element "conf::gtransformm0" as "object"
+    with
+        id "conf::gtransformm0"
+        title "Transform process 1"
+        metadata
+            x_scor
+                owner "Owner 1"
+                link "wiki/transform/1"
+
+element "conf::gtransformm1" as "object"
+    with
+        id "conf::gtransformm1"
+        title "Transform process 2"
+        metadata
+            x_scor
+                owner "Owner 2"
+                link "wiki/transform/2"
+
+element "conf::gtransformm2" as "object"
+    with
+        id "conf::gtransformm2"
+        title "Transform process 3"
+        metadata
+            x_scor
+                owner "Owner 3"
+                link "wiki/transform/3"
+
+element "conf::gtransformm3" as "object"
+    with
+        id "conf::gtransformm3"
+        title "Transform process 4"
+        metadata
+            x_scor
+                owner "Owner 4"
+                link "wiki/transform/4"
+
+element "conf::gtransformm4" as "object"
+    with
+        id "conf::gtransformm4"
+        title "Transform process 5"
+        metadata
+            x_scor
+                owner "Owner 5"
+                link "wiki/transform/5"
+
+element "conf::gtransformm5" as "object"
+    with
+        id "conf::gtransformm5"
+        title "Transform process 6"
+        metadata
+            x_scor
+                owner "Owner 6"
+                link "wiki/transform/6"
+
+element "conf::gtransformm6" as "object"
+    with
+        id "conf::gtransformm6"
+        title "Measure 9"
+        metadata
+            x_scor
+                kind "measure"
+                value 50.5
+                unit "%"
+                target 55
+
+element "conf::gtransformm7" as "object"
+    with
+        id "conf::gtransformm7"
+        title "Measure 10"
+        metadata
+            x_scor
+                kind "measure"
+                value 500
+
+element "conf::gfulfill" as "container"
+    with
+        id "conf::gfulfill"
+        metadata
+            x_scor
+                category "fulfill"
+        members
+            item
+                id "conf::gfulfillm0"
+            item
+                id "conf::gfulfillm1"
+            item
+                id "conf::gfulfillm2"
+            item
+                id "conf::gfulfillm3"
+            item
+                id "conf::gfulfillm4"
+            item
+                id "conf::gfulfillm5"
+            item
+                id "conf::gfulfillm6"
+            item
+                id "conf::gfulfillm7"
+
+element "conf::gfulfillm0" as "object"
+    with
+        id "conf::gfulfillm0"
+        title "Fulfill process 1"
+        metadata
+            x_scor
+                owner "Owner 1"
+                link "wiki/fulfill/1"
+
+element "conf::gfulfillm1" as "object"
+    with
+        id "conf::gfulfillm1"
+        title "Fulfill process 2"
+        metadata
+            x_scor
+                owner "Owner 2"
+                link "wiki/fulfill/2"
+
+element "conf::gfulfillm2" as "object"
+    with
+        id "conf::gfulfillm2"
+        title "Fulfill process 3"
+        metadata
+            x_scor
+                owner "Owner 3"
+                link "wiki/fulfill/3"
+
+element "conf::gfulfillm3" as "object"
+    with
+        id "conf::gfulfillm3"
+        title "Fulfill process 4"
+        metadata
+            x_scor
+                owner "Owner 4"
+                link "wiki/fulfill/4"
+
+element "conf::gfulfillm4" as "object"
+    with
+        id "conf::gfulfillm4"
+        title "Fulfill process 5"
+        metadata
+            x_scor
+                owner "Owner 5"
+                link "wiki/fulfill/5"
+
+element "conf::gfulfillm5" as "object"
+    with
+        id "conf::gfulfillm5"
+        title "Fulfill process 6"
+        metadata
+            x_scor
+                owner "Owner 6"
+                link "wiki/fulfill/6"
+
+element "conf::gfulfillm6" as "object"
+    with
+        id "conf::gfulfillm6"
+        title "Measure 11"
+        metadata
+            x_scor
+                kind "measure"
+                value 60.5
+                unit "%"
+                target 65
+
+element "conf::gfulfillm7" as "object"
+    with
+        id "conf::gfulfillm7"
+        title "Measure 12"
+        metadata
+            x_scor
+                kind "measure"
+                value 600
+
+element "conf::greturn" as "container"
+    with
+        id "conf::greturn"
+        metadata
+            x_scor
+                category "return"
+        members
+            item
+                id "conf::greturnm0"
+            item
+                id "conf::greturnm1"
+            item
+                id "conf::greturnm2"
+            item
+                id "conf::greturnm3"
+            item
+                id "conf::greturnm4"
+            item
+                id "conf::greturnm5"
+            item
+                id "conf::greturnm6"
+            item
+                id "conf::greturnm7"
+            item
+                id "conf::greturnm8"
+            item
+                id "conf::greturnm9"
+
+element "conf::greturnm0" as "object"
+    with
+        id "conf::greturnm0"
+        title "Return process 1"
+        metadata
+            x_scor
+                owner "Owner 1"
+                link "wiki/return/1"
+
+element "conf::greturnm1" as "object"
+    with
+        id "conf::greturnm1"
+        title "Return process 2"
+        metadata
+            x_scor
+                owner "Owner 2"
+                link "wiki/return/2"
+
+element "conf::greturnm2" as "object"
+    with
+        id "conf::greturnm2"
+        title "Return process 3"
+        metadata
+            x_scor
+                owner "Owner 3"
+                link "wiki/return/3"
+
+element "conf::greturnm3" as "object"
+    with
+        id "conf::greturnm3"
+        title "Return process 4"
+        metadata
+            x_scor
+                owner "Owner 4"
+                link "wiki/return/4"
+
+element "conf::greturnm4" as "object"
+    with
+        id "conf::greturnm4"
+        title "Return process 5"
+        metadata
+            x_scor
+                owner "Owner 5"
+                link "wiki/return/5"
+
+element "conf::greturnm5" as "object"
+    with
+        id "conf::greturnm5"
+        title "Return process 6"
+        metadata
+            x_scor
+                owner "Owner 6"
+                link "wiki/return/6"
+
+element "conf::greturnm6" as "object"
+    with
+        id "conf::greturnm6"
+        title "Return process 7"
+        metadata
+            x_scor
+                owner "Owner 7"
+                link "wiki/return/7"
+
+element "conf::greturnm7" as "object"
+    with
+        id "conf::greturnm7"
+        title "Return process 8"
+        metadata
+            x_scor
+                owner "Owner 8"
+                link "wiki/return/8"
+
+element "conf::greturnm8" as "object"
+    with
+        id "conf::greturnm8"
+        title "Measure 13"
+        metadata
+            x_scor
+                kind "measure"
+                value 70.5
+                unit "%"
+                target 75
+
+element "conf::greturnm9" as "object"
+    with
+        id "conf::greturnm9"
+        title "Measure 14"
+        metadata
+            x_scor
+                kind "measure"
+                value 700
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "The large case: all seven categories, the four blocks of the chain with six sub-processes each, the three bands with twelve, ten and eight, and fourteen measures: every chip has one width, every block of the chain one height and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::gorchestrate"
+                item
+                    id "conf::gorchestratem0"
+                item
+                    id "conf::gorchestratem1"
+                item
+                    id "conf::gorchestratem2"
+                item
+                    id "conf::gorchestratem3"
+                item
+                    id "conf::gorchestratem4"
+                item
+                    id "conf::gorchestratem5"
+                item
+                    id "conf::gorchestratem6"
+                item
+                    id "conf::gorchestratem7"
+                item
+                    id "conf::gorchestratem8"
+                item
+                    id "conf::gorchestratem9"
+                item
+                    id "conf::gorchestratem10"
+                item
+                    id "conf::gorchestratem11"
+                item
+                    id "conf::gorchestratem12"
+                item
+                    id "conf::gorchestratem13"
+                item
+                    id "conf::gplan"
+                item
+                    id "conf::gplanm0"
+                item
+                    id "conf::gplanm1"
+                item
+                    id "conf::gplanm2"
+                item
+                    id "conf::gplanm3"
+                item
+                    id "conf::gplanm4"
+                item
+                    id "conf::gplanm5"
+                item
+                    id "conf::gplanm6"
+                item
+                    id "conf::gplanm7"
+                item
+                    id "conf::gplanm8"
+                item
+                    id "conf::gplanm9"
+                item
+                    id "conf::gplanm10"
+                item
+                    id "conf::gplanm11"
+                item
+                    id "conf::gorder"
+                item
+                    id "conf::gorderm0"
+                item
+                    id "conf::gorderm1"
+                item
+                    id "conf::gorderm2"
+                item
+                    id "conf::gorderm3"
+                item
+                    id "conf::gorderm4"
+                item
+                    id "conf::gorderm5"
+                item
+                    id "conf::gorderm6"
+                item
+                    id "conf::gorderm7"
+                item
+                    id "conf::gsource"
+                item
+                    id "conf::gsourcem0"
+                item
+                    id "conf::gsourcem1"
+                item
+                    id "conf::gsourcem2"
+                item
+                    id "conf::gsourcem3"
+                item
+                    id "conf::gsourcem4"
+                item
+                    id "conf::gsourcem5"
+                item
+                    id "conf::gsourcem6"
+                item
+                    id "conf::gsourcem7"
+                item
+                    id "conf::gtransform"
+                item
+                    id "conf::gtransformm0"
+                item
+                    id "conf::gtransformm1"
+                item
+                    id "conf::gtransformm2"
+                item
+                    id "conf::gtransformm3"
+                item
+                    id "conf::gtransformm4"
+                item
+                    id "conf::gtransformm5"
+                item
+                    id "conf::gtransformm6"
+                item
+                    id "conf::gtransformm7"
+                item
+                    id "conf::gfulfill"
+                item
+                    id "conf::gfulfillm0"
+                item
+                    id "conf::gfulfillm1"
+                item
+                    id "conf::gfulfillm2"
+                item
+                    id "conf::gfulfillm3"
+                item
+                    id "conf::gfulfillm4"
+                item
+                    id "conf::gfulfillm5"
+                item
+                    id "conf::gfulfillm6"
+                item
+                    id "conf::gfulfillm7"
+                item
+                    id "conf::greturn"
+                item
+                    id "conf::greturnm0"
+                item
+                    id "conf::greturnm1"
+                item
+                    id "conf::greturnm2"
+                item
+                    id "conf::greturnm3"
+                item
+                    id "conf::greturnm4"
+                item
+                    id "conf::greturnm5"
+                item
+                    id "conf::greturnm6"
+                item
+                    id "conf::greturnm7"
+                item
+                    id "conf::greturnm8"
+                item
+                    id "conf::greturnm9"
+        projection
+            options
+        background
+            color "#ffffff"

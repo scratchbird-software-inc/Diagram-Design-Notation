@@ -1,0 +1,315 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Selling price"
+        metadata
+            x_scenario
+                kind "input"
+                name "price"
+                value 20
+                unit "USD"
+                note "Per unit, before the discount."
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        title "Units sold"
+        metadata
+            x_scenario
+                kind "input"
+                name "units"
+                value 100
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Discount"
+        metadata
+            x_scenario
+                kind "input"
+                name "discount"
+                value 0.1
+                note "A share of the price, from 0 to 1."
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        title "Cost per unit"
+        metadata
+            x_scenario
+                kind "input"
+                name "cost"
+                value 12
+                unit "USD"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Revenue"
+        metadata
+            x_scenario
+                kind "calc"
+                name "revenue"
+                formula "price * units * (1 - discount)"
+                unit "USD"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Spend"
+        metadata
+            x_scenario
+                kind "calc"
+                name "spend"
+                formula "cost * units"
+                unit "USD"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Profit"
+        metadata
+            x_scenario
+                kind "calc"
+                name "profit"
+                formula "revenue - spend"
+                unit "USD"
+                note "Revenue less spend."
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Margin"
+        metadata
+            x_scenario
+                kind "calc"
+                name "margin"
+                formula "profit / revenue"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Margin in whole percent"
+        metadata
+            x_scenario
+                kind "calc"
+                name "percent"
+                formula "round(margin * 100)"
+                unit "%"
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Bigger discount"
+        metadata
+            x_scenario
+                kind "scenario"
+                note "What if the discount doubled?"
+        members
+            item
+                id "conf::s1o"
+            item
+                id "conf::s1b"
+
+element "conf::s1o" as "object"
+    with
+        id "conf::s1o"
+        metadata
+            x_scenario
+                kind "override"
+                input "discount"
+                value 0.2
+
+element "conf::s1b" as "object"
+    with
+        id "conf::s1b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "profit"
+                value 400
+                tool "Spreadsheet"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Lower cost"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s2o"
+            item
+                id "conf::s2b"
+
+element "conf::s2o" as "object"
+    with
+        id "conf::s2o"
+        metadata
+            x_scenario
+                kind "override"
+                input "cost"
+                value 10
+
+element "conf::s2b" as "object"
+    with
+        id "conf::s2b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "revenue"
+                value 1805.5
+                tool "Spreadsheet"
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "Both"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s3o"
+            item
+                id "conf::s3p"
+            item
+                id "conf::s3b"
+
+element "conf::s3o" as "object"
+    with
+        id "conf::s3o"
+        metadata
+            x_scenario
+                kind "override"
+                input "discount"
+                value 0.2
+
+element "conf::s3p" as "object"
+    with
+        id "conf::s3p"
+        metadata
+            x_scenario
+                kind "override"
+                input "cost"
+                value 10
+
+element "conf::s3b" as "object"
+    with
+        id "conf::s3b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "margin"
+                value 0.5
+                tool "Other calculator"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "margin"
+                value 0.33
+                tool "Spreadsheet"
+                note "Typed in by hand, rounded."
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "percent"
+                value 33
+                tool "Spreadsheet"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Discount sweep"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "discount"
+                from 0.1
+                to 0.3
+                step 0.1
+                plot "margin"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Price sweep"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "price"
+                from 12
+                to 20
+                points 5
+                plot "profit"
+                note "Below 14 the profit is negative."
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "The scenario calculation under the night theme: the cells keep their own fill and the text of each is repaired against it; the plot line stays visible"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1o"
+                item
+                    id "conf::s1b"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2o"
+                item
+                    id "conf::s2b"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s3o"
+                item
+                    id "conf::s3p"
+                item
+                    id "conf::s3b"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

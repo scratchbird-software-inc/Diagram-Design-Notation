@@ -1,0 +1,73 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "p"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "q + 1"
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "q"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "p + 1"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "p"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "Auxiliaries that read each other in a loop are an error: p reads q and q reads p; a stock in the loop would break it (an auxiliary reading a stock is fine) but here there is none"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::p"
+                item
+                    id "conf::q"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 10
+        background
+            color "#ffffff"

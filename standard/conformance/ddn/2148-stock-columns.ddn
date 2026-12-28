@@ -1,0 +1,139 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Rain"
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "River"
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::l" as "object"
+    with
+        id "conf::l"
+        title "Lake"
+        metadata
+            x_stock
+                kind "stock"
+                initial 50
+                unit "ML"
+
+element "conf::t" as "object"
+    with
+        id "conf::t"
+        title "Town supply"
+        metadata
+            x_stock
+                kind "stock"
+                initial 5
+                unit "ML"
+
+element "conf::f" as "object"
+    with
+        id "conf::f"
+        title "Farm supply"
+        metadata
+            x_stock
+                kind "stock"
+                initial 5
+                unit "ML"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::l"
+        metadata
+            x_stock
+                rate "4"
+                name "Rainfall"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::c2"
+            item
+                definition
+                    id "conf::l"
+        metadata
+            x_stock
+                rate "3"
+                name "Inflow"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::l"
+            item
+                definition
+                    id "conf::t"
+        metadata
+            x_stock
+                rate "Lake / 10"
+                name "To town"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::l"
+            item
+                definition
+                    id "conf::f"
+        metadata
+            x_stock
+                rate "Lake / 20"
+                name "To farms"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "Several elements in a column are placed one under the other in the order written: two clouds feed one stock, which feeds two stocks; each pipe leaves and enters its box at its own height"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::l"
+                item
+                    id "conf::t"
+                item
+                    id "conf::f"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+        projection
+            options
+                step 1
+                horizon 8
+                report_every 4
+        background
+            color "#ffffff"

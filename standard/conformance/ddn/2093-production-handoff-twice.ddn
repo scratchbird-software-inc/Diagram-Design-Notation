@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Assembly"
+        metadata
+            x_production
+                kind "step"
+        members
+
+element "conf::h1" as "object"
+    with
+        id "conf::h1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Cutting"
+                to "Assembly"
+                count 5
+
+element "conf::h2" as "object"
+    with
+        id "conf::h2"
+        metadata
+            x_production
+                kind "handoff"
+                from "cutting"
+                to "ASSEMBLY"
+                count 6
+
+element "conf::h3" as "object"
+    with
+        id "conf::h3"
+        metadata
+            x_production
+                kind "handoff"
+                from "Assembly"
+                to "Cutting"
+                count 1
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "Two handoffs for the same ordered pair of steps are an error: the second is left out and listed; the opposite direction is another pair and is drawn"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::h1"
+                item
+                    id "conf::h2"
+                item
+                    id "conf::h3"
+        projection
+            options
+        background
+            color "#ffffff"

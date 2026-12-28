@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "Hot water"
+        metadata
+            x_stock
+                kind "stock"
+                initial 80
+                symbol "hot"
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "Cooling"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.2
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::s"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_stock
+                rate "Cooling * hot"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A title that is itself a name is the symbol; a title with spaces needs a symbol to be read in an expression (here Hot water has the symbol hot)"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::k"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 10
+        background
+            color "#ffffff"

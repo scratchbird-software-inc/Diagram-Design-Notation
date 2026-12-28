@@ -80,7 +80,6 @@ import { wrapCell } from './table.js';
 import { estimateText } from './text-estimate.js';
 import { graphCatalogue } from './graph-catalogue.js';
 import { computeScenarioCalc, scenarioCaption } from '../../profiles/src/scenario-calc.js';
-import { formatNumber } from '../../profiles/src/expression.js';
 import { nodeGlyph, coreCardText, metadata, arrowMarker, shadowPrimitive, line, label, box, oval, path, polygon, rounded, type Point } from './graph-glyphs.js';
 // Chen-style projection profiles (chen.*, chebotko.conceptual@1) share one renderer.
 const isChenFamily = (id: string): boolean => graphCatalogue[id]?.projection === 'chen';

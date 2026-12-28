@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A mixer"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Prices are before tax"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the flow"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n9"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

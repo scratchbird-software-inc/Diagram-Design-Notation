@@ -1,0 +1,102 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "The average selling price of one unit before any discount of the season is taken off"
+        metadata
+            x_scenario
+                kind "input"
+                name "average_selling_price_per_unit_before_any_discount"
+                value 20
+                unit "United States dollars per unit"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "units"
+                value 100
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Revenue once every discount of the season has been taken off the selling price"
+        metadata
+            x_scenario
+                kind "calc"
+                name "revenue_after_every_discount_of_the_season"
+                formula "average_selling_price_per_unit_before_any_discount * units * (1 - 0.1) + 5 * 2"
+                unit "United States dollars"
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "A scenario whose title is long enough to wrap onto several lines of the header"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s1o"
+            item
+                id "conf::s1b"
+
+element "conf::s1o" as "object"
+    with
+        id "conf::s1o"
+        metadata
+            x_scenario
+                kind "override"
+                input "units"
+                value 150
+
+element "conf::s1b" as "object"
+    with
+        id "conf::s1b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "revenue_after_every_discount_of_the_season"
+                value 2700
+                tool "The spreadsheet of the finance team"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "A sweep whose heading is long enough to wrap onto a second line when it is drawn above its own table"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "units"
+                from 100
+                to 300
+                step 100
+                plot "revenue_after_every_discount_of_the_season"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens its column: input and calculation names, labels, units, formulas, scenario titles, tool names and the heading of a sweep; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1o"
+                item
+                    id "conf::s1b"
+                item
+                    id "conf::w1"
+        projection
+            options
+        background
+            color "#ffffff"

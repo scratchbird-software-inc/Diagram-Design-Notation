@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Everything that arrives from the neighbouring catchment during the spring thaw"
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "The accumulated volume of meltwater held behind the Extraordinarilylongdamnamewithoutspaces"
+        metadata
+            x_stock
+                kind "stock"
+                initial 120
+                unit "millions of cubic metres"
+                symbol "water"
+                note "Measured at the gauge below the spillway on the first day of each month between March and August"
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "The fraction of the stored volume that is released through the spillway in one week"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.05
+                symbol "release"
+                unit "per week"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "min(40, 12 + 0.5 * time) * (1 + 0.1 * sqrt(water) - 0.05 * abs(water - 100) / 10)"
+                name "Thaw inflow through the northern valley and the western streams"
+                unit "millions of cubic metres per week"
+                note "The inflow grows through the spring and is capped at forty"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the box or the circle: stock, cloud, constant and auxiliary titles, units, a long rate wraps in the table of flows, long notes wrap in the list; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::k"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 12
+                report_every 4
+        background
+            color "#ffffff"

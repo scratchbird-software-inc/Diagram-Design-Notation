@@ -1,0 +1,120 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "k"
+        metadata
+            x_stock
+                kind "constant"
+                value 1
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "1"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::c2"
+        metadata
+            x_stock
+                rate "1"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::s"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "1"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::k"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "1"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A flow between two clouds, a flow from a stock to itself and a flow to a constant are errors and are not drawn; the others are drawn"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::s"
+                item
+                    id "conf::k"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+        projection
+            options
+                step 1
+                horizon 10
+        background
+            color "#ffffff"

@@ -1,0 +1,122 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r1p0"
+            item
+                id "conf::r1p1"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "pcs"
+                disposition "repair"
+                assessment "Element failed after two months"
+                recovered 20
+                recovered_unit "pcs"
+                evidence "Repair log R-17"
+
+element "conf::r1p1" as "object"
+    with
+        id "conf::r1p1"
+        title "Toaster"
+        metadata
+            x_returns
+                kind "product"
+                quantity 20
+                unit "pcs"
+                disposition "recycle"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Wrong size"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r2p0"
+            item
+                id "conf::r2p1"
+
+element "conf::r2p0" as "object"
+    with
+        id "conf::r2p0"
+        title "Cotton jacket"
+        metadata
+            x_returns
+                kind "product"
+                quantity 12
+                unit "pcs"
+                disposition "resell"
+
+element "conf::r2p1" as "object"
+    with
+        id "conf::r2p1"
+        title "Fabric offcuts"
+        metadata
+            x_returns
+                kind "product"
+                quantity 8.5
+                unit "kg"
+                disposition "recycle"
+
+element "conf::r3" as "container"
+    with
+        id "conf::r3"
+        title "Changed mind"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r3p0"
+
+element "conf::r3p0" as "object"
+    with
+        id "conf::r3p0"
+        title "Blender"
+        metadata
+            x_returns
+                kind "product"
+                quantity 38
+                unit "pcs"
+                disposition "resell"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "The worked example: five products. Pieces total 30 + 20 + 12 + 38 = 100 and kilograms 8.5. By reason: Faulty 2 returns and 50 pcs (50% of 100 pcs); Wrong size 2 returns, 12 pcs (12% of 100 pcs) and 8.5 kg (100% of 8.5 kg); Changed mind 1 return and 38 pcs (38%). By disposition: resell 2 returns and 50 pcs (50%); repair 1 and 30 pcs (30%); recycle 2, 20 pcs (20%) and 8.5 kg (100%)"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+                item
+                    id "conf::r1p1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r2p0"
+                item
+                    id "conf::r2p1"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r3p0"
+        background
+            color "#ffffff"

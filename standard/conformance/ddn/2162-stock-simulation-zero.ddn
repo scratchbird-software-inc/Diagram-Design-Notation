@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "1 / (3 - time)"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A division by zero stops the simulation and is an error: 1 / (3 - time) fails at the stage time 3 of step 3; no table and no plot is drawn, the step and the time are written"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 5
+        background
+            color "#ffffff"

@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "A"
+        metadata
+            x_stock
+                kind "stock"
+                initial 10
+                unit "litres"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "B"
+        metadata
+            x_stock
+                kind "stock"
+                initial 0
+                unit "Litres"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_stock
+                rate "2"
+                name "Pump"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A flow between two stocks in the same unit: A empties into B at 2 each step, the total stays 10; there is no cloud and no auxiliary"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 5
+        background
+            color "#ffffff"

@@ -7,8 +7,8 @@
     "table.records@1"
   ],
   "gzip_bytes": {
-    "verifier": 205824,
-    "viewer": 344064,
+    "verifier": 207872,
+    "viewer": 346112,
     "designer_increment": 153600,
     "designer_total": 450560
   },
@@ -143,6 +143,34 @@
       "from": 472266,
       "to": 480000,
       "reason": "Owner decision (grid settings, option 1: raise only the failing limits with a little room). Measured: viewer bootstrap raw 996,112; designer bootstrap raw 1,226,108 and gzip 391,927; viewer startup gzip 402,921; designer startup gzip 478,674."
+    },
+    {
+      "date": "2026-12-27",
+      "target": "gzip_bytes.verifier",
+      "from": 205824,
+      "to": 207872,
+      "reason": "Owner direction (2026-12-26): ceilings are raised as needed while the missing diagram types are built, and optimised after they are all done. Wave 8 (stock.flow@1, scenario.calc@1, scor.map@1, procurement.flow@1, production.flow@1, circular.returns@1 and the shared expression module) took the native verifier to 206,545 gzip (721 over). Raised to 203 KiB."
+    },
+    {
+      "date": "2026-12-27",
+      "target": "gzip_bytes.viewer",
+      "from": 344064,
+      "to": 346112,
+      "reason": "Owner direction (2026-12-26): ceilings are raised as needed while the missing diagram types are built, and optimised after they are all done. Wave 8 took the native viewer to 344,095 gzip (31 over). Raised to 338 KiB."
+    },
+    {
+      "date": "2026-12-27",
+      "target": "modular build, viewer startup gzip bytes",
+      "from": 405000,
+      "to": 410000,
+      "reason": "Owner direction (2026-12-26): ceilings are raised as needed while the missing diagram types are built, and optimised after they are all done. Measured 404,487 after wave 8 (513 spare); raised for the coming types."
+    },
+    {
+      "date": "2026-12-27",
+      "target": "modular build, designer startup gzip bytes",
+      "from": 480000,
+      "to": 486000,
+      "reason": "Owner direction (2026-12-26): ceilings are raised as needed while the missing diagram types are built, and optimised after they are all done. Wave 8 took the designer startup to 480,780 gzip (780 over)."
     }
   ]
 }

@@ -1,0 +1,24 @@
+version ddn-next-1
+
+element "conf::h1" as "object"
+    with
+        id "conf::h1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Cutting"
+                to "Assembly"
+                count 5
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "No step is a warning: only the caption 0 steps, 0 work records, 0 handoffs stands, with the lines for what is not drawn (the only element is a handoff, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::h1"
+        projection
+            options
+        background
+            color "#ffffff"

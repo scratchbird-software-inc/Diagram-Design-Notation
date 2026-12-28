@@ -1,0 +1,154 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Selling price"
+        metadata
+            x_scenario
+                kind "input"
+                name "price"
+                value 20
+                unit "USD"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "units"
+                value 100
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Discount"
+        metadata
+            x_scenario
+                kind "input"
+                name "discount"
+                value 0.1
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        metadata
+            x_scenario
+                kind "input"
+                name "cost"
+                value 12
+                unit "USD"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "revenue"
+                formula "price * units * (1 - discount)"
+                unit "USD"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "spend"
+                formula "cost * units"
+                unit "USD"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        metadata
+            x_scenario
+                kind "calc"
+                name "profit"
+                formula "revenue - spend"
+                unit "USD"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        metadata
+            x_scenario
+                kind "calc"
+                name "margin"
+                formula "profit / revenue"
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s1o"
+
+element "conf::s1o" as "object"
+    with
+        id "conf::s1o"
+        metadata
+            x_scenario
+                kind "override"
+                input "discount"
+                value 0.2
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Lower cost"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s2o"
+
+element "conf::s2o" as "object"
+    with
+        id "conf::s2o"
+        metadata
+            x_scenario
+                kind "override"
+                input "cost"
+                value 10
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "A scenario with no title is a warning while drafting and an error in a review: it is left out with what it holds and listed"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1o"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2o"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,232 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+                note "Reported within the first year"
+        members
+            item
+                id "conf::r1p0"
+            item
+                id "conf::r1p1"
+            item
+                id "conf::r1p2"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "pcs"
+                disposition "repair"
+                assessment "Element failed after two months"
+                recovered 20
+                recovered_unit "pcs"
+                evidence "Repair log R-17"
+                note "Second batch"
+
+element "conf::r1p1" as "object"
+    with
+        id "conf::r1p1"
+        title "Toaster"
+        metadata
+            x_returns
+                kind "product"
+                quantity 20
+                unit "pcs"
+                disposition "recycle"
+                assessment "Casing cracked, not worth repairing"
+                recovered 6.5
+                recovered_unit "kg"
+                evidence "Weighbridge ticket 4410"
+
+element "conf::r1p2" as "object"
+    with
+        id "conf::r1p2"
+        title "Laptop"
+        metadata
+            x_returns
+                kind "product"
+                quantity 14
+                unit "pcs"
+                disposition "refurbish"
+                assessment "Battery worn, screen intact"
+                recovered 12
+                recovered_unit "pcs"
+                evidence "Refurbishment order 88"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Wrong size"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r2p0"
+            item
+                id "conf::r2p1"
+            item
+                id "conf::r2p2"
+
+element "conf::r2p0" as "object"
+    with
+        id "conf::r2p0"
+        title "Cotton jacket"
+        metadata
+            x_returns
+                kind "product"
+                quantity 12
+                unit "pcs"
+                disposition "resell"
+                assessment "Unworn, tags on"
+
+element "conf::r2p1" as "object"
+    with
+        id "conf::r2p1"
+        title "Fabric offcuts"
+        metadata
+            x_returns
+                kind "product"
+                quantity 8.5
+                unit "kg"
+                disposition "recycle"
+                recovered 8
+                recovered_unit "kg"
+                evidence "Collector receipt 2031"
+
+element "conf::r2p2" as "object"
+    with
+        id "conf::r2p2"
+        title "Work boots"
+        metadata
+            x_returns
+                kind "product"
+                quantity 9
+                unit "pairs"
+                disposition "resell"
+
+element "conf::r3" as "container"
+    with
+        id "conf::r3"
+        title "Changed mind"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r3p0"
+            item
+                id "conf::r3p1"
+
+element "conf::r3p0" as "object"
+    with
+        id "conf::r3p0"
+        title "Blender"
+        metadata
+            x_returns
+                kind "product"
+                quantity 38
+                unit "pcs"
+                disposition "resell"
+                assessment "Sealed box"
+
+element "conf::r3p1" as "object"
+    with
+        id "conf::r3p1"
+        title "Printer"
+        metadata
+            x_returns
+                kind "product"
+                quantity 6
+                unit "pcs"
+                disposition "remanufacture"
+                assessment "Toner chip locked"
+                recovered 4
+                recovered_unit "pcs"
+                evidence "Remanufacturing batch 12"
+
+element "conf::r4" as "container"
+    with
+        id "conf::r4"
+        title "Damaged in transit"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r4p0"
+            item
+                id "conf::r4p1"
+
+element "conf::r4p0" as "object"
+    with
+        id "conf::r4p0"
+        title "Glass bowls"
+        metadata
+            x_returns
+                kind "product"
+                quantity 24
+                unit "pcs"
+                disposition "dispose"
+                assessment "Broken glass"
+                note "Carrier claim is handled elsewhere"
+
+element "conf::r4p1" as "object"
+    with
+        id "conf::r4p1"
+        title "Wooden table"
+        metadata
+            x_returns
+                kind "product"
+                quantity 3
+                unit "pcs"
+                disposition "repair"
+                assessment "Scratched top"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "The returns record under the night theme: the cells keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+                item
+                    id "conf::r1p1"
+                item
+                    id "conf::r1p2"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r2p0"
+                item
+                    id "conf::r2p1"
+                item
+                    id "conf::r2p2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r3p0"
+                item
+                    id "conf::r3p1"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r4p0"
+                item
+                    id "conf::r4p1"
+        style
+            theme "night"
+        background
+            color "#ffffff"

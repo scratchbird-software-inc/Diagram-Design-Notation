@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Selling price"
+        metadata
+            x_scenario
+                kind "input"
+                name "price"
+                value 20
+                unit "USD"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "units"
+                value 100
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Discount"
+        metadata
+            x_scenario
+                kind "input"
+                name "discount"
+                value 0.1
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        metadata
+            x_scenario
+                kind "input"
+                name "cost"
+                value 12
+                unit "USD"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "Inputs and no calculation is a warning: the inputs table is drawn and there is no results table"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+        projection
+            options
+        background
+            color "#ffffff"

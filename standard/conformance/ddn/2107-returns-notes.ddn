@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+                note "Reported within the first year"
+        members
+            item
+                id "conf::r1p0"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "pcs"
+                disposition "repair"
+                assessment "Element failed"
+                note "Second batch"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Wrong size"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r2p0"
+
+element "conf::r2p0" as "object"
+    with
+        id "conf::r2p0"
+        title "Jacket"
+        metadata
+            x_returns
+                kind "product"
+                quantity 2
+                unit "pcs"
+                disposition "resell"
+                note "Tags on"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "Notes of a reason and of a product, and the assessment of a product, are listed under the tables in the order written"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r2p0"
+        background
+            color "#ffffff"

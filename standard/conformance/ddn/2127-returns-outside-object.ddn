@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::p0"
+
+element "conf::p0" as "object"
+    with
+        id "conf::p0"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "pcs"
+                disposition "repair"
+        members
+            item
+                id "conf::p1"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Spare element"
+        metadata
+            x_returns
+                kind "product"
+                quantity 1
+                unit "pcs"
+                disposition "repair"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "An object inside a product is an error: the inner object is not counted and is written under the tables"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::p0"
+                item
+                    id "conf::p1"
+        background
+            color "#ffffff"

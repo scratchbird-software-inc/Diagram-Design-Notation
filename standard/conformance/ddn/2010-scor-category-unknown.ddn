@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::c4m0"
+            item
+                id "conf::c4m1"
+
+element "conf::c4m0" as "object"
+    with
+        id "conf::c4m0"
+        title "Buy stocked items"
+        metadata
+            x_scor
+                owner "Purchasing"
+                link "wiki/source/stocked"
+
+element "conf::c4m1" as "object"
+    with
+        id "conf::c4m1"
+        title "Supplier lead time"
+        metadata
+            x_scor
+                kind "measure"
+                value 12
+                unit "days"
+                target 10
+
+element "conf::c9" as "container"
+    with
+        id "conf::c9"
+        metadata
+            x_scor
+                category "deliver"
+        members
+            item
+                id "conf::c9m0"
+
+element "conf::c9m0" as "object"
+    with
+        id "conf::c9m0"
+        title "Lost process"
+        metadata
+            x_scor
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "A category word that is not one of the seven (deliver) is an error: the category is left out with all it holds and written"
+        selection
+            include
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4m0"
+                item
+                    id "conf::c4m1"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::c9m0"
+        projection
+            options
+        background
+            color "#ffffff"

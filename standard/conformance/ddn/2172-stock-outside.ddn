@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        members
+            item
+                id "conf::i"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+element "conf::i" as "object"
+    with
+        id "conf::i"
+        title "Inner"
+        metadata
+            x_stock
+                kind "stock"
+                initial 2
+
+element "conf::x" as "object"
+    with
+        id "conf::x"
+        title "Births"
+        metadata
+            x_stock
+                kind "flow"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "1"
+                kind "stock"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "Kinds in the wrong place are errors: a flow written as an element, a flow with the kind of an element, and an element written inside an element (Inner is drawn as an element of its own)"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::i"
+                item
+                    id "conf::x"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 10
+        background
+            color "#ffffff"

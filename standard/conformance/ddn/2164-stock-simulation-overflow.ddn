@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1e+100
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "S * S"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A value that is not finite stops the simulation: S x S from 1e100 overflows at once"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 5
+        background
+            color "#ffffff"

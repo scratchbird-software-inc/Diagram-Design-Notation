@@ -1,0 +1,638 @@
+version ddn-next-1
+
+element "conf::n0" as "object"
+    with
+        id "conf::n0"
+        title "Need number 1"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p0" as "object"
+    with
+        id "conf::p0"
+        title "Plan number 1"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Need number 1"
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need number 2"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Plan number 2"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Need number 2"
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Need number 3"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Plan number 3"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Need number 3"
+
+element "conf::n3" as "object"
+    with
+        id "conf::n3"
+        title "Need number 4"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Plan number 4"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Need number 4"
+
+element "conf::n4" as "object"
+    with
+        id "conf::n4"
+        title "Need number 5"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Plan number 5"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Need number 5"
+
+element "conf::n5" as "object"
+    with
+        id "conf::n5"
+        title "Need number 6"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Plan number 6"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Need number 6"
+
+element "conf::a0" as "object"
+    with
+        id "conf::a0"
+        title "Alternative 1"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Alternative 2"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Alternative 3"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Alternative 4"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Alternative 5"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Alternative 6"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Alternative 7"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a7" as "object"
+    with
+        id "conf::a7"
+        title "Alternative 8"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::c0" as "object"
+    with
+        id "conf::c0"
+        title "Criterion number 1"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 1
+                scores "Alternative 1=1, Alternative 2=2, Alternative 3=3, Alternative 4=4, Alternative 5=5, Alternative 6=1, Alternative 7=2, Alternative 8=3"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Criterion number 2"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 2
+                scores "Alternative 1=2, Alternative 2=3, Alternative 3=4, Alternative 4=5, Alternative 5=1, Alternative 6=2, Alternative 7=3, Alternative 8=4"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Criterion number 3"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 3
+                scores "Alternative 1=3, Alternative 2=4, Alternative 3=5, Alternative 4=1, Alternative 5=2, Alternative 6=3, Alternative 7=4, Alternative 8=5"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Criterion number 4"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 4
+                scores "Alternative 1=4, Alternative 2=5, Alternative 3=1, Alternative 4=2, Alternative 5=3, Alternative 6=4, Alternative 7=5, Alternative 8=1"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Criterion number 5"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 1
+                scores "Alternative 1=5, Alternative 2=1, Alternative 3=2, Alternative 4=3, Alternative 5=4, Alternative 6=5, Alternative 7=1, Alternative 8=2"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Criterion number 6"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 2
+                scores "Alternative 1=1, Alternative 2=2, Alternative 3=3, Alternative 4=4, Alternative 5=5, Alternative 6=1, Alternative 7=2, Alternative 8=3"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        title "Criterion number 7"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 3
+                scores "Alternative 1=2, Alternative 2=3, Alternative 3=4, Alternative 4=5, Alternative 5=1, Alternative 6=2, Alternative 7=3, Alternative 8=4"
+
+element "conf::c7" as "object"
+    with
+        id "conf::c7"
+        title "Criterion number 8"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 4
+                scores "Alternative 1=3, Alternative 2=4, Alternative 3=5, Alternative 4=1, Alternative 5=2, Alternative 6=3, Alternative 7=4, Alternative 8=5"
+
+element "conf::h0" as "container"
+    with
+        id "conf::h0"
+        title "Handoff number 1"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Alternative 1"
+        members
+            item
+                id "conf::o0_0"
+            item
+                id "conf::o0_1"
+            item
+                id "conf::o0_2"
+
+element "conf::o0_0" as "object"
+    with
+        id "conf::o0_0"
+        title "PO-1-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "planned"
+                as_of "2026-12-01"
+
+element "conf::o0_1" as "object"
+    with
+        id "conf::o0_1"
+        title "PO-1-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "requested"
+                as_of "2026-12-02"
+
+element "conf::o0_2" as "object"
+    with
+        id "conf::o0_2"
+        title "PO-1-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-03"
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Handoff number 2"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Alternative 2"
+        members
+            item
+                id "conf::o1_0"
+            item
+                id "conf::o1_1"
+            item
+                id "conf::o1_2"
+
+element "conf::o1_0" as "object"
+    with
+        id "conf::o1_0"
+        title "PO-2-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "requested"
+                as_of "2026-12-02"
+
+element "conf::o1_1" as "object"
+    with
+        id "conf::o1_1"
+        title "PO-2-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-03"
+
+element "conf::o1_2" as "object"
+    with
+        id "conf::o1_2"
+        title "PO-2-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "shipped"
+                as_of "2026-12-04"
+
+element "conf::h2" as "container"
+    with
+        id "conf::h2"
+        title "Handoff number 3"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Alternative 3"
+        members
+            item
+                id "conf::o2_0"
+            item
+                id "conf::o2_1"
+            item
+                id "conf::o2_2"
+
+element "conf::o2_0" as "object"
+    with
+        id "conf::o2_0"
+        title "PO-3-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-03"
+
+element "conf::o2_1" as "object"
+    with
+        id "conf::o2_1"
+        title "PO-3-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "shipped"
+                as_of "2026-12-04"
+
+element "conf::o2_2" as "object"
+    with
+        id "conf::o2_2"
+        title "PO-3-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "received"
+                as_of "2026-12-05"
+
+element "conf::h3" as "container"
+    with
+        id "conf::h3"
+        title "Handoff number 4"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Alternative 4"
+        members
+            item
+                id "conf::o3_0"
+            item
+                id "conf::o3_1"
+            item
+                id "conf::o3_2"
+
+element "conf::o3_0" as "object"
+    with
+        id "conf::o3_0"
+        title "PO-4-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "shipped"
+                as_of "2026-12-04"
+
+element "conf::o3_1" as "object"
+    with
+        id "conf::o3_1"
+        title "PO-4-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "received"
+                as_of "2026-12-05"
+
+element "conf::o3_2" as "object"
+    with
+        id "conf::o3_2"
+        title "PO-4-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2026-12-06"
+
+element "conf::h4" as "container"
+    with
+        id "conf::h4"
+        title "Handoff number 5"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Alternative 5"
+        members
+            item
+                id "conf::o4_0"
+            item
+                id "conf::o4_1"
+            item
+                id "conf::o4_2"
+
+element "conf::o4_0" as "object"
+    with
+        id "conf::o4_0"
+        title "PO-5-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "received"
+                as_of "2026-12-05"
+
+element "conf::o4_1" as "object"
+    with
+        id "conf::o4_1"
+        title "PO-5-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2026-12-06"
+
+element "conf::o4_2" as "object"
+    with
+        id "conf::o4_2"
+        title "PO-5-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "cancelled"
+                as_of "2026-12-07"
+
+element "conf::h5" as "container"
+    with
+        id "conf::h5"
+        title "Handoff number 6"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Alternative 6"
+        members
+            item
+                id "conf::o5_0"
+            item
+                id "conf::o5_1"
+            item
+                id "conf::o5_2"
+
+element "conf::o5_0" as "object"
+    with
+        id "conf::o5_0"
+        title "PO-6-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2026-12-06"
+
+element "conf::o5_1" as "object"
+    with
+        id "conf::o5_1"
+        title "PO-6-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "cancelled"
+                as_of "2026-12-07"
+
+element "conf::o5_2" as "object"
+    with
+        id "conf::o5_2"
+        title "PO-6-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "planned"
+                as_of "2026-12-08"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "The large case: six needs and plans, eight alternatives scored on eight criteria, six handoffs and eighteen orders: every alternative column has the same width, every card and row is as high as its text needs and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::n0"
+                item
+                    id "conf::p0"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::n3"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::n4"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::n5"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::a0"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::a7"
+                item
+                    id "conf::c0"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::h0"
+                item
+                    id "conf::o0_0"
+                item
+                    id "conf::o0_1"
+                item
+                    id "conf::o0_2"
+                item
+                    id "conf::h1"
+                item
+                    id "conf::o1_0"
+                item
+                    id "conf::o1_1"
+                item
+                    id "conf::o1_2"
+                item
+                    id "conf::h2"
+                item
+                    id "conf::o2_0"
+                item
+                    id "conf::o2_1"
+                item
+                    id "conf::o2_2"
+                item
+                    id "conf::h3"
+                item
+                    id "conf::o3_0"
+                item
+                    id "conf::o3_1"
+                item
+                    id "conf::o3_2"
+                item
+                    id "conf::h4"
+                item
+                    id "conf::o4_0"
+                item
+                    id "conf::o4_1"
+                item
+                    id "conf::o4_2"
+                item
+                    id "conf::h5"
+                item
+                    id "conf::o5_0"
+                item
+                    id "conf::o5_1"
+                item
+                    id "conf::o5_2"
+        projection
+            options
+        background
+            color "#ffffff"

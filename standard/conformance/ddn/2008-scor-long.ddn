@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        title "Everything that is bought from outside the group and brought into the warehouse for the production lines"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::c4m0"
+            item
+                id "conf::c4m1"
+
+element "conf::c4m0" as "object"
+    with
+        id "conf::c4m0"
+        title "Buy stocked items and keep the safety stock for the north-west region at the agreed level"
+        metadata
+            x_scor
+                owner "The purchasing team of the northern European business unit"
+                link "wiki/source/stocked items and safety stock"
+
+element "conf::c4m1" as "object"
+    with
+        id "conf::c4m1"
+        title "Average number of calendar days from the purchase order to the goods being received in the warehouse"
+        metadata
+            x_scor
+                kind "measure"
+                value 12
+                unit "calendar days per purchase order"
+                target 10
+                note "Counted from the day the order is confirmed by the supplier, not the day it is sent"
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        metadata
+            x_scor
+                category "orchestrate"
+        members
+            item
+                id "conf::c1m0"
+
+element "conf::c1m0" as "object"
+    with
+        id "conf::c1m0"
+        title "Policy"
+        metadata
+            x_scor
+                owner "Board"
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "Long names wrap at spaces: a category title, sub-process names, owners, link texts, measure names, units and notes; a long word widens the chips and the columns; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4m0"
+                item
+                    id "conf::c4m1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1m0"
+        projection
+            options
+        background
+            color "#ffffff"

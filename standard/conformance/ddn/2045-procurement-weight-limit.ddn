@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Alpha"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "At the limit"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 1000
+                scores "Alpha=5"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Over"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 1000.01
+                scores "Alpha=5"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Exponent"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight "1e3"
+                scores "Alpha=5"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "The largest weight is 1000: 1000 reads and is drawn; 1000.01 and 1e3 do not read (errors)"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+        projection
+            options
+        background
+            color "#ffffff"

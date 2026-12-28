@@ -1006,6 +1006,66 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/scenario.calc@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "scenario.calc@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/stock.flow@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "stock.flow@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/circular.returns@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "circular.returns@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/production.flow@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "production.flow@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/procurement.flow@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "procurement.flow@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/scor.map@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "scor.map@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/causal.loop@1",
       "dependencies": [
         "rules-common"
@@ -2771,6 +2831,12 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "scenario.calc@1",
+    "stock.flow@1",
+    "circular.returns@1",
+    "production.flow@1",
+    "procurement.flow@1",
+    "scor.map@1",
     "causal.loop@1",
     "olap.cube@1",
     "attribution.record@1",

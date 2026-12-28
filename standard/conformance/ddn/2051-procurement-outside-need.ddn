@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Hartley desk"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::n1"
+            item
+                id "conf::o1"
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A mixer"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "PO-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-01"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "A need inside a handoff is an error: it is not drawn as a need and is written under the picture"
+        selection
+            include
+                item
+                    id "conf::h1"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::o1"
+        projection
+            options
+        background
+            color "#ffffff"

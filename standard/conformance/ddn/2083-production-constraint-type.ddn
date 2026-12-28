@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s1c0"
+            item
+                id "conf::s1c1"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Budget of one thousand"
+        metadata
+            x_production
+                kind "constraint"
+                type "money"
+
+element "conf::s1c1" as "object"
+    with
+        id "conf::s1c1"
+        title "Two saws"
+        metadata
+            x_production
+                kind "constraint"
+                type "capacity"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "A constraint type that is not capacity, material, time or other (money) is an error: it is drawn as written"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s1c1"
+        projection
+            options
+        background
+            color "#ffffff"

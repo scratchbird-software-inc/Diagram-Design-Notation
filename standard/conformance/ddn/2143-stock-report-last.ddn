@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "S / 4"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "report_every 6 over 20 steps reports steps 0, 6, 12, 18 and the last step 20 (a last step that is not a multiple is added)"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 20
+                report_every 6
+        background
+            color "#ffffff"

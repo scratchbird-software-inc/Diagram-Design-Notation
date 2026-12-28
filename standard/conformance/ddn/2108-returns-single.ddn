@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r1p0"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 1
+                unit "pcs"
+                disposition "repair"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "One product, one reason, one disposition: the caption and the boxes use the singular (1 product, 1 reason, 1 disposition)"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+        background
+            color "#ffffff"

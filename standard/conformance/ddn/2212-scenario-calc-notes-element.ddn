@@ -1,0 +1,125 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Selling price"
+        metadata
+            x_scenario
+                kind "input"
+                name "price"
+                value 20
+                unit "USD"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "units"
+                value 100
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Discount"
+        metadata
+            x_scenario
+                kind "input"
+                name "discount"
+                value 0.1
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        metadata
+            x_scenario
+                kind "input"
+                name "cost"
+                value 12
+                unit "USD"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "revenue"
+                formula "price * units * (1 - discount)"
+                unit "USD"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "spend"
+                formula "cost * units"
+                unit "USD"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        metadata
+            x_scenario
+                kind "calc"
+                name "profit"
+                formula "revenue - spend"
+                unit "USD"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        metadata
+            x_scenario
+                kind "calc"
+                name "margin"
+                formula "profit / revenue"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "All amounts are in dollars"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the picture"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::n9"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

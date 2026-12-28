@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Outer desk"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::h2"
+            item
+                id "conf::o1"
+
+element "conf::h2" as "container"
+    with
+        id "conf::h2"
+        title "Inner desk"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::o2"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "PO-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-01"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "PO-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "shipped"
+                as_of "2026-12-02"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "A handoff inside a handoff is an error: the inner handoff is drawn as a handoff of its own and each keeps its own orders"
+        selection
+            include
+                item
+                    id "conf::h1"
+                item
+                    id "conf::h2"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+        projection
+            options
+        background
+            color "#ffffff"

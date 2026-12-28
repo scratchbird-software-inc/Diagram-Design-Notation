@@ -1,0 +1,84 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+element "conf::x3" as "object"
+    with
+        id "conf::x3"
+        title "a3"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "a2 + a1"
+
+element "conf::x2" as "object"
+    with
+        id "conf::x2"
+        title "a2"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "a1 * 2"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "a1"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "S + 1"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "a3 / 10"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "The auxiliaries are computed in the order of what they read, whatever the order they are written in: a3 is written first and reads a2 and a1"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::x3"
+                item
+                    id "conf::x2"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 4
+        background
+            color "#ffffff"

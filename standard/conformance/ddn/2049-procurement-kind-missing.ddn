@@ -1,0 +1,29 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A mixer"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Unfinished"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "An object with no kind is a warning in a draft and an error in a review: it is not read and is written under the picture"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

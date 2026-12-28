@@ -1,0 +1,132 @@
+version ddn-next-1
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        metadata
+            x_scor
+                category "order"
+        members
+            item
+                id "conf::c3m0"
+
+element "conf::c3m0" as "object"
+    with
+        id "conf::c3m0"
+        title "Receive orders"
+        metadata
+            x_scor
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::c4m0"
+            item
+                id "conf::c4m1"
+
+element "conf::c4m0" as "object"
+    with
+        id "conf::c4m0"
+        title "Buy stocked items"
+        metadata
+            x_scor
+
+element "conf::c4m1" as "object"
+    with
+        id "conf::c4m1"
+        title "Receive goods"
+        metadata
+            x_scor
+
+element "conf::c5" as "container"
+    with
+        id "conf::c5"
+        metadata
+            x_scor
+                category "transform"
+        members
+            item
+                id "conf::c5m0"
+            item
+                id "conf::c5m1"
+            item
+                id "conf::c5m2"
+
+element "conf::c5m0" as "object"
+    with
+        id "conf::c5m0"
+        title "Make"
+        metadata
+            x_scor
+
+element "conf::c5m1" as "object"
+    with
+        id "conf::c5m1"
+        title "Pack"
+        metadata
+            x_scor
+
+element "conf::c5m2" as "object"
+    with
+        id "conf::c5m2"
+        title "Label"
+        metadata
+            x_scor
+
+element "conf::c6" as "container"
+    with
+        id "conf::c6"
+        metadata
+            x_scor
+                category "fulfill"
+        members
+            item
+                id "conf::c6m0"
+
+element "conf::c6m0" as "object"
+    with
+        id "conf::c6m0"
+        title "Delivered on time"
+        metadata
+            x_scor
+                kind "measure"
+                value 93
+                unit "%"
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "Only the four blocks of the chain are written, with one, two, three and none sub-processes: the blocks are as high as the highest, the three arrows stand at the middle of that height and the bands say not written"
+        selection
+            include
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c3m0"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4m0"
+                item
+                    id "conf::c4m1"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c5m0"
+                item
+                    id "conf::c5m1"
+                item
+                    id "conf::c5m2"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c6m0"
+        projection
+            options
+        background
+            color "#ffffff"

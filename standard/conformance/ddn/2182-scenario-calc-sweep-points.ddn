@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "x"
+                value 0
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "y"
+                formula "x * x"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "twice"
+                formula "x * 2"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Four points"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                points 4
+                plot "y"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "A sweep by number of points: from 0 to 1 in 4 points gives 0, 0.333333, 0.666667 and 1 (the last is exactly the end); the plot draws y = x * x"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::w1"
+        projection
+            options
+        background
+            color "#ffffff"

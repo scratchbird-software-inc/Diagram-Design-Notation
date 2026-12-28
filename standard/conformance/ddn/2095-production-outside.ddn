@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s2"
+            item
+                id "conf::a"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Inner"
+        metadata
+            x_production
+                kind "step"
+        members
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                id "W-1"
+                quantity 1
+                status "planned"
+                as_of "2026-03-02"
+        members
+            item
+                id "conf::b"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Inner object"
+        metadata
+            x_production
+                kind "work"
+                id "W-2"
+                quantity 1
+                status "planned"
+                as_of "2026-03-02"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "A step inside a step and an object inside an object are errors: the inner step is drawn as a step of its own after the outer one and the inner object is not read"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

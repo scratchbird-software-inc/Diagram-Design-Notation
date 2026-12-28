@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "1"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A report_every that would give more than 200 rows is an error: 300 steps reported every step are 301 rows"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 300
+                report_every 1
+        background
+            color "#ffffff"

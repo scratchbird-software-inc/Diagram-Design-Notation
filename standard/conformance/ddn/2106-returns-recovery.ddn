@@ -1,0 +1,73 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r1p0"
+            item
+                id "conf::r1p1"
+            item
+                id "conf::r1p2"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Toaster"
+        metadata
+            x_returns
+                kind "product"
+                quantity 20
+                unit "pcs"
+                disposition "recycle"
+                recovered 6.5
+                recovered_unit "kg"
+                evidence "Weighbridge ticket 4410"
+
+element "conf::r1p1" as "object"
+    with
+        id "conf::r1p1"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "pcs"
+                disposition "repair"
+                recovered 20
+                recovered_unit "pcs"
+                evidence "Repair log R-17"
+
+element "conf::r1p2" as "object"
+    with
+        id "conf::r1p2"
+        title "Lamp"
+        metadata
+            x_returns
+                kind "product"
+                quantity 5
+                unit "pcs"
+                disposition "refurbish"
+                evidence "Photo of the refurbished lamps"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "Recovery evidence is drawn as written and nothing is derived from it: a quantity in another unit than the one returned (6.5 kg from 20 pcs), a quantity with its unit and evidence, and evidence text alone"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+                item
+                    id "conf::r1p1"
+                item
+                    id "conf::r1p2"
+        background
+            color "#ffffff"
