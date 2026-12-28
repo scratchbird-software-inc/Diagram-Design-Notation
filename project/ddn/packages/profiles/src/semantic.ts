@@ -31,6 +31,7 @@ import { computeKano } from './kano.js';
 import { computeRoleResp } from './role-resp.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
+import { computeCapability } from './capability.js';
 import { computeOlap } from './olap.js';
 import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
@@ -579,6 +580,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeCohort(cohorts.map(c => { const x = object(meta(c, 'x_cohort')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, size: x.size, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_cohort')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, period: x.period, count: x.count, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'capability.plan@1') {
+        // The scale (the option levels: missing is a warning while drafting and an error in a review; an empty name, fewer than 2 or more than 9 names or a name twice are errors), the kinds, the current and target levels (missing is the same; a level that is not a name of the scale is an error), the evidence (text, source), the actions (text, owner, due, status word) and the nesting are the checks of capability.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a repeated capability title and a capability with no evidence and no action are warnings. Nothing here scores, ranks or certifies anything.
+        const objects = nodes.filter(n => role(n) === 'object'), caps = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeCapability(caps.map(c => { const x = object(meta(c, 'x_capability')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, current: x.current, target: x.target, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_capability')); return { key: key(n), title: text(n.record.title), kind: x.kind, source: x.source, owner: x.owner, due: x.due, status: x.status, note: x.note, members: membersOf(n) }; }),
+            getPath(view.record, 'projection.options.levels'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

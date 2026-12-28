@@ -75,6 +75,7 @@ import { scorMap } from './scor-map.js';
 import { circularReturns } from './circular-returns.js';
 import type { ProjectedRecord } from './project-core.js';
 import { productionFlow } from './production-flow.js';
+import { capabilityPlan } from './capability-plan.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
@@ -9774,6 +9775,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scenario.calc@1')
         return { entries: resolvedText(scenarioCalcView(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'capability.plan@1')
+        return { entries: resolvedText(capabilityPlan(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'attribution.record@1')
         return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'olap.cube@1')

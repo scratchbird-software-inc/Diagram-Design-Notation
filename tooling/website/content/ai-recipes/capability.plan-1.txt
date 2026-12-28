@@ -1,0 +1,31 @@
+TITLE: Capability development plan
+USE FOR: Which capabilities do we want to grow, from which level to which level, with what evidence and which actions?
+EXAMPLE:
+version ddn-next-1
+
+view Plan as capability.plan@1
+    with
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+    element C1 as container : Data analysis
+        with
+            metadata.x_capability.kind capability
+            metadata.x_capability.current "Working"
+            metadata.x_capability.target "Expert"
+        element E1 as object : Built the sales model
+            with
+                metadata.x_capability.kind evidence
+                metadata.x_capability.source "Manager review, March 2026"
+        element A1 as object : Take the modelling course
+            with
+                metadata.x_capability.kind action
+                metadata.x_capability.owner "Dana"
+                metadata.x_capability.due "June 2026"
+                metadata.x_capability.status in-progress
+NOTES:
+- The view option `levels` names the scale, 2 to 9 names from the lowest, separated by `;`. There is no default scale and no built-in capability name.
+- Capability = `container`; `current` and `target` are names from the scale. The gap is the position of the target minus the position of the current level; it may be zero or negative and is never judged.
+- Inside it: `kind evidence` (title = text, `source`) and `kind action` (title = text, `owner`, `due` as text, `status` planned, in-progress, done or dropped).
+- Every level and gap is the author's assessment. Nothing is scored, ranked or certified.
+- Missing value: warning in a draft, error in a review. A level that is not in the scale is an error.
