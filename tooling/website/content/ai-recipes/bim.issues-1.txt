@@ -1,0 +1,34 @@
+TITLE: BIM issue coordination
+USE FOR: Which coordination issues are open on a building project, who said what and when, which components they name, and which attachments could not be kept in a usable form?
+EXAMPLE:
+version ddn-next-1
+
+view Issues as bim.issues@1
+    element T1 as container : Duct meets the beam
+        with
+            metadata.x_bcf.status "Open"
+            metadata.x_bcf.priority "High"
+            metadata.x_bcf.due "2026-03-20"
+            metadata.x_bcf.creator "Tom"
+            metadata.x_bcf.created "2026-03-09T10:15"
+        element C1 as object : Which one moves?
+            with
+                metadata.x_bcf.kind "comment"
+                metadata.x_bcf.author "Tom"
+                metadata.x_bcf.at "2026-03-09T10:20"
+        element K1 as object : Supply duct
+            with
+                metadata.x_bcf.kind "component"
+                metadata.x_bcf.ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+        element A1 as object : Tool results
+            with
+                metadata.x_bcf.kind "attachment"
+                metadata.x_bcf.file "run-07.nwd"
+                metadata.x_bcf.supported "no"
+                metadata.x_bcf.reason "A closed file format"
+NOTES:
+- Topic = `container`: `status`, `creator`, `created` required; `priority`, `topic_type`, `assigned_to`, `due` optional. Status, priority and type are your own words; topics are grouped by status.
+- Inside it, objects by `kind`: `comment` (title = text, `author`, `at`), `component` (title = name, `ifc_guid`: 22 characters from 0-9 A-Z a-z _ $), `viewpoint` (`snapshot`: png or jpeg file name), `attachment` (`file`, `supported` "yes" or "no", `reason` when no).
+- A time is YYYY-MM-DD, YYYY-MM-DDThh:mm or YYYY-MM-DDThh:mm:ss, a real date, no zone. Comments are drawn in time order; days from created to due are counted.
+- Each attachment marked "no" is listed with its reason under Unsupported content. No BCF package is read or written; no geometry, no clash detection.
+- Missing value: warning in a draft, error in a review. A wrong time, GUID or word is an error.

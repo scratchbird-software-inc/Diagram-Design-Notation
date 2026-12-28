@@ -143,6 +143,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'process.performance@1': ['pperf'],
     'org.change@1': ['orgchange'],
     'olap.cube@1': ['olap'],
+    'bim.issues@1': ['bcf'],
     'stakeholder.map@1': ['stakeholder'],
     'causal.loop@1': ['causal'],
     'wardley.map@1': ['wardley'],
@@ -473,6 +474,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             add('polygon',{points:'41,6 21,26 61,26',stroke:muted,'stroke-width':1.2,fill:'none'});rect(2,28,78,34,colours[2]!,2);[40,52].forEach(y=>line(2,y,80,y,muted,1));[28,44,60].forEach(x=>line(x,28,x,62,muted,1));circle(36,34,3.5,colours[3]!,true);circle(52,46,3.5,colours[3]!);circle(36,56,3.5,colours[3]!);line(41,16,41,20,colours[3]!,1.5);
             break;
         }
+        case 'bcf': { [0,1,2].forEach(c=>rect(4+c*34,4,32,14,colours[c===1?2:1]!,2)); [0,1,2,3].forEach(r=>{rect(4,24+r*8,24,6,colours[3]!,1);rect(32,24+r*8,72,6,colours[0]!,1);}); break; }
         case 'stakeholder': { rect(6,4,52,52,colours[1]!,2);line(32,4,32,56,muted,1);line(6,30,58,30,muted,1);rect(40,10,10,10,colours[2]!,5);rect(14,36,10,10,colours[3]!,5);rect(40,36,10,10,colours[0]!,5);line(76,8,100,20,muted,1);line(100,20,88,50,muted,1);rect(70,2,12,12,colours[2]!,6);rect(94,14,12,12,colours[3]!,6);rect(82,44,12,12,colours[0]!,6); break; }
         case 'causal': { rect(4,2,28,14,colours[1]!,3);rect(84,2,28,14,colours[2]!,3);rect(44,60,28,14,colours[3]!,3);arrow(32,9,84,9,colours[0]!);arrow(98,16,64,60,colours[0]!);arrow(44,66,12,16,muted);break; }
         case 'spag': {
