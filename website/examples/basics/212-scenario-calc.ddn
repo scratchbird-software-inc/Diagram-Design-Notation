@@ -1,0 +1,106 @@
+version ddn-next-1
+
+view Shop as scenario.calc@1
+    with
+        id "shop"
+        title "What a price change does to a shop"
+    element P as object : Selling price
+        with
+            metadata.x_scenario.kind input
+            metadata.x_scenario.name price
+            metadata.x_scenario.value 20
+            metadata.x_scenario.unit "USD"
+            metadata.x_scenario.note "Per unit, before the discount."
+    element U as object : Units sold
+        with
+            metadata.x_scenario.kind input
+            metadata.x_scenario.name units
+            metadata.x_scenario.value 100
+    element D as object : Discount
+        with
+            metadata.x_scenario.kind input
+            metadata.x_scenario.name discount
+            metadata.x_scenario.value 0.1
+            metadata.x_scenario.note "A share of the price, from 0 to 1."
+    element C as object : Cost per unit
+        with
+            metadata.x_scenario.kind input
+            metadata.x_scenario.name cost
+            metadata.x_scenario.value 12
+            metadata.x_scenario.unit "USD"
+    element R as object : Revenue
+        with
+            metadata.x_scenario.kind calc
+            metadata.x_scenario.name revenue
+            metadata.x_scenario.formula "price * units * (1 - discount)"
+            metadata.x_scenario.unit "USD"
+    element S as object : Spend
+        with
+            metadata.x_scenario.kind calc
+            metadata.x_scenario.name spend
+            metadata.x_scenario.formula "cost * units"
+            metadata.x_scenario.unit "USD"
+    element F as object : Profit
+        with
+            metadata.x_scenario.kind calc
+            metadata.x_scenario.name profit
+            metadata.x_scenario.formula "revenue - spend"
+            metadata.x_scenario.unit "USD"
+    element M as object : Margin
+        with
+            metadata.x_scenario.kind calc
+            metadata.x_scenario.name margin
+            metadata.x_scenario.formula "profit / revenue"
+            metadata.x_scenario.note "A share of the revenue."
+    element S1 as container : Bigger discount
+        with
+            metadata.x_scenario.kind scenario
+            metadata.x_scenario.note "What if the discount doubled?"
+        element S1o as object
+            with
+                metadata.x_scenario.kind override
+                metadata.x_scenario.input "discount"
+                metadata.x_scenario.value 0.2
+        element S1b as object
+            with
+                metadata.x_scenario.kind observed
+                metadata.x_scenario.calc "profit"
+                metadata.x_scenario.value 400
+                metadata.x_scenario.tool "Spreadsheet"
+    element S2 as container : Lower cost
+        with
+            metadata.x_scenario.kind scenario
+        element S2o as object
+            with
+                metadata.x_scenario.kind override
+                metadata.x_scenario.input "cost"
+                metadata.x_scenario.value 10
+        element S2b as object
+            with
+                metadata.x_scenario.kind observed
+                metadata.x_scenario.calc "revenue"
+                metadata.x_scenario.value 1805.5
+                metadata.x_scenario.tool "Spreadsheet"
+    element B1 as object
+        with
+            metadata.x_scenario.kind observed
+            metadata.x_scenario.calc "margin"
+            metadata.x_scenario.value 0.33
+            metadata.x_scenario.tool "Spreadsheet"
+            metadata.x_scenario.note "Typed in by hand, rounded."
+    element W1 as object : Discount sweep
+        with
+            metadata.x_scenario.kind sweep
+            metadata.x_scenario.input "discount"
+            metadata.x_scenario.from 0.1
+            metadata.x_scenario.to 0.3
+            metadata.x_scenario.step 0.1
+            metadata.x_scenario.plot "margin"
+    element W2 as object : Price sweep
+        with
+            metadata.x_scenario.kind sweep
+            metadata.x_scenario.input "price"
+            metadata.x_scenario.from 12
+            metadata.x_scenario.to 20
+            metadata.x_scenario.points 5
+            metadata.x_scenario.plot "profit"

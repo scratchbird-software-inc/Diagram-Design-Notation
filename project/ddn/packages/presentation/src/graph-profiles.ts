@@ -79,6 +79,8 @@ import { graphLayout } from './graph-layouts.js';
 import { wrapCell } from './table.js';
 import { estimateText } from './text-estimate.js';
 import { graphCatalogue } from './graph-catalogue.js';
+import { computeScenarioCalc, scenarioCaption } from '../../profiles/src/scenario-calc.js';
+import { formatNumber } from '../../profiles/src/expression.js';
 import { nodeGlyph, coreCardText, metadata, arrowMarker, shadowPrimitive, line, label, box, oval, path, polygon, rounded, type Point } from './graph-glyphs.js';
 // Chen-style projection profiles (chen.*, chebotko.conceptual@1) share one renderer.
 const isChenFamily = (id: string): boolean => graphCatalogue[id]?.projection === 'chen';
@@ -6708,6 +6710,139 @@ function cohortRetention(entries: readonly ProjectedRecord[], all: readonly Loca
     return [...out, ...cellsOut];
 }
 /**
+ * scenario.calc@1 (catalogue C150): one scenario calculation. A caption strip (i inputs, c calculations, s scenarios) stands on top. Under it, the inputs table (one row for each input, one column for the base and one for
+ * each scenario, a value a scenario sets being bold and shaded), the results table (one row for each calculation with its formula, one cell for each column: the computed value to six significant digits or n/a, and an
+ * observed value with its tool and the difference), then for each sweep a heading, a table (one row for each point, one column for each calculation) and a small plot of one calculation, and under all of them the list of
+ * notes and the list of what is written but not drawn. The values, the points and the checks come from computeScenarioCalc (the rules are in SCENARIO-CALC-RULES.md); the picture computes nothing else. Every number is a
+ * fixed constant or the label estimate (graphLabelBounds), so each program can compute the same picture: the arithmetic is in rendering-scenario-calc.md. Notes stand to the right.
+ */
+function scenarioCalcView(entries: readonly ProjectedRecord[], all: readonly LocatedRecord[], frame: Bounds, viewProperties: DataRecord, view: LocatedRecord): ProjectedRecord[] {
+    const nodes = entries.filter(e => e.definition.record.category !== 'relation');
+    const objects = nodes.filter(n => n.definition.record.role === 'object'), scenariosIn = nodes.filter(n => n.definition.record.role === 'container'), notesIn = nodes.filter(n => n.definition.record.role === 'note');
+    const key = (e: ProjectedRecord) => refKey(e.definition.ref), members = (e: ProjectedRecord) => memberRecords(e, all).map(m => refKey(m.ref));
+    const result = computeScenarioCalc(scenariosIn.map(c => { const x = object(metadata(c.definition.record, 'x_scenario')); return { key: key(c), title: typeof c.definition.record.title === 'string' ? c.definition.record.title : '', kind: x.kind, note: x.note, members: members(c) }; }),
+        objects.map(n => { const x = object(metadata(n.definition.record, 'x_scenario')); return { key: key(n), title: typeof n.definition.record.title === 'string' ? n.definition.record.title : '', kind: x.kind, name: x.name, formula: x.formula, value: x.value, unit: x.unit, note: x.note, input: x.input, from: x.from, to: x.to, step: x.step, points: x.points, calc: x.calc, tool: x.tool, plot: x.plot, members: members(n) }; }));
+    const PAD = 12, CELL_PAD = 6, TEXT = 12, SMALL = 11, SMALL_LINE = 14, BLOCK_GAP = 16, HEAD = 15, MIN_COL = 64, MAX_TEXT = 248, ROW_MIN = 28, GAP = 24, HEAD_LIMIT = 640, PLOT_AW = 248, PLOT_AH = 156;
+    const ink = '#1e293b', line_ = '#94a3b8', pale = '#cbd5e1', white = '#ffffff', soft = '#f1f5f9', blue = '#2563eb';
+    // A value that a scenario sets takes one fill of the theme, so the ink of the theme stays readable on it: a light grey under a light theme, a deep blue under a dark one.
+    const mid = themeInfo(pathValue(viewProperties, 'style.theme'))?.dark === true ? '#16233a' : '#e2e8f0';
+    const lineH = (s: number) => s === 13 ? 17 : s === TEXT ? 15 : SMALL_LINE;
+    const wrap = (text: string, limit: number, size: number): string[] => {
+        const lines: string[] = []; let current = '';
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            if (current && graphLabelBounds(current + ' ' + word, 0, 0, size).width > limit) { lines.push(current); current = word; } else current = current ? current + ' ' + word : word;
+        }
+        if (current) lines.push(current);
+        return lines;
+    };
+    const widest = (text: string, size: number) => Math.max(0, ...text.split(/\s+/).filter(Boolean).map(w => Math.ceil(graphLabelBounds(w, 0, 0, size).width)));
+    const whole = (text: string, size: number) => Math.ceil(graphLabelBounds(text, 0, 0, size).width);
+    const r2 = (v: number) => Math.round(v * 100) / 100;
+    const out: ProjectedRecord[] = [];
+    const owner = objects[0] ?? scenariosIn[0] ?? nodes[0];
+    if (!owner) return out;
+    const left = frame.x + 32, top = frame.y + 64, unitOf = (name: string, unit: string) => name + (unit ? ` (${unit})` : '');
+    const caption = scenarioCaption(result.inputs.length, result.calcs.length, result.scenarios), captionW = whole(caption, 13) + 16;
+    const strip = { x: left, y: top, width: captionW, height: 28 };
+    out.push(mark(owner, view, 'scenario-summary', strip, [rounded(strip, '#f8fafc', line_, 6, 1), label(caption, strip.x + 8, strip.y + 19, 13, ink, { 'font-weight': 600 })], caption));
+    // A table of cells, each a list of lines (text, size, bold): one width for each column (the widest word, or the whole text up to 248, plus 12; at least 64), one height for each row (12 plus the lines wrapped, at least 28).
+    interface Ln { t: string; size: number; bold?: boolean }
+    interface Cell { lines: readonly Ln[]; fill?: string }
+    const table = (prefix: string, y: number, header: readonly Cell[], body: readonly Cell[][], centreFirst: boolean): { width: number; height: number; items: ProjectedRecord[] } => {
+        const widths = header.map((_, c) => Math.max(MIN_COL, 2 * CELL_PAD + Math.max(0, ...[header[c]!, ...body.map(r => r[c]!)].flatMap(cell => cell.lines.map(l => Math.max(widest(l.t, l.size), Math.min(whole(l.t, l.size), MAX_TEXT)))))));
+        const width = widths.reduce((a, b) => a + b, 0), items: ProjectedRecord[] = []; let cy = y;
+        [header, ...body].forEach((row, ri) => {
+            const wrapped = row.map((cell, c) => cell.lines.map(l => ({ l, parts: wrap(l.t, widths[c]! - 2 * CELL_PAD, l.size) })));
+            const height = Math.max(ROW_MIN, 2 * CELL_PAD + Math.max(...wrapped.map(w => w.reduce((a, x) => a + x.parts.length * lineH(x.l.size), 0)))), prims: Primitive[] = []; let cx = left;
+            row.forEach((cell, c) => {
+                const w = widths[c]!, middle = c > 0 || centreFirst;
+                prims.push(rounded({ x: cx, y: cy, width: w, height }, cell.fill ?? (ri === 0 ? soft : c === 0 && !centreFirst ? '#f8fafc' : white), pale, 4, 1));
+                let ty = cy + CELL_PAD;
+                for (const { l, parts } of wrapped[c]!) for (const part of parts) { prims.push(label(part, middle ? cx + w / 2 : cx + CELL_PAD, ty + l.size, l.size, ink, { 'font-weight': l.bold ? 700 : 400, ...(middle ? { 'text-anchor': 'middle' } : {}) })); ty += lineH(l.size); }
+                cx += w;
+            });
+            items.push(mark(owner, view, ri === 0 ? `${prefix}-head` : `${prefix}-row-${ri - 1}`, { x: left, y: cy, width, height }, prims, row.map(cell => cell.lines.map(l => l.t).join(' ')).join(' | ')));
+            cy += height;
+        });
+        return { width, height: cy - y, items };
+    };
+    const head = (t: string, bold = true): Cell => ({ lines: [{ t, size: TEXT, bold }] });
+    const columnHeads = result.columns.map(c => head(c.title));
+    let y = top + 28, wide = Math.max(captionW, 360);
+    // The inputs table.
+    if (result.inputs.length) {
+        y += BLOCK_GAP;
+        out.push(mark(owner, view, 'scenario-inputs-heading', { x: left, y, width: whole('Inputs', HEAD), height: HEAD + 6 }, [label('Inputs', left, y + HEAD, HEAD, ink, { 'font-weight': 700 })], 'Inputs'));
+        y += HEAD + 6;
+        const t = table('scenario-inputs', y, [head('Input'), ...columnHeads], result.inputs.map((i, k) => [{ lines: [{ t: unitOf(i.name, i.unit), size: TEXT, bold: true }, ...(i.label ? [{ t: i.label, size: SMALL }] : [])] }, ...result.columns.map(c => ({ lines: [{ t: c.used[k]!, size: TEXT, bold: c.set[k]! }], ...(c.set[k] ? { fill: mid } : {}) }))]), false);
+        out.push(...t.items); y += t.height; wide = Math.max(wide, t.width);
+        if (result.columns.some(c => c.set.some(Boolean))) {
+            y += 4; const text = 'A value in bold and shaded is set by the scenario; the others are the base values.';
+            out.push(mark(owner, view, 'scenario-inputs-legend', { x: left, y, width: whole(text, SMALL), height: SMALL_LINE }, [label(text, left, y + SMALL, SMALL, ink, { opacity: .8 })], text)); y += SMALL_LINE;
+        }
+    }
+    // The results table.
+    if (result.calcs.length) {
+        y += BLOCK_GAP;
+        out.push(mark(owner, view, 'scenario-results-heading', { x: left, y, width: whole('Results', HEAD), height: HEAD + 6 }, [label('Results', left, y + HEAD, HEAD, ink, { 'font-weight': 700 })], 'Results'));
+        y += HEAD + 6;
+        const t = table('scenario-results', y, [head('Calculation'), ...columnHeads], result.calcs.map((c, k) => [{ lines: [{ t: unitOf(c.name, c.unit), size: TEXT, bold: true }, ...(c.label ? [{ t: c.label, size: SMALL }] : []), ...(c.formula ? [{ t: '= ' + c.formula, size: SMALL }] : [])] },
+            ...result.columns.map(col => { const o = col.observed[k]; return { lines: [{ t: col.cells[k]!, size: TEXT, bold: true }, ...(o ? [{ t: `observed ${o.written} (${o.tool})`, size: SMALL }, { t: `difference ${o.difference}`, size: SMALL }] : [])] }; })]), false);
+        out.push(...t.items); y += t.height; wide = Math.max(wide, t.width);
+    }
+    // The sweeps: a heading, the table of the points and, to its right, the small plot of one calculation.
+    result.sweeps.forEach((s, si) => {
+        y += BLOCK_GAP;
+        const headLines = wrap(s.heading, HEAD_LIMIT, TEXT), headH = 15 * headLines.length + 6;
+        out.push(mark(owner, view, `scenario-sweep-${si}-heading`, { x: left, y, width: Math.max(...headLines.map(l => whole(l, TEXT))), height: headH }, headLines.map((l, k) => label(l, left, y + TEXT + 15 * k, TEXT, ink, { 'font-weight': 700 })), s.heading));
+        y += headH;
+        const t = table(`scenario-sweep-${si}`, y, [head(s.xName), ...s.columns.map(c => head(c))], s.rows.map(r => r.map(v => ({ lines: [{ t: v, size: TEXT }] }))), true);
+        out.push(...t.items);
+        // The plot: the title (the calculation), the axes, the two labels of each axis, the name of the input under the x axis, a line through the points that were computed (a gap where one was not) and a dot on each point (when 40 or fewer, and always on a point alone).
+        const ys = s.plotY.filter((v): v is number => v !== undefined), yMin = ys.length ? Math.min(...ys) : 0, yMax = ys.length ? Math.max(...ys) : 0;
+        const yLabels = !ys.length ? [] : yMax === yMin ? [formatNumber(yMax)] : [formatNumber(yMax), formatNumber(yMin)];
+        const ml = Math.max(48, 12 + Math.max(0, ...yLabels.map(l => whole(l, SMALL)))), pw = ml + PLOT_AW + 16, px = left + t.width + GAP;
+        const titleLines = wrap(s.plotName || 'Nothing to plot', pw - 16, TEXT), ht = 12 + 15 * titleLines.length, xLines = wrap(s.xName, pw - 12, SMALL), ph = ht + PLOT_AH + 22 + 14 * xLines.length;
+        const ax = px + ml, ay = y + ht, X = (v: number) => ax + (v - s.plotX[0]!) / (s.plotX[s.plotX.length - 1]! - s.plotX[0]!) * PLOT_AW, Y = (v: number) => yMax === yMin ? ay + PLOT_AH / 2 : ay + PLOT_AH - (v - yMin) / (yMax - yMin) * PLOT_AH;
+        const pp: Primitive[] = [rounded({ x: px, y, width: pw, height: ph }, white, pale, 4, 1), ...titleLines.map((l, k) => label(l, px + 8, y + 6 + TEXT + 15 * k, TEXT, ink, { 'font-weight': 700 })), path(`M${ax},${ay}V${ay + PLOT_AH}H${ax + PLOT_AW}`, 'none', ink, 1)];
+        if (yLabels.length === 1) pp.push(label(yLabels[0]!, ax - 6, ay + PLOT_AH / 2 + 4, SMALL, ink, { 'text-anchor': 'end' }));
+        else if (yLabels.length === 2) pp.push(label(yLabels[0]!, ax - 6, ay + 4, SMALL, ink, { 'text-anchor': 'end' }), label(yLabels[1]!, ax - 6, ay + PLOT_AH + 4, SMALL, ink, { 'text-anchor': 'end' }));
+        pp.push(label(s.xs[0]!, ax, ay + PLOT_AH + 14, SMALL, ink), label(s.xs[s.xs.length - 1]!, ax + PLOT_AW, ay + PLOT_AH + 14, SMALL, ink, { 'text-anchor': 'end' }));
+        xLines.forEach((l, k) => pp.push(label(l, px + pw / 2, ay + PLOT_AH + 30 + 14 * k, SMALL, ink, { 'text-anchor': 'middle' })));
+        if (!ys.length) pp.push(label('no value to plot', ax + PLOT_AW / 2, ay + PLOT_AH / 2 + 4, SMALL, ink, { 'text-anchor': 'middle', opacity: .8 }));
+        const runs: number[][] = []; s.plotY.forEach((v, k) => { if (v === undefined) return; if (k > 0 && s.plotY[k - 1] !== undefined) runs[runs.length - 1]!.push(k); else runs.push([k]); });
+        for (const run of runs) {
+            if (run.length > 1) pp.push(path('M' + run.map(k => `${r2(X(s.plotX[k]!))},${r2(Y(s.plotY[k]!))}`).join('L'), 'none', blue, 1.5));
+            if (run.length === 1 || s.plotX.length <= 40) for (const k of run) pp.push(oval({ x: r2(X(s.plotX[k]!) - 2.5), y: r2(Y(s.plotY[k]!) - 2.5), width: 5, height: 5 }, blue, blue, 1));
+        }
+        out.push(mark(owner, view, `scenario-sweep-${si}-plot`, { x: px, y, width: pw, height: ph }, pp, `Plot of ${s.plotName || 'nothing'} against ${s.xName}: ` + s.plotX.map((v, k) => `${s.xs[k]} ${s.plotY[k] === undefined ? 'not computed' : formatNumber(s.plotY[k]!)}`).join(', ')));
+        wide = Math.max(wide, t.width + GAP + pw, Math.max(...headLines.map(l => whole(l, TEXT)))); y += Math.max(t.height, ph);
+    });
+    const bandText = wide - 2 * PAD;
+    // A section heading with its lines (notes, and what is written but not drawn).
+    const section = (title: string, id: string, lines: string[]) => {
+        if (!lines.length) return;
+        y += BLOCK_GAP;
+        const wrapped = lines.map(l => wrap(l, bandText, SMALL)), h = HEAD + 6 + wrapped.reduce((a, w) => a + SMALL_LINE * w.length + 2, 0), p: Primitive[] = [label(title, left, y + HEAD, HEAD, ink, { 'font-weight': 700 })];
+        let ly = y + HEAD + 6;
+        wrapped.forEach(w => { w.forEach((l, k) => p.push(label(l, left + PAD, ly + SMALL + SMALL_LINE * k, SMALL, ink))); ly += SMALL_LINE * w.length + 2; });
+        out.push(mark(owner, view, id, { x: left, y, width: wide, height: h }, p, title + ': ' + lines.join(' ')));
+        y += h;
+    };
+    section('Notes', 'scenario-notes', [...result.notes]);
+    section('Not drawn', 'scenario-undrawn', [...result.notDrawn]);
+    let noteY = top;
+    for (const nt of notesIn) {
+        const b = { x: left + wide + 24, y: noteY, width: 220, height: nt.item.bounds.height || 80 };
+        noteY += b.height + 20;
+        const dx = b.x - nt.item.bounds.x, dy = b.y - nt.item.bounds.y;
+        const moved = (q: Primitive): Primitive => q.kind === 'text' ? { ...q, runs: q.runs.map(r => ({ ...r, x: r.x + dx, y: r.y + dy })) } : q.kind === 'rect' || q.kind === 'ellipse' ? { ...q, bounds: { ...q.bounds, x: q.bounds.x + dx, y: q.bounds.y + dy } } : q;
+        out.push(changed(nt, b, nt.item.primitives.length ? nt.item.primitives.map(moved) : [box(b, '#fff7d6', '#d4b84a', 1)], titleOf(nt.definition.record)));
+    }
+    return out;
+}
+
+/**
  * attribution.record@1 (catalogue C160): one multi-touch attribution record. A caption strip (j journeys, t touches, m models) stands on top; under it one row for each journey in the order written (a label cell with the
  * title and the value of the conversion, and the touches as a left-to-right chain of chips, each with the channel and, when written, the day, joined by arrows; the first written is the first touch); under the journeys the
  * channel credit table: a heading row (the channel cell and, for each model listed in the order listed, the model word with its rule in plain words under it), one row for each channel in the order of first appearance (each cell
@@ -9635,6 +9770,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(kanoModel(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'cohort.retention@1')
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'scenario.calc@1')
+        return { entries: resolvedText(scenarioCalcView(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'attribution.record@1')
         return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'olap.cube@1')

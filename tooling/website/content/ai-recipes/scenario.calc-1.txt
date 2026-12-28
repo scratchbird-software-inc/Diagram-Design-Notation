@@ -1,0 +1,40 @@
+TITLE: Scenario calculations
+USE FOR: What does each result become when I change an input, in named scenarios and over a range of values?
+EXAMPLE:
+version ddn-next-1
+
+view Shop as scenario.calc@1
+    element P as object : Price
+        with
+            metadata.x_scenario.kind input
+            metadata.x_scenario.name price
+            metadata.x_scenario.value 20
+    element U as object : Units
+        with
+            metadata.x_scenario.kind input
+            metadata.x_scenario.name units
+            metadata.x_scenario.value 100
+    element R as object : Revenue
+        with
+            metadata.x_scenario.kind calc
+            metadata.x_scenario.name revenue
+            metadata.x_scenario.formula "price * units"
+    element S1 as container : More sales
+        with
+            metadata.x_scenario.kind scenario
+        element S1o as object
+            with
+                metadata.x_scenario.kind override
+                metadata.x_scenario.input "units"
+                metadata.x_scenario.value 150
+    element W as object : Price sweep
+        with
+            metadata.x_scenario.kind sweep
+            metadata.x_scenario.input "price"
+            metadata.x_scenario.from 10
+            metadata.x_scenario.to 30
+            metadata.x_scenario.step 10
+NOTES:
+- Inputs and calcs are objects: `name` (letters, digits, _) and `value` (a number) or `formula` (+ - * / ^, brackets, min max abs sqrt exp ln floor ceil round pow). A scenario is a container holding `override` objects (`input`, `value`).
+- A sweep needs `input`, `from`, `to` and one of `step` or `points`, at most 200 points. `plot` picks the calc to draw. `observed` objects (`calc`, `value`, `tool`) show another tool's number and the difference.
+- Leave out: optimisers, Monte Carlo, other calculators.
