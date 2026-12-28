@@ -1,0 +1,13 @@
+DDN DIAGRAM TYPES FOR: Operations and supply
+Supply chains, production, stock and returns.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+* circular.returns@1 - Returns and circular flows: Shows returned products by reason and disposition, with quantities and shares kept separate for each unit.
+* procurement.flow@1 - Procurement flow: Shows a buying flow from need to supplier, with weighted scores for each alternative.
+* production.flow@1 - Production and fulfilment flow: Shows steps, constraints, work records and handoffs, with counts of work by status.
+* scor.map@1 - Supply chain map: Shows the supply chain from planning to returns on one page, with owners and measures.
+* spag.diagram@1 - Spaghetti diagram: Shows the routes walked over a floor plan and how long each route is.
+* stock.flow@1 - Stock and flow with a simulation: Shows stocks that fill and drain through flows, with the numbers a fixed-step simulation gives.
+* sup.record@1 - Supplier collaboration: Shows what a buyer and a supplier promised, raised and handed over, and who confirmed.
+  vsm.basic@1 - Value stream: Shows each step from order to delivery, to find waste and delay.
