@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+            item
+                id "conf::s1f3"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "geometry"
+                cardinality "required"
+                name "Box"
+
+element "conf::s1f3" as "object"
+    with
+        id "conf::s1f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                cardinality "required"
+                name "Tag"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "A facet type that is not one of the six (geometry) is an error: the facet is not placed and is written under the table; a missing type is a warning while drafting and an error in a review"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::s1f3"
+        projection
+            options
+        background
+            color "#ffffff"

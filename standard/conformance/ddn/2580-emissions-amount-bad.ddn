@@ -1,0 +1,180 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Gas"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.184
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Oven"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount "lots"
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Boiler"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount -5
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Heater"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 1.2345
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Cooker"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount "2,5"
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Fryer"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 100
+                unit "kWh"
+                evidence "Invoices"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u2" as "assoc"
+    with
+        id "conf::u2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u3" as "assoc"
+    with
+        id "conf::u3"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u4" as "assoc"
+    with
+        id "conf::u4"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u5" as "assoc"
+    with
+        id "conf::u5"
+        endpoints
+            item
+                definition
+                    id "conf::a5"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "An amount that is not a number, is negative, has more than three decimals or has a comma is an error: the cell says not read and the activity is not computed"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::u2"
+                item
+                    id "conf::u3"
+                item
+                    id "conf::u4"
+                item
+                    id "conf::u5"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"

@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Register"
+                at "2026-03-02T09:00"
+        members
+            item
+                id "conf::b"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Check"
+                at "2026-03-02T10:00"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "An object written inside an object is an error: both are read as written"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

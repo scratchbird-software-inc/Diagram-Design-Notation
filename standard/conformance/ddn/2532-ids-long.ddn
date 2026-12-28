@@ -1,0 +1,74 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Every load bearing wall on every storey of the north building must be classified with the project code"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "REQ-WALLS-NORTH-0001"
+                description "This specification applies to all load bearing walls in the north building and asks for the classification code and the fire rating to be written before the model is issued"
+                note "Reviewed with the structural engineer on the third of March and again before the issue to the contractor"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        title "The load bearing walls of the north building"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALLSTANDARDCASEWITHALONGNAME"
+                predefined_type "SOLIDWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "required"
+                value "Extraordinarilylongclassificationcodewithoutanyspaces"
+                system "The national classification system for building elements"
+                note "The code is looked up in the table of the cost plan that the quantity surveyor keeps"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Central model as issued to the contractor on the third of March"
+        metadata
+            x_ids
+                kind "result"
+                spec "Every load bearing wall on every storey of the north building must be classified with the project code"
+                checker "The design team own checking script run on the central model every night"
+                checked 1234
+                failed 56
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the columns: title, description, identifier, facet title, parameters, result title, checker and notes; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::r1"
+        projection
+            options
+        background
+            color "#ffffff"

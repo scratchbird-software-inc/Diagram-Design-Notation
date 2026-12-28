@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "A specification with no IFC version is a warning while drafting and an error in a review: the header says so"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+        projection
+            options
+        background
+            color "#ffffff"

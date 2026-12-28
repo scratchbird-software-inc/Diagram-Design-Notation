@@ -1,0 +1,132 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "A"
+                at "2026-03-01T00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "B"
+                at "2026-03-01T00:20"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C2"
+                activity "A"
+                at "2026-03-01T01:00"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C2"
+                activity "C"
+                at "2026-03-01T01:20"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C3"
+                activity "A"
+                at "2026-03-01T02:00"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C3"
+                activity "B"
+                at "2026-03-01T02:20"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C4"
+                activity "A"
+                at "2026-03-01T03:00"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C4"
+                activity "D"
+                at "2026-03-01T03:20"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C5"
+                activity "A"
+                at "2026-03-01T04:00"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C5"
+                activity "B"
+                at "2026-03-01T04:20"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "Variants are listed by the number of cases, most first; variants with the same number stand in the order of their first case written: V2 and V3 have one case each and V2 was written first"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,91 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        metadata
+            x_ids
+                kind "result"
+                spec "Slabs are classified"
+                checker "Solibri"
+                checked 10
+                failed 1
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        metadata
+            x_ids
+                kind "result"
+                checker "Solibri"
+                checked 10
+                failed 1
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 10
+                failed 1
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "A result for a specification that is not drawn (a name nobody wrote) and a result with no spec are errors in a review: neither is a row and both are written under the table"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+        background
+            color "#ffffff"

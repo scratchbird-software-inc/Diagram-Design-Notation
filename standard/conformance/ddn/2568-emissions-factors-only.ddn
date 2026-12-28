@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Gas"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.184
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Diesel"
+        metadata
+            x_emissions
+                kind "factor"
+                value 2.68
+                per "litre"
+                source "Supplier statement"
+                year 2025
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "Factors and no activity: the caption says 0 activities, the table of the activities is not drawn and the totals are all zero"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"

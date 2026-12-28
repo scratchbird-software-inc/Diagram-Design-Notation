@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "First contact"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Register"
+                at "2026-03-02T09:00"
+                note "By phone"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Check"
+                at "2026-03-02T10:00"
+                note "Two documents were missing"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Signed off"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Approve"
+                at "2026-03-02T11:00"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "Notes: the title and the note of an event are listed under the tables as case, activity, finish time, a colon, the title, a hyphen and the note"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+        projection
+            options
+        background
+            color "#ffffff"

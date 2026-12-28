@@ -1,0 +1,117 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "First"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "Steel beam B-17"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "Slab S-2"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "0Rx1BqAnL5DvGJm_c8hU$e"
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "Second"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t2c0"
+
+element "conf::t2c0" as "object"
+    with
+        id "conf::t2c0"
+        title "Steel beam B-17"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::t3" as "container"
+    with
+        id "conf::t3"
+        title "Third"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t3c0"
+            item
+                id "conf::t3c1"
+
+element "conf::t3c0" as "object"
+    with
+        id "conf::t3c0"
+        title "The same beam"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::t3c1" as "object"
+    with
+        id "conf::t3c1"
+        title "Steel beam B-17"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "3pTz9kSd2WfQ7aYbN1Vi$_"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "One component named by three topics: the GUID 2O2Fr$t4X7Zf8NOew3FLOH has In topics 3 in each of its rows; the other component has In topics 1; the same name with another GUID is another component"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t2c0"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t3c0"
+                item
+                    id "conf::t3c1"
+        background
+            color "#ffffff"

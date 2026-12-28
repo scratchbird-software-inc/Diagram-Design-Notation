@@ -1,0 +1,1260 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Electricity"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.233
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Activity 1"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 100
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Activity 2"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 101
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Activity 3"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 102
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Activity 4"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 103
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Activity 5"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 104
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Activity 6"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 105
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a7" as "object"
+    with
+        id "conf::a7"
+        title "Activity 7"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 106
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a8" as "object"
+    with
+        id "conf::a8"
+        title "Activity 8"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 107
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a9" as "object"
+    with
+        id "conf::a9"
+        title "Activity 9"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 108
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a10" as "object"
+    with
+        id "conf::a10"
+        title "Activity 10"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 109
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a11" as "object"
+    with
+        id "conf::a11"
+        title "Activity 11"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 110
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a12" as "object"
+    with
+        id "conf::a12"
+        title "Activity 12"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 111
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a13" as "object"
+    with
+        id "conf::a13"
+        title "Activity 13"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 112
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a14" as "object"
+    with
+        id "conf::a14"
+        title "Activity 14"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 113
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a15" as "object"
+    with
+        id "conf::a15"
+        title "Activity 15"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 114
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a16" as "object"
+    with
+        id "conf::a16"
+        title "Activity 16"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 115
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a17" as "object"
+    with
+        id "conf::a17"
+        title "Activity 17"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 116
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a18" as "object"
+    with
+        id "conf::a18"
+        title "Activity 18"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 117
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a19" as "object"
+    with
+        id "conf::a19"
+        title "Activity 19"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 118
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a20" as "object"
+    with
+        id "conf::a20"
+        title "Activity 20"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 119
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a21" as "object"
+    with
+        id "conf::a21"
+        title "Activity 21"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 120
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a22" as "object"
+    with
+        id "conf::a22"
+        title "Activity 22"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 121
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a23" as "object"
+    with
+        id "conf::a23"
+        title "Activity 23"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 122
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a24" as "object"
+    with
+        id "conf::a24"
+        title "Activity 24"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 123
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a25" as "object"
+    with
+        id "conf::a25"
+        title "Activity 25"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 124
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a26" as "object"
+    with
+        id "conf::a26"
+        title "Activity 26"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 125
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a27" as "object"
+    with
+        id "conf::a27"
+        title "Activity 27"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 126
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a28" as "object"
+    with
+        id "conf::a28"
+        title "Activity 28"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 127
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a29" as "object"
+    with
+        id "conf::a29"
+        title "Activity 29"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 128
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a30" as "object"
+    with
+        id "conf::a30"
+        title "Activity 30"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 129
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a31" as "object"
+    with
+        id "conf::a31"
+        title "Activity 31"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 130
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a32" as "object"
+    with
+        id "conf::a32"
+        title "Activity 32"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 131
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a33" as "object"
+    with
+        id "conf::a33"
+        title "Activity 33"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 132
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a34" as "object"
+    with
+        id "conf::a34"
+        title "Activity 34"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 133
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a35" as "object"
+    with
+        id "conf::a35"
+        title "Activity 35"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 134
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a36" as "object"
+    with
+        id "conf::a36"
+        title "Activity 36"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 135
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a37" as "object"
+    with
+        id "conf::a37"
+        title "Activity 37"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 136
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a38" as "object"
+    with
+        id "conf::a38"
+        title "Activity 38"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 137
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a39" as "object"
+    with
+        id "conf::a39"
+        title "Activity 39"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 138
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a40" as "object"
+    with
+        id "conf::a40"
+        title "Activity 40"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 139
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a41" as "object"
+    with
+        id "conf::a41"
+        title "Activity 41"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 140
+                unit "kWh"
+                evidence "Invoices"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u2" as "assoc"
+    with
+        id "conf::u2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u3" as "assoc"
+    with
+        id "conf::u3"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u4" as "assoc"
+    with
+        id "conf::u4"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u5" as "assoc"
+    with
+        id "conf::u5"
+        endpoints
+            item
+                definition
+                    id "conf::a5"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u6" as "assoc"
+    with
+        id "conf::u6"
+        endpoints
+            item
+                definition
+                    id "conf::a6"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u7" as "assoc"
+    with
+        id "conf::u7"
+        endpoints
+            item
+                definition
+                    id "conf::a7"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u8" as "assoc"
+    with
+        id "conf::u8"
+        endpoints
+            item
+                definition
+                    id "conf::a8"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u9" as "assoc"
+    with
+        id "conf::u9"
+        endpoints
+            item
+                definition
+                    id "conf::a9"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u10" as "assoc"
+    with
+        id "conf::u10"
+        endpoints
+            item
+                definition
+                    id "conf::a10"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u11" as "assoc"
+    with
+        id "conf::u11"
+        endpoints
+            item
+                definition
+                    id "conf::a11"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u12" as "assoc"
+    with
+        id "conf::u12"
+        endpoints
+            item
+                definition
+                    id "conf::a12"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u13" as "assoc"
+    with
+        id "conf::u13"
+        endpoints
+            item
+                definition
+                    id "conf::a13"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u14" as "assoc"
+    with
+        id "conf::u14"
+        endpoints
+            item
+                definition
+                    id "conf::a14"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u15" as "assoc"
+    with
+        id "conf::u15"
+        endpoints
+            item
+                definition
+                    id "conf::a15"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u16" as "assoc"
+    with
+        id "conf::u16"
+        endpoints
+            item
+                definition
+                    id "conf::a16"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u17" as "assoc"
+    with
+        id "conf::u17"
+        endpoints
+            item
+                definition
+                    id "conf::a17"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u18" as "assoc"
+    with
+        id "conf::u18"
+        endpoints
+            item
+                definition
+                    id "conf::a18"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u19" as "assoc"
+    with
+        id "conf::u19"
+        endpoints
+            item
+                definition
+                    id "conf::a19"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u20" as "assoc"
+    with
+        id "conf::u20"
+        endpoints
+            item
+                definition
+                    id "conf::a20"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u21" as "assoc"
+    with
+        id "conf::u21"
+        endpoints
+            item
+                definition
+                    id "conf::a21"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u22" as "assoc"
+    with
+        id "conf::u22"
+        endpoints
+            item
+                definition
+                    id "conf::a22"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u23" as "assoc"
+    with
+        id "conf::u23"
+        endpoints
+            item
+                definition
+                    id "conf::a23"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u24" as "assoc"
+    with
+        id "conf::u24"
+        endpoints
+            item
+                definition
+                    id "conf::a24"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u25" as "assoc"
+    with
+        id "conf::u25"
+        endpoints
+            item
+                definition
+                    id "conf::a25"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u26" as "assoc"
+    with
+        id "conf::u26"
+        endpoints
+            item
+                definition
+                    id "conf::a26"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u27" as "assoc"
+    with
+        id "conf::u27"
+        endpoints
+            item
+                definition
+                    id "conf::a27"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u28" as "assoc"
+    with
+        id "conf::u28"
+        endpoints
+            item
+                definition
+                    id "conf::a28"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u29" as "assoc"
+    with
+        id "conf::u29"
+        endpoints
+            item
+                definition
+                    id "conf::a29"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u30" as "assoc"
+    with
+        id "conf::u30"
+        endpoints
+            item
+                definition
+                    id "conf::a30"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u31" as "assoc"
+    with
+        id "conf::u31"
+        endpoints
+            item
+                definition
+                    id "conf::a31"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u32" as "assoc"
+    with
+        id "conf::u32"
+        endpoints
+            item
+                definition
+                    id "conf::a32"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u33" as "assoc"
+    with
+        id "conf::u33"
+        endpoints
+            item
+                definition
+                    id "conf::a33"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u34" as "assoc"
+    with
+        id "conf::u34"
+        endpoints
+            item
+                definition
+                    id "conf::a34"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u35" as "assoc"
+    with
+        id "conf::u35"
+        endpoints
+            item
+                definition
+                    id "conf::a35"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u36" as "assoc"
+    with
+        id "conf::u36"
+        endpoints
+            item
+                definition
+                    id "conf::a36"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u37" as "assoc"
+    with
+        id "conf::u37"
+        endpoints
+            item
+                definition
+                    id "conf::a37"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u38" as "assoc"
+    with
+        id "conf::u38"
+        endpoints
+            item
+                definition
+                    id "conf::a38"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u39" as "assoc"
+    with
+        id "conf::u39"
+        endpoints
+            item
+                definition
+                    id "conf::a39"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u40" as "assoc"
+    with
+        id "conf::u40"
+        endpoints
+            item
+                definition
+                    id "conf::a40"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u41" as "assoc"
+    with
+        id "conf::u41"
+        endpoints
+            item
+                definition
+                    id "conf::a41"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "More than 40 activities is an error: the 41st and its link are not counted and are listed under Not counted, and the 41st is in no total; the others are drawn"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::a7"
+                item
+                    id "conf::a8"
+                item
+                    id "conf::a9"
+                item
+                    id "conf::a10"
+                item
+                    id "conf::a11"
+                item
+                    id "conf::a12"
+                item
+                    id "conf::a13"
+                item
+                    id "conf::a14"
+                item
+                    id "conf::a15"
+                item
+                    id "conf::a16"
+                item
+                    id "conf::a17"
+                item
+                    id "conf::a18"
+                item
+                    id "conf::a19"
+                item
+                    id "conf::a20"
+                item
+                    id "conf::a21"
+                item
+                    id "conf::a22"
+                item
+                    id "conf::a23"
+                item
+                    id "conf::a24"
+                item
+                    id "conf::a25"
+                item
+                    id "conf::a26"
+                item
+                    id "conf::a27"
+                item
+                    id "conf::a28"
+                item
+                    id "conf::a29"
+                item
+                    id "conf::a30"
+                item
+                    id "conf::a31"
+                item
+                    id "conf::a32"
+                item
+                    id "conf::a33"
+                item
+                    id "conf::a34"
+                item
+                    id "conf::a35"
+                item
+                    id "conf::a36"
+                item
+                    id "conf::a37"
+                item
+                    id "conf::a38"
+                item
+                    id "conf::a39"
+                item
+                    id "conf::a40"
+                item
+                    id "conf::a41"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::u2"
+                item
+                    id "conf::u3"
+                item
+                    id "conf::u4"
+                item
+                    id "conf::u5"
+                item
+                    id "conf::u6"
+                item
+                    id "conf::u7"
+                item
+                    id "conf::u8"
+                item
+                    id "conf::u9"
+                item
+                    id "conf::u10"
+                item
+                    id "conf::u11"
+                item
+                    id "conf::u12"
+                item
+                    id "conf::u13"
+                item
+                    id "conf::u14"
+                item
+                    id "conf::u15"
+                item
+                    id "conf::u16"
+                item
+                    id "conf::u17"
+                item
+                    id "conf::u18"
+                item
+                    id "conf::u19"
+                item
+                    id "conf::u20"
+                item
+                    id "conf::u21"
+                item
+                    id "conf::u22"
+                item
+                    id "conf::u23"
+                item
+                    id "conf::u24"
+                item
+                    id "conf::u25"
+                item
+                    id "conf::u26"
+                item
+                    id "conf::u27"
+                item
+                    id "conf::u28"
+                item
+                    id "conf::u29"
+                item
+                    id "conf::u30"
+                item
+                    id "conf::u31"
+                item
+                    id "conf::u32"
+                item
+                    id "conf::u33"
+                item
+                    id "conf::u34"
+                item
+                    id "conf::u35"
+                item
+                    id "conf::u36"
+                item
+                    id "conf::u37"
+                item
+                    id "conf::u38"
+                item
+                    id "conf::u39"
+                item
+                    id "conf::u40"
+                item
+                    id "conf::u41"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"

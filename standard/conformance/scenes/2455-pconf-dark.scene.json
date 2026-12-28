@@ -1,0 +1,2561 @@
+{
+ "case": "2455-pconf-dark",
+ "title": "Process conformance under the night theme: the result cells keep their deep fills and the text is repaired against them",
+ "rules": [
+  "rendering-process-conformance"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1308.971,
+    "height": 909
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1308.971,
+      "height": 909
+     },
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / process.conformance@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Process conformance under the night theme: the result cells keep their deep fills and the text is repaired against them",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,879H1288.971",
+     "paint": {
+      "fill": "none",
+      "stroke": "#000000",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "process.conformance@1",
+       "x": 20,
+       "y": 897,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 1090,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Process: Process conformance under the night theme: the result cells keep their deep fills and the text is repaired",
+       "x": 32,
+       "y": 80,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "against them",
+       "x": 32,
+       "y": 101,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 16,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 114,
+    "width": 677,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,114H703Q709,114 709,120V136Q709,142 703,142H38Q32,142 32,136V120Q32,114 38,114Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "6 states, 9 steps, 20 events in 6 cases: conforms 3, first invalid event 2, incomplete 1",
+       "x": 40,
+       "y": 133,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 148,
+    "width": 1090,
+    "height": 14
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The model and the events are the author's. Each case is replayed from the initial state, one event after the other; nothing is aligned, repaired or scored.",
+       "x": 32,
+       "y": 159,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 178,
+    "width": 51,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Model",
+       "x": 32,
+       "y": 191,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 310,
+    "width": 96,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M40,310H120Q128,310 128,318V342Q128,350 120,350H40Q32,350 32,342V318Q32,310 40,310Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Received",
+       "x": 80,
+       "y": 334,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 250,
+    "y": 266,
+    "width": 96,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M258,266H338Q346,266 346,274V298Q346,306 338,306H258Q250,306 250,298V274Q250,266 258,266Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Paid",
+       "x": 298,
+       "y": 290,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 468,
+    "y": 310,
+    "width": 96,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M476,310H556Q564,310 564,318V342Q564,350 556,350H476Q468,350 468,342V318Q468,310 476,310Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Packed",
+       "x": 516,
+       "y": 334,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 686,
+    "y": 310,
+    "width": 96,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M694,310H774Q782,310 782,318V342Q782,350 774,350H694Q686,350 686,342V318Q686,310 694,310Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Shipped",
+       "x": 734,
+       "y": 334,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 904,
+    "y": 310,
+    "width": 96,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M912,310H992Q1000,310 1000,318V342Q1000,350 992,350H912Q904,350 904,342V318Q904,310 912,310Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M913,313H991Q997,313 997,319V341Q997,347 991,347H913Q907,347 907,341V319Q907,313 913,313Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Delivered",
+       "x": 952,
+       "y": 334,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 250,
+    "y": 354,
+    "width": 96,
+    "height": 40
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M258,354H338Q346,354 346,362V386Q346,394 338,394H258Q250,394 250,386V362Q250,354 258,354Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M259,357H337Q343,357 343,363V385Q343,391 337,391H259Q253,391 253,385V363Q253,357 259,357Z",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cancelled",
+       "x": 298,
+       "y": 378,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 68,
+    "y": 296,
+    "width": 24,
+    "height": 14
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M68,310V296H92V320",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M92,310L88,300L96,300Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 128,
+    "y": 286,
+    "width": 122,
+    "height": 44
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M128,330L240.593,289.393",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M250,286L241.95,293.155L239.236,285.63Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 128,
+    "y": 330,
+    "width": 122,
+    "height": 44
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M128,330L240.593,370.607",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M250,374L239.236,374.37L241.95,366.845Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 346,
+    "y": 286,
+    "width": 122,
+    "height": 44
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M346,286L458.593,326.607",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M468,330L457.236,330.37L459.95,322.845Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 346,
+    "y": 296,
+    "width": 12,
+    "height": 88
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M346,296H358V384H356",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M346,384L356,380L356,388Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 564,
+    "y": 330,
+    "width": 122,
+    "height": 0
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M564,330L676,330",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M686,330L676,334L676,326Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 782,
+    "y": 330,
+    "width": 122,
+    "height": 0
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M782,330L894,330",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M904,330L894,334L894,326Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 564,
+    "y": 218,
+    "width": 122,
+    "height": 122
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M686,340H576V218H584V340H574",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M564,340L574,336L574,344Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 27,
+    "y": 277,
+    "width": 106,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M31,277H129Q133,277 133,281V289Q133,293 129,293H31Q27,293 27,289V281Q27,277 31,277Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Change address",
+       "x": 80,
+       "y": 289,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 174,
+    "y": 300,
+    "width": 30,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M178,300H200Q204,300 204,304V312Q204,316 200,316H178Q174,316 174,312V304Q174,300 178,300Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Pay",
+       "x": 189,
+       "y": 312,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 140,
+    "y": 344,
+    "width": 98,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M144,344H234Q238,344 238,348V356Q238,360 234,360H144Q140,360 140,356V348Q140,344 144,344Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cancel, Expire",
+       "x": 189,
+       "y": 356,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 388.5,
+    "y": 300,
+    "width": 37,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M392.5,300H421.5Q425.5,300 425.5,304V312Q425.5,316 421.5,316H392.5Q388.5,316 388.5,312V304Q388.5,300 392.5,300Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Pack",
+       "x": 407,
+       "y": 312,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 364,
+    "y": 332,
+    "width": 49,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M368,332H409Q413,332 413,336V344Q413,348 409,348H368Q364,348 364,344V336Q364,332 368,332Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cancel",
+       "x": 388.5,
+       "y": 344,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 608,
+    "y": 322,
+    "width": 34,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M612,322H638Q642,322 642,326V334Q642,338 638,338H612Q608,338 608,334V326Q608,322 612,322Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ship",
+       "x": 625,
+       "y": 334,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 816.5,
+    "y": 322,
+    "width": 53,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M820.5,322H865.5Q869.5,322 869.5,326V334Q869.5,338 865.5,338H820.5Q816.5,338 816.5,334V326Q816.5,322 820.5,322Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Deliver",
+       "x": 843,
+       "y": 334,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 525,
+    "y": 199,
+    "width": 110,
+    "height": 16
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M529,199H631Q635,199 635,203V211Q635,215 631,215H529Q525,215 525,211V203Q525,199 529,199Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Return to depot",
+       "x": 580,
+       "y": 211,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 75,
+    "y": 350,
+    "width": 10,
+    "height": 31
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "ellipse",
+     "bounds": {
+      "x": 75,
+      "y": 371,
+      "width": 10,
+      "height": 10
+     },
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M80,371L80,360",
+     "paint": {
+      "fill": "none",
+      "stroke": "#93a8c1",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M80,350L84,360L76,360Z",
+     "paint": {
+      "fill": "#93a8c1",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 441,
+    "width": 1090,
+    "height": 14
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A dot and an arrow mark the initial state; a double border marks a final state.",
+       "x": 32,
+       "y": 452,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 471,
+    "width": 256,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cases replayed against the model",
+       "x": 32,
+       "y": 484,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 492,
+    "width": 920,
+    "height": 26
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,492H148Q152,492 152,496V514Q152,518 148,518H36Q32,518 32,514V496Q32,492 36,492Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Case",
+       "x": 38,
+       "y": 509,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,492H218Q222,492 222,496V514Q222,518 218,518H156Q152,518 152,514V496Q152,492 156,492Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Events",
+       "x": 187,
+       "y": 509,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M226,492H518Q522,492 522,496V514Q522,518 518,518H226Q222,518 222,514V496Q222,492 226,492Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Trace",
+       "x": 228,
+       "y": 509,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M526,492H668Q672,492 672,496V514Q672,518 668,518H526Q522,518 522,514V496Q522,492 526,492Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Result",
+       "x": 528,
+       "y": 509,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M676,492H948Q952,492 952,496V514Q952,518 948,518H676Q672,518 672,514V496Q672,492 676,492Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Detail",
+       "x": 678,
+       "y": 509,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 518,
+    "width": 920,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,518H148Q152,518 152,522V556Q152,560 148,560H36Q32,560 32,556V522Q32,518 36,518Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "O-101",
+       "x": 38,
+       "y": 536,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,518H218Q222,518 222,522V556Q222,560 218,560H156Q152,560 152,556V522Q152,518 156,518Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "5",
+       "x": 187,
+       "y": 543,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M226,518H518Q522,518 522,522V556Q522,560 518,560H226Q222,560 222,556V522Q222,518 226,518Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Change address > Pay > Pack > Ship >",
+       "x": 228,
+       "y": 536,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Deliver",
+       "x": 228,
+       "y": 551,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M526,518H668Q672,518 672,522V556Q672,560 668,560H526Q522,560 522,556V522Q522,518 526,518Z",
+     "paint": {
+      "fill": "#1a3d2b",
+      "stroke": "#16a34a",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "conforms",
+       "x": 528,
+       "y": 536,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M676,518H948Q952,518 952,522V556Q952,560 948,560H676Q672,560 672,556V522Q672,518 676,518Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ended in Delivered",
+       "x": 678,
+       "y": 536,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 560,
+    "width": 920,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,560H148Q152,560 152,564V598Q152,602 148,602H36Q32,602 32,598V564Q32,560 36,560Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "O-102",
+       "x": 38,
+       "y": 578,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,560H218Q222,560 222,564V598Q222,602 218,602H156Q152,602 152,598V564Q152,560 156,560Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "6",
+       "x": 187,
+       "y": 585,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M226,560H518Q522,560 522,564V598Q522,602 518,602H226Q222,602 222,598V564Q222,560 226,560Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Pay > Pack > Ship > Return to depot >",
+       "x": 228,
+       "y": 578,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ship > Deliver",
+       "x": 228,
+       "y": 593,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M526,560H668Q672,560 672,564V598Q672,602 668,602H526Q522,602 522,598V564Q522,560 526,560Z",
+     "paint": {
+      "fill": "#1a3d2b",
+      "stroke": "#16a34a",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "conforms",
+       "x": 528,
+       "y": 578,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M676,560H948Q952,560 952,564V598Q952,602 948,602H676Q672,602 672,598V564Q672,560 676,560Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ended in Delivered",
+       "x": 678,
+       "y": 578,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 602,
+    "width": 920,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,602H148Q152,602 152,606V640Q152,644 148,644H36Q32,644 32,640V606Q32,602 36,602Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "O-103",
+       "x": 38,
+       "y": 620,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,602H218Q222,602 222,606V640Q222,644 218,644H156Q152,644 152,640V606Q152,602 156,602Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2",
+       "x": 187,
+       "y": 627,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M226,602H518Q522,602 522,606V640Q522,644 518,644H226Q222,644 222,640V606Q222,602 226,602Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Pay > Ship",
+       "x": 228,
+       "y": 620,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M526,602H668Q672,602 672,606V640Q672,644 668,644H526Q522,644 522,640V606Q522,602 526,602Z",
+     "paint": {
+      "fill": "#5b1f1f",
+      "stroke": "#dc2626",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "first invalid",
+       "x": 528,
+       "y": 620,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "event",
+       "x": 528,
+       "y": 635,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M676,602H948Q952,602 952,606V640Q952,644 948,644H676Q672,644 672,640V606Q672,602 676,602Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Event 2 (Ship) in state Paid: no step",
+       "x": 678,
+       "y": 620,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "with this activity",
+       "x": 678,
+       "y": 635,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 644,
+    "width": 920,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,644H148Q152,644 152,648V682Q152,686 148,686H36Q32,686 32,682V648Q32,644 36,644Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "O-104",
+       "x": 38,
+       "y": 662,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,644H218Q222,644 222,648V682Q222,686 218,686H156Q152,686 152,682V648Q152,644 156,644Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3",
+       "x": 187,
+       "y": 669,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M226,644H518Q522,644 522,648V682Q522,686 518,686H226Q222,686 222,682V648Q222,644 226,644Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Pay > Pack > Ship",
+       "x": 228,
+       "y": 662,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M526,644H668Q672,644 672,648V682Q672,686 668,686H526Q522,686 522,682V648Q522,644 526,644Z",
+     "paint": {
+      "fill": "#4a3410",
+      "stroke": "#d97706",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "incomplete",
+       "x": 528,
+       "y": 662,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M676,644H948Q952,644 952,648V682Q952,686 948,686H676Q672,686 672,682V648Q672,644 676,644Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ended in Shipped, which is not a final",
+       "x": 678,
+       "y": 662,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "state",
+       "x": 678,
+       "y": 677,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 686,
+    "width": 920,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,686H148Q152,686 152,690V710Q152,714 148,714H36Q32,714 32,710V690Q32,686 36,686Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "O-105",
+       "x": 38,
+       "y": 704,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,686H218Q222,686 222,690V710Q222,714 218,714H156Q152,714 152,710V690Q152,686 156,686Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 187,
+       "y": 704,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M226,686H518Q522,686 522,690V710Q522,714 518,714H226Q222,714 222,710V690Q222,686 226,686Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Cancel",
+       "x": 228,
+       "y": 704,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M526,686H668Q672,686 672,690V710Q672,714 668,714H526Q522,714 522,710V690Q522,686 526,686Z",
+     "paint": {
+      "fill": "#1a3d2b",
+      "stroke": "#16a34a",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "conforms",
+       "x": 528,
+       "y": 704,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M676,686H948Q952,686 952,690V710Q952,714 948,714H676Q672,714 672,710V690Q672,686 676,686Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Ended in Cancelled",
+       "x": 678,
+       "y": 704,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 714,
+    "width": 920,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,714H148Q152,714 152,718V752Q152,756 148,756H36Q32,756 32,752V718Q32,714 36,714Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "O-106",
+       "x": 38,
+       "y": 732,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M156,714H218Q222,714 222,718V752Q222,756 218,756H156Q152,756 152,752V718Q152,714 156,714Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3",
+       "x": 187,
+       "y": 739,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "text-anchor": "middle"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M226,714H518Q522,714 522,718V752Q522,756 518,756H226Q222,756 222,752V718Q222,714 226,714Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Pay > Pack > Pay",
+       "x": 228,
+       "y": 732,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M526,714H668Q672,714 672,718V752Q672,756 668,756H526Q522,756 522,752V718Q522,714 526,714Z",
+     "paint": {
+      "fill": "#5b1f1f",
+      "stroke": "#dc2626",
+      "stroke-width": 1.5
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "first invalid",
+       "x": 528,
+       "y": 732,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "event",
+       "x": 528,
+       "y": 747,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M676,714H948Q952,714 952,718V752Q952,756 948,756H676Q672,756 672,752V718Q672,714 676,714Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Event 3 (Pay) in state Packed: no",
+       "x": 678,
+       "y": 732,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "step with this activity",
+       "x": 678,
+       "y": 747,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 764,
+    "width": 1090,
+    "height": 14
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "An activity must match a step from the state the case is in, letter for letter. The result says what the replay found, nothing more.",
+       "x": 32,
+       "y": 775,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 794,
+    "width": 1090,
+    "height": 53
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Notes",
+       "x": 32,
+       "y": 809,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "State Received: Orders enter here once the customer has confirmed the basket.",
+       "x": 44,
+       "y": 826,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Step Expire from Received to Cancelled: An unpaid order lapses after seven days.",
+       "x": 44,
+       "y": 842,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

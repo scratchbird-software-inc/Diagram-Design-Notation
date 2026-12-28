@@ -1,0 +1,340 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Factor 1"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.1
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Factor 2"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.11
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        title "Factor 3"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.12000000000000001
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        title "Factor 4"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.13
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        title "Factor 5"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.14
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f6" as "object"
+    with
+        id "conf::f6"
+        title "Factor 6"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.15000000000000002
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f7" as "object"
+    with
+        id "conf::f7"
+        title "Factor 7"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.16
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f8" as "object"
+    with
+        id "conf::f8"
+        title "Factor 8"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.17
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f9" as "object"
+    with
+        id "conf::f9"
+        title "Factor 9"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.18
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f10" as "object"
+    with
+        id "conf::f10"
+        title "Factor 10"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.19
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f11" as "object"
+    with
+        id "conf::f11"
+        title "Factor 11"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.2
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f12" as "object"
+    with
+        id "conf::f12"
+        title "Factor 12"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.21000000000000002
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f13" as "object"
+    with
+        id "conf::f13"
+        title "Factor 13"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.22
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f14" as "object"
+    with
+        id "conf::f14"
+        title "Factor 14"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.23
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f15" as "object"
+    with
+        id "conf::f15"
+        title "Factor 15"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.24000000000000002
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f16" as "object"
+    with
+        id "conf::f16"
+        title "Factor 16"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.25
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f17" as "object"
+    with
+        id "conf::f17"
+        title "Factor 17"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.26
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f18" as "object"
+    with
+        id "conf::f18"
+        title "Factor 18"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.27
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f19" as "object"
+    with
+        id "conf::f19"
+        title "Factor 19"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.28
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f20" as "object"
+    with
+        id "conf::f20"
+        title "Factor 20"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.29000000000000004
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f21" as "object"
+    with
+        id "conf::f21"
+        title "Factor 21"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.30000000000000004
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Shop"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 1000
+                unit "kWh"
+                evidence "Invoices"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "More than 20 factors is an error: the 21st is not counted and is listed under Not counted; the 20 others are in the table of the factors"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f7"
+                item
+                    id "conf::f8"
+                item
+                    id "conf::f9"
+                item
+                    id "conf::f10"
+                item
+                    id "conf::f11"
+                item
+                    id "conf::f12"
+                item
+                    id "conf::f13"
+                item
+                    id "conf::f14"
+                item
+                    id "conf::f15"
+                item
+                    id "conf::f16"
+                item
+                    id "conf::f17"
+                item
+                    id "conf::f18"
+                item
+                    id "conf::f19"
+                item
+                    id "conf::f20"
+                item
+                    id "conf::f21"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::u1"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"

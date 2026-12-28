@@ -1,0 +1,284 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Natural gas"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.184
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Grid electricity"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.233
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        title "Diesel"
+        metadata
+            x_emissions
+                kind "factor"
+                value 2.68
+                per "litre"
+                source "Supplier statement"
+                year 2024
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        title "Paper packaging"
+        metadata
+            x_emissions
+                kind "factor"
+                value 1.1
+                per "kg"
+                source "Supplier statement"
+                year 2024
+
+element "conf::f5" as "object"
+    with
+        id "conf::f5"
+        title "Passenger flights"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.15
+                per "passenger-km"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Oven gas"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 48200
+                unit "kWh"
+                evidence "Gas invoices, January to December"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Delivery van diesel"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount "3150.5"
+                unit "litre"
+                evidence "Fuel card statements"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Shop electricity"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 36400
+                unit "kWh"
+                evidence "Electricity bills for both shops"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Bakery office electricity"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 9800
+                unit "kWh"
+                evidence "Sub-meter readings"
+
+element "conf::a5" as "object"
+    with
+        id "conf::a5"
+        title "Packaging bought"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 5200
+                unit "kg"
+                evidence "Purchase orders for paper bags and boxes"
+
+element "conf::a6" as "object"
+    with
+        id "conf::a6"
+        title "Staff flights"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount 12000
+                unit "passenger-km"
+                evidence "Booking list kept by the office"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Factors here are illustrative and not for reporting."
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u2" as "assoc"
+    with
+        id "conf::u2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::f3"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u3" as "assoc"
+    with
+        id "conf::u3"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::f2"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u4" as "assoc"
+    with
+        id "conf::u4"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::f2"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u5" as "assoc"
+    with
+        id "conf::u5"
+        endpoints
+            item
+                definition
+                    id "conf::a5"
+            item
+                definition
+                    id "conf::f4"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u6" as "assoc"
+    with
+        id "conf::u6"
+        endpoints
+            item
+                definition
+                    id "conf::a6"
+            item
+                definition
+                    id "conf::f5"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "A full inventory: a bakery with six activities in the three scopes, five factors (one factor used by two activities), a note of the drawing, the boundary and the totals per scope"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::a5"
+                item
+                    id "conf::a6"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::u2"
+                item
+                    id "conf::u3"
+                item
+                    id "conf::u4"
+                item
+                    id "conf::u5"
+                item
+                    id "conf::u6"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

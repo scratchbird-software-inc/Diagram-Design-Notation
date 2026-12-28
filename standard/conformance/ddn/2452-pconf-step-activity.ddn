@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Received"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Paid"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::p"
+        metadata
+            x_pconformance
+                kind "step"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "A step with no activity is a warning while drafting and an error in a review: it is left out and listed"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::p"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

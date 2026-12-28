@@ -1,0 +1,595 @@
+version ddn-next-1
+
+element "conf::g0" as "object"
+    with
+        id "conf::g0"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 1"
+                activity "Receive"
+                at "2026-03-02T08:00"
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 1"
+                activity "Sort"
+                at "2026-03-02T10:00"
+                start "2026-03-02T09:20"
+
+element "conf::g2" as "object"
+    with
+        id "conf::g2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 1"
+                activity "Repair"
+                at "2026-03-02T12:00"
+
+element "conf::g3" as "object"
+    with
+        id "conf::g3"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 1"
+                activity "Ship"
+                at "2026-03-02T14:00"
+                start "2026-03-02T13:20"
+
+element "conf::g4" as "object"
+    with
+        id "conf::g4"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 2"
+                activity "Receive"
+                at "2026-03-03T09:07"
+
+element "conf::g5" as "object"
+    with
+        id "conf::g5"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 2"
+                activity "Sort"
+                at "2026-03-03T11:07"
+                start "2026-03-03T10:27"
+
+element "conf::g6" as "object"
+    with
+        id "conf::g6"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 2"
+                activity "Ship"
+                at "2026-03-03T13:07"
+
+element "conf::g7" as "object"
+    with
+        id "conf::g7"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 3"
+                activity "Receive"
+                at "2026-03-04T10:14"
+
+element "conf::g8" as "object"
+    with
+        id "conf::g8"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 3"
+                activity "Sort"
+                at "2026-03-04T12:14"
+                start "2026-03-04T11:34"
+
+element "conf::g9" as "object"
+    with
+        id "conf::g9"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 3"
+                activity "Ship"
+                at "2026-03-04T14:14"
+
+element "conf::g10" as "object"
+    with
+        id "conf::g10"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 4"
+                activity "Receive"
+                at "2026-03-05T08:21"
+
+element "conf::g11" as "object"
+    with
+        id "conf::g11"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 4"
+                activity "Sort"
+                at "2026-03-05T10:21"
+                start "2026-03-05T09:41"
+
+element "conf::g12" as "object"
+    with
+        id "conf::g12"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 4"
+                activity "Repair"
+                at "2026-03-05T12:21"
+
+element "conf::g13" as "object"
+    with
+        id "conf::g13"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 4"
+                activity "Sort"
+                at "2026-03-05T14:21"
+                start "2026-03-05T13:41"
+
+element "conf::g14" as "object"
+    with
+        id "conf::g14"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 4"
+                activity "Ship"
+                at "2026-03-05T16:21"
+
+element "conf::g15" as "object"
+    with
+        id "conf::g15"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 5"
+                activity "Receive"
+                at "2026-03-06T09:28"
+
+element "conf::g16" as "object"
+    with
+        id "conf::g16"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 5"
+                activity "Refuse"
+                at "2026-03-06T11:28"
+                start "2026-03-06T10:48"
+
+element "conf::g17" as "object"
+    with
+        id "conf::g17"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 6"
+                activity "Receive"
+                at "2026-03-02T10:35"
+
+element "conf::g18" as "object"
+    with
+        id "conf::g18"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 6"
+                activity "Sort"
+                at "2026-03-02T12:35"
+                start "2026-03-02T11:55"
+
+element "conf::g19" as "object"
+    with
+        id "conf::g19"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 6"
+                activity "Ship"
+                at "2026-03-02T14:35"
+
+element "conf::g20" as "object"
+    with
+        id "conf::g20"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 7"
+                activity "Receive"
+                at "2026-03-03T08:42"
+
+element "conf::g21" as "object"
+    with
+        id "conf::g21"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 7"
+                activity "Sort"
+                at "2026-03-03T10:42"
+                start "2026-03-03T09:02"
+
+element "conf::g22" as "object"
+    with
+        id "conf::g22"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 7"
+                activity "Repair"
+                at "2026-03-03T12:42"
+
+element "conf::g23" as "object"
+    with
+        id "conf::g23"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 7"
+                activity "Ship"
+                at "2026-03-03T14:42"
+                start "2026-03-03T13:02"
+
+element "conf::g24" as "object"
+    with
+        id "conf::g24"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 8"
+                activity "Receive"
+                at "2026-03-04T09:49"
+
+element "conf::g25" as "object"
+    with
+        id "conf::g25"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 8"
+                activity "Sort"
+                at "2026-03-04T11:49"
+                start "2026-03-04T10:09"
+
+element "conf::g26" as "object"
+    with
+        id "conf::g26"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 8"
+                activity "Ship"
+                at "2026-03-04T13:49"
+
+element "conf::g27" as "object"
+    with
+        id "conf::g27"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 9"
+                activity "Receive"
+                at "2026-03-05T10:56"
+
+element "conf::g28" as "object"
+    with
+        id "conf::g28"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 9"
+                activity "Sort"
+                at "2026-03-05T12:56"
+                start "2026-03-05T11:16"
+
+element "conf::g29" as "object"
+    with
+        id "conf::g29"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 9"
+                activity "Ship"
+                at "2026-03-05T14:56"
+
+element "conf::g30" as "object"
+    with
+        id "conf::g30"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 10"
+                activity "Receive"
+                at "2026-03-06T08:03"
+
+element "conf::g31" as "object"
+    with
+        id "conf::g31"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 10"
+                activity "Sort"
+                at "2026-03-06T10:03"
+                start "2026-03-06T09:23"
+
+element "conf::g32" as "object"
+    with
+        id "conf::g32"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 10"
+                activity "Repair"
+                at "2026-03-06T12:03"
+
+element "conf::g33" as "object"
+    with
+        id "conf::g33"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 10"
+                activity "Ship"
+                at "2026-03-06T14:03"
+                start "2026-03-06T13:23"
+
+element "conf::g34" as "object"
+    with
+        id "conf::g34"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 11"
+                activity "Receive"
+                at "2026-03-02T09:10"
+
+element "conf::g35" as "object"
+    with
+        id "conf::g35"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 11"
+                activity "Sort"
+                at "2026-03-02T11:10"
+                start "2026-03-02T10:30"
+
+element "conf::g36" as "object"
+    with
+        id "conf::g36"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 11"
+                activity "Ship"
+                at "2026-03-02T13:10"
+
+element "conf::g37" as "object"
+    with
+        id "conf::g37"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 12"
+                activity "Receive"
+                at "2026-03-03T10:17"
+
+element "conf::g38" as "object"
+    with
+        id "conf::g38"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 12"
+                activity "Sort"
+                at "2026-03-03T12:17"
+                start "2026-03-03T11:37"
+
+element "conf::g39" as "object"
+    with
+        id "conf::g39"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 12"
+                activity "Ship"
+                at "2026-03-03T14:17"
+
+element "conf::g40" as "object"
+    with
+        id "conf::g40"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 13"
+                activity "Receive"
+                at "2026-03-04T08:24"
+
+element "conf::g41" as "object"
+    with
+        id "conf::g41"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 13"
+                activity "Sort"
+                at "2026-03-04T10:24"
+                start "2026-03-04T09:44"
+
+element "conf::g42" as "object"
+    with
+        id "conf::g42"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 13"
+                activity "Repair"
+                at "2026-03-04T12:24"
+
+element "conf::g43" as "object"
+    with
+        id "conf::g43"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 13"
+                activity "Ship"
+                at "2026-03-04T14:24"
+                start "2026-03-04T13:44"
+
+element "conf::g44" as "object"
+    with
+        id "conf::g44"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 14"
+                activity "Receive"
+                at "2026-03-05T09:31"
+
+element "conf::g45" as "object"
+    with
+        id "conf::g45"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 14"
+                activity "Sort"
+                at "2026-03-05T11:31"
+                start "2026-03-05T10:51"
+
+element "conf::g46" as "object"
+    with
+        id "conf::g46"
+        metadata
+            x_pperformance
+                kind "event"
+                case "Order 14"
+                activity "Ship"
+                at "2026-03-05T13:31"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "The large case: fourteen orders with several routes, activities that are measured only on every second event, all four tables and nothing overlapping"
+        selection
+            include
+                item
+                    id "conf::g0"
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::g3"
+                item
+                    id "conf::g4"
+                item
+                    id "conf::g5"
+                item
+                    id "conf::g6"
+                item
+                    id "conf::g7"
+                item
+                    id "conf::g8"
+                item
+                    id "conf::g9"
+                item
+                    id "conf::g10"
+                item
+                    id "conf::g11"
+                item
+                    id "conf::g12"
+                item
+                    id "conf::g13"
+                item
+                    id "conf::g14"
+                item
+                    id "conf::g15"
+                item
+                    id "conf::g16"
+                item
+                    id "conf::g17"
+                item
+                    id "conf::g18"
+                item
+                    id "conf::g19"
+                item
+                    id "conf::g20"
+                item
+                    id "conf::g21"
+                item
+                    id "conf::g22"
+                item
+                    id "conf::g23"
+                item
+                    id "conf::g24"
+                item
+                    id "conf::g25"
+                item
+                    id "conf::g26"
+                item
+                    id "conf::g27"
+                item
+                    id "conf::g28"
+                item
+                    id "conf::g29"
+                item
+                    id "conf::g30"
+                item
+                    id "conf::g31"
+                item
+                    id "conf::g32"
+                item
+                    id "conf::g33"
+                item
+                    id "conf::g34"
+                item
+                    id "conf::g35"
+                item
+                    id "conf::g36"
+                item
+                    id "conf::g37"
+                item
+                    id "conf::g38"
+                item
+                    id "conf::g39"
+                item
+                    id "conf::g40"
+                item
+                    id "conf::g41"
+                item
+                    id "conf::g42"
+                item
+                    id "conf::g43"
+                item
+                    id "conf::g44"
+                item
+                    id "conf::g45"
+                item
+                    id "conf::g46"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,120 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Intake"
+                at "2026-03-01T00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Review"
+                at "2026-03-01T00:20"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Close"
+                at "2026-03-01T00:40"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C2"
+                activity "Referral"
+                at "2026-03-01T01:00"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C2"
+                activity "Review"
+                at "2026-03-01T01:20"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C2"
+                activity "Close"
+                at "2026-03-01T01:40"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C3"
+                activity "Intake"
+                at "2026-03-01T02:00"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C3"
+                activity "Review"
+                at "2026-03-01T02:20"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C3"
+                activity "Close"
+                at "2026-03-01T02:40"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "Cases that begin at different activities: the walk starts at each of them in the order of the activities, so Intake and Referral both begin cases and Review has two arrows into it"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+        projection
+            options
+        background
+            color "#ffffff"

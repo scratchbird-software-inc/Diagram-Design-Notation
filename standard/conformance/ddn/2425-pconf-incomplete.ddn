@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Received"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Paid"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "Shipped"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::C1-1" as "object"
+    with
+        id "conf::C1-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Pay"
+                at "2026-03-02T08:00"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::p"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Pay"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::p"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Ship"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "Every event matches and the case ends in Paid, which is not final: incomplete, and the detail names the state"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::p"
+                item
+                    id "conf::s"
+                item
+                    id "conf::C1-1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,87 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "The order has been received from the customer and is waiting for the payment"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "The payment has been confirmed by the bank"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::Order 2026-03-02 from the regional warehouse of the northern distribution centre-1" as "object"
+    with
+        id "conf::Order 2026-03-02 from the regional warehouse of the northern distribution centre-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "Order 2026-03-02 from the regional warehouse of the northern distribution centre"
+                activity "Confirm the payment with the bank of the customer"
+                at "2026-03-02T08:00"
+
+element "conf::Order 2026-03-02 from the regional warehouse of the northern distribution centre-2" as "object"
+    with
+        id "conf::Order 2026-03-02 from the regional warehouse of the northern distribution centre-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "Order 2026-03-02 from the regional warehouse of the northern distribution centre"
+                activity "Send the parcel"
+                at "2026-03-02T08:10"
+
+element "conf::Order 7-1" as "object"
+    with
+        id "conf::Order 7-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "Order 7"
+                activity "Confirm the payment with the bank of the customer"
+                at "2026-03-03T08:00"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::p"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Confirm the payment with the bank of the customer"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "Long names wrap at spaces: a state title wraps at 132, the labels do not wrap and widen the gap, and the table cells wrap in columns of fixed width"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::p"
+                item
+                    id "conf::Order 2026-03-02 from the regional warehouse of the northern distribution centre-1"
+                item
+                    id "conf::Order 2026-03-02 from the regional warehouse of the northern distribution centre-2"
+                item
+                    id "conf::Order 7-1"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

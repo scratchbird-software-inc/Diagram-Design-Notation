@@ -1,0 +1,154 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Topic number 1"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "A comment"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "Topic number 2"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                priority "High"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t3" as "container"
+    with
+        id "conf::t3"
+        title "Topic number 3"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t4" as "container"
+    with
+        id "conf::t4"
+        title "Topic number 4"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                priority "High"
+                assigned_to "Priya Nair of the mechanical design team and the site office"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t4c0"
+
+element "conf::t4c0" as "object"
+    with
+        id "conf::t4c0"
+        title "A comment"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+
+element "conf::t5" as "container"
+    with
+        id "conf::t5"
+        title "Topic number 5"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t6" as "container"
+    with
+        id "conf::t6"
+        title "Topic number 6"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                priority "High"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t7" as "container"
+    with
+        id "conf::t7"
+        title "Topic number 7"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t7c0"
+
+element "conf::t7c0" as "object"
+    with
+        id "conf::t7c0"
+        title "A comment"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "Seven topics of one status: the cards stand three in a row (3, 3 and 1), every card in a row has the height of the tallest of that row, and every card has one width"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t4c0"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t7c0"
+        background
+            color "#ffffff"

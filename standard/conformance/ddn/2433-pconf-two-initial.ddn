@@ -1,0 +1,91 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "First"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Second"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Done"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::C1-1" as "object"
+    with
+        id "conf::C1-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Go"
+                at "2026-03-02T08:00"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Go"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Go"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "Two initial states are an error: no case is replayed and each result reads not replayed with the reason; the ranks start from every state that no step enters"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::C1-1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

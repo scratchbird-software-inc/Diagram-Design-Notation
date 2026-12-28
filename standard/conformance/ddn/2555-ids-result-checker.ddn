@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Model v3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checked 10
+                failed 2
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "A result with no checker is a warning while drafting and an error in a review: it is drawn, and the cell says not written"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::r1"
+        projection
+            options
+        background
+            color "#ffffff"

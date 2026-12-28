@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "REQ-1"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Doors have a name"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "req-1"
+        members
+            item
+                id "conf::s2f0"
+            item
+                id "conf::s2f1"
+
+element "conf::s2f0" as "object"
+    with
+        id "conf::s2f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCDOOR"
+
+element "conf::s2f1" as "object"
+    with
+        id "conf::s2f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "Two specifications with one identifier ignoring capital letters are an error: both are drawn"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2f0"
+                item
+                    id "conf::s2f1"
+        projection
+            options
+        background
+            color "#ffffff"

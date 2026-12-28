@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Register"
+                at "2026-03-02T09:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Check"
+                at "2026-03-02T10:00"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Check"
+                at "2026-03-02T10:00"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Approve"
+                at "2026-03-02T11:00"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "An event written twice (the same case, activity and finish time) is a warning: both are counted, so Check follows Check once and has two events"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+        projection
+            options
+        background
+            color "#ffffff"

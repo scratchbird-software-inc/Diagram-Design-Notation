@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Wrong times"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                due "2026-3-1"
+                creator "Ana"
+                created "2026-02-30"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "Zone"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-01T09:00Z"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "Hour 24"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-01T24:00"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "Good"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-01"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "Times that are wrong are errors and are drawn as written: 2026-02-30 is not a date, 2026-3-1 has no two-digit month, 2026-03-01T24:00 has no hour 24, and 2026-03-01T09:00Z has a zone; the topic has no days and the comments with a time that does not read stand last"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+        background
+            color "#ffffff"

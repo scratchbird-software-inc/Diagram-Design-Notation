@@ -1,0 +1,93 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Attachments"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+            item
+                id "conf::t1c4"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "Yes with a reason"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "a.pdf"
+                supported "yes"
+                reason "Opens in any viewer"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "Wrong word"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "b.pdf"
+                supported "maybe"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "No word"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "c.pdf"
+
+element "conf::t1c3" as "object"
+    with
+        id "conf::t1c3"
+        title "No file"
+        metadata
+            x_bcf
+                kind "attachment"
+                supported "yes"
+
+element "conf::t1c4" as "object"
+    with
+        id "conf::t1c4"
+        title "No reason"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "d.nwd"
+                supported "no"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "Attachments: supported yes with a reason is drawn as written; a supported word that is not yes or no (maybe) is an error and is drawn as maybe (not read); no supported word, no file, and supported no with no reason are warnings while drafting and errors in a review"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+                item
+                    id "conf::t1c3"
+                item
+                    id "conf::t1c4"
+        background
+            color "#ffffff"

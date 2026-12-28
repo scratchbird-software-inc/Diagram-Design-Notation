@@ -1,0 +1,168 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "First"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Second"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Third"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Fourth"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::z" as "object"
+    with
+        id "conf::z"
+        title "Orphan"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::C1-1" as "object"
+    with
+        id "conf::C1-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "One"
+                at "2026-03-02T08:00"
+
+element "conf::C1-2" as "object"
+    with
+        id "conf::C1-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Two"
+                at "2026-03-02T08:10"
+
+element "conf::C1-3" as "object"
+    with
+        id "conf::C1-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Three"
+                at "2026-03-02T08:20"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "One"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Two"
+
+relation "conf::t3" as "assoc"
+    with
+        id "conf::t3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Three"
+
+relation "conf::t4" as "assoc"
+    with
+        id "conf::t4"
+        endpoints
+            item
+                definition
+                    id "conf::z"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Jump"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "A state that no step from the initial state reaches starts its own search at rank 0; a step from it to a far state runs in a lane"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::z"
+                item
+                    id "conf::C1-1"
+                item
+                    id "conf::C1-2"
+                item
+                    id "conf::C1-3"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+        projection
+            options
+        background
+            color "#ffffff"

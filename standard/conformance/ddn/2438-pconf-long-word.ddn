@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Internationalisationandlocalisation"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Done"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::Extraordinarilylongcaseidentifierwithoutspaces-1" as "object"
+    with
+        id "conf::Extraordinarilylongcaseidentifierwithoutspaces-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "Extraordinarilylongcaseidentifierwithoutspaces"
+                activity "Go"
+                at "2026-03-02T08:00"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::p"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Go"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "A word wider than the limit widens every state box and no word is split"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::p"
+                item
+                    id "conf::Extraordinarilylongcaseidentifierwithoutspaces-1"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,56 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "A topic"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "A comment"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Statuses are those agreed with the client"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the record"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::n9"
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

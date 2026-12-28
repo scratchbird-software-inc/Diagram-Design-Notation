@@ -1,0 +1,108 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Alpha"
+                at "2026-03-02T09:00"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Beta"
+                at "2026-03-02T10:00"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "B"
+                activity "Alpha"
+                at "2026-03-02T09:00"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "B"
+                activity "Gamma"
+                at "2026-03-02T10:00"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C"
+                activity "Alpha"
+                at "2026-03-02T09:00"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C"
+                activity "Delta"
+                at "2026-03-02T10:30"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "D"
+                activity "Alpha"
+                at "2026-03-02T09:00"
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "D"
+                activity "Delta"
+                at "2026-03-02T11:00"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "Variants are listed by the number of cases, most first, and equal counts in the order of their first case written: V1 (Alpha, Delta) has two cases, V2 (Alpha, Beta) and V3 (Alpha, Gamma) one each"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+        projection
+            options
+        background
+            color "#ffffff"

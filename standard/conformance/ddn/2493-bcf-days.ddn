@@ -1,0 +1,99 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Fourteen"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                due "2026-03-16"
+                creator "Ana"
+                created "2026-03-02T23:59"
+        members
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "One"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                due "2026-03-03T00:00"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t3" as "container"
+    with
+        id "conf::t3"
+        title "Zero"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                due "2026-03-02T17:30:15"
+                creator "Ana"
+                created "2026-03-02T08:00"
+        members
+
+element "conf::t4" as "container"
+    with
+        id "conf::t4"
+        title "Negative"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                due "2026-03-08"
+                creator "Ana"
+                created "2026-03-11"
+        members
+
+element "conf::t5" as "container"
+    with
+        id "conf::t5"
+        title "Leap"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                due "2028-03-01"
+                creator "Ana"
+                created "2028-02-28"
+        members
+
+element "conf::t6" as "container"
+    with
+        id "conf::t6"
+        title "No due"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "The days from created to due: 14 days, 1 day, 0 days, -3 days (due before created), over a leap day (2028-02-28 to 2028-03-01 is 2 days), and not computed when the due is missing; the time of day is not used"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+        background
+            color "#ffffff"

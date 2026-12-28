@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Viewpoints"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "No snapshot"
+        metadata
+            x_bcf
+                kind "viewpoint"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title ""
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "view.gif"
+                note "A gif file"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "Good"
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "view.JPEG"
+                note "Capital letters in the extension are fine"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "A viewpoint with no snapshot is a warning while drafting and an error in a review (the row says not written); a snapshot that is not a .png, .jpg or .jpeg file (view.gif) is a warning and is drawn as written; the title and the note are optional and are blank when not written"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+        background
+            color "#ffffff"

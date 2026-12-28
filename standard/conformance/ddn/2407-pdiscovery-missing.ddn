@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Register"
+                at "2026-03-02T09:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                activity "Check"
+                at "2026-03-02T10:00"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                at "2026-03-02T11:00"
+                note "Which activity?"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Approve"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "An event with no case, no activity or no finish time is a warning while drafting and an error in a review: it is not read and is written under the picture with what it carries"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+        projection
+            options
+        background
+            color "#ffffff"

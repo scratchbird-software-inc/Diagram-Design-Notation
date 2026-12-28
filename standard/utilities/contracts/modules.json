@@ -1006,6 +1006,66 @@
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
     {
+      "id": "profile/emissions.inventory@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "emissions.inventory@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/bim.requirements@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "bim.requirements@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/bim.issues@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "bim.issues@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/process.performance@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "process.performance@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/process.conformance@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "process.conformance@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
+      "id": "profile/process.discovery@1",
+      "dependencies": [
+        "rules-common"
+      ],
+      "headless": true,
+      "profile": "process.discovery@1",
+      "method": "MT01",
+      "component": "exact descriptor, validators, semantic rules; no rendering/editor"
+    },
+    {
       "id": "profile/wardley.map@1",
       "dependencies": [
         "rules-common"
@@ -2881,6 +2941,12 @@
     "panels.journey@1",
     "matrix.storymap@1",
     "erd.crowfoot@1",
+    "emissions.inventory@1",
+    "bim.requirements@1",
+    "bim.issues@1",
+    "process.performance@1",
+    "process.conformance@1",
+    "process.discovery@1",
     "wardley.map@1",
     "stakeholder.map@1",
     "org.change@1",

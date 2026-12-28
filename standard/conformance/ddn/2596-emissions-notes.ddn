@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Electricity"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.233
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Shop"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 1000
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Checked by the finance team"
+
+element "conf::n2" as "note"
+    with
+        id "conf::n2"
+        title "Second note"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "Notes of the drawing stand to the right: two note elements, one under the other"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::u1"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60
+
+    use "conf::n2" named "appearance:n2"
+        with
+            id "appearance:n2"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

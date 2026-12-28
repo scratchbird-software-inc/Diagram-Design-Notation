@@ -1,0 +1,198 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Duct meets the beam"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                priority "High"
+                topic_type "Coordination"
+                assigned_to "Priya"
+                due "2026-03-20"
+                creator "Tom"
+                created "2026-03-09T10:15"
+        members
+            item
+                id "conf::ac0"
+            item
+                id "conf::ac1"
+            item
+                id "conf::ac2"
+            item
+                id "conf::ac3"
+            item
+                id "conf::ac4"
+
+element "conf::ac0" as "object"
+    with
+        id "conf::ac0"
+        title "New route sent"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Priya"
+                at "2026-03-10T08:45"
+
+element "conf::ac1" as "object"
+    with
+        id "conf::ac1"
+        title "Which one moves?"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Tom"
+                at "2026-03-09T10:20"
+
+element "conf::ac2" as "object"
+    with
+        id "conf::ac2"
+        title "Supply duct"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::ac3" as "object"
+    with
+        id "conf::ac3"
+        title "Steel beam"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "0Rx1BqAnL5DvGJm_c8hU$e"
+
+element "conf::ac4" as "object"
+    with
+        id "conf::ac4"
+        title "Corridor"
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "corridor.png"
+                note "Looking east"
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Door too narrow"
+        metadata
+            x_bcf
+                kind "topic"
+                status "open"
+                priority "Medium"
+                assigned_to "Sam"
+                due "2026-03-08"
+                creator "Sam"
+                created "2026-03-11"
+        members
+            item
+                id "conf::bc0"
+            item
+                id "conf::bc1"
+            item
+                id "conf::bc2"
+
+element "conf::bc0" as "object"
+    with
+        id "conf::bc0"
+        title "Model says 850"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Sam"
+                at "2026-03-11T16:30"
+
+element "conf::bc1" as "object"
+    with
+        id "conf::bc1"
+        title "Fire door"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::bc2" as "object"
+    with
+        id "conf::bc2"
+        title "Tool results"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "run-07.nwd"
+                supported "no"
+                reason "A closed format"
+
+element "conf::c" as "container"
+    with
+        id "conf::c"
+        title "Wrong grid label"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Closed"
+                priority "Low"
+                creator "Priya"
+                created "2026-03-05"
+        members
+            item
+                id "conf::cc0"
+            item
+                id "conf::cc1"
+
+element "conf::cc0" as "object"
+    with
+        id "conf::cc0"
+        title "Corrected"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Sam"
+                at "2026-03-13T15:40"
+
+element "conf::cc1" as "object"
+    with
+        id "conf::cc1"
+        title "Old sheet"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "sheet.pdf"
+                supported "yes"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "The worked example: three topics in two status bands (Open, written once as Open and once as open, and Closed); Duct meets the beam is created 2026-03-09 and due 2026-03-20, 11 days; Door too narrow is created 2026-03-11 and due 2026-03-08, -3 days; Wrong grid label has no due, so the days are not computed; the two comments of the first topic are written out of order and stand in the order of their time; the component with one GUID is named by 2 topics; one attachment is unsupported. Caption: 3 topics, 4 comments, 3 components, 1 viewpoint, 2 attachments"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ac0"
+                item
+                    id "conf::ac1"
+                item
+                    id "conf::ac2"
+                item
+                    id "conf::ac3"
+                item
+                    id "conf::ac4"
+                item
+                    id "conf::b"
+                item
+                    id "conf::bc0"
+                item
+                    id "conf::bc1"
+                item
+                    id "conf::bc2"
+                item
+                    id "conf::c"
+                item
+                    id "conf::cc0"
+                item
+                    id "conf::cc1"
+        background
+            color "#ffffff"

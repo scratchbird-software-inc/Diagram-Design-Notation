@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Forms of a time"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                due "2026-03-02"
+                creator "Ana"
+                created "2026-03-02T09:30:45"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "Date"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-02"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "Minutes"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-02T09:30"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "Seconds"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-02T09:30:45"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "The three forms of a time, each a real date: 2026-03-02, 2026-03-02T09:30 and 2026-03-02T09:30:45, drawn as written; the time of day sets the order only inside one day"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+        background
+            color "#ffffff"

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Register"
+                at "2026-03-02T09:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Check"
+                at "2026-03-02T10:00"
+                start "yesterday"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "A start time that cannot be read is an error: the event is not read at all (it is not read without its start)"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+        background
+            color "#ffffff"
