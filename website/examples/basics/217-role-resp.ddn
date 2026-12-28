@@ -1,0 +1,120 @@
+version ddn-next-1
+
+view Garden as role.resp@1
+    with
+        id "garden"
+        title "Community garden: who does what"
+    element Coordinator as container : Garden coordinator
+        with
+            metadata.x_role.kind role
+            metadata.x_role.purpose "Keeps the garden running from week to week."
+    element Treasurer as container : Treasurer
+        with
+            metadata.x_role.kind role
+            metadata.x_role.purpose "Looks after the money and the records."
+    element Lead as container : Volunteer lead
+        with
+            metadata.x_role.kind role
+            metadata.x_role.purpose "Gathers and guides the weekend helpers."
+            metadata.x_role.note "Changes every spring."
+    element Committee as container : Committee
+        with
+            metadata.x_role.kind role
+            metadata.x_role.purpose "Sets the rules and approves the spending."
+            metadata.x_role.note "Meets on the first Tuesday of the month."
+    element Calendar as object : Plan the planting calendar
+        with
+            metadata.x_role.kind responsibility
+            metadata.x_role.decision recommends
+            metadata.x_role.process "Spring planning meeting"
+            metadata.x_role.asset "Planting calendar sheet"
+    element Spending as object : Approve spending over 100 dollars
+        with
+            metadata.x_role.kind responsibility
+            metadata.x_role.decision approves
+            metadata.x_role.process "Monthly committee meeting"
+            metadata.x_role.asset "Spending log"
+    element Rota as object : Set the weekend volunteer rota
+        with
+            metadata.x_role.kind responsibility
+            metadata.x_role.decision decides
+            metadata.x_role.process "Sign-up and rota"
+            metadata.x_role.asset "Rota board"
+    element Shed as object : Keep the tool shed safe and stocked
+        with
+            metadata.x_role.kind responsibility
+            metadata.x_role.decision informed
+            metadata.x_role.process "Autumn stock count"
+            metadata.x_role.asset "Tool inventory"
+            metadata.x_role.note "Tools are counted every autumn."
+    element Funders as object : Report to the funders
+        with
+            metadata.x_role.kind responsibility
+            metadata.x_role.decision approves
+            metadata.x_role.process "Annual funding report"
+            metadata.x_role.asset "Funder report folder"
+    connect Coordinator to Calendar as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "R"
+    connect Committee to Calendar as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "A"
+    connect Lead to Calendar as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "C"
+    connect Treasurer to Calendar as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "I"
+    connect Treasurer to Spending as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "R"
+    connect Committee to Spending as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "A"
+    connect Coordinator to Spending as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "C"
+    connect Lead to Rota as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "R"
+    connect Lead to Rota as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "A"
+            metadata.x_role.note "The lead also signs it off."
+    connect Coordinator to Rota as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "C"
+    connect Committee to Rota as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "I"
+    connect Lead to Shed as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "R"
+    connect Coordinator to Shed as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "A"
+    connect Treasurer to Funders as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "R"
+    connect Coordinator to Funders as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "C"
+    connect Committee to Funders as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "A"

@@ -131,6 +131,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
+    'role.resp@1': ['roleresp'],
     'cohort.retention@1': ['cohort'],
     'scenario.calc@1': ['scnc'],
     'attribution.record@1': ['attribution'],
@@ -474,6 +475,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             rect(2,2,40,28,colours[2]!,2);[12,21].forEach(y=>line(2,y,42,y,muted,1));[15,28].forEach(x=>line(x,2,x,30,muted,1));rect(48,4,30,6,colours[1]!,1);rect(2,38,46,8,colours[3]!,1);rect(48,38,18,8,colours[1]!,1);rect(2,52,20,8,colours[3]!,1);rect(22,52,34,8,colours[1]!,1);
             break;
         }
+        case 'roleresp': { [0,1,2].forEach(c=>{rect(4+c*26,4,22,10,colours[1]!,1);[0,1].forEach(r=>rect(4+c*26,18+r*12,22,10,colours[2]!,1));});rect(4,46,76,3,muted,1); break; }
         case 'cohort': {
             [0,1,2,3,4].forEach(r=>[0,1,2,3,4].forEach(c=>{if(c<5-r)rect(4+c*15,4+r*11,13,9,colours[(c+r)%2===0?1:2]!,1);}));rect(4,60,73,3,muted,1);
             break;
