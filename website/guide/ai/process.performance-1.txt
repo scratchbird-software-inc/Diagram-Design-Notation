@@ -1,0 +1,34 @@
+DDN RECIPE process.performance@1: Process performance
+USE FOR: How long do cases and activities take, from the start and finish times in an event log?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Claims as process.performance@1
+    element E1 as object
+        with
+            metadata.x_pperformance.kind event
+            metadata.x_pperformance.case "C-101"
+            metadata.x_pperformance.activity "Register"
+            metadata.x_pperformance.at "2026-03-02T09:00"
+    element E2 as object
+        with
+            metadata.x_pperformance.kind event
+            metadata.x_pperformance.case "C-101"
+            metadata.x_pperformance.activity "Check"
+            metadata.x_pperformance.start "2026-03-02T09:30"
+            metadata.x_pperformance.at "2026-03-02T10:15"
+    element E3 as object
+        with
+            metadata.x_pperformance.kind event
+            metadata.x_pperformance.case "C-101"
+            metadata.x_pperformance.activity "Pay"
+            metadata.x_pperformance.at "2026-03-03T14:00"
+
+NOTES:
+- An event is an `object` with `kind event`, a `case` key, an `activity`, a finish time `at` and, when it was recorded, a `start`. Write times as YYYY-MM-DD, YYYY-MM-DDTHH:MM or YYYY-MM-DDTHH:MM:SS (read as UTC).
+- Drawn: variants (min, mean and max elapsed time), cases, activity durations and the events. Elapsed time runs from a case's first start or finish to its last finish.
+- A duration exists only for an event with both `start` and `at`. Without a start the activity says "not measured": nothing is estimated and no bottleneck is named.
+- Limits: 500 events, 60 cases, 30 activities. A missing value is a warning while drafting and an error in a review.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

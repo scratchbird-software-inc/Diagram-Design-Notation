@@ -27,12 +27,17 @@ import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
+import { computeDiscovery } from './pdiscovery.js';
 import { computeRoleResp } from './role-resp.js';
+import { computeEmissions } from './emissions.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
+import { computePconformance } from './pconformance.js';
 import { computeCapability } from './capability.js';
+import { computePerformance } from './pperformance.js';
 import { computeOrgChange } from './orgchange.js';
 import { computeOlap } from './olap.js';
+import { computeBcf } from './bcf.js';
 import { computeStakeholders } from './stakeholder.js';
 import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
@@ -66,6 +71,7 @@ import { computeDod } from './dod.js';
 import { computeBurndown } from './burndown.js';
 import { computeSpc } from './spc.js';
 import { computeLineage } from './lineage.js';
+import { computeIds } from './ids.js';
 import { computeWardley } from './wardley.js';
 import { computeScor } from './scor.js';
 import { computeProcurement } from './procurement.js';
@@ -875,6 +881,14 @@ export function completeProfileDiagnostics(view, records, review = false) {
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
+    if (profileId === 'process.discovery@1') {
+        // The kinds (event), the case, activity and finish time, the start time, the limits, names that differ only in capitals, events with the same time or written twice, a container or a relation, and an empty log are the checks of pdiscovery.ts and eventlog.ts: a wrong value is an error; a missing one (a kind, a case, an activity, a finish time) is a warning while drafting and an error in a review; the rest are warnings.
+        const objects = nodes.filter(n => role(n) === 'object'), strays = [...nodes.filter(n => role(n) === 'container').map(n => ({ key: key(n), title: text(n.record.title), what: 'container' })), ...links.map(l => ({ key: key(l.item), title: text(l.item.record.title), what: 'relation' }))];
+        const found = computeDiscovery(objects.map(n => { const x = object(meta(n, 'x_pdiscovery')); return { key: key(n), title: text(n.record.title), kind: x.kind, case: x.case, activity: x.activity, at: x.at, start: x.start, note: x.note }; }), strays);
+        const targets = new Map([...nodes.map(n => [key(n), n.ref]), ...links.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
     if (profileId === 'role.resp@1') {
         // The kinds, the titles, the decision words, the assignments (a letter R, A, C or I, from a role to a responsibility), the repeated titles and letters, the nesting, the limits and the plain checks "no A", "2 A" and "no R" are the checks of role-resp.ts: a wrong value is an error; a missing one (a title, a letter) is a warning while drafting and an error in a review; the three checks, repeated titles, an empty role and no role or responsibility are warnings. Nothing here judges a person, a role or a design.
         const objects = nodes.filter(n => role(n) === 'object'), roles = nodes.filter(n => role(n) === 'container'), mine = links.filter(l => role(l.item) === 'assoc');
@@ -884,12 +898,30 @@ export function completeProfileDiagnostics(view, records, review = false) {
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
+    if (profileId === 'emissions.inventory@1') {
+        // The kinds, the titles, the scope, the amounts, the units, the evidence, the factors (value, unit, source, year), the use links, the boundary and the period are the checks of emissions.ts: a wrong value is an error (a number that is not read, a scope that is not 1, 2 or 3, a date that is not a date, a unit that differs from the factor's, a link that is not from an activity to a factor); a missing one is a warning while drafting and an error in a review; repeated titles, an activity with no factor and no element at all are warnings. Nothing here converts a unit, supplies a factor or judges a total.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeEmissions(objects.map(n => { const x = object(meta(n, 'x_emissions')); return { key: key(n), title: text(n.record.title), kind: x.kind, value: x.value, per: x.per, source: x.source, year: x.year, scope: x.scope, amount: x.amount, unit: x.unit, evidence: x.evidence, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_emissions')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind }; }), { organisation: getPath(view.record, 'projection.options.organisation'), period_start: getPath(view.record, 'projection.options.period_start'), period_end: getPath(view.record, 'projection.options.period_end'), approach: getPath(view.record, 'projection.options.approach') });
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
     if (profileId === 'cohort.retention@1') {
         // A cohort with no size (a warning while drafting, an error in a review), a size that is not a whole number or is negative, a period with a wrong or missing number or count, a period number written twice in a cohort, the kinds, a period outside every cohort, a cohort in a cohort and an object in an object (errors); a size of 0, a count above the size, repeated cohort titles, no cohort and a cohort with no period (warnings); the checks are in cohort.ts. Nothing here forecasts or judges a figure.
         const objects = nodes.filter(n => role(n) === 'object'), cohorts = nodes.filter(n => role(n) === 'container');
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeCohort(cohorts.map(c => { const x = object(meta(c, 'x_cohort')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, size: x.size, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_cohort')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, period: x.period, count: x.count, note: x.note, members: membersOf(n) }; }));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'process.conformance@1') {
+        // The kinds, the events (case, activity, finish time, the shared reading of the log), the states (a title, the flags written as yes, one initial state, a final state), the steps (from a state to a state with an activity, none twice from one state) and the nesting are the checks of pconformance.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a view with nothing written is a warning. Nothing here judges a process.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computePconformance(objects.map(n => { const x = object(meta(n, 'x_pconformance')); return { key: key(n), title: text(n.record.title), kind: x.kind, case: x.case, activity: x.activity, at: x.at, start: x.start, initial: x.initial, final: x.final, note: x.note, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_pconformance')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, activity: x.activity, note: x.note }; }), text(view.record.title));
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
@@ -911,6 +943,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
+    if (profileId === 'process.performance@1') {
+        // The kind, the case, the activity, the finish and start times, the nesting, events with one finish time in a case, the limits and an empty view are the checks of pperformance.ts: a wrong value is an error; a missing one (a kind, a case, an activity, a finish time) is a warning while drafting and an error in a review; the rest are warnings. Nothing here estimates a time or names a bottleneck.
+        const objects = nodes.filter(n => role(n) === 'object');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computePerformance(objects.map(n => { const x = object(meta(n, 'x_pperformance')); return { key: key(n), title: text(n.record.title), kind: x.kind, case: x.case, activity: x.activity, at: x.at, start: x.start, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
     if (profileId === 'org.change@1') {
         // The kinds, the groups, the impacts (the group each names), the concerns, the interventions (owner, due, status), the outcomes (measure, unit, before, after), the links (an intervention to a concern, once for each pair), the title of the view and the nesting are the checks of orgchange.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a view with nothing written is a warning. Nothing here judges a change.
         const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
@@ -925,6 +966,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const objects = nodes.filter(n => role(n) === 'object'), dims = nodes.filter(n => role(n) === 'container'), option = (name) => getPath(view.record, 'projection.options.' + name);
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeOlap(dims.map(c => { const x = object(meta(c, 'x_olap')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_olap')); return { key: key(n), title: text(n.record.title), kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: membersOf(n) }; }), { rows: option('rows'), columns: option('columns'), measures: option('measures'), slice: option('slice'), totals: option('show_totals') });
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'bim.requirements@1') {
+        // The kinds, the facet sides, types, parameters and cardinalities, the IFC versions, the identifiers, the results (a specification, a checker, checked and failed as whole numbers with failed no more than checked), the nesting and the limits are the checks of ids.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a specification with no requirement facet, the same title twice and no specification are warnings. Nothing here checks a model or reads an IDS file.
+        const objects = nodes.filter(n => role(n) === 'object'), specs = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeIds(specs.map(c => ({ key: key(c), title: text(c.record.title), x: object(meta(c, 'x_ids')), members: membersOf(c) })), objects.map(n => ({ key: key(n), title: text(n.record.title), x: object(meta(n, 'x_ids')), members: membersOf(n) })));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
@@ -988,6 +1038,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const objects = nodes.filter(n => role(n) === 'object'), scenarios = nodes.filter(n => role(n) === 'container');
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeScenarioCalc(scenarios.map(c => { const x = object(meta(c, 'x_scenario')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_scenario')); return { key: key(n), title: text(n.record.title), kind: x.kind, name: x.name, formula: x.formula, value: x.value, unit: x.unit, note: x.note, input: x.input, from: x.from, to: x.to, step: x.step, points: x.points, calc: x.calc, tool: x.tool, plot: x.plot, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'bim.issues@1') {
+        // The kinds, the topic's title, status, creator and created time (missing is a warning while drafting and an error in a review), every time written (a wrong one is an error), the comments (text, author, time), the components (name, a 22-character ifc_guid from the BCF alphabet: wrong is an error), the viewpoints (snapshot), the attachments (file, supported yes or no, a reason when it is no), repeated topic titles and a component named twice in a topic (warnings), the nesting (errors) and the limits are the checks of bcf.ts. Nothing here reads a package, reads geometry or finds a clash.
+        const objects = nodes.filter(n => role(n) === 'object'), topics = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeBcf(topics.map(c => { const x = object(meta(c, 'x_bcf')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, status: x.status, priority: x.priority, topicType: x.topic_type, assignedTo: x.assigned_to, due: x.due, creator: x.creator, created: x.created, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_bcf')); return { key: key(n), title: text(n.record.title), kind: x.kind, author: x.author, at: x.at, ifcGuid: x.ifc_guid, snapshot: x.snapshot, note: x.note, file: x.file, supported: x.supported, reason: x.reason, members: membersOf(n) }; }));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');

@@ -129,17 +129,23 @@ const profiles = {
     'check.sheet@1': ['check'],
     'qfd.house@1': ['qfd'],
     'kano.model@1': ['kano'],
+    'process.discovery@1': ['pdiscovery'],
     'role.resp@1': ['roleresp'],
+    'emissions.inventory@1': ['emissions'],
     'cohort.retention@1': ['cohort'],
     'scenario.calc@1': ['scnc'],
+    'process.conformance@1': ['pconformance'],
     'capability.plan@1': ['capability'],
     'attribution.record@1': ['attribution'],
     'production.flow@1': ['production'],
     'circular.returns@1': ['returns'],
+    'process.performance@1': ['pperf'],
     'org.change@1': ['orgchange'],
     'olap.cube@1': ['olap'],
+    'bim.issues@1': ['bcf'],
     'stakeholder.map@1': ['stakeholder'],
     'causal.loop@1': ['causal'],
+    'bim.requirements@1': ['idsreq'],
     'wardley.map@1': ['wardley'],
     'scor.map@1': ['scor'],
     'spag.diagram@1': ['spag'],
@@ -782,6 +788,11 @@ function preview(document, example) {
             line(41, 16, 41, 20, colours[3], 1.5);
             break;
         }
+        case 'bcf': {
+            [0, 1, 2].forEach(c => rect(4 + c * 34, 4, 32, 14, colours[c === 1 ? 2 : 1], 2));
+            [0, 1, 2, 3].forEach(r => { rect(4, 24 + r * 8, 24, 6, colours[3], 1); rect(32, 24 + r * 8, 72, 6, colours[0], 1); });
+            break;
+        }
         case 'stakeholder': {
             rect(6, 4, 52, 52, colours[1], 2);
             line(32, 4, 32, 56, muted, 1);
@@ -828,9 +839,28 @@ function preview(document, example) {
             rect(22, 52, 34, 8, colours[1], 1);
             break;
         }
+        case 'pdiscovery': {
+            [[4, 4], [30, 4], [17, 22], [4, 40], [30, 40]].forEach(([x, y]) => rect(x, y, 22, 10, colours[2], 3));
+            line(15, 14, 26, 22, muted, 1);
+            line(41, 14, 30, 22, muted, 1);
+            line(26, 32, 15, 40, muted, 1);
+            line(30, 32, 41, 40, muted, 1);
+            arrow(48, 45, 72, 45, muted);
+            break;
+        }
         case 'roleresp': {
             [0, 1, 2].forEach(c => { rect(4 + c * 26, 4, 22, 10, colours[1], 1); [0, 1].forEach(r => rect(4 + c * 26, 18 + r * 12, 22, 10, colours[2], 1)); });
             rect(4, 46, 76, 3, muted, 1);
+            break;
+        }
+        case 'emissions': {
+            rect(4, 4, 100, 14, colours[1], 2);
+            rect(4, 22, 100, 10, colours[2], 1);
+            rect(4, 34, 100, 10, colours[2], 1);
+            rect(4, 46, 100, 10, colours[2], 1);
+            line(36, 22, 36, 56, muted, 1);
+            line(70, 22, 70, 56, muted, 1);
+            rect(74, 48, 30, 8, colours[3], 1);
             break;
         }
         case 'cohort': {
@@ -846,6 +876,12 @@ function preview(document, example) {
             line(46, 40, 72, 28, muted, 1.5);
             break;
         }
+        case 'pconformance': {
+            [0, 1, 2].forEach(c => rect(4 + c * 28, 10, 20, 12, colours[c === 2 ? 3 : 1], 1));
+            [0, 1].forEach(c => line(24 + c * 28, 16, 32 + c * 28, 16, muted, 1));
+            [0, 1, 2].forEach(r => rect(4, 32 + r * 9, 74, 7, colours[r === 1 ? 2 : 3], 1));
+            break;
+        }
         case 'capability': {
             rect(4, 4, 80, 8, colours[1], 1);
             [0, 1, 2, 3].forEach(c => rect(4 + c * 21, 16, 19, 10, colours[c > 0 && c < 3 ? 2 : 3], 1));
@@ -858,6 +894,11 @@ function preview(document, example) {
             [0, 1, 2].forEach(r => [0, 1, 2].forEach(c => rect(4 + c * 26, 36 + r * 10, 24, 8, colours[3], 1)));
             break;
         }
+        case 'pperf': {
+            [0, 1, 2].forEach(r => { [0, 1, 2, 3].forEach(c => rect(4 + c * 20, 4 + r * 14, 18, 10, colours[r === 0 ? 1 : 2], 1)); });
+            rect(4, 48, 78, 6, colours[3], 1);
+            break;
+        }
         case 'orgchange': {
             [0, 1, 2].forEach(c => { rect(4 + c * 26, 4, 22, 8, colours[1], 1); rect(4 + c * 26, 16, 22, 10, colours[2], 1); });
             rect(4, 32, 74, 8, colours[0], 1);
@@ -866,6 +907,10 @@ function preview(document, example) {
         }
         case 'olap': {
             [0, 1, 2].forEach(r => [0, 1, 2].forEach(c => rect(4 + c * 26, 4 + r * 12, 24, 10, colours[r * c === 0 ? 1 : 2], 1)));
+            break;
+        }
+        case 'idsreq': {
+            [0, 1, 2].forEach(r => { rect(4, 4 + r * 20, 80, 6, colours[1], 1); rect(4, 12 + r * 20, 38, 10, colours[2], 1); rect(46, 12 + r * 20, 38, 10, colours[2], 1); });
             break;
         }
         case 'wardley': {
