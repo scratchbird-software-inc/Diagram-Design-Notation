@@ -1630,3 +1630,6 @@ Hindi and Punjabi were added on 2026-12-23 as full interface and website languag
 
 **Wardley map (added with `wardley.map@1`)**
 - New strings in all 16 other languages: `gallery.wardley.map@1.name` and `.summary` (English name "Wardley map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+**Gallery groups regrouped (2026-12-28)**
+- The group "Projects and processes" (`gallery.audience.proc.*`) was split into five: `flow`, `plan`, `qual`, `agile` and `ops` (title and blurb each, in all 16 other languages). The old `proc` strings were removed. All ten new strings per language are **machine drafts**, including in French, German, Spanish and Punjabi where earlier strings were signed off; a reviewer should confirm the wording.
