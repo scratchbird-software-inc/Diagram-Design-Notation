@@ -31,6 +31,7 @@ import { computeKano } from './kano.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computeProduction } from './production.js';
+import { computeReturns } from './circular-returns.js';
 import { computeOlap } from './olap.js';
 import { computeCausal } from './causal.js';
 import { computeScor } from './scor.js';
@@ -608,6 +609,12 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeProduction(steps.map(c => { const x = object(meta(c, 'x_production')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_production')); return { key: key(n), title: text(n.record.title), kind: x.kind, type: x.type, id: x.id, quantity: x.quantity, status: x.status, asOf: x.as_of, from: x.from, to: x.to, count: x.count, note: x.note, members: membersOf(n) }; }));
+    if (profileId === 'circular.returns@1') {
+        // The kinds, the titles, the quantities and units, the disposition words, the recovery evidence, the repeated titles, the nesting and the empty reasons are the checks of circular-returns.ts: a wrong value is an error; a missing one (a title, a quantity, a unit, a disposition, a recovered unit or evidence) is a warning while drafting and an error in a review; a quantity of 0, repeated titles and an empty reason are warnings. Nothing here decides a credit or a refund, certifies a material or scores circularity.
+        const objects = nodes.filter(n => role(n) === 'object'), reasons = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeReturns(reasons.map(c => { const x = object(meta(c, 'x_returns')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_returns')); return { key: key(n), title: text(n.record.title), kind: x.kind, quantity: x.quantity, unit: x.unit, assessment: x.assessment, disposition: x.disposition, recovered: x.recovered, recovered_unit: x.recovered_unit, evidence: x.evidence, note: x.note, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

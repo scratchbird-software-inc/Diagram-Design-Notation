@@ -69,6 +69,7 @@ import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES, type ForceSide } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS, type A3Section, type A3Kind } from '../../profiles/src/a3.js';
 import { scorMap } from './scor-map.js';
+import { circularReturns } from './circular-returns.js';
 import type { ProjectedRecord } from './project-core.js';
 import { productionFlow } from './production-flow.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
@@ -9421,6 +9422,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(causalLoop(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'production.flow@1')
         return { entries: resolvedText(productionFlow(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'circular.returns@1')
+        return { entries: resolvedText(circularReturns(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mvote.record@1')
         return { entries: resolvedText(mvoteRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'brain.record@1')

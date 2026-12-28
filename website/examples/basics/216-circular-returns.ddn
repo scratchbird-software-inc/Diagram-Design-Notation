@@ -1,0 +1,80 @@
+version ddn-next-1
+
+view Returns as circular.returns@1
+    with
+        id "returns"
+        title "Shop returns: what came back, why and where it went"
+    element R1 as container : Faulty
+        with
+            metadata.x_returns.kind reason
+            metadata.x_returns.note "Reported within the first year."
+        element R1P1 as object : Kettle
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 30
+                metadata.x_returns.unit "pcs"
+                metadata.x_returns.disposition repair
+                metadata.x_returns.assessment "Element failed after two months."
+                metadata.x_returns.recovered 20
+                metadata.x_returns.recovered_unit "pcs"
+                metadata.x_returns.evidence "Repair log R-17"
+        element R1P2 as object : Toaster
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 20
+                metadata.x_returns.unit "pcs"
+                metadata.x_returns.disposition recycle
+                metadata.x_returns.assessment "Casing cracked, not worth repairing."
+                metadata.x_returns.recovered 6.5
+                metadata.x_returns.recovered_unit "kg"
+                metadata.x_returns.evidence "Weighbridge ticket 4410"
+    element R2 as container : Wrong size
+        with
+            metadata.x_returns.kind reason
+        element R2P1 as object : Cotton jacket
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 12
+                metadata.x_returns.unit "pcs"
+                metadata.x_returns.disposition resell
+                metadata.x_returns.assessment "Unworn, tags on."
+        element R2P2 as object : Fabric offcuts
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 8.5
+                metadata.x_returns.unit "kg"
+                metadata.x_returns.disposition recycle
+                metadata.x_returns.recovered 8
+                metadata.x_returns.recovered_unit "kg"
+                metadata.x_returns.evidence "Collector receipt 2031"
+    element R3 as container : Changed mind
+        with
+            metadata.x_returns.kind reason
+        element R3P1 as object : Blender
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 38
+                metadata.x_returns.unit "pcs"
+                metadata.x_returns.disposition resell
+                metadata.x_returns.assessment "Sealed box."
+    element R4 as container : Damaged in transit
+        with
+            metadata.x_returns.kind reason
+            metadata.x_returns.note "The carrier claim is handled elsewhere."
+        element R4P1 as object : Desk lamp
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 5
+                metadata.x_returns.unit "pcs"
+                metadata.x_returns.disposition refurbish
+                metadata.x_returns.assessment "Shade bent, base sound."
+                metadata.x_returns.recovered 5
+                metadata.x_returns.recovered_unit "pcs"
+                metadata.x_returns.evidence "Refurbishment order 88"
+        element R4P2 as object : Glass bowls
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 24
+                metadata.x_returns.unit "pcs"
+                metadata.x_returns.disposition dispose
+                metadata.x_returns.assessment "Broken glass."

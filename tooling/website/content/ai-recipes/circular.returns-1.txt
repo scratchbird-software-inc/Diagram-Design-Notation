@@ -1,0 +1,26 @@
+TITLE: Returns and circular flows
+USE FOR: Which products came back, why, what happened to each, and what was recovered, counted one unit at a time?
+EXAMPLE:
+version ddn-next-1
+
+view Returns as circular.returns@1
+    with
+        title "Shop returns"
+    element R1 as container : Faulty
+        with
+            metadata.x_returns.kind reason
+        element R1P1 as object : Kettle
+            with
+                metadata.x_returns.kind product
+                metadata.x_returns.quantity 30
+                metadata.x_returns.unit "pcs"
+                metadata.x_returns.disposition repair
+                metadata.x_returns.assessment "Element failed."
+                metadata.x_returns.recovered 20
+                metadata.x_returns.recovered_unit "pcs"
+                metadata.x_returns.evidence "Repair log R-17"
+NOTES:
+- Reason = `container`; each product returned = an `object` written inside it. No view options.
+- `disposition` is one of: resell, repair, refurbish, remanufacture, recycle, dispose. `quantity` is a number (not negative, up to 3 decimals) with a `unit` text.
+- Shares are within one unit only (kg and pcs are never added, kg and kilogram are two units). Recovery = `recovered`, `recovered_unit`, `evidence`: drawn as written, never summed.
+- Left out: credit or refund decisions, certification, life-cycle assessment, a circularity score.
