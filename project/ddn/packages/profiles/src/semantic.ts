@@ -30,6 +30,7 @@ import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
 import { computeDiscovery } from './pdiscovery.js';
 import { computeRoleResp } from './role-resp.js';
+import { computeEmissions } from './emissions.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computePconformance } from './pconformance.js';
@@ -587,6 +588,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             objects.map(n => { const x = object(meta(n, 'x_role')); return { key: key(n), title: text(n.record.title), kind: x.kind, decision: x.decision, process: x.process, asset: x.asset, note: x.note, members: membersOf(n) }; }),
             mine.map(l => { const x = object(meta(l.item, 'x_role')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, raci: x.raci, note: x.note }; }));
         const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'emissions.inventory@1') {
+        // The kinds, the titles, the scope, the amounts, the units, the evidence, the factors (value, unit, source, year), the use links, the boundary and the period are the checks of emissions.ts: a wrong value is an error (a number that is not read, a scope that is not 1, 2 or 3, a date that is not a date, a unit that differs from the factor's, a link that is not from an activity to a factor); a missing one is a warning while drafting and an error in a review; repeated titles, an activity with no factor and no element at all are warnings. Nothing here converts a unit, supplies a factor or judges a total.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeEmissions(objects.map(n => { const x = object(meta(n, 'x_emissions')); return { key: key(n), title: text(n.record.title), kind: x.kind, value: x.value, per: x.per, source: x.source, year: x.year, scope: x.scope, amount: x.amount, unit: x.unit, evidence: x.evidence, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_emissions')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind }; }),
+            { organisation: getPath(view.record, 'projection.options.organisation'), period_start: getPath(view.record, 'projection.options.period_start'), period_end: getPath(view.record, 'projection.options.period_end'), approach: getPath(view.record, 'projection.options.approach') });
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'cohort.retention@1') {

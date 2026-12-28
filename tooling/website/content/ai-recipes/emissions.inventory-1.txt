@@ -1,0 +1,37 @@
+TITLE: Emissions inventory
+USE FOR: Documenting the arithmetic of an emissions inventory: activities, the factors they use with sources, and totals per scope.
+EXAMPLE:
+version ddn-next-1
+
+view Inventory as emissions.inventory@1
+    with
+        title "Bakery 2025"
+        projection
+            options
+                organisation "Corner Bakery Ltd"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+    element F1 as object : Natural gas
+        with
+            metadata.x_emissions.kind factor
+            metadata.x_emissions.value 0.184
+            metadata.x_emissions.per "kWh"
+            metadata.x_emissions.source "Gas supplier statement"
+            metadata.x_emissions.year 2025
+    element A1 as object : Oven gas
+        with
+            metadata.x_emissions.kind activity
+            metadata.x_emissions.scope 1
+            metadata.x_emissions.amount 48200
+            metadata.x_emissions.unit "kWh"
+            metadata.x_emissions.evidence "Gas invoices"
+    connect A1 to F1 as assoc
+        with
+            metadata.x_emissions.kind uses
+NOTES:
+- Factor and activity are both `object`; `kind` says which. An activity uses a factor through an `assoc` from the activity to the factor, one factor per activity.
+- Factor `value` is kg CO2e for ONE `per` unit. Activity `unit` must equal the factor's `per`; nothing is converted.
+- kg CO2e = amount x factor value, shown in full; t CO2e = kg / 1000 rounded half away from zero to 3 decimals. A total adds the unrounded kg, then rounds once.
+- Limits: amount 12 digits and 3 decimals, factor value 6 and 6, 40 activities, 20 factors, scope 1, 2 or 3.
+- No factors are supplied and nothing is reported or certified. A missing value is a warning while drafting and an error in review; a wrong value is an error.

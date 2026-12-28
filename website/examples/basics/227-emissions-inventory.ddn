@@ -1,0 +1,107 @@
+version ddn-next-1
+
+view Inventory as emissions.inventory@1
+    with
+        id "inventory"
+        title "Corner Bakery: emissions for 2025"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control: every site the bakery runs is included in full."
+    element F1 as object : Natural gas
+        with
+            metadata.x_emissions.kind factor
+            metadata.x_emissions.value 0.184
+            metadata.x_emissions.per "kWh"
+            metadata.x_emissions.source "Illustrative value written for this example"
+            metadata.x_emissions.year 2025
+    element F2 as object : Grid electricity
+        with
+            metadata.x_emissions.kind factor
+            metadata.x_emissions.value 0.233
+            metadata.x_emissions.per "kWh"
+            metadata.x_emissions.source "Illustrative value written for this example"
+            metadata.x_emissions.year 2025
+    element F3 as object : Diesel
+        with
+            metadata.x_emissions.kind factor
+            metadata.x_emissions.value 2.68
+            metadata.x_emissions.per "litre"
+            metadata.x_emissions.source "Illustrative value written for this example"
+            metadata.x_emissions.year 2024
+    element F4 as object : Paper packaging
+        with
+            metadata.x_emissions.kind factor
+            metadata.x_emissions.value 1.1
+            metadata.x_emissions.per "kg"
+            metadata.x_emissions.source "Illustrative value written for this example"
+            metadata.x_emissions.year 2024
+    element F5 as object : Passenger flights
+        with
+            metadata.x_emissions.kind factor
+            metadata.x_emissions.value 0.15
+            metadata.x_emissions.per "passenger-km"
+            metadata.x_emissions.source "Illustrative value written for this example"
+            metadata.x_emissions.year 2025
+    element A1 as object : Oven gas
+        with
+            metadata.x_emissions.kind activity
+            metadata.x_emissions.scope 1
+            metadata.x_emissions.amount 48200
+            metadata.x_emissions.unit "kWh"
+            metadata.x_emissions.evidence "Gas invoices, January to December"
+    element A2 as object : Delivery van diesel
+        with
+            metadata.x_emissions.kind activity
+            metadata.x_emissions.scope 1
+            metadata.x_emissions.amount 3150.5
+            metadata.x_emissions.unit "litre"
+            metadata.x_emissions.evidence "Fuel card statements"
+    element A3 as object : Shop electricity
+        with
+            metadata.x_emissions.kind activity
+            metadata.x_emissions.scope 2
+            metadata.x_emissions.amount 36400
+            metadata.x_emissions.unit "kWh"
+            metadata.x_emissions.evidence "Electricity bills for both shops"
+    element A4 as object : Bakery office electricity
+        with
+            metadata.x_emissions.kind activity
+            metadata.x_emissions.scope 2
+            metadata.x_emissions.amount 9800
+            metadata.x_emissions.unit "kWh"
+            metadata.x_emissions.evidence "Sub-meter readings"
+    element A5 as object : Packaging bought
+        with
+            metadata.x_emissions.kind activity
+            metadata.x_emissions.scope 3
+            metadata.x_emissions.amount 5200
+            metadata.x_emissions.unit "kg"
+            metadata.x_emissions.evidence "Purchase orders for paper bags and boxes"
+    element A6 as object : Staff flights
+        with
+            metadata.x_emissions.kind activity
+            metadata.x_emissions.scope 3
+            metadata.x_emissions.amount 12000
+            metadata.x_emissions.unit "passenger-km"
+            metadata.x_emissions.evidence "Booking list kept by the office"
+    connect A1 to F1 as assoc
+        with
+            metadata.x_emissions.kind uses
+    connect A2 to F3 as assoc
+        with
+            metadata.x_emissions.kind uses
+    connect A3 to F2 as assoc
+        with
+            metadata.x_emissions.kind uses
+    connect A4 to F2 as assoc
+        with
+            metadata.x_emissions.kind uses
+    connect A5 to F4 as assoc
+        with
+            metadata.x_emissions.kind uses
+    connect A6 to F5 as assoc
+        with
+            metadata.x_emissions.kind uses

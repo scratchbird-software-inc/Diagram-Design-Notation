@@ -108,6 +108,7 @@ export function createGraphFixture(profile) {
     }
     if (profile === 'qfd.house@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_qfd: { correlation: 'positive' } };
     if (profile === 'stakeholder.map@1') for (const d of definitions) d.metadata = d.category === 'relation' ? { x_stakeholder: { type: 'works with' } } : d.role === 'object' ? { x_stakeholder: { x: 3, y: 4 } } : d.metadata;
+    if (profile === 'emissions.inventory@1') for (const d of definitions) d.metadata = d.category === 'relation' ? { x_emissions: { kind: 'uses' } } : d.role === 'object' ? { x_emissions: { kind: 'activity', scope: 1, amount: 10, unit: 'kWh', evidence: 'Meter reading' } } : d.metadata;
     if (profile === 'causal.loop@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_causal: { polarity: 'positive' } };
     if (profile === 'wardley.map@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_wardley: { kind: 'dependency' } };
     if (profile === 'spag.diagram@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_spag: { kind: 'step', path: 'current', order: 1 } };

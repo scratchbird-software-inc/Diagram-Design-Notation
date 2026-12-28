@@ -2642,6 +2642,18 @@
       "third": "sketch"
     },
     {
+      "id": "emissions.inventory@1",
+      "title": "Corner Bakery: emissions for 2025",
+      "entry": "examples/basics/227-emissions-inventory.ddn",
+      "view": "inventory",
+      "svg": "gallery/profiles/emissions-inventory-1.svg",
+      "description": "emissions.inventory@1: the boundary, activities with amount times factor shown as kg and tonnes of CO2e, totals per scope and a table of the factors with their sources, with no bundled factors and nothing certified.",
+      "audience": "biz",
+      "name": "Emissions inventory",
+      "summary": "Shows activities times declared factors in kg and tonnes of CO2e, with totals per scope.",
+      "third": "sketch"
+    },
+    {
       "id": "cohort.retention@1",
       "title": "Shopping list app: how many people come back",
       "entry": "examples/basics/207-cohort-retention.ddn",
@@ -10015,6 +10027,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-223-process-conformance.ddn.svg"
+    },
+    {
+      "id": "examples-basics-227-emissions-inventory.ddn",
+      "entry": "examples/basics/227-emissions-inventory.ddn",
+      "title": "Corner Bakery: emissions for 2025",
+      "views": [
+        {
+          "id": "inventory",
+          "title": "Corner Bakery: emissions for 2025",
+          "profile": "emissions.inventory@1",
+          "elements": 11,
+          "relations": 6
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-227-emissions-inventory.ddn.svg"
     }
   ],
   "counts": {

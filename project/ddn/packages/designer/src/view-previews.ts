@@ -133,6 +133,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'kano.model@1': ['kano'],
     'process.discovery@1': ['pdiscovery'],
     'role.resp@1': ['roleresp'],
+    'emissions.inventory@1': ['emissions'],
     'cohort.retention@1': ['cohort'],
     'scenario.calc@1': ['scnc'],
     'process.conformance@1': ['pconformance'],
@@ -488,6 +489,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'pdiscovery': { [[4,4],[30,4],[17,22],[4,40],[30,40]].forEach(([x,y])=>rect(x!,y!,22,10,colours[2]!,3)); line(15,14,26,22,muted,1); line(41,14,30,22,muted,1); line(26,32,15,40,muted,1); line(30,32,41,40,muted,1); arrow(48,45,72,45,muted); break; }
         case 'roleresp': { [0,1,2].forEach(c=>{rect(4+c*26,4,22,10,colours[1]!,1);[0,1].forEach(r=>rect(4+c*26,18+r*12,22,10,colours[2]!,1));});rect(4,46,76,3,muted,1); break; }
+        case 'emissions': { rect(4,4,100,14,colours[1]!,2);rect(4,22,100,10,colours[2]!,1);rect(4,34,100,10,colours[2]!,1);rect(4,46,100,10,colours[2]!,1);line(36,22,36,56,muted,1);line(70,22,70,56,muted,1);rect(74,48,30,8,colours[3]!,1); break; }
         case 'cohort': {
             [0,1,2,3,4].forEach(r=>[0,1,2,3,4].forEach(c=>{if(c<5-r)rect(4+c*15,4+r*11,13,9,colours[(c+r)%2===0?1:2]!,1);}));rect(4,60,73,3,muted,1);
             break;
