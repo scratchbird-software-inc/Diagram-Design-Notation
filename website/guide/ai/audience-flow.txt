@@ -1,0 +1,23 @@
+DDN DIAGRAM TYPES FOR: Process flows
+Steps, decisions and hand-offs, drawn as they happen.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+* bpmn.basic@1 - Business process: Shows a business process with tasks, choices and who does them.
+  bpmn.choreography@1 - Business exchange: Shows the messages two or more companies swap, in order.
+  bpmn.conversation@1 - Business conversation: Shows which companies talk about what.
+  bpmn.process@1 - Business process, full: The full set of business-process symbols.
+  cmmn.basic@1 - Case work: Shows work that has no fixed order, such as a legal or care case.
+  cmmn.complete@1 - Case work, full: The full set of case-work symbols.
+  epc.basic@1 - Event-driven process: Shows a process as events and the functions they trigger.
+  epc.complete@1 - Event-driven process, with owners: The same, with the people, systems and data each function uses.
+* flow.basic@1 - Flowchart: Shows the steps of a job and the choices along the way.
+  flow.documented@2 - Documented flowchart: A flowchart that also names who does each step and which papers it uses.
+  flow.iso5807@1 - Standard flowchart: A flowchart drawn with the classic ISO symbols.
+* lineage.dataset@1 - Dataset lineage: Shows where data came from, and how sure we are about each step.
+* pdpc.chart@1 - Process decision program chart: Shows the plan's steps, what could go wrong at each, and the countermeasures chosen.
+* prov.record@1 - Provenance record: Shows what was made, what happened and who was responsible, with the links between them.
+* runlin.record@1 - Run lineage record: Shows which jobs ran, what each run read and wrote, and what happened in each run.
+* sipoc.table@1 - SIPOC table: Shows the edges of a process: who supplies it, what goes in, what comes out.
+  uml.activity@1 - Activity flow: Shows the steps of a job, including steps done side by side.
+  uml.activity@2 - Activity flow, newer rules: The same, checked against newer rules.
