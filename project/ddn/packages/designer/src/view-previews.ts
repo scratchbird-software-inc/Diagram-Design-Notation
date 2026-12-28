@@ -134,6 +134,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'role.resp@1': ['roleresp'],
     'cohort.retention@1': ['cohort'],
     'scenario.calc@1': ['scnc'],
+    'capability.plan@1': ['capability'],
     'attribution.record@1': ['attribution'],
     'production.flow@1': ['production'],
     'circular.returns@1': ['returns'],
@@ -481,6 +482,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             break;
         }
         case 'scnc': { [0,1].forEach(r=>[0,1,2].forEach(c=>rect(4+c*26,4+r*10,24,8,colours[(r+c)%2?1:2]!,1))); line(6,46,26,36,muted,1.5); line(26,36,46,40,muted,1.5); line(46,40,72,28,muted,1.5); break; }
+        case 'capability': { rect(4,4,80,8,colours[1]!,1); [0,1,2,3].forEach(c=>rect(4+c*21,16,19,10,colours[c>0&&c<3?2:3]!,1)); [0,1].forEach(c=>rect(4+c*41,30,39,12,colours[3]!,1)); break; }
         case 'attribution': {
             [0,1].forEach(r=>[0,1,2].forEach(c=>{rect(4+c*26,4+r*14,18,10,colours[(c+r)%2===0?1:2]!,1);if(c<2)line(22+c*26,9+r*14,30+c*26,9+r*14,muted,1);}));[0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(4+c*26,36+r*10,24,8,colours[3]!,1)));
             break;

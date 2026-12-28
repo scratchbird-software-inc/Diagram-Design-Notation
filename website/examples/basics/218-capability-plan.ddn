@@ -1,0 +1,79 @@
+version ddn-next-1
+
+view Plan as capability.plan@1
+    with
+        id "plan"
+        title "Dana's development plan for the year"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+    element C1 as container : Data analysis
+        with
+            metadata.x_capability.kind capability
+            metadata.x_capability.current "Working"
+            metadata.x_capability.target "Expert"
+            metadata.x_capability.note "Builds the quarterly sales model and is ready to lead analyses for other teams."
+        element C1E1 as object : Built the quarterly sales model alone
+            with
+                metadata.x_capability.kind evidence
+                metadata.x_capability.source "Manager review, March 2026"
+                metadata.x_capability.note "Reviewed twice before it was used."
+        element C1E2 as object : Passed the internal statistics course
+            with
+                metadata.x_capability.kind evidence
+                metadata.x_capability.source "Course record"
+        element C1A1 as object : Take the advanced modelling course
+            with
+                metadata.x_capability.kind action
+                metadata.x_capability.owner "Dana"
+                metadata.x_capability.due "June 2026"
+                metadata.x_capability.status in-progress
+        element C1A2 as object : Lead one analysis for the finance team
+            with
+                metadata.x_capability.kind action
+                metadata.x_capability.owner "Dana"
+                metadata.x_capability.due "Third quarter"
+                metadata.x_capability.status planned
+    element C2 as container : Presenting
+        with
+            metadata.x_capability.kind capability
+            metadata.x_capability.current "Basic"
+            metadata.x_capability.target "Working"
+        element C2E1 as object : Gave a short update to the team in January
+            with
+                metadata.x_capability.kind evidence
+                metadata.x_capability.source "Meeting notes"
+        element C2A1 as object : Present the monthly results to the board
+            with
+                metadata.x_capability.kind action
+                metadata.x_capability.owner "Sam"
+                metadata.x_capability.due "Every month"
+                metadata.x_capability.status planned
+        element C2A2 as object : Join the speaking club
+            with
+                metadata.x_capability.kind action
+                metadata.x_capability.owner "Dana"
+                metadata.x_capability.due "Spring 2026"
+                metadata.x_capability.status done
+        element C2A3 as object : Take the voice coaching workshop
+            with
+                metadata.x_capability.kind action
+                metadata.x_capability.owner "Dana"
+                metadata.x_capability.due "March 2026"
+                metadata.x_capability.status dropped
+    element C3 as container : Team coaching
+        with
+            metadata.x_capability.kind capability
+            metadata.x_capability.current "Strong"
+            metadata.x_capability.target "Working"
+            metadata.x_capability.note "Two mentees move to a colleague this year, so less time goes here."
+        element C3E1 as object : Two mentees promoted within a year
+            with
+                metadata.x_capability.kind evidence
+                metadata.x_capability.source "Manager review, June 2026"
+        element C3A1 as object : Hand over the mentoring notes
+            with
+                metadata.x_capability.kind action
+                metadata.x_capability.owner "Sam"
+                metadata.x_capability.due "July 2026"
+                metadata.x_capability.status in-progress
