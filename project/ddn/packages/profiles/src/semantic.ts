@@ -28,6 +28,7 @@ import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
+import { computeDiscovery } from './pdiscovery.js';
 import { computeRoleResp } from './role-resp.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
@@ -565,6 +566,13 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             objects.map(n => { const x = object(meta(n, 'x_kano')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, functional: x.functional, dysfunctional: x.dysfunctional, who: x.who, note: x.note, members: membersOf(n) }; }),
             getPath(view.record, 'projection.options.kano_table'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'process.discovery@1') {
+        // The kinds (event), the case, activity and finish time, the start time, the limits, names that differ only in capitals, events with the same time or written twice, a container or a relation, and an empty log are the checks of pdiscovery.ts and eventlog.ts: a wrong value is an error; a missing one (a kind, a case, an activity, a finish time) is a warning while drafting and an error in a review; the rest are warnings.
+        const objects = nodes.filter(n => role(n) === 'object'), strays = [...nodes.filter(n => role(n) === 'container').map(n => ({ key: key(n), title: text(n.record.title), what: 'container' as const })), ...links.map(l => ({ key: key(l.item), title: text(l.item.record.title), what: 'relation' as const }))];
+        const found = computeDiscovery(objects.map(n => { const x = object(meta(n, 'x_pdiscovery')); return { key: key(n), title: text(n.record.title), kind: x.kind, case: x.case, activity: x.activity, at: x.at, start: x.start, note: x.note }; }), strays);
+        const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...links.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'role.resp@1') {

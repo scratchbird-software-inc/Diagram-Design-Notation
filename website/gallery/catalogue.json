@@ -2762,6 +2762,18 @@
       "third": "sketch"
     },
     {
+      "id": "process.discovery@1",
+      "title": "Online shop: how orders were handled in one week",
+      "entry": "examples/basics/222-process-discovery.ddn",
+      "view": "orders",
+      "svg": "gallery/profiles/process-discovery-1.svg",
+      "description": "process.discovery@1: the directly-follows graph of an event log with a count on every arrow, tables of the activities, the observed variants and the cases.",
+      "audience": "flow",
+      "name": "Process discovery from events",
+      "summary": "Draws what an event log shows: activities, how often one followed another, and the variants.",
+      "third": "sketch"
+    },
+    {
       "id": "role.resp@1",
       "title": "Community garden: who does what",
       "entry": "examples/basics/217-role-resp.ddn",
@@ -9715,6 +9727,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-210-causal-loop.ddn.svg"
+    },
+    {
+      "id": "examples-basics-222-process-discovery.ddn",
+      "entry": "examples/basics/222-process-discovery.ddn",
+      "title": "Online shop: how orders were handled in one week",
+      "views": [
+        {
+          "id": "orders",
+          "title": "Online shop: how orders were handled in one week",
+          "profile": "process.discovery@1",
+          "elements": 29,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-222-process-discovery.ddn.svg"
     },
     {
       "id": "examples-basics-213-scor-map.ddn",
