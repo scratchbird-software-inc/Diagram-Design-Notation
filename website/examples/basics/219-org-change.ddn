@@ -1,0 +1,110 @@
+version ddn-next-1
+
+view Ticketing as org.change@1
+    with
+        id "ticketing"
+        title "Moving customer support to a new ticket system"
+    element Agents as object : Support agents
+        with
+            metadata.x_orgchange.kind group
+    element Leads as object : Team leads
+        with
+            metadata.x_orgchange.kind group
+            metadata.x_orgchange.note "Two of the five leads also cover the evening shift."
+    element Billing as object : Billing team
+        with
+            metadata.x_orgchange.kind group
+    element I1 as object : Learn a new ticket screen in the first month
+        with
+            metadata.x_orgchange.kind impact
+            metadata.x_orgchange.group "Support agents"
+    element I2 as object : Answer from one shared inbox instead of three
+        with
+            metadata.x_orgchange.kind impact
+            metadata.x_orgchange.group "Support agents"
+    element I3 as object : Review reports from a new dashboard each Monday
+        with
+            metadata.x_orgchange.kind impact
+            metadata.x_orgchange.group "Team leads"
+    element I4 as object : Receive refund requests as tickets, not by email
+        with
+            metadata.x_orgchange.kind impact
+            metadata.x_orgchange.group "Billing team"
+    element C1 as object : Will the old tickets still be searchable?
+        with
+            metadata.x_orgchange.kind concern
+            metadata.x_orgchange.raised_by "Support agents"
+    element C2 as object : We have no time for training during the busy season
+        with
+            metadata.x_orgchange.kind concern
+            metadata.x_orgchange.raised_by "Team leads"
+    element C3 as object : Refund requests may get lost in the switch
+        with
+            metadata.x_orgchange.kind concern
+            metadata.x_orgchange.raised_by "Billing team"
+    element C4 as object : Customers may notice slower answers at first
+        with
+            metadata.x_orgchange.kind concern
+            metadata.x_orgchange.raised_by "Team leads"
+            metadata.x_orgchange.note "Raised again at the March meeting."
+    element V1 as object : Move the last ten years of tickets into the new system
+        with
+            metadata.x_orgchange.kind intervention
+            metadata.x_orgchange.owner "Mira Okafor"
+            metadata.x_orgchange.due "2026-02-14"
+            metadata.x_orgchange.status done
+    element V2 as object : Run two half-day training sessions per shift
+        with
+            metadata.x_orgchange.kind intervention
+            metadata.x_orgchange.owner "Jonas Weber"
+            metadata.x_orgchange.due "2026-03-01"
+            metadata.x_orgchange.status in-progress
+    element V3 as object : Keep the email address for refunds for a month
+        with
+            metadata.x_orgchange.kind intervention
+            metadata.x_orgchange.owner "Priya Nair"
+            metadata.x_orgchange.due "2026-03-15"
+            metadata.x_orgchange.status planned
+    element V4 as object : Hire two temporary agents for the first month
+        with
+            metadata.x_orgchange.kind intervention
+            metadata.x_orgchange.owner "Jonas Weber"
+            metadata.x_orgchange.due "before the busy season"
+            metadata.x_orgchange.status dropped
+    element O1 as object : Share of tickets answered within one hour
+        with
+            metadata.x_orgchange.kind outcome
+            metadata.x_orgchange.measure "Percent of tickets in the first week of each month"
+            metadata.x_orgchange.unit "percent"
+            metadata.x_orgchange.before 71
+            metadata.x_orgchange.after 78
+    element O2 as object : Average wait on the phone
+        with
+            metadata.x_orgchange.kind outcome
+            metadata.x_orgchange.measure "Minutes, measured by the phone system"
+            metadata.x_orgchange.unit "minutes"
+            metadata.x_orgchange.before 6.5
+            metadata.x_orgchange.after 5.25
+    element O3 as object : Refund requests handled in a day
+        with
+            metadata.x_orgchange.kind outcome
+            metadata.x_orgchange.measure "Percent of refund requests"
+            metadata.x_orgchange.unit "percent"
+            metadata.x_orgchange.before 92
+            metadata.x_orgchange.after 92
+    connect V1 to C1 as assoc
+        with
+            metadata.x_orgchange.kind addresses
+    connect V2 to C2 as assoc
+        with
+            metadata.x_orgchange.kind addresses
+    connect V2 to C4 as assoc
+        with
+            metadata.x_orgchange.kind addresses
+    connect V3 to C3 as assoc
+        with
+            metadata.x_orgchange.kind addresses
+            metadata.x_orgchange.note "Only the first month is covered."
+    connect V4 to C2 as assoc
+        with
+            metadata.x_orgchange.kind addresses

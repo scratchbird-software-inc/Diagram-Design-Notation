@@ -6,6 +6,7 @@ import { projectNativeGraph } from './graph-native.js';
 export type { GraphProjectionResult, GraphProjectionOptions } from './graph-common.js';
 import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@ddn/types';
 import { roleDescriptor } from '../../profiles/src/core.js';
+import { orgChange } from './org-change.js';
 import { computeStockFlow, stockFlowCaption } from '../../profiles/src/stockflow.js';
 import { formatNumber } from '../../profiles/src/expression.js';
 import { parseRailroad, type RailNode } from '../../profiles/src/railroad.js';
@@ -9779,6 +9780,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(capabilityPlan(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'attribution.record@1')
         return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'org.change@1')
+        return { entries: resolvedText(orgChange(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'olap.cube@1')
         return { entries: resolvedText(olapCube(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'causal.loop@1')
