@@ -1,0 +1,37 @@
+TITLE: BIM information requirements
+USE FOR: Which facts must a building model state about which elements, and what a checker reported for each rule?
+EXAMPLE:
+version ddn-next-1
+
+view Walls as bim.requirements@1
+    with
+        title "What the model must say"
+    element S1 as container : Walls are classified
+        with
+            metadata.x_ids.kind spec
+            metadata.x_ids.ifc_version IFC4
+        element F1 as object
+            with
+                metadata.x_ids.kind facet
+                metadata.x_ids.side applicability
+                metadata.x_ids.facet_type entity
+                metadata.x_ids.name "IFCWALL"
+        element F2 as object
+            with
+                metadata.x_ids.kind facet
+                metadata.x_ids.side requirement
+                metadata.x_ids.facet_type classification
+                metadata.x_ids.cardinality required
+                metadata.x_ids.value "EF_25"
+    element R1 as object : Model v3
+        with
+            metadata.x_ids.kind result
+            metadata.x_ids.spec "Walls are classified"
+            metadata.x_ids.checker "Solibri"
+            metadata.x_ids.checked 148
+            metadata.x_ids.failed 12
+NOTES:
+- Specification = `container` (kind spec, `ifc_version` IFC2X3, IFC4 or IFC4X3); facet = `object` INSIDE it (kind facet); result = `object` OUTSIDE every specification (kind result). No relations, no view options.
+- Facet: `side` applicability or requirement; `facet_type` entity, attribute, classification, property, material or partof; parameters are text fields (name, value, system, property_set, data_type, predefined_type, entity, relation). Requirement facets need `cardinality` required, optional or prohibited.
+- Result: `spec` is the specification title; `checked` and `failed` are whole numbers; passed = checked - failed. Results are supplied, never checked here.
+- Left out: reading or writing IDS files, reading IFC, checking a model.

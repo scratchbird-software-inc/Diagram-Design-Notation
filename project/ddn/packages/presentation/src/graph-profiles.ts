@@ -77,6 +77,7 @@ import { numberLabel, pointsPath, colors } from './data-common.js';
 import { computeIrel, irelCaption, irelRadius, irelCentre } from '../../profiles/src/irel.js';
 import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES, type ForceSide } from '../../profiles/src/force.js';
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS, type A3Section, type A3Kind } from '../../profiles/src/a3.js';
+import { bimRequirements } from './bim-requirements.js';
 import { wardleyMap } from './wardley-map.js';
 import { scorMap } from './scor-map.js';
 import { circularReturns } from './circular-returns.js';
@@ -9834,6 +9835,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(pdpcChart(entries, all, frame, view), profile), diagnostics, unavailable };
     if (profile === 'a3.sheet@1')
         return { entries: resolvedText(a3Sheet(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'bim.requirements@1')
+        return { entries: resolvedText(bimRequirements(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'wardley.map@1')
         return { entries: resolvedText(wardleyMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scor.map@1')
