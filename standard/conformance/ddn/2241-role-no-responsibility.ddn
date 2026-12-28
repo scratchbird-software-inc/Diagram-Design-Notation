@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Lead"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Deputy"
+        metadata
+            x_role
+                kind "role"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "Roles with no responsibility at all are a warning: the columns have headers only and there is no table of responsibilities"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+        background
+            color "#ffffff"

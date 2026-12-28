@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Old tickets searchable?"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Support agents"
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Move old tickets"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Mira"
+                due "2026-02-14"
+                status "done"
+
+element "conf::v2" as "object"
+    with
+        id "conf::v2"
+        title "Training sessions"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Jonas"
+                due "2026-03-01"
+                status "in-progress"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::c1"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "Concerns and interventions and no outcome: the outcomes table is not drawn"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::v1"
+                item
+                    id "conf::v2"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

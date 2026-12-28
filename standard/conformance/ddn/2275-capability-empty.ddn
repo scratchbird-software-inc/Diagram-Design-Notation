@@ -1,0 +1,24 @@
+version ddn-next-1
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Stray evidence"
+        metadata
+            x_capability
+                kind "evidence"
+                source "A source"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "No capability is a warning: only the caption 0 capabilities, 0 evidence items, 0 actions and the sentence about the author stand, with the line for what is not drawn (the only element is a piece of evidence outside every capability, because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::x1"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

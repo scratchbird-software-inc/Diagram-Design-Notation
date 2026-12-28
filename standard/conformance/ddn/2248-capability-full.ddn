@@ -1,0 +1,224 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Data analysis"
+        metadata
+            x_capability
+                kind "capability"
+                current "Working"
+                target "Expert"
+                note "Builds the quarterly sales model and is ready to lead analyses for other teams."
+        members
+            item
+                id "conf::c1c0"
+            item
+                id "conf::c1c1"
+            item
+                id "conf::c1c2"
+            item
+                id "conf::c1c3"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Built the quarterly sales model alone"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Manager review, March 2026"
+                note "Reviewed twice before it was used."
+
+element "conf::c1c1" as "object"
+    with
+        id "conf::c1c1"
+        title "Passed the internal statistics course"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Course record"
+
+element "conf::c1c2" as "object"
+    with
+        id "conf::c1c2"
+        title "Take the advanced modelling course"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "June 2026"
+                status "in-progress"
+
+element "conf::c1c3" as "object"
+    with
+        id "conf::c1c3"
+        title "Lead one analysis for the finance team"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "Third quarter"
+                status "planned"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Presenting"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Working"
+        members
+            item
+                id "conf::c2c0"
+            item
+                id "conf::c2c1"
+            item
+                id "conf::c2c2"
+            item
+                id "conf::c2c3"
+
+element "conf::c2c0" as "object"
+    with
+        id "conf::c2c0"
+        title "Gave a short update to the team in January"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Meeting notes"
+
+element "conf::c2c1" as "object"
+    with
+        id "conf::c2c1"
+        title "Present the monthly results to the board"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Every month"
+                status "planned"
+
+element "conf::c2c2" as "object"
+    with
+        id "conf::c2c2"
+        title "Join the speaking club"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "Spring 2026"
+                status "done"
+
+element "conf::c2c3" as "object"
+    with
+        id "conf::c2c3"
+        title "Take the voice coaching workshop"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "March 2026"
+                status "dropped"
+                note "The workshop was cancelled."
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        title "Team coaching"
+        metadata
+            x_capability
+                kind "capability"
+                current "Strong"
+                target "Working"
+                note "Two mentees move to a colleague this year, so less time goes here."
+        members
+            item
+                id "conf::c3c0"
+            item
+                id "conf::c3c1"
+
+element "conf::c3c0" as "object"
+    with
+        id "conf::c3c0"
+        title "Two mentees promoted within a year"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Manager review, June 2026"
+
+element "conf::c3c1" as "object"
+    with
+        id "conf::c3c1"
+        title "Hand over the mentoring notes"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "July 2026"
+                status "in-progress"
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        title "Budget management"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Basic"
+        members
+            item
+                id "conf::c4c0"
+
+element "conf::c4c0" as "object"
+    with
+        id "conf::c4c0"
+        title "Tracked the team budget for two quarters"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Finance report"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "A full plan on the scale Basic, Working, Strong, Expert: four capabilities with gaps 2, 1, -1 and 0, five pieces of evidence and six actions of every status; the descriptions, the notes of a piece of evidence and of an action are listed or drawn as the chapter says"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c1c1"
+                item
+                    id "conf::c1c2"
+                item
+                    id "conf::c1c3"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2c0"
+                item
+                    id "conf::c2c1"
+                item
+                    id "conf::c2c2"
+                item
+                    id "conf::c2c3"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c3c0"
+                item
+                    id "conf::c3c1"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4c0"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

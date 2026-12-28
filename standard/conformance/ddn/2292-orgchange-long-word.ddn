@@ -1,0 +1,87 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Extraordinarilylonggroupnamewithoutanyspacesatall"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Impact"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Extraordinarilylonggroupnamewithoutanyspacesatall"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Concern"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Anna"
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Intervention"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Ownerwithaverylongnamethatneverbreaks"
+                due "soon"
+                status "planned"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Outcome"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure"
+                unit "unit"
+                before 1
+                after 2
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::c1"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "A word wider than its column widens the column in every row and the tables grow with it; no word is split"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::v1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

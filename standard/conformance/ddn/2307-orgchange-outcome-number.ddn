@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Words as numbers"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Count"
+                unit "tickets"
+                before "many"
+                after 12
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "A comma"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Count"
+                unit "tickets"
+                before 3
+                after "1,5"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Fine"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Count"
+                unit "tickets"
+                before 3
+                after 5
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "A before or an after that is not a number is an error: it is drawn as written with (not read) and the outcome has no difference"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "No time to train"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Team leads"
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Temporary agents"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Priya"
+                due "after the launch"
+                status "dropped"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::c1"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "A dropped intervention is still a link that was written: its concern is not listed as having none"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::v1"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

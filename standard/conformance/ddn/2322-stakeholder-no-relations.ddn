@@ -1,0 +1,72 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Alpha"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 2
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Beta"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 3
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Gamma"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 4
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Delta"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 5
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Epsilon"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 1
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "Stakeholders and no relationship: the relationships panel shows the discs only, there is no table of relationships and each stakeholder has 0 links"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+        projection
+            options
+        background
+            color "#ffffff"

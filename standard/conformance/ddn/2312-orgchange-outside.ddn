@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Support agents"
+        metadata
+            x_orgchange
+                kind "group"
+        members
+            item
+                id "conf::i1"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Learn a new ticket screen"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Support agents"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "An element written inside an element is an error: the inner one is still read as what its kind says"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::i1"
+        projection
+            options
+        background
+            color "#ffffff"

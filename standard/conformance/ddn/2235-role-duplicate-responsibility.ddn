@@ -1,0 +1,110 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Lead"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "First"
+        metadata
+            x_role
+                kind "responsibility"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "FIRST"
+        metadata
+            x_role
+                kind "responsibility"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "Two responsibilities with one title ignoring capital letters are a warning: both are drawn and counted"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"

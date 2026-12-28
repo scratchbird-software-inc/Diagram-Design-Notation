@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "The regional planning committee of the neighbouring municipality"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 4
+                role "Decides whether the building permit may be granted under the regional plan"
+                concerns "Traffic on the access road during and after the building work, the height of the new building and the loss of trees along the street"
+                note "Extraordinarilylongnotewithoutanyspaces that is written once"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Extraordinarilylongstakeholdernamewithoutspaces"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 2
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_stakeholder
+                type "Has formally objected in writing to the application on three separate occasions"
+                direction "directed"
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens its column: the two dimension names (also in the four corner labels), a stakeholder, its role and concerns, a relationship type and the notes; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::r1"
+        projection
+            options
+                x_axis "how much the stakeholder is interested in the outcome of the project"
+                y_axis "how much influence the stakeholder has over the decision"
+        background
+            color "#ffffff"

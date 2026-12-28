@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this map yet"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Nothing written is a warning: the caption reads 0 needs, 0 components, 0 dependencies, 0 movements, the bands and the axis stand empty and the table says no needs or components (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"

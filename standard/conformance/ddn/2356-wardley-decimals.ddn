@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution "0.500"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Three decimals"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.123
+                visibility 0.9
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Text half"
+        metadata
+            x_wardley
+                kind "component"
+                evolution "0.5"
+                visibility 0.7
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Trailing zero"
+        metadata
+            x_wardley
+                kind "component"
+                evolution "0.50"
+                visibility 0.5
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "One as text"
+        metadata
+            x_wardley
+                kind "component"
+                evolution "1.000"
+                visibility 0.3
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Numbers with up to three decimals are exact: 0.123, 0.5 written as text, 0.50 and 1.000 are read as 123, 500, 500 and 1000 thousandths and drawn as 0.123, 0.5, 0.5 and 1"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+        projection
+            options
+        background
+            color "#ffffff"

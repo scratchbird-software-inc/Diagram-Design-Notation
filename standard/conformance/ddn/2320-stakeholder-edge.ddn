@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Low low"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "High low"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 1
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Low high"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 5
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "High high"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 5
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "Values at the ends of the scale: a disc at the lowest or the highest value stands 16 inside the edge of the plot, never on it"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,202 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Lead"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "First"
+        metadata
+            x_role
+                kind "responsibility"
+                process "Weekly review"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Second"
+        metadata
+            x_role
+                kind "responsibility"
+                asset "Customer register"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Third"
+        metadata
+            x_role
+                kind "responsibility"
+                process "Monthly close"
+                asset "Ledger"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Fourth"
+        metadata
+            x_role
+                kind "responsibility"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p3"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p3"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p4"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p4"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "The texts that link a responsibility to a process and to an asset are drawn as written in a list (a process alone, an asset alone, both); nothing is looked up"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+        projection
+            options
+        background
+            color "#ffffff"

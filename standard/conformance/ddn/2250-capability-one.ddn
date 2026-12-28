@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Writing"
+        metadata
+            x_capability
+                kind "capability"
+                current "Learning"
+                target "Confident"
+        members
+            item
+                id "conf::c1c0"
+            item
+                id "conf::c1c1"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Wrote the team handbook"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Handbook page"
+
+element "conf::c1c1" as "object"
+    with
+        id "conf::c1c1"
+        title "Write a case study"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "September"
+                status "planned"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "One capability on a scale of two levels (the least allowed) with one piece of evidence and one action: the caption reads 1 capability, 1 evidence item, 1 action"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c1c1"
+        projection
+            options
+                levels "Learning; Confident"
+        background
+            color "#ffffff"

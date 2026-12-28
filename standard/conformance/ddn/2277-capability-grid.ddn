@@ -1,0 +1,635 @@
+version ddn-next-1
+
+element "conf::c0" as "container"
+    with
+        id "conf::c0"
+        title "Reading"
+        metadata
+            x_capability
+                kind "capability"
+                current "Beginner"
+                target "Basic"
+        members
+            item
+                id "conf::c0c0"
+
+element "conf::c0c0" as "object"
+    with
+        id "conf::c0c0"
+        title "Action 1.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 1"
+                status "planned"
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Writing"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Strong"
+        members
+            item
+                id "conf::c1c0"
+            item
+                id "conf::c1c1"
+            item
+                id "conf::c1c2"
+            item
+                id "conf::c1c3"
+            item
+                id "conf::c1c4"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Evidence 2.1"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 2.1"
+
+element "conf::c1c1" as "object"
+    with
+        id "conf::c1c1"
+        title "Action 2.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 2"
+                status "in-progress"
+
+element "conf::c1c2" as "object"
+    with
+        id "conf::c1c2"
+        title "Action 2.2"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 3"
+                status "done"
+
+element "conf::c1c3" as "object"
+    with
+        id "conf::c1c3"
+        title "Action 2.3"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 4"
+                status "dropped"
+
+element "conf::c1c4" as "object"
+    with
+        id "conf::c1c4"
+        title "Action 2.4"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 5"
+                status "planned"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Listening"
+        metadata
+            x_capability
+                kind "capability"
+                current "Working"
+                target "Expert"
+        members
+            item
+                id "conf::c2c0"
+            item
+                id "conf::c2c1"
+            item
+                id "conf::c2c2"
+            item
+                id "conf::c2c3"
+            item
+                id "conf::c2c4"
+
+element "conf::c2c0" as "object"
+    with
+        id "conf::c2c0"
+        title "Evidence 3.1"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 3.1"
+
+element "conf::c2c1" as "object"
+    with
+        id "conf::c2c1"
+        title "Evidence 3.2"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 3.2"
+
+element "conf::c2c2" as "object"
+    with
+        id "conf::c2c2"
+        title "Action 3.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 3"
+                status "done"
+
+element "conf::c2c3" as "object"
+    with
+        id "conf::c2c3"
+        title "Action 3.2"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 4"
+                status "dropped"
+
+element "conf::c2c4" as "object"
+    with
+        id "conf::c2c4"
+        title "Action 3.3"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 5"
+                status "planned"
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        title "Speaking"
+        metadata
+            x_capability
+                kind "capability"
+                current "Strong"
+                target "Working"
+        members
+            item
+                id "conf::c3c0"
+            item
+                id "conf::c3c1"
+
+element "conf::c3c0" as "object"
+    with
+        id "conf::c3c0"
+        title "Action 4.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 4"
+                status "dropped"
+
+element "conf::c3c1" as "object"
+    with
+        id "conf::c3c1"
+        title "Action 4.2"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 5"
+                status "planned"
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        title "Planning"
+        metadata
+            x_capability
+                kind "capability"
+                current "Advanced"
+                target "Advanced"
+        members
+            item
+                id "conf::c4c0"
+            item
+                id "conf::c4c1"
+
+element "conf::c4c0" as "object"
+    with
+        id "conf::c4c0"
+        title "Evidence 5.1"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 5.1"
+
+element "conf::c4c1" as "object"
+    with
+        id "conf::c4c1"
+        title "Action 5.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 5"
+                status "planned"
+
+element "conf::c5" as "container"
+    with
+        id "conf::c5"
+        title "Analysis"
+        metadata
+            x_capability
+                kind "capability"
+                current "Beginner"
+                target "Basic"
+        members
+            item
+                id "conf::c5c0"
+            item
+                id "conf::c5c1"
+            item
+                id "conf::c5c2"
+            item
+                id "conf::c5c3"
+            item
+                id "conf::c5c4"
+            item
+                id "conf::c5c5"
+
+element "conf::c5c0" as "object"
+    with
+        id "conf::c5c0"
+        title "Evidence 6.1"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 6.1"
+
+element "conf::c5c1" as "object"
+    with
+        id "conf::c5c1"
+        title "Evidence 6.2"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 6.2"
+
+element "conf::c5c2" as "object"
+    with
+        id "conf::c5c2"
+        title "Action 6.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 6"
+                status "in-progress"
+
+element "conf::c5c3" as "object"
+    with
+        id "conf::c5c3"
+        title "Action 6.2"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 7"
+                status "done"
+
+element "conf::c5c4" as "object"
+    with
+        id "conf::c5c4"
+        title "Action 6.3"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 8"
+                status "dropped"
+
+element "conf::c5c5" as "object"
+    with
+        id "conf::c5c5"
+        title "Action 6.4"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 9"
+                status "planned"
+
+element "conf::c6" as "container"
+    with
+        id "conf::c6"
+        title "Coaching"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Strong"
+        members
+            item
+                id "conf::c6c0"
+            item
+                id "conf::c6c1"
+            item
+                id "conf::c6c2"
+
+element "conf::c6c0" as "object"
+    with
+        id "conf::c6c0"
+        title "Action 7.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 7"
+                status "done"
+
+element "conf::c6c1" as "object"
+    with
+        id "conf::c6c1"
+        title "Action 7.2"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 8"
+                status "dropped"
+
+element "conf::c6c2" as "object"
+    with
+        id "conf::c6c2"
+        title "Action 7.3"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 9"
+                status "planned"
+
+element "conf::c7" as "container"
+    with
+        id "conf::c7"
+        title "Budgeting"
+        metadata
+            x_capability
+                kind "capability"
+                current "Working"
+                target "Expert"
+        members
+            item
+                id "conf::c7c0"
+            item
+                id "conf::c7c1"
+            item
+                id "conf::c7c2"
+
+element "conf::c7c0" as "object"
+    with
+        id "conf::c7c0"
+        title "Evidence 8.1"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 8.1"
+
+element "conf::c7c1" as "object"
+    with
+        id "conf::c7c1"
+        title "Action 8.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 8"
+                status "dropped"
+
+element "conf::c7c2" as "object"
+    with
+        id "conf::c7c2"
+        title "Action 8.2"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 9"
+                status "planned"
+
+element "conf::c8" as "container"
+    with
+        id "conf::c8"
+        title "Negotiation"
+        metadata
+            x_capability
+                kind "capability"
+                current "Strong"
+                target "Working"
+        members
+            item
+                id "conf::c8c0"
+            item
+                id "conf::c8c1"
+            item
+                id "conf::c8c2"
+
+element "conf::c8c0" as "object"
+    with
+        id "conf::c8c0"
+        title "Evidence 9.1"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 9.1"
+
+element "conf::c8c1" as "object"
+    with
+        id "conf::c8c1"
+        title "Evidence 9.2"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Source 9.2"
+
+element "conf::c8c2" as "object"
+    with
+        id "conf::c8c2"
+        title "Action 9.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 9"
+                status "planned"
+
+element "conf::c9" as "container"
+    with
+        id "conf::c9"
+        title "Reporting"
+        metadata
+            x_capability
+                kind "capability"
+                current "Advanced"
+                target "Advanced"
+        members
+            item
+                id "conf::c9c0"
+            item
+                id "conf::c9c1"
+            item
+                id "conf::c9c2"
+            item
+                id "conf::c9c3"
+
+element "conf::c9c0" as "object"
+    with
+        id "conf::c9c0"
+        title "Action 10.1"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 10"
+                status "in-progress"
+
+element "conf::c9c1" as "object"
+    with
+        id "conf::c9c1"
+        title "Action 10.2"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Month 11"
+                status "done"
+
+element "conf::c9c2" as "object"
+    with
+        id "conf::c9c2"
+        title "Action 10.3"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "Month 12"
+                status "dropped"
+
+element "conf::c9c3" as "object"
+    with
+        id "conf::c9c3"
+        title "Action 10.4"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Month 1"
+                status "planned"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "The large case: ten capabilities on a scale of six levels with from none to two pieces of evidence and from one to four actions each: every panel has the same width, every level cell the same width and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::c0"
+                item
+                    id "conf::c0c0"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c1c1"
+                item
+                    id "conf::c1c2"
+                item
+                    id "conf::c1c3"
+                item
+                    id "conf::c1c4"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2c0"
+                item
+                    id "conf::c2c1"
+                item
+                    id "conf::c2c2"
+                item
+                    id "conf::c2c3"
+                item
+                    id "conf::c2c4"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c3c0"
+                item
+                    id "conf::c3c1"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4c0"
+                item
+                    id "conf::c4c1"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c5c0"
+                item
+                    id "conf::c5c1"
+                item
+                    id "conf::c5c2"
+                item
+                    id "conf::c5c3"
+                item
+                    id "conf::c5c4"
+                item
+                    id "conf::c5c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c6c0"
+                item
+                    id "conf::c6c1"
+                item
+                    id "conf::c6c2"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c7c0"
+                item
+                    id "conf::c7c1"
+                item
+                    id "conf::c7c2"
+                item
+                    id "conf::c8"
+                item
+                    id "conf::c8c0"
+                item
+                    id "conf::c8c1"
+                item
+                    id "conf::c8c2"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::c9c0"
+                item
+                    id "conf::c9c1"
+                item
+                    id "conf::c9c2"
+                item
+                    id "conf::c9c3"
+        projection
+            options
+                levels "Beginner; Basic; Working; Strong; Advanced; Expert"
+        background
+            color "#ffffff"

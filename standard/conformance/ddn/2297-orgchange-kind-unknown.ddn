@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Support agents"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Delays"
+        metadata
+            x_orgchange
+                kind "risk"
+                note "Not part of this profile"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "An element with another kind (risk) is an error: it is not drawn and is listed with its kind"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,105 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Written"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.15
+                visibility 0.4
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Worked"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.45
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Below"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.75
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d3" as "assoc"
+    with
+        id "conf::d3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_wardley
+                kind "dependency"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Written and worked-out heights share one axis: Written is at 0.4 and Worked is at level 1 of 2 (0.667), Below at level 2 (0.333)"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+        projection
+            options
+        background
+            color "#ffffff"

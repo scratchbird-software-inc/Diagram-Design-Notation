@@ -1,0 +1,166 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Data analysis"
+        metadata
+            x_capability
+                kind "capability"
+                current "Working"
+                target "Expert"
+        members
+            item
+                id "conf::ac0"
+            item
+                id "conf::ac1"
+            item
+                id "conf::ac2"
+            item
+                id "conf::ac3"
+
+element "conf::ac0" as "object"
+    with
+        id "conf::ac0"
+        title "Sales model"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Manager review"
+
+element "conf::ac1" as "object"
+    with
+        id "conf::ac1"
+        title "Statistics course"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Course record"
+
+element "conf::ac2" as "object"
+    with
+        id "conf::ac2"
+        title "Modelling course"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "June 2026"
+                status "in-progress"
+
+element "conf::ac3" as "object"
+    with
+        id "conf::ac3"
+        title "Finance analysis"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "Third quarter"
+                status "planned"
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Presenting"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Working"
+        members
+            item
+                id "conf::bc0"
+            item
+                id "conf::bc1"
+            item
+                id "conf::bc2"
+
+element "conf::bc0" as "object"
+    with
+        id "conf::bc0"
+        title "January update"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Meeting notes"
+
+element "conf::bc1" as "object"
+    with
+        id "conf::bc1"
+        title "Speaking club"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "Spring 2026"
+                status "done"
+
+element "conf::bc2" as "object"
+    with
+        id "conf::bc2"
+        title "Voice workshop"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana"
+                due "March 2026"
+                status "dropped"
+
+element "conf::c" as "container"
+    with
+        id "conf::c"
+        title "Coaching"
+        metadata
+            x_capability
+                kind "capability"
+                current "Strong"
+                target "Strong"
+        members
+            item
+                id "conf::cc0"
+
+element "conf::cc0" as "object"
+    with
+        id "conf::cc0"
+        title "Mentoring notes"
+        metadata
+            x_capability
+                kind "action"
+                owner "Sam"
+                due "July 2026"
+                status "done"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "The worked example on the scale Basic, Working, Strong, Expert: Data analysis from Working (position 2) to Expert (position 4) has the gap 4 - 2 = 2, two pieces of evidence, one action in-progress and one planned; Presenting from Basic to Working has the gap 1, one piece of evidence, one action done and one dropped; Coaching from Strong to Strong has the gap 0, no evidence and one action done. All capabilities: 3 pieces of evidence, 1 planned, 1 in-progress, 2 done, 1 dropped, 5 actions"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ac0"
+                item
+                    id "conf::ac1"
+                item
+                    id "conf::ac2"
+                item
+                    id "conf::ac3"
+                item
+                    id "conf::b"
+                item
+                    id "conf::bc0"
+                item
+                    id "conf::bc1"
+                item
+                    id "conf::bc2"
+                item
+                    id "conf::c"
+                item
+                    id "conf::cc0"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

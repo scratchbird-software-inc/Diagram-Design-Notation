@@ -1,0 +1,181 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Cook"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Cleaner"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r3" as "container"
+    with
+        id "conf::r3"
+        title "Chef"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Wash the pans"
+        metadata
+            x_role
+                kind "responsibility"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Lock the kitchen"
+        metadata
+            x_role
+                kind "responsibility"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r3"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::r3"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "A responsibility with two roles holding A is a warning, in the words 2 A; three roles give 3 A"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+        projection
+            options
+        background
+            color "#ffffff"

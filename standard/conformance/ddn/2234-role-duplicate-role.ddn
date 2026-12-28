@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Lead"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "lead"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "First"
+        metadata
+            x_role
+                kind "responsibility"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "Two roles with one title ignoring capital letters are a warning: both are drawn and counted"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Move old tickets"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Mira"
+                due "2026-02-14"
+                status "blocked"
+
+element "conf::v2" as "object"
+    with
+        id "conf::v2"
+        title "Run the training"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Jonas"
+                due "Friday"
+                status "done"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "A status that is not one of the four words (blocked) is an error: the cell is drawn dashed with no colour, the intervention is not counted and a line says so"
+        selection
+            include
+                item
+                    id "conf::v1"
+                item
+                    id "conf::v2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Writing"
+        metadata
+            x_capability
+                kind "capability"
+                current "Master"
+                target "Strong"
+        members
+            item
+                id "conf::c1c0"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "A piece of evidence"
+        metadata
+            x_capability
+                kind "evidence"
+                source "A source"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Reading"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Intermediate"
+        members
+            item
+                id "conf::c2c0"
+
+element "conf::c2c0" as "object"
+    with
+        id "conf::c2c0"
+        title "Another piece of evidence"
+        metadata
+            x_capability
+                kind "evidence"
+                source "A source"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "A current level or a target that is not a name of the scale (Master, Intermediate) is an error: it is drawn as written with (not a level of the scale) after it, there is no marker for it and no gap"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2c0"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

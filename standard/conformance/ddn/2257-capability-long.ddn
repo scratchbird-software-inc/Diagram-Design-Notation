@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "The analysis of the quarterly sales figures for every region of the company"
+        metadata
+            x_capability
+                kind "capability"
+                current "Intermediate practitioner"
+                target "Extraordinarilylongexpertlevelwithoutanyspaces"
+                note "Everything that is needed to build the quarterly sales model on the data of the whole company and to explain it to the board in plain words."
+        members
+            item
+                id "conf::c1c0"
+            item
+                id "conf::c1c1"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Built the quarterly sales model for all regions on their own over a whole quarter"
+        metadata
+            x_capability
+                kind "evidence"
+                source "The written review of the regional manager in the second quarter of 2026"
+
+element "conf::c1c1" as "object"
+    with
+        id "conf::c1c1"
+        title "Take the advanced modelling course given by the university in the evenings"
+        metadata
+            x_capability
+                kind "action"
+                owner "Dana Alexandria Montgomery"
+                due "Before the end of the third quarter of the year"
+                status "in-progress"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens every cell, card and panel: the title, the description, the level names, the evidence text and source, the action text, owner and due; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c1c1"
+        projection
+            options
+                levels "Beginner; Intermediate practitioner; Advanced; Extraordinarilylongexpertlevelwithoutanyspaces"
+        background
+            color "#ffffff"

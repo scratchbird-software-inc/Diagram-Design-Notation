@@ -1,0 +1,219 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Facilities manager"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 6
+                y 5
+                role "Runs the current and the new building."
+                concerns "The lease end date and the cost of the fit-out."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Finance director"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 6
+                role "Approves the budget."
+                concerns "The total cost of the move."
+                note "Assessed after the budget meeting in May."
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Team leads"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 7
+                y 4
+                role "Lead the teams that move."
+                concerns "Desk space and the disruption during the move."
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Night-shift staff"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 6.5
+                y 2
+                role "Work evenings and nights."
+                concerns "Transport home late at night."
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Neighbouring tenant"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 2
+                role "Shares the car park."
+                concerns "Parking and noise on the moving days."
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Landlord"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 6
+                role "Owns the new building."
+                concerns "A lease signed on time."
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Union representative"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 7
+                y 4
+                role "Speaks for the staff."
+                concerns "Consultation before the move is announced."
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_stakeholder
+                type "approves the budget of"
+                direction "directed"
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_stakeholder
+                type "negotiates the lease with"
+                direction "undirected"
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_stakeholder
+                type "pays rent to"
+                direction "directed"
+
+relation "conf::r4" as "assoc"
+    with
+        id "conf::r4"
+        endpoints
+            item
+                definition
+                    id "conf::s7"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_stakeholder
+                type "represents"
+                direction "directed"
+
+relation "conf::r5" as "assoc"
+    with
+        id "conf::r5"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::s4"
+        metadata
+            x_stakeholder
+                type "manages"
+                direction "directed"
+
+relation "conf::r6" as "assoc"
+    with
+        id "conf::r6"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s5"
+        metadata
+            x_stakeholder
+                type "shares the car park with"
+                note "The agreement runs to the end of the year."
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "The stakeholder map under the night theme: the discs, the lines and the tables keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+        projection
+            options
+                x_axis "interest in the move"
+                y_axis "influence over the decision"
+                scale_min 1
+                scale_max 7
+        style
+            theme "night"
+        background
+            color "#ffffff"

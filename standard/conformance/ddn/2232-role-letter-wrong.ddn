@@ -1,0 +1,120 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Lead"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "First"
+        metadata
+            x_role
+                kind "responsibility"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Deputy"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r3" as "container"
+    with
+        id "conf::r3"
+        title "Clerk"
+        metadata
+            x_role
+                kind "role"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "S"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r3"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "RA"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "A letter that is not R, A, C or I (S, and RA) is an error: the assignment is not counted and is written under the tables"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+        projection
+            options
+        background
+            color "#ffffff"

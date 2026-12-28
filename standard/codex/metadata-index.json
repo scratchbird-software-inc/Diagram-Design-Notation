@@ -1,7 +1,8 @@
 {
   "x_role": {
-    "field": "meta_x_role_field",
-    "object": "meta_x_role_object"
+    "container": "meta_x_role_role",
+    "object": "meta_x_role_responsibility",
+    "assoc": "meta_x_role_assignment"
   },
   "x_requirement": {
     "object": "meta_x_requirement_object",
@@ -504,5 +505,21 @@
   "x_scenario": {
     "container": "meta_x_scenario_scenario",
     "object": "meta_x_scenario_object"
+  },
+  "x_capability": {
+    "container": "meta_x_capability_capability",
+    "object": "meta_x_capability_object"
+  },
+  "x_orgchange": {
+    "object": "meta_x_orgchange_element",
+    "assoc": "meta_x_orgchange_link"
+  },
+  "x_stakeholder": {
+    "object": "meta_x_stakeholder_person",
+    "assoc": "meta_x_stakeholder_relation"
+  },
+  "x_wardley": {
+    "object": "meta_x_wardley_item",
+    "assoc": "meta_x_wardley_link"
   }
 }

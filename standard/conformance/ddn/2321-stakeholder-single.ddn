@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Sponsor"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 5
+                role "Pays for the project"
+                concerns "Value for money"
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "One stakeholder and no relationship: the caption uses the singular (1 stakeholder, 0 relationships), the circle has one disc at the top"
+        selection
+            include
+                item
+                    id "conf::s1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Support agents"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::g2" as "object"
+    with
+        id "conf::g2"
+        metadata
+            x_orgchange
+                kind "group"
+                note "No name yet"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "A group with no title is a warning while drafting and an error in a review: it is left out and listed"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+        projection
+            options
+        background
+            color "#ffffff"

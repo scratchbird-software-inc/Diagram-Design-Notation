@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "A considerably larger commercial planetary mixer for the weekend rush of customers"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.2
+                visibility 0.8
+                note "Everyone who orders bread for the weekend throngs the shop before eight in the morning and all of them want the same loaf at once."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Anti-disestablishmentarianism"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.55
+                visibility 0.45
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "dependency"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Long titles wrap at spaces in the label of a component (130 wide) and in the table; a long word widens nothing and is not split; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,88 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Served"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.2
+
+element "conf::o" as "object"
+    with
+        id "conf::o"
+        title "Orphan"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.6
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "Child"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.8
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::o"
+            item
+                definition
+                    id "conf::k"
+        metadata
+            x_wardley
+                kind "dependency"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "A component that nothing needs is at level 1 and a warning: Orphan stands under the needs row at level 1 with no line, and Child is one level under it"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::o"
+                item
+                    id "conf::k"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+        projection
+            options
+        background
+            color "#ffffff"

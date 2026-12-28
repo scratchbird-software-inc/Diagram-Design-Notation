@@ -1,0 +1,104 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Council"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 4
+                role "Grants the permit"
+                concerns "Traffic and the look of the street"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Residents"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 2
+                role "Live next to the site"
+                concerns "Noise during the building work"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Developer"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 5
+                role "Wants to build"
+                concerns "A permit before the autumn"
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_stakeholder
+                type "applies to"
+                direction "directed"
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_stakeholder
+                type "decides on"
+                direction "directed"
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_stakeholder
+                type "writes to"
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "The worked example: three stakeholders on the default scale 1 to 5 (interest across, influence up), one step is 72: Council (5, 4), Residents (4, 2), Developer (3, 5); three relationships, two of them between Council and Developer (two lines, one each way), one undirected"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Planning"
+        metadata
+            x_capability
+                kind "capability"
+                current "Working"
+                target "Working"
+        members
+            item
+                id "conf::c1c0"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Planned the spring release"
+        metadata
+            x_capability
+                kind "evidence"
+                source "Release notes"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "The current level and the target are the same level: the current marker and the target marker stand in the same cell, one in each marker row, and the gap is 0"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

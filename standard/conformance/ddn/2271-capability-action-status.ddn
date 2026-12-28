@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Writing"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Strong"
+        members
+            item
+                id "conf::c1c0"
+            item
+                id "conf::c1c1"
+            item
+                id "conf::c1c2"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Wrong word"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "May"
+                status "finished"
+
+element "conf::c1c1" as "object"
+    with
+        id "conf::c1c1"
+        title "Wrong capital"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "May"
+                status "Planned"
+
+element "conf::c1c2" as "object"
+    with
+        id "conf::c1c2"
+        title "Right word"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "May"
+                status "done"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "A status that is not one of the four words (finished, and Planned with a capital letter) is an error: the card is drawn with a dashed outline and no colour, the action is not counted and a line says so"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c1c1"
+                item
+                    id "conf::c1c2"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

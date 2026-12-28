@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Alpha"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 4
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Beta"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 2
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_stakeholder
+                type "informs"
+                direction "one-way"
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "A direction that is neither directed nor undirected (one-way) is an error: the relationship is drawn as undirected"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::r1"
+        projection
+            options
+        background
+            color "#ffffff"

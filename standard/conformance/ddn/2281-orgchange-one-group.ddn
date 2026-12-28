@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Support agents"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Learn a new ticket screen"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Support agents"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "One group with one impact and nothing else: the caption reads 1 group, 1 impact, 0 concerns and so on, and there is no table of counts"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::i1"
+        projection
+            options
+        background
+            color "#ffffff"

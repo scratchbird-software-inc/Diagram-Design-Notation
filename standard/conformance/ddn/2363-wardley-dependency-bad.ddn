@@ -1,0 +1,154 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Other need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.2
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Component"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.4
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Second"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.8
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "A note"
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::n2"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d3" as "assoc"
+    with
+        id "conf::d3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d4" as "assoc"
+    with
+        id "conf::d4"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::n9"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d5" as "assoc"
+    with
+        id "conf::d5"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "supplies"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Dependencies that are not drawn are errors, each written under the picture: one that ends at a need, one from a component to itself, one whose end is a note of the drawing and one with a kind that is not read (supplies)"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::n9"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

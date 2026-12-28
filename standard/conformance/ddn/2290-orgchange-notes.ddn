@@ -1,0 +1,93 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Support agents"
+        metadata
+            x_orgchange
+                kind "group"
+                note "Fifteen people"
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "New ticket screen"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Support agents"
+                note "Costs a day of training"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Old tickets searchable?"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Support agents"
+                note "Asked twice"
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Move old tickets"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Mira"
+                due "2026-02-14"
+                status "done"
+                note "Finished early"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Wait on the phone"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Minutes"
+                unit "minutes"
+                before 6
+                after 5
+                note "Measured in March"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::c1"
+        metadata
+            x_orgchange
+                kind "addresses"
+                note "Covers tickets from 2016 on"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "Notes of a group, an impact, a concern, an intervention, an outcome and a link are listed under the tables"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::v1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

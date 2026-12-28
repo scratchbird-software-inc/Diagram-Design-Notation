@@ -1,0 +1,72 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Alpha"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 4
+                note "Assessed in a workshop"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Beta"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 2
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Drawn in March"
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_stakeholder
+                type "works with"
+                note "Since 2019"
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "Notes of stakeholders and of relationships are listed under the tables (the number and the name, or R and the number, a colon and the note); a note element of the drawing stands to the right"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::n9"
+                item
+                    id "conf::r1"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

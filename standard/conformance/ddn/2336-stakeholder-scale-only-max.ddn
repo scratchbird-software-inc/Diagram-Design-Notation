@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Alpha"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 3
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Beta"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 2
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Gamma"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 1
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "Only scale_max written (3): scale_min is the default 1, so the scale is 1 to 3 with two steps"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+        projection
+            options
+                scale_max 3
+        background
+            color "#ffffff"
