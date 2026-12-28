@@ -2630,6 +2630,18 @@
       "third": "sketch"
     },
     {
+      "id": "procurement.flow@1",
+      "title": "Bakery: buying a larger mixer",
+      "entry": "examples/basics/214-procurement-flow.ddn",
+      "view": "mixer",
+      "svg": "gallery/profiles/procurement-flow-1.svg",
+      "description": "procurement.flow@1: needs, sourcing plans, alternatives with a weighted evaluation matrix, supplier handoffs and imported order status with as-of dates.",
+      "audience": "proc",
+      "name": "Procurement flow",
+      "summary": "Shows a buying flow from need to supplier, with a weighted comparison of the alternatives and the status of each order.",
+      "third": "sketch"
+    },
+    {
       "id": "cohort.retention@1",
       "title": "Shopping list app: how many people come back",
       "entry": "examples/basics/207-cohort-retention.ddn",
@@ -9610,6 +9622,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-213-scor-map.ddn.svg"
+    },
+    {
+      "id": "examples-basics-214-procurement-flow.ddn",
+      "entry": "examples/basics/214-procurement-flow.ddn",
+      "title": "Bakery: buying a larger mixer",
+      "views": [
+        {
+          "id": "mixer",
+          "title": "Bakery: buying a larger mixer",
+          "profile": "procurement.flow@1",
+          "elements": 15,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-214-procurement-flow.ddn.svg"
     }
   ],
   "counts": {

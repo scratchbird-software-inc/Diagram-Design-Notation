@@ -1,0 +1,72 @@
+version ddn-next-1
+
+view Mixer as procurement.flow@1
+    with
+        id "mixer"
+        title "Bakery: buying a larger mixer"
+    element N1 as object : A larger mixer for the weekend rush
+        with
+            metadata.x_procurement.kind need
+            metadata.x_procurement.note "The old mixer stalls with more than 12 kg of dough."
+    element N2 as object : Spare dough hooks
+        with
+            metadata.x_procurement.kind need
+    element P1 as object : Ask three suppliers for a quote
+        with
+            metadata.x_procurement.kind plan
+            metadata.x_procurement.need "A larger mixer for the weekend rush"
+            metadata.x_procurement.note "Quotes are due before the end of November."
+    element P2 as object : Order hooks with the mixer
+        with
+            metadata.x_procurement.kind plan
+            metadata.x_procurement.need "Spare dough hooks"
+    element A1 as object : Hartley Machines
+        with
+            metadata.x_procurement.kind alternative
+    element A2 as object : Brennan Catering
+        with
+            metadata.x_procurement.kind alternative
+    element A3 as object : Dunmore used sale
+        with
+            metadata.x_procurement.kind alternative
+            metadata.x_procurement.note "Second hand, no warranty."
+    element C1 as object : Fit of the price to the budget
+        with
+            metadata.x_procurement.kind criterion
+            metadata.x_procurement.weight 5
+            metadata.x_procurement.scores "Hartley Machines=4, Brennan Catering=3, Dunmore used sale=5"
+            metadata.x_procurement.note "Scores run from 1 (poor) to 5 (very good)."
+    element C2 as object : Delivery time
+        with
+            metadata.x_procurement.kind criterion
+            metadata.x_procurement.weight 3
+            metadata.x_procurement.scores "Hartley Machines=3, Brennan Catering=4, Dunmore used sale=2"
+    element C3 as object : Service cover
+        with
+            metadata.x_procurement.kind criterion
+            metadata.x_procurement.weight 2
+            metadata.x_procurement.scores "Hartley Machines=5, Brennan Catering=4, Dunmore used sale=1"
+    element H1 as container : Hartley order desk
+        with
+            metadata.x_procurement.kind handoff
+            metadata.x_procurement.alternative "Hartley Machines"
+        element O1 as object : PO-1042
+            with
+                metadata.x_procurement.kind order
+                metadata.x_procurement.status ordered
+                metadata.x_procurement.as_of "2026-12-02"
+                metadata.x_procurement.note "Mixer with two hooks."
+        element O2 as object : PO-1043
+            with
+                metadata.x_procurement.kind order
+                metadata.x_procurement.status shipped
+                metadata.x_procurement.as_of "2026-12-10"
+    element H2 as container : Brennan sales
+        with
+            metadata.x_procurement.kind handoff
+            metadata.x_procurement.alternative "Brennan Catering"
+        element O3 as object : PO-1050
+            with
+                metadata.x_procurement.kind order
+                metadata.x_procurement.status planned
+                metadata.x_procurement.as_of "2026-12-12"
