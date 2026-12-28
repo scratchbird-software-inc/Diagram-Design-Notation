@@ -47,6 +47,7 @@ import { computeMon, monCaption, monFraction, monNumber } from '../../profiles/s
 import { computeSlr, slrCaption, slrMargin } from '../../profiles/src/slr.js';
 import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/qfd.js';
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
+import { roleResp } from './role-resp.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
 import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
@@ -9767,6 +9768,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(spagDiagram(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'kano.model@1')
         return { entries: resolvedText(kanoModel(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'role.resp@1')
+        return { entries: resolvedText(roleResp(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'cohort.retention@1')
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scenario.calc@1')

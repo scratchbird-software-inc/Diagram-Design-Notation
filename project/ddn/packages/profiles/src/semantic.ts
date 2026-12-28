@@ -28,6 +28,7 @@ import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
+import { computeRoleResp } from './role-resp.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computeOlap } from './olap.js';
@@ -560,6 +561,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             objects.map(n => { const x = object(meta(n, 'x_kano')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, functional: x.functional, dysfunctional: x.dysfunctional, who: x.who, note: x.note, members: membersOf(n) }; }),
             getPath(view.record, 'projection.options.kano_table'));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'role.resp@1') {
+        // The kinds, the titles, the decision words, the assignments (a letter R, A, C or I, from a role to a responsibility), the repeated titles and letters, the nesting, the limits and the plain checks "no A", "2 A" and "no R" are the checks of role-resp.ts: a wrong value is an error; a missing one (a title, a letter) is a warning while drafting and an error in a review; the three checks, repeated titles, an empty role and no role or responsibility are warnings. Nothing here judges a person, a role or a design.
+        const objects = nodes.filter(n => role(n) === 'object'), roles = nodes.filter(n => role(n) === 'container'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeRoleResp(roles.map(c => { const x = object(meta(c, 'x_role')); return { key: key(c), title: text(c.record.title), kind: x.kind, purpose: x.purpose, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_role')); return { key: key(n), title: text(n.record.title), kind: x.kind, decision: x.decision, process: x.process, asset: x.asset, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_role')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, raci: x.raci, note: x.note }; }));
+        const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'cohort.retention@1') {
