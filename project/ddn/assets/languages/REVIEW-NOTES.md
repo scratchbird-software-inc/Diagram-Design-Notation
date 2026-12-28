@@ -1608,11 +1608,11 @@ Hindi and Punjabi were added on 2026-12-23 as full interface and website languag
 - New strings in all 16 other languages: `gallery.stock.flow@1.name` and `.summary` (English name "Stock and flow with a simulation"), and the strings that carry the number of profiles, gallery entries and views, where only the digits changed. These are **machine drafts** (not reviewed by a native speaker); the stamps were refreshed with `language-source.mjs --stamp`. The words drawn inside the diagram (`Auxiliaries and constants`, `Flows`, `Results`, `Not simulated`, `Notes`, `Not drawn`, `Flow`, `From`, `To`, `Rate`, `Unit`, `step`, `time`, `value`, `initial`, `symbol`, `cloud`, `(no name)` and the caption) are drawn in English and are not translated, the same open point as for the earlier diagram types.
 
 **SCOR supply-chain mapping (added with `scor.map@1`)**
-- New strings in all 16 other languages: `gallery.scor.map@1.name` and `.summary` (English name "Supply chain map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+- New strings in all 16 other languages: `gallery.scor.map@1.name` and `.summary` (English name "Supply chain map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording. The security and service-management records were then moved to Software and IT, so the quality group's blurb was shortened and re-translated.
 
 
 **Scenario calculations (added with `scenario.calc@1`)**
-- New strings in all 16 other languages: `gallery.scenario.calc@1.name` and `.summary` (English name "Scenario calculations"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+- New strings in all 16 other languages: `gallery.scenario.calc@1.name` and `.summary` (English name "Scenario calculations"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording. The security and service-management records were then moved to Software and IT, so the quality group's blurb was shortened and re-translated.
 
 **Capability development plan (added with `capability.plan@1`)**
 - New strings in all 16 other languages: `gallery.capability.plan@1.name` and `.summary` (English name "Capability development plan"). These are **machine drafts** (not reviewed by a native speaker). The words drawn inside the diagram (`Current`, `Target`, `Evidence`, `Actions`, `Source`, `Owner`, `Due`, `Status`, the status words `planned`, `in-progress`, `done`, `dropped`, `Gap`, `None written`, `Not drawn`, `Notes` and the sentence beginning `Author's assessment`) are fixed English words, as in the other diagram types.
@@ -1621,15 +1621,15 @@ Hindi and Punjabi were added on 2026-12-23 as full interface and website languag
 - New strings in all 16 other languages: `gallery.org.change@1.name` and `.summary` (English name "Organisation change analysis"). These are **machine drafts** (not reviewed by a native speaker). The words drawn inside the diagram (the status words `planned`, `in-progress`, `done`, `dropped`, the table headings and the sentences about the author's values and about concerns with no linked intervention) are fixed English words, as in the other diagram types.
 
 **Role and responsibility design (added with `role.resp@1`)**
-- New strings in all 16 other languages: `gallery.role.resp@1.name` and `.summary` (English name "Role and responsibility design"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+- New strings in all 16 other languages: `gallery.role.resp@1.name` and `.summary` (English name "Role and responsibility design"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording. The security and service-management records were then moved to Software and IT, so the quality group's blurb was shortened and re-translated.
 
 
 **Stakeholder map (added with `stakeholder.map@1`)**
-- New strings in all 16 other languages: `gallery.stakeholder.map@1.name` and `.summary` (English name "Stakeholder map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+- New strings in all 16 other languages: `gallery.stakeholder.map@1.name` and `.summary` (English name "Stakeholder map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording. The security and service-management records were then moved to Software and IT, so the quality group's blurb was shortened and re-translated.
 
 
 **Wardley map (added with `wardley.map@1`)**
-- New strings in all 16 other languages: `gallery.wardley.map@1.name` and `.summary` (English name "Wardley map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+- New strings in all 16 other languages: `gallery.wardley.map@1.name` and `.summary` (English name "Wardley map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording. The security and service-management records were then moved to Software and IT, so the quality group's blurb was shortened and re-translated.
 
 **Gallery groups regrouped (2026-12-28)**
-- The group "Projects and processes" (`gallery.audience.proc.*`) was split into five: `flow`, `plan`, `qual`, `agile` and `ops` (title and blurb each, in all 16 other languages). The old `proc` strings were removed. All ten new strings per language are **machine drafts**, including in French, German, Spanish and Punjabi where earlier strings were signed off; a reviewer should confirm the wording.
+- The group "Projects and processes" (`gallery.audience.proc.*`) was split into five: `flow`, `plan`, `qual`, `agile` and `ops` (title and blurb each, in all 16 other languages). The old `proc` strings were removed. All ten new strings per language are **machine drafts**, including in French, German, Spanish and Punjabi where earlier strings were signed off; a reviewer should confirm the wording. The security and service-management records were then moved to Software and IT, so the quality group's blurb was shortened and re-translated.
