@@ -67,6 +67,7 @@ export function createGraphFixture(profile) {
     if (profile === 'scor.map@1') { definitions[0].metadata = { x_scor: { category: 'plan' } }; definitions[1].metadata = { x_scor: { kind: 'process' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'procurement.flow@1') { definitions[0].metadata = { x_procurement: { kind: 'handoff' } }; definitions[1].metadata = { x_procurement: { kind: 'order' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'production.flow@1') { definitions[0].metadata = { x_production: { kind: 'step' } }; definitions[1].metadata = { x_production: { kind: 'constraint', type: 'capacity' } }; definitions[0].members = [ref(definitions[1].id)]; }
+    if (profile === 'wardley.map@1') { definitions[0].metadata = { x_wardley: { kind: 'need', evolution: 0.5 } }; definitions[1].metadata = { x_wardley: { kind: 'component', evolution: 0.5 } }; }
     if (profile === 'circular.returns@1') { definitions[0].metadata = { x_returns: { kind: 'reason' } }; definitions[1].metadata = { x_returns: { kind: 'product' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'stock.flow@1') { definitions[0].metadata = { x_stock: { kind: 'stock', initial: 10 } }; definitions[1].metadata = { x_stock: { kind: 'cloud' } }; for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_stock: { rate: '1' } }; }
     if (profile === 'spag.diagram@1') { definitions[0].metadata = { x_spag: { kind: 'place' } }; definitions[1].metadata = { x_spag: { kind: 'place' } }; }
@@ -106,6 +107,7 @@ export function createGraphFixture(profile) {
     if (profile === 'qfd.house@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_qfd: { correlation: 'positive' } };
     if (profile === 'stakeholder.map@1') for (const d of definitions) d.metadata = d.category === 'relation' ? { x_stakeholder: { type: 'works with' } } : d.role === 'object' ? { x_stakeholder: { x: 3, y: 4 } } : d.metadata;
     if (profile === 'causal.loop@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_causal: { polarity: 'positive' } };
+    if (profile === 'wardley.map@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_wardley: { kind: 'dependency' } };
     if (profile === 'spag.diagram@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_spag: { kind: 'step', path: 'current', order: 1 } };
     if (profile === 'smap.map@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_smap: { hypothesis: 'supplied belief' } };
     if (profile === 'dd.diamond@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_dd: { why: 'supplied reason' } };
