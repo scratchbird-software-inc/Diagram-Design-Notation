@@ -71,6 +71,7 @@ import { computeDod } from './dod.js';
 import { computeBurndown } from './burndown.js';
 import { computeSpc } from './spc.js';
 import { computeLineage } from './lineage.js';
+import { computeIds } from './ids.js';
 import { computeWardley } from './wardley.js';
 import { computeScor } from './scor.js';
 import { computeProcurement } from './procurement.js';
@@ -650,6 +651,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeOlap(dims.map(c => { const x = object(meta(c, 'x_olap')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_olap')); return { key: key(n), title: text(n.record.title), kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: membersOf(n) }; }),
             { rows: option('rows'), columns: option('columns'), measures: option('measures'), slice: option('slice'), totals: option('show_totals') });
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'bim.requirements@1') {
+        // The kinds, the facet sides, types, parameters and cardinalities, the IFC versions, the identifiers, the results (a specification, a checker, checked and failed as whole numbers with failed no more than checked), the nesting and the limits are the checks of ids.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a specification with no requirement facet, the same title twice and no specification are warnings. Nothing here checks a model or reads an IDS file.
+        const objects = nodes.filter(n => role(n) === 'object'), specs = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeIds(specs.map(c => ({ key: key(c), title: text(c.record.title), x: object(meta(c, 'x_ids')), members: membersOf(c) })),
+            objects.map(n => ({ key: key(n), title: text(n.record.title), x: object(meta(n, 'x_ids')), members: membersOf(n) })));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
