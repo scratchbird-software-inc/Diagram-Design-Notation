@@ -104,6 +104,7 @@ export function createGraphFixture(profile) {
         if (source && target && (source !== target || relation.self_allowed)) { const edge = addEdge(source, target, relation.role); if (profile === 'erd.crowfoot@1') edge.properties = { source_mark: 'one', target_mark: 'zeromany' }; }
     }
     if (profile === 'qfd.house@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_qfd: { correlation: 'positive' } };
+    if (profile === 'stakeholder.map@1') for (const d of definitions) d.metadata = d.category === 'relation' ? { x_stakeholder: { type: 'works with' } } : d.role === 'object' ? { x_stakeholder: { x: 3, y: 4 } } : d.metadata;
     if (profile === 'causal.loop@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_causal: { polarity: 'positive' } };
     if (profile === 'spag.diagram@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_spag: { kind: 'step', path: 'current', order: 1 } };
     if (profile === 'smap.map@1') for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_smap: { hypothesis: 'supplied belief' } };

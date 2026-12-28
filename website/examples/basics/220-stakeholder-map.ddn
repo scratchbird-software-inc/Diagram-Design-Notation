@@ -1,0 +1,87 @@
+version ddn-next-1
+
+view Move as stakeholder.map@1
+    with
+        id "move"
+        title "Office move: who cares, who decides and how they relate"
+        projection
+            options
+                x_axis "interest in the move"
+                y_axis "influence over the decision"
+                scale_min 1
+                scale_max 7
+    element S1 as object : Facilities manager
+        with
+            metadata.x_stakeholder.kind stakeholder
+            metadata.x_stakeholder.role "Runs the current and the new building."
+            metadata.x_stakeholder.concerns "The lease end date and the cost of the fit-out."
+            metadata.x_stakeholder.x 6
+            metadata.x_stakeholder.y 5
+    element S2 as object : Finance director
+        with
+            metadata.x_stakeholder.kind stakeholder
+            metadata.x_stakeholder.role "Approves the budget."
+            metadata.x_stakeholder.concerns "The total cost of the move."
+            metadata.x_stakeholder.x 5
+            metadata.x_stakeholder.y 6
+            metadata.x_stakeholder.note "Assessed after the budget meeting in May."
+    element S3 as object : Team leads
+        with
+            metadata.x_stakeholder.kind stakeholder
+            metadata.x_stakeholder.role "Lead the teams that move."
+            metadata.x_stakeholder.concerns "Desk space and the disruption during the move."
+            metadata.x_stakeholder.x 7
+            metadata.x_stakeholder.y 4
+    element S4 as object : Night-shift staff
+        with
+            metadata.x_stakeholder.kind stakeholder
+            metadata.x_stakeholder.role "Work evenings and nights."
+            metadata.x_stakeholder.concerns "Transport home late at night."
+            metadata.x_stakeholder.x 6.5
+            metadata.x_stakeholder.y 2
+    element S5 as object : Neighbouring tenant
+        with
+            metadata.x_stakeholder.kind stakeholder
+            metadata.x_stakeholder.role "Shares the car park."
+            metadata.x_stakeholder.concerns "Parking and noise on the moving days."
+            metadata.x_stakeholder.x 3
+            metadata.x_stakeholder.y 2
+    element S6 as object : Landlord
+        with
+            metadata.x_stakeholder.kind stakeholder
+            metadata.x_stakeholder.role "Owns the new building."
+            metadata.x_stakeholder.concerns "A lease signed on time."
+            metadata.x_stakeholder.x 4
+            metadata.x_stakeholder.y 6
+    element S7 as object : Union representative
+        with
+            metadata.x_stakeholder.kind stakeholder
+            metadata.x_stakeholder.role "Speaks for the staff."
+            metadata.x_stakeholder.concerns "Consultation before the move is announced."
+            metadata.x_stakeholder.x 7
+            metadata.x_stakeholder.y 4
+    connect S2 to S1 as assoc
+        with
+            metadata.x_stakeholder.kind relation
+            metadata.x_stakeholder.type "approves the budget of"
+            metadata.x_stakeholder.direction directed
+    connect S1 to S6 as assoc
+        with
+            metadata.x_stakeholder.type "negotiates the lease with"
+            metadata.x_stakeholder.direction undirected
+    connect S1 to S6 as assoc
+        with
+            metadata.x_stakeholder.type "pays rent to"
+            metadata.x_stakeholder.direction directed
+    connect S7 to S3 as assoc
+        with
+            metadata.x_stakeholder.type "represents"
+            metadata.x_stakeholder.direction directed
+    connect S3 to S4 as assoc
+        with
+            metadata.x_stakeholder.type "manages"
+            metadata.x_stakeholder.direction directed
+    connect S1 to S5 as assoc
+        with
+            metadata.x_stakeholder.type "shares the car park with"
+            metadata.x_stakeholder.note "The agreement runs to the end of the year."
