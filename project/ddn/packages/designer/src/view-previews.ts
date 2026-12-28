@@ -132,6 +132,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'kano.model@1': ['kano'],
     'cohort.retention@1': ['cohort'],
     'attribution.record@1': ['attribution'],
+    'production.flow@1': ['production'],
     'olap.cube@1': ['olap'],
     'causal.loop@1': ['causal'],
     'scor.map@1': ['scor'],
@@ -480,6 +481,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         case 'olap': { [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(4+c*26,4+r*12,24,10,colours[r*c===0?1:2]!,1))); break; }
         case 'scor': { rect(4,4,80,10,colours[1]!,1); rect(4,17,80,10,colours[1]!,1); [0,1,2,3].forEach(c=>rect(4+c*21,30,17,16,colours[2]!,1)); rect(4,49,80,10,colours[3]!,1); break; }
         case 'procurement': { [0,1,2,3].forEach(c=>rect(2+c*21,4+(c%2)*4,17,10,colours[1+c%3]!,2)); [0,1,2].forEach(c=>line(19+c*21,9,23+c*21,9,muted,1)); [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(24+c*18,22+r*10,16,8,colours[r===2?3:2]!,1))); break; }
+        case 'production': { [0,1,2].forEach(c=>{ rect(4+c*26,4,22,8,colours[1]!,1); [0,1].forEach(r=>rect(4+c*26,16+r*12,22,10,colours[2]!,1)); }); break; }
         case 'qplan': {
             rect(2,2,78,10,colours[1]!,2);[16,30,44].forEach(y=>{rect(2,y,14,12,colours[2]!,1);[18,34,50,66].forEach(x=>rect(x,y,13,12,colours[3]!,1));});arrow(0,22,2,36,muted);
             break;

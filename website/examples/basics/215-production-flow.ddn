@@ -1,0 +1,124 @@
+version ddn-next-1
+
+view Workshop as production.flow@1
+    with
+        id "workshop"
+        title "Chair workshop: from cutting to delivery"
+    element S1 as container : Cutting
+        with
+            metadata.x_production.kind step
+            metadata.x_production.note "Boards are cut to size before any frame is built."
+        element S1C1 as object : Two saws, 40 frames a day
+            with
+                metadata.x_production.kind constraint
+                metadata.x_production.type capacity
+        element S1C2 as object : Oak boards arrive on Mondays
+            with
+                metadata.x_production.kind constraint
+                metadata.x_production.type material
+        element S1W1 as object : Oak chair frames
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-101"
+                metadata.x_production.quantity 40
+                metadata.x_production.status done
+                metadata.x_production.as_of "2026-03-02"
+        element S1W2 as object : Oak chair frames
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-102"
+                metadata.x_production.quantity 40
+                metadata.x_production.status in-progress
+                metadata.x_production.as_of "2026-03-04"
+    element S2 as container : Assembly
+        with
+            metadata.x_production.kind step
+        element S2C1 as object : One shift of 6 hours
+            with
+                metadata.x_production.kind constraint
+                metadata.x_production.type time
+        element S2W1 as object : Chair frames
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-103"
+                metadata.x_production.quantity 40
+                metadata.x_production.status in-progress
+                metadata.x_production.as_of "2026-03-04"
+        element S2W2 as object : Chair frames
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-104"
+                metadata.x_production.quantity 15
+                metadata.x_production.status blocked
+                metadata.x_production.as_of "2026-03-04"
+        element S2W3 as object : Chair frames
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-105"
+                metadata.x_production.quantity 40
+                metadata.x_production.status planned
+                metadata.x_production.as_of "2026-03-05"
+    element S3 as container : Finishing
+        with
+            metadata.x_production.kind step
+        element S3C1 as object : One spray booth, 25 chairs a day
+            with
+                metadata.x_production.kind constraint
+                metadata.x_production.type capacity
+        element S3C2 as object : Water-based lacquer
+            with
+                metadata.x_production.kind constraint
+                metadata.x_production.type material
+        element S3W1 as object : Dining chairs
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-106"
+                metadata.x_production.quantity 25
+                metadata.x_production.status in-progress
+                metadata.x_production.as_of "2026-03-04"
+        element S3W2 as object : Dining chairs
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-107"
+                metadata.x_production.quantity 25
+                metadata.x_production.status planned
+                metadata.x_production.as_of "2026-03-06"
+    element S4 as container : Dispatch
+        with
+            metadata.x_production.kind step
+        element S4C1 as object : The courier collects at 4 pm
+            with
+                metadata.x_production.kind constraint
+                metadata.x_production.type time
+        element S4W1 as object : Dining chairs
+            with
+                metadata.x_production.kind work
+                metadata.x_production.id "W-108"
+                metadata.x_production.quantity 30
+                metadata.x_production.status done
+                metadata.x_production.as_of "2026-03-03"
+    element H1 as object
+        with
+            metadata.x_production.kind handoff
+            metadata.x_production.from "Cutting"
+            metadata.x_production.to "Assembly"
+            metadata.x_production.count 80
+    element H2 as object
+        with
+            metadata.x_production.kind handoff
+            metadata.x_production.from "Assembly"
+            metadata.x_production.to "Finishing"
+            metadata.x_production.count 55
+    element H3 as object
+        with
+            metadata.x_production.kind handoff
+            metadata.x_production.from "Finishing"
+            metadata.x_production.to "Dispatch"
+            metadata.x_production.count 30
+    element H4 as object
+        with
+            metadata.x_production.kind handoff
+            metadata.x_production.from "Dispatch"
+            metadata.x_production.to "Finishing"
+            metadata.x_production.count 2
+            metadata.x_production.note "Returned for a second coat."
