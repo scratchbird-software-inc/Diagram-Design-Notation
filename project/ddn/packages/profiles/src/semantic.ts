@@ -37,6 +37,7 @@ import { computeCapability } from './capability.js';
 import { computePerformance } from './pperformance.js';
 import { computeOrgChange } from './orgchange.js';
 import { computeOlap } from './olap.js';
+import { computeBcf } from './bcf.js';
 import { computeStakeholders } from './stakeholder.js';
 import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
@@ -713,6 +714,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeScenarioCalc(scenarios.map(c => { const x = object(meta(c, 'x_scenario')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_scenario')); return { key: key(n), title: text(n.record.title), kind: x.kind, name: x.name, formula: x.formula, value: x.value, unit: x.unit, note: x.note, input: x.input, from: x.from, to: x.to, step: x.step, points: x.points, calc: x.calc, tool: x.tool, plot: x.plot, members: membersOf(n) }; }));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'bim.issues@1') {
+        // The kinds, the topic's title, status, creator and created time (missing is a warning while drafting and an error in a review), every time written (a wrong one is an error), the comments (text, author, time), the components (name, a 22-character ifc_guid from the BCF alphabet: wrong is an error), the viewpoints (snapshot), the attachments (file, supported yes or no, a reason when it is no), repeated topic titles and a component named twice in a topic (warnings), the nesting (errors) and the limits are the checks of bcf.ts. Nothing here reads a package, reads geometry or finds a clash.
+        const objects = nodes.filter(n => role(n) === 'object'), topics = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeBcf(topics.map(c => { const x = object(meta(c, 'x_bcf')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, status: x.status, priority: x.priority, topicType: x.topic_type, assignedTo: x.assigned_to, due: x.due, creator: x.creator, created: x.created, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_bcf')); return { key: key(n), title: text(n.record.title), kind: x.kind, author: x.author, at: x.at, ifcGuid: x.ifc_guid, snapshot: x.snapshot, note: x.note, file: x.file, supported: x.supported, reason: x.reason, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
