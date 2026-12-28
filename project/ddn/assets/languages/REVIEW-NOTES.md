@@ -1655,3 +1655,6 @@ Hindi and Punjabi were added on 2026-12-23 as full interface and website languag
 
 **Emissions inventory (added with `emissions.inventory@1`)**
 - New strings in all 16 other languages: `gallery.emissions.inventory@1.name` and `.summary` (English name "Emissions inventory"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+**Gallery groups regrouped again (2026-12-28)**
+- New groups `itsvc` (IT service and security), `arch` (Architecture frameworks), `stat` (Statistical charts) and `tree` (Maps, trees and hierarchies): title and blurb each, and a shorter blurb for `num` (Charts and numbers), in all 16 other languages. These nine strings per language are **machine drafts**, including in French, German, Spanish and Punjabi where earlier strings were signed off; a reviewer should confirm the wording.
