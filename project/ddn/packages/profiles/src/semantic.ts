@@ -29,6 +29,7 @@ import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
+import { computeScenarioCalc } from './scenario-calc.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computeProduction } from './production.js';
@@ -558,6 +559,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeKano(features.map(c => { const x = object(meta(c, 'x_kano')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_kano')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, functional: x.functional, dysfunctional: x.dysfunctional, who: x.who, note: x.note, members: membersOf(n) }; }),
             getPath(view.record, 'projection.options.kano_table'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'scenario.calc@1') {
+        // The kinds, the names, the numbers, the formulas (they read, name only inputs and calculations, no cycle), the overrides, the observed values, the sweeps (from, to, step or points, at most 200 points, a plot that is a calculation), what cannot be computed and the nesting are the checks of scenario-calc.ts: a wrong value is an error; a missing one (a kind, a name, a value, a formula, an input, a calc, a tool, from, to, step or points, a scenario title) is a warning while drafting and an error in a review; a calculation that cannot be computed at some points of a sweep, a repeated scenario title, a scenario that sets nothing, no input and no calculation are warnings. Nothing here judges a result.
+        const objects = nodes.filter(n => role(n) === 'object'), scenarios = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeScenarioCalc(scenarios.map(c => { const x = object(meta(c, 'x_scenario')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_scenario')); return { key: key(n), title: text(n.record.title), kind: x.kind, name: x.name, formula: x.formula, value: x.value, unit: x.unit, note: x.note, input: x.input, from: x.from, to: x.to, step: x.step, points: x.points, calc: x.calc, tool: x.tool, plot: x.plot, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
