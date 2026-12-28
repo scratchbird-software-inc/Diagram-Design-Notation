@@ -1,5 +1,6 @@
 import type { Diagnostic, Json, Ref } from '../../types/src/core.js';
 import { getProfile, resolveRecord, selectedItems, type IndexedRecord } from './core.js';
+import { computeStockFlow } from './stockflow.js';
 import { getPath, isRecord, stableStringify, validateSchema } from './schema-core.js';
 import { analyzeDecision, calculateCriticalPath, type DecisionDomain, type DecisionRule } from './analysis.js';
 import { flatTraceAnalysis } from './analysis-profile.js';
@@ -876,6 +877,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             else if (from > next) issue('DDN-PACKET-GAP', `Bits ${next} to ${from - 1} before packet field "${name}" are not covered`, n.ref, 'warning');
             used.push([from, from + bits, name]); next = Math.max(next, from + bits);
         }
+    }
+    if (profileId === 'stock.flow@1') {
+        // The kinds, the symbols, the numbers, the formulas and rates (they read, name only stocks, auxiliaries, constants and time, and the auxiliaries do not read each other in a loop), the ends of a flow, the options step, horizon and report_every, the nesting and the simulation itself are the checks of stockflow.ts: a wrong value is an error; a missing one (a kind, an initial value, a value, a formula, a rate, step, horizon) is a warning while drafting and an error in a review; a unit mismatch and no stock are warnings. Nothing here judges a model.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc'), option = (name: string) => getPath(view.record, 'projection.options.' + name);
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeStockFlow(objects.map(n => { const x = object(meta(n, 'x_stock')); return { key: key(n), title: text(n.record.title), kind: x.kind, symbol: x.symbol, initial: x.initial, value: x.value, formula: x.formula, unit: x.unit, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_stock')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, rate: x.rate, name: x.name, unit: x.unit, note: x.note }; }),
+            { step: option('step'), horizon: option('horizon'), reportEvery: option('report_every') });
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'cynefin.domains@1') for (const n of nodes) {
         if (role(n) === 'note') continue;

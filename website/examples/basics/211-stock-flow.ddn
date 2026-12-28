@@ -1,0 +1,54 @@
+version ddn-next-1
+
+view Rabbits as stock.flow@1
+    with
+        id "rabbits"
+        title "Rabbit population: births, deaths and crowding"
+        projection
+            options
+                step 0.5
+                horizon 10
+                report_every 5
+    element Source as object
+        with
+            metadata.x_stock.kind cloud
+    element Pop as object : Rabbits
+        with
+            metadata.x_stock.kind stock
+            metadata.x_stock.initial 100
+            metadata.x_stock.unit "rabbits"
+            metadata.x_stock.note "Counted in spring."
+    element Sink as object
+        with
+            metadata.x_stock.kind cloud
+    element BirthRate as object : Birth rate
+        with
+            metadata.x_stock.kind constant
+            metadata.x_stock.symbol birth_rate
+            metadata.x_stock.value 0.4
+            metadata.x_stock.unit "per year"
+    element DeathRate as object : Death rate
+        with
+            metadata.x_stock.kind constant
+            metadata.x_stock.symbol death_rate
+            metadata.x_stock.value 0.1
+            metadata.x_stock.unit "per year"
+    element Capacity as object : Capacity
+        with
+            metadata.x_stock.kind constant
+            metadata.x_stock.value 500
+            metadata.x_stock.unit "rabbits"
+    element Crowding as object : Crowding
+        with
+            metadata.x_stock.kind auxiliary
+            metadata.x_stock.formula "Rabbits / Capacity"
+    connect Source to Pop as assoc
+        with
+            metadata.x_stock.name "Births"
+            metadata.x_stock.rate "birth_rate * Rabbits * (1 - Crowding)"
+            metadata.x_stock.unit "rabbits per year"
+    connect Pop to Sink as assoc
+        with
+            metadata.x_stock.name "Deaths"
+            metadata.x_stock.rate "death_rate * Rabbits"
+            metadata.x_stock.unit "rabbits per year"

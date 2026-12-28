@@ -102,6 +102,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'okr.tree@1': ['okr'],
     'ost.tree@1': ['ost'],
     'impact.map@1': ['impact'],
+    'stock.flow@1': ['stockflow'],
     'exp.record@1': ['exp'],
     'brain.record@1': ['brain'],
     'affinity.record@1': ['affinity'],
@@ -429,6 +430,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
             rect(40,2,40,12,colours[0]!,3);[8,44,80].forEach((x,i)=>{rect(x,26,32,12,colours[(i+1)%4]!,3);line(60,14,x+16,26,muted,1);rect(x,50,32,12,colours[2]!,3);line(x+16,38,x+16,50,muted,1);rect(x,74,32,12,colours[3]!,3);line(x+16,62,x+16,74,muted,1);});
             break;
         }
+        case 'stockflow': { rect(4,16,30,24,colours[1]!,3);rect(80,16,30,24,colours[2]!,3);rect(34,26,46,4,colours[0]!,1);rect(52,20,10,16,colours[3]!,1);break; }
         case 'impact': {
             rect(40,2,40,12,colours[0]!,3);[8,44,80].forEach((x,i)=>{rect(x,26,32,12,colours[(i+1)%4]!,3);line(60,14,x+16,26,muted,1);rect(x,50,32,12,colours[2]!,3);line(x+16,38,x+16,50,muted,1);rect(x,74,32,12,colours[3]!,3);line(x+16,62,x+16,74,muted,1);});
             line(2,8,2,80,muted,1);
