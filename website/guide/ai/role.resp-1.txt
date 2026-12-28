@@ -1,0 +1,38 @@
+DDN RECIPE role.resp@1: Role and responsibility design
+USE FOR: Who is responsible, accountable, consulted or informed for each task, role by role?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Team as role.resp@1
+    with
+        title "Who does what"
+    element Lead as container : Team lead
+        with
+            metadata.x_role.kind role
+            metadata.x_role.purpose "Keeps the work moving."
+    element Owner as container : Owner
+        with
+            metadata.x_role.kind role
+    element Plan as object : Plan the month
+        with
+            metadata.x_role.kind responsibility
+            metadata.x_role.decision decides
+            metadata.x_role.process "Monthly meeting"
+            metadata.x_role.asset "Plan sheet"
+    connect Lead to Plan as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "R"
+    connect Owner to Plan as assoc
+        with
+            metadata.x_role.kind assign
+            metadata.x_role.raci "A"
+
+NOTES:
+- Role = `container` (kind role, optional `purpose`); responsibility = `object` (kind responsibility); each letter is a `connect` of `assoc` FROM the role TO the responsibility with `raci` R, A, C or I. Nothing is written inside a role. No view options.
+- A role may hold two letters on one task: write two connects. `decision` is one of decides, approves, recommends, informed. `process` and `asset` are plain texts, drawn as written.
+- Plain checks (warnings): no A, 2 A (more than one A), no R. At most 12 roles and 40 responsibilities are drawn.
+- Left out: judging people, scoring roles, headcount, reporting lines.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

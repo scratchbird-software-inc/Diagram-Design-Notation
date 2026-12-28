@@ -27,9 +27,13 @@ import { computeMvote } from './mvote.js';
 import { computeCheck } from './check.js';
 import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
+import { computeRoleResp } from './role-resp.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
+import { computeCapability } from './capability.js';
+import { computeOrgChange } from './orgchange.js';
 import { computeOlap } from './olap.js';
+import { computeStakeholders } from './stakeholder.js';
 import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
@@ -62,6 +66,7 @@ import { computeDod } from './dod.js';
 import { computeBurndown } from './burndown.js';
 import { computeSpc } from './spc.js';
 import { computeLineage } from './lineage.js';
+import { computeWardley } from './wardley.js';
 import { computeScor } from './scor.js';
 import { computeProcurement } from './procurement.js';
 import { computeProduction } from './production.js';
@@ -870,11 +875,29 @@ export function completeProfileDiagnostics(view, records, review = false) {
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
+    if (profileId === 'role.resp@1') {
+        // The kinds, the titles, the decision words, the assignments (a letter R, A, C or I, from a role to a responsibility), the repeated titles and letters, the nesting, the limits and the plain checks "no A", "2 A" and "no R" are the checks of role-resp.ts: a wrong value is an error; a missing one (a title, a letter) is a warning while drafting and an error in a review; the three checks, repeated titles, an empty role and no role or responsibility are warnings. Nothing here judges a person, a role or a design.
+        const objects = nodes.filter(n => role(n) === 'object'), roles = nodes.filter(n => role(n) === 'container'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeRoleResp(roles.map(c => { const x = object(meta(c, 'x_role')); return { key: key(c), title: text(c.record.title), kind: x.kind, purpose: x.purpose, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_role')); return { key: key(n), title: text(n.record.title), kind: x.kind, decision: x.decision, process: x.process, asset: x.asset, note: x.note, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_role')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, raci: x.raci, note: x.note }; }));
+        const targets = new Map([...nodes.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
     if (profileId === 'cohort.retention@1') {
         // A cohort with no size (a warning while drafting, an error in a review), a size that is not a whole number or is negative, a period with a wrong or missing number or count, a period number written twice in a cohort, the kinds, a period outside every cohort, a cohort in a cohort and an object in an object (errors); a size of 0, a count above the size, repeated cohort titles, no cohort and a cohort with no period (warnings); the checks are in cohort.ts. Nothing here forecasts or judges a figure.
         const objects = nodes.filter(n => role(n) === 'object'), cohorts = nodes.filter(n => role(n) === 'container');
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeCohort(cohorts.map(c => { const x = object(meta(c, 'x_cohort')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, size: x.size, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_cohort')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, period: x.period, count: x.count, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'capability.plan@1') {
+        // The scale (the option levels: missing is a warning while drafting and an error in a review; an empty name, fewer than 2 or more than 9 names or a name twice are errors), the kinds, the current and target levels (missing is the same; a level that is not a name of the scale is an error), the evidence (text, source), the actions (text, owner, due, status word) and the nesting are the checks of capability.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a repeated capability title and a capability with no evidence and no action are warnings. Nothing here scores, ranks or certifies anything.
+        const objects = nodes.filter(n => role(n) === 'object'), caps = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeCapability(caps.map(c => { const x = object(meta(c, 'x_capability')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, current: x.current, target: x.target, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_capability')); return { key: key(n), title: text(n.record.title), kind: x.kind, source: x.source, owner: x.owner, due: x.due, status: x.status, note: x.note, members: membersOf(n) }; }), getPath(view.record, 'projection.options.levels'));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
@@ -888,12 +911,30 @@ export function completeProfileDiagnostics(view, records, review = false) {
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
+    if (profileId === 'org.change@1') {
+        // The kinds, the groups, the impacts (the group each names), the concerns, the interventions (owner, due, status), the outcomes (measure, unit, before, after), the links (an intervention to a concern, once for each pair), the title of the view and the nesting are the checks of orgchange.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a view with nothing written is a warning. Nothing here judges a change.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeOrgChange(objects.map(n => { const x = object(meta(n, 'x_orgchange')); return { key: key(n), title: text(n.record.title), kind: x.kind, group: x.group, raisedBy: x.raised_by, owner: x.owner, due: x.due, status: x.status, measure: x.measure, unit: x.unit, before: x.before, after: x.after, note: x.note, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_orgchange')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, note: x.note }; }), text(view.record.title));
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
     if (profileId === 'olap.cube@1') {
         // The kinds, the parents, the aggregation words, the facts (at, values, names, numbers, repeated coordinates), rows, columns, slice, measures and show_totals, and the nesting are the checks of olap.ts: a wrong value is an error; a missing one (rows, columns, an aggregation, a kind, an at or values, a title) is a warning while drafting and an error in a review; a fact naming a parent, a fact missing a pivot dimension, repeated dimension or measure titles, no member, no measure, no dimension and no fact are warnings. Nothing here judges the size or the design of a cube.
         const objects = nodes.filter(n => role(n) === 'object'), dims = nodes.filter(n => role(n) === 'container'), option = (name) => getPath(view.record, 'projection.options.' + name);
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeOlap(dims.map(c => { const x = object(meta(c, 'x_olap')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_olap')); return { key: key(n), title: text(n.record.title), kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: membersOf(n) }; }), { rows: option('rows'), columns: option('columns'), measures: option('measures'), slice: option('slice'), totals: option('show_totals') });
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'wardley.map@1') {
+        // The kinds (need, component; dependency, movement), the nesting, the titles, the evolution, visibility and target numbers, the ends of a dependency and of a movement, repeated dependencies and movements, a loop of dependencies, elements with no dependency, the same place, the limits and an empty map are the checks of wardley.ts: a wrong value is an error; a missing one (a kind, a title, an evolution, a target) is a warning while drafting and an error in a review; the rest are warnings. Nothing here recommends anything or says that a position proves maturity.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeWardley(objects.map(n => { const x = object(meta(n, 'x_wardley')); return { key: key(n), title: text(n.record.title), kind: x.kind, evolution: x.evolution, visibility: x.visibility, note: x.note, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_wardley')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, target: x.target, note: x.note }; }));
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
@@ -948,6 +989,15 @@ export function completeProfileDiagnostics(view, records, review = false) {
         const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
         const found = computeScenarioCalc(scenarios.map(c => { const x = object(meta(c, 'x_scenario')); return { key: key(c), title: text(c.record.title), kind: x.kind, note: x.note, members: membersOf(c) }; }), objects.map(n => { const x = object(meta(n, 'x_scenario')); return { key: key(n), title: text(n.record.title), kind: x.kind, name: x.name, formula: x.formula, value: x.value, unit: x.unit, note: x.note, input: x.input, from: x.from, to: x.to, step: x.step, points: x.points, calc: x.calc, tool: x.tool, plot: x.plot, members: membersOf(n) }; }));
         const targets = new Map(nodes.map(n => [key(n), n.ref]));
+        for (const f of found.issues)
+            issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'stakeholder.map@1') {
+        // The kinds, the titles, the two numbers and the scale, the dimensions, the ends and type and direction of a relationship, repeats, the limit of lines for one pair, the nesting and the empty case are the checks of stakeholder.ts: a wrong value is an error; a missing one (a title, a value, a relationship type) is a warning while drafting and an error in a review; repeated titles, a repeated relationship, the same name for both dimensions, more than three relationships between one pair and no stakeholder are warnings. Nothing here infers an attitude or judges an assessment.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeStakeholders(objects.map(n => { const x = object(meta(n, 'x_stakeholder')); return { key: key(n), title: text(n.record.title), kind: x.kind, role: x.role, concerns: x.concerns, x: x.x, y: x.y, note: x.note, members: membersOf(n) }; }), mine.map(l => { const x = object(meta(l.item, 'x_stakeholder')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, type: x.type, direction: x.direction, note: x.note }; }), { x_axis: getPath(view.record, 'projection.options.x_axis'), y_axis: getPath(view.record, 'projection.options.y_axis'), scale_min: getPath(view.record, 'projection.options.scale_min'), scale_max: getPath(view.record, 'projection.options.scale_max') });
+        const targets = new Map([...objects.map(n => [key(n), n.ref]), ...mine.map(l => [key(l.item), l.item.ref])]);
         for (const f of found.issues)
             issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

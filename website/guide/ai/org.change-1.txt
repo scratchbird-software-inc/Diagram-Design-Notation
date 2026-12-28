@@ -1,0 +1,43 @@
+DDN RECIPE org.change@1: Organisation change analysis
+USE FOR: Who does a change affect, what worries them, which interventions answer which concern, and what moved afterwards?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Move as org.change@1
+    with
+        title "Moving the support team to a new ticket system"
+    element G1 as object : Support agents
+        with
+            metadata.x_orgchange.kind group
+    element I1 as object : Learn a new ticket screen
+        with
+            metadata.x_orgchange.kind impact
+            metadata.x_orgchange.group "Support agents"
+    element C1 as object : Will old tickets still be searchable?
+        with
+            metadata.x_orgchange.kind concern
+            metadata.x_orgchange.raised_by "Support agents"
+    element V1 as object : Move the old tickets
+        with
+            metadata.x_orgchange.kind intervention
+            metadata.x_orgchange.owner "Mira"
+            metadata.x_orgchange.due "2026-02-14"
+            metadata.x_orgchange.status in-progress
+    element O1 as object : Answered within an hour
+        with
+            metadata.x_orgchange.kind outcome
+            metadata.x_orgchange.measure "Percent of tickets, first week"
+            metadata.x_orgchange.unit "percent"
+            metadata.x_orgchange.before 71
+            metadata.x_orgchange.after 78
+    connect V1 to C1 as assoc
+        with
+            metadata.x_orgchange.kind addresses
+
+NOTES:
+- Everything is an `object` with `x_orgchange.kind`: group, impact (`group` names a group), concern (`raised_by`), intervention (`owner`, `due` as text, `status` planned, in-progress, done or dropped) and outcome (`measure`, `unit`, numbers `before` and `after`). The change is the title of the view.
+- A link is an `assoc` connector from the intervention to the concern it addresses (`kind addresses`), once for each pair.
+- The picture counts and subtracts (after minus before, in the unit written) and says which concerns have no intervention linked, as a fact. It scores nothing and decides no success.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
