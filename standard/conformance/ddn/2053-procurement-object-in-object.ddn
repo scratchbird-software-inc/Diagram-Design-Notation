@@ -1,0 +1,35 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A mixer"
+        metadata
+            x_procurement
+                kind "need"
+        members
+            item
+                id "conf::n2"
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Hidden need"
+        metadata
+            x_procurement
+                kind "need"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "An object inside an object is an error: the inner object is not read and is written under the picture"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+        projection
+            options
+        background
+            color "#ffffff"

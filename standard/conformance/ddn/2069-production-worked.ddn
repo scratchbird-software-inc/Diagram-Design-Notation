@@ -1,0 +1,225 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::ac0"
+            item
+                id "conf::ac1"
+            item
+                id "conf::ac2"
+
+element "conf::ac0" as "object"
+    with
+        id "conf::ac0"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                id "A1"
+                quantity 40
+                status "done"
+                as_of "2026-03-02"
+
+element "conf::ac1" as "object"
+    with
+        id "conf::ac1"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                id "A2"
+                quantity 40
+                status "done"
+                as_of "2026-03-03"
+
+element "conf::ac2" as "object"
+    with
+        id "conf::ac2"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                id "A3"
+                quantity 20
+                status "in-progress"
+                as_of "2026-03-04"
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Assembly"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::bc0"
+            item
+                id "conf::bc1"
+            item
+                id "conf::bc2"
+            item
+                id "conf::bc3"
+
+element "conf::bc0" as "object"
+    with
+        id "conf::bc0"
+        title "Frames"
+        metadata
+            x_production
+                kind "work"
+                id "B1"
+                quantity 30
+                status "in-progress"
+                as_of "2026-03-04"
+
+element "conf::bc1" as "object"
+    with
+        id "conf::bc1"
+        title "Frames"
+        metadata
+            x_production
+                kind "work"
+                id "B2"
+                quantity 15
+                status "blocked"
+                as_of "2026-03-04"
+
+element "conf::bc2" as "object"
+    with
+        id "conf::bc2"
+        title "Frames"
+        metadata
+            x_production
+                kind "work"
+                id "B3"
+                quantity 5
+                status "blocked"
+                as_of "2026-03-03"
+
+element "conf::bc3" as "object"
+    with
+        id "conf::bc3"
+        title "Frames"
+        metadata
+            x_production
+                kind "work"
+                id "B4"
+                quantity 40
+                status "planned"
+                as_of "2026-03-05"
+
+element "conf::c" as "container"
+    with
+        id "conf::c"
+        title "Packing"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::cc0"
+            item
+                id "conf::cc1"
+
+element "conf::cc0" as "object"
+    with
+        id "conf::cc0"
+        title "Chairs"
+        metadata
+            x_production
+                kind "work"
+                id "C1"
+                quantity 12
+                status "planned"
+                as_of "2026-03-05"
+
+element "conf::cc1" as "object"
+    with
+        id "conf::cc1"
+        title "Chairs"
+        metadata
+            x_production
+                kind "work"
+                id "C2"
+                quantity 12
+                status "planned"
+                as_of "2026-03-06"
+
+element "conf::h1" as "object"
+    with
+        id "conf::h1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Cutting"
+                to "Assembly"
+                count 30
+
+element "conf::h2" as "object"
+    with
+        id "conf::h2"
+        metadata
+            x_production
+                kind "handoff"
+                from "Assembly"
+                to "Packing"
+                count 12
+
+element "conf::h3" as "object"
+    with
+        id "conf::h3"
+        metadata
+            x_production
+                kind "handoff"
+                from "Packing"
+                to "Cutting"
+                count 3
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "The worked example: three steps and nine work records. Cutting has two done and one in-progress (total 3, work in progress 1); Assembly one in-progress, two blocked and one planned (total 4, work in progress 3); Packing two planned (total 2, work in progress 0). All steps: 3 planned, 2 in-progress, 2 blocked, 2 done, total 9, work in progress 4. Handoffs 30, 12 and 3 (the last backward): Cutting hands out 30 and takes in 3, Assembly takes in 30 and hands out 12, Packing takes in 12 and hands out 3"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ac0"
+                item
+                    id "conf::ac1"
+                item
+                    id "conf::ac2"
+                item
+                    id "conf::b"
+                item
+                    id "conf::bc0"
+                item
+                    id "conf::bc1"
+                item
+                    id "conf::bc2"
+                item
+                    id "conf::bc3"
+                item
+                    id "conf::c"
+                item
+                    id "conf::cc0"
+                item
+                    id "conf::cc1"
+                item
+                    id "conf::h1"
+                item
+                    id "conf::h2"
+                item
+                    id "conf::h3"
+        projection
+            options
+        background
+            color "#ffffff"

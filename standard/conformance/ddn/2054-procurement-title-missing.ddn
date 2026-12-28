@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        metadata
+            x_procurement
+                kind "alternative"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "An element with no title is a warning in a draft and an error in a review: its card reads (no title)"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a1"
+        projection
+            options
+        background
+            color "#ffffff"

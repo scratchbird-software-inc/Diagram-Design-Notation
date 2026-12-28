@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this flow yet"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "Nothing written is a warning: only the caption 0 needs, 0 alternatives, 0 criteria, 0 orders stands, under the five headings (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,396 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Supply chain governance"
+        metadata
+            x_scor
+                category "orchestrate"
+        members
+            item
+                id "conf::c1m0"
+            item
+                id "conf::c1m1"
+            item
+                id "conf::c1m2"
+
+element "conf::c1m0" as "object"
+    with
+        id "conf::c1m0"
+        title "Policy and risk"
+        metadata
+            x_scor
+                owner "Head of operations"
+                link "wiki/orchestrate/policy"
+
+element "conf::c1m1" as "object"
+    with
+        id "conf::c1m1"
+        title "Network design"
+        metadata
+            x_scor
+                owner "Planning office"
+                link "wiki/orchestrate/network"
+
+element "conf::c1m2" as "object"
+    with
+        id "conf::c1m2"
+        title "Policies reviewed"
+        metadata
+            x_scor
+                kind "measure"
+                value 4
+                unit "per year"
+                target 4
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        metadata
+            x_scor
+                category "plan"
+        members
+            item
+                id "conf::c2m0"
+            item
+                id "conf::c2m1"
+            item
+                id "conf::c2m2"
+            item
+                id "conf::c2m3"
+
+element "conf::c2m0" as "object"
+    with
+        id "conf::c2m0"
+        title "Demand plan"
+        metadata
+            x_scor
+                owner "Ana Reyes"
+                link "wiki/plan/demand"
+
+element "conf::c2m1" as "object"
+    with
+        id "conf::c2m1"
+        title "Supply plan"
+        metadata
+            x_scor
+                owner "Ben Okafor"
+                link "wiki/plan/supply"
+
+element "conf::c2m2" as "object"
+    with
+        id "conf::c2m2"
+        title "Inventory plan"
+        metadata
+            x_scor
+                owner "Ana Reyes"
+                link "wiki/plan/inventory"
+
+element "conf::c2m3" as "object"
+    with
+        id "conf::c2m3"
+        title "Forecast error"
+        metadata
+            x_scor
+                kind "measure"
+                value 8.5
+                unit "%"
+                target 6
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        metadata
+            x_scor
+                category "order"
+        members
+            item
+                id "conf::c3m0"
+            item
+                id "conf::c3m1"
+            item
+                id "conf::c3m2"
+
+element "conf::c3m0" as "object"
+    with
+        id "conf::c3m0"
+        title "Receive orders"
+        metadata
+            x_scor
+                owner "Sales desk"
+                link "wiki/order/receive"
+
+element "conf::c3m1" as "object"
+    with
+        id "conf::c3m1"
+        title "Check credit"
+        metadata
+            x_scor
+                owner "Finance"
+                link "wiki/order/credit"
+
+element "conf::c3m2" as "object"
+    with
+        id "conf::c3m2"
+        title "Orders entered without a fix"
+        metadata
+            x_scor
+                kind "measure"
+                value 96.25
+                unit "%"
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::c4m0"
+            item
+                id "conf::c4m1"
+            item
+                id "conf::c4m2"
+            item
+                id "conf::c4m3"
+
+element "conf::c4m0" as "object"
+    with
+        id "conf::c4m0"
+        title "Buy stocked items"
+        metadata
+            x_scor
+                owner "Purchasing"
+                link "wiki/source/stocked"
+
+element "conf::c4m1" as "object"
+    with
+        id "conf::c4m1"
+        title "Buy made-to-order items"
+        metadata
+            x_scor
+                owner "Purchasing"
+                link "wiki/source/mto"
+
+element "conf::c4m2" as "object"
+    with
+        id "conf::c4m2"
+        title "Receive goods"
+        metadata
+            x_scor
+                owner "Warehouse"
+                link "wiki/source/receive"
+
+element "conf::c4m3" as "object"
+    with
+        id "conf::c4m3"
+        title "Supplier lead time"
+        metadata
+            x_scor
+                kind "measure"
+                value 12
+                unit "days"
+                target 10
+
+element "conf::c5" as "container"
+    with
+        id "conf::c5"
+        metadata
+            x_scor
+                category "transform"
+        members
+            item
+                id "conf::c5m0"
+            item
+                id "conf::c5m1"
+            item
+                id "conf::c5m2"
+
+element "conf::c5m0" as "object"
+    with
+        id "conf::c5m0"
+        title "Make to stock"
+        metadata
+            x_scor
+                owner "Plant manager"
+                link "wiki/transform/stock"
+
+element "conf::c5m1" as "object"
+    with
+        id "conf::c5m1"
+        title "Pack"
+        metadata
+            x_scor
+                owner "Line leader"
+                link "wiki/transform/pack"
+
+element "conf::c5m2" as "object"
+    with
+        id "conf::c5m2"
+        title "Output per shift"
+        metadata
+            x_scor
+                kind "measure"
+                value 1450
+                unit "units"
+                target 1500
+
+element "conf::c6" as "container"
+    with
+        id "conf::c6"
+        metadata
+            x_scor
+                category "fulfill"
+        members
+            item
+                id "conf::c6m0"
+            item
+                id "conf::c6m1"
+            item
+                id "conf::c6m2"
+
+element "conf::c6m0" as "object"
+    with
+        id "conf::c6m0"
+        title "Pick and ship"
+        metadata
+            x_scor
+                owner "Warehouse"
+                link "wiki/fulfill/ship"
+
+element "conf::c6m1" as "object"
+    with
+        id "conf::c6m1"
+        title "Deliver"
+        metadata
+            x_scor
+                owner "Logistics"
+                link "wiki/fulfill/deliver"
+
+element "conf::c6m2" as "object"
+    with
+        id "conf::c6m2"
+        title "Delivered on the promised day"
+        metadata
+            x_scor
+                kind "measure"
+                value 93
+                unit "%"
+                target 95
+
+element "conf::c7" as "container"
+    with
+        id "conf::c7"
+        metadata
+            x_scor
+                category "return"
+        members
+            item
+                id "conf::c7m0"
+            item
+                id "conf::c7m1"
+            item
+                id "conf::c7m2"
+
+element "conf::c7m0" as "object"
+    with
+        id "conf::c7m0"
+        title "Return faulty goods to suppliers"
+        metadata
+            x_scor
+                owner "Quality"
+                link "wiki/return/supplier"
+
+element "conf::c7m1" as "object"
+    with
+        id "conf::c7m1"
+        title "Accept returns from customers"
+        metadata
+            x_scor
+                owner "Service desk"
+                link "wiki/return/customer"
+
+element "conf::c7m2" as "object"
+    with
+        id "conf::c7m2"
+        title "Returns handled within a week"
+        metadata
+            x_scor
+                kind "measure"
+                value 88
+                unit "%"
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "The SCOR map under the night theme: the boxes keep their own fill, the chips take a deep blue and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1m0"
+                item
+                    id "conf::c1m1"
+                item
+                    id "conf::c1m2"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2m0"
+                item
+                    id "conf::c2m1"
+                item
+                    id "conf::c2m2"
+                item
+                    id "conf::c2m3"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c3m0"
+                item
+                    id "conf::c3m1"
+                item
+                    id "conf::c3m2"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4m0"
+                item
+                    id "conf::c4m1"
+                item
+                    id "conf::c4m2"
+                item
+                    id "conf::c4m3"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c5m0"
+                item
+                    id "conf::c5m1"
+                item
+                    id "conf::c5m2"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c6m0"
+                item
+                    id "conf::c6m1"
+                item
+                    id "conf::c6m2"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c7m0"
+                item
+                    id "conf::c7m1"
+                item
+                    id "conf::c7m2"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

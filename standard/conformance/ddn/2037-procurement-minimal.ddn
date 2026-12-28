@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A larger mixer"
+        metadata
+            x_procurement
+                kind "need"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "The smallest record: one need gives the caption 1 need, 0 alternatives, 0 criteria, 0 orders and a card in the first column"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"

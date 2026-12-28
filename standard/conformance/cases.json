@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 1998,
+ "count": 2213,
  "cases": [
   {
    "name": "001-card-short",
@@ -15996,6 +15996,1726 @@
     "rendering-causal-loop"
    ],
    "items": 15
+  },
+  {
+   "name": "1999-scor-full",
+   "title": "A full map: all seven categories, sixteen sub-processes with an owner and a link text, and seven measures; the counts of each category are in its header and the caption reads 7 categories used, 16 sub-processes, 7 measures",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 38
+  },
+  {
+   "name": "2000-scor-worked",
+   "title": "The worked example: four categories used (Plan, Order, Source and Fulfill), four sub-processes and two measures, so the caption reads 4 categories used, 4 sub-processes, 2 measures; Orchestrate, Transform and Return are not written; the lead time 12 days beside its target 10 is not compared and 93.456 is written 93.46",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2001-scor-bands",
+   "title": "Only the three bands are written: Orchestrate holds five sub-processes, Plan three and Return two; the chips of a band stand in rows as wide as the band holds, the four blocks of the chain say not written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2002-scor-chain",
+   "title": "Only the four blocks of the chain are written, with one, two, three and none sub-processes: the blocks are as high as the highest, the three arrows stand at the middle of that height and the bands say not written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2003-scor-single",
+   "title": "One category written (Source) and six not written: the six boxes are white with the words not written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2004-scor-measures",
+   "title": "Measures: a unit follows the value and the target, a target is optional, zero and negative numbers are numbers, and a number is written rounded to two decimals without trailing zeros (98.456 as 98.46, 12.5 as 12.5, 7.0 as 7); value and target are never compared",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2005-scor-title",
+   "title": "A title written on a category is drawn under its label, except when it is the label again ignoring capital letters (Source)",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2006-scor-notes",
+   "title": "Notes: of a category, a sub-process and a measure are listed under the map in the order of the categories (the note of Source before that of Fulfill although Fulfill was written first)",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2007-scor-link-long",
+   "title": "A long link text without spaces widens every chip (all chips have one width) and so every block and band; nothing is cut and a word is never split",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2008-scor-long",
+   "title": "Long names wrap at spaces: a category title, sub-process names, owners, link texts, measure names, units and notes; a long word widens the chips and the columns; nothing is cut",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2009-scor-category-missing",
+   "title": "A category with no category word is a warning while drafting and an error in a review: it is left out with all it holds and written under the picture",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2010-scor-category-unknown",
+   "title": "A category word that is not one of the seven (deliver) is an error: the category is left out with all it holds and written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2011-scor-category-twice",
+   "title": "A category written twice is an error: the second is left out with all it holds and written (Source twice, the second in other capital letters)",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2012-scor-kind-category",
+   "title": "A kind on a category other than category (stage) is an error: the category is left out with all it holds and written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2013-scor-kind-object",
+   "title": "An element inside a category with a kind other than process or measure (cell) is an error: it is not read and is written with its kind",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2014-scor-process-name",
+   "title": "A sub-process with no name is a warning while drafting and an error in a review: it is not drawn and is written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2015-scor-measure-name",
+   "title": "A measure with no name is a warning while drafting and an error in a review: it is not drawn and is written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2016-scor-measure-value-missing",
+   "title": "A measure with no value is a warning while drafting and an error in a review: its row says no value written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2017-scor-measure-value-bad",
+   "title": "A value that is not a number (about twelve) is an error: the row says not read and the text as written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2018-scor-measure-target-bad",
+   "title": "A target that is not a number (ten) is an error: the row says not read and the text as written; the value is drawn",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2019-scor-outside-object",
+   "title": "A sub-process or a measure outside every category is an error: it is not read and is written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2020-scor-outside-category",
+   "title": "A category inside a category is an error: the inner one is not read and is written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2021-scor-outside-nested",
+   "title": "An object inside an object is an error: the inner object is not read and is written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2022-scor-duplicate-process",
+   "title": "Two sub-processes with one name ignoring capital letters in a category are a warning: both are drawn",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2023-scor-duplicate-measure",
+   "title": "Two measures with one name in a category are a warning: both are drawn, in the order written",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2024-scor-category-empty",
+   "title": "A category with no sub-process and no measure is a warning: its box says 0 sub-processes, 0 measures and is not counted as used",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2025-scor-empty",
+   "title": "No category is a warning: the seven boxes say not written and the caption reads 0 categories used, 0 sub-processes, 0 measures (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2026-scor-fields-unread",
+   "title": "An owner or a link on a measure and a value, unit or target on a sub-process are not read: each is a warning and is written under the picture with the element it belongs to",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2027-scor-notes-element",
+   "title": "A note element of the drawing stands to the right of the map",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2028-scor-grid",
+   "title": "The large case: all seven categories, the four blocks of the chain with six sub-processes each, the three bands with twelve, ten and eight, and fourteen measures: every chip has one width, every block of the chain one height and nothing overlaps",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 83
+  },
+  {
+   "name": "2029-scor-dark",
+   "title": "The SCOR map under the night theme: the boxes keep their own fill, the chips take a deep blue and the text of each is repaired against it",
+   "rules": [
+    "rendering-scor-map"
+   ],
+   "items": 38
+  },
+  {
+   "name": "2030-procurement-full",
+   "title": "A full flow: three needs with their plans, three alternatives scored on four criteria (weights 5, 3, 2 and 1), three handoffs and seven orders. Hartley Machines: (5 x 4 + 3 x 3 + 2 x 5 + 1 x 2) / 11 = 41 / 11 = 3.73; Brennan Catering 40 / 11 = 3.64; Dunmore used sale 34 / 11 = 3.09. Every alternative is drawn the same way, in the order written",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 38
+  },
+  {
+   "name": "2031-procurement-worked",
+   "title": "The worked example: weights 5, 3 and 2 (total 10). Hartley Machines 4, 3, 5 gives 39 / 10 = 3.90; Brennan Catering 3, 4, 4 gives 35 / 10 = 3.50; Dunmore used sale 5, 2, 1 gives 33 / 10 = 3.30. The picture says nothing about which is higher",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2032-procurement-rounding",
+   "title": "Rounding to two decimals, a half rounding up, by whole numbers: with weights 1 and 1, Even scores 3.01 and 3.02 (3.015, drawn 3.02) and Uneven scores 4 and 0.25 (2.125, drawn 2.13); the scores 0.25 and 3.01 are drawn as written",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2033-procurement-rounding-two",
+   "title": "Weights 1 and 2: Alpha scores 4 and 3.5 (weighted 3.67, from 110000 / 300 = 366.67 hundredths), Beta scores 3.50 and 3.50 (3.50)",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2034-procurement-tie",
+   "title": "No winner: two alternatives with the same weighted score (3.00) and a third with a higher one (4.00) written last; the order stays as written and every column is drawn the same way",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2035-procurement-decimal-weights",
+   "title": "Weights that add up to 1 (0.5, 0.25 and 0.25) are fine: the total shows 1 and the weighted scores are worked as with any other weights",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2036-procurement-statuses",
+   "title": "Each of the seven status words on one chip: planned, requested, ordered, shipped, received and closed are shaded one step further along one ramp and cancelled is white with a dashed outline; the word and the date are always written",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2037-procurement-minimal",
+   "title": "The smallest record: one need gives the caption 1 need, 0 alternatives, 0 criteria, 0 orders and a card in the first column",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2038-procurement-no-alternatives",
+   "title": "Criteria with no alternative are a warning: the matrix has the criterion and weight columns only, no weighted row can be worked out",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2039-procurement-no-criteria",
+   "title": "Alternatives with no criterion are a warning: the matrix has the heading row with the alternatives and no row",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2040-procurement-score-missing",
+   "title": "A criterion that does not score every alternative is a warning in a draft and an error in a review: the blank cell is blank (not 0) and the alternative without the score has the weighted score n/a, the others are worked out",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2041-procurement-score-none",
+   "title": "A criterion with no scores at all: every cell of its row is blank and every weighted score is n/a",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2042-procurement-weight-missing",
+   "title": "A criterion with no weight is a warning in a draft and an error in a review: its weight cell is blank, the total of the weights is n/a and so is every weighted score",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2043-procurement-weight-bad",
+   "title": "A weight that is negative (-1), is not a number (heavy) or has three decimals (1.234) is an error: the weight cell reads not read, the weighted scores are n/a and each is written under the picture",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2044-procurement-weight-zero",
+   "title": "Every weight 0 is a warning: the weights read, the total is 0 and every weighted score is n/a (there is no sum of weights to divide by)",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2045-procurement-weight-limit",
+   "title": "The largest weight is 1000: 1000 reads and is drawn; 1000.01 and 1e3 do not read (errors)",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2046-procurement-score-bad",
+   "title": "Scores that cannot be read are errors, each written under the picture: a part with no equals sign, an alternative that is not written (Nobody), the same alternative twice (the first score is drawn) and a score that is not a number (high)",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2047-procurement-score-comma",
+   "title": "An alternative whose title holds a comma or an equals sign cannot be named in scores: it is an error on the alternative and its cells stay blank",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2048-procurement-kind-unknown",
+   "title": "An unknown kind is an error: an object of the kind supplier is not drawn and is written under the picture with its kind; a container of the kind group is still drawn as a handoff and its kind is an error",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2049-procurement-kind-missing",
+   "title": "An object with no kind is a warning in a draft and an error in a review: it is not read and is written under the picture",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2050-procurement-outside-order",
+   "title": "An order outside every handoff is an error: it is not drawn and is written under the picture; the order inside the handoff is drawn",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2051-procurement-outside-need",
+   "title": "A need inside a handoff is an error: it is not drawn as a need and is written under the picture",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2052-procurement-handoff-in-handoff",
+   "title": "A handoff inside a handoff is an error: the inner handoff is drawn as a handoff of its own and each keeps its own orders",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2053-procurement-object-in-object",
+   "title": "An object inside an object is an error: the inner object is not read and is written under the picture",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2054-procurement-title-missing",
+   "title": "An element with no title is a warning in a draft and an error in a review: its card reads (no title)",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2055-procurement-duplicate",
+   "title": "Two alternatives with one title ignoring capital letters and two handoffs with one title are a warning each: all are drawn, and a score names the first alternative of that title",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2056-procurement-link-need",
+   "title": "A plan that names a need that is not written (Nothing) is an error and a plan with no need is a warning in a draft and an error in a review: both are drawn, the second says need not written",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2057-procurement-link-alternative",
+   "title": "A handoff that names an alternative that is not written is an error and a handoff with no alternative is a warning in a draft and an error in a review; the title is matched ignoring capital letters",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2058-procurement-status-bad",
+   "title": "A status that is not one of the seven lowercase words (Shipped with a capital, delivered) is an error and an order with no status is a warning in a draft and an error in a review: the chip is white and says status not read or status not written",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2059-procurement-asof-bad",
+   "title": "An as-of date that is not a real date written YYYY-MM-DD is an error (2026-02-30, 12/01/2026, 2026-1-5, tomorrow) and an order with no date is a warning in a draft and an error in a review: the chip says date not read or date not written; nothing is compared with today",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2060-procurement-asof-leap",
+   "title": "The calendar is exact: 2024-02-29 is a real date and reads, 2026-02-29 and 1900-02-29 are not, 2000-02-29 is, and 2026-04-31 is not",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2061-procurement-handoff-empty",
+   "title": "A handoff with no order is a warning: its card is drawn and its group in the Order status column holds only its heading",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2062-procurement-empty",
+   "title": "Nothing written is a warning: only the caption 0 needs, 0 alternatives, 0 criteria, 0 orders stands, under the five headings (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2063-procurement-notes",
+   "title": "Notes of a need, a plan, an alternative, a criterion, a handoff and an order are listed under the picture in that order, each as Kind title: note",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2064-procurement-notes-element",
+   "title": "A note element of the drawing stands to the right of the flow",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2065-procurement-long",
+   "title": "Long titles wrap at spaces and a long word widens its column: needs, plans, alternatives, criteria, handoffs, orders, notes; nothing is cut",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2066-procurement-grid",
+   "title": "The large case: six needs and plans, eight alternatives scored on eight criteria, six handoffs and eighteen orders: every alternative column has the same width, every card and row is as high as its text needs and nothing overlaps",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 64
+  },
+  {
+   "name": "2067-procurement-dark",
+   "title": "The procurement flow under the night theme: the chips keep their own fill from the dark ramp and the text of each is repaired against it",
+   "rules": [
+    "rendering-procurement-flow"
+   ],
+   "items": 38
+  },
+  {
+   "name": "2068-production-full",
+   "title": "A full plan: four steps (Cutting, Assembly, Finishing, Dispatch) with seven constraints, eight work records of every status and four handoffs, the last a backward one drawn as a bracket over the steps. The table counts the records by status for each step and gives the work in progress",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 27
+  },
+  {
+   "name": "2069-production-worked",
+   "title": "The worked example: three steps and nine work records. Cutting has two done and one in-progress (total 3, work in progress 1); Assembly one in-progress, two blocked and one planned (total 4, work in progress 3); Packing two planned (total 2, work in progress 0). All steps: 3 planned, 2 in-progress, 2 blocked, 2 done, total 9, work in progress 4. Handoffs 30, 12 and 3 (the last backward): Cutting hands out 30 and takes in 3, Assembly takes in 30 and hands out 12, Packing takes in 12 and hands out 3",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2070-production-one-step",
+   "title": "One step with a constraint and two records and no handoff: the caption reads 1 step, 2 work records, 0 handoffs and the handoff columns of the table read 0",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2071-production-no-work",
+   "title": "Steps with no constraint and no work record are drawn as empty columns; their rows in the table are all zero",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2072-production-statuses",
+   "title": "Each status word on one card: planned (grey), in-progress (blue), blocked (red) and done (green); the status is also written on the card as text",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2073-production-skip",
+   "title": "Handoffs that are not between neighbours: Cutting to Finishing (skipping a step), Finishing to Cutting and Dispatch to Cutting (both backward) are brackets over the steps, the shortest span on the lane nearest the headers and, among equal spans, the order written; the neighbours stay straight arrows",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2074-production-zero",
+   "title": "A handoff with a count of 0 is drawn with the number 0 (it was observed and nothing moved); a large count widens the gap",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2075-production-quantities",
+   "title": "Quantities are written as numbers: 12.5 and 0 and a large one are drawn as written (rounded to two decimals, without trailing zeros); the quantity does not change the counts",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2076-production-notes",
+   "title": "Notes: of a step, a constraint, a work record and a handoff are listed under the table",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2077-production-long",
+   "title": "Long names wrap at spaces and a long word widens every column: step titles, constraint texts, ids, items and notes; nothing is cut",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2078-production-step-kind",
+   "title": "A step with another kind (stage) is an error; it is still drawn as a step",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2079-production-step-duplicate",
+   "title": "Two steps with one title ignoring capital letters are a warning: the second is left out and listed",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2080-production-kind-inside",
+   "title": "An element inside a step with another kind (task) is an error: it is not read and is listed with its kind",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2081-production-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is not read and is listed",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2082-production-kind-handoff",
+   "title": "A handoff written inside a step is an error: it is not read as a handoff and is listed; a work record and a constraint written outside every step are errors too",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2083-production-constraint-type",
+   "title": "A constraint type that is not capacity, material, time or other (money) is an error: it is drawn as written",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2084-production-constraint-missing",
+   "title": "A constraint with no type, and one with no text, are warnings while drafting and errors in a review",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2085-production-work-status",
+   "title": "A status that is not one of the four words (shipped) is an error: the card is drawn with a dashed outline and no colour, the record is not counted and a line says so",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2086-production-work-missing",
+   "title": "A work record with no id, item, quantity, status or as_of is a warning while drafting and an error in a review: the card says what is not written and a record with no status is not counted",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2087-production-work-quantity",
+   "title": "A quantity that is negative or not a number is an error: the card writes it with (not read); the record is still counted",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2088-production-work-date",
+   "title": "An as_of that is not a real date written YYYY-MM-DD (the 30th of February, and 2 March 2026 written another way) is an error: the card writes it with (not read); the record is still counted",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2089-production-work-duplicate",
+   "title": "Two work records with one id ignoring capital letters are an error: both are drawn, the second is not counted and a line says so",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2090-production-handoff-unknown",
+   "title": "A handoff to something that is not a step (Shipping) is an error: it is left out and listed",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2091-production-handoff-same",
+   "title": "A handoff from a step to itself is an error: it is left out and listed",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2092-production-handoff-count",
+   "title": "A count that is negative, not whole or not a number is an error: the handoff is left out and listed",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2093-production-handoff-twice",
+   "title": "Two handoffs for the same ordered pair of steps are an error: the second is left out and listed; the opposite direction is another pair and is drawn",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2094-production-handoff-missing",
+   "title": "A handoff with no from, no to or no count is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2095-production-outside",
+   "title": "A step inside a step and an object inside an object are errors: the inner step is drawn as a step of its own after the outer one and the inner object is not read",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2096-production-empty",
+   "title": "No step is a warning: only the caption 0 steps, 0 work records, 0 handoffs stands, with the lines for what is not drawn (the only element is a handoff, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2097-production-notes-element",
+   "title": "A note element of the drawing stands to the right of the plan",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2098-production-grid",
+   "title": "The large case: eight steps with from one to five work records each, a constraint each, seven handoffs between neighbours and four others over the steps: every column has the same width, every table cell has the same width and nothing overlaps",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 55
+  },
+  {
+   "name": "2099-production-dark",
+   "title": "The production flow under the night theme: the cards, the boxes and the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-production-flow"
+   ],
+   "items": 27
+  },
+  {
+   "name": "2100-returns-full",
+   "title": "A full record: four reasons, ten products, all six dispositions, three units (pcs, kg, pairs), assessments, recovery evidence and notes. Each share is a share of the total of the same unit (147 pcs, 8.5 kg, 9 pairs) and no unit is ever added to another",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 45
+  },
+  {
+   "name": "2101-returns-worked",
+   "title": "The worked example: five products. Pieces total 30 + 20 + 12 + 38 = 100 and kilograms 8.5. By reason: Faulty 2 returns and 50 pcs (50% of 100 pcs); Wrong size 2 returns, 12 pcs (12% of 100 pcs) and 8.5 kg (100% of 8.5 kg); Changed mind 1 return and 38 pcs (38%). By disposition: resell 2 returns and 50 pcs (50%); repair 1 and 30 pcs (30%); recycle 2, 20 pcs (20%) and 8.5 kg (100%)",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 33
+  },
+  {
+   "name": "2102-returns-rounding",
+   "title": "Rounding: a share is a whole percent, a half rounded up, by whole numbers: of 3 boxes 1 is 33% and 2 is 67%; of 8 crates 1 is 13% (12.5) and 7 is 88% (87.5), so the shares of one unit need not add to 100",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 29
+  },
+  {
+   "name": "2103-returns-decimals",
+   "title": "Decimal quantities are added exactly (thousandths): 0.1 kg and 0.2 kg make 0.3 kg, and with 0.125 kg and 1.5 kg the total is 1.925 kg, of which 0.3 is 16%; a quantity written as 1.50 is drawn 1.5",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 26
+  },
+  {
+   "name": "2104-returns-units",
+   "title": "Units are compared ignoring capital letters and extra spaces (kg, KG and kg with spaces around it are one unit, drawn as first written) and are never converted: kilogram is a unit of its own and is listed on its own line, pcs on another; no total across units is drawn",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2105-returns-zero-total",
+   "title": "A quantity of 0 is a warning and a unit whose total is 0 has no share: the share reads n/a",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2106-returns-recovery",
+   "title": "Recovery evidence is drawn as written and nothing is derived from it: a quantity in another unit than the one returned (6.5 kg from 20 pcs), a quantity with its unit and evidence, and evidence text alone",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 26
+  },
+  {
+   "name": "2107-returns-notes",
+   "title": "Notes of a reason and of a product, and the assessment of a product, are listed under the tables in the order written",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 26
+  },
+  {
+   "name": "2108-returns-single",
+   "title": "One product, one reason, one disposition: the caption and the boxes use the singular (1 product, 1 reason, 1 disposition)",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2109-returns-no-disposition",
+   "title": "A product with no disposition is a warning while drafting and an error in a review: it is in the table of products (not written) and in the table by reason, and in none of the table by disposition",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2110-returns-kind-reason",
+   "title": "A reason with another kind (batch) is an error; it is still drawn as a reason",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2111-returns-kind-product",
+   "title": "A product with another kind (service) is an error: it is not counted and is written under the tables",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2112-returns-reason-title-missing",
+   "title": "A reason with no title is a warning while drafting and an error in a review: it is drawn as Reason 1",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2113-returns-product-title-missing",
+   "title": "A product with no title is a warning while drafting and an error in a review: it is drawn as Product 1",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2114-returns-quantity-missing",
+   "title": "A product with no quantity is a warning while drafting and an error in a review: it counts in the tables but adds nothing to a quantity",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2115-returns-quantity-bad",
+   "title": "A quantity that is not a number, is negative or has more than three decimals is an error: the text is drawn as written (not read) and nothing is added",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2116-returns-quantity-zero",
+   "title": "A quantity of 0 is a warning: it is added as 0",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2117-returns-unit-missing",
+   "title": "A quantity with no unit is a warning while drafting and an error in a review: it is drawn with no unit and is not added to any unit",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2118-returns-disposition-unknown",
+   "title": "A disposition that is not one of the six words (give-away) is an error: it is drawn as not read and the product is in no row of the table by disposition",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2119-returns-recovery-bad",
+   "title": "A recovered quantity that is not a number is an error: the text is drawn as written under the recovery evidence",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2120-returns-recovery-unit",
+   "title": "A recovered quantity with no unit is a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2121-returns-recovery-evidence",
+   "title": "A recovered quantity with no evidence text is a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2122-returns-recovery-unit-alone",
+   "title": "A recovered unit with no recovered quantity is a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2123-returns-duplicate-reason",
+   "title": "Two reasons with one title ignoring capital letters are a warning: both are drawn and counted",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2124-returns-duplicate-product",
+   "title": "The same product twice in one reason is a warning: both are counted (the same product in two reasons is not)",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2125-returns-outside-product",
+   "title": "A product outside every reason is an error: it is not counted and is written under the tables with everything written about it",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2126-returns-outside-reason",
+   "title": "A reason inside a reason is an error: the inner reason is drawn as a reason of its own",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2127-returns-outside-object",
+   "title": "An object inside a product is an error: the inner object is not counted and is written under the tables",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2128-returns-empty",
+   "title": "No reason is a warning: only the caption (0 products, 0 reasons, 0 dispositions) and the loop stand, with every count 0 (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2129-returns-reason-empty",
+   "title": "A reason with no product is a warning: it stands in the table by reason with a count of 0 and no quantity",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2130-returns-long",
+   "title": "Long names wrap at spaces and a long word widens its column: reason, product, unit, disposition cell, assessment, evidence and notes; nothing is cut",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2131-returns-notes-element",
+   "title": "A note element of the drawing stands to the right of the record",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2132-returns-grid",
+   "title": "The large case: twelve reasons with three products each (thirty-six products), all six dispositions and three units: every column is as wide as its widest text and every row as high as its text needs, and nothing overlaps",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 98
+  },
+  {
+   "name": "2133-returns-dark",
+   "title": "The returns record under the night theme: the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-circular-returns"
+   ],
+   "items": 45
+  },
+  {
+   "name": "2134-stock-full",
+   "title": "A full record: two stocks (Rabbits and Foxes), four clouds, four flows with names and rates, four constants with symbols, one auxiliary, step 0.25, horizon 20 (80 steps) and a table every 10 steps; each stock has a result column and a plot, the layers are cloud, stock, cloud, and the caption says simulated, RK4, step 0.25, horizon 20, 80 steps",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2135-stock-worked",
+   "title": "The worked example of the rules: Rabbits start at 100, births 0.4 x Rabbits x (1 - Crowding), deaths 0.1 x Rabbits, Crowding = Rabbits / Capacity with Capacity 500, step 0.5, horizon 10 (20 steps), a row every 5 steps: 100, 163.114, 232.398, 290.732 and 329.84",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2136-stock-exponential",
+   "title": "Exponential growth: dS/dt = r S with r 0.5 from a cloud, step 0.1 and horizon 10 (100 steps); the end value equals the closed form S0 exp(r t) within 1e-6",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2137-stock-decay",
+   "title": "Decay: a stock drains into a cloud at a rate proportional to what is left; step 0.25 and horizon 10 (40 steps)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2138-stock-two-stocks",
+   "title": "A flow between two stocks in the same unit: A empties into B at 2 each step, the total stays 10; there is no cloud and no auxiliary",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2139-stock-time",
+   "title": "The symbol time is the time of the stage: dS/dt = time gives S = S0 + t squared over 2 exactly; step 0.5 and horizon 6",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2140-stock-aux-order",
+   "title": "The auxiliaries are computed in the order of what they read, whatever the order they are written in: a3 is written first and reads a2 and a1",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2141-stock-report-default",
+   "title": "No report_every: the table reports the start, every 2nd step and the end (20 steps give 11 rows)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2142-stock-report-one",
+   "title": "report_every 1 reports every step: five rows",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2143-stock-report-last",
+   "title": "report_every 6 over 20 steps reports steps 0, 6, 12, 18 and the last step 20 (a last step that is not a multiple is added)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2144-stock-plot-sampled",
+   "title": "A plot is drawn from at most 200 points: 1000 steps give every 6th step and the last, 168 points; the table reports every 100th step",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2145-stock-steps-limit",
+   "title": "The limit of steps is reached and not passed: step 0.01 and horizon 100 are exactly 10,000 steps; the plot is drawn from 198 points (every 51st step and the last, the smallest spacing that gives at most 200) and the table from 11 rows",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2146-stock-constant",
+   "title": "A stock that never changes has no range: its plot is a line at half height and both ends of the range are the same number",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2147-stock-lanes",
+   "title": "Pipes that go round: a chain A, B, C with a flow back from C to A and a flow from A to C that skips a column; the neighbouring flows are straight and the other two run down to lanes under the picture and come up in the gap before their target",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2148-stock-columns",
+   "title": "Several elements in a column are placed one under the other in the order written: two clouds feed one stock, which feeds two stocks; each pipe leaves and enters its box at its own height",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2149-stock-option-steps",
+   "title": "More than 10,000 steps is an error and nothing is cut short: step 0.01 and horizon 100.01 are 10,001 steps, so nothing is simulated and the reason is written",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2150-stock-option-whole",
+   "title": "A horizon that is not a whole number of steps is an error: 10 divided by 3 is not whole",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2151-stock-option-step",
+   "title": "A step that is not a number is an error",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2152-stock-option-missing",
+   "title": "A horizon that is not written is a warning while drafting and an error in a review: the structure is drawn and the caption says not simulated",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2153-stock-option-rows",
+   "title": "A report_every that would give more than 200 rows is an error: 300 steps reported every step are 301 rows",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2154-stock-option-every",
+   "title": "A report_every that is not a whole number of at least 1 is an error",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2155-stock-initial-missing",
+   "title": "A stock with no initial value is a warning while drafting and an error in a review: it is drawn without a value and nothing is simulated",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2156-stock-initial-bad",
+   "title": "An initial value that is not a number is an error",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2157-stock-value-missing",
+   "title": "A constant with no value is a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2158-stock-expression-missing",
+   "title": "A flow with no rate and an auxiliary with no formula are warnings while drafting and errors in a review",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2159-stock-expression-bad",
+   "title": "A rate that does not read is an error: the position of the first fault is written (here 1 +)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2160-stock-expression-unknown",
+   "title": "A rate that reads a symbol that is not a stock, an auxiliary, a constant or time is an error",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2161-stock-cycle",
+   "title": "Auxiliaries that read each other in a loop are an error: p reads q and q reads p; a stock in the loop would break it (an auxiliary reading a stock is fine) but here there is none",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2162-stock-simulation-zero",
+   "title": "A division by zero stops the simulation and is an error: 1 / (3 - time) fails at the stage time 3 of step 3; no table and no plot is drawn, the step and the time are written",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2163-stock-simulation-ln",
+   "title": "The logarithm of a number that is not above zero stops the simulation: ln(2 - time) fails at time 2",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2164-stock-simulation-overflow",
+   "title": "A value that is not finite stops the simulation: S x S from 1e100 overflows at once",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2165-stock-flow-ends",
+   "title": "A flow between two clouds, a flow from a stock to itself and a flow to a constant are errors and are not drawn; the others are drawn",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2166-stock-unit-mismatch",
+   "title": "A flow between stocks written in different units is a warning; nothing else is done with units (the simulation runs)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2167-stock-symbol-bad",
+   "title": "A symbol that is not a name, a reserved symbol and two elements with one symbol are errors",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2168-stock-symbol-title",
+   "title": "A title that is itself a name is the symbol; a title with spaces needs a symbol to be read in an expression (here Hot water has the symbol hot)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2169-stock-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is not drawn and is listed",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2170-stock-kind-unknown",
+   "title": "An unknown kind is an error: the element is not drawn and is listed with the word written",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2171-stock-kind-unused",
+   "title": "A field that the kind does not use is a warning and is listed: a formula on a stock, a value on an auxiliary, a unit on a cloud",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2172-stock-outside",
+   "title": "Kinds in the wrong place are errors: a flow written as an element, a flow with the kind of an element, and an element written inside an element (Inner is drawn as an element of its own)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2173-stock-empty",
+   "title": "No stock is a warning: only the caption not simulated and the reason stand (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 4
+  },
+  {
+   "name": "2174-stock-long",
+   "title": "Long names wrap at spaces and a long word widens the box or the circle: stock, cloud, constant and auxiliary titles, units, a long rate wraps in the table of flows, long notes wrap in the list; nothing is cut",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2175-stock-notes-element",
+   "title": "A note element of the drawing stands to the right of the diagram",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2176-stock-grid",
+   "title": "The large case: eight stocks in a ring with two chords (a flow that skips ahead and one that goes back), two clouds, four constants and two auxiliaries: twelve flows, eight result columns and eight plots in three rows; every box has its own height, every pipe its lane and nothing overlaps",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 43
+  },
+  {
+   "name": "2177-stock-dark",
+   "title": "The stock-and-flow diagram under the night theme: the boxes, circles, pipes and plots keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-stock-flow"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2178-scenario-calc-worked",
+   "title": "The worked example: four inputs, four calculations and two scenarios. The base margin is 600 / 1800 = 0.333333 and the observed 0.33 differs by -0.003333; Bigger discount (discount 0.2) has revenue 1600, profit 400 (observed 400, difference 0) and margin 0.25; Lower cost (cost 10) has spend 1000, profit 800, margin 0.444444 and an observed revenue of 1805.5 that differs by +5.5. The sweep of discount from 0.1 to 0.3 in steps of 0.1 has three points (0.3 is 0.1 + 2 x 0.1 and its revenue 1399.9999999999998 is drawn 1400) and plots the margin: 0.333333, 0.25 and 0.142857",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2179-scenario-calc-full",
+   "title": "A full record: four inputs with labels, units and notes, five calculations (the last rounds the margin to whole percent), three scenarios (the last sets two inputs), four observed values from two tools, and two sweeps (one by step, one by number of points) with their plots",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2180-scenario-calc-base-only",
+   "title": "No scenario: only the base column; the caption counts 0 scenarios and no legend line is drawn",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2181-scenario-calc-functions",
+   "title": "The functions and the precedence: round(2.5) is 3 and round(-2.5) is -3 (a half away from zero), floor(-2.5) is -3, -2^2 is -4 (the minus is applied after the power), 2^3^2 is 512 (the power is read from the right), min(1, 2, 3) + max(4, 5) is 6, 2 / 3 is drawn 0.666667, 1234567 is drawn 1234570, 0.0000012345678 is drawn 0.00000123457 and 0.0000001 is drawn 1e-7",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2182-scenario-calc-sweep-points",
+   "title": "A sweep by number of points: from 0 to 1 in 4 points gives 0, 0.333333, 0.666667 and 1 (the last is exactly the end); the plot draws y = x * x",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2183-scenario-calc-sweep-step",
+   "title": "Sweeps by step: 0 to 1 in steps of 0.3 has floor(1 / 0.3 + 0.000000001) + 1 = 4 points (0, 0.3, 0.6 and 0.9: the end is a limit that is not passed); 10 to 4 in steps of -2 has 4 points (10, 8, 6, 4), drawn from left to right in the order of the points",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2184-scenario-calc-sweep-gap",
+   "title": "A sweep through zero: 1 / x cannot be computed at 0, so that cell reads n/a and the plot has a gap there, never a zero; a warning says so and a line under the picture gives the first point",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2185-scenario-calc-sweep-flat",
+   "title": "A plot of a value that does not change shows one label on the y axis and a line in the middle; a plot of a calculation that is not computed at any point says that there is no value to plot",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2186-scenario-calc-sweep-200",
+   "title": "The large case: a sweep of exactly 200 points (0 to 199 in steps of 1) over three calculations: every point is a row, the table is as high as its rows need and the plot stands beside its top; the plot has no dot on the points (more than 40)",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 213
+  },
+  {
+   "name": "2187-scenario-calc-sweep-201",
+   "title": "A sweep of 201 points is an error and is not drawn (it is never cut to 200): a line under the picture says so",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2188-scenario-calc-sweep-wrong",
+   "title": "Each wrong sweep is an error and is left out and listed: a step of zero, a step that moves away from the end, from equal to to, both step and points, one point, a number of points that is not whole, a from that is not a number, a plot that is not a calculation and an input that is not an input; the sweep that is right is drawn",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2189-scenario-calc-sweep-missing",
+   "title": "A sweep with no input, no from, no to, or neither step nor points is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2190-scenario-calc-observed",
+   "title": "Observed values: the difference is observed minus the computed value as drawn, with an explicit plus sign when positive (+5, -2.5, 0 and -0.000003); where the calculation could not be computed the difference reads n/a; the observed value belongs to the base column when it stands outside every scenario and to the scenario that holds it otherwise",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2191-scenario-calc-observed-wrong",
+   "title": "A wrong observed value is an error and is left out and listed: a calculation that does not exist, a value that is not a number and a second value for the same calculation in the same column",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2192-scenario-calc-observed-missing",
+   "title": "An observed value with no tool, no calculation or no value is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2193-scenario-calc-eval",
+   "title": "What cannot be computed is n/a with a written reason and an error: 1 / b in the base (b is 0), ln(0), sqrt(-4) and the calculation that reads a calculation that has no value; a scenario that sets b to 2 computes them all except the square root",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2194-scenario-calc-input-wrong",
+   "title": "A wrong input is an error and is left out and listed: a name that starts with a digit, a name used twice, a value that is not a number and a calculation that takes the name of an input; the calculation that reads the input that was left out has no value",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2195-scenario-calc-input-missing",
+   "title": "An input with no name or no value is a warning while drafting and an error in a review: it is left out and listed; the calculation that reads the input with no value has no value, without a second error",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2196-scenario-calc-formula-wrong",
+   "title": "A wrong formula is an error: one that does not read (the message gives the character), one that reads a name that is neither an input nor a calculation, and a cycle (a reads b, b reads a, and c reads itself); each calculation concerned is n/a and so is the one that reads a cycle",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2197-scenario-calc-formula-missing",
+   "title": "A calculation with no name or no formula is a warning while drafting and an error in a review: the one with no formula is drawn as n/a, the one with no name is left out and listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2198-scenario-calc-kind-container",
+   "title": "A scenario with another kind (plan) is an error; it is still drawn as a scenario",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2199-scenario-calc-kind-unknown",
+   "title": "An element with a kind that is not input, calc, sweep, override or observed (cube) is an error: it is not read and is listed with its kind",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2200-scenario-calc-kind-missing",
+   "title": "An object with no kind is a warning while drafting and an error in a review: it is not read and is listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2201-scenario-calc-scenario-title-missing",
+   "title": "A scenario with no title is a warning while drafting and an error in a review: it is left out with what it holds and listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2202-scenario-calc-scenario-duplicate",
+   "title": "Two scenarios with one title ignoring capital letters are a warning (both are drawn), and a scenario that sets no input is a warning: it repeats the base",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2203-scenario-calc-override-wrong",
+   "title": "A wrong override is an error and is left out and listed: an input that does not exist, a calculation, a value that is not a number and the same input set twice in one scenario (the first is kept)",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2204-scenario-calc-override-missing",
+   "title": "An override with no input or no value is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2205-scenario-calc-outside-input",
+   "title": "An input, a calculation and a sweep inside a scenario are errors: none is read and each is listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2206-scenario-calc-outside-override",
+   "title": "An override outside every scenario is an error: it is not read and is listed",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2207-scenario-calc-outside-nesting",
+   "title": "A scenario inside a scenario and an object inside an object are errors: the inner scenario is drawn as a scenario of its own and the inner object is not read",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2208-scenario-calc-empty",
+   "title": "No input and no calculation are warnings: only the caption 0 inputs, 0 calculations, 0 scenarios stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2209-scenario-calc-no-calc",
+   "title": "Inputs and no calculation is a warning: the inputs table is drawn and there is no results table",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2210-scenario-calc-long",
+   "title": "Long names wrap at spaces and a long word widens its column: input and calculation names, labels, units, formulas, scenario titles, tool names and the heading of a sweep; nothing is cut",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2211-scenario-calc-notes",
+   "title": "Notes: of an input, a calculation, a scenario, an override, an observed value and a sweep are listed under the picture",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2212-scenario-calc-notes-element",
+   "title": "A note element of the drawing stands to the right of the picture",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2213-scenario-calc-dark",
+   "title": "The scenario calculation under the night theme: the cells keep their own fill and the text of each is repaired against it; the plot line stays visible",
+   "rules": [
+    "rendering-scenario-calc"
+   ],
+   "items": 31
   }
  ]
 }

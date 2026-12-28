@@ -1,0 +1,293 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A larger mixer for the weekend rush"
+        metadata
+            x_procurement
+                kind "need"
+                note "The old mixer stalls with more than 12 kg of dough."
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Spare dough hooks"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::n3" as "object"
+    with
+        id "conf::n3"
+        title "A proofing cabinet"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Ask three suppliers for a quote"
+        metadata
+            x_procurement
+                kind "plan"
+                need "A larger mixer for the weekend rush"
+                note "Quotes are due before the end of November."
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Order hooks with the mixer"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Spare dough hooks"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Wait for the next budget round"
+        metadata
+            x_procurement
+                kind "plan"
+                need "A proofing cabinet"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Hartley Machines"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Brennan Catering"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Dunmore used sale"
+        metadata
+            x_procurement
+                kind "alternative"
+                note "Second hand, no warranty."
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Fit of the price to the budget"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 5
+                scores "Hartley Machines=4, Brennan Catering=3, Dunmore used sale=5"
+                note "Scores run from 1 (poor) to 5 (very good)."
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Delivery time"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 3
+                scores "Hartley Machines=3, Brennan Catering=4, Dunmore used sale=2"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Service cover"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 2
+                scores "Hartley Machines=5, Brennan Catering=4, Dunmore used sale=1"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Warranty in years"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 1
+                scores "Hartley Machines=2, Brennan Catering=5, Dunmore used sale=1"
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Hartley order desk"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Hartley Machines"
+        members
+            item
+                id "conf::o1"
+            item
+                id "conf::o2"
+            item
+                id "conf::o3"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "PO-1042"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-02"
+                note "Mixer with two hooks."
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "PO-1043"
+        metadata
+            x_procurement
+                kind "order"
+                status "shipped"
+                as_of "2026-12-10"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "PO-1044"
+        metadata
+            x_procurement
+                kind "order"
+                status "received"
+                as_of "2026-12-15"
+
+element "conf::h2" as "container"
+    with
+        id "conf::h2"
+        title "Brennan sales"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Brennan Catering"
+                note "Contact the regional office."
+        members
+            item
+                id "conf::o4"
+            item
+                id "conf::o5"
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "PO-1050"
+        metadata
+            x_procurement
+                kind "order"
+                status "planned"
+                as_of "2026-12-12"
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "PO-1051"
+        metadata
+            x_procurement
+                kind "order"
+                status "cancelled"
+                as_of "2026-12-13"
+
+element "conf::h3" as "container"
+    with
+        id "conf::h3"
+        title "Dunmore auction desk"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Dunmore used sale"
+        members
+            item
+                id "conf::o6"
+            item
+                id "conf::o7"
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "PO-1060"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2026-12-20"
+
+element "conf::o7" as "object"
+    with
+        id "conf::o7"
+        title "PO-1061"
+        metadata
+            x_procurement
+                kind "order"
+                status "requested"
+                as_of "2026-12-21"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "A full flow: three needs with their plans, three alternatives scored on four criteria (weights 5, 3, 2 and 1), three handoffs and seven orders. Hartley Machines: (5 x 4 + 3 x 3 + 2 x 5 + 1 x 2) / 11 = 41 / 11 = 3.73; Brennan Catering 40 / 11 = 3.64; Dunmore used sale 34 / 11 = 3.09. Every alternative is drawn the same way, in the order written"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::n3"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::h1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::h2"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+                item
+                    id "conf::h3"
+                item
+                    id "conf::o6"
+                item
+                    id "conf::o7"
+        projection
+            options
+        background
+            color "#ffffff"

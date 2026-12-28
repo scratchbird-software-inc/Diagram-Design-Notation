@@ -1,0 +1,87 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s1c0"
+            item
+                id "conf::s1c1"
+            item
+                id "conf::s1c2"
+            item
+                id "conf::s1c3"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Planned boards"
+        metadata
+            x_production
+                kind "work"
+                id "W-1"
+                quantity 10
+                status "planned"
+                as_of "2026-03-02"
+
+element "conf::s1c1" as "object"
+    with
+        id "conf::s1c1"
+        title "Boards under the saw"
+        metadata
+            x_production
+                kind "work"
+                id "W-2"
+                quantity 10
+                status "in-progress"
+                as_of "2026-03-02"
+
+element "conf::s1c2" as "object"
+    with
+        id "conf::s1c2"
+        title "Boards waiting for a blade"
+        metadata
+            x_production
+                kind "work"
+                id "W-3"
+                quantity 10
+                status "blocked"
+                as_of "2026-03-02"
+
+element "conf::s1c3" as "object"
+    with
+        id "conf::s1c3"
+        title "Boards cut"
+        metadata
+            x_production
+                kind "work"
+                id "W-4"
+                quantity 10
+                status "done"
+                as_of "2026-03-02"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "Each status word on one card: planned (grey), in-progress (blue), blocked (red) and done (green); the status is also written on the card as text"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s1c1"
+                item
+                    id "conf::s1c2"
+                item
+                    id "conf::s1c3"
+        projection
+            options
+        background
+            color "#ffffff"

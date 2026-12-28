@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::c4m0"
+            item
+                id "conf::c4m1"
+
+element "conf::c4m0" as "object"
+    with
+        id "conf::c4m0"
+        title "Buy stocked items"
+        metadata
+            x_scor
+                owner "Purchasing"
+                link "wiki/source/stocked"
+
+element "conf::c4m1" as "object"
+    with
+        id "conf::c4m1"
+        title "Supplier lead time"
+        metadata
+            x_scor
+                kind "measure"
+                value 12
+                unit "days"
+                target 10
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Stray process"
+        metadata
+            x_scor
+                owner "Nobody"
+
+element "conf::x2" as "object"
+    with
+        id "conf::x2"
+        title "Stray measure"
+        metadata
+            x_scor
+                kind "measure"
+                value 1
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "A sub-process or a measure outside every category is an error: it is not read and is written"
+        selection
+            include
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4m0"
+                item
+                    id "conf::c4m1"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+        projection
+            options
+        background
+            color "#ffffff"

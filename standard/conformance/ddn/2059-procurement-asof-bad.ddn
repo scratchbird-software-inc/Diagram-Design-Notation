@@ -1,0 +1,92 @@
+version ddn-next-1
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Desk"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::o1"
+            item
+                id "conf::o2"
+            item
+                id "conf::o3"
+            item
+                id "conf::o4"
+            item
+                id "conf::o5"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "PO-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-02-30"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "PO-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "12/01/2026"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "PO-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-1-5"
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "PO-4"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "tomorrow"
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "PO-5"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "An as-of date that is not a real date written YYYY-MM-DD is an error (2026-02-30, 12/01/2026, 2026-1-5, tomorrow) and an order with no date is a warning in a draft and an error in a review: the chip says date not read or date not written; nothing is compared with today"
+        selection
+            include
+                item
+                    id "conf::h1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+        projection
+            options
+        background
+            color "#ffffff"

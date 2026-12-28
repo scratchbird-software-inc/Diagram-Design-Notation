@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s1c0"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                id "W-1"
+                quantity 10
+                status "planned"
+                as_of "2026-03-02"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Assembly"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s2c0"
+
+element "conf::s2c0" as "object"
+    with
+        id "conf::s2c0"
+        title "Frames"
+        metadata
+            x_production
+                kind "work"
+                id "w-1"
+                quantity 5
+                status "done"
+                as_of "2026-03-02"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "Two work records with one id ignoring capital letters are an error: both are drawn, the second is not counted and a line says so"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2c0"
+        projection
+            options
+        background
+            color "#ffffff"

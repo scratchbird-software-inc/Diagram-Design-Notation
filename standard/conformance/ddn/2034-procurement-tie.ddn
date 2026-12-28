@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Tied first"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Tied second"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Higher last"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Only criterion"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 1
+                scores "Tied first=3, Tied second=3, Higher last=4"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "No winner: two alternatives with the same weighted score (3.00) and a third with a higher one (4.00) written last; the order stays as written and every column is drawn the same way"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::c1"
+        projection
+            options
+        background
+            color "#ffffff"

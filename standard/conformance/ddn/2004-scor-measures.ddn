@@ -1,0 +1,118 @@
+version ddn-next-1
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        metadata
+            x_scor
+                category "plan"
+        members
+            item
+                id "conf::c2m0"
+            item
+                id "conf::c2m1"
+            item
+                id "conf::c2m2"
+
+element "conf::c2m0" as "object"
+    with
+        id "conf::c2m0"
+        title "Forecast error"
+        metadata
+            x_scor
+                kind "measure"
+                value 98.456
+                unit "%"
+                target 100
+
+element "conf::c2m1" as "object"
+    with
+        id "conf::c2m1"
+        title "Stock cover"
+        metadata
+            x_scor
+                kind "measure"
+                value 12.5
+                unit "days"
+
+element "conf::c2m2" as "object"
+    with
+        id "conf::c2m2"
+        title "Open plan changes"
+        metadata
+            x_scor
+                kind "measure"
+                value 0
+                target 3
+
+element "conf::c6" as "container"
+    with
+        id "conf::c6"
+        metadata
+            x_scor
+                category "fulfill"
+        members
+            item
+                id "conf::c6m0"
+            item
+                id "conf::c6m1"
+            item
+                id "conf::c6m2"
+
+element "conf::c6m0" as "object"
+    with
+        id "conf::c6m0"
+        title "Margin on deliveries"
+        metadata
+            x_scor
+                kind "measure"
+                value -4.2
+                unit "USD per order"
+                target -1
+
+element "conf::c6m1" as "object"
+    with
+        id "conf::c6m1"
+        title "Orders delivered"
+        metadata
+            x_scor
+                kind "measure"
+                value 7
+                target "7.004"
+
+element "conf::c6m2" as "object"
+    with
+        id "conf::c6m2"
+        title "Delivery cost"
+        metadata
+            x_scor
+                kind "measure"
+                value 1234567.891
+                unit "EUR"
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "Measures: a unit follows the value and the target, a target is optional, zero and negative numbers are numbers, and a number is written rounded to two decimals without trailing zeros (98.456 as 98.46, 12.5 as 12.5, 7.0 as 7); value and target are never compared"
+        selection
+            include
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2m0"
+                item
+                    id "conf::c2m1"
+                item
+                    id "conf::c2m2"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c6m0"
+                item
+                    id "conf::c6m1"
+                item
+                    id "conf::c6m2"
+        projection
+            options
+        background
+            color "#ffffff"

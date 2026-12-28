@@ -1,0 +1,210 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        title "Selling price"
+        metadata
+            x_scenario
+                kind "input"
+                name "price"
+                value 20
+                unit "USD"
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "units"
+                value 100
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        title "Discount"
+        metadata
+            x_scenario
+                kind "input"
+                name "discount"
+                value 0.1
+
+element "conf::i4" as "object"
+    with
+        id "conf::i4"
+        metadata
+            x_scenario
+                kind "input"
+                name "cost"
+                value 12
+                unit "USD"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "revenue"
+                formula "price * units * (1 - discount)"
+                unit "USD"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "spend"
+                formula "cost * units"
+                unit "USD"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        metadata
+            x_scenario
+                kind "calc"
+                name "profit"
+                formula "revenue - spend"
+                unit "USD"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        metadata
+            x_scenario
+                kind "calc"
+                name "margin"
+                formula "profit / revenue"
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Bigger discount"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s1o"
+            item
+                id "conf::s1b"
+
+element "conf::s1o" as "object"
+    with
+        id "conf::s1o"
+        metadata
+            x_scenario
+                kind "override"
+                input "discount"
+                value 0.2
+
+element "conf::s1b" as "object"
+    with
+        id "conf::s1b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "profit"
+                value 400
+                tool "Spreadsheet"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Lower cost"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s2o"
+            item
+                id "conf::s2b"
+
+element "conf::s2o" as "object"
+    with
+        id "conf::s2o"
+        metadata
+            x_scenario
+                kind "override"
+                input "cost"
+                value 10
+
+element "conf::s2b" as "object"
+    with
+        id "conf::s2b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "revenue"
+                value 1805.5
+                tool "Spreadsheet"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "margin"
+                value 0.33
+                tool "Spreadsheet"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Discount sweep"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "discount"
+                from 0.1
+                to 0.3
+                step 0.1
+                plot "margin"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "The worked example: four inputs, four calculations and two scenarios. The base margin is 600 / 1800 = 0.333333 and the observed 0.33 differs by -0.003333; Bigger discount (discount 0.2) has revenue 1600, profit 400 (observed 400, difference 0) and margin 0.25; Lower cost (cost 10) has spend 1000, profit 800, margin 0.444444 and an observed revenue of 1805.5 that differs by +5.5. The sweep of discount from 0.1 to 0.3 in steps of 0.1 has three points (0.3 is 0.1 + 2 x 0.1 and its revenue 1399.9999999999998 is drawn 1400) and plots the margin: 0.333333, 0.25 and 0.142857"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1o"
+                item
+                    id "conf::s1b"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2o"
+                item
+                    id "conf::s2b"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::w1"
+        projection
+            options
+        background
+            color "#ffffff"

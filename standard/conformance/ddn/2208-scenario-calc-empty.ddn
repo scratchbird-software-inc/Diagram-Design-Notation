@@ -1,0 +1,30 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written yet"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "No input and no calculation are warnings: only the caption 0 inputs, 0 calculations, 0 scenarios stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

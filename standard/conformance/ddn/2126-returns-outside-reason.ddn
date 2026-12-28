@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r2"
+            item
+                id "conf::p0"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Inner"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::p1"
+
+element "conf::p0" as "object"
+    with
+        id "conf::p0"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "pcs"
+                disposition "repair"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Toaster"
+        metadata
+            x_returns
+                kind "product"
+                quantity 20
+                unit "pcs"
+                disposition "recycle"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "A reason inside a reason is an error: the inner reason is drawn as a reason of its own"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::p0"
+                item
+                    id "conf::p1"
+        background
+            color "#ffffff"

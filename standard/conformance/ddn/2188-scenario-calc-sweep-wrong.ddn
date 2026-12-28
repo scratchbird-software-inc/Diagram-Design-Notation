@@ -1,0 +1,187 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "x"
+                value 0
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "y"
+                formula "x * x"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "twice"
+                formula "x * 2"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Step zero"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                step 0
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Away"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                step -0.5
+
+element "conf::w3" as "object"
+    with
+        id "conf::w3"
+        title "Same"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 1
+                to 1
+                step 1
+
+element "conf::w4" as "object"
+    with
+        id "conf::w4"
+        title "Both"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                step 0.5
+                points 3
+
+element "conf::w5" as "object"
+    with
+        id "conf::w5"
+        title "One point"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                points 1
+
+element "conf::w6" as "object"
+    with
+        id "conf::w6"
+        title "Half a point"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                points 2.5
+
+element "conf::w7" as "object"
+    with
+        id "conf::w7"
+        title "Text"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from "low"
+                to 1
+                step 1
+
+element "conf::w8" as "object"
+    with
+        id "conf::w8"
+        title "Plot"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                step 0.5
+                plot "nothing"
+
+element "conf::w9" as "object"
+    with
+        id "conf::w9"
+        title "Ghost"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "ghost"
+                from 0
+                to 1
+                step 0.5
+
+element "conf::w10" as "object"
+    with
+        id "conf::w10"
+        title "Right"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                step 0.5
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "Each wrong sweep is an error and is left out and listed: a step of zero, a step that moves away from the end, from equal to to, both step and points, one point, a number of points that is not whole, a from that is not a number, a plot that is not a calculation and an input that is not an input; the sweep that is right is drawn"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+                item
+                    id "conf::w3"
+                item
+                    id "conf::w4"
+                item
+                    id "conf::w5"
+                item
+                    id "conf::w6"
+                item
+                    id "conf::w7"
+                item
+                    id "conf::w8"
+                item
+                    id "conf::w9"
+                item
+                    id "conf::w10"
+        projection
+            options
+        background
+            color "#ffffff"

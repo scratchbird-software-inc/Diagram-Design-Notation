@@ -1,0 +1,135 @@
+version ddn-next-1
+
+element "conf::src" as "object"
+    with
+        id "conf::src"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::pop" as "object"
+    with
+        id "conf::pop"
+        title "Rabbits"
+        metadata
+            x_stock
+                kind "stock"
+                initial 100
+                unit "rabbits"
+                note "Counted in spring."
+
+element "conf::snk" as "object"
+    with
+        id "conf::snk"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Birth rate"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.4
+                symbol "birth_rate"
+                unit "per year"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Death rate"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.1
+                symbol "death_rate"
+                unit "per year"
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "Capacity"
+        metadata
+            x_stock
+                kind "constant"
+                value 500
+                unit "rabbits"
+
+element "conf::cr" as "object"
+    with
+        id "conf::cr"
+        title "Crowding"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "Rabbits / Capacity"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::src"
+            item
+                definition
+                    id "conf::pop"
+        metadata
+            x_stock
+                rate "birth_rate * Rabbits * (1 - Crowding)"
+                name "Births"
+                unit "rabbits per year"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::pop"
+            item
+                definition
+                    id "conf::snk"
+        metadata
+            x_stock
+                rate "death_rate * Rabbits"
+                name "Deaths"
+                unit "rabbits per year"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "The stock-and-flow diagram under the night theme: the boxes, circles, pipes and plots keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::src"
+                item
+                    id "conf::pop"
+                item
+                    id "conf::snk"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d"
+                item
+                    id "conf::k"
+                item
+                    id "conf::cr"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                step 0.5
+                horizon 10
+                report_every 5
+        style
+            theme "night"
+        background
+            color "#ffffff"

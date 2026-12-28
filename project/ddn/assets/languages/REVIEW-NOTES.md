@@ -1594,3 +1594,22 @@ Hindi and Punjabi were added on 2026-12-23 as full interface and website languag
 
 **Causal-loop diagram (added with `causal.loop@1`)**
 - New strings in all 16 other languages: `gallery.causal.loop@1.name` and `.summary` (English name "Causal-loop diagram"), and the strings that carry the number of profiles (224) and of conformance cases (1998), where only the digits changed. These are **machine drafts** (not reviewed by a native speaker); the stamps were refreshed with `language-source.mjs --stamp`. The words drawn inside the diagram (`Loops`, `Loop`, `Path`, `Kind`, `Negative links`, `no loops`, `reinforcing`, `balancing`, `more loops exist than are listed`, the caption and the lines under the table) are drawn in English and are not translated, the same open point as for the earlier diagram types.
+
+**Production and fulfilment flow (added with `production.flow@1`)**
+- New strings in all 16 other languages: `gallery.production.flow@1.name` and `.summary` (English name "Production and fulfilment flow"). These are **machine drafts** (not reviewed by a native speaker); the stamps were refreshed with `language-source.mjs --stamp`. The words drawn inside the diagram (the status words `planned`, `in-progress`, `blocked`, `done`, the constraint types `capacity`, `material`, `time`, `other`, and `Work records by status`, `Work in progress`, `Handed in`, `Handed out`, `Notes`, `Not drawn`) are fixed English words, as in the other diagram types.
+
+**Returns and circular flows (added with `circular.returns@1`)**
+- New strings in all 16 other languages: `gallery.circular.returns@1.name` and `.summary` (English name "Returns and circular flows"). These are **machine drafts** (not reviewed by a native speaker); the stamps were refreshed with `language-source.mjs --stamp`. The words drawn inside the diagram (`Product returned`, `Return reason`, `Assessment`, `Disposition`, `Recovery`, `next cycle`, `Products returned`, `By reason`, `By disposition`, `Returns`, `Quantity`, `Share`, `Recovery evidence`, `Notes`, `Not counted`, `n/a`, the six disposition words and the caption) are drawn in English and are not translated, the same open point as for the earlier diagram types.
+
+**Procurement flow (added with `procurement.flow@1`)**
+- New strings in all 16 other languages: `gallery.procurement.flow@1.name` and `.summary` (English name "Procurement flow"). These are **machine drafts** (not reviewed by a native speaker); the stamps were refreshed with `language-source.mjs --stamp`. The words drawn inside the diagram (`Need`, `Sourcing plan`, `Alternatives and evaluation`, `Supplier handoff`, `Order status`, `Criterion`, `Weight`, `Weighted score`, `Notes`, `Not drawn`, `n/a`, `For need:`, `Follows:`, the seven status words, `as of`) are drawn by the renderer in English and are not translated. The number-bearing strings (profiles, gallery entries, views, conformance cases) are left to the integration step of the batch.
+
+**Stock-and-flow diagram (added with `stock.flow@1`)**
+- New strings in all 16 other languages: `gallery.stock.flow@1.name` and `.summary` (English name "Stock and flow with a simulation"), and the strings that carry the number of profiles, gallery entries and views, where only the digits changed. These are **machine drafts** (not reviewed by a native speaker); the stamps were refreshed with `language-source.mjs --stamp`. The words drawn inside the diagram (`Auxiliaries and constants`, `Flows`, `Results`, `Not simulated`, `Notes`, `Not drawn`, `Flow`, `From`, `To`, `Rate`, `Unit`, `step`, `time`, `value`, `initial`, `symbol`, `cloud`, `(no name)` and the caption) are drawn in English and are not translated, the same open point as for the earlier diagram types.
+
+**SCOR supply-chain mapping (added with `scor.map@1`)**
+- New strings in all 16 other languages: `gallery.scor.map@1.name` and `.summary` (English name "Supply chain map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+
+**Scenario calculations (added with `scenario.calc@1`)**
+- New strings in all 16 other languages: `gallery.scenario.calc@1.name` and `.summary` (English name "Scenario calculations"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.

@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "Medicine in the blood"
+        metadata
+            x_stock
+                kind "stock"
+                initial 100
+                unit "mg"
+                symbol "M"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Removed"
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "Removal"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.3
+                unit "per hour"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::s"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_stock
+                rate "Removal * M"
+                name "Clearance"
+                unit "mg per hour"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "Decay: a stock drains into a cloud at a rate proportional to what is left; step 0.25 and horizon 10 (40 steps)"
+        selection
+            include
+                item
+                    id "conf::s"
+                item
+                    id "conf::c"
+                item
+                    id "conf::k"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 0.25
+                horizon 10
+        background
+            color "#ffffff"

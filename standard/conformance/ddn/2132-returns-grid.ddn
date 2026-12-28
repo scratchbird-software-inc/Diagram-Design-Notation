@@ -1,0 +1,718 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Reason 1"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r1p0"
+            item
+                id "conf::r1p1"
+            item
+                id "conf::r1p2"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Product 1"
+        metadata
+            x_returns
+                kind "product"
+                quantity 10
+                unit "kg"
+                disposition "dispose"
+
+element "conf::r1p1" as "object"
+    with
+        id "conf::r1p1"
+        title "Product 2"
+        metadata
+            x_returns
+                kind "product"
+                quantity 17
+                unit "pairs"
+                disposition "recycle"
+
+element "conf::r1p2" as "object"
+    with
+        id "conf::r1p2"
+        title "Product 3"
+        metadata
+            x_returns
+                kind "product"
+                quantity 24
+                unit "pcs"
+                disposition "remanufacture"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Reason 2"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r2p0"
+            item
+                id "conf::r2p1"
+            item
+                id "conf::r2p2"
+
+element "conf::r2p0" as "object"
+    with
+        id "conf::r2p0"
+        title "Product 4"
+        metadata
+            x_returns
+                kind "product"
+                quantity 8
+                unit "kg"
+                disposition "refurbish"
+                assessment "Checked on the bench 4"
+                recovered 2
+                recovered_unit "kg"
+                evidence "Receipt 1004"
+
+element "conf::r2p1" as "object"
+    with
+        id "conf::r2p1"
+        title "Product 5"
+        metadata
+            x_returns
+                kind "product"
+                quantity 15
+                unit "pairs"
+                disposition "repair"
+
+element "conf::r2p2" as "object"
+    with
+        id "conf::r2p2"
+        title "Product 6"
+        metadata
+            x_returns
+                kind "product"
+                quantity 22
+                unit "pcs"
+                disposition "resell"
+
+element "conf::r3" as "container"
+    with
+        id "conf::r3"
+        title "Reason 3"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r3p0"
+            item
+                id "conf::r3p1"
+            item
+                id "conf::r3p2"
+
+element "conf::r3p0" as "object"
+    with
+        id "conf::r3p0"
+        title "Product 7"
+        metadata
+            x_returns
+                kind "product"
+                quantity 6
+                unit "kg"
+                disposition "dispose"
+
+element "conf::r3p1" as "object"
+    with
+        id "conf::r3p1"
+        title "Product 8"
+        metadata
+            x_returns
+                kind "product"
+                quantity 13
+                unit "pairs"
+                disposition "recycle"
+                assessment "Checked on the bench 8"
+                recovered 3
+                recovered_unit "pairs"
+                evidence "Receipt 1008"
+
+element "conf::r3p2" as "object"
+    with
+        id "conf::r3p2"
+        title "Product 9"
+        metadata
+            x_returns
+                kind "product"
+                quantity 20
+                unit "pcs"
+                disposition "remanufacture"
+
+element "conf::r4" as "container"
+    with
+        id "conf::r4"
+        title "Reason 4"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r4p0"
+            item
+                id "conf::r4p1"
+            item
+                id "conf::r4p2"
+
+element "conf::r4p0" as "object"
+    with
+        id "conf::r4p0"
+        title "Product 10"
+        metadata
+            x_returns
+                kind "product"
+                quantity 4
+                unit "kg"
+                disposition "refurbish"
+
+element "conf::r4p1" as "object"
+    with
+        id "conf::r4p1"
+        title "Product 11"
+        metadata
+            x_returns
+                kind "product"
+                quantity 11
+                unit "pairs"
+                disposition "repair"
+
+element "conf::r4p2" as "object"
+    with
+        id "conf::r4p2"
+        title "Product 12"
+        metadata
+            x_returns
+                kind "product"
+                quantity 18
+                unit "pcs"
+                disposition "resell"
+                assessment "Checked on the bench 12"
+                recovered 1
+                recovered_unit "pcs"
+                evidence "Receipt 1012"
+
+element "conf::r5" as "container"
+    with
+        id "conf::r5"
+        title "Reason 5"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r5p0"
+            item
+                id "conf::r5p1"
+            item
+                id "conf::r5p2"
+
+element "conf::r5p0" as "object"
+    with
+        id "conf::r5p0"
+        title "Product 13"
+        metadata
+            x_returns
+                kind "product"
+                quantity 25
+                unit "kg"
+                disposition "dispose"
+
+element "conf::r5p1" as "object"
+    with
+        id "conf::r5p1"
+        title "Product 14"
+        metadata
+            x_returns
+                kind "product"
+                quantity 9
+                unit "pairs"
+                disposition "recycle"
+
+element "conf::r5p2" as "object"
+    with
+        id "conf::r5p2"
+        title "Product 15"
+        metadata
+            x_returns
+                kind "product"
+                quantity 16
+                unit "pcs"
+                disposition "remanufacture"
+
+element "conf::r6" as "container"
+    with
+        id "conf::r6"
+        title "Reason 6"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r6p0"
+            item
+                id "conf::r6p1"
+            item
+                id "conf::r6p2"
+
+element "conf::r6p0" as "object"
+    with
+        id "conf::r6p0"
+        title "Product 16"
+        metadata
+            x_returns
+                kind "product"
+                quantity 23
+                unit "kg"
+                disposition "refurbish"
+                assessment "Checked on the bench 16"
+                recovered 2
+                recovered_unit "kg"
+                evidence "Receipt 1016"
+
+element "conf::r6p1" as "object"
+    with
+        id "conf::r6p1"
+        title "Product 17"
+        metadata
+            x_returns
+                kind "product"
+                quantity 7
+                unit "pairs"
+                disposition "repair"
+
+element "conf::r6p2" as "object"
+    with
+        id "conf::r6p2"
+        title "Product 18"
+        metadata
+            x_returns
+                kind "product"
+                quantity 14
+                unit "pcs"
+                disposition "resell"
+
+element "conf::r7" as "container"
+    with
+        id "conf::r7"
+        title "Reason 7"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r7p0"
+            item
+                id "conf::r7p1"
+            item
+                id "conf::r7p2"
+
+element "conf::r7p0" as "object"
+    with
+        id "conf::r7p0"
+        title "Product 19"
+        metadata
+            x_returns
+                kind "product"
+                quantity 21
+                unit "kg"
+                disposition "dispose"
+
+element "conf::r7p1" as "object"
+    with
+        id "conf::r7p1"
+        title "Product 20"
+        metadata
+            x_returns
+                kind "product"
+                quantity 5
+                unit "pairs"
+                disposition "recycle"
+                assessment "Checked on the bench 20"
+                recovered 3
+                recovered_unit "pairs"
+                evidence "Receipt 1020"
+
+element "conf::r7p2" as "object"
+    with
+        id "conf::r7p2"
+        title "Product 21"
+        metadata
+            x_returns
+                kind "product"
+                quantity 12
+                unit "pcs"
+                disposition "remanufacture"
+
+element "conf::r8" as "container"
+    with
+        id "conf::r8"
+        title "Reason 8"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r8p0"
+            item
+                id "conf::r8p1"
+            item
+                id "conf::r8p2"
+
+element "conf::r8p0" as "object"
+    with
+        id "conf::r8p0"
+        title "Product 22"
+        metadata
+            x_returns
+                kind "product"
+                quantity 19
+                unit "kg"
+                disposition "refurbish"
+
+element "conf::r8p1" as "object"
+    with
+        id "conf::r8p1"
+        title "Product 23"
+        metadata
+            x_returns
+                kind "product"
+                quantity 3
+                unit "pairs"
+                disposition "repair"
+
+element "conf::r8p2" as "object"
+    with
+        id "conf::r8p2"
+        title "Product 24"
+        metadata
+            x_returns
+                kind "product"
+                quantity 10
+                unit "pcs"
+                disposition "resell"
+                assessment "Checked on the bench 24"
+                recovered 1
+                recovered_unit "pcs"
+                evidence "Receipt 1024"
+
+element "conf::r9" as "container"
+    with
+        id "conf::r9"
+        title "Reason 9"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r9p0"
+            item
+                id "conf::r9p1"
+            item
+                id "conf::r9p2"
+
+element "conf::r9p0" as "object"
+    with
+        id "conf::r9p0"
+        title "Product 25"
+        metadata
+            x_returns
+                kind "product"
+                quantity 17
+                unit "kg"
+                disposition "dispose"
+
+element "conf::r9p1" as "object"
+    with
+        id "conf::r9p1"
+        title "Product 26"
+        metadata
+            x_returns
+                kind "product"
+                quantity 24
+                unit "pairs"
+                disposition "recycle"
+
+element "conf::r9p2" as "object"
+    with
+        id "conf::r9p2"
+        title "Product 27"
+        metadata
+            x_returns
+                kind "product"
+                quantity 8
+                unit "pcs"
+                disposition "remanufacture"
+
+element "conf::r10" as "container"
+    with
+        id "conf::r10"
+        title "Reason 10"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r10p0"
+            item
+                id "conf::r10p1"
+            item
+                id "conf::r10p2"
+
+element "conf::r10p0" as "object"
+    with
+        id "conf::r10p0"
+        title "Product 28"
+        metadata
+            x_returns
+                kind "product"
+                quantity 15
+                unit "kg"
+                disposition "refurbish"
+                assessment "Checked on the bench 28"
+                recovered 2
+                recovered_unit "kg"
+                evidence "Receipt 1028"
+
+element "conf::r10p1" as "object"
+    with
+        id "conf::r10p1"
+        title "Product 29"
+        metadata
+            x_returns
+                kind "product"
+                quantity 22
+                unit "pairs"
+                disposition "repair"
+
+element "conf::r10p2" as "object"
+    with
+        id "conf::r10p2"
+        title "Product 30"
+        metadata
+            x_returns
+                kind "product"
+                quantity 6
+                unit "pcs"
+                disposition "resell"
+
+element "conf::r11" as "container"
+    with
+        id "conf::r11"
+        title "Reason 11"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r11p0"
+            item
+                id "conf::r11p1"
+            item
+                id "conf::r11p2"
+
+element "conf::r11p0" as "object"
+    with
+        id "conf::r11p0"
+        title "Product 31"
+        metadata
+            x_returns
+                kind "product"
+                quantity 13
+                unit "kg"
+                disposition "dispose"
+
+element "conf::r11p1" as "object"
+    with
+        id "conf::r11p1"
+        title "Product 32"
+        metadata
+            x_returns
+                kind "product"
+                quantity 20
+                unit "pairs"
+                disposition "recycle"
+                assessment "Checked on the bench 32"
+                recovered 3
+                recovered_unit "pairs"
+                evidence "Receipt 1032"
+
+element "conf::r11p2" as "object"
+    with
+        id "conf::r11p2"
+        title "Product 33"
+        metadata
+            x_returns
+                kind "product"
+                quantity 4
+                unit "pcs"
+                disposition "remanufacture"
+
+element "conf::r12" as "container"
+    with
+        id "conf::r12"
+        title "Reason 12"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r12p0"
+            item
+                id "conf::r12p1"
+            item
+                id "conf::r12p2"
+
+element "conf::r12p0" as "object"
+    with
+        id "conf::r12p0"
+        title "Product 34"
+        metadata
+            x_returns
+                kind "product"
+                quantity 11
+                unit "kg"
+                disposition "refurbish"
+
+element "conf::r12p1" as "object"
+    with
+        id "conf::r12p1"
+        title "Product 35"
+        metadata
+            x_returns
+                kind "product"
+                quantity 18
+                unit "pairs"
+                disposition "repair"
+
+element "conf::r12p2" as "object"
+    with
+        id "conf::r12p2"
+        title "Product 36"
+        metadata
+            x_returns
+                kind "product"
+                quantity 25
+                unit "pcs"
+                disposition "resell"
+                assessment "Checked on the bench 36"
+                recovered 1
+                recovered_unit "pcs"
+                evidence "Receipt 1036"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "The large case: twelve reasons with three products each (thirty-six products), all six dispositions and three units: every column is as wide as its widest text and every row as high as its text needs, and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+                item
+                    id "conf::r1p1"
+                item
+                    id "conf::r1p2"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r2p0"
+                item
+                    id "conf::r2p1"
+                item
+                    id "conf::r2p2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r3p0"
+                item
+                    id "conf::r3p1"
+                item
+                    id "conf::r3p2"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r4p0"
+                item
+                    id "conf::r4p1"
+                item
+                    id "conf::r4p2"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r5p0"
+                item
+                    id "conf::r5p1"
+                item
+                    id "conf::r5p2"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r6p0"
+                item
+                    id "conf::r6p1"
+                item
+                    id "conf::r6p2"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r7p0"
+                item
+                    id "conf::r7p1"
+                item
+                    id "conf::r7p2"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r8p0"
+                item
+                    id "conf::r8p1"
+                item
+                    id "conf::r8p2"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r9p0"
+                item
+                    id "conf::r9p1"
+                item
+                    id "conf::r9p2"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r10p0"
+                item
+                    id "conf::r10p1"
+                item
+                    id "conf::r10p2"
+                item
+                    id "conf::r11"
+                item
+                    id "conf::r11p0"
+                item
+                    id "conf::r11p1"
+                item
+                    id "conf::r11p2"
+                item
+                    id "conf::r12"
+                item
+                    id "conf::r12p0"
+                item
+                    id "conf::r12p1"
+                item
+                    id "conf::r12p2"
+        background
+            color "#ffffff"

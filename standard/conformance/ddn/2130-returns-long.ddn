@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Arrived later than the date that was promised in the confirmation message of the order"
+        metadata
+            x_returns
+                kind "reason"
+                note "Everyone who ordered through the promotional page of the autumn campaign"
+        members
+            item
+                id "conf::r1p0"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Extraordinarilylongproductnamewithoutspaces for the garden"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "cartons of twelve"
+                disposition "refurbish"
+                assessment "Every unit was opened, inspected on the bench, tested for ten minutes and photographed before any decision was taken about its next use"
+                recovered 22
+                recovered_unit "cartons of twelve"
+                evidence "Signed receipt of the refurbishment partner for the whole consignment of the autumn returns"
+                note "Counted again by two people on the following Monday morning"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens its column: reason, product, unit, disposition cell, assessment, evidence and notes; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+        background
+            color "#ffffff"

@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "x"
+                value 0
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "y"
+                formula "x * x"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "twice"
+                formula "x * 2"
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Up"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 0
+                to 1
+                step 0.3
+                plot "y"
+
+element "conf::w2" as "object"
+    with
+        id "conf::w2"
+        title "Down"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "x"
+                from 10
+                to 4
+                step -2
+                plot "twice"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "Sweeps by step: 0 to 1 in steps of 0.3 has floor(1 / 0.3 + 0.000000001) + 1 = 4 points (0, 0.3, 0.6 and 0.9: the end is a limit that is not passed); 10 to 4 in steps of -2 has 4 points (10, 8, 6, 4), drawn from left to right in the order of the points"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::w1"
+                item
+                    id "conf::w2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,121 @@
+version ddn-next-1
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "All the words"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::o0"
+            item
+                id "conf::o1"
+            item
+                id "conf::o2"
+            item
+                id "conf::o3"
+            item
+                id "conf::o4"
+            item
+                id "conf::o5"
+            item
+                id "conf::o6"
+
+element "conf::o0" as "object"
+    with
+        id "conf::o0"
+        title "Order 1"
+        metadata
+            x_procurement
+                kind "order"
+                status "planned"
+                as_of "2026-11-01"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Order 2"
+        metadata
+            x_procurement
+                kind "order"
+                status "requested"
+                as_of "2026-11-02"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Order 3"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-11-03"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Order 4"
+        metadata
+            x_procurement
+                kind "order"
+                status "shipped"
+                as_of "2026-11-04"
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "Order 5"
+        metadata
+            x_procurement
+                kind "order"
+                status "received"
+                as_of "2026-11-05"
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "Order 6"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2026-11-06"
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "Order 7"
+        metadata
+            x_procurement
+                kind "order"
+                status "cancelled"
+                as_of "2026-11-07"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "Each of the seven status words on one chip: planned, requested, ordered, shipped, received and closed are shaded one step further along one ramp and cancelled is white with a dashed outline; the word and the date are always written"
+        selection
+            include
+                item
+                    id "conf::h1"
+                item
+                    id "conf::o0"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+                item
+                    id "conf::o6"
+        projection
+            options
+        background
+            color "#ffffff"

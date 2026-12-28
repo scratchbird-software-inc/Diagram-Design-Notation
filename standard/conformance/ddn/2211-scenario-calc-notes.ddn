@@ -1,0 +1,103 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "price"
+                value 20
+                note "Per unit."
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "units"
+                value 100
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "revenue"
+                formula "price * units"
+                note "Before tax."
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Bigger"
+        metadata
+            x_scenario
+                kind "scenario"
+                note "What if sales grew by half?"
+        members
+            item
+                id "conf::s1o"
+            item
+                id "conf::s1b"
+
+element "conf::s1o" as "object"
+    with
+        id "conf::s1o"
+        metadata
+            x_scenario
+                kind "override"
+                input "units"
+                value 150
+                note "A second shop opens."
+
+element "conf::s1b" as "object"
+    with
+        id "conf::s1b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "revenue"
+                value 3000
+                tool "Spreadsheet"
+                note "Rounded by hand."
+
+element "conf::w1" as "object"
+    with
+        id "conf::w1"
+        title "Volume"
+        metadata
+            x_scenario
+                kind "sweep"
+                input "units"
+                from 100
+                to 200
+                step 50
+                note "Three steps."
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "Notes: of an input, a calculation, a scenario, an override, an observed value and a sweep are listed under the picture"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1o"
+                item
+                    id "conf::s1b"
+                item
+                    id "conf::w1"
+        projection
+            options
+        background
+            color "#ffffff"

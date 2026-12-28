@@ -30,7 +30,7 @@ node tooling/browser/bootstrap.mjs        # pinned Playwright and Chromium, only
 | `check` (`check`), also `test:contracts` | Checks that the tool API declarations match `standard/utilities/contracts` (`project/ddn/tooling/sync-contracts.mjs --check`), then type-checks every package and checks the dependency boundary. The profile generator's `--check` also runs, so profile data that has drifted from the codex fails here | none |
 | `typecheck` | The type check alone | none |
 | `build:open` | Compiles the packages to JavaScript | `.work/builds/ddn` |
-| `build:ddn` (`build`) | Compiles, then builds the distribution: single-file viewer, designer and verifier in two editions (native with 4 profiles, and `complete/` with all 224), the modular tree, font, language and converter packs, and manifests with size reports. Fails on a size regression | `.work/builds/ddn-distribution` |
+| `build:ddn` (`build`) | Compiles, then builds the distribution: single-file viewer, designer and verifier in two editions (native with 4 profiles, and `complete/` with all 230), the modular tree, font, language and converter packs, and manifests with size reports. Fails on a size regression | `.work/builds/ddn-distribution` |
 | `test:ddn` (`test`), also `test:unit` | Compiles, then runs the unit and integration suites in `project/tests/ddn` | test output |
 | `test:ddn:browser` (`test:browser`) | Builds the distribution, then runs the real-browser suites in Chromium | test output |
 | `build:ddn:website` (`build:website`) | Builds the distribution, then regenerates the whole website: symbols, home diagnostic, AI reference and recipes, content pages, offline sources, runtime, and every gallery view | `website/`, reports in `.work/reports/ddn-website` |

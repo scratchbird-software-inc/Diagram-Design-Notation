@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "r"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.5
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "r * S"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "Exponential growth: dS/dt = r S with r 0.5 from a cloud, step 0.1 and horizon 10 (100 steps); the end value equals the closed form S0 exp(r t) within 1e-6"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::r"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 0.1
+                horizon 10
+        background
+            color "#ffffff"

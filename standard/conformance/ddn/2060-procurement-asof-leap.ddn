@@ -1,0 +1,93 @@
+version ddn-next-1
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Desk"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::o1"
+            item
+                id "conf::o2"
+            item
+                id "conf::o3"
+            item
+                id "conf::o4"
+            item
+                id "conf::o5"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "PO-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2024-02-29"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "PO-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2026-02-29"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "PO-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "1900-02-29"
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "PO-4"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2000-02-29"
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "PO-5"
+        metadata
+            x_procurement
+                kind "order"
+                status "closed"
+                as_of "2026-04-31"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "The calendar is exact: 2024-02-29 is a real date and reads, 2026-02-29 and 1900-02-29 are not, 2000-02-29 is, and 2026-04-31 is not"
+        selection
+            include
+                item
+                    id "conf::h1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+        projection
+            options
+        background
+            color "#ffffff"

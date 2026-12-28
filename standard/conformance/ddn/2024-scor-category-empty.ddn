@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::c4m0"
+            item
+                id "conf::c4m1"
+
+element "conf::c4m0" as "object"
+    with
+        id "conf::c4m0"
+        title "Buy stocked items"
+        metadata
+            x_scor
+                owner "Purchasing"
+                link "wiki/source/stocked"
+
+element "conf::c4m1" as "object"
+    with
+        id "conf::c4m1"
+        title "Supplier lead time"
+        metadata
+            x_scor
+                kind "measure"
+                value 12
+                unit "days"
+                target 10
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Nothing yet"
+        metadata
+            x_scor
+                category "plan"
+        members
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "A category with no sub-process and no measure is a warning: its box says 0 sub-processes, 0 measures and is not counted as used"
+        selection
+            include
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4m0"
+                item
+                    id "conf::c4m1"
+                item
+                    id "conf::c2"
+        projection
+            options
+        background
+            color "#ffffff"

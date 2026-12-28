@@ -1,0 +1,61 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "k"
+        metadata
+            x_stock
+                kind "constant"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "k"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A constant with no value is a warning while drafting and an error in a review"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::k"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 10
+        background
+            color "#ffffff"

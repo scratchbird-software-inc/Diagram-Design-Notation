@@ -1,0 +1,209 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Rabbits"
+        metadata
+            x_stock
+                kind "stock"
+                initial 40
+                unit "animals"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::f" as "object"
+    with
+        id "conf::f"
+        title "Foxes"
+        metadata
+            x_stock
+                kind "stock"
+                initial 9
+                unit "animals"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Rabbit births"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.6
+                symbol "a"
+                unit "per year"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Hunting"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.02
+                symbol "b"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Fox births"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.01
+                symbol "c"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Fox deaths"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.4
+                symbol "d"
+                unit "per year"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Encounters"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "Rabbits * Foxes"
+                unit "per year"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::c1"
+            item
+                definition
+                    id "conf::r"
+        metadata
+            x_stock
+                rate "a * Rabbits"
+                name "Rabbit births"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::c2"
+        metadata
+            x_stock
+                rate "b * Encounters"
+                name "Eaten"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::c3"
+            item
+                definition
+                    id "conf::f"
+        metadata
+            x_stock
+                rate "c * Encounters"
+                name "Fox births"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::f"
+            item
+                definition
+                    id "conf::c4"
+        metadata
+            x_stock
+                rate "d * Foxes"
+                name "Fox deaths"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A full record: two stocks (Rabbits and Foxes), four clouds, four flows with names and rates, four constants with symbols, one auxiliary, step 0.25, horizon 20 (80 steps) and a table every 10 steps; each stock has a result column and a plot, the layers are cloud, stock, cloud, and the caption says simulated, RK4, step 0.25, horizon 20, 80 steps"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::r"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::f"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+        projection
+            options
+                step 0.25
+                horizon 20
+                report_every 10
+        background
+            color "#ffffff"

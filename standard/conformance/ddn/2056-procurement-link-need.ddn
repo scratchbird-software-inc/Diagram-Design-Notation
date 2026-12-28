@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A mixer"
+        metadata
+            x_procurement
+                kind "need"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Plan one"
+        metadata
+            x_procurement
+                kind "plan"
+                need "Nothing"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Plan two"
+        metadata
+            x_procurement
+                kind "plan"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Plan three"
+        metadata
+            x_procurement
+                kind "plan"
+                need "a MIXER"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "A plan that names a need that is not written (Nothing) is an error and a plan with no need is a warning in a draft and an error in a review: both are drawn, the second says need not written"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+        projection
+            options
+        background
+            color "#ffffff"

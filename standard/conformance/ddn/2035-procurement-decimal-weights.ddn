@@ -1,0 +1,68 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Alpha"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Beta"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Cost"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 0.5
+                scores "Alpha=4, Beta=2"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Speed"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 0.25
+                scores "Alpha=2, Beta=4"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Support"
+        metadata
+            x_procurement
+                kind "criterion"
+                weight 0.25
+                scores "Alpha=3, Beta=3"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "Weights that add up to 1 (0.5, 0.25 and 0.25) are fine: the total shows 1 and the weighted scores are worked as with any other weights"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+        projection
+            options
+        background
+            color "#ffffff"

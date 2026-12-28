@@ -1,0 +1,210 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "a"
+                value 2.5
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "b"
+                value -2.5
+
+element "conf::i3" as "object"
+    with
+        id "conf::i3"
+        metadata
+            x_scenario
+                kind "input"
+                name "n"
+                value -2
+
+element "conf::c0" as "object"
+    with
+        id "conf::c0"
+        metadata
+            x_scenario
+                kind "calc"
+                name "ra"
+                formula "round(a)"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "rb"
+                formula "round(b)"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "fb"
+                formula "floor(b)"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        metadata
+            x_scenario
+                kind "calc"
+                name "ca"
+                formula "ceil(a)"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        metadata
+            x_scenario
+                kind "calc"
+                name "sq"
+                formula "n ^ 2"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        metadata
+            x_scenario
+                kind "calc"
+                name "negsq"
+                formula "-n ^ 2"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        metadata
+            x_scenario
+                kind "calc"
+                name "tower"
+                formula "2 ^ 3 ^ 2"
+
+element "conf::c7" as "object"
+    with
+        id "conf::c7"
+        metadata
+            x_scenario
+                kind "calc"
+                name "mm"
+                formula "min(1, 2, 3) + max(4, 5)"
+
+element "conf::c8" as "object"
+    with
+        id "conf::c8"
+        metadata
+            x_scenario
+                kind "calc"
+                name "root"
+                formula "sqrt(16) + abs(b) + pow(2, 10)"
+
+element "conf::c9" as "object"
+    with
+        id "conf::c9"
+        metadata
+            x_scenario
+                kind "calc"
+                name "third"
+                formula "2 / 3"
+
+element "conf::c10" as "object"
+    with
+        id "conf::c10"
+        metadata
+            x_scenario
+                kind "calc"
+                name "big"
+                formula "1234567 * 1"
+
+element "conf::c11" as "object"
+    with
+        id "conf::c11"
+        metadata
+            x_scenario
+                kind "calc"
+                name "small"
+                formula "0.0000012345678 * 1"
+
+element "conf::c12" as "object"
+    with
+        id "conf::c12"
+        metadata
+            x_scenario
+                kind "calc"
+                name "tiny"
+                formula "0.0000001 * 1"
+
+element "conf::c13" as "object"
+    with
+        id "conf::c13"
+        metadata
+            x_scenario
+                kind "calc"
+                name "unit"
+                formula "exp(0) + ln(1)"
+
+element "conf::c14" as "object"
+    with
+        id "conf::c14"
+        metadata
+            x_scenario
+                kind "calc"
+                name "mix"
+                formula "(1 + 2) * 3 - 4 / 2"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "The functions and the precedence: round(2.5) is 3 and round(-2.5) is -3 (a half away from zero), floor(-2.5) is -3, -2^2 is -4 (the minus is applied after the power), 2^3^2 is 512 (the power is read from the right), min(1, 2, 3) + max(4, 5) is 6, 2 / 3 is drawn 0.666667, 1234567 is drawn 1234570, 0.0000012345678 is drawn 0.00000123457 and 0.0000001 is drawn 1e-7"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::c0"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c8"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::c10"
+                item
+                    id "conf::c11"
+                item
+                    id "conf::c12"
+                item
+                    id "conf::c13"
+                item
+                    id "conf::c14"
+        projection
+            options
+        background
+            color "#ffffff"

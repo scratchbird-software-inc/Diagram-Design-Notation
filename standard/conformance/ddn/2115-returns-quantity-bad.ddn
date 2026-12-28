@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Faulty"
+        metadata
+            x_returns
+                kind "reason"
+        members
+            item
+                id "conf::r1p0"
+            item
+                id "conf::r1p1"
+            item
+                id "conf::r1p2"
+            item
+                id "conf::r1p3"
+
+element "conf::r1p0" as "object"
+    with
+        id "conf::r1p0"
+        title "Kettle"
+        metadata
+            x_returns
+                kind "product"
+                quantity 30
+                unit "pcs"
+                disposition "repair"
+
+element "conf::r1p1" as "object"
+    with
+        id "conf::r1p1"
+        title "Toaster"
+        metadata
+            x_returns
+                kind "product"
+                quantity "lots"
+                unit "pcs"
+                disposition "repair"
+
+element "conf::r1p2" as "object"
+    with
+        id "conf::r1p2"
+        title "Lamp"
+        metadata
+            x_returns
+                kind "product"
+                quantity -5
+                unit "pcs"
+                disposition "repair"
+
+element "conf::r1p3" as "object"
+    with
+        id "conf::r1p3"
+        title "Fan"
+        metadata
+            x_returns
+                kind "product"
+                quantity "1.2345"
+                unit "pcs"
+                disposition "repair"
+
+view "view" as "circular.returns@1"
+    with
+        id "view"
+        title "A quantity that is not a number, is negative or has more than three decimals is an error: the text is drawn as written (not read) and nothing is added"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r1p0"
+                item
+                    id "conf::r1p1"
+                item
+                    id "conf::r1p2"
+                item
+                    id "conf::r1p3"
+        background
+            color "#ffffff"

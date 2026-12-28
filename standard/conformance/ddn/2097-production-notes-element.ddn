@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Assembly"
+        metadata
+            x_production
+                kind "step"
+        members
+
+element "conf::h1" as "object"
+    with
+        id "conf::h1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Cutting"
+                to "Assembly"
+                count 5
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Counts are from the shop-floor sheet"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the plan"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::h1"
+                item
+                    id "conf::n9"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

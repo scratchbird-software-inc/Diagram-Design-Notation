@@ -1,0 +1,688 @@
+version ddn-next-1
+
+element "conf::s0" as "container"
+    with
+        id "conf::s0"
+        title "Goods in"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s0c0"
+            item
+                id "conf::s0c1"
+
+element "conf::s0c0" as "object"
+    with
+        id "conf::s0c0"
+        title "Constraint 1 of the step Goods in"
+        metadata
+            x_production
+                kind "constraint"
+                type "capacity"
+
+element "conf::s0c1" as "object"
+    with
+        id "conf::s0c1"
+        title "Item 1.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-00"
+                quantity 5
+                status "planned"
+                as_of "2026-03-01"
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s1c0"
+            item
+                id "conf::s1c1"
+            item
+                id "conf::s1c2"
+            item
+                id "conf::s1c3"
+            item
+                id "conf::s1c4"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Constraint 2 of the step Cutting"
+        metadata
+            x_production
+                kind "constraint"
+                type "material"
+
+element "conf::s1c1" as "object"
+    with
+        id "conf::s1c1"
+        title "Item 2.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-10"
+                quantity 6
+                status "in-progress"
+                as_of "2026-03-02"
+
+element "conf::s1c2" as "object"
+    with
+        id "conf::s1c2"
+        title "Item 2.2"
+        metadata
+            x_production
+                kind "work"
+                id "W-11"
+                quantity 9
+                status "blocked"
+                as_of "2026-03-03"
+
+element "conf::s1c3" as "object"
+    with
+        id "conf::s1c3"
+        title "Item 2.3"
+        metadata
+            x_production
+                kind "work"
+                id "W-12"
+                quantity 12
+                status "done"
+                as_of "2026-03-04"
+
+element "conf::s1c4" as "object"
+    with
+        id "conf::s1c4"
+        title "Item 2.4"
+        metadata
+            x_production
+                kind "work"
+                id "W-13"
+                quantity 15
+                status "planned"
+                as_of "2026-03-05"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Machining"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s2c0"
+            item
+                id "conf::s2c1"
+            item
+                id "conf::s2c2"
+
+element "conf::s2c0" as "object"
+    with
+        id "conf::s2c0"
+        title "Constraint 3 of the step Machining"
+        metadata
+            x_production
+                kind "constraint"
+                type "time"
+
+element "conf::s2c1" as "object"
+    with
+        id "conf::s2c1"
+        title "Item 3.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-20"
+                quantity 7
+                status "blocked"
+                as_of "2026-03-03"
+
+element "conf::s2c2" as "object"
+    with
+        id "conf::s2c2"
+        title "Item 3.2"
+        metadata
+            x_production
+                kind "work"
+                id "W-21"
+                quantity 10
+                status "done"
+                as_of "2026-03-04"
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "Assembly"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s3c0"
+            item
+                id "conf::s3c1"
+            item
+                id "conf::s3c2"
+            item
+                id "conf::s3c3"
+            item
+                id "conf::s3c4"
+            item
+                id "conf::s3c5"
+
+element "conf::s3c0" as "object"
+    with
+        id "conf::s3c0"
+        title "Constraint 4 of the step Assembly"
+        metadata
+            x_production
+                kind "constraint"
+                type "other"
+
+element "conf::s3c1" as "object"
+    with
+        id "conf::s3c1"
+        title "Item 4.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-30"
+                quantity 8
+                status "done"
+                as_of "2026-03-04"
+
+element "conf::s3c2" as "object"
+    with
+        id "conf::s3c2"
+        title "Item 4.2"
+        metadata
+            x_production
+                kind "work"
+                id "W-31"
+                quantity 11
+                status "planned"
+                as_of "2026-03-05"
+
+element "conf::s3c3" as "object"
+    with
+        id "conf::s3c3"
+        title "Item 4.3"
+        metadata
+            x_production
+                kind "work"
+                id "W-32"
+                quantity 14
+                status "in-progress"
+                as_of "2026-03-06"
+
+element "conf::s3c4" as "object"
+    with
+        id "conf::s3c4"
+        title "Item 4.4"
+        metadata
+            x_production
+                kind "work"
+                id "W-33"
+                quantity 17
+                status "blocked"
+                as_of "2026-03-07"
+
+element "conf::s3c5" as "object"
+    with
+        id "conf::s3c5"
+        title "Item 4.5"
+        metadata
+            x_production
+                kind "work"
+                id "W-34"
+                quantity 20
+                status "done"
+                as_of "2026-03-08"
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "Finishing"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s4c0"
+            item
+                id "conf::s4c1"
+            item
+                id "conf::s4c2"
+            item
+                id "conf::s4c3"
+
+element "conf::s4c0" as "object"
+    with
+        id "conf::s4c0"
+        title "Constraint 5 of the step Finishing"
+        metadata
+            x_production
+                kind "constraint"
+                type "capacity"
+
+element "conf::s4c1" as "object"
+    with
+        id "conf::s4c1"
+        title "Item 5.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-40"
+                quantity 9
+                status "planned"
+                as_of "2026-03-05"
+
+element "conf::s4c2" as "object"
+    with
+        id "conf::s4c2"
+        title "Item 5.2"
+        metadata
+            x_production
+                kind "work"
+                id "W-41"
+                quantity 12
+                status "in-progress"
+                as_of "2026-03-06"
+
+element "conf::s4c3" as "object"
+    with
+        id "conf::s4c3"
+        title "Item 5.3"
+        metadata
+            x_production
+                kind "work"
+                id "W-42"
+                quantity 15
+                status "blocked"
+                as_of "2026-03-07"
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "Quality check"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s5c0"
+            item
+                id "conf::s5c1"
+
+element "conf::s5c0" as "object"
+    with
+        id "conf::s5c0"
+        title "Constraint 6 of the step Quality check"
+        metadata
+            x_production
+                kind "constraint"
+                type "material"
+
+element "conf::s5c1" as "object"
+    with
+        id "conf::s5c1"
+        title "Item 6.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-50"
+                quantity 10
+                status "in-progress"
+                as_of "2026-03-06"
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "Packing"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s6c0"
+            item
+                id "conf::s6c1"
+            item
+                id "conf::s6c2"
+            item
+                id "conf::s6c3"
+            item
+                id "conf::s6c4"
+
+element "conf::s6c0" as "object"
+    with
+        id "conf::s6c0"
+        title "Constraint 7 of the step Packing"
+        metadata
+            x_production
+                kind "constraint"
+                type "time"
+
+element "conf::s6c1" as "object"
+    with
+        id "conf::s6c1"
+        title "Item 7.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-60"
+                quantity 11
+                status "blocked"
+                as_of "2026-03-07"
+
+element "conf::s6c2" as "object"
+    with
+        id "conf::s6c2"
+        title "Item 7.2"
+        metadata
+            x_production
+                kind "work"
+                id "W-61"
+                quantity 14
+                status "done"
+                as_of "2026-03-08"
+
+element "conf::s6c3" as "object"
+    with
+        id "conf::s6c3"
+        title "Item 7.3"
+        metadata
+            x_production
+                kind "work"
+                id "W-62"
+                quantity 17
+                status "planned"
+                as_of "2026-03-09"
+
+element "conf::s6c4" as "object"
+    with
+        id "conf::s6c4"
+        title "Item 7.4"
+        metadata
+            x_production
+                kind "work"
+                id "W-63"
+                quantity 20
+                status "in-progress"
+                as_of "2026-03-01"
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "Dispatch"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s7c0"
+            item
+                id "conf::s7c1"
+            item
+                id "conf::s7c2"
+
+element "conf::s7c0" as "object"
+    with
+        id "conf::s7c0"
+        title "Constraint 8 of the step Dispatch"
+        metadata
+            x_production
+                kind "constraint"
+                type "other"
+
+element "conf::s7c1" as "object"
+    with
+        id "conf::s7c1"
+        title "Item 8.1"
+        metadata
+            x_production
+                kind "work"
+                id "W-70"
+                quantity 12
+                status "done"
+                as_of "2026-03-08"
+
+element "conf::s7c2" as "object"
+    with
+        id "conf::s7c2"
+        title "Item 8.2"
+        metadata
+            x_production
+                kind "work"
+                id "W-71"
+                quantity 15
+                status "planned"
+                as_of "2026-03-09"
+
+element "conf::h0" as "object"
+    with
+        id "conf::h0"
+        metadata
+            x_production
+                kind "handoff"
+                from "Goods in"
+                to "Cutting"
+                count 100
+
+element "conf::h1" as "object"
+    with
+        id "conf::h1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Cutting"
+                to "Machining"
+                count 93
+
+element "conf::h2" as "object"
+    with
+        id "conf::h2"
+        metadata
+            x_production
+                kind "handoff"
+                from "Machining"
+                to "Assembly"
+                count 86
+
+element "conf::h3" as "object"
+    with
+        id "conf::h3"
+        metadata
+            x_production
+                kind "handoff"
+                from "Assembly"
+                to "Finishing"
+                count 79
+
+element "conf::h4" as "object"
+    with
+        id "conf::h4"
+        metadata
+            x_production
+                kind "handoff"
+                from "Finishing"
+                to "Quality check"
+                count 72
+
+element "conf::h5" as "object"
+    with
+        id "conf::h5"
+        metadata
+            x_production
+                kind "handoff"
+                from "Quality check"
+                to "Packing"
+                count 65
+
+element "conf::h6" as "object"
+    with
+        id "conf::h6"
+        metadata
+            x_production
+                kind "handoff"
+                from "Packing"
+                to "Dispatch"
+                count 58
+
+element "conf::hb1" as "object"
+    with
+        id "conf::hb1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Quality check"
+                to "Finishing"
+                count 6
+
+element "conf::hb2" as "object"
+    with
+        id "conf::hb2"
+        metadata
+            x_production
+                kind "handoff"
+                from "Packing"
+                to "Machining"
+                count 2
+
+element "conf::hs1" as "object"
+    with
+        id "conf::hs1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Cutting"
+                to "Assembly"
+                count 11
+
+element "conf::hs2" as "object"
+    with
+        id "conf::hs2"
+        metadata
+            x_production
+                kind "handoff"
+                from "Goods in"
+                to "Quality check"
+                count 3
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "The large case: eight steps with from one to five work records each, a constraint each, seven handoffs between neighbours and four others over the steps: every column has the same width, every table cell has the same width and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s0c0"
+                item
+                    id "conf::s0c1"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s1c1"
+                item
+                    id "conf::s1c2"
+                item
+                    id "conf::s1c3"
+                item
+                    id "conf::s1c4"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2c0"
+                item
+                    id "conf::s2c1"
+                item
+                    id "conf::s2c2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s3c0"
+                item
+                    id "conf::s3c1"
+                item
+                    id "conf::s3c2"
+                item
+                    id "conf::s3c3"
+                item
+                    id "conf::s3c4"
+                item
+                    id "conf::s3c5"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s4c0"
+                item
+                    id "conf::s4c1"
+                item
+                    id "conf::s4c2"
+                item
+                    id "conf::s4c3"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s5c0"
+                item
+                    id "conf::s5c1"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s6c0"
+                item
+                    id "conf::s6c1"
+                item
+                    id "conf::s6c2"
+                item
+                    id "conf::s6c3"
+                item
+                    id "conf::s6c4"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s7c0"
+                item
+                    id "conf::s7c1"
+                item
+                    id "conf::s7c2"
+                item
+                    id "conf::h0"
+                item
+                    id "conf::h1"
+                item
+                    id "conf::h2"
+                item
+                    id "conf::h3"
+                item
+                    id "conf::h4"
+                item
+                    id "conf::h5"
+                item
+                    id "conf::h6"
+                item
+                    id "conf::hb1"
+                item
+                    id "conf::hb2"
+                item
+                    id "conf::hs1"
+                item
+                    id "conf::hs2"
+        projection
+            options
+        background
+            color "#ffffff"

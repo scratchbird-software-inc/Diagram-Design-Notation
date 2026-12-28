@@ -1,0 +1,151 @@
+version ddn-next-1
+
+element "conf::src" as "object"
+    with
+        id "conf::src"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::pop" as "object"
+    with
+        id "conf::pop"
+        title "Rabbits"
+        metadata
+            x_stock
+                kind "stock"
+                initial 100
+                unit "rabbits"
+                note "Counted in spring."
+
+element "conf::snk" as "object"
+    with
+        id "conf::snk"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Birth rate"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.4
+                symbol "birth_rate"
+                unit "per year"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Death rate"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.1
+                symbol "death_rate"
+                unit "per year"
+
+element "conf::k" as "object"
+    with
+        id "conf::k"
+        title "Capacity"
+        metadata
+            x_stock
+                kind "constant"
+                value 500
+                unit "rabbits"
+
+element "conf::cr" as "object"
+    with
+        id "conf::cr"
+        title "Crowding"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "Rabbits / Capacity"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Fictional numbers"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::src"
+            item
+                definition
+                    id "conf::pop"
+        metadata
+            x_stock
+                rate "birth_rate * Rabbits * (1 - Crowding)"
+                name "Births"
+                unit "rabbits per year"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::pop"
+            item
+                definition
+                    id "conf::snk"
+        metadata
+            x_stock
+                rate "death_rate * Rabbits"
+                name "Deaths"
+                unit "rabbits per year"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the diagram"
+        selection
+            include
+                item
+                    id "conf::src"
+                item
+                    id "conf::pop"
+                item
+                    id "conf::snk"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d"
+                item
+                    id "conf::k"
+                item
+                    id "conf::cr"
+                item
+                    id "conf::n9"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+        projection
+            options
+                step 0.5
+                horizon 10
+                report_every 5
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

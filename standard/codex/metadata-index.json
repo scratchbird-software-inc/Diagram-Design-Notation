@@ -480,5 +480,29 @@
   "x_causal": {
     "object": "meta_x_causal_variable",
     "assoc": "meta_x_causal_link"
+  },
+  "x_scor": {
+    "container": "meta_x_scor_category",
+    "object": "meta_x_scor_object"
+  },
+  "x_procurement": {
+    "container": "meta_x_procurement_handoff",
+    "object": "meta_x_procurement_object"
+  },
+  "x_production": {
+    "container": "meta_x_production_step",
+    "object": "meta_x_production_object"
+  },
+  "x_returns": {
+    "container": "meta_x_returns_reason",
+    "object": "meta_x_returns_product"
+  },
+  "x_stock": {
+    "object": "meta_x_stock_element",
+    "assoc": "meta_x_stock_flow"
+  },
+  "x_scenario": {
+    "container": "meta_x_scenario_scenario",
+    "object": "meta_x_scenario_object"
   }
 }

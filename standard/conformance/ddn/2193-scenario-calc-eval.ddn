@@ -1,0 +1,113 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "a"
+                value 8
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "b"
+                value 0
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "ratio"
+                formula "a / b"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "after"
+                formula "ratio + 1"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        metadata
+            x_scenario
+                kind "calc"
+                name "logarithm"
+                formula "ln(b)"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        metadata
+            x_scenario
+                kind "calc"
+                name "root"
+                formula "sqrt(b - 4)"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        metadata
+            x_scenario
+                kind "calc"
+                name "fine"
+                formula "a + b"
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Two"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s1o"
+
+element "conf::s1o" as "object"
+    with
+        id "conf::s1o"
+        metadata
+            x_scenario
+                kind "override"
+                input "b"
+                value 2
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "What cannot be computed is n/a with a written reason and an error: 1 / b in the base (b is 0), ln(0), sqrt(-4) and the calculation that reads a calculation that has no value; a scenario that sets b to 2 computes them all except the square root"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1o"
+        projection
+            options
+        background
+            color "#ffffff"

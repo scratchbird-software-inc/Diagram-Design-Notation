@@ -1,0 +1,398 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Tank 1"
+        metadata
+            x_stock
+                kind "stock"
+                initial 100
+                unit "ML"
+                symbol "Tank_1"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Tank 2"
+        metadata
+            x_stock
+                kind "stock"
+                initial 5
+                unit "ML"
+                symbol "Tank_2"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Tank 3"
+        metadata
+            x_stock
+                kind "stock"
+                initial 10
+                unit "ML"
+                symbol "Tank_3"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Tank 4"
+        metadata
+            x_stock
+                kind "stock"
+                initial 15
+                unit "ML"
+                symbol "Tank_4"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Tank 5"
+        metadata
+            x_stock
+                kind "stock"
+                initial 20
+                unit "ML"
+                symbol "Tank_5"
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Tank 6"
+        metadata
+            x_stock
+                kind "stock"
+                initial 25
+                unit "ML"
+                symbol "Tank_6"
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Tank 7"
+        metadata
+            x_stock
+                kind "stock"
+                initial 30
+                unit "ML"
+                symbol "Tank_7"
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Tank 8"
+        metadata
+            x_stock
+                kind "stock"
+                initial 35
+                unit "ML"
+                symbol "Tank_8"
+
+element "conf::in" as "object"
+    with
+        id "conf::in"
+        title "Supply"
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::out" as "object"
+    with
+        id "conf::out"
+        title "Drain"
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Fast"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.2
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Slow"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.05
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Leak"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.01
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Supply rate"
+        metadata
+            x_stock
+                kind "constant"
+                value 4
+                symbol "Supply_rate"
+
+element "conf::t" as "object"
+    with
+        id "conf::t"
+        title "Total"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "Tank_1 + Tank_2 + Tank_3 + Tank_4"
+
+element "conf::u" as "object"
+    with
+        id "conf::u"
+        title "Half"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "Total / 2"
+
+relation "conf::i" as "assoc"
+    with
+        id "conf::i"
+        endpoints
+            item
+                definition
+                    id "conf::in"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_stock
+                rate "Supply_rate"
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_stock
+                rate "Fast * Tank_1"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_stock
+                rate "Slow * Tank_2"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::s4"
+        metadata
+            x_stock
+                rate "Fast * Tank_3"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::s5"
+        metadata
+            x_stock
+                rate "Slow * Tank_4"
+
+relation "conf::f5" as "assoc"
+    with
+        id "conf::f5"
+        endpoints
+            item
+                definition
+                    id "conf::s5"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_stock
+                rate "Fast * Tank_5"
+
+relation "conf::f6" as "assoc"
+    with
+        id "conf::f6"
+        endpoints
+            item
+                definition
+                    id "conf::s6"
+            item
+                definition
+                    id "conf::s7"
+        metadata
+            x_stock
+                rate "Slow * Tank_6"
+
+relation "conf::f7" as "assoc"
+    with
+        id "conf::f7"
+        endpoints
+            item
+                definition
+                    id "conf::s7"
+            item
+                definition
+                    id "conf::s8"
+        metadata
+            x_stock
+                rate "Fast * Tank_7"
+
+relation "conf::back" as "assoc"
+    with
+        id "conf::back"
+        endpoints
+            item
+                definition
+                    id "conf::s8"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_stock
+                rate "Slow * Tank_8"
+
+relation "conf::skip" as "assoc"
+    with
+        id "conf::skip"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s5"
+        metadata
+            x_stock
+                rate "Slow * Tank_2"
+
+relation "conf::x" as "assoc"
+    with
+        id "conf::x"
+        endpoints
+            item
+                definition
+                    id "conf::s8"
+            item
+                definition
+                    id "conf::out"
+        metadata
+            x_stock
+                rate "Leak * Tank_8"
+
+relation "conf::y" as "assoc"
+    with
+        id "conf::y"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::out"
+        metadata
+            x_stock
+                rate "Half / 100"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "The large case: eight stocks in a ring with two chords (a flow that skips ahead and one that goes back), two clouds, four constants and two auxiliaries: twelve flows, eight result columns and eight plots in three rows; every box has its own height, every pipe its lane and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::in"
+                item
+                    id "conf::out"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::g"
+                item
+                    id "conf::t"
+                item
+                    id "conf::u"
+                item
+                    id "conf::i"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::f5"
+                item
+                    id "conf::f6"
+                item
+                    id "conf::f7"
+                item
+                    id "conf::back"
+                item
+                    id "conf::skip"
+                item
+                    id "conf::x"
+                item
+                    id "conf::y"
+        projection
+            options
+                step 0.5
+                horizon 30
+                report_every 20
+        background
+            color "#ffffff"

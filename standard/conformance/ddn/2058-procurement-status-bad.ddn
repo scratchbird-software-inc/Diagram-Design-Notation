@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Desk"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::o1"
+            item
+                id "conf::o2"
+            item
+                id "conf::o3"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "PO-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "Shipped"
+                as_of "2026-12-01"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "PO-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "delivered"
+                as_of "2026-12-02"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "PO-3"
+        metadata
+            x_procurement
+                kind "order"
+                as_of "2026-12-03"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "A status that is not one of the seven lowercase words (Shipped with a capital, delivered) is an error and an order with no status is a warning in a draft and an error in a review: the chip is white and says status not read or status not written"
+        selection
+            include
+                item
+                    id "conf::h1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+        projection
+            options
+        background
+            color "#ffffff"

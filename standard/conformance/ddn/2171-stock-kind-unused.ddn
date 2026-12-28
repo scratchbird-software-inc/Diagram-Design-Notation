@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+                unit "litres"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+                formula "2"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "a"
+        metadata
+            x_stock
+                kind "auxiliary"
+                formula "S"
+                value 4
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "a"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A field that the kind does not use is a warning and is listed: a formula on a stock, a value on an auxiliary, a unit on a cloud"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::a"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 10
+        background
+            color "#ffffff"

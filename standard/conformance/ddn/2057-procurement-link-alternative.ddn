@@ -1,0 +1,99 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Hartley Machines"
+        metadata
+            x_procurement
+                kind "alternative"
+
+element "conf::h1" as "container"
+    with
+        id "conf::h1"
+        title "Desk one"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "Nobody"
+        members
+            item
+                id "conf::o1"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "PO-1"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-01"
+
+element "conf::h2" as "container"
+    with
+        id "conf::h2"
+        title "Desk two"
+        metadata
+            x_procurement
+                kind "handoff"
+        members
+            item
+                id "conf::o2"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "PO-2"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-01"
+
+element "conf::h3" as "container"
+    with
+        id "conf::h3"
+        title "Desk three"
+        metadata
+            x_procurement
+                kind "handoff"
+                alternative "hartley machines"
+        members
+            item
+                id "conf::o3"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "PO-3"
+        metadata
+            x_procurement
+                kind "order"
+                status "ordered"
+                as_of "2026-12-01"
+
+view "view" as "procurement.flow@1"
+    with
+        id "view"
+        title "A handoff that names an alternative that is not written is an error and a handoff with no alternative is a warning in a draft and an error in a review; the title is matched ignoring capital letters"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::h1"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::h2"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::h3"
+                item
+                    id "conf::o3"
+        projection
+            options
+        background
+            color "#ffffff"

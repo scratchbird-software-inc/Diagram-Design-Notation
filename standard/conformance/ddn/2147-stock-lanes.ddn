@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "A"
+        metadata
+            x_stock
+                kind "stock"
+                initial 10
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "B"
+        metadata
+            x_stock
+                kind "stock"
+                initial 0
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "C"
+        metadata
+            x_stock
+                kind "stock"
+                initial 0
+
+relation "conf::f1" as "assoc"
+    with
+        id "conf::f1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_stock
+                rate "A / 4"
+
+relation "conf::f2" as "assoc"
+    with
+        id "conf::f2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_stock
+                rate "B / 5"
+
+relation "conf::f3" as "assoc"
+    with
+        id "conf::f3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_stock
+                rate "C / 6"
+
+relation "conf::f4" as "assoc"
+    with
+        id "conf::f4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_stock
+                rate "A / 20"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "Pipes that go round: a chain A, B, C with a flow back from C to A and a flow from A to C that skips a column; the neighbouring flows are straight and the other two run down to lanes under the picture and come up in the gap before their target"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+        projection
+            options
+                step 0.5
+                horizon 10
+                report_every 5
+        background
+            color "#ffffff"

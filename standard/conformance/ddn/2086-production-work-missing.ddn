@@ -1,0 +1,98 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s1c0"
+            item
+                id "conf::s1c1"
+            item
+                id "conf::s1c2"
+            item
+                id "conf::s1c3"
+            item
+                id "conf::s1c4"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                quantity 10
+                status "planned"
+                as_of "2026-03-02"
+
+element "conf::s1c1" as "object"
+    with
+        id "conf::s1c1"
+        metadata
+            x_production
+                kind "work"
+                id "W-2"
+                quantity 5
+                status "done"
+                as_of "2026-03-02"
+
+element "conf::s1c2" as "object"
+    with
+        id "conf::s1c2"
+        title "Offcuts"
+        metadata
+            x_production
+                kind "work"
+                id "W-3"
+                status "done"
+                as_of "2026-03-02"
+
+element "conf::s1c3" as "object"
+    with
+        id "conf::s1c3"
+        title "Dust"
+        metadata
+            x_production
+                kind "work"
+                id "W-4"
+                quantity 1
+                as_of "2026-03-02"
+
+element "conf::s1c4" as "object"
+    with
+        id "conf::s1c4"
+        title "Chips"
+        metadata
+            x_production
+                kind "work"
+                id "W-5"
+                quantity 1
+                status "planned"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "A work record with no id, item, quantity, status or as_of is a warning while drafting and an error in a review: the card says what is not written and a record with no status is not counted"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s1c1"
+                item
+                    id "conf::s1c2"
+                item
+                    id "conf::s1c3"
+                item
+                    id "conf::s1c4"
+        projection
+            options
+        background
+            color "#ffffff"

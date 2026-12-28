@@ -1,0 +1,169 @@
+version ddn-next-1
+
+element "conf::i1" as "object"
+    with
+        id "conf::i1"
+        metadata
+            x_scenario
+                kind "input"
+                name "a"
+                value 10
+
+element "conf::i2" as "object"
+    with
+        id "conf::i2"
+        metadata
+            x_scenario
+                kind "input"
+                name "b"
+                value 0
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_scenario
+                kind "calc"
+                name "double"
+                formula "a * 2"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_scenario
+                kind "calc"
+                name "third"
+                formula "a / 3"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        metadata
+            x_scenario
+                kind "calc"
+                name "broken"
+                formula "a / b"
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "double"
+                value 25
+                tool "Spreadsheet"
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "third"
+                value 3.33333
+                tool "Phone"
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Smaller"
+        metadata
+            x_scenario
+                kind "scenario"
+        members
+            item
+                id "conf::s1o"
+            item
+                id "conf::s1a"
+            item
+                id "conf::s1b"
+            item
+                id "conf::s1c"
+
+element "conf::s1o" as "object"
+    with
+        id "conf::s1o"
+        metadata
+            x_scenario
+                kind "override"
+                input "a"
+                value 5
+
+element "conf::s1a" as "object"
+    with
+        id "conf::s1a"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "double"
+                value 7.5
+                tool "Spreadsheet"
+
+element "conf::s1b" as "object"
+    with
+        id "conf::s1b"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "broken"
+                value 1
+                tool "Spreadsheet"
+
+element "conf::s1c" as "object"
+    with
+        id "conf::s1c"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "third"
+                value 1.666667
+                tool "Phone"
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        metadata
+            x_scenario
+                kind "observed"
+                calc "broken"
+                value 9
+                tool "Spreadsheet"
+
+view "view" as "scenario.calc@1"
+    with
+        id "view"
+        title "Observed values: the difference is observed minus the computed value as drawn, with an explicit plus sign when positive (+5, -2.5, 0 and -0.000003); where the calculation could not be computed the difference reads n/a; the observed value belongs to the base column when it stands outside every scenario and to the scenario that holds it otherwise"
+        selection
+            include
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1o"
+                item
+                    id "conf::s1a"
+                item
+                    id "conf::s1b"
+                item
+                    id "conf::s1c"
+                item
+                    id "conf::o3"
+        projection
+            options
+        background
+            color "#ffffff"

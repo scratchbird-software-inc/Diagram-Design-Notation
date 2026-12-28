@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s1c0"
+            item
+                id "conf::s1c1"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                id "W-1"
+                quantity -4
+                status "planned"
+                as_of "2026-03-02"
+
+element "conf::s1c1" as "object"
+    with
+        id "conf::s1c1"
+        title "Offcuts"
+        metadata
+            x_production
+                kind "work"
+                id "W-2"
+                quantity "lots"
+                status "done"
+                as_of "2026-03-02"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "A quantity that is negative or not a number is an error: the card writes it with (not read); the record is still counted"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s1c1"
+        projection
+            options
+        background
+            color "#ffffff"

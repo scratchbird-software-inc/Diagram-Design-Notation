@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title ""
+        metadata
+            x_stock
+                kind "cloud"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "S"
+        metadata
+            x_stock
+                kind "stock"
+                initial 1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "r"
+        metadata
+            x_stock
+                kind "constant"
+                value 0.01
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_stock
+                rate "r * S"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "The limit of steps is reached and not passed: step 0.01 and horizon 100 are exactly 10,000 steps; the plot is drawn from 198 points (every 51st step and the last, the smallest spacing that gives at most 200) and the table from 11 rows"
+        selection
+            include
+                item
+                    id "conf::c"
+                item
+                    id "conf::s"
+                item
+                    id "conf::r"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 0.01
+                horizon 100
+        background
+            color "#ffffff"

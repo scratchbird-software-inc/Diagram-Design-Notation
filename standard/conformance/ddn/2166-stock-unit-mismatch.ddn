@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Water"
+        metadata
+            x_stock
+                kind "stock"
+                initial 10
+                unit "litres"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Salt"
+        metadata
+            x_stock
+                kind "stock"
+                initial 0
+                unit "kilograms"
+
+relation "conf::f" as "assoc"
+    with
+        id "conf::f"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_stock
+                rate "1"
+
+view "view" as "stock.flow@1"
+    with
+        id "view"
+        title "A flow between stocks written in different units is a warning; nothing else is done with units (the simulation runs)"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::f"
+        projection
+            options
+                step 1
+                horizon 4
+        background
+            color "#ffffff"

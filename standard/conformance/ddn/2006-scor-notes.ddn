@@ -1,0 +1,75 @@
+version ddn-next-1
+
+element "conf::c6" as "container"
+    with
+        id "conf::c6"
+        metadata
+            x_scor
+                category "fulfill"
+                note "Includes deliveries to shops"
+        members
+            item
+                id "conf::c6m0"
+            item
+                id "conf::c6m1"
+
+element "conf::c6m0" as "object"
+    with
+        id "conf::c6m0"
+        title "Deliver"
+        metadata
+            x_scor
+                owner "Logistics"
+                note "Own fleet and two carriers"
+
+element "conf::c6m1" as "object"
+    with
+        id "conf::c6m1"
+        title "Delivered on the promised day"
+        metadata
+            x_scor
+                kind "measure"
+                value 93
+                unit "%"
+                target 95
+                note "Counted at the door"
+
+element "conf::c4" as "container"
+    with
+        id "conf::c4"
+        metadata
+            x_scor
+                category "source"
+        members
+            item
+                id "conf::c4m0"
+
+element "conf::c4m0" as "object"
+    with
+        id "conf::c4m0"
+        title "Buy stocked items"
+        metadata
+            x_scor
+                owner "Purchasing"
+                note "Under the framework contracts"
+
+view "view" as "scor.map@1"
+    with
+        id "view"
+        title "Notes: of a category, a sub-process and a measure are listed under the map in the order of the categories (the note of Source before that of Fulfill although Fulfill was written first)"
+        selection
+            include
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c6m0"
+                item
+                    id "conf::c6m1"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c4m0"
+        projection
+            options
+        background
+            color "#ffffff"

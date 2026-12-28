@@ -1,0 +1,105 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "The cutting and preparation of the oak boards for the workshop"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s1c0"
+            item
+                id "conf::s1c1"
+            item
+                id "conf::s1c2"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Two industrial saws that can cut forty finished frames in a single working day"
+        metadata
+            x_production
+                kind "constraint"
+                type "capacity"
+
+element "conf::s1c1" as "object"
+    with
+        id "conf::s1c1"
+        title "Extraordinarilylongconstraintwordwithoutanyspaces"
+        metadata
+            x_production
+                kind "constraint"
+                type "other"
+
+element "conf::s1c2" as "object"
+    with
+        id "conf::s1c2"
+        title "Solid oak dining chair frames with reinforced corners"
+        metadata
+            x_production
+                kind "work"
+                id "WORK-ORDER-2026-03-0001"
+                quantity 40
+                status "in-progress"
+                as_of "2026-03-04"
+                note "Everything that was ordered between the first of March and the fifth of March through the spring promotion"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Assembly"
+        metadata
+            x_production
+                kind "step"
+        members
+            item
+                id "conf::s2c0"
+
+element "conf::s2c0" as "object"
+    with
+        id "conf::s2c0"
+        title "Frames"
+        metadata
+            x_production
+                kind "work"
+                id "W-2"
+                quantity 40
+                status "planned"
+                as_of "2026-03-05"
+
+element "conf::h1" as "object"
+    with
+        id "conf::h1"
+        metadata
+            x_production
+                kind "handoff"
+                from "The cutting and preparation of the oak boards for the workshop"
+                to "Assembly"
+                count 40
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens every column: step titles, constraint texts, ids, items and notes; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s1c1"
+                item
+                    id "conf::s1c2"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2c0"
+                item
+                    id "conf::h1"
+        projection
+            options
+        background
+            color "#ffffff"

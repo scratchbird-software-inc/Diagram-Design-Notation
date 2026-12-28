@@ -1,0 +1,79 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Cutting"
+        metadata
+            x_production
+                kind "step"
+                note "The first step"
+        members
+            item
+                id "conf::s1c0"
+            item
+                id "conf::s1c1"
+
+element "conf::s1c0" as "object"
+    with
+        id "conf::s1c0"
+        title "Two saws"
+        metadata
+            x_production
+                kind "constraint"
+                type "capacity"
+                note "One saw is shared with the joinery"
+
+element "conf::s1c1" as "object"
+    with
+        id "conf::s1c1"
+        title "Boards"
+        metadata
+            x_production
+                kind "work"
+                id "W-1"
+                quantity 10
+                status "planned"
+                as_of "2026-03-02"
+                note "Waits for the delivery"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Assembly"
+        metadata
+            x_production
+                kind "step"
+        members
+
+element "conf::h1" as "object"
+    with
+        id "conf::h1"
+        metadata
+            x_production
+                kind "handoff"
+                from "Cutting"
+                to "Assembly"
+                count 5
+                note "Counted at the door"
+
+view "view" as "production.flow@1"
+    with
+        id "view"
+        title "Notes: of a step, a constraint, a work record and a handoff are listed under the table"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1c0"
+                item
+                    id "conf::s1c1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::h1"
+        projection
+            options
+        background
+            color "#ffffff"
