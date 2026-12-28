@@ -2678,24 +2678,6 @@
       "third": "sketch"
     },
     {
-      "id": "causal.loop@1",
-      "title": "Cafe: growth and crowding",
-      "entry": "examples/basics/210-causal-loop.ddn",
-      "view": "cafe",
-      "svg": "gallery/profiles/causal-loop-1.svg",
-      "description": "causal.loop@1: variables joined by causal links with authored polarity and delays, and the reinforcing and balancing loops they form.",
-      "audience": "eng",
-      "name": "Causal-loop diagram",
-      "summary": "Shows which things push each other up or down, and which loops grow or settle.",
-      "id": "circular.returns@1",
-      "title": "Returns: faulty and unwanted products",
-      "entry": "examples/basics/216-circular-returns.ddn",
-      "view": "returns",
-      "svg": "gallery/profiles/circular-returns-1.svg",
-      "description": "circular.returns@1: a loop of returned product, reason, assessment, disposition and recovery, with counts, quantities and unit-by-unit shares by reason and by disposition, and the recovery evidence as written.",
-      "audience": "proc",
-      "name": "Returns and circular flows",
-      "summary": "Shows returned products by reason and disposition, with quantities and shares kept separate for each unit.",
       "id": "scenario.calc@1",
       "title": "What a price change does to a shop",
       "entry": "examples/basics/212-scenario-calc.ddn",
@@ -2729,6 +2711,42 @@
       "audience": "data",
       "name": "Chebotko logical model",
       "summary": "Shows each table with its partition key, clustering columns and static columns marked.",
+      "third": "sketch"
+    },
+    {
+      "id": "stock.flow@1",
+      "title": "Rabbits: a population that grows and is eaten",
+      "entry": "examples/basics/211-stock-flow.ddn",
+      "view": "rabbits",
+      "svg": "gallery/profiles/stock-flow-1.svg",
+      "description": "stock.flow@1: stocks, flows with rates, clouds, auxiliaries and constants, and a bounded fixed-step RK4 simulation with a result table and one line plot for each stock.",
+      "audience": "eng",
+      "name": "Stock and flow with a simulation",
+      "summary": "Shows stocks that fill and drain through flows, and the numbers a fixed-step simulation of them gives over time.",
+      "third": "sketch"
+    },
+    {
+      "id": "production.flow@1",
+      "title": "Chair workshop: from cutting to delivery",
+      "entry": "examples/basics/215-production-flow.ddn",
+      "view": "workshop",
+      "svg": "gallery/profiles/production-flow-1.svg",
+      "description": "production.flow@1: ordered steps with constraints, work records with a status, observed handoffs with counts, and a table of work records by status with the work in progress.",
+      "audience": "proc",
+      "name": "Production and fulfilment flow",
+      "summary": "Shows steps, constraints, work records and handoffs, with counts of work by status.",
+      "third": "sketch"
+    },
+    {
+      "id": "circular.returns@1",
+      "title": "Returns: faulty and unwanted products",
+      "entry": "examples/basics/216-circular-returns.ddn",
+      "view": "returns",
+      "svg": "gallery/profiles/circular-returns-1.svg",
+      "description": "circular.returns@1: a loop of returned product, reason, assessment, disposition and recovery, with counts, quantities and unit-by-unit shares by reason and by disposition, and the recovery evidence as written.",
+      "audience": "proc",
+      "name": "Returns and circular flows",
+      "summary": "Shows returned products by reason and disposition, with quantities and shares kept separate for each unit.",
       "third": "sketch"
     }
   ],
@@ -9655,6 +9673,8 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-214-procurement-flow.ddn.svg"
+    },
+    {
       "id": "examples-basics-216-circular-returns.ddn",
       "entry": "examples/basics/216-circular-returns.ddn",
       "title": "Shop returns: what came back, why and where it went",
@@ -9668,6 +9688,36 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-216-circular-returns.ddn.svg"
+    },
+    {
+      "id": "examples-basics-211-stock-flow.ddn",
+      "entry": "examples/basics/211-stock-flow.ddn",
+      "title": "Rabbits: a population that grows and is eaten",
+      "views": [
+        {
+          "id": "rabbits",
+          "title": "Rabbit population: births, deaths and crowding",
+          "profile": "stock.flow@1",
+          "elements": 7,
+          "relations": 2
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-211-stock-flow.ddn.svg"
+    },
+    {
+      "id": "examples-basics-215-production-flow.ddn",
+      "entry": "examples/basics/215-production-flow.ddn",
+      "title": "Chair workshop: from cutting to delivery",
+      "views": [
+        {
+          "id": "workshop",
+          "title": "Chair workshop: from cutting to delivery",
+          "profile": "production.flow@1",
+          "elements": 22,
+          "relations": 0
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-215-production-flow.ddn.svg"
     }
   ],
   "counts": {
