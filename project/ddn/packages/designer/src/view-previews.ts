@@ -142,6 +142,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'olap.cube@1': ['olap'],
     'stakeholder.map@1': ['stakeholder'],
     'causal.loop@1': ['causal'],
+    'wardley.map@1': ['wardley'],
     'scor.map@1': ['scor'],
     'spag.diagram@1': ['spag'],
     'a3.sheet@1': ['a3'],
@@ -492,6 +493,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'orgchange': { [0,1,2].forEach(c=>{ rect(4+c*26,4,22,8,colours[1]!,1); rect(4+c*26,16,22,10,colours[2]!,1); }); rect(4,32,74,8,colours[0]!,1); rect(4,44,34,8,colours[3]!,1); break; }
         case 'olap': { [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(4+c*26,4+r*12,24,10,colours[r*c===0?1:2]!,1))); break; }
+        case 'wardley': { rect(4,4,80,8,colours[1]!,1); [[14,28],[44,28],[22,44],[62,44],[40,58]].forEach(([x,y])=>rect(x!,y!,8,8,colours[2]!,4)); line(18,12,26,28,muted,1); line(48,12,48,28,muted,1); line(26,36,26,44,muted,1); arrow(40,60,70,60,muted); break; }
         case 'scor': { rect(4,4,80,10,colours[1]!,1); rect(4,17,80,10,colours[1]!,1); [0,1,2,3].forEach(c=>rect(4+c*21,30,17,16,colours[2]!,1)); rect(4,49,80,10,colours[3]!,1); break; }
         case 'procurement': { [0,1,2,3].forEach(c=>rect(2+c*21,4+(c%2)*4,17,10,colours[1+c%3]!,2)); [0,1,2].forEach(c=>line(19+c*21,9,23+c*21,9,muted,1)); [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(24+c*18,22+r*10,16,8,colours[r===2?3:2]!,1))); break; }
         case 'production': { [0,1,2].forEach(c=>{ rect(4+c*26,4,22,8,colours[1]!,1); [0,1].forEach(r=>rect(4+c*26,16+r*12,22,10,colours[2]!,1)); }); break; }

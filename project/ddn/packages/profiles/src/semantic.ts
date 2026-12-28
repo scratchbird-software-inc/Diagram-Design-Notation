@@ -67,6 +67,7 @@ import { computeDod } from './dod.js';
 import { computeBurndown } from './burndown.js';
 import { computeSpc } from './spc.js';
 import { computeLineage } from './lineage.js';
+import { computeWardley } from './wardley.js';
 import { computeScor } from './scor.js';
 import { computeProcurement } from './procurement.js';
 import { computeProduction } from './production.js';
@@ -622,6 +623,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             objects.map(n => { const x = object(meta(n, 'x_olap')); return { key: key(n), title: text(n.record.title), kind: x.kind, parent: x.parent, aggregation: x.aggregation, unit: x.unit, note: x.note, at: x.at, values: x.values, members: membersOf(n) }; }),
             { rows: option('rows'), columns: option('columns'), measures: option('measures'), slice: option('slice'), totals: option('show_totals') });
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'wardley.map@1') {
+        // The kinds (need, component; dependency, movement), the nesting, the titles, the evolution, visibility and target numbers, the ends of a dependency and of a movement, repeated dependencies and movements, a loop of dependencies, elements with no dependency, the same place, the limits and an empty map are the checks of wardley.ts: a wrong value is an error; a missing one (a kind, a title, an evolution, a target) is a warning while drafting and an error in a review; the rest are warnings. Nothing here recommends anything or says that a position proves maturity.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeWardley(objects.map(n => { const x = object(meta(n, 'x_wardley')); return { key: key(n), title: text(n.record.title), kind: x.kind, evolution: x.evolution, visibility: x.visibility, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_wardley')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, target: x.target, note: x.note }; }));
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'scor.map@1') {

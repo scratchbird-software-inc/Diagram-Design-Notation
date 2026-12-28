@@ -1,0 +1,77 @@
+version ddn-next-1
+
+view Teashop as wardley.map@1
+    with
+        id "teashop"
+        title "Tea shop: takeaway drinks"
+    element N1 as object : Hot drinks to take away
+        with
+            metadata.x_wardley.kind need
+            metadata.x_wardley.evolution 0.65
+            metadata.x_wardley.note "Asked for most by the morning crowd."
+    element N2 as object : Know what is in the cup
+        with
+            metadata.x_wardley.kind need
+            metadata.x_wardley.evolution 0.2
+    element C1 as object : Order app
+        with
+            metadata.x_wardley.kind component
+            metadata.x_wardley.evolution 0.55
+            metadata.x_wardley.visibility 0.85
+            metadata.x_wardley.note "Built in the shop; the phone version is new."
+    element C2 as object : Payment
+        with
+            metadata.x_wardley.kind component
+            metadata.x_wardley.evolution 0.9
+    element C3 as object : Barista rota
+        with
+            metadata.x_wardley.kind component
+            metadata.x_wardley.evolution 0.3
+    element C4 as object : Espresso machine
+        with
+            metadata.x_wardley.kind component
+            metadata.x_wardley.evolution 0.6
+    element C5 as object : House tea blends
+        with
+            metadata.x_wardley.kind component
+            metadata.x_wardley.evolution 0.15
+            metadata.x_wardley.note "Two blends are still being tried."
+    element C6 as object : Allergy sheet
+        with
+            metadata.x_wardley.kind component
+            metadata.x_wardley.evolution 0.15
+    element C7 as object : Water supply
+        with
+            metadata.x_wardley.kind component
+            metadata.x_wardley.evolution 0.95
+    connect N1 to C1 as assoc
+        with
+            metadata.x_wardley.kind dependency
+    connect N1 to C3 as assoc
+        with
+            metadata.x_wardley.kind dependency
+    connect N2 to C6 as assoc
+        with
+            metadata.x_wardley.kind dependency
+            metadata.x_wardley.note "Printed and kept at the till."
+    connect C1 to C2 as assoc
+        with
+            metadata.x_wardley.kind dependency
+    connect C3 to C4 as assoc
+        with
+            metadata.x_wardley.kind dependency
+    connect C3 to C5 as assoc
+        with
+            metadata.x_wardley.kind dependency
+    connect C4 to C7 as assoc
+        with
+            metadata.x_wardley.kind dependency
+    connect C5 to C5 as assoc
+        with
+            metadata.x_wardley.kind movement
+            metadata.x_wardley.target 0.4
+            metadata.x_wardley.note "The blends are expected to settle into a standard range."
+    connect C1 to C1 as assoc
+        with
+            metadata.x_wardley.kind movement
+            metadata.x_wardley.target 0.7
