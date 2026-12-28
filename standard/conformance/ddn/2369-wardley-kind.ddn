@@ -1,0 +1,111 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Served"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.3
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Unfinished"
+        metadata
+            x_wardley
+                evolution 0.5
+
+element "conf::x2" as "object"
+    with
+        id "conf::x2"
+        title "Service"
+        metadata
+            x_wardley
+                kind "service"
+                evolution 0.5
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Fine"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.7
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::b"
+
+relation "conf::d3" as "assoc"
+    with
+        id "conf::d3"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::x1"
+        metadata
+            x_wardley
+                kind "dependency"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "An object with no kind is a warning in a draft and an error in a review and one with another kind (service) is an error: neither is read, each is written under the picture; a link with no kind is not read either"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+        projection
+            options
+        background
+            color "#ffffff"

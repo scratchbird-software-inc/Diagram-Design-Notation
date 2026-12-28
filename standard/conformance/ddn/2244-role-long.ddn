@@ -1,0 +1,100 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Regional operations and logistics coordinator for the northern depots"
+        metadata
+            x_role
+                kind "role"
+                purpose "Looks after the day to day movement of every consignment between the northern depots and the customers who are waiting for them"
+                note "Covers two depots until the autumn"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Extraordinarilylongrolenamewithoutanyspaces"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Confirm that every consignment leaving the depot has the right paperwork and the right seals before the vehicle is allowed to leave"
+        metadata
+            x_role
+                kind "responsibility"
+                decision "recommends"
+                process "Pre-departure inspection at the loading bay of each depot"
+                asset "Signed consignment checklist kept in the depot office"
+                note "Counted again by two people on the following Monday morning"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "C"
+                note "Asked before the vehicle leaves, not after"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the columns: role, purpose, responsibility, decision, process, asset and notes; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

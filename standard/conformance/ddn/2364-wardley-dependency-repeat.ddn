@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Served"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.3
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+                note "Again"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "The same dependency written twice is a warning: the first is drawn and used, the repeat is written under the picture"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+        projection
+            options
+        background
+            color "#ffffff"

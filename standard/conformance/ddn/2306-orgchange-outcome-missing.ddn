@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "No measure"
+        metadata
+            x_orgchange
+                kind "outcome"
+                unit "percent"
+                before 1
+                after 2
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "No unit"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Count"
+                before 1
+                after 2
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "No before"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Count"
+                unit "tickets"
+                after 2
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "No after"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Count"
+                unit "tickets"
+                before 1
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "An outcome with no measure, no unit, no before or no after is a warning while drafting and an error in a review: it is drawn with not written and has no difference"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+        projection
+            options
+        background
+            color "#ffffff"

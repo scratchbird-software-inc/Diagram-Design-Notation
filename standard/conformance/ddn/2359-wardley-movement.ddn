@@ -1,0 +1,126 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Forward"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.2
+                visibility 0.8
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Backward"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.8
+                visibility 0.6
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Short"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.5
+                visibility 0.4
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::m1" as "assoc"
+    with
+        id "conf::m1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "movement"
+                target 0.6
+
+relation "conf::m2" as "assoc"
+    with
+        id "conf::m2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "movement"
+                target 0.5
+
+relation "conf::m3" as "assoc"
+    with
+        id "conf::m3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_wardley
+                kind "movement"
+                target 0.52
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Movements are dashed arrows along the height of the component: Forward moves from 0.2 to 0.6, Backward from 0.8 to 0.5 and Short from 0.5 to 0.52; the arrowhead stands at the target"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+        projection
+            options
+        background
+            color "#ffffff"

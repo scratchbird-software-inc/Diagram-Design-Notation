@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Reading"
+        metadata
+            x_capability
+                kind "capability"
+                current "Strong"
+                target "Strong"
+        members
+            item
+                id "conf::c1c0"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Read one paper a week"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Weekly"
+                status "in-progress"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Listening"
+        metadata
+            x_capability
+                kind "capability"
+                current "Expert"
+                target "Basic"
+        members
+            item
+                id "conf::c2c0"
+
+element "conf::c2c0" as "object"
+    with
+        id "conf::c2c0"
+        title "Pass the work to a colleague"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "June"
+                status "planned"
+
+element "conf::c3" as "container"
+    with
+        id "conf::c3"
+        title "Speaking"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Expert"
+        members
+            item
+                id "conf::c3c0"
+
+element "conf::c3c0" as "object"
+    with
+        id "conf::c3c0"
+        title "Weekly practice"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "Weekly"
+                status "planned"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "Gaps that are zero or negative are plain numbers in the same colour as any other: Reading (Strong to Strong) 0, Listening (Expert to Basic) -3, Speaking (Basic to Expert) 3, and the table shows them with no sign other than the minus"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c2c0"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c3c0"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

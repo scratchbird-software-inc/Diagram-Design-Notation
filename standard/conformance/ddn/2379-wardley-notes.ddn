@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+                note "Why the need exists"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Component"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.3
+                note "Where it is kept"
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+                note "Needed daily"
+
+relation "conf::m1" as "assoc"
+    with
+        id "conf::m1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "movement"
+                target 0.6
+                note "Expected next year"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Notes of a need, a component, a dependency and a movement are listed under the picture in that order, each as Kind title: note"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::m1"
+        projection
+            options
+        background
+            color "#ffffff"

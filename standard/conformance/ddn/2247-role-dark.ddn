@@ -1,0 +1,486 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Head baker"
+        metadata
+            x_role
+                kind "role"
+                purpose "Makes the bread and keeps the bakery clean."
+                note "Starts at four in the morning."
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Shop lead"
+        metadata
+            x_role
+                kind "role"
+                purpose "Runs the counter and the till."
+
+element "conf::r3" as "container"
+    with
+        id "conf::r3"
+        title "Delivery driver"
+        metadata
+            x_role
+                kind "role"
+                purpose "Takes the orders to the cafes."
+
+element "conf::r4" as "container"
+    with
+        id "conf::r4"
+        title "Owner"
+        metadata
+            x_role
+                kind "role"
+                purpose "Decides what the bakery buys and sells."
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Set the daily bake plan"
+        metadata
+            x_role
+                kind "responsibility"
+                decision "decides"
+                process "Morning stock check"
+                asset "Bake plan sheet"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Order flour and yeast"
+        metadata
+            x_role
+                kind "responsibility"
+                decision "approves"
+                process "Weekly ordering"
+                asset "Supplier price list"
+                note "Orders over 500 dollars go to the owner."
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Approve new recipes"
+        metadata
+            x_role
+                kind "responsibility"
+                decision "decides"
+                process "Recipe trial"
+                asset "Recipe book"
+
+element "conf::p4" as "object"
+    with
+        id "conf::p4"
+        title "Plan the delivery routes"
+        metadata
+            x_role
+                kind "responsibility"
+                decision "recommends"
+                asset "Route map"
+
+element "conf::p5" as "object"
+    with
+        id "conf::p5"
+        title "Handle customer complaints"
+        metadata
+            x_role
+                kind "responsibility"
+                decision "informed"
+                process "Complaint log"
+
+element "conf::p6" as "object"
+    with
+        id "conf::p6"
+        title "Close the shop at night"
+        metadata
+            x_role
+                kind "responsibility"
+
+element "conf::p7" as "object"
+    with
+        id "conf::p7"
+        title "Check the freezer log"
+        metadata
+            x_role
+                kind "responsibility"
+                decision "approves"
+                asset "Freezer log"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r4"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "I"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::r4"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "C"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p3"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::r4"
+            item
+                definition
+                    id "conf::p3"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l9" as "assoc"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p3"
+        metadata
+            x_role
+                kind "assign"
+                raci "C"
+
+relation "conf::l10" as "assoc"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::r3"
+            item
+                definition
+                    id "conf::p4"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l11" as "assoc"
+    with
+        id "conf::l11"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p4"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+                note "The shop lead signs the final routes."
+
+relation "conf::l12" as "assoc"
+    with
+        id "conf::l12"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p4"
+        metadata
+            x_role
+                kind "assign"
+                raci "I"
+
+relation "conf::l13" as "assoc"
+    with
+        id "conf::l13"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p5"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l14" as "assoc"
+    with
+        id "conf::l14"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p5"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l15" as "assoc"
+    with
+        id "conf::l15"
+        endpoints
+            item
+                definition
+                    id "conf::r4"
+            item
+                definition
+                    id "conf::p5"
+        metadata
+            x_role
+                kind "assign"
+                raci "I"
+
+relation "conf::l16" as "assoc"
+    with
+        id "conf::l16"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p6"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l17" as "assoc"
+    with
+        id "conf::l17"
+        endpoints
+            item
+                definition
+                    id "conf::r4"
+            item
+                definition
+                    id "conf::p6"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l18" as "assoc"
+    with
+        id "conf::l18"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p6"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l19" as "assoc"
+    with
+        id "conf::l19"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p7"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l20" as "assoc"
+    with
+        id "conf::l20"
+        endpoints
+            item
+                definition
+                    id "conf::r3"
+            item
+                definition
+                    id "conf::p7"
+        metadata
+            x_role
+                kind "assign"
+                raci "I"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "The role and responsibility record under the night theme: the cells keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+                item
+                    id "conf::l11"
+                item
+                    id "conf::l12"
+                item
+                    id "conf::l13"
+                item
+                    id "conf::l14"
+                item
+                    id "conf::l15"
+                item
+                    id "conf::l16"
+                item
+                    id "conf::l17"
+                item
+                    id "conf::l18"
+                item
+                    id "conf::l19"
+                item
+                    id "conf::l20"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

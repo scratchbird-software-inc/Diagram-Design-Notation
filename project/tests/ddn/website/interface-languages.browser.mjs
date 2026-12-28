@@ -120,7 +120,7 @@ for (const locale of JSON.parse(readFileSync(join(root, 'project/ddn/assets/lang
         assert.notEqual(pageText(locale)[key], english ?? '');
         // The gallery's cards are drawn by a script, so their names are translated after they appear.
         await page.goto(pathToFileURL(join(site, 'gallery/index.html')).href);
-        await page.waitForFunction(() => document.querySelectorAll('figure').length ===230);
+        await page.waitForFunction(() => document.querySelectorAll('figure').length ===235);
         const texts = pageText(locale);
         await page.waitForFunction(([id, text]) => document.querySelector(`[data-ddn-i18n="gallery.${id}.name"]`)?.textContent === text, ['uml.sequence@1', texts['gallery.uml.sequence@1.name']]);
         assert.equal(await page.locator('[data-ddn-i18n="gallery.look.night"]').first().textContent(), texts['gallery.look.night']);

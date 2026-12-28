@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Tickets answered within an hour"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Percent"
+                unit "percent"
+                before 71
+                after 78
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Wait on the phone"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Minutes"
+                unit "minutes"
+                before 6.5
+                after 5.25
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Refunds in a day"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Percent"
+                unit "percent"
+                before 92
+                after 92
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "Rounded difference"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Ratio"
+                unit "ratio"
+                before 0.1
+                after 0.3
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "Cash position"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Thousands"
+                unit "thousand dollars"
+                before -5
+                after -2
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "Tickets in the archive"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Count"
+                unit "tickets"
+                before 1234567.891
+                after 2234567.5
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "Differences after minus before: a rise (+7), a fall (-1.25), no change (0), a rise that needs rounding (0.1 to 0.3 is +0.2), negative numbers (-5 to -2 is +3) and a large number"
+        selection
+            include
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+                item
+                    id "conf::o6"
+        projection
+            options
+        background
+            color "#ffffff"

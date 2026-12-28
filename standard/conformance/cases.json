@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 2213,
+ "count": 2382,
  "cases": [
   {
    "name": "001-card-short",
@@ -17716,6 +17716,1358 @@
     "rendering-scenario-calc"
    ],
    "items": 31
+  },
+  {
+   "name": "2214-role-full",
+   "title": "A full record: four roles, seven responsibilities, all four decision words, twenty assignments, links to processes and assets, notes of a role, a responsibility and an assignment, and the three checks (2 A on closing the shop, no R on the freezer log)",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 42
+  },
+  {
+   "name": "2215-role-worked",
+   "title": "The worked example: three roles and four responsibilities. Baker holds R, C, I and A, Shop lead holds R once and A four times, Driver holds R once: ten assignments. The responsibility Sign off new recipes has two A and no R: its checks read 2 A, no R",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2216-role-letters-order",
+   "title": "The letters of one cell are drawn in the order R A C I whatever the order they were written in (I, C, A, R written, R A C I drawn), and several roles hold letters on one responsibility",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2217-role-no-a",
+   "title": "A responsibility with no A is a warning, in the words no A: the check is written in the table",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2218-role-two-a",
+   "title": "A responsibility with two roles holding A is a warning, in the words 2 A; three roles give 3 A",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2219-role-no-r",
+   "title": "A responsibility with no R is a warning, in the words no R: the check is written in the table",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2220-role-no-link",
+   "title": "A responsibility that no role holds has no letter in any cell and both checks, no A and no R; it has no card in any column",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2221-role-decisions",
+   "title": "The four decision words are drawn as written on the card and in the Decision column; a word is matched ignoring capital letters (Approves is drawn approves)",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2222-role-references",
+   "title": "The texts that link a responsibility to a process and to an asset are drawn as written in a list (a process alone, an asset alone, both); nothing is looked up",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2223-role-notes",
+   "title": "Notes of a role, of a responsibility and of an assignment are listed under the tables in that order (roles, responsibilities, then assignments in the order of the roles and responsibilities)",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2224-role-single",
+   "title": "One role, one responsibility, one assignment: the caption uses the singular (1 role, 1 responsibility, 1 assignment) and the responsibility has R and no A",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2225-role-kind-role",
+   "title": "A role with another kind (team) is an error; it is still drawn as a role",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2226-role-kind-responsibility",
+   "title": "A responsibility with another kind (task) is an error: it is not counted and is written under the tables, and the assignment to it is not counted",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2227-role-kind-link",
+   "title": "An assignment with another kind (reports-to) is an error: it is not counted and is written under the tables",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2228-role-missing-title",
+   "title": "A role with no title is a warning while drafting and an error in a review: it is drawn as Role 1",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2229-role-missing-responsibility-title",
+   "title": "A responsibility with no title is a warning while drafting and an error in a review: it is drawn as Responsibility 1",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2230-role-decision-unknown",
+   "title": "A decision word that is not one of the four (vetoes) is an error: it is drawn as not read",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2231-role-letter-missing",
+   "title": "An assignment with no letter is a warning while drafting and an error in a review: it is not counted and is written under the tables",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2232-role-letter-wrong",
+   "title": "A letter that is not R, A, C or I (S, and RA) is an error: the assignment is not counted and is written under the tables",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2233-role-link-reversed",
+   "title": "An assignment that goes from a responsibility to a role is an error: it is not counted and is written under the tables",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2234-role-duplicate-role",
+   "title": "Two roles with one title ignoring capital letters are a warning: both are drawn and counted",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2235-role-duplicate-responsibility",
+   "title": "Two responsibilities with one title ignoring capital letters are a warning: both are drawn and counted",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2236-role-duplicate-letter",
+   "title": "The same letter written twice from one role to one responsibility is a warning: it counts once",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2237-role-outside-role",
+   "title": "A responsibility written inside a role is an error: the responsibility is still drawn as a responsibility of its own",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2238-role-outside-responsibility",
+   "title": "An element written inside a responsibility is an error: the inner responsibility is still drawn as one of its own",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2239-role-empty",
+   "title": "No role and no responsibility is a warning: only the caption (0 roles, 0 responsibilities, 0 assignments) stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2240-role-empty-role",
+   "title": "A role that holds nothing is a warning: its column has a header and no card, and its counts are 0",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2241-role-no-responsibility",
+   "title": "Roles with no responsibility at all are a warning: the columns have headers only and there is no table of responsibilities",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2242-role-limit-roles",
+   "title": "More than twelve roles is an error: the first twelve are drawn and the thirteenth is written under the tables, with the assignment that names it",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 45
+  },
+  {
+   "name": "2243-role-limit-responsibilities",
+   "title": "More than forty responsibilities is an error: the first forty are drawn and the forty-first is written under the tables",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 131
+  },
+  {
+   "name": "2244-role-long",
+   "title": "Long names wrap at spaces and a long word widens the columns: role, purpose, responsibility, decision, process, asset and notes; nothing is cut",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2245-role-notes-element",
+   "title": "A note element of the drawing stands to the right of the record",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2246-role-grid",
+   "title": "The large case: twelve roles, thirty responsibilities and the assignments between them: every column is as wide as its widest word needs, every cell as high as its text needs and nothing overlaps",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 147
+  },
+  {
+   "name": "2247-role-dark",
+   "title": "The role and responsibility record under the night theme: the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-role-resp"
+   ],
+   "items": 42
+  },
+  {
+   "name": "2248-capability-full",
+   "title": "A full plan on the scale Basic, Working, Strong, Expert: four capabilities with gaps 2, 1, -1 and 0, five pieces of evidence and six actions of every status; the descriptions, the notes of a piece of evidence and of an action are listed or drawn as the chapter says",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 27
+  },
+  {
+   "name": "2249-capability-worked",
+   "title": "The worked example on the scale Basic, Working, Strong, Expert: Data analysis from Working (position 2) to Expert (position 4) has the gap 4 - 2 = 2, two pieces of evidence, one action in-progress and one planned; Presenting from Basic to Working has the gap 1, one piece of evidence, one action done and one dropped; Coaching from Strong to Strong has the gap 0, no evidence and one action done. All capabilities: 3 pieces of evidence, 1 planned, 1 in-progress, 2 done, 1 dropped, 5 actions",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2250-capability-one",
+   "title": "One capability on a scale of two levels (the least allowed) with one piece of evidence and one action: the caption reads 1 capability, 1 evidence item, 1 action",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2251-capability-nine",
+   "title": "A scale of nine levels (the most allowed): the cells are narrow, each level name wraps in its cell and the shading runs from level 2 to level 8; the gap is 8 - 2 = 6",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2252-capability-gaps",
+   "title": "Gaps that are zero or negative are plain numbers in the same colour as any other: Reading (Strong to Strong) 0, Listening (Expert to Basic) -3, Speaking (Basic to Expert) 3, and the table shows them with no sign other than the minus",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2253-capability-statuses",
+   "title": "Each status word on one action: planned (grey), in-progress (blue), done (green) and dropped (violet); the status is also written on the card as text",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2254-capability-same-cell",
+   "title": "The current level and the target are the same level: the current marker and the target marker stand in the same cell, one in each marker row, and the gap is 0",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2255-capability-notes",
+   "title": "Notes: the description of a capability stands in its panel; the note of a piece of evidence and of an action is listed under the table",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2256-capability-level-case",
+   "title": "A level is matched to the scale ignoring capital letters and extra spaces: working and EXPERT match Working and Expert and the gap is 2; the panel writes the levels as the author wrote them",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2257-capability-long",
+   "title": "Long names wrap at spaces and a long word widens every cell, card and panel: the title, the description, the level names, the evidence text and source, the action text, owner and due; nothing is cut",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2258-capability-none",
+   "title": "A capability with only evidence and one with only actions: the empty column says None written; a capability with neither is a warning (the third panel)",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2259-capability-levels-missing",
+   "title": "No levels option is a warning while drafting and an error in a review: there is no strip; the levels are drawn as written, with no gap",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2260-capability-levels-one",
+   "title": "A scale of one level is an error: it is not read and is written under the picture; no strip and no gap",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2261-capability-levels-ten",
+   "title": "A scale of ten levels (over the limit of nine) is an error: it is not read and is written under the picture; no strip and no gap",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2262-capability-levels-empty",
+   "title": "An empty name in the scale (a ; with nothing between two of them) is an error: the scale is not read",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2263-capability-levels-twice",
+   "title": "A level written twice, ignoring capital letters (Basic and basic), is an error: the scale is not read",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2264-capability-kind",
+   "title": "A capability kind other than capability (skill) is an error; it is still drawn as a capability",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2265-capability-level-unknown",
+   "title": "A current level or a target that is not a name of the scale (Master, Intermediate) is an error: it is drawn as written with (not a level of the scale) after it, there is no marker for it and no gap",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2266-capability-level-missing",
+   "title": "A capability with no current level or no target is a warning while drafting and an error in a review: the line says not written, the missing marker is not drawn and there is no gap",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2267-capability-title-twice",
+   "title": "Two capabilities with one title ignoring capital letters are a warning: both are drawn",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2268-capability-kind-inside",
+   "title": "An element inside a capability with another kind (task) is an error and one with no kind is a warning while drafting and an error in a review: neither is read and each is listed under the picture",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2269-capability-evidence-missing",
+   "title": "Evidence with no text, and evidence with no source, are warnings while drafting and errors in a review: the card says not written",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2270-capability-action-missing",
+   "title": "An action with no text, owner, due or status is a warning while drafting and an error in a review: the card says not written and an action with no status is not counted",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2271-capability-action-status",
+   "title": "A status that is not one of the four words (finished, and Planned with a capital letter) is an error: the card is drawn with a dashed outline and no colour, the action is not counted and a line says so",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2272-capability-due-text",
+   "title": "The due is text and is drawn as written: it is not read as a date, so a date, a season and a sentence are all fine and none is an error",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2273-capability-outside",
+   "title": "A capability inside a capability and an object inside an object are errors: the inner capability is drawn as a capability of its own after the outer one and the inner object is not read",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2274-capability-object-outside",
+   "title": "Evidence and an action written outside every capability are errors: they are not read and are listed under the picture",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2275-capability-empty",
+   "title": "No capability is a warning: only the caption 0 capabilities, 0 evidence items, 0 actions and the sentence about the author stand, with the line for what is not drawn (the only element is a piece of evidence outside every capability, because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 4
+  },
+  {
+   "name": "2276-capability-notes-element",
+   "title": "A note element of the drawing stands to the right of the plan",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2277-capability-grid",
+   "title": "The large case: ten capabilities on a scale of six levels with from none to two pieces of evidence and from one to four actions each: every panel has the same width, every level cell the same width and nothing overlaps",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 61
+  },
+  {
+   "name": "2278-capability-dark",
+   "title": "The capability plan under the night theme: the cards, the shaded cells, the headers and the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-capability-plan"
+   ],
+   "items": 27
+  },
+  {
+   "name": "2279-orgchange-full",
+   "title": "Moving customer support to a new ticket system: a full record",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 37
+  },
+  {
+   "name": "2280-orgchange-worked",
+   "title": "Moving customer support: the worked example",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2281-orgchange-one-group",
+   "title": "One group with one impact and nothing else: the caption reads 1 group, 1 impact, 0 concerns and so on, and there is no table of counts",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2282-orgchange-groups-only",
+   "title": "Groups with no impact written say so; the last row of the first table totals the impacts drawn",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2283-orgchange-no-outcomes",
+   "title": "Concerns and interventions and no outcome: the outcomes table is not drawn",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2284-orgchange-statuses",
+   "title": "Each status word on one intervention: planned (grey), in-progress (blue), done (green) and dropped (violet); the status is also written as text",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2285-orgchange-differences",
+   "title": "Differences after minus before: a rise (+7), a fall (-1.25), no change (0), a rise that needs rounding (0.1 to 0.3 is +0.2), negative numbers (-5 to -2 is +3) and a large number",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2286-orgchange-unaddressed",
+   "title": "No intervention is linked to either concern: the fact line reads 2 of 2 and names both",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2287-orgchange-addressed",
+   "title": "Every concern has an intervention linked: the fact line reads 0 of 2 and names none",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2288-orgchange-many-links",
+   "title": "One intervention linked to three concerns and one concern with three interventions: counts of three in both tables",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2289-orgchange-dropped-linked",
+   "title": "A dropped intervention is still a link that was written: its concern is not listed as having none",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2290-orgchange-notes",
+   "title": "Notes of a group, an impact, a concern, an intervention, an outcome and a link are listed under the tables",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2291-orgchange-long",
+   "title": "Long names wrap at spaces inside columns of fixed width: nothing is cut and the rows grow",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2292-orgchange-long-word",
+   "title": "A word wider than its column widens the column in every row and the tables grow with it; no word is split",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2293-orgchange-grid",
+   "title": "A large record: six groups with two impacts each, ten concerns, ten interventions and eight outcomes",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 53
+  },
+  {
+   "name": "2294-orgchange-empty",
+   "title": "Nothing is written: only the caption 0 groups, 0 impacts, 0 concerns, 0 interventions, 0 outcomes stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2295-orgchange-notes-element",
+   "title": "A note element of the drawing stands to the right of the tables",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 32
+  },
+  {
+   "name": "2296-orgchange-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is not drawn and is listed with everything written on it",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2297-orgchange-kind-unknown",
+   "title": "An element with another kind (risk) is an error: it is not drawn and is listed with its kind",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2298-orgchange-kind-unused",
+   "title": "A field that the kind does not use (an owner on a concern, a group on an intervention, a unit on a group) is a warning: it is listed under the tables",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2299-orgchange-group-duplicate",
+   "title": "Two groups with one title ignoring capital letters are a warning: the second is left out and listed with its note, and an impact that names it goes to the first",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2300-orgchange-group-title-missing",
+   "title": "A group with no title is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2301-orgchange-impact-group-unknown",
+   "title": "An impact that names something that is not a group (Finance) is an error: it is left out and listed",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2302-orgchange-impact-missing",
+   "title": "An impact with no group, and one with no text, are warnings while drafting and errors in a review: both are left out and listed",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2303-orgchange-concern-missing",
+   "title": "A concern with no raised_by is a warning while drafting and an error in a review (the cell says not written); a concern with no text is left out and listed",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2304-orgchange-intervention-missing",
+   "title": "An intervention with no owner, no due or no status is a warning while drafting and an error in a review: it is drawn with not written and is not counted without a status",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2305-orgchange-intervention-status",
+   "title": "A status that is not one of the four words (blocked) is an error: the cell is drawn dashed with no colour, the intervention is not counted and a line says so",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2306-orgchange-outcome-missing",
+   "title": "An outcome with no measure, no unit, no before or no after is a warning while drafting and an error in a review: it is drawn with not written and has no difference",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2307-orgchange-outcome-number",
+   "title": "A before or an after that is not a number is an error: it is drawn as written with (not read) and the outcome has no difference",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2308-orgchange-link-direction",
+   "title": "A link drawn from a concern to an intervention is an error: it is left out and listed, and the concern still has none linked",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2309-orgchange-link-twice",
+   "title": "A second link for the same intervention and concern is an error: it is left out and listed; the first counts once",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2310-orgchange-link-kind",
+   "title": "A link with another kind (causes) is an error: it is left out and listed",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2311-orgchange-link-ends",
+   "title": "A link to a group, and one from an element with no kind, are errors: both are left out and listed",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2312-orgchange-outside",
+   "title": "An element written inside an element is an error: the inner one is still read as what its kind says",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2313-orgchange-dark",
+   "title": "The organisation change under the night theme: the status cells and the heavy cells keep their deep fills and the text is repaired against them",
+   "rules": [
+    "rendering-org-change"
+   ],
+   "items": 37
+  },
+  {
+   "name": "2314-stakeholder-worked",
+   "title": "The worked example: three stakeholders on the default scale 1 to 5 (interest across, influence up), one step is 72: Council (5, 4), Residents (4, 2), Developer (3, 5); three relationships, two of them between Council and Developer (two lines, one each way), one undirected",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2315-stakeholder-full",
+   "title": "A full map: seven stakeholders on a scale of 1 to 7 with the two dimensions named by the author, two stakeholders at one place (their discs stand side by side), a decimal value, notes, six relationships (directed, undirected, two between one pair) and the concerns listed",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 47
+  },
+  {
+   "name": "2316-stakeholder-custom-scale",
+   "title": "A scale of 0 to 10 and two dimensions named by the author: the ticks are 0 to 10 and the corners say low support, high power and so on",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2317-stakeholder-negative-scale",
+   "title": "A scale of -3 to 3: the middle is 0, a negative value is allowed, and the dashed lines cross at the middle of the scale",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2318-stakeholder-decimals",
+   "title": "Values with decimals: 2.5, 2.25 and the text 3.50 (drawn 3.5) are read as hundredths; a value is drawn in the table as written back without trailing zeros",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2319-stakeholder-same-place",
+   "title": "Stakeholders with the same two values share one place: three discs stand side by side, centred on the place, in the order written; a fourth stakeholder stands elsewhere",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2320-stakeholder-edge",
+   "title": "Values at the ends of the scale: a disc at the lowest or the highest value stands 16 inside the edge of the plot, never on it",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2321-stakeholder-single",
+   "title": "One stakeholder and no relationship: the caption uses the singular (1 stakeholder, 0 relationships), the circle has one disc at the top",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2322-stakeholder-no-relations",
+   "title": "Stakeholders and no relationship: the relationships panel shows the discs only, there is no table of relationships and each stakeholder has 0 links",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2323-stakeholder-directed",
+   "title": "A directed relationship has an arrowhead at its second end, an undirected one has none; the arrowhead points to the second end whether it is the lower or the higher number",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 32
+  },
+  {
+   "name": "2324-stakeholder-pair-three",
+   "title": "Three relationships between one pair are three parallel lines 8 apart, their badges 34 apart along the line, in the order written, whichever way each one runs",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2325-stakeholder-pair-limit",
+   "title": "A fourth relationship between one pair is a warning: it is in the table of relationships and is not drawn as a line (the table still says directed or undirected)",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2326-stakeholder-relation-self",
+   "title": "A relationship with both ends the same stakeholder is an error: it is not counted or drawn and is written under the lists",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2327-stakeholder-relation-end",
+   "title": "A relationship with an end that is not a stakeholder (here a note element) is an error: it is not counted or drawn and is written under the lists",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2328-stakeholder-kind",
+   "title": "A stakeholder with another kind (group) and a relationship with another kind (link) are errors: neither is counted, both are written under the lists",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2329-stakeholder-name-missing",
+   "title": "A stakeholder with no title is a warning while drafting and an error in a review: it is drawn as Stakeholder 2",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2330-stakeholder-value-missing",
+   "title": "A stakeholder with no x or no y is a warning while drafting and an error in a review: it is in the tables (not written) and has no disc on the grid",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2331-stakeholder-value-bad",
+   "title": "A value that is not a number, has more than two decimals or has a comma is an error: it is written as not read in the table and the stakeholder has no disc",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2332-stakeholder-value-outside",
+   "title": "A value outside the scale (7 and 0 on the scale 1 to 5) is an error: it is written with outside the scale in the table and the stakeholder has no disc",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2333-stakeholder-scale-bad",
+   "title": "A scale_min that is not a whole number is an error: the scale 1 to 5 is used for the drawing and for the check of the values",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2334-stakeholder-scale-order",
+   "title": "A scale_min that is not below scale_max (6 and 3) is an error: the scale 1 to 5 is used",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2335-stakeholder-scale-steps",
+   "title": "A scale of more than 10 steps (0 to 20) is an error: the scale 1 to 5 is used",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2336-stakeholder-scale-only-max",
+   "title": "Only scale_max written (3): scale_min is the default 1, so the scale is 1 to 3 with two steps",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2337-stakeholder-axis-same",
+   "title": "The two dimensions with the same name (capital letters ignored) are a warning: both are drawn as written",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2338-stakeholder-duplicate",
+   "title": "Two stakeholders with one title (capital letters ignored) and the same relationship written twice are warnings: all are counted and drawn",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 29
+  },
+  {
+   "name": "2339-stakeholder-type-missing",
+   "title": "A relationship with no type is a warning while drafting and an error in a review: it is drawn, and the table says not written",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2340-stakeholder-direction-wrong",
+   "title": "A direction that is neither directed nor undirected (one-way) is an error: the relationship is drawn as undirected",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2341-stakeholder-outside",
+   "title": "A stakeholder written inside a stakeholder is an error: the inner one is drawn as a stakeholder of its own",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2342-stakeholder-empty",
+   "title": "No stakeholder is a warning: only the caption (0 stakeholders, 0 relationships) and the empty grid stand (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2343-stakeholder-notes",
+   "title": "Notes of stakeholders and of relationships are listed under the tables (the number and the name, or R and the number, a colon and the note); a note element of the drawing stands to the right",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2344-stakeholder-long",
+   "title": "Long names wrap at spaces and a long word widens its column: the two dimension names (also in the four corner labels), a stakeholder, its role and concerns, a relationship type and the notes; nothing is cut",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2345-stakeholder-grid",
+   "title": "The large case: 24 stakeholders (all at different places) and 30 relationships on a circle of radius 240: every disc is 22 wide, no two discs touch and every table row is as high as its text needs",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 145
+  },
+  {
+   "name": "2346-stakeholder-dark",
+   "title": "The stakeholder map under the night theme: the discs, the lines and the tables keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-stakeholder-map"
+   ],
+   "items": 47
+  },
+  {
+   "name": "2347-wardley-full",
+   "title": "A full map: two needs, seven components (one with a written visibility of 0.85, the others at the height worked out from the dependencies: levels 1 to 3 of 3 give 0.75, 0.5 and 0.25), seven dependencies, two movements and the notes. Every position is the author's and the bands only mark quarters",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 32
+  },
+  {
+   "name": "2348-wardley-worked",
+   "title": "The worked example: one need at 0.5; Cup (0.8) and Tea (0.2) one level under it, Kettle (0.9) one level under Tea. With 2 levels the heights are 1 - 1/3 = 0.667 and 1 - 2/3 = 0.333; Cup and Tea stand at 0.667, Kettle at 0.333. The plot starts at x = 104, so Cup stands at 104 + 672 = 776",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2349-wardley-depth",
+   "title": "Four levels from one need: each component is one level under the one before it, so the heights are 1 - k / 5 = 0.8, 0.6, 0.4 and 0.2",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2350-wardley-depth-rounding",
+   "title": "Six levels: the heights are 1 - k / 7 rounded to a thousandth, a half rounded up: 0.857, 0.714, 0.571, 0.429, 0.286 and 0.143",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 26
+  },
+  {
+   "name": "2351-wardley-longest",
+   "title": "The deepest chain sets the level: Shared is needed by the need directly and by Deeper, which is one level under Middle, so Shared stands at level 3 and not at level 1",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2352-wardley-no-need-reaches",
+   "title": "A component that nothing needs is at level 1 and a warning: Orphan stands under the needs row at level 1 with no line, and Child is one level under it",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2353-wardley-written-visibility",
+   "title": "Written visibility is drawn where it says: 1 at the top of the component area, 0.5 in the middle, 0 at the bottom and 0.1 near it; a written visibility of 0 is a real value and not a missing one",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2354-wardley-mixed",
+   "title": "Written and worked-out heights share one axis: Written is at 0.4 and Worked is at level 1 of 2 (0.667), Below at level 2 (0.333)",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2355-wardley-evolution-edges",
+   "title": "The quarters: evolution 0, 0.25, 0.5, 0.75 and 1 stand on the left edge, the three boundaries and the right edge of the plot; the circle at 1 has its title on the left because it would pass the edge on the right",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2356-wardley-decimals",
+   "title": "Numbers with up to three decimals are exact: 0.123, 0.5 written as text, 0.50 and 1.000 are read as 123, 500, 500 and 1000 thousandths and drawn as 0.123, 0.5, 0.5 and 1",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2357-wardley-needs",
+   "title": "Needs stand in the strip at the top at the evolution written; a box that would pass the edge of the plot is moved inward until it touches it (the needs at 0 and 1), and its lines start at the middle of the bottom edge of the box",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2358-wardley-need-wrap",
+   "title": "Long titles wrap in the box of a need (128 wide): the strip is as high as the tallest box and a long word is not split",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2359-wardley-movement",
+   "title": "Movements are dashed arrows along the height of the component: Forward moves from 0.2 to 0.6, Backward from 0.8 to 0.5 and Short from 0.5 to 0.52; the arrowhead stands at the target",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2360-wardley-movement-same",
+   "title": "A target equal to the evolution the component already has is a warning: no arrow is drawn and the table still says to 0.4",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2361-wardley-movement-twice",
+   "title": "A second movement of one component is a warning: the first is drawn, the second is written under the picture",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2362-wardley-movement-bad",
+   "title": "Movements that are not read are errors, each written under the picture: one between two components, one with no target (a warning in a draft and an error in a review), one with a target that is not a number (soon) and one with a target of 1.5",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2363-wardley-dependency-bad",
+   "title": "Dependencies that are not drawn are errors, each written under the picture: one that ends at a need, one from a component to itself, one whose end is a note of the drawing and one with a kind that is not read (supplies)",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2364-wardley-dependency-repeat",
+   "title": "The same dependency written twice is a warning: the first is drawn and used, the repeat is written under the picture",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2365-wardley-cycle",
+   "title": "A dependency that closes a loop with the ones written before it is an error: it is drawn dashed and not used for the heights (Alpha, Beta and Gamma stand at levels 1, 2 and 3)",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2366-wardley-evolution-missing",
+   "title": "A need or component with no evolution is a warning in a draft and an error in a review: it has no place on the map and is written under the picture and in the table (evolution not written); the dependencies of Nowhere are not drawn either",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2367-wardley-evolution-bad",
+   "title": "An evolution that is not a number from 0 to 1 with at most three decimals is an error (1.5, -0.2, 0.1234, half and 1e-1): the element has no place and the table says not read with the text as written",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2368-wardley-visibility-bad",
+   "title": "A visibility that does not read (2 and high) is an error: the component is drawn at its worked-out height and the table says so; a visibility on a need is a warning and is not used",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2369-wardley-kind",
+   "title": "An object with no kind is a warning in a draft and an error in a review and one with another kind (service) is an error: neither is read, each is written under the picture; a link with no kind is not read either",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2370-wardley-outside",
+   "title": "An object written inside an object is an error: both are drawn as written",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2371-wardley-title",
+   "title": "An element with no title is a warning in a draft and an error in a review and reads (no title); two elements with one title ignoring capital letters are a warning",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2372-wardley-alone",
+   "title": "An element no dependency joins is a warning: it is still drawn, a need stands in the strip and a component at its worked-out height of level 1",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2373-wardley-same-place",
+   "title": "Two components at the same evolution and the same height are a warning: they are drawn on top of each other, the second written one is named in the warning",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2374-wardley-limit-needs",
+   "title": "More than 12 needs is a warning: the first 12 are drawn and the 13th and 14th are written under the picture",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2375-wardley-limit-components",
+   "title": "More than 60 components is a warning: the first 60 are drawn and the 61st is written under the picture",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 74
+  },
+  {
+   "name": "2376-wardley-empty",
+   "title": "Nothing written is a warning: the caption reads 0 needs, 0 components, 0 dependencies, 0 movements, the bands and the axis stand empty and the table says no needs or components (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2377-wardley-minimal",
+   "title": "The smallest map: one need gives the caption 1 need, 0 components, 0 dependencies, 0 movements and a box in the strip",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2378-wardley-long",
+   "title": "Long titles wrap at spaces in the label of a component (130 wide) and in the table; a long word widens nothing and is not split; nothing is cut",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2379-wardley-notes",
+   "title": "Notes of a need, a component, a dependency and a movement are listed under the picture in that order, each as Kind title: note",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2380-wardley-notes-element",
+   "title": "A note element of the drawing stands to the right of the map",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2381-wardley-grid",
+   "title": "The large case: six needs, forty components at five evolutions and eight heights, a dependency from a need to each component of the first row and one from each component to the one five places on, and a movement for four components: every element stands where it is written, nothing overlaps and the table lists all of them",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 103
+  },
+  {
+   "name": "2382-wardley-dark",
+   "title": "The Wardley map under the night theme: the boxes of the needs keep their own fill, the bands, the circles and the lines are repaired against the dark page and the text of each is readable",
+   "rules": [
+    "rendering-wardley-map"
+   ],
+   "items": 32
   }
  ]
 }

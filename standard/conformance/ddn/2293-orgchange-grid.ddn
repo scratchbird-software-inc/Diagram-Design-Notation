@@ -1,0 +1,684 @@
+version ddn-next-1
+
+element "conf::g0" as "object"
+    with
+        id "conf::g0"
+        title "Support agents"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Team leads"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::g2" as "object"
+    with
+        id "conf::g2"
+        title "Billing team"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::g3" as "object"
+    with
+        id "conf::g3"
+        title "Warehouse staff"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::g4" as "object"
+    with
+        id "conf::g4"
+        title "Sales team"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::g5" as "object"
+    with
+        id "conf::g5"
+        title "Finance team"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::i0a" as "object"
+    with
+        id "conf::i0a"
+        title "First impact on Support agents"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Support agents"
+
+element "conf::i0b" as "object"
+    with
+        id "conf::i0b"
+        title "Second impact on Support agents"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Support agents"
+
+element "conf::i1a" as "object"
+    with
+        id "conf::i1a"
+        title "First impact on Team leads"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Team leads"
+
+element "conf::i1b" as "object"
+    with
+        id "conf::i1b"
+        title "Second impact on Team leads"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Team leads"
+
+element "conf::i2a" as "object"
+    with
+        id "conf::i2a"
+        title "First impact on Billing team"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Billing team"
+
+element "conf::i2b" as "object"
+    with
+        id "conf::i2b"
+        title "Second impact on Billing team"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Billing team"
+
+element "conf::i3a" as "object"
+    with
+        id "conf::i3a"
+        title "First impact on Warehouse staff"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Warehouse staff"
+
+element "conf::i3b" as "object"
+    with
+        id "conf::i3b"
+        title "Second impact on Warehouse staff"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Warehouse staff"
+
+element "conf::i4a" as "object"
+    with
+        id "conf::i4a"
+        title "First impact on Sales team"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Sales team"
+
+element "conf::i4b" as "object"
+    with
+        id "conf::i4b"
+        title "Second impact on Sales team"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Sales team"
+
+element "conf::i5a" as "object"
+    with
+        id "conf::i5a"
+        title "First impact on Finance team"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Finance team"
+
+element "conf::i5b" as "object"
+    with
+        id "conf::i5b"
+        title "Second impact on Finance team"
+        metadata
+            x_orgchange
+                kind "impact"
+                group "Finance team"
+
+element "conf::c0" as "object"
+    with
+        id "conf::c0"
+        title "Concern number 1 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Support agents"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Concern number 2 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Team leads"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        title "Concern number 3 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Billing team"
+
+element "conf::c3" as "object"
+    with
+        id "conf::c3"
+        title "Concern number 4 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Warehouse staff"
+
+element "conf::c4" as "object"
+    with
+        id "conf::c4"
+        title "Concern number 5 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Sales team"
+
+element "conf::c5" as "object"
+    with
+        id "conf::c5"
+        title "Concern number 6 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Finance team"
+
+element "conf::c6" as "object"
+    with
+        id "conf::c6"
+        title "Concern number 7 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Support agents"
+
+element "conf::c7" as "object"
+    with
+        id "conf::c7"
+        title "Concern number 8 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Team leads"
+
+element "conf::c8" as "object"
+    with
+        id "conf::c8"
+        title "Concern number 9 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Billing team"
+
+element "conf::c9" as "object"
+    with
+        id "conf::c9"
+        title "Concern number 10 about the change"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Warehouse staff"
+
+element "conf::v0" as "object"
+    with
+        id "conf::v0"
+        title "Intervention number 1"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 1"
+                due "2026-01-15"
+                status "planned"
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "Intervention number 2"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 2"
+                due "2026-02-15"
+                status "in-progress"
+
+element "conf::v2" as "object"
+    with
+        id "conf::v2"
+        title "Intervention number 3"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 3"
+                due "2026-03-15"
+                status "done"
+
+element "conf::v3" as "object"
+    with
+        id "conf::v3"
+        title "Intervention number 4"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 4"
+                due "2026-04-15"
+                status "dropped"
+
+element "conf::v4" as "object"
+    with
+        id "conf::v4"
+        title "Intervention number 5"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 5"
+                due "2026-05-15"
+                status "planned"
+
+element "conf::v5" as "object"
+    with
+        id "conf::v5"
+        title "Intervention number 6"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 6"
+                due "2026-06-15"
+                status "in-progress"
+
+element "conf::v6" as "object"
+    with
+        id "conf::v6"
+        title "Intervention number 7"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 7"
+                due "2026-07-15"
+                status "done"
+
+element "conf::v7" as "object"
+    with
+        id "conf::v7"
+        title "Intervention number 8"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 8"
+                due "2026-08-15"
+                status "dropped"
+
+element "conf::v8" as "object"
+    with
+        id "conf::v8"
+        title "Intervention number 9"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 9"
+                due "2026-09-15"
+                status "planned"
+
+element "conf::v9" as "object"
+    with
+        id "conf::v9"
+        title "Intervention number 10"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Owner 10"
+                due "2026-01-15"
+                status "in-progress"
+
+element "conf::o0" as "object"
+    with
+        id "conf::o0"
+        title "Outcome number 1"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 1"
+                unit "units"
+                before 0
+                after 3
+
+element "conf::o1" as "object"
+    with
+        id "conf::o1"
+        title "Outcome number 2"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 2"
+                unit "units"
+                before 10
+                after 15
+
+element "conf::o2" as "object"
+    with
+        id "conf::o2"
+        title "Outcome number 3"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 3"
+                unit "units"
+                before 20
+                after 27
+
+element "conf::o3" as "object"
+    with
+        id "conf::o3"
+        title "Outcome number 4"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 4"
+                unit "units"
+                before 30
+                after 39
+
+element "conf::o4" as "object"
+    with
+        id "conf::o4"
+        title "Outcome number 5"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 5"
+                unit "units"
+                before 40
+                after 51
+
+element "conf::o5" as "object"
+    with
+        id "conf::o5"
+        title "Outcome number 6"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 6"
+                unit "units"
+                before 50
+                after 63
+
+element "conf::o6" as "object"
+    with
+        id "conf::o6"
+        title "Outcome number 7"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 7"
+                unit "units"
+                before 60
+                after 75
+
+element "conf::o7" as "object"
+    with
+        id "conf::o7"
+        title "Outcome number 8"
+        metadata
+            x_orgchange
+                kind "outcome"
+                measure "Measure 8"
+                unit "units"
+                before 70
+                after 87
+
+relation "conf::l0" as "assoc"
+    with
+        id "conf::l0"
+        endpoints
+            item
+                definition
+                    id "conf::v0"
+            item
+                definition
+                    id "conf::c0"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::v1"
+            item
+                definition
+                    id "conf::c3"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::v2"
+            item
+                definition
+                    id "conf::c6"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::v3"
+            item
+                definition
+                    id "conf::c9"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::v4"
+            item
+                definition
+                    id "conf::c2"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::v5"
+            item
+                definition
+                    id "conf::c5"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::v6"
+            item
+                definition
+                    id "conf::c8"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::v7"
+            item
+                definition
+                    id "conf::c1"
+        metadata
+            x_orgchange
+                kind "addresses"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "A large record: six groups with two impacts each, ten concerns, ten interventions and eight outcomes"
+        selection
+            include
+                item
+                    id "conf::g0"
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::g3"
+                item
+                    id "conf::g4"
+                item
+                    id "conf::g5"
+                item
+                    id "conf::i0a"
+                item
+                    id "conf::i0b"
+                item
+                    id "conf::i1a"
+                item
+                    id "conf::i1b"
+                item
+                    id "conf::i2a"
+                item
+                    id "conf::i2b"
+                item
+                    id "conf::i3a"
+                item
+                    id "conf::i3b"
+                item
+                    id "conf::i4a"
+                item
+                    id "conf::i4b"
+                item
+                    id "conf::i5a"
+                item
+                    id "conf::i5b"
+                item
+                    id "conf::c0"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::c7"
+                item
+                    id "conf::c8"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::v0"
+                item
+                    id "conf::v1"
+                item
+                    id "conf::v2"
+                item
+                    id "conf::v3"
+                item
+                    id "conf::v4"
+                item
+                    id "conf::v5"
+                item
+                    id "conf::v6"
+                item
+                    id "conf::v7"
+                item
+                    id "conf::v8"
+                item
+                    id "conf::v9"
+                item
+                    id "conf::o0"
+                item
+                    id "conf::o1"
+                item
+                    id "conf::o2"
+                item
+                    id "conf::o3"
+                item
+                    id "conf::o4"
+                item
+                    id "conf::o5"
+                item
+                    id "conf::o6"
+                item
+                    id "conf::o7"
+                item
+                    id "conf::l0"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+        projection
+            options
+        background
+            color "#ffffff"

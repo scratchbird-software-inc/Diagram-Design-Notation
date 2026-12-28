@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Alpha"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 4
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Beta"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 2
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Gamma"
+        metadata
+            x_stakeholder
+                kind "group"
+                x 3
+                y 3
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_stakeholder
+                type "works with"
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_stakeholder
+                type "knows"
+                kind "link"
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "A stakeholder with another kind (group) and a relationship with another kind (link) are errors: neither is counted, both are written under the lists"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+        background
+            color "#ffffff"

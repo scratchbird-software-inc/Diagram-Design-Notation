@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+                visibility 0.2
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Too high"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.2
+                visibility 2
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Text"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.6
+                visibility "high"
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "dependency"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "A visibility that does not read (2 and high) is an error: the component is drawn at its worked-out height and the table says so; a visibility on a need is a warning and is not used"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+        projection
+            options
+        background
+            color "#ffffff"

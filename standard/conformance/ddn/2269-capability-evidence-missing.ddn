@@ -1,0 +1,50 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Writing"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Strong"
+        members
+            item
+                id "conf::c1c0"
+            item
+                id "conf::c1c1"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        metadata
+            x_capability
+                kind "evidence"
+                source "A source"
+
+element "conf::c1c1" as "object"
+    with
+        id "conf::c1c1"
+        title "A piece of evidence"
+        metadata
+            x_capability
+                kind "evidence"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "Evidence with no text, and evidence with no source, are warnings while drafting and errors in a review: the card says not written"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c1c1"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

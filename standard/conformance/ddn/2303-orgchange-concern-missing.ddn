@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        title "Old tickets searchable?"
+        metadata
+            x_orgchange
+                kind "concern"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_orgchange
+                kind "concern"
+                raised_by "Team leads"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "A concern with no raised_by is a warning while drafting and an error in a review (the cell says not written); a concern with no text is left out and listed"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+        projection
+            options
+        background
+            color "#ffffff"

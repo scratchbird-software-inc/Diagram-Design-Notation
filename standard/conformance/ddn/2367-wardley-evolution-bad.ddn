@@ -1,0 +1,105 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Over"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 1.5
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Negative"
+        metadata
+            x_wardley
+                kind "component"
+                evolution "-0.2"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Four decimals"
+        metadata
+            x_wardley
+                kind "component"
+                evolution "0.1234"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Text"
+        metadata
+            x_wardley
+                kind "component"
+                evolution "half"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Exponent"
+        metadata
+            x_wardley
+                kind "component"
+                evolution "1e-1"
+
+element "conf::f" as "object"
+    with
+        id "conf::f"
+        title "Fine"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.4
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::f"
+        metadata
+            x_wardley
+                kind "dependency"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "An evolution that is not a number from 0 to 1 with at most three decimals is an error (1.5, -0.2, 0.1234, half and 1e-1): the element has no place and the table says not read with the text as written"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::f"
+                item
+                    id "conf::d1"
+        projection
+            options
+        background
+            color "#ffffff"

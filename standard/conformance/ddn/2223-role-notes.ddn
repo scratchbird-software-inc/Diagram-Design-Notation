@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Lead"
+        metadata
+            x_role
+                kind "role"
+                note "Acting until June"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Deputy"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "First"
+        metadata
+            x_role
+                kind "responsibility"
+                note "Reviewed each spring"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+                note "Shared with the deputy"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+                note "By delegation"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "Notes of a role, of a responsibility and of an assignment are listed under the tables in that order (roles, responsibilities, then assignments in the order of the roles and responsibilities)"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

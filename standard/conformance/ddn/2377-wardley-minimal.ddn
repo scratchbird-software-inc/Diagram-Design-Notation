@@ -1,0 +1,23 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "A cup of tea"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "The smallest map: one need gives the caption 1 need, 0 components, 0 dependencies, 0 movements and a box in the strip"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,72 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Lonely need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.8
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Served"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.3
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Lonely component"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.7
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "An element no dependency joins is a warning: it is still drawn, a need stands in the strip and a component at its worked-out height of level 1"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::d1"
+        projection
+            options
+        background
+            color "#ffffff"

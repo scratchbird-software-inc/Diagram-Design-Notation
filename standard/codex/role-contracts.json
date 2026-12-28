@@ -88,7 +88,12 @@
       "x_production": "meta_x_production_object",
       "x_returns": "meta_x_returns_product",
       "x_stock": "meta_x_stock_element",
-      "x_scenario": "meta_x_scenario_object"
+      "x_scenario": "meta_x_scenario_object",
+      "x_role": "meta_x_role_responsibility",
+      "x_capability": "meta_x_capability_object",
+      "x_orgchange": "meta_x_orgchange_element",
+      "x_stakeholder": "meta_x_stakeholder_person",
+      "x_wardley": "meta_x_wardley_item"
     },
     "data_properties": "data_properties_kind_object",
     "catalogue": [
@@ -468,7 +473,12 @@
       "production.flow@1",
       "circular.returns@1",
       "stock.flow@1",
-      "scenario.calc@1"
+      "scenario.calc@1",
+      "role.resp@1",
+      "capability.plan@1",
+      "org.change@1",
+      "stakeholder.map@1",
+      "wardley.map@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -36541,7 +36551,9 @@
       "x_procurement": "meta_x_procurement_handoff",
       "x_production": "meta_x_production_step",
       "x_returns": "meta_x_returns_reason",
-      "x_scenario": "meta_x_scenario_scenario"
+      "x_scenario": "meta_x_scenario_scenario",
+      "x_role": "meta_x_role_role",
+      "x_capability": "meta_x_capability_capability"
     },
     "data_properties": "data_properties_kind_container",
     "catalogue": [
@@ -36877,7 +36889,9 @@
       "procurement.flow@1",
       "production.flow@1",
       "circular.returns@1",
-      "scenario.calc@1"
+      "scenario.calc@1",
+      "role.resp@1",
+      "capability.plan@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -48273,7 +48287,12 @@
       "production.flow@1",
       "circular.returns@1",
       "stock.flow@1",
-      "scenario.calc@1"
+      "scenario.calc@1",
+      "role.resp@1",
+      "capability.plan@1",
+      "org.change@1",
+      "stakeholder.map@1",
+      "wardley.map@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -123624,7 +123643,11 @@
       "x_spag": "meta_x_spag_step",
       "x_tm": "meta_x_tm_flow",
       "x_causal": "meta_x_causal_link",
-      "x_stock": "meta_x_stock_flow"
+      "x_stock": "meta_x_stock_flow",
+      "x_role": "meta_x_role_assignment",
+      "x_orgchange": "meta_x_orgchange_link",
+      "x_stakeholder": "meta_x_stakeholder_relation",
+      "x_wardley": "meta_x_wardley_link"
     },
     "data_properties": "data_properties_relation_assoc",
     "catalogue": [
@@ -123896,7 +123919,11 @@
       "spag.diagram@1",
       "tm.model@1",
       "causal.loop@1",
-      "stock.flow@1"
+      "stock.flow@1",
+      "role.resp@1",
+      "org.change@1",
+      "stakeholder.map@1",
+      "wardley.map@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },

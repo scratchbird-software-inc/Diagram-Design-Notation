@@ -1,0 +1,166 @@
+version ddn-next-1
+
+element "conf::n0" as "object"
+    with
+        id "conf::n0"
+        title "Need 1"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.02
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need 2"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.09
+
+element "conf::n2" as "object"
+    with
+        id "conf::n2"
+        title "Need 3"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.16
+
+element "conf::n3" as "object"
+    with
+        id "conf::n3"
+        title "Need 4"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.23
+
+element "conf::n4" as "object"
+    with
+        id "conf::n4"
+        title "Need 5"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.3
+
+element "conf::n5" as "object"
+    with
+        id "conf::n5"
+        title "Need 6"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.37
+
+element "conf::n6" as "object"
+    with
+        id "conf::n6"
+        title "Need 7"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.44
+
+element "conf::n7" as "object"
+    with
+        id "conf::n7"
+        title "Need 8"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.51
+
+element "conf::n8" as "object"
+    with
+        id "conf::n8"
+        title "Need 9"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.58
+
+element "conf::n9" as "object"
+    with
+        id "conf::n9"
+        title "Need 10"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.65
+
+element "conf::n10" as "object"
+    with
+        id "conf::n10"
+        title "Need 11"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.72
+
+element "conf::n11" as "object"
+    with
+        id "conf::n11"
+        title "Need 12"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.79
+
+element "conf::n12" as "object"
+    with
+        id "conf::n12"
+        title "Need 13"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.86
+
+element "conf::n13" as "object"
+    with
+        id "conf::n13"
+        title "Need 14"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.93
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "More than 12 needs is a warning: the first 12 are drawn and the 13th and 14th are written under the picture"
+        selection
+            include
+                item
+                    id "conf::n0"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+                item
+                    id "conf::n3"
+                item
+                    id "conf::n4"
+                item
+                    id "conf::n5"
+                item
+                    id "conf::n6"
+                item
+                    id "conf::n7"
+                item
+                    id "conf::n8"
+                item
+                    id "conf::n9"
+                item
+                    id "conf::n10"
+                item
+                    id "conf::n11"
+                item
+                    id "conf::n12"
+                item
+                    id "conf::n13"
+        projection
+            options
+        background
+            color "#ffffff"

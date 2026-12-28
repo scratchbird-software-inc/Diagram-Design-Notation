@@ -1,0 +1,166 @@
+version ddn-next-1
+
+element "conf::n1" as "object"
+    with
+        id "conf::n1"
+        title "Need"
+        metadata
+            x_wardley
+                kind "need"
+                evolution 0.5
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "First"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.2
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Second"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.6
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Third"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.3
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Fourth"
+        metadata
+            x_wardley
+                kind "component"
+                evolution 0.7
+
+relation "conf::d1" as "assoc"
+    with
+        id "conf::d1"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::d2" as "assoc"
+    with
+        id "conf::d2"
+        endpoints
+            item
+                definition
+                    id "conf::n1"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "dependency"
+
+relation "conf::m1" as "assoc"
+    with
+        id "conf::m1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "movement"
+                target 0.8
+
+relation "conf::m2" as "assoc"
+    with
+        id "conf::m2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_wardley
+                kind "movement"
+
+relation "conf::m3" as "assoc"
+    with
+        id "conf::m3"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_wardley
+                kind "movement"
+                target "soon"
+
+relation "conf::m4" as "assoc"
+    with
+        id "conf::m4"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_wardley
+                kind "movement"
+                target 1.5
+
+view "view" as "wardley.map@1"
+    with
+        id "view"
+        title "Movements that are not read are errors, each written under the picture: one between two components, one with no target (a warning in a draft and an error in a review), one with a target that is not a number (soon) and one with a target of 1.5"
+        selection
+            include
+                item
+                    id "conf::n1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::m4"
+        projection
+            options
+        background
+            color "#ffffff"

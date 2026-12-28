@@ -1613,3 +1613,20 @@ Hindi and Punjabi were added on 2026-12-23 as full interface and website languag
 
 **Scenario calculations (added with `scenario.calc@1`)**
 - New strings in all 16 other languages: `gallery.scenario.calc@1.name` and `.summary` (English name "Scenario calculations"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+**Capability development plan (added with `capability.plan@1`)**
+- New strings in all 16 other languages: `gallery.capability.plan@1.name` and `.summary` (English name "Capability development plan"). These are **machine drafts** (not reviewed by a native speaker). The words drawn inside the diagram (`Current`, `Target`, `Evidence`, `Actions`, `Source`, `Owner`, `Due`, `Status`, the status words `planned`, `in-progress`, `done`, `dropped`, `Gap`, `None written`, `Not drawn`, `Notes` and the sentence beginning `Author's assessment`) are fixed English words, as in the other diagram types.
+
+**Organisation change analysis (added with `org.change@1`)**
+- New strings in all 16 other languages: `gallery.org.change@1.name` and `.summary` (English name "Organisation change analysis"). These are **machine drafts** (not reviewed by a native speaker). The words drawn inside the diagram (the status words `planned`, `in-progress`, `done`, `dropped`, the table headings and the sentences about the author's values and about concerns with no linked intervention) are fixed English words, as in the other diagram types.
+
+**Role and responsibility design (added with `role.resp@1`)**
+- New strings in all 16 other languages: `gallery.role.resp@1.name` and `.summary` (English name "Role and responsibility design"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+
+**Stakeholder map (added with `stakeholder.map@1`)**
+- New strings in all 16 other languages: `gallery.stakeholder.map@1.name` and `.summary` (English name "Stakeholder map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+
+**Wardley map (added with `wardley.map@1`)**
+- New strings in all 16 other languages: `gallery.wardley.map@1.name` and `.summary` (English name "Wardley map"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.

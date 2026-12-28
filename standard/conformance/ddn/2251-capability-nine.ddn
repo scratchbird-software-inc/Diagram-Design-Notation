@@ -1,0 +1,41 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Welding"
+        metadata
+            x_capability
+                kind "capability"
+                current "Level two"
+                target "Level eight"
+        members
+            item
+                id "conf::c1c0"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        title "Pass the pressure vessel test"
+        metadata
+            x_capability
+                kind "action"
+                owner "Omar"
+                due "Next year"
+                status "planned"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "A scale of nine levels (the most allowed): the cells are narrow, each level name wraps in its cell and the shading runs from level 2 to level 8; the gap is 8 - 2 = 6"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+        projection
+            options
+                levels "Level one; Level two; Level three; Level four; Level five; Level six; Level seven; Level eight; Level nine"
+        background
+            color "#ffffff"

@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Support agents"
+        metadata
+            x_orgchange
+                kind "group"
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Unfinished"
+        metadata
+            x_orgchange
+                owner "Mira"
+                note "Come back to this"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "An element with no kind is a warning while drafting and an error in a review: it is not drawn and is listed with everything written on it"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

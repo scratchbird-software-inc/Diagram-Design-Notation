@@ -1,0 +1,383 @@
+version ddn-next-1
+
+element "conf::r1" as "container"
+    with
+        id "conf::r1"
+        title "Role 1"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r2" as "container"
+    with
+        id "conf::r2"
+        title "Role 2"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r3" as "container"
+    with
+        id "conf::r3"
+        title "Role 3"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r4" as "container"
+    with
+        id "conf::r4"
+        title "Role 4"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r5" as "container"
+    with
+        id "conf::r5"
+        title "Role 5"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r6" as "container"
+    with
+        id "conf::r6"
+        title "Role 6"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r7" as "container"
+    with
+        id "conf::r7"
+        title "Role 7"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r8" as "container"
+    with
+        id "conf::r8"
+        title "Role 8"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r9" as "container"
+    with
+        id "conf::r9"
+        title "Role 9"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r10" as "container"
+    with
+        id "conf::r10"
+        title "Role 10"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r11" as "container"
+    with
+        id "conf::r11"
+        title "Role 11"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r12" as "container"
+    with
+        id "conf::r12"
+        title "Role 12"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::r13" as "container"
+    with
+        id "conf::r13"
+        title "Role 13"
+        metadata
+            x_role
+                kind "role"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "First"
+        metadata
+            x_role
+                kind "responsibility"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "Second"
+        metadata
+            x_role
+                kind "responsibility"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::r1"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::r2"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::r3"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::r4"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::r5"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::r6"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::r7"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::r8"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l9" as "assoc"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::r9"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+relation "conf::l10" as "assoc"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::r10"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l11" as "assoc"
+    with
+        id "conf::l11"
+        endpoints
+            item
+                definition
+                    id "conf::r11"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l12" as "assoc"
+    with
+        id "conf::l12"
+        endpoints
+            item
+                definition
+                    id "conf::r12"
+            item
+                definition
+                    id "conf::p2"
+        metadata
+            x_role
+                kind "assign"
+                raci "R"
+
+relation "conf::l13" as "assoc"
+    with
+        id "conf::l13"
+        endpoints
+            item
+                definition
+                    id "conf::r13"
+            item
+                definition
+                    id "conf::p1"
+        metadata
+            x_role
+                kind "assign"
+                raci "A"
+
+view "view" as "role.resp@1"
+    with
+        id "view"
+        title "More than twelve roles is an error: the first twelve are drawn and the thirteenth is written under the tables, with the assignment that names it"
+        selection
+            include
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+                item
+                    id "conf::r12"
+                item
+                    id "conf::r13"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+                item
+                    id "conf::l11"
+                item
+                    id "conf::l12"
+                item
+                    id "conf::l13"
+        projection
+            options
+        background
+            color "#ffffff"

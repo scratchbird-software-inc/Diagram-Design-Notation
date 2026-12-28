@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Writing"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Strong"
+        members
+            item
+                id "conf::c1c0"
+            item
+                id "conf::c1c1"
+            item
+                id "conf::c1c2"
+            item
+                id "conf::c1c3"
+
+element "conf::c1c0" as "object"
+    with
+        id "conf::c1c0"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "May"
+                status "planned"
+
+element "conf::c1c1" as "object"
+    with
+        id "conf::c1c1"
+        title "No owner"
+        metadata
+            x_capability
+                kind "action"
+                due "May"
+                status "planned"
+
+element "conf::c1c2" as "object"
+    with
+        id "conf::c1c2"
+        title "No due"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                status "planned"
+
+element "conf::c1c3" as "object"
+    with
+        id "conf::c1c3"
+        title "No status"
+        metadata
+            x_capability
+                kind "action"
+                owner "Ana"
+                due "May"
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "An action with no text, owner, due or status is a warning while drafting and an error in a review: the card says not written and an action with no status is not counted"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c1c0"
+                item
+                    id "conf::c1c1"
+                item
+                    id "conf::c1c2"
+                item
+                    id "conf::c1c3"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

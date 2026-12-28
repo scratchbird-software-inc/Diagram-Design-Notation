@@ -16061,6 +16061,295 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "wardley.map@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/wardley.map@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/wardley.map@1",
+      "schema_definition": "profile_wardley.map@1",
+      "catalogue": [
+        "C021"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "There are no view options. A user need is an element with the role object and x_wardley.kind need; a component is an element with the role object and x_wardley.kind component (an object with no kind is not read). Both have x_wardley.evolution, the author's number from 0 to 1 with at most three decimals, and an optional x_wardley.note listed under the map. A component may have x_wardley.visibility, a number from 0 to 1 with at most three decimals; a need always stands at the top and takes no visibility. A dependency is a connect with the relation role assoc and x_wardley.kind dependency, from the thing that needs to the thing needed: from a need or a component to a component. A movement is a connect with the relation role assoc and x_wardley.kind movement from a component to the same component, with x_wardley.target, the evolution it moves to (a number from 0 to 1 with at most three decimals); an assoc cannot end on a number, so the movement is written on the component itself. Elements with the role note stand to the right. Objects are not written inside one another.",
+        "The positions. Across, a need or a component stands at its evolution: x = floor((evolution x 840 + 500) / 1000) from the left edge of the plot, by whole thousandths. Up and down, a component stands at its written visibility; with none written, its height is worked out from the dependencies: a need is level 0, a component is one level under the deepest thing that needs it (level 1 when nothing needs it), L is the deepest level, and the height of level k is 1 - k / (L + 1) in thousandths, a half rounded up. A dependency that closes a loop with the dependencies written before it is an error and is not used for the heights. The bands are drawn at quarters (Genesis, Custom, Product and Commodity) and the position is the author's: no stage is worked out and no band is named in the table. The caption reads n needs, c components, d dependencies, m movements.",
+        "DDN-WARDLEY-KIND: an object kind that is not need or component and a link kind that is not dependency or movement are errors; no kind is a warning while drafting and an error in a review (the element is not read). DDN-WARDLEY-OUTSIDE (error): an object written inside an object. DDN-WARDLEY-TITLE: no title is a warning while drafting and an error in a review; two elements with the same title ignoring capital letters are a warning. DDN-WARDLEY-VALUE: an evolution, visibility or target that is not a number from 0 to 1 with at most three decimals is an error; no evolution and no target are warnings while drafting and errors in a review (the element or movement is not drawn); a visibility on a need and a target on a dependency are warnings (not used). DDN-WARDLEY-LINK (error): a dependency whose end is not a need or a component, that ends at a need or that joins a component to itself, and a movement that is not from a component to itself; the same dependency written twice is a warning. DDN-WARDLEY-CYCLE (error): a dependency that closes a loop. DDN-WARDLEY-MOVEMENT (warning): a second movement of one component, and a target equal to the evolution the component already has. DDN-WARDLEY-ALONE (warning): an element no dependency joins. DDN-WARDLEY-SAME-PLACE (warning): two components with the same evolution and the same height, or two needs with the same evolution. DDN-WARDLEY-LIMIT (warning): more than 12 needs or 60 components (the others are not read). DDN-WARDLEY-EMPTY (warning): no need and no component. There is no diagnostic about a position, a stage, a gap or a recommendation."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Wardley map (initial pack): a map of user needs and the components that serve them, placed where the author put them. The user needs stand as boxes in a strip at the top of the plot; each component is a small circle with its title. Across, the position is always the evolution number the author wrote (0 to 1); up and down, it is the visibility number the author wrote or, when none is written, a height worked out from the depth of the dependencies (needs at the top, a component at level k of L levels at 1 - k / (L + 1), the rule printed in the picture). A dependency is a line from the thing that needs to the thing needed; a movement is a dashed arrow from a component to the evolution the author wrote. Four bands are drawn at quarters of the evolution axis and named Genesis, Custom, Product and Commodity; the bands are drawn at quarters and the position is the author's, so no band is worked out from a position. A table lists every need and component with its evolution, height and movement. It records what the author wrote: it never recommends anything and never says that a position proves maturity.",
+      "exclusions": [
+        "automatic strategic recommendations",
+        "any inference that a position proves maturity, any stage worked out from a position and any gap or climate analysis",
+        "doctrine, climatic patterns, inertia, pipelines or evolution of the user need",
+        "a built-in list of components or any scoring of a position"
+      ],
+      "editor_requirements": [
+        "Create one object for each user need (kind need, with an evolution) and one for each component (kind component, with an evolution and, when known, a visibility); connect the thing that needs to the thing needed as a dependency; to show a movement connect a component to itself as a movement with the evolution it moves to."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "wardley"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/wardley-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "stakeholder.map@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/stakeholder.map@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/stakeholder.map@1",
+      "schema_definition": "profile_stakeholder.map@1",
+      "catalogue": [
+        "C122"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "The view options are x_axis and y_axis (text, optional: the names of the horizontal and the vertical dimension, drawn as written; the defaults are interest and influence) and scale_min and scale_max (whole numbers of at most 4 digits, optional: the lowest and the highest value of the scale of BOTH dimensions; the defaults are 1 and 5; scale_min must be less than scale_max and the two may be at most 10 apart). A scale that is not read is an error and the scale 1 to 5 is used. A stakeholder is an element with the role object (x_stakeholder.kind stakeholder, optional): its title is the stakeholder; x_stakeholder.role (text) and x_stakeholder.concerns (text) are optional; x_stakeholder.x and x_stakeholder.y are the author's two numbers on the horizontal and the vertical dimension, a number or a text such as 2.5 with at most 6 digits before the point and at most 2 after it, from scale_min to scale_max; x_stakeholder.note is text. A relationship is a connect with the relation role assoc between two different stakeholders (x_stakeholder.kind relation, optional) with x_stakeholder.type (text), x_stakeholder.direction (one of the fixed words directed and undirected, optional; undirected when absent; directed runs from the first end to the second) and x_stakeholder.note (text). assoc is used because it is a plain line that claims nothing: the line, the arrowhead and the badge are drawn by this profile. Elements with the role note stand to the right.",
+        "The derived values are only these. n, the number of stakeholders (those whose kind is stakeholder or not written); r, the number of relationships whose two ends are two different stakeholders, numbered R1, R2 and so on in the order written; for each stakeholder the number of those relationships it is an end of; and the place of each stakeholder on the grid, a linear mapping of its two numbers to the plot with 16 left free at every edge (a value at scale_min is at the left or the bottom, a value at scale_max at the right or the top). Stakeholders with the same two values share one place and their discs stand side by side. The caption reads n stakeholders, r relationships. The four corners of the grid are labelled only low or high on each dimension, for example high interest, high influence; the middle of the scale is marked by dashed lines and no quadrant has a name, a count or a judgement. Nothing is inferred from a number, a role or a concern, and no stakeholder is called key, supportive or resistant.",
+        "DDN-STAKEHOLDER-KIND (error): a stakeholder kind other than stakeholder, a relationship kind other than relation (not counted). DDN-STAKEHOLDER-NAME: a stakeholder with no title is a warning while drafting and an error in a review. DDN-STAKEHOLDER-VALUE: a missing x or y is a warning while drafting and an error in a review; a value that is not a number, has more than 2 decimals or is outside the scale is an error (the stakeholder is in the tables and has no disc on the grid). DDN-STAKEHOLDER-SCALE (error): scale_min or scale_max that is not a whole number of at most 4 digits, scale_min not less than scale_max, or more than 10 steps. DDN-STAKEHOLDER-AXIS (warning): x_axis and y_axis with the same name. DDN-STAKEHOLDER-DUPLICATE (warning): two stakeholders with the same title ignoring capital letters, the same relationship written twice (same ends, direction and type). DDN-STAKEHOLDER-RELATION (error): a relationship with an end that is not a stakeholder, or with both ends the same stakeholder (not drawn). DDN-STAKEHOLDER-TYPE: a relationship with no type is a warning while drafting and an error in a review. DDN-STAKEHOLDER-DIRECTION (error): a direction that is neither directed nor undirected (drawn as undirected). DDN-STAKEHOLDER-LIMIT (warning): more than three relationships between one pair of stakeholders (the others are in the table, not drawn as lines). DDN-STAKEHOLDER-OUTSIDE (error): a stakeholder written inside a stakeholder. DDN-STAKEHOLDER-EMPTY (warning): no stakeholder. There is no diagnostic about where a stakeholder stands, about the number of relationships or about a concern. Not in version 1: inferred attitudes, scores or priorities, named quadrants or strategies, several assessments or dates for one stakeholder, weights of relationships, a different scale for each dimension, and links to other records."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Stakeholder relationship mapping (initial pack): stakeholders, the relationships between them and two numbers the author wrote for each stakeholder on two dimensions the view names (by default interest and influence, on a scale of 1 to 5). A grid is a square plot of the two dimensions with a numbered disc for each stakeholder at the place of its two numbers, under the words Author's assessment; not a measurement; its four corners say only high or low on each dimension (for example high interest, high influence) and judge nothing. The relationships are drawn on a second panel: the stakeholders as numbered discs on a circle in the order written and a line for each relationship (an arrowhead when it is directed, a badge R1, R2 and so on), at most three lines for one pair. A table gives each stakeholder's role, its two values and the number of relationships it has, a table gives each relationship's ends, type and direction, and the concerns, notes and anything not drawn are listed. It records what the author wrote: it infers no attitude, classifies no stakeholder, treats no number as a fact and names no strategy.",
+      "exclusions": [
+        "inferring attitudes, support or resistance",
+        "treating an interest or influence number as objective fact",
+        "named quadrants or recommended strategies such as manage closely",
+        "scores, rankings or priorities",
+        "sentiment analysis of concerns",
+        "a different scale for each dimension"
+      ],
+      "editor_requirements": [
+        "Write the two dimensions and the scale in the view if they are not interest and influence on 1 to 5; create one object for each stakeholder with its role, concerns and the two numbers (x and y), and connect two stakeholders for each relationship with its type and, when it has a direction, the word directed."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "stakeholder"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/stakeholder-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "org.change@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/org.change@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/org.change@1",
+      "schema_definition": "profile_org.change@1",
+      "catalogue": [
+        "C121"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "The view has no options of its own; the change is the title of the view. Every element is an element with the role object and x_orgchange.kind group, impact, concern, intervention or outcome; the kind is required and the title of the element is its text. An impact has x_orgchange.group, the title of a group (matched ignoring capital letters and extra spaces). A concern has x_orgchange.raised_by (text). An intervention has x_orgchange.owner and x_orgchange.due (text, drawn as written and never read as a date) and x_orgchange.status, one of the fixed words planned, in-progress, done and dropped. An outcome has x_orgchange.measure and x_orgchange.unit (text) and x_orgchange.before and x_orgchange.after (numbers: an optional minus sign, digits and an optional decimal part). A link is an assoc connector from an intervention to a concern with x_orgchange.kind addresses (optional); there is one link for each pair. An optional x_orgchange.note on any element or link is listed in the notes. Items are drawn in the order written. Elements with the role note stand to the right.",
+        "The derived values are only these. For an outcome whose before and after are both numbers, the difference after minus before, rounded to two decimals (a half rounded up), written without trailing zeros and with a plus sign when it is above zero; it is a plain difference and never a verdict. The number of interventions with each status word and their total (an intervention whose status is missing or not one of the four words is drawn and not counted). The number of impacts of each group and the total, the number of interventions linked to each concern, and the number of concerns each intervention is linked to. The concerns that no intervention is linked to, stated as a fact (a dropped intervention counts as linked). The caption reads g groups, i impacts, c concerns, v interventions, o outcomes. Nothing is scored, ranked, forecast or judged, and no method is prescribed.",
+        "DDN-ORGCHANGE-CHANGE: a view with no title is a warning while drafting and an error in a review. DDN-ORGCHANGE-KIND: a kind that is not one of the five words is an error; an element with no kind is a warning while drafting and an error in a review (it is not drawn and is listed); a field that the kind does not use is a warning and is listed. DDN-ORGCHANGE-GROUP: two groups with the same title ignoring capital letters are a warning (the second is left out); a group with no title is a warning while drafting and an error in a review. DDN-ORGCHANGE-IMPACT: a group that is not the title of a group is an error; an impact with no text or no group is a warning while drafting and an error in a review (left out and listed). DDN-ORGCHANGE-CONCERN: a concern with no text or no raised_by is a warning while drafting and an error in a review. DDN-ORGCHANGE-INTERVENTION: a status that is not one of the four words is an error; an intervention with no text, owner, due or status is a warning while drafting and an error in a review. DDN-ORGCHANGE-OUTCOME: a before or an after that is not a number is an error; an outcome with no title, measure, unit, before or after is a warning while drafting and an error in a review. DDN-ORGCHANGE-LINK: a link kind other than addresses, a link that does not go from an intervention to a concern and a second link for the same pair are errors (the link is left out and listed). DDN-ORGCHANGE-OUTSIDE (error): an element inside an element. DDN-ORGCHANGE-EMPTY (warning): nothing written. There is no diagnostic about how good, full, late or successful a change is, or about a concern with no intervention. Not in version 1: any score or success, a methodology, suggestions, links from an impact or to an outcome, dates read as dates, targets or thresholds, weights, a stakeholder map."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Organisation change analysis (initial pack): one change (the title of the view) with the groups it affects and the impacts on each, the stakeholder concerns with who raised them, the interventions (owner, due text, a status of planned, in-progress, done or dropped) and the concerns each one addresses, and an outcome review (a measure, a unit and the numbers before and after). Five tables of fixed widths show the groups with their impacts, the concerns with the interventions linked to them, the interventions with a status chip, the outcomes with the difference after minus before, and the counts of interventions by status; one line states the concerns that no intervention is linked to as a fact. Every value is the author's: nothing is scored, no success is decided and no method is prescribed.",
+      "exclusions": [
+        "automatic change-management success",
+        "an enforced one-size methodology",
+        "scores of readiness, risk or sentiment",
+        "a link from an intervention to an outcome or a claim that one caused the other",
+        "dates read as dates and unit conversion",
+        "targets, thresholds, weights and trends"
+      ],
+      "editor_requirements": [
+        "Write the title of the view as the change; create one object for each group (kind group), impact (kind impact, with group), concern (kind concern, with raised_by), intervention (kind intervention, with owner, due and status) and outcome (kind outcome, with measure, unit, before and after); connect each intervention to the concerns it addresses with an assoc connector (kind addresses)."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "orgchange"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/orgchange-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "capability.plan@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/capability.plan@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/capability.plan@1",
+      "schema_definition": "profile_capability.plan@1",
+      "catalogue": [
+        "C120"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view option levels (text, required to draw the scale) names the levels, 2 to 9 names written from the lowest and separated by ;, for example Basic; Working; Strong; Expert; there is no default scale. A capability is an element with the role container (x_capability.kind capability, optional); its title is the capability name, x_capability.current and x_capability.target are names of the scale (compared ignoring capital letters and extra spaces) and an optional x_capability.note is its description. Capabilities stand in the order written. Evidence is an element with the role object written inside a capability with x_capability.kind evidence: its title is the text and x_capability.source says where it comes from. An action is an element with the role object written inside a capability with x_capability.kind action: its title is the text, x_capability.owner is the owner, x_capability.due is a text that is drawn as written (it is not read as a date) and x_capability.status is one of the fixed words planned, in-progress, done and dropped. Evidence and actions take an optional x_capability.note. Elements with the role note stand to the right.",
+        "The derived values are only these. The gap of a capability is the position of its target in the scale minus the position of its current level (positions counted from 1); it may be zero or negative and is drawn as a plain signed number in one colour, never as good or bad, and it is not computed when the scale is not read or either level is missing or is not a name of the scale. For each capability the number of its actions with each status word and their total; for all capabilities the sums of those and the evidence count. An action whose status is missing or not one of the four words is drawn but not counted. The caption reads c capabilities, e evidence items, a actions. Nothing is scored, ranked, certified, forecast or judged: every level and gap is the author's assessment and the picture says so.",
+        "DDN-CAPABILITY-LEVELS: a missing levels option is a warning while drafting and an error in a review; an empty name, fewer than 2 or more than 9 names and a name written twice (ignoring capital letters) are errors, and the scale is then not used (it is written under the picture and the levels are drawn as written, with no gap). DDN-CAPABILITY-CAPABILITY: a kind other than capability, and a current or target that is not a name of the scale (only when the scale is read), are errors; a capability with no title, current or target is a warning while drafting and an error in a review; two capabilities with the same title ignoring capital letters are a warning. DDN-CAPABILITY-KIND: an element inside a capability with a kind that is not evidence or action is an error; an element with no kind is a warning while drafting and an error in a review. DDN-CAPABILITY-EVIDENCE: evidence with no text or no source is a warning while drafting and an error in a review. DDN-CAPABILITY-ACTION: a status that is not one of the four words is an error; an action with no text, owner, due or status is a warning while drafting and an error in a review. DDN-CAPABILITY-OUTSIDE (error): a capability inside a capability, an object inside an object, and evidence, an action or any object outside every capability. DDN-CAPABILITY-EMPTY (warning): no capability, and a capability with no evidence and no action. Nothing here scores, ranks, certifies or judges a person or a plan."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Capability development plan (initial pack): the view option levels names a scale of 2 to 9 levels (for example Basic; Working; Strong; Expert). Each capability is a panel, in the order written, with its description, a strip of the levels on which the current level and the target are marked and the cells between them are shaded, and a line that writes the current level, the target and the gap (the position of the target in the scale minus the position of the current level, which may be zero or negative and is never judged). Under it stand the evidence (a text and a source) and the development actions (a text, an owner, a due text and a status of planned, in-progress, done or dropped, drawn as cards that also write the status). A table gives the gap, the evidence count and the counts of actions by status for each capability and for all of them. The picture says that every level and gap is the author's assessment. Nothing is scored, ranked, certified or compared with a standard, and there is no built-in capability name.",
+      "exclusions": [
+        "automatic employee scoring",
+        "competency certification",
+        "a universal skills taxonomy (there are no built-in capability names)",
+        "any ranking or total of people or capabilities",
+        "dates read from the due text",
+        "any claim that a gap is good or bad",
+        "links between capabilities"
+      ],
+      "editor_requirements": [
+        "Write levels in the view (for example Basic; Working; Strong; Expert); create one container for each capability, in the order to draw them, with its current and target level and an optional note; inside it one object for each piece of evidence (kind evidence, the text as the title and a source) and for each development action (kind action, the text as the title, an owner, a due text and a status)."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "capability"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/capability-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "role.resp@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/role.resp@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/role.resp@1",
+      "schema_definition": "profile_role.resp@1",
+      "catalogue": [
+        "C119"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "There are no view options. A role is an element with the role container (x_role.kind role, optional): its title is the role as the author words it, x_role.purpose is its purpose text (optional, drawn under the title) and x_role.note is listed in the notes. Nothing is written inside a role. A responsibility is an element with the role object (x_role.kind responsibility, optional): its title is the responsibility; x_role.decision is one of the fixed words decides, approves, recommends and informed (optional); x_role.process and x_role.asset are texts that link the responsibility to a process and to an asset (optional, drawn as written, never looked up); x_role.note is text. An assignment is a connector with the relation role assoc (x_role.kind assign, optional) from a role to a responsibility; x_role.raci is one of the letters R, A, C and I, written in either case and not repeated; x_role.note is text. Names and words are matched ignoring capital letters and extra spaces. Elements with the role note stand to the right.",
+        "The derived values are only these. r, the number of roles drawn (at most 12); p, the number of responsibilities drawn (at most 40); n, the number of different assignments (a role, a responsibility and a letter) that count; for each role and each letter the number of responsibilities on which the role holds the letter, and the number of responsibilities on which it holds any letter; and, for each responsibility, three plain checks: no A when no role holds A, n A when n roles (n above 1) hold A, and no R when no role holds R, written in the Checks column and as warnings. A role that holds both R and A on one responsibility (two assignments) counts once for each letter. Each assignment keeps its own letter and its own note; no score, ranking or sum across letters is drawn. The caption reads r roles, p responsibilities, n assignments.",
+        "DDN-ROLE-KIND (error): a role with a kind other than role, a responsibility with a kind other than responsibility (not counted), an assignment with a kind other than assign (not counted). DDN-ROLE-ROLE and DDN-ROLE-RESPONSIBILITY: a role or a responsibility with no title is a warning while drafting and an error in a review. DDN-ROLE-DECISION (error): a decision word that is not one of the four. DDN-ROLE-LINK: an assignment that does not go from a role to a responsibility, and a letter that is not R, A, C or I, are errors; an assignment with no letter is a warning while drafting and an error in a review (none of these is counted). DDN-ROLE-DUPLICATE (warning): two roles or two responsibilities with the same title ignoring capital letters, the same letter twice from one role to one responsibility (counted once). DDN-ROLE-RACI (warning): a responsibility with no A, with more than one A and with no R, in the words no A, n A and no R. DDN-ROLE-OUTSIDE (error): a role or a responsibility written inside a role, an element inside a responsibility. DDN-ROLE-EMPTY (warning): no role, no responsibility, a role with no assignment. DDN-ROLE-LIMIT (error): more than 12 roles or more than 40 responsibilities (the rest is not drawn and is listed). There is no diagnostic about who holds a letter, the number of roles, the decision word chosen or the people behind a role. Not in version 1: judging staff competence, equating different responsibility relations, people or headcount, reporting lines, levels or scales, dates, a score of any role, links that are looked up in another view, and any other letters (RASCI, RACI-VS) or words."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Role and responsibility design (initial pack): the roles stand as columns of cards in the order written, each column with a header (the role and its purpose) and one card for each responsibility the role holds (the letters the role holds on it, the responsibility, its decision word); under the columns a table of the responsibilities by role (the letters of each role in each cell, the decision word, and the plain checks no A, 2 A and no R), a table of how many responsibilities each role holds with R, A, C and I, and the lists of the links to processes and assets, the notes and what is not drawn. A role is a container, a responsibility an object and an assignment a connector (assoc) from a role to a responsibility that carries one RACI letter R, A, C or I; a role may hold more than one letter on a responsibility by more than one assignment. A responsibility has an optional decision word from the four fixed words decides, approves, recommends and informed and optional texts for a process and an asset it is linked to, drawn as written. At most 12 roles and 40 responsibilities are drawn (a larger record is an error and the rest is listed). Each assignment keeps its own letter and its own note: no two relations are treated as one. It records what the author wrote: it judges no person or competence, scores no role and designs no organisation.",
+      "exclusions": [
+        "judging staff competence or performance",
+        "equating different responsibility relations (each assignment keeps its own letter)",
+        "people, headcount, reporting lines and levels",
+        "dates and scales",
+        "lookups of the processes and assets that are named",
+        "a score or ranking of any role or responsibility"
+      ],
+      "editor_requirements": [
+        "Create one container for each role (with an optional purpose) and one object for each responsibility (with an optional decision word and the texts of its process and asset); connect each role to each responsibility it holds and set the letter R, A, C or I on the connector."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "role-resp"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/role-resp-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "scenario.calc@1",
       "method": "MT01",
       "workarea": "WA01",

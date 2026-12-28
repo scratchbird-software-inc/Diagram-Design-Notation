@@ -1,0 +1,798 @@
+version ddn-next-1
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Stakeholder 1"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 1
+                role "Role 1"
+                concerns "Concern 1"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Stakeholder 2"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 1
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Stakeholder 3"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 1
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Stakeholder 4"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 1
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Stakeholder 5"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 1
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Stakeholder 6"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 2
+                role "Role 6"
+                concerns "Concern 6"
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Stakeholder 7"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 2
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Stakeholder 8"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 2
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Stakeholder 9"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 2
+
+element "conf::s10" as "object"
+    with
+        id "conf::s10"
+        title "Stakeholder 10"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 2
+
+element "conf::s11" as "object"
+    with
+        id "conf::s11"
+        title "Stakeholder 11"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 3
+                role "Role 11"
+                concerns "Concern 11"
+
+element "conf::s12" as "object"
+    with
+        id "conf::s12"
+        title "Stakeholder 12"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 3
+
+element "conf::s13" as "object"
+    with
+        id "conf::s13"
+        title "Stakeholder 13"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 3
+
+element "conf::s14" as "object"
+    with
+        id "conf::s14"
+        title "Stakeholder 14"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 3
+
+element "conf::s15" as "object"
+    with
+        id "conf::s15"
+        title "Stakeholder 15"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 3
+
+element "conf::s16" as "object"
+    with
+        id "conf::s16"
+        title "Stakeholder 16"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 4
+                role "Role 16"
+                concerns "Concern 16"
+
+element "conf::s17" as "object"
+    with
+        id "conf::s17"
+        title "Stakeholder 17"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 4
+
+element "conf::s18" as "object"
+    with
+        id "conf::s18"
+        title "Stakeholder 18"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 4
+
+element "conf::s19" as "object"
+    with
+        id "conf::s19"
+        title "Stakeholder 19"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 4
+
+element "conf::s20" as "object"
+    with
+        id "conf::s20"
+        title "Stakeholder 20"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 4
+                y 4
+
+element "conf::s21" as "object"
+    with
+        id "conf::s21"
+        title "Stakeholder 21"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 1
+                y 5
+                role "Role 21"
+                concerns "Concern 21"
+
+element "conf::s22" as "object"
+    with
+        id "conf::s22"
+        title "Stakeholder 22"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 3
+                y 5
+
+element "conf::s23" as "object"
+    with
+        id "conf::s23"
+        title "Stakeholder 23"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 5
+                y 5
+
+element "conf::s24" as "object"
+    with
+        id "conf::s24"
+        title "Stakeholder 24"
+        metadata
+            x_stakeholder
+                kind "stakeholder"
+                x 2
+                y 5
+
+relation "conf::r1" as "assoc"
+    with
+        id "conf::r1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r2" as "assoc"
+    with
+        id "conf::r2"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r3" as "assoc"
+    with
+        id "conf::r3"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::s4"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r4" as "assoc"
+    with
+        id "conf::r4"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::s5"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r5" as "assoc"
+    with
+        id "conf::r5"
+        endpoints
+            item
+                definition
+                    id "conf::s5"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r6" as "assoc"
+    with
+        id "conf::r6"
+        endpoints
+            item
+                definition
+                    id "conf::s6"
+            item
+                definition
+                    id "conf::s7"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r7" as "assoc"
+    with
+        id "conf::r7"
+        endpoints
+            item
+                definition
+                    id "conf::s7"
+            item
+                definition
+                    id "conf::s8"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r8" as "assoc"
+    with
+        id "conf::r8"
+        endpoints
+            item
+                definition
+                    id "conf::s8"
+            item
+                definition
+                    id "conf::s9"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r9" as "assoc"
+    with
+        id "conf::r9"
+        endpoints
+            item
+                definition
+                    id "conf::s9"
+            item
+                definition
+                    id "conf::s10"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r10" as "assoc"
+    with
+        id "conf::r10"
+        endpoints
+            item
+                definition
+                    id "conf::s10"
+            item
+                definition
+                    id "conf::s11"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r11" as "assoc"
+    with
+        id "conf::r11"
+        endpoints
+            item
+                definition
+                    id "conf::s11"
+            item
+                definition
+                    id "conf::s12"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r12" as "assoc"
+    with
+        id "conf::r12"
+        endpoints
+            item
+                definition
+                    id "conf::s12"
+            item
+                definition
+                    id "conf::s13"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r13" as "assoc"
+    with
+        id "conf::r13"
+        endpoints
+            item
+                definition
+                    id "conf::s13"
+            item
+                definition
+                    id "conf::s14"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r14" as "assoc"
+    with
+        id "conf::r14"
+        endpoints
+            item
+                definition
+                    id "conf::s14"
+            item
+                definition
+                    id "conf::s15"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r15" as "assoc"
+    with
+        id "conf::r15"
+        endpoints
+            item
+                definition
+                    id "conf::s15"
+            item
+                definition
+                    id "conf::s16"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r16" as "assoc"
+    with
+        id "conf::r16"
+        endpoints
+            item
+                definition
+                    id "conf::s16"
+            item
+                definition
+                    id "conf::s17"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r17" as "assoc"
+    with
+        id "conf::r17"
+        endpoints
+            item
+                definition
+                    id "conf::s17"
+            item
+                definition
+                    id "conf::s18"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r18" as "assoc"
+    with
+        id "conf::r18"
+        endpoints
+            item
+                definition
+                    id "conf::s18"
+            item
+                definition
+                    id "conf::s19"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r19" as "assoc"
+    with
+        id "conf::r19"
+        endpoints
+            item
+                definition
+                    id "conf::s19"
+            item
+                definition
+                    id "conf::s20"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r20" as "assoc"
+    with
+        id "conf::r20"
+        endpoints
+            item
+                definition
+                    id "conf::s20"
+            item
+                definition
+                    id "conf::s21"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r21" as "assoc"
+    with
+        id "conf::r21"
+        endpoints
+            item
+                definition
+                    id "conf::s21"
+            item
+                definition
+                    id "conf::s22"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r22" as "assoc"
+    with
+        id "conf::r22"
+        endpoints
+            item
+                definition
+                    id "conf::s22"
+            item
+                definition
+                    id "conf::s23"
+        metadata
+            x_stakeholder
+                type "next to"
+                direction "directed"
+
+relation "conf::r23" as "assoc"
+    with
+        id "conf::r23"
+        endpoints
+            item
+                definition
+                    id "conf::s23"
+            item
+                definition
+                    id "conf::s24"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::r24" as "assoc"
+    with
+        id "conf::r24"
+        endpoints
+            item
+                definition
+                    id "conf::s24"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_stakeholder
+                type "next to"
+
+relation "conf::c0" as "assoc"
+    with
+        id "conf::c0"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s9"
+        metadata
+            x_stakeholder
+                type "knows"
+
+relation "conf::c1" as "assoc"
+    with
+        id "conf::c1"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::s15"
+        metadata
+            x_stakeholder
+                type "knows"
+
+relation "conf::c2" as "assoc"
+    with
+        id "conf::c2"
+        endpoints
+            item
+                definition
+                    id "conf::s7"
+            item
+                definition
+                    id "conf::s19"
+        metadata
+            x_stakeholder
+                type "knows"
+
+relation "conf::c3" as "assoc"
+    with
+        id "conf::c3"
+        endpoints
+            item
+                definition
+                    id "conf::s10"
+            item
+                definition
+                    id "conf::s22"
+        metadata
+            x_stakeholder
+                type "knows"
+
+relation "conf::c4" as "assoc"
+    with
+        id "conf::c4"
+        endpoints
+            item
+                definition
+                    id "conf::s13"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_stakeholder
+                type "knows"
+
+relation "conf::c5" as "assoc"
+    with
+        id "conf::c5"
+        endpoints
+            item
+                definition
+                    id "conf::s18"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_stakeholder
+                type "knows"
+
+view "view" as "stakeholder.map@1"
+    with
+        id "view"
+        title "The large case: 24 stakeholders (all at different places) and 30 relationships on a circle of radius 240: every disc is 22 wide, no two discs touch and every table row is as high as its text needs"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::s12"
+                item
+                    id "conf::s13"
+                item
+                    id "conf::s14"
+                item
+                    id "conf::s15"
+                item
+                    id "conf::s16"
+                item
+                    id "conf::s17"
+                item
+                    id "conf::s18"
+                item
+                    id "conf::s19"
+                item
+                    id "conf::s20"
+                item
+                    id "conf::s21"
+                item
+                    id "conf::s22"
+                item
+                    id "conf::s23"
+                item
+                    id "conf::s24"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+                item
+                    id "conf::r12"
+                item
+                    id "conf::r13"
+                item
+                    id "conf::r14"
+                item
+                    id "conf::r15"
+                item
+                    id "conf::r16"
+                item
+                    id "conf::r17"
+                item
+                    id "conf::r18"
+                item
+                    id "conf::r19"
+                item
+                    id "conf::r20"
+                item
+                    id "conf::r21"
+                item
+                    id "conf::r22"
+                item
+                    id "conf::r23"
+                item
+                    id "conf::r24"
+                item
+                    id "conf::c0"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::c4"
+                item
+                    id "conf::c5"
+        projection
+            options
+        background
+            color "#ffffff"

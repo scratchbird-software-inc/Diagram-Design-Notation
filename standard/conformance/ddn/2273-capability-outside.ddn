@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::c1" as "container"
+    with
+        id "conf::c1"
+        title "Writing"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Strong"
+        members
+            item
+                id "conf::c2"
+            item
+                id "conf::a"
+
+element "conf::c2" as "container"
+    with
+        id "conf::c2"
+        title "Inner"
+        metadata
+            x_capability
+                kind "capability"
+                current "Basic"
+                target "Working"
+        members
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "A piece of evidence"
+        metadata
+            x_capability
+                kind "evidence"
+                source "A source"
+        members
+            item
+                id "conf::b"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Inner object"
+        metadata
+            x_capability
+                kind "evidence"
+                source "A source"
+        members
+
+view "view" as "capability.plan@1"
+    with
+        id "view"
+        title "A capability inside a capability and an object inside an object are errors: the inner capability is drawn as a capability of its own after the outer one and the inner object is not read"
+        selection
+            include
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                levels "Basic; Working; Strong; Expert"
+        background
+            color "#ffffff"

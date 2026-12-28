@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::v1" as "object"
+    with
+        id "conf::v1"
+        title "No owner"
+        metadata
+            x_orgchange
+                kind "intervention"
+                due "May"
+                status "planned"
+
+element "conf::v2" as "object"
+    with
+        id "conf::v2"
+        title "No due"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Mira"
+                status "done"
+
+element "conf::v3" as "object"
+    with
+        id "conf::v3"
+        title "No status"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Jonas"
+                due "June"
+
+element "conf::v4" as "object"
+    with
+        id "conf::v4"
+        metadata
+            x_orgchange
+                kind "intervention"
+                owner "Priya"
+                due "July"
+                status "planned"
+
+view "view" as "org.change@1"
+    with
+        id "view"
+        title "An intervention with no owner, no due or no status is a warning while drafting and an error in a review: it is drawn with not written and is not counted without a status"
+        selection
+            include
+                item
+                    id "conf::v1"
+                item
+                    id "conf::v2"
+                item
+                    id "conf::v3"
+                item
+                    id "conf::v4"
+        projection
+            options
+        background
+            color "#ffffff"
