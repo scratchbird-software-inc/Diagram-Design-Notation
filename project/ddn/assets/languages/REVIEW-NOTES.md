@@ -1633,3 +1633,25 @@ Hindi and Punjabi were added on 2026-12-23 as full interface and website languag
 
 **Gallery groups regrouped (2026-12-28)**
 - The group "Projects and processes" (`gallery.audience.proc.*`) was split into five: `flow`, `plan`, `qual`, `agile` and `ops` (title and blurb each, in all 16 other languages). The old `proc` strings were removed. All ten new strings per language are **machine drafts**, including in French, German, Spanish and Punjabi where earlier strings were signed off; a reviewer should confirm the wording. The security and service-management records were then moved to Software and IT, so the quality group's blurb was shortened and re-translated.
+
+**Process conformance (added with `process.conformance@1`)**
+- New strings in all 16 other languages: `gallery.process.conformance@1.name` and `.summary` (English name "Process conformance"). These are **machine drafts** (not reviewed by a native speaker). The words drawn inside the diagram (the results `conforms`, `first invalid event` and `incomplete`, the table headings and the sentences about the author's model) are fixed English words, as in the other diagram types.
+
+**Process discovery from events (added with `process.discovery@1`)**
+- New strings in all 16 other languages: `gallery.process.discovery@1.name` and `.summary` (English name "Process discovery from events"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+
+**Process performance from events (added with `process.performance@1`)**
+- New strings in all 16 other languages: `gallery.process.performance@1.name` and `.summary` (English name "Process performance from events"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+
+**BIM issue coordination (added with `bim.issues@1`)**
+- New strings in all 16 other languages: `gallery.bim.issues@1.name` and `.summary` (English name "BIM issue coordination"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+
+**BIM information requirements (added with `bim.requirements@1`)**
+- New strings in all 16 other languages: `gallery.bim.requirements@1.name` and `.summary` (English name "BIM information requirements"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.
+
+
+**Emissions inventory (added with `emissions.inventory@1`)**
+- New strings in all 16 other languages: `gallery.emissions.inventory@1.name` and `.summary` (English name "Emissions inventory"). These are **machine drafts** (not reviewed by a native speaker); a reviewer should confirm the wording.

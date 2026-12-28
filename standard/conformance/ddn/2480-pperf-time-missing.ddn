@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Register"
+                at "2026-03-02T09:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Check"
+                start "2026-03-02T09:30"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "An event with no finish time is a warning in a draft and an error in a review: it is not read; it has a start, which does not replace the finish"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,1308 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Specification 1"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "S-1"
+                description "Specification number 1 of the large case"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+            item
+                id "conf::s1f3"
+            item
+                id "conf::s1f4"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "attribute"
+                name "Name"
+                value "A"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "classification"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s1f3" as "object"
+    with
+        id "conf::s1f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "prohibited"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s1f4" as "object"
+    with
+        id "conf::s1f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Specification 2"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4X3"
+                identifier "S-2"
+        members
+            item
+                id "conf::s2f0"
+            item
+                id "conf::s2f1"
+            item
+                id "conf::s2f2"
+            item
+                id "conf::s2f3"
+            item
+                id "conf::s2f4"
+            item
+                id "conf::s2f5"
+            item
+                id "conf::s2f6"
+
+element "conf::s2f0" as "object"
+    with
+        id "conf::s2f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "classification"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s2f1" as "object"
+    with
+        id "conf::s2f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "property"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s2f2" as "object"
+    with
+        id "conf::s2f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "material"
+                value "Timber"
+
+element "conf::s2f3" as "object"
+    with
+        id "conf::s2f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "prohibited"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s2f4" as "object"
+    with
+        id "conf::s2f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s2f5" as "object"
+    with
+        id "conf::s2f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "optional"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s2f6" as "object"
+    with
+        id "conf::s2f6"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "Specification 3"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC2X3"
+                identifier "S-3"
+                description "Specification number 3 of the large case"
+        members
+            item
+                id "conf::s3f0"
+            item
+                id "conf::s3f1"
+            item
+                id "conf::s3f2"
+            item
+                id "conf::s3f3"
+            item
+                id "conf::s3f4"
+            item
+                id "conf::s3f5"
+
+element "conf::s3f0" as "object"
+    with
+        id "conf::s3f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "property"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s3f1" as "object"
+    with
+        id "conf::s3f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s3f2" as "object"
+    with
+        id "conf::s3f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "optional"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s3f3" as "object"
+    with
+        id "conf::s3f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s3f4" as "object"
+    with
+        id "conf::s3f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+                value "A"
+
+element "conf::s3f5" as "object"
+    with
+        id "conf::s3f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "Specification 4"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "S-4"
+        members
+            item
+                id "conf::s4f0"
+            item
+                id "conf::s4f1"
+            item
+                id "conf::s4f2"
+            item
+                id "conf::s4f3"
+
+element "conf::s4f0" as "object"
+    with
+        id "conf::s4f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "material"
+                value "Timber"
+
+element "conf::s4f1" as "object"
+    with
+        id "conf::s4f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "partof"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s4f2" as "object"
+    with
+        id "conf::s4f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "optional"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s4f3" as "object"
+    with
+        id "conf::s4f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "Specification 5"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4X3"
+                identifier "S-5"
+                description "Specification number 5 of the large case"
+        members
+            item
+                id "conf::s5f0"
+            item
+                id "conf::s5f1"
+            item
+                id "conf::s5f2"
+            item
+                id "conf::s5f3"
+            item
+                id "conf::s5f4"
+            item
+                id "conf::s5f5"
+
+element "conf::s5f0" as "object"
+    with
+        id "conf::s5f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "partof"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s5f1" as "object"
+    with
+        id "conf::s5f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s5f2" as "object"
+    with
+        id "conf::s5f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "attribute"
+                name "Name"
+                value "A"
+
+element "conf::s5f3" as "object"
+    with
+        id "conf::s5f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s5f4" as "object"
+    with
+        id "conf::s5f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+                value "A"
+
+element "conf::s5f5" as "object"
+    with
+        id "conf::s5f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s6" as "container"
+    with
+        id "conf::s6"
+        title "Specification 6"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC2X3"
+                identifier "S-6"
+        members
+            item
+                id "conf::s6f0"
+            item
+                id "conf::s6f1"
+            item
+                id "conf::s6f2"
+            item
+                id "conf::s6f3"
+            item
+                id "conf::s6f4"
+
+element "conf::s6f0" as "object"
+    with
+        id "conf::s6f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s6f1" as "object"
+    with
+        id "conf::s6f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+                value "A"
+
+element "conf::s6f2" as "object"
+    with
+        id "conf::s6f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s6f3" as "object"
+    with
+        id "conf::s6f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "prohibited"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s6f4" as "object"
+    with
+        id "conf::s6f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s7" as "container"
+    with
+        id "conf::s7"
+        title "Specification 7"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "S-7"
+                description "Specification number 7 of the large case"
+        members
+            item
+                id "conf::s7f0"
+            item
+                id "conf::s7f1"
+            item
+                id "conf::s7f2"
+            item
+                id "conf::s7f3"
+            item
+                id "conf::s7f4"
+            item
+                id "conf::s7f5"
+            item
+                id "conf::s7f6"
+
+element "conf::s7f0" as "object"
+    with
+        id "conf::s7f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "attribute"
+                name "Name"
+                value "A"
+
+element "conf::s7f1" as "object"
+    with
+        id "conf::s7f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "classification"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s7f2" as "object"
+    with
+        id "conf::s7f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s7f3" as "object"
+    with
+        id "conf::s7f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "prohibited"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s7f4" as "object"
+    with
+        id "conf::s7f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s7f5" as "object"
+    with
+        id "conf::s7f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "optional"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s7f6" as "object"
+    with
+        id "conf::s7f6"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s8" as "container"
+    with
+        id "conf::s8"
+        title "Specification 8"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4X3"
+                identifier "S-8"
+        members
+            item
+                id "conf::s8f0"
+            item
+                id "conf::s8f1"
+            item
+                id "conf::s8f2"
+            item
+                id "conf::s8f3"
+            item
+                id "conf::s8f4"
+
+element "conf::s8f0" as "object"
+    with
+        id "conf::s8f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "classification"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s8f1" as "object"
+    with
+        id "conf::s8f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "property"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s8f2" as "object"
+    with
+        id "conf::s8f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "material"
+                value "Timber"
+
+element "conf::s8f3" as "object"
+    with
+        id "conf::s8f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "prohibited"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s8f4" as "object"
+    with
+        id "conf::s8f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s9" as "container"
+    with
+        id "conf::s9"
+        title "Specification 9"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC2X3"
+                identifier "S-9"
+                description "Specification number 9 of the large case"
+        members
+            item
+                id "conf::s9f0"
+            item
+                id "conf::s9f1"
+            item
+                id "conf::s9f2"
+            item
+                id "conf::s9f3"
+
+element "conf::s9f0" as "object"
+    with
+        id "conf::s9f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "property"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s9f1" as "object"
+    with
+        id "conf::s9f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s9f2" as "object"
+    with
+        id "conf::s9f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "optional"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s9f3" as "object"
+    with
+        id "conf::s9f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s10" as "container"
+    with
+        id "conf::s10"
+        title "Specification 10"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "S-10"
+        members
+            item
+                id "conf::s10f0"
+            item
+                id "conf::s10f1"
+            item
+                id "conf::s10f2"
+            item
+                id "conf::s10f3"
+            item
+                id "conf::s10f4"
+            item
+                id "conf::s10f5"
+
+element "conf::s10f0" as "object"
+    with
+        id "conf::s10f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "material"
+                value "Timber"
+
+element "conf::s10f1" as "object"
+    with
+        id "conf::s10f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "partof"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s10f2" as "object"
+    with
+        id "conf::s10f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "optional"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s10f3" as "object"
+    with
+        id "conf::s10f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s10f4" as "object"
+    with
+        id "conf::s10f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+                value "A"
+
+element "conf::s10f5" as "object"
+    with
+        id "conf::s10f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s11" as "container"
+    with
+        id "conf::s11"
+        title "Specification 11"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4X3"
+                identifier "S-11"
+                description "Specification number 11 of the large case"
+        members
+            item
+                id "conf::s11f0"
+            item
+                id "conf::s11f1"
+            item
+                id "conf::s11f2"
+            item
+                id "conf::s11f3"
+            item
+                id "conf::s11f4"
+            item
+                id "conf::s11f5"
+            item
+                id "conf::s11f6"
+            item
+                id "conf::s11f7"
+
+element "conf::s11f0" as "object"
+    with
+        id "conf::s11f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "partof"
+                entity "IFCBUILDINGSTOREY"
+
+element "conf::s11f1" as "object"
+    with
+        id "conf::s11f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s11f2" as "object"
+    with
+        id "conf::s11f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "attribute"
+                name "Name"
+                value "A"
+
+element "conf::s11f3" as "object"
+    with
+        id "conf::s11f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "entity"
+                cardinality "prohibited"
+                name "IFCWALL"
+
+element "conf::s11f4" as "object"
+    with
+        id "conf::s11f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+                value "A"
+
+element "conf::s11f5" as "object"
+    with
+        id "conf::s11f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s11f6" as "object"
+    with
+        id "conf::s11f6"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "prohibited"
+                property_set "Pset_Common"
+                name "FireRating"
+                value "60"
+
+element "conf::s11f7" as "object"
+    with
+        id "conf::s11f7"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s12" as "container"
+    with
+        id "conf::s12"
+        title "Specification 12"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC2X3"
+                identifier "S-12"
+        members
+            item
+                id "conf::s12f0"
+            item
+                id "conf::s12f1"
+            item
+                id "conf::s12f2"
+
+element "conf::s12f0" as "object"
+    with
+        id "conf::s12f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s12f1" as "object"
+    with
+        id "conf::s12f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+                value "A"
+
+element "conf::s12f2" as "object"
+    with
+        id "conf::s12f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "optional"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Model v2"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 1"
+                checker "Own script"
+                checked 57
+                failed 1
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Model v3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 2"
+                checker "Solibri"
+                checked 64
+                failed 2
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Model v1"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 3"
+                checker "Own script"
+                checked 71
+                failed 3
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        title "Model v3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 5"
+                checker "Own script"
+                checked 85
+                failed 0
+
+element "conf::r6" as "object"
+    with
+        id "conf::r6"
+        title "Model v1"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 6"
+                checker "Solibri"
+                checked 92
+                failed 1
+
+element "conf::r7" as "object"
+    with
+        id "conf::r7"
+        title "Model v2"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 7"
+                checker "Own script"
+                checked 99
+                failed 2
+
+element "conf::r9" as "object"
+    with
+        id "conf::r9"
+        title "Model v1"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 9"
+                checker "Own script"
+                checked 113
+                failed 4
+
+element "conf::r10" as "object"
+    with
+        id "conf::r10"
+        title "Model v2"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 10"
+                checker "Solibri"
+                checked 120
+                failed 0
+
+element "conf::r11" as "object"
+    with
+        id "conf::r11"
+        title "Model v3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Specification 11"
+                checker "Own script"
+                checked 127
+                failed 1
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "The large case: twelve specifications with every facet type and cardinality and nine results: every block is as wide as its widest word needs, every card as high as its text needs and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::s1f3"
+                item
+                    id "conf::s1f4"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2f0"
+                item
+                    id "conf::s2f1"
+                item
+                    id "conf::s2f2"
+                item
+                    id "conf::s2f3"
+                item
+                    id "conf::s2f4"
+                item
+                    id "conf::s2f5"
+                item
+                    id "conf::s2f6"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s3f0"
+                item
+                    id "conf::s3f1"
+                item
+                    id "conf::s3f2"
+                item
+                    id "conf::s3f3"
+                item
+                    id "conf::s3f4"
+                item
+                    id "conf::s3f5"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s4f0"
+                item
+                    id "conf::s4f1"
+                item
+                    id "conf::s4f2"
+                item
+                    id "conf::s4f3"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s5f0"
+                item
+                    id "conf::s5f1"
+                item
+                    id "conf::s5f2"
+                item
+                    id "conf::s5f3"
+                item
+                    id "conf::s5f4"
+                item
+                    id "conf::s5f5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s6f0"
+                item
+                    id "conf::s6f1"
+                item
+                    id "conf::s6f2"
+                item
+                    id "conf::s6f3"
+                item
+                    id "conf::s6f4"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s7f0"
+                item
+                    id "conf::s7f1"
+                item
+                    id "conf::s7f2"
+                item
+                    id "conf::s7f3"
+                item
+                    id "conf::s7f4"
+                item
+                    id "conf::s7f5"
+                item
+                    id "conf::s7f6"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s8f0"
+                item
+                    id "conf::s8f1"
+                item
+                    id "conf::s8f2"
+                item
+                    id "conf::s8f3"
+                item
+                    id "conf::s8f4"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s9f0"
+                item
+                    id "conf::s9f1"
+                item
+                    id "conf::s9f2"
+                item
+                    id "conf::s9f3"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s10f0"
+                item
+                    id "conf::s10f1"
+                item
+                    id "conf::s10f2"
+                item
+                    id "conf::s10f3"
+                item
+                    id "conf::s10f4"
+                item
+                    id "conf::s10f5"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::s11f0"
+                item
+                    id "conf::s11f1"
+                item
+                    id "conf::s11f2"
+                item
+                    id "conf::s11f3"
+                item
+                    id "conf::s11f4"
+                item
+                    id "conf::s11f5"
+                item
+                    id "conf::s11f6"
+                item
+                    id "conf::s11f7"
+                item
+                    id "conf::s12"
+                item
+                    id "conf::s12f0"
+                item
+                    id "conf::s12f1"
+                item
+                    id "conf::s12f2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+        projection
+            options
+        background
+            color "#ffffff"

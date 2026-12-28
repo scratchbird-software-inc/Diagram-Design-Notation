@@ -1,0 +1,221 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Many applicability facets"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+            item
+                id "conf::s1f3"
+            item
+                id "conf::s1f4"
+            item
+                id "conf::s1f5"
+            item
+                id "conf::s1f6"
+            item
+                id "conf::s1f7"
+            item
+                id "conf::s1f8"
+            item
+                id "conf::s1f9"
+            item
+                id "conf::s1f10"
+            item
+                id "conf::s1f11"
+            item
+                id "conf::s1f12"
+            item
+                id "conf::s1f13"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE1"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE2"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE3"
+
+element "conf::s1f3" as "object"
+    with
+        id "conf::s1f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE4"
+
+element "conf::s1f4" as "object"
+    with
+        id "conf::s1f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE5"
+
+element "conf::s1f5" as "object"
+    with
+        id "conf::s1f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE6"
+
+element "conf::s1f6" as "object"
+    with
+        id "conf::s1f6"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE7"
+
+element "conf::s1f7" as "object"
+    with
+        id "conf::s1f7"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE8"
+
+element "conf::s1f8" as "object"
+    with
+        id "conf::s1f8"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE9"
+
+element "conf::s1f9" as "object"
+    with
+        id "conf::s1f9"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE10"
+
+element "conf::s1f10" as "object"
+    with
+        id "conf::s1f10"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE11"
+
+element "conf::s1f11" as "object"
+    with
+        id "conf::s1f11"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE12"
+
+element "conf::s1f12" as "object"
+    with
+        id "conf::s1f12"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCTYPE13"
+
+element "conf::s1f13" as "object"
+    with
+        id "conf::s1f13"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "More than twelve facets on one side of one specification is an error: the first twelve are drawn and the thirteenth is written under the table"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::s1f3"
+                item
+                    id "conf::s1f4"
+                item
+                    id "conf::s1f5"
+                item
+                    id "conf::s1f6"
+                item
+                    id "conf::s1f7"
+                item
+                    id "conf::s1f8"
+                item
+                    id "conf::s1f9"
+                item
+                    id "conf::s1f10"
+                item
+                    id "conf::s1f11"
+                item
+                    id "conf::s1f12"
+                item
+                    id "conf::s1f13"
+        projection
+            options
+        background
+            color "#ffffff"

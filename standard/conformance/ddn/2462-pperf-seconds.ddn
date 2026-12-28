@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Scan"
+                at "2026-03-02T09:00:30"
+                start "2026-03-02T09:00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "B"
+                activity "Scan"
+                at "2026-03-02T09:05:00"
+                start "2026-03-02T09:05:00"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C"
+                activity "Scan"
+                at "2026-03-02T09:10:59"
+                start "2026-03-02T09:10:00"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pperformance
+                kind "event"
+                case "D"
+                activity "Scan"
+                at "2026-03-02T09:16:00"
+                start "2026-03-02T09:15:00"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "Seconds are read and written only under a minute: 30 s, 0 s and 59 s are written in seconds, 60 s is written 1 min (a length of a minute or more is rounded to whole minutes)"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+        projection
+            options
+        background
+            color "#ffffff"

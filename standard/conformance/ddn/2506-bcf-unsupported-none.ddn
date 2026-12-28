@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "First"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "Sheet"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "sheet.pdf"
+                supported "yes"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "No attachment is marked supported no: the report says 0 of 1 attachment and lists nothing"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+        background
+            color "#ffffff"

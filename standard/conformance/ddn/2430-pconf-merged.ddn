@@ -1,0 +1,121 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Open"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Closed"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::C1-1" as "object"
+    with
+        id "conf::C1-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Resolve"
+                at "2026-03-02T08:00"
+
+element "conf::C2-1" as "object"
+    with
+        id "conf::C2-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C2"
+                activity "Withdraw"
+                at "2026-03-03T08:00"
+
+element "conf::C3-1" as "object"
+    with
+        id "conf::C3-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C3"
+                activity "Expire"
+                at "2026-03-04T08:00"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Resolve"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Withdraw"
+
+relation "conf::t3" as "assoc"
+    with
+        id "conf::t3"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Expire"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "Several steps between one pair of states are one arrow with the activities joined by a comma, in the order written"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::c"
+                item
+                    id "conf::C1-1"
+                item
+                    id "conf::C2-1"
+                item
+                    id "conf::C3-1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        projection
+            options
+        background
+            color "#ffffff"

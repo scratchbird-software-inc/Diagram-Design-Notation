@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "W-1"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "required"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "required"
+                property_set "Pset_WallCommon"
+                name "FireRating"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Model v1"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 100
+                failed 10
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Model v2"
+        metadata
+            x_ids
+                kind "result"
+                spec "walls are  classified"
+                checker "Solibri"
+                checked 120
+                failed 0
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Hand check"
+                checked 20
+                failed 20
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "Several results for one specification are separate rows in the order written; nothing is added across them and a result with no title leaves its cell blank"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+        projection
+            options
+        background
+            color "#ffffff"

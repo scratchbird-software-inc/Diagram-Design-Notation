@@ -1,0 +1,266 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-101"
+                activity "Register"
+                at "2026-03-02T09:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-101"
+                activity "Check"
+                at "2026-03-02T10:15"
+                start "2026-03-02T09:30"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-101"
+                activity "Approve"
+                at "2026-03-02T10:50"
+                start "2026-03-02T10:20"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-101"
+                activity "Pay"
+                at "2026-03-03T14:00"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-102"
+                activity "Register"
+                at "2026-03-02T10:00"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-102"
+                activity "Check"
+                at "2026-03-02T11:45"
+                start "2026-03-02T10:30"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-102"
+                activity "Approve"
+                at "2026-03-02T13:20"
+                start "2026-03-02T13:00"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-102"
+                activity "Pay"
+                at "2026-03-02T16:30"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-103"
+                activity "Register"
+                at "2026-03-03T08:30"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-103"
+                activity "Check"
+                at "2026-03-03T09:20"
+                start "2026-03-03T09:00"
+
+element "conf::e11" as "object"
+    with
+        id "conf::e11"
+        title "Claim outside the policy period"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-103"
+                activity "Reject"
+                at "2026-03-03T09:25"
+                note "The customer was told by phone."
+
+element "conf::e12" as "object"
+    with
+        id "conf::e12"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-104"
+                activity "Register"
+                at "2026-03-03T11:00"
+
+element "conf::e13" as "object"
+    with
+        id "conf::e13"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-104"
+                activity "Check"
+                at "2026-03-03T12:30"
+                note "Recorded when the check was finished; nobody wrote down when it began."
+
+element "conf::e14" as "object"
+    with
+        id "conf::e14"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-104"
+                activity "Approve"
+                at "2026-03-03T15:40"
+                start "2026-03-03T15:00"
+
+element "conf::e15" as "object"
+    with
+        id "conf::e15"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-104"
+                activity "Pay"
+                at "2026-03-05T10:00"
+
+element "conf::e16" as "object"
+    with
+        id "conf::e16"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-105"
+                activity "Register"
+                at "2026-03-04T09:00"
+
+element "conf::e17" as "object"
+    with
+        id "conf::e17"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-105"
+                activity "Check"
+                at "2026-03-04T09:40"
+                start "2026-03-04T09:10"
+
+element "conf::e18" as "object"
+    with
+        id "conf::e18"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-105"
+                activity "Check"
+                at "2026-03-04T13:30"
+                start "2026-03-04T13:00"
+
+element "conf::e19" as "object"
+    with
+        id "conf::e19"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-105"
+                activity "Approve"
+                at "2026-03-04T14:05"
+                start "2026-03-04T13:35"
+
+element "conf::e20" as "object"
+    with
+        id "conf::e20"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C-105"
+                activity "Pay"
+                at "2026-03-04T17:00"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "The process performance tables under the night theme: the cells keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+                item
+                    id "conf::e11"
+                item
+                    id "conf::e12"
+                item
+                    id "conf::e13"
+                item
+                    id "conf::e14"
+                item
+                    id "conf::e15"
+                item
+                    id "conf::e16"
+                item
+                    id "conf::e17"
+                item
+                    id "conf::e18"
+                item
+                    id "conf::e19"
+                item
+                    id "conf::e20"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

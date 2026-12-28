@@ -1,0 +1,925 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "W-1"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "required"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "required"
+                property_set "Pset_WallCommon"
+                name "FireRating"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Run 1"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 100
+                failed 0
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Run 2"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 101
+                failed 1
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Run 3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 102
+                failed 2
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Run 4"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 103
+                failed 3
+
+element "conf::r5" as "object"
+    with
+        id "conf::r5"
+        title "Run 5"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 104
+                failed 4
+
+element "conf::r6" as "object"
+    with
+        id "conf::r6"
+        title "Run 6"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 105
+                failed 5
+
+element "conf::r7" as "object"
+    with
+        id "conf::r7"
+        title "Run 7"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 106
+                failed 6
+
+element "conf::r8" as "object"
+    with
+        id "conf::r8"
+        title "Run 8"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 107
+                failed 0
+
+element "conf::r9" as "object"
+    with
+        id "conf::r9"
+        title "Run 9"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 108
+                failed 1
+
+element "conf::r10" as "object"
+    with
+        id "conf::r10"
+        title "Run 10"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 109
+                failed 2
+
+element "conf::r11" as "object"
+    with
+        id "conf::r11"
+        title "Run 11"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 110
+                failed 3
+
+element "conf::r12" as "object"
+    with
+        id "conf::r12"
+        title "Run 12"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 111
+                failed 4
+
+element "conf::r13" as "object"
+    with
+        id "conf::r13"
+        title "Run 13"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 112
+                failed 5
+
+element "conf::r14" as "object"
+    with
+        id "conf::r14"
+        title "Run 14"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 113
+                failed 6
+
+element "conf::r15" as "object"
+    with
+        id "conf::r15"
+        title "Run 15"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 114
+                failed 0
+
+element "conf::r16" as "object"
+    with
+        id "conf::r16"
+        title "Run 16"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 115
+                failed 1
+
+element "conf::r17" as "object"
+    with
+        id "conf::r17"
+        title "Run 17"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 116
+                failed 2
+
+element "conf::r18" as "object"
+    with
+        id "conf::r18"
+        title "Run 18"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 117
+                failed 3
+
+element "conf::r19" as "object"
+    with
+        id "conf::r19"
+        title "Run 19"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 118
+                failed 4
+
+element "conf::r20" as "object"
+    with
+        id "conf::r20"
+        title "Run 20"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 119
+                failed 5
+
+element "conf::r21" as "object"
+    with
+        id "conf::r21"
+        title "Run 21"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 120
+                failed 6
+
+element "conf::r22" as "object"
+    with
+        id "conf::r22"
+        title "Run 22"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 121
+                failed 0
+
+element "conf::r23" as "object"
+    with
+        id "conf::r23"
+        title "Run 23"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 122
+                failed 1
+
+element "conf::r24" as "object"
+    with
+        id "conf::r24"
+        title "Run 24"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 123
+                failed 2
+
+element "conf::r25" as "object"
+    with
+        id "conf::r25"
+        title "Run 25"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 124
+                failed 3
+
+element "conf::r26" as "object"
+    with
+        id "conf::r26"
+        title "Run 26"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 125
+                failed 4
+
+element "conf::r27" as "object"
+    with
+        id "conf::r27"
+        title "Run 27"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 126
+                failed 5
+
+element "conf::r28" as "object"
+    with
+        id "conf::r28"
+        title "Run 28"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 127
+                failed 6
+
+element "conf::r29" as "object"
+    with
+        id "conf::r29"
+        title "Run 29"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 128
+                failed 0
+
+element "conf::r30" as "object"
+    with
+        id "conf::r30"
+        title "Run 30"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 129
+                failed 1
+
+element "conf::r31" as "object"
+    with
+        id "conf::r31"
+        title "Run 31"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 130
+                failed 2
+
+element "conf::r32" as "object"
+    with
+        id "conf::r32"
+        title "Run 32"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 131
+                failed 3
+
+element "conf::r33" as "object"
+    with
+        id "conf::r33"
+        title "Run 33"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 132
+                failed 4
+
+element "conf::r34" as "object"
+    with
+        id "conf::r34"
+        title "Run 34"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 133
+                failed 5
+
+element "conf::r35" as "object"
+    with
+        id "conf::r35"
+        title "Run 35"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 134
+                failed 6
+
+element "conf::r36" as "object"
+    with
+        id "conf::r36"
+        title "Run 36"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 135
+                failed 0
+
+element "conf::r37" as "object"
+    with
+        id "conf::r37"
+        title "Run 37"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 136
+                failed 1
+
+element "conf::r38" as "object"
+    with
+        id "conf::r38"
+        title "Run 38"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 137
+                failed 2
+
+element "conf::r39" as "object"
+    with
+        id "conf::r39"
+        title "Run 39"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 138
+                failed 3
+
+element "conf::r40" as "object"
+    with
+        id "conf::r40"
+        title "Run 40"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 139
+                failed 4
+
+element "conf::r41" as "object"
+    with
+        id "conf::r41"
+        title "Run 41"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 140
+                failed 5
+
+element "conf::r42" as "object"
+    with
+        id "conf::r42"
+        title "Run 42"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 141
+                failed 6
+
+element "conf::r43" as "object"
+    with
+        id "conf::r43"
+        title "Run 43"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 142
+                failed 0
+
+element "conf::r44" as "object"
+    with
+        id "conf::r44"
+        title "Run 44"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 143
+                failed 1
+
+element "conf::r45" as "object"
+    with
+        id "conf::r45"
+        title "Run 45"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 144
+                failed 2
+
+element "conf::r46" as "object"
+    with
+        id "conf::r46"
+        title "Run 46"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 145
+                failed 3
+
+element "conf::r47" as "object"
+    with
+        id "conf::r47"
+        title "Run 47"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 146
+                failed 4
+
+element "conf::r48" as "object"
+    with
+        id "conf::r48"
+        title "Run 48"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 147
+                failed 5
+
+element "conf::r49" as "object"
+    with
+        id "conf::r49"
+        title "Run 49"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 148
+                failed 6
+
+element "conf::r50" as "object"
+    with
+        id "conf::r50"
+        title "Run 50"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 149
+                failed 0
+
+element "conf::r51" as "object"
+    with
+        id "conf::r51"
+        title "Run 51"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 150
+                failed 1
+
+element "conf::r52" as "object"
+    with
+        id "conf::r52"
+        title "Run 52"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 151
+                failed 2
+
+element "conf::r53" as "object"
+    with
+        id "conf::r53"
+        title "Run 53"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 152
+                failed 3
+
+element "conf::r54" as "object"
+    with
+        id "conf::r54"
+        title "Run 54"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 153
+                failed 4
+
+element "conf::r55" as "object"
+    with
+        id "conf::r55"
+        title "Run 55"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 154
+                failed 5
+
+element "conf::r56" as "object"
+    with
+        id "conf::r56"
+        title "Run 56"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 155
+                failed 6
+
+element "conf::r57" as "object"
+    with
+        id "conf::r57"
+        title "Run 57"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 156
+                failed 0
+
+element "conf::r58" as "object"
+    with
+        id "conf::r58"
+        title "Run 58"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 157
+                failed 1
+
+element "conf::r59" as "object"
+    with
+        id "conf::r59"
+        title "Run 59"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 158
+                failed 2
+
+element "conf::r60" as "object"
+    with
+        id "conf::r60"
+        title "Run 60"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 159
+                failed 3
+
+element "conf::r61" as "object"
+    with
+        id "conf::r61"
+        title "Run 61"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 160
+                failed 4
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "More than sixty results is an error: the first sixty are drawn and the sixty-first is written under the table"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+                item
+                    id "conf::r5"
+                item
+                    id "conf::r6"
+                item
+                    id "conf::r7"
+                item
+                    id "conf::r8"
+                item
+                    id "conf::r9"
+                item
+                    id "conf::r10"
+                item
+                    id "conf::r11"
+                item
+                    id "conf::r12"
+                item
+                    id "conf::r13"
+                item
+                    id "conf::r14"
+                item
+                    id "conf::r15"
+                item
+                    id "conf::r16"
+                item
+                    id "conf::r17"
+                item
+                    id "conf::r18"
+                item
+                    id "conf::r19"
+                item
+                    id "conf::r20"
+                item
+                    id "conf::r21"
+                item
+                    id "conf::r22"
+                item
+                    id "conf::r23"
+                item
+                    id "conf::r24"
+                item
+                    id "conf::r25"
+                item
+                    id "conf::r26"
+                item
+                    id "conf::r27"
+                item
+                    id "conf::r28"
+                item
+                    id "conf::r29"
+                item
+                    id "conf::r30"
+                item
+                    id "conf::r31"
+                item
+                    id "conf::r32"
+                item
+                    id "conf::r33"
+                item
+                    id "conf::r34"
+                item
+                    id "conf::r35"
+                item
+                    id "conf::r36"
+                item
+                    id "conf::r37"
+                item
+                    id "conf::r38"
+                item
+                    id "conf::r39"
+                item
+                    id "conf::r40"
+                item
+                    id "conf::r41"
+                item
+                    id "conf::r42"
+                item
+                    id "conf::r43"
+                item
+                    id "conf::r44"
+                item
+                    id "conf::r45"
+                item
+                    id "conf::r46"
+                item
+                    id "conf::r47"
+                item
+                    id "conf::r48"
+                item
+                    id "conf::r49"
+                item
+                    id "conf::r50"
+                item
+                    id "conf::r51"
+                item
+                    id "conf::r52"
+                item
+                    id "conf::r53"
+                item
+                    id "conf::r54"
+                item
+                    id "conf::r55"
+                item
+                    id "conf::r56"
+                item
+                    id "conf::r57"
+                item
+                    id "conf::r58"
+                item
+                    id "conf::r59"
+                item
+                    id "conf::r60"
+                item
+                    id "conf::r61"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Tap"
+                at "2026-03-02T09:00"
+                start "2026-03-02T09:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Done"
+                at "2026-03-02T09:10"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "A start equal to its finish is a measured duration of 0 s (not a missing one): Tap is measured once with min, mean and max 0 s"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Very large factor"
+        metadata
+            x_emissions
+                kind "factor"
+                value "999999.999999"
+                per "unit"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Very large amount"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 3
+                amount "999999999999.999"
+                unit "unit"
+                evidence "The largest numbers the rules allow"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "The largest numbers: an amount of 12 digits and 3 decimals times a factor of 6 digits and 6 decimals, written in full (nine decimals of kg) and rounded once to tonnes"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::u1"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"

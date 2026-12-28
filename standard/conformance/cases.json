@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 2382,
+ "count": 2599,
  "cases": [
   {
    "name": "001-card-short",
@@ -19068,6 +19068,1742 @@
     "rendering-wardley-map"
    ],
    "items": 32
+  },
+  {
+   "name": "2383-pdiscovery-full",
+   "title": "A full log: six cases of an online shop (five events in the first two, a back-order loop in the third, a packing step done twice in the fourth, a case that skips packing and a cancelled order). The graph has a dashed arrow back from Back-order to Check stock, a dashed loop on Pack, an arrow that skips a row (Pick items to Ship), a note on three events and a start time; the tables count the activities, the variants and the cases",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 48
+  },
+  {
+   "name": "2384-pdiscovery-worked",
+   "title": "The worked example: three cases, Register then Check then Approve twice and Register then Check then Reject once. Four activities, two variants (V1 two cases, 67%; V2 one case, 33%); the arrows Register to Check 3, Check to Approve 2, Check to Reject 1; every case began at Register (3, 100%); Approve ended two (67%) and Reject one (33%)",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2385-pdiscovery-one-event",
+   "title": "The smallest log: one case with one event gives 1 case, 1 event, 1 activity, 1 variant, one box that began and ended the case and no arrow",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2386-pdiscovery-single",
+   "title": "Every case has one event: five activities, no arrow, five variants of one case each (20%) and every box in the first row",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 32
+  },
+  {
+   "name": "2387-pdiscovery-loop",
+   "title": "A rework loop: the case goes Register, Check, Fix, Check, Fix, Check, Approve; Fix to Check is a dashed arrow back up the left side (twice) and Check to Fix an arrow down (twice)",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2388-pdiscovery-self",
+   "title": "An activity that followed itself (Pack, Pack) is an arrow from the box to itself, dashed, drawn as a small loop on its right with its count",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2389-pdiscovery-skip",
+   "title": "An arrow that skips a row (Register to Approve, two rows down) runs down a lane on the right of the boxes; the shortest span stands nearest the boxes",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 33
+  },
+  {
+   "name": "2390-pdiscovery-lanes",
+   "title": "Several arrows that skip a row and several that go back: each takes the next lane, the shortest span nearest the boxes, and the label stands on its lane at a different height",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 51
+  },
+  {
+   "name": "2391-pdiscovery-split",
+   "title": "A split and a join: Receive goes to Check and to Prepare (the same row), both go to Send; the two boxes of the second row are side by side and each box has its own ports",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 29
+  },
+  {
+   "name": "2392-pdiscovery-two-starts",
+   "title": "Cases that begin at different activities: the walk starts at each of them in the order of the activities, so Intake and Referral both begin cases and Review has two arrows into it",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2393-pdiscovery-cycle",
+   "title": "A log that is one cycle: A, B, C, A, B, C; the walk begins at A, the arrow C to A goes back and is dashed, and the rows are A, B, C",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2394-pdiscovery-order",
+   "title": "Events written out of time order are ordered by finish time within a case: the case is Register, Check, Approve although Approve is written first; the arrows and the variants follow the time and not the order written",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2395-pdiscovery-time-forms",
+   "title": "The three forms of a time, with and without Z, in one case: a date only, a date with minutes, with seconds and with a Z; the first and last time of the case are written as given in the table of cases",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2396-pdiscovery-start",
+   "title": "Start times are read and checked but not used: two of the five events carry one, and a line under the picture says so; the counts do not change",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2397-pdiscovery-notes",
+   "title": "Notes of events are listed under the tables, one line for each, as the case, the activity, a colon and the note, in the order written",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2398-pdiscovery-titles",
+   "title": "Event titles are not drawn: two of three events have one and a line under the picture says how many; the case, activity and time are what is read",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2399-pdiscovery-percent",
+   "title": "Shares are whole percents with a half rounded up: eight cases, three begin at Intake (38%, 37.5 rounded up), two at Referral (25%), three at Walk-in (38%); the variants one case in eight is 13% (12.5 rounded up)",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 39
+  },
+  {
+   "name": "2400-pdiscovery-variants-order",
+   "title": "Variants are listed by the number of cases, most first; variants with the same number stand in the order of their first case written: V2 and V3 have one case each and V2 was written first",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2401-pdiscovery-numbers",
+   "title": "A case and an activity may be written as numbers: cases 101 and 102 and activities 1, 2 and 3 are read as the text 101, 1 and so on",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2402-pdiscovery-counts",
+   "title": "The thickness of a line follows the count: 1 + 3 x count / the largest count, so the arrow with 17 is 4 wide, the arrow with 6 is 2.06 wide and the arrow with 1 is 1.18 wide",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 46
+  },
+  {
+   "name": "2403-pdiscovery-similar",
+   "title": "Two cases (c1 and C1) and two activities (Check and check) that differ only in capital letters are a warning: each is counted as two",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2404-pdiscovery-tie",
+   "title": "Two events of one case at the same finish time with different activities are a warning: the order written is used (Check then Approve), and a line says so only in the diagnostic",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2405-pdiscovery-duplicate",
+   "title": "An event written twice (the same case, activity and finish time) is a warning: both are counted, so Check follows Check once and has two events",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2406-pdiscovery-kind",
+   "title": "An object with another kind (step) is an error and one with no kind a warning while drafting and an error in a review: neither is read, each is written under the picture with what it carries",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2407-pdiscovery-missing",
+   "title": "An event with no case, no activity or no finish time is a warning while drafting and an error in a review: it is not read and is written under the picture with what it carries",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2408-pdiscovery-bad-time",
+   "title": "A finish time that does not read (the 30th of February, a clock past 23:59, a zone offset, words) and a start time that does not read or is after the finish are errors: each event is not read and is written under the picture",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2409-pdiscovery-stray",
+   "title": "A container and a relation in the view are errors: neither is read and each is written under the picture; the events are drawn",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2410-pdiscovery-limit-events",
+   "title": "More than 500 events is an error: the first 500 are read (50 cases of 10) and the last five, written after them, are not read and are written under the picture",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 93
+  },
+  {
+   "name": "2411-pdiscovery-limit-cases",
+   "title": "More than 60 cases is an error: the 61st case is not read and its event is written under the picture",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 83
+  },
+  {
+   "name": "2412-pdiscovery-limit-activities",
+   "title": "More than 30 activities is an error: the event of the 31st activity is not read and is written under the picture; thirty boxes stand in thirty rows",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 104
+  },
+  {
+   "name": "2413-pdiscovery-empty",
+   "title": "No event is a warning: the caption reads 0 cases, 0 events, 0 activities, 0 variants and the sentence stands alone (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 4
+  },
+  {
+   "name": "2414-pdiscovery-long",
+   "title": "Long names wrap at spaces and a long word widens every box: an activity name, a case, a note and a time that is long; nothing is cut",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2415-pdiscovery-notes-element",
+   "title": "A note element of the drawing stands to the right of the graph and the tables",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2416-pdiscovery-large",
+   "title": "The large case: 24 cases of a service desk with 10 activities, rework loops, a wait, a skipped step, a spam check and a reopened ticket; every table row is as high as its text needs",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 81
+  },
+  {
+   "name": "2417-pdiscovery-dark",
+   "title": "The process-discovery picture under the night theme: the boxes, the arrows, the count labels and the tables keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-process-discovery"
+   ],
+   "items": 48
+  },
+  {
+   "name": "2418-pconf-full",
+   "title": "Online orders replayed against the order model: a full record",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 39
+  },
+  {
+   "name": "2419-pconf-worked",
+   "title": "The worked example: three states, a step back, and four cases with the three results",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2420-pconf-one-state",
+   "title": "One state that is initial and final, and nothing else: no arrow, no table; the caption reads 1 state, 0 steps, 0 events in 0 cases",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2421-pconf-no-events",
+   "title": "A model and no event: the model is drawn and there is no table of cases",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2422-pconf-no-model",
+   "title": "Events and no state: every case is listed as not replayed (no states written), the model is not drawn and a line says the model has no state",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2423-pconf-conforms",
+   "title": "Every case follows the model to a final state: conforms 3, first invalid event 0, incomplete 0",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2424-pconf-first-invalid",
+   "title": "The replay stops at the first event with no step: position 1, in the initial state; the later events of the case are not looked at",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2425-pconf-incomplete",
+   "title": "Every event matches and the case ends in Paid, which is not final: incomplete, and the detail names the state",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2426-pconf-case-exact",
+   "title": "An activity matches a step letter for letter: pay is not Pay, and Pay with a trailing space is trimmed and matches",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2427-pconf-self-loop",
+   "title": "A step from a state to itself is a loop above the state with its label: two loops in two states",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2428-pconf-back",
+   "title": "Two steps that go back run in lanes above the states, the shorter span nearest the states, each with its label above its line",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 25
+  },
+  {
+   "name": "2429-pconf-same-rank",
+   "title": "A step between two states of one rank is a bracket in the gap on their right",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2430-pconf-merged",
+   "title": "Several steps between one pair of states are one arrow with the activities joined by a comma, in the order written",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2431-pconf-branches",
+   "title": "Three branches from the initial state stand in one column, centred against the tallest column",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2432-pconf-unreached",
+   "title": "A state that no step from the initial state reaches starts its own search at rank 0; a step from it to a far state runs in a lane",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2433-pconf-two-initial",
+   "title": "Two initial states are an error: no case is replayed and each result reads not replayed with the reason; the ranks start from every state that no step enters",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2434-pconf-no-initial",
+   "title": "No initial state is a warning while drafting and an error in a review: no case is replayed, and there is no dot",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2435-pconf-no-final",
+   "title": "No final state is a warning while drafting and an error in a review: every case that matches ends incomplete",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2436-pconf-order",
+   "title": "Events written out of order are ordered by finish time within a case, and by the order written when the times are equal",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2437-pconf-long",
+   "title": "Long names wrap at spaces: a state title wraps at 132, the labels do not wrap and widen the gap, and the table cells wrap in columns of fixed width",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2438-pconf-long-word",
+   "title": "A word wider than the limit widens every state box and no word is split",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2439-pconf-grid",
+   "title": "The large case: sixteen states, twenty-one steps (loops, steps back, steps within a rank) and twelve cases; every state stands at its rank, nothing overlaps and the table lists all twelve",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 80
+  },
+  {
+   "name": "2440-pconf-empty",
+   "title": "Nothing is written: only the caption 0 states, 0 steps, 0 events in 0 cases stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2441-pconf-notes-element",
+   "title": "A note element of the drawing stands to the right of the picture",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2442-pconf-notes",
+   "title": "Notes of a state, a step and an event are listed under the table",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2443-pconf-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is not drawn and is listed with everything written on it",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2444-pconf-kind-unknown",
+   "title": "An element with another kind (task) is an error: it is not drawn and is listed with its kind",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2445-pconf-kind-unused",
+   "title": "A field that the kind does not use (a case on a state, an initial on an event) is a warning: it is listed under the table",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2446-pconf-event-missing",
+   "title": "An event with no case, no activity or no time is a warning while drafting and an error in a review: it is not read and is listed",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2447-pconf-event-time",
+   "title": "A time that cannot be read (2026-02-30, a clock of 25:00, and a start after the finish) is an error: the event is not read and is listed with the reason",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2448-pconf-event-title",
+   "title": "The title of an event is not used: it is a warning and is listed with the event",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2449-pconf-state-title",
+   "title": "A state with no title is a warning while drafting and an error in a review; two states with one title (ignoring capital letters) are an error: the second is left out",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2450-pconf-state-flag",
+   "title": "An initial or a final that is not yes (true) is an error: the flag is not read, so the model has no initial state",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2451-pconf-step-nondeterministic",
+   "title": "Two steps from one state with one activity are an error: the second is left out and listed, and the first is used",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2452-pconf-step-activity",
+   "title": "A step with no activity is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2453-pconf-step-ends",
+   "title": "A step from or to an element that is not a state is an error: it is left out and listed, and so is a step of another kind",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2454-pconf-outside",
+   "title": "An element written inside an element is an error: the inner one is still read as what its kind says",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2455-pconf-dark",
+   "title": "Process conformance under the night theme: the result cells keep their deep fills and the text is repaired against them",
+   "rules": [
+    "rendering-process-conformance"
+   ],
+   "items": 39
+  },
+  {
+   "name": "2456-pperf-worked",
+   "title": "The worked example: 11 events, 4 cases, 2 variants. Register, Check, Approve is V1 (cases A, B and D; elapsed 2 h, 2 h and 1 d: min 2 h, mean 9 h 20 min, max 1 d); Register, Reject is V2 (case C, 10 min). All cases: min 10 min, mean 7 h 3 min, max 1 d. Check is measured three times (30 min, 1 h, 15 min: min 15 min, mean 35 min, max 1 h); Register, Approve and Reject have no start and are not measured",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 33
+  },
+  {
+   "name": "2457-pperf-full",
+   "title": "A full log: five claims and twenty events with three variants (one with a repeated Check), activities measured where a start is written (Check once without a start, so 4 of 5 events are measured), a title and a note on one event and a note on another",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 46
+  },
+  {
+   "name": "2458-pperf-one-case",
+   "title": "One case with three events: the caption reads 3 events, 1 case, 1 variant; the variant row and the row for all cases give the same numbers",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2459-pperf-no-start",
+   "title": "No event has a start: every activity says not measured in its three duration cells and the events table says not written under Start and not measured under Duration; the case elapsed times still come from the first and the last finish",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2460-pperf-all-start",
+   "title": "Every event has a start: every activity is measured; a case begins at its earliest start, which is before the first finish (case A: first Register started at 08:00, so elapsed is 08:00 to 10:00 = 2 h, not 09:00 to 10:00)",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2461-pperf-dates",
+   "title": "Times written as dates only are read as midnight: elapsed times of 1 d, 2 d and 0 s; a date and a time may be mixed in one log",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2462-pperf-seconds",
+   "title": "Seconds are read and written only under a minute: 30 s, 0 s and 59 s are written in seconds, 60 s is written 1 min (a length of a minute or more is rounded to whole minutes)",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2463-pperf-days",
+   "title": "Longer lengths: 1 d 2 h 3 min, 2 d, 5 h and 45 min; a day is 24 hours, nothing is written in weeks or months",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 27
+  },
+  {
+   "name": "2464-pperf-rounding",
+   "title": "A mean is rounded as a length: three cases of 1 min, 1 min and 2 min have a mean of 80 s, written 1 min; a mean under a minute is in seconds and a half rounds up: 30 s and 31 s give 30.5 s, written 31 s",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 33
+  },
+  {
+   "name": "2465-pperf-zero-duration",
+   "title": "A start equal to its finish is a measured duration of 0 s (not a missing one): Tap is measured once with min, mean and max 0 s",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2466-pperf-order",
+   "title": "Events written out of time order are read by time: case A is written Approve, Register, Check but its sequence is Register, Check, Approve; the events table lists them in time order",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2467-pperf-ties",
+   "title": "Two events of one case with the same finish time (a warning) stand in the order written, and that order decides the variant: B and C are written in opposite orders and are two variants",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 26
+  },
+  {
+   "name": "2468-pperf-variant-order",
+   "title": "Variants are listed by the number of cases, most first, and equal counts in the order of their first case written: V1 (Alpha, Delta) has two cases, V2 (Alpha, Beta) and V3 (Alpha, Gamma) one each",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2469-pperf-repeat",
+   "title": "An activity may occur several times in a case (rework): Check twice is one variant of its own, and the two Check events both count in the activity row",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2470-pperf-utc",
+   "title": "A trailing Z is accepted and the time is read as UTC either way: 09:00Z and 09:00 are the same time, so the case elapsed time is 1 h",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2471-pperf-notes",
+   "title": "Notes: the title and the note of an event are listed under the tables as case, activity, finish time, a colon, the title, a hyphen and the note",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2472-pperf-notes-element",
+   "title": "A note element of the drawing stands to the right of the tables",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2473-pperf-long",
+   "title": "Long names wrap at spaces and a long word widens its column: a case name, an activity name, the activity sequence of a variant and the notes; nothing is cut",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2474-pperf-empty",
+   "title": "Nothing written is a warning: the caption reads 0 events, 0 cases, 0 variants and the two fixed lines stand, with no table (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 4
+  },
+  {
+   "name": "2475-pperf-grid",
+   "title": "The large case: fourteen orders with several routes, activities that are measured only on every second event, all four tables and nothing overlapping",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 82
+  },
+  {
+   "name": "2476-pperf-kind-missing",
+   "title": "An element with no kind is a warning in a draft and an error in a review: it is not read and is written under the picture",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2477-pperf-kind-wrong",
+   "title": "An element of another kind (task) is an error: it is not read and is written under the picture with the kind written",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2478-pperf-case-missing",
+   "title": "An event with no case is a warning in a draft and an error in a review: it is not read",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2479-pperf-activity-missing",
+   "title": "An event with no activity is a warning in a draft and an error in a review: it is not read",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2480-pperf-time-missing",
+   "title": "An event with no finish time is a warning in a draft and an error in a review: it is not read; it has a start, which does not replace the finish",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2481-pperf-time-bad",
+   "title": "A finish time that cannot be read is an error: 2026-02-30 (no such day), 9:00 (no date), 2026-03-02T25:00 (no such hour) and 2026-03-02T09:00+01:00 (a zone offset is not accepted) are each not read and written under the picture",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2482-pperf-start-bad",
+   "title": "A start time that cannot be read is an error: the event is not read at all (it is not read without its start)",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2483-pperf-start-after",
+   "title": "A start after the finish is an error: the event is not read",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2484-pperf-outside",
+   "title": "An object written inside an object is an error: both are read as written",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2485-pperf-limit-cases",
+   "title": "More than 60 cases is a warning: the first 60 cases are read and the case 61 is written under the picture",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 135
+  },
+  {
+   "name": "2486-pperf-limit-activities",
+   "title": "More than 30 activities is a warning: the first 30 activities are read and the 31st is written under the picture",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 75
+  },
+  {
+   "name": "2487-pperf-dark",
+   "title": "The process performance tables under the night theme: the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-process-performance"
+   ],
+   "items": 46
+  },
+  {
+   "name": "2488-bcf-worked",
+   "title": "The worked example: three topics in two status bands (Open, written once as Open and once as open, and Closed); Duct meets the beam is created 2026-03-09 and due 2026-03-20, 11 days; Door too narrow is created 2026-03-11 and due 2026-03-08, -3 days; Wrong grid label has no due, so the days are not computed; the two comments of the first topic are written out of order and stand in the order of their time; the component with one GUID is named by 2 topics; one attachment is unsupported. Caption: 3 topics, 4 comments, 3 components, 1 viewpoint, 2 attachments",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 27
+  },
+  {
+   "name": "2489-bcf-full",
+   "title": "A full record: four topics in three status bands (Open, In progress, Closed) with the comments, components, viewpoints and attachments; the steel beam is named by 2 topics; two attachments are unsupported and the report lists both with their reasons",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 38
+  },
+  {
+   "name": "2490-bcf-one",
+   "title": "One topic with one comment on the least that is written: the caption reads 1 topic, 1 comment, 0 components, 0 viewpoints, 0 attachments; the other three tables say None written and the report says 0 of 0",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2491-bcf-groups",
+   "title": "Status bands: the words Open, open and  OPEN  are one band (named by the first spelling, Open) and stand first because they were written first; Review is the second band; a topic with no status stands last in the band No status written",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2492-bcf-per-row",
+   "title": "Seven topics of one status: the cards stand three in a row (3, 3 and 1), every card in a row has the height of the tallest of that row, and every card has one width",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2493-bcf-days",
+   "title": "The days from created to due: 14 days, 1 day, 0 days, -3 days (due before created), over a leap day (2028-02-28 to 2028-03-01 is 2 days), and not computed when the due is missing; the time of day is not used",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2494-bcf-time-order",
+   "title": "Comments are ordered by their time, not by how they were written: 2026-03-04T09:00 comes after 2026-03-03, a date alone counts as the start of that day, two comments at one time keep the order written, and a comment whose time does not read stands last, in the order written",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2495-bcf-time-forms",
+   "title": "The three forms of a time, each a real date: 2026-03-02, 2026-03-02T09:30 and 2026-03-02T09:30:45, drawn as written; the time of day sets the order only inside one day",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2496-bcf-time-wrong",
+   "title": "Times that are wrong are errors and are drawn as written: 2026-02-30 is not a date, 2026-3-1 has no two-digit month, 2026-03-01T24:00 has no hour 24, and 2026-03-01T09:00Z has a zone; the topic has no days and the comments with a time that does not read stand last",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2497-bcf-guid",
+   "title": "One component named by three topics: the GUID 2O2Fr$t4X7Zf8NOew3FLOH has In topics 3 in each of its rows; the other component has In topics 1; the same name with another GUID is another component",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2498-bcf-guid-wrong",
+   "title": "A GUID that is not 22 characters from 0-9, A-Z, a-z, _ and $ is an error and is drawn as written: 21 characters, 23 characters, and a character outside the alphabet; only the length and the alphabet are checked",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2499-bcf-guid-twice",
+   "title": "The same GUID written twice in one topic is a warning: both rows are drawn and the component is counted once in In topics",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2500-bcf-topic-missing",
+   "title": "A topic with no status, creator or created time is a warning while drafting and an error in a review; the card says not written and the topic stands in the band No status written; a topic with no title is drawn as no title",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2501-bcf-comment-missing",
+   "title": "A comment with no text, no author or no time is a warning while drafting and an error in a review: the row says no text, not written; the comment with no time stands last",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2502-bcf-component-missing",
+   "title": "A component with no name or no GUID is a warning while drafting and an error in a review: the row says no name or not written, and In topics is -",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2503-bcf-viewpoint",
+   "title": "A viewpoint with no snapshot is a warning while drafting and an error in a review (the row says not written); a snapshot that is not a .png, .jpg or .jpeg file (view.gif) is a warning and is drawn as written; the title and the note are optional and are blank when not written",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2504-bcf-attachment",
+   "title": "Attachments: supported yes with a reason is drawn as written; a supported word that is not yes or no (maybe) is an error and is drawn as maybe (not read); no supported word, no file, and supported no with no reason are warnings while drafting and errors in a review",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2505-bcf-unsupported",
+   "title": "Unsupported content: every attachment marked supported no is listed with its reason, topic by topic in the order written; the line before the list counts them (2 of 3 attachments); a reason that is not written is said so",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2506-bcf-unsupported-none",
+   "title": "No attachment is marked supported no: the report says 0 of 1 attachment and lists nothing",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2507-bcf-kind",
+   "title": "A topic kind other than topic (issue) is an error and the topic is still drawn; an element inside a topic with another kind (note) is an error and one with no kind is a warning while drafting and an error in a review: neither is read and each is listed under the picture",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2508-bcf-title-twice",
+   "title": "Two topics with one title ignoring capital letters are a warning: both are drawn",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2509-bcf-outside",
+   "title": "A topic inside a topic and an object inside an object are errors: the inner topic is drawn as a topic of its own after the outer one and the inner object is not read",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2510-bcf-object-outside",
+   "title": "A comment and a component written outside every topic are errors: they are not read and are listed under the picture",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2511-bcf-empty",
+   "title": "No topic is a warning: only the caption 0 topics, 0 comments, 0 components, 0 viewpoints, 0 attachments and the sentence stand, with the line for what is not drawn (the only element is a comment outside every topic, because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 4
+  },
+  {
+   "name": "2512-bcf-long",
+   "title": "Long names wrap at spaces and a long word widens the card, the column and the table: the topic title, the status, the comment, the author, the component name, the GUID column, the file name and the reason; nothing is cut",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2513-bcf-note-text",
+   "title": "The note of a viewpoint, the title of an attachment and the reason of an unsupported one stand in their tables and the report, in the order written",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2514-bcf-notes-element",
+   "title": "A note element of the drawing stands to the right of the record",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2515-bcf-limit-topics",
+   "title": "Forty-one topics (over the limit of forty cards) are a warning: the first forty are drawn as cards, the forty-first is listed under the picture as not drawn as a card, and its comment and its unsupported attachment stand in the tables and in the report like every other; the caption and In topics count all 41",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 65
+  },
+  {
+   "name": "2516-bcf-foreign",
+   "title": "A field written on a kind that does not read it is an error and is listed with its value under the picture, so that it is not lost: a note and an ifc_guid on a comment, an author on a component, a snapshot on an attachment; the fields that belong stay in the tables",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2517-bcf-limit-rows",
+   "title": "Two hundred and one comments in one topic (over the limit of 200 rows in a table) are a warning: 200 rows are drawn in the order of their time and the last is listed under the picture; the caption still counts all 201",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 215
+  },
+  {
+   "name": "2518-bcf-grid",
+   "title": "The large case: twelve topics in four status bands with comments, components, viewpoints and attachments: every card has one width, every row of cards the height of its tallest, every column the width its widest word needs and nothing overlaps",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 71
+  },
+  {
+   "name": "2519-bcf-dark",
+   "title": "The issue record under the night theme: the cards and the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-bim-issues"
+   ],
+   "items": 38
+  },
+  {
+   "name": "2520-ids-full",
+   "title": "A full set: four specifications in the three IFC versions with every facet type, all three cardinalities, identifiers, descriptions and notes, four results (two for one specification, which are not added together) and one specification with no result",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 36
+  },
+  {
+   "name": "2521-ids-worked",
+   "title": "The worked example: two specifications (Walls are classified with three facets, Doors have a name with two), two results for the walls (148 checked, 12 failed, 136 passed; 140 checked, 31 failed, 109 passed) and none for the doors, whose block says so",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2522-ids-empty",
+   "title": "No specification is a warning: only the caption (0 specifications, 0 facets, 0 results) stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2523-ids-one-spec",
+   "title": "One specification with one facet on each side and one result: the caption uses the singular (1 specification, 2 facets, 1 result)",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2524-ids-versions",
+   "title": "The three IFC versions are written exactly as IFC2X3, IFC4 and IFC4X3 and drawn in the header of each block",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2525-ids-no-result",
+   "title": "A specification with no result says so in its block; with no result at all the table is not drawn and the statement stands alone",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2526-ids-two-results",
+   "title": "Several results for one specification are separate rows in the order written; nothing is added across them and a result with no title leaves its cell blank",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2527-ids-zero",
+   "title": "Checked 0 and failed 0 passes 0; failed equal to checked passes 0; a large count is written in digits",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2528-ids-cardinality",
+   "title": "The three cardinalities on the requirement side (required green, optional grey, prohibited red) are also written in the head of each card; applicability cards carry no cardinality",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2529-ids-params",
+   "title": "Every facet type with all of its parameters, in the order the rules give them, drawn as label and text (predefined type, property set, data type, relation)",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2530-ids-facet-title",
+   "title": "A facet may be given a title, drawn as written under the head of its card; a material facet with no value has only its head",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2531-ids-notes",
+   "title": "Notes of a specification, a facet and a result are listed under the table in that order (specifications and their facets in the order written, then results)",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2532-ids-long",
+   "title": "Long names wrap at spaces and a long word widens the columns: title, description, identifier, facet title, parameters, result title, checker and notes; nothing is cut",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2533-ids-notes-element",
+   "title": "A note element of the drawing stands to the right of the record",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2534-ids-limit-specs",
+   "title": "More than twenty specifications is an error: the first twenty are drawn and the twenty-first is written under the table, with its facet",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 126
+  },
+  {
+   "name": "2535-ids-limit-facets",
+   "title": "More than twelve facets on one side of one specification is an error: the first twelve are drawn and the thirteenth is written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2536-ids-limit-results",
+   "title": "More than sixty results is an error: the first sixty are drawn and the sixty-first is written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 72
+  },
+  {
+   "name": "2537-ids-kind-spec",
+   "title": "A specification with another kind (set) is an error; it is still drawn as a specification",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2538-ids-kind-facet",
+   "title": "A facet with another kind (rule) is an error: it is not read and is written under the table with everything that was written on it",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2539-ids-kind-result",
+   "title": "A result with another kind (report) is an error: it is not read and is written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2540-ids-kind-missing",
+   "title": "A facet with no kind and a result with no kind are a warning while drafting and an error in a review: neither is read, both are written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2541-ids-spec-title-missing",
+   "title": "A specification with no title is a warning while drafting and an error in a review: it is left out and written under the table with its description and its facets",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2542-ids-spec-duplicate",
+   "title": "Two specifications with one title ignoring capital letters are a warning: the second is left out and written under the table with its facets",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2543-ids-version-missing",
+   "title": "A specification with no IFC version is a warning while drafting and an error in a review: the header says so",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2544-ids-version-wrong",
+   "title": "An IFC version that is not IFC2X3, IFC4 or IFC4X3 (IFC5, and ifc4 in lower case) is an error: the header writes it followed by (not read)",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2545-ids-identifier-duplicate",
+   "title": "Two specifications with one identifier ignoring capital letters are an error: both are drawn",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2546-ids-no-applicability",
+   "title": "A specification with no applicability facet is a warning while drafting and an error in a review, and one with no requirement facet is a warning: the empty column says No facet written",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2547-ids-side-missing",
+   "title": "A facet with no side is a warning while drafting and an error in a review, and a side that is not applicability or requirement (precondition) is an error: neither is placed and both are written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2548-ids-type-wrong",
+   "title": "A facet type that is not one of the six (geometry) is an error: the facet is not placed and is written under the table; a missing type is a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2549-ids-param-missing",
+   "title": "A required parameter that is not written (the name of an entity, both names of a property) is a warning while drafting and an error in a review: the card says not written",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2550-ids-param-unused",
+   "title": "A parameter the facet type does not use (a system on an entity facet) is an error: it is not drawn and is written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2551-ids-cardinality-missing",
+   "title": "A requirement facet with no cardinality is a warning while drafting and an error in a review, and one with a word that is not required, optional or prohibited (mandatory) is an error: the card says cardinality not written or cardinality not read, followed by the word, and has a dashed outline",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2552-ids-cardinality-applicability",
+   "title": "A cardinality written on an applicability facet is an error: it is not drawn and is written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2553-ids-result-spec",
+   "title": "A result for a specification that is not drawn (a name nobody wrote) and a result with no spec are errors in a review: neither is a row and both are written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2554-ids-result-counts",
+   "title": "A checked or failed that is not a whole number (-3, 4.5, many), one that is missing, and a failed larger than checked are errors or warnings as the rules say: none is a row and all are written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2555-ids-result-checker",
+   "title": "A result with no checker is a warning while drafting and an error in a review: it is drawn, and the cell says not written",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2556-ids-outside-spec",
+   "title": "A specification written inside a specification is an error: the inner one is still drawn as a block of its own",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2557-ids-outside-facet",
+   "title": "A facet written outside every specification and a result written inside one are errors: neither is read and both are written under the table",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2558-ids-grid",
+   "title": "The large case: twelve specifications with every facet type and cardinality and nine results: every block is as wide as its widest word needs, every card as high as its text needs and nothing overlaps",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 119
+  },
+  {
+   "name": "2559-ids-dark",
+   "title": "The information requirements under the night theme: the cards keep their own stripes and the text of each is repaired against its fill",
+   "rules": [
+    "rendering-bim-requirements"
+   ],
+   "items": 36
+  },
+  {
+   "name": "2560-emissions-worked",
+   "title": "The worked example: two factors (Natural gas 0.184 kg CO2e per kWh, Diesel 2.68 per litre) and three scope 1 activities: 48200 kWh x 0.184 = 8868.8 kg = 8.869 t; 3150.5 litre x 2.68 = 8443.34 kg = 8.443 t; 0.5 kWh x 0.184 = 0.092 kg = 0.000 t; the scope 1 total adds the unrounded 17312.232 kg and rounds once to 17.312 t",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2561-emissions-full",
+   "title": "A full inventory: a bakery with six activities in the three scopes, five factors (one factor used by two activities), a note of the drawing, the boundary and the totals per scope",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2562-emissions-rounding",
+   "title": "A total rounds once: two activities of 0.4 kg each are 0.000 t each, and their total 0.8 kg is 0.001 t (the sum of the two rounded values would be 0.000)",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2563-emissions-half",
+   "title": "Rounding half away from zero at three decimals of tonnes: 1.5 kg is 0.0015 t, drawn 0.002 t; 1.4999 kg is 0.001 t; 0.5 kg is 0.001 t; 0.4999 kg is 0.000 t",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2564-emissions-zero",
+   "title": "An amount of zero and a factor of zero are read and computed: 0 kg and 0.000 t, counted as computed in the totals",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2565-emissions-scopes",
+   "title": "One activity in each scope, and scopes with nothing: the totals table always has Scope 1, Scope 2, Scope 3 and Total, with 0 and 0.000 where nothing was computed",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2566-emissions-shared-factor",
+   "title": "Two activities use one factor: the factor table says Used by 2 and each activity row repeats the factor cell",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2567-emissions-single",
+   "title": "One activity and one factor: the caption uses the singular (1 activity, 1 factor)",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2568-emissions-factors-only",
+   "title": "Factors and no activity: the caption says 0 activities, the table of the activities is not drawn and the totals are all zero",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2569-emissions-no-factor",
+   "title": "An activity with no factor is a warning: its factor cell says no factor, its results say not computed, and it is listed under Not computed; it is counted in Activities but not in Computed",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2570-emissions-mismatch",
+   "title": "A unit that differs from the factor (MWh against kWh) is an error: nothing is converted, the row shows the factor and says not computed, and the activity is listed under Not computed",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2571-emissions-unit-case",
+   "title": "Units are compared ignoring capital letters and extra spaces: KWH against kWh agrees and the row is computed",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2572-emissions-link-second",
+   "title": "A second factor for one activity is an error: the first link written is used, the second is not counted and is listed under Not counted",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2573-emissions-link-reverse",
+   "title": "A use link that runs from a factor to an activity is an error: it is not counted and is listed under Not counted, so the activity has no factor",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2574-emissions-link-kind",
+   "title": "A link with another kind (causes) is an error: it is not counted and is listed under Not counted",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2575-emissions-kind-other",
+   "title": "An element with another kind (asset) is an error: it is not counted and is listed under Not counted",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2576-emissions-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is not counted and is listed under Not counted",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2577-emissions-name-missing",
+   "title": "An activity and a factor with no title are a warning while drafting and an error in a review: they are drawn as Activity 2 and Factor 2",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2578-emissions-scope-bad",
+   "title": "A scope that is not written is a warning while drafting and an error in a review, one that is not 1, 2 or 3 is an error: the table says not written and not read: 4; a computed activity with no valid scope is in the row No valid scope and in the total only",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2579-emissions-amount-missing",
+   "title": "An activity with no amount is a warning while drafting and an error in a review: the amount cell says not written (with the unit it is missing) and it is listed under Not computed",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2580-emissions-amount-bad",
+   "title": "An amount that is not a number, is negative, has more than three decimals or has a comma is an error: the cell says not read and the activity is not computed",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2581-emissions-unit-missing",
+   "title": "An activity with no unit is a warning while drafting and an error in a review: the amount cell says no unit written; it is computed (the factor value is read)",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2582-emissions-evidence-missing",
+   "title": "An activity with no evidence is a warning while drafting and an error in a review: the evidence cell is empty",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2583-emissions-factor-missing",
+   "title": "A factor with no value, no unit (per), no source or no year is a warning while drafting and an error in a review: the cells say not written",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2584-emissions-factor-bad",
+   "title": "A factor value that is not a number or has more than six decimals, and a year that is not four digits, are errors: the cells say not read; an activity that uses a factor whose value is not read is not computed",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2585-emissions-boundary-missing",
+   "title": "No organisation and no approach are a warning while drafting and an error in a review: the boundary says not written",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2586-emissions-period-missing",
+   "title": "No period_start is a warning while drafting and an error in a review: the period says not written to 2025-12-31",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2587-emissions-period-bad",
+   "title": "A period_start that is not a real date (2025-02-30) and a period_end that is not a date are errors: the period says not read",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2588-emissions-period-order",
+   "title": "A period_end before period_start is an error: both dates are drawn as written",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2589-emissions-duplicate",
+   "title": "Two activities with one title and two factors with one title (capital letters ignored) are warnings: all are counted",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2590-emissions-outside",
+   "title": "An activity written inside an activity is an error: the inner one is still counted and drawn as a row of its own",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2591-emissions-empty",
+   "title": "Nothing written is a warning: the caption (0 activities, 0 factors), the boundary, the zero totals and the lists stand (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2592-emissions-no-options",
+   "title": "No option of the view written: the boundary says not written for the organisation, the period and the approach (a warning while drafting, an error in a review)",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2593-emissions-no-valid-scope",
+   "title": "An activity whose scope is not 1, 2 or 3 but that was computed has its own row, No valid scope, between Scope 3 and Total; the total adds it",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2594-emissions-digits",
+   "title": "The largest numbers: an amount of 12 digits and 3 decimals times a factor of 6 digits and 6 decimals, written in full (nine decimals of kg) and rounded once to tonnes",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2595-emissions-long",
+   "title": "Long names wrap at spaces and a long word widens its column: the organisation, the approach, an activity, its unit and evidence, a factor, its unit and source; nothing is cut",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2596-emissions-notes",
+   "title": "Notes of the drawing stand to the right: two note elements, one under the other",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2597-emissions-limit-activities",
+   "title": "More than 40 activities is an error: the 41st and its link are not counted and are listed under Not counted, and the 41st is in no total; the others are drawn",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 58
+  },
+  {
+   "name": "2598-emissions-limit-factors",
+   "title": "More than 20 factors is an error: the 21st is not counted and is listed under Not counted; the 20 others are in the table of the factors",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 38
+  },
+  {
+   "name": "2599-emissions-dark",
+   "title": "The emissions inventory under the night theme: the tables keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-emissions-inventory"
+   ],
+   "items": 27
   }
  ]
 }

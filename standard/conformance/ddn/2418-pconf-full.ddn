@@ -1,0 +1,470 @@
+version ddn-next-1
+
+element "conf::sr" as "object"
+    with
+        id "conf::sr"
+        title "Received"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+                note "Orders enter here once the customer has confirmed the basket."
+
+element "conf::sp" as "object"
+    with
+        id "conf::sp"
+        title "Paid"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::sk" as "object"
+    with
+        id "conf::sk"
+        title "Packed"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::ss" as "object"
+    with
+        id "conf::ss"
+        title "Shipped"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::sd" as "object"
+    with
+        id "conf::sd"
+        title "Delivered"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::sc" as "object"
+    with
+        id "conf::sc"
+        title "Cancelled"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::O-101-1" as "object"
+    with
+        id "conf::O-101-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-101"
+                activity "Change address"
+                at "2026-03-02T08:00"
+
+element "conf::O-101-2" as "object"
+    with
+        id "conf::O-101-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-101"
+                activity "Pay"
+                at "2026-03-02T08:10"
+
+element "conf::O-101-3" as "object"
+    with
+        id "conf::O-101-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-101"
+                activity "Pack"
+                at "2026-03-02T08:20"
+
+element "conf::O-101-4" as "object"
+    with
+        id "conf::O-101-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-101"
+                activity "Ship"
+                at "2026-03-02T08:30"
+
+element "conf::O-101-5" as "object"
+    with
+        id "conf::O-101-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-101"
+                activity "Deliver"
+                at "2026-03-02T08:40"
+
+element "conf::O-102-1" as "object"
+    with
+        id "conf::O-102-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-102"
+                activity "Pay"
+                at "2026-03-02T08:00"
+
+element "conf::O-102-2" as "object"
+    with
+        id "conf::O-102-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-102"
+                activity "Pack"
+                at "2026-03-02T08:10"
+
+element "conf::O-102-3" as "object"
+    with
+        id "conf::O-102-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-102"
+                activity "Ship"
+                at "2026-03-02T08:20"
+
+element "conf::O-102-4" as "object"
+    with
+        id "conf::O-102-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-102"
+                activity "Return to depot"
+                at "2026-03-02T08:30"
+
+element "conf::O-102-5" as "object"
+    with
+        id "conf::O-102-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-102"
+                activity "Ship"
+                at "2026-03-02T08:40"
+
+element "conf::O-102-6" as "object"
+    with
+        id "conf::O-102-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-102"
+                activity "Deliver"
+                at "2026-03-02T08:50"
+
+element "conf::O-103-1" as "object"
+    with
+        id "conf::O-103-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-103"
+                activity "Pay"
+                at "2026-03-02T08:00"
+
+element "conf::O-103-2" as "object"
+    with
+        id "conf::O-103-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-103"
+                activity "Ship"
+                at "2026-03-02T08:10"
+
+element "conf::O-104-1" as "object"
+    with
+        id "conf::O-104-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-104"
+                activity "Pay"
+                at "2026-03-03T08:00"
+
+element "conf::O-104-2" as "object"
+    with
+        id "conf::O-104-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-104"
+                activity "Pack"
+                at "2026-03-03T08:10"
+
+element "conf::O-104-3" as "object"
+    with
+        id "conf::O-104-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-104"
+                activity "Ship"
+                at "2026-03-03T08:20"
+
+element "conf::O-105-1" as "object"
+    with
+        id "conf::O-105-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-105"
+                activity "Cancel"
+                at "2026-03-03T08:00"
+
+element "conf::O-106-1" as "object"
+    with
+        id "conf::O-106-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-106"
+                activity "Pay"
+                at "2026-03-03T08:00"
+
+element "conf::O-106-2" as "object"
+    with
+        id "conf::O-106-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-106"
+                activity "Pack"
+                at "2026-03-03T08:10"
+
+element "conf::O-106-3" as "object"
+    with
+        id "conf::O-106-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "O-106"
+                activity "Pay"
+                at "2026-03-03T08:20"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::sr"
+            item
+                definition
+                    id "conf::sr"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Change address"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::sr"
+            item
+                definition
+                    id "conf::sp"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Pay"
+
+relation "conf::t3" as "assoc"
+    with
+        id "conf::t3"
+        endpoints
+            item
+                definition
+                    id "conf::sr"
+            item
+                definition
+                    id "conf::sc"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Cancel"
+
+relation "conf::t4" as "assoc"
+    with
+        id "conf::t4"
+        endpoints
+            item
+                definition
+                    id "conf::sr"
+            item
+                definition
+                    id "conf::sc"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Expire"
+                note "An unpaid order lapses after seven days."
+
+relation "conf::t5" as "assoc"
+    with
+        id "conf::t5"
+        endpoints
+            item
+                definition
+                    id "conf::sp"
+            item
+                definition
+                    id "conf::sk"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Pack"
+
+relation "conf::t6" as "assoc"
+    with
+        id "conf::t6"
+        endpoints
+            item
+                definition
+                    id "conf::sp"
+            item
+                definition
+                    id "conf::sc"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Cancel"
+
+relation "conf::t7" as "assoc"
+    with
+        id "conf::t7"
+        endpoints
+            item
+                definition
+                    id "conf::sk"
+            item
+                definition
+                    id "conf::ss"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Ship"
+
+relation "conf::t8" as "assoc"
+    with
+        id "conf::t8"
+        endpoints
+            item
+                definition
+                    id "conf::ss"
+            item
+                definition
+                    id "conf::sd"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Deliver"
+
+relation "conf::t9" as "assoc"
+    with
+        id "conf::t9"
+        endpoints
+            item
+                definition
+                    id "conf::ss"
+            item
+                definition
+                    id "conf::sk"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Return to depot"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "Online orders replayed against the order model: a full record"
+        selection
+            include
+                item
+                    id "conf::sr"
+                item
+                    id "conf::sp"
+                item
+                    id "conf::sk"
+                item
+                    id "conf::ss"
+                item
+                    id "conf::sd"
+                item
+                    id "conf::sc"
+                item
+                    id "conf::O-101-1"
+                item
+                    id "conf::O-101-2"
+                item
+                    id "conf::O-101-3"
+                item
+                    id "conf::O-101-4"
+                item
+                    id "conf::O-101-5"
+                item
+                    id "conf::O-102-1"
+                item
+                    id "conf::O-102-2"
+                item
+                    id "conf::O-102-3"
+                item
+                    id "conf::O-102-4"
+                item
+                    id "conf::O-102-5"
+                item
+                    id "conf::O-102-6"
+                item
+                    id "conf::O-103-1"
+                item
+                    id "conf::O-103-2"
+                item
+                    id "conf::O-104-1"
+                item
+                    id "conf::O-104-2"
+                item
+                    id "conf::O-104-3"
+                item
+                    id "conf::O-105-1"
+                item
+                    id "conf::O-106-1"
+                item
+                    id "conf::O-106-2"
+                item
+                    id "conf::O-106-3"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t8"
+                item
+                    id "conf::t9"
+        projection
+            options
+        background
+            color "#ffffff"

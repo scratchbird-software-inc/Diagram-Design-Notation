@@ -1,0 +1,119 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Start"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Left"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Right"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::C1-1" as "object"
+    with
+        id "conf::C1-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Go left"
+                at "2026-03-02T08:00"
+
+element "conf::C1-2" as "object"
+    with
+        id "conf::C1-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Cross"
+                at "2026-03-02T08:10"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Go left"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Go right"
+
+relation "conf::t3" as "assoc"
+    with
+        id "conf::t3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Cross"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "A step between two states of one rank is a bracket in the gap on their right"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::C1-1"
+                item
+                    id "conf::C1-2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        projection
+            options
+        background
+            color "#ffffff"

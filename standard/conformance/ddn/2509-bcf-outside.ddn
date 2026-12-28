@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Outer"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t2"
+            item
+                id "conf::a"
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "Inner"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "A comment"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+        members
+            item
+                id "conf::b"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Inner object"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+        members
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "A topic inside a topic and an object inside an object are errors: the inner topic is drawn as a topic of its own after the outer one and the inner object is not read"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        background
+            color "#ffffff"

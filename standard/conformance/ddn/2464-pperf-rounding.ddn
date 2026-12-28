@@ -1,0 +1,132 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Go"
+                at "2026-03-02T09:00:00"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Stop"
+                at "2026-03-02T09:01:00"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "B"
+                activity "Go"
+                at "2026-03-02T09:00:00"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "B"
+                activity "Stop"
+                at "2026-03-02T09:01:00"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C"
+                activity "Go"
+                at "2026-03-02T09:00:00"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C"
+                activity "Stop"
+                at "2026-03-02T09:02:00"
+
+element "conf::d1" as "object"
+    with
+        id "conf::d1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "D"
+                activity "Quick"
+                at "2026-03-02T09:00:00"
+
+element "conf::d2" as "object"
+    with
+        id "conf::d2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "D"
+                activity "Done"
+                at "2026-03-02T09:00:30"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "E"
+                activity "Quick"
+                at "2026-03-02T09:00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "E"
+                activity "Done"
+                at "2026-03-02T09:00:31"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "A mean is rounded as a length: three cases of 1 min, 1 min and 2 min have a mean of 80 s, written 1 min; a mean under a minute is in seconds and a half rounds up: 30 s and 31 s give 30.5 s, written 31 s"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+        projection
+            options
+        background
+            color "#ffffff"

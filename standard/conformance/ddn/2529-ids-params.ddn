@@ -1,0 +1,118 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Every facet type"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+            item
+                id "conf::s1f3"
+            item
+                id "conf::s1f4"
+            item
+                id "conf::s1f5"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCDOOR"
+                predefined_type "DOOR"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "attribute"
+                name "Name"
+                value "D-01"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "classification"
+                value "Pr_30"
+                system "Uniclass 2015"
+
+element "conf::s1f3" as "object"
+    with
+        id "conf::s1f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "required"
+                property_set "Pset_DoorCommon"
+                name "FireRating"
+                value "60"
+                data_type "IFCLABEL"
+
+element "conf::s1f4" as "object"
+    with
+        id "conf::s1f4"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "optional"
+                value "Timber"
+
+element "conf::s1f5" as "object"
+    with
+        id "conf::s1f5"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "required"
+                entity "IFCBUILDINGSTOREY"
+                relation "IFCRELAGGREGATES"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "Every facet type with all of its parameters, in the order the rules give them, drawn as label and text (predefined type, property set, data type, relation)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::s1f3"
+                item
+                    id "conf::s1f4"
+                item
+                    id "conf::s1f5"
+        projection
+            options
+        background
+            color "#ffffff"

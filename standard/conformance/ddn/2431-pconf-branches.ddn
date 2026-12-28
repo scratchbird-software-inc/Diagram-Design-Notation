@@ -1,0 +1,210 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Request"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Approved"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Rejected"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Deferred"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Done"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::C1-1" as "object"
+    with
+        id "conf::C1-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Approve"
+                at "2026-03-02T08:00"
+
+element "conf::C1-2" as "object"
+    with
+        id "conf::C1-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C1"
+                activity "Finish"
+                at "2026-03-02T08:10"
+
+element "conf::C2-1" as "object"
+    with
+        id "conf::C2-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C2"
+                activity "Reject"
+                at "2026-03-03T08:00"
+
+element "conf::C3-1" as "object"
+    with
+        id "conf::C3-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C3"
+                activity "Defer"
+                at "2026-03-04T08:00"
+
+element "conf::C3-2" as "object"
+    with
+        id "conf::C3-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "C3"
+                activity "Approve"
+                at "2026-03-04T08:10"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Approve"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Reject"
+
+relation "conf::t3" as "assoc"
+    with
+        id "conf::t3"
+        endpoints
+            item
+                definition
+                    id "conf::r"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Defer"
+
+relation "conf::t4" as "assoc"
+    with
+        id "conf::t4"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Finish"
+
+relation "conf::t5" as "assoc"
+    with
+        id "conf::t5"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Approve"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "Three branches from the initial state stand in one column, centred against the tallest column"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::C1-1"
+                item
+                    id "conf::C1-2"
+                item
+                    id "conf::C2-1"
+                item
+                    id "conf::C3-1"
+                item
+                    id "conf::C3-2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "W-1"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "required"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "required"
+                property_set "Pset_WallCommon"
+                name "FireRating"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Doors have a name"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4X3"
+        members
+            item
+                id "conf::s2f0"
+            item
+                id "conf::s2f1"
+
+element "conf::s2f0" as "object"
+    with
+        id "conf::s2f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCDOOR"
+
+element "conf::s2f1" as "object"
+    with
+        id "conf::s2f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "A specification with no result says so in its block; with no result at all the table is not drawn and the statement stands alone"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2f0"
+                item
+                    id "conf::s2f1"
+        projection
+            options
+        background
+            color "#ffffff"

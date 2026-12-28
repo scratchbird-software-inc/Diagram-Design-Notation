@@ -1,0 +1,216 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Intake"
+                at "2026-03-01T00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Close"
+                at "2026-03-01T00:20"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C2"
+                activity "Intake"
+                at "2026-03-01T01:00"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C2"
+                activity "Close"
+                at "2026-03-01T01:20"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C3"
+                activity "Intake"
+                at "2026-03-01T02:00"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C3"
+                activity "Close"
+                at "2026-03-01T02:20"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C4"
+                activity "Referral"
+                at "2026-03-01T03:00"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C4"
+                activity "Close"
+                at "2026-03-01T03:20"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C5"
+                activity "Referral"
+                at "2026-03-01T04:00"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C5"
+                activity "Close"
+                at "2026-03-01T04:20"
+
+element "conf::e11" as "object"
+    with
+        id "conf::e11"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C6"
+                activity "Walk-in"
+                at "2026-03-01T05:00"
+
+element "conf::e12" as "object"
+    with
+        id "conf::e12"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C6"
+                activity "Close"
+                at "2026-03-01T05:20"
+
+element "conf::e13" as "object"
+    with
+        id "conf::e13"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C7"
+                activity "Walk-in"
+                at "2026-03-01T06:00"
+
+element "conf::e14" as "object"
+    with
+        id "conf::e14"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C7"
+                activity "Close"
+                at "2026-03-01T06:20"
+
+element "conf::e15" as "object"
+    with
+        id "conf::e15"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C8"
+                activity "Walk-in"
+                at "2026-03-01T07:00"
+
+element "conf::e16" as "object"
+    with
+        id "conf::e16"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C8"
+                activity "Review"
+                at "2026-03-01T07:20"
+
+element "conf::e17" as "object"
+    with
+        id "conf::e17"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C8"
+                activity "Close"
+                at "2026-03-01T07:40"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "Shares are whole percents with a half rounded up: eight cases, three begin at Intake (38%, 37.5 rounded up), two at Referral (25%), three at Walk-in (38%); the variants one case in eight is 13% (12.5 rounded up)"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+                item
+                    id "conf::e11"
+                item
+                    id "conf::e12"
+                item
+                    id "conf::e13"
+                item
+                    id "conf::e14"
+                item
+                    id "conf::e15"
+                item
+                    id "conf::e16"
+                item
+                    id "conf::e17"
+        projection
+            options
+        background
+            color "#ffffff"

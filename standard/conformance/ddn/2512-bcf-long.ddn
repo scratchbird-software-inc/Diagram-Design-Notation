@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "The supply duct on grid line C passes through the structural beam at the corridor of the second floor of the east wing"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Waiting for the answer of the mechanical designer"
+                priority "Extraordinarilylongpriorityword"
+                assigned_to "Priya Nair of the mechanical design team and the site coordination office"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "The duct on grid line C meets the beam at the corridor and neither can move without changing the ceiling height of the whole wing, so please tell us which one moves."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Tom Alexandria Montgomery"
+                at "2026-03-09T10:20"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "Supply duct that serves the whole of the east wing of the building"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "A view from the corridor looking east along the whole wing"
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "level-two-corridor-looking-east-from-grid-line-b-before-the-change.png"
+                note "Taken before the beam was moved."
+
+element "conf::t1c3" as "object"
+    with
+        id "conf::t1c3"
+        title "Results of the whole coordination run"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "coordination-run-of-the-whole-building-07-march-2026.nwd"
+                supported "no"
+                reason "A closed file format that this record keeps as a file and does not open or convert."
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the card, the column and the table: the topic title, the status, the comment, the author, the component name, the GUID column, the file name and the reason; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+                item
+                    id "conf::t1c3"
+        background
+            color "#ffffff"

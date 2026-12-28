@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Check the stair width"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "Measured on site"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-02T09:00"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "One topic with one comment on the least that is written: the caption reads 1 topic, 1 comment, 0 components, 0 viewpoints, 0 attachments; the other three tables say None written and the report says 0 of 0"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+        background
+            color "#ffffff"

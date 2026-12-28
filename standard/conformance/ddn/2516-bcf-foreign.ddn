@@ -1,0 +1,83 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Wrong places"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "A comment"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+                note "A note on a comment"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "A component"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "0Rx1BqAnL5DvGJm_c8hU$e"
+                author "Ben"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "An attachment"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "a.pdf"
+                supported "yes"
+                snapshot "a.png"
+
+element "conf::t1c3" as "object"
+    with
+        id "conf::t1c3"
+        title ""
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "v.png"
+                reason "A reason on a viewpoint"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "A field written on a kind that does not read it is an error and is listed with its value under the picture, so that it is not lost: a note and an ifc_guid on a comment, an author on a component, a snapshot on an attachment; the fields that belong stay in the tables"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+                item
+                    id "conf::t1c3"
+        background
+            color "#ffffff"

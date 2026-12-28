@@ -1,0 +1,132 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Bad value"
+        metadata
+            x_emissions
+                kind "factor"
+                value "high"
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f2" as "object"
+    with
+        id "conf::f2"
+        title "Many decimals"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.1234567
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::f3" as "object"
+    with
+        id "conf::f3"
+        title "Bad year"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.2
+                per "kWh"
+                source "Supplier statement"
+                year "recent"
+
+element "conf::f4" as "object"
+    with
+        id "conf::f4"
+        title "Short year"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.2
+                per "kWh"
+                source "Supplier statement"
+                year 25
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Shop"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 1000
+                unit "kWh"
+                evidence "Invoices"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Office"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 1000
+                unit "kWh"
+                evidence "Invoices"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u2" as "assoc"
+    with
+        id "conf::u2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::f3"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "A factor value that is not a number or has more than six decimals, and a year that is not four digits, are errors: the cells say not read; an activity that uses a factor whose value is not read is not computed"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::f2"
+                item
+                    id "conf::f3"
+                item
+                    id "conf::f4"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::u2"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"

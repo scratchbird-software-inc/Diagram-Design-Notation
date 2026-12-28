@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this log yet"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "Nothing written is a warning: the caption reads 0 events, 0 cases, 0 variants and the two fixed lines stand, with no table (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"

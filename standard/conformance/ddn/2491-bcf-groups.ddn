@@ -1,0 +1,79 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "First"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "Second"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Review"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t3" as "container"
+    with
+        id "conf::t3"
+        title "Third"
+        metadata
+            x_bcf
+                kind "topic"
+                status "open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t4" as "container"
+    with
+        id "conf::t4"
+        title "Fourth"
+        metadata
+            x_bcf
+                kind "topic"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t5" as "container"
+    with
+        id "conf::t5"
+        title "Fifth"
+        metadata
+            x_bcf
+                kind "topic"
+                status " OPEN "
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "Status bands: the words Open, open and  OPEN  are one band (named by the first spelling, Open) and stand first because they were written first; Review is the second band; a topic with no status stands last in the band No status written"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+        background
+            color "#ffffff"

@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Electricity bought from the regional grid under the standard supply contract"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.233
+                per "kilowatt-hour-of-metered-consumption"
+                source "Annual statement of the supplier for the previous calendar year, published on its website"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Electricity used in the production hall, the cold store and the loading yard of the main bakery"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 36400
+                unit "kilowatt-hour-of-metered-consumption"
+                evidence "Electricity bills for the whole year, checked against the readings of the main meter and the three sub-meters"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens its column: the organisation, the approach, an activity, its unit and evidence, a factor, its unit and source; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::u1"
+        projection
+            options
+                organisation "The Corner Bakery Limited and every subsidiary, branch and franchised shop that operates under its trading name in the region"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control: every site the company runs, including leased premises, is included in full, and sites it only owns are left out"
+        background
+            color "#ffffff"

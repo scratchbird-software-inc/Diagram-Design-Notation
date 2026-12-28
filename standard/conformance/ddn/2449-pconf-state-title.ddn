@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "Received"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::p" as "object"
+    with
+        id "conf::p"
+        title "Paid"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title " paid "
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::x" as "object"
+    with
+        id "conf::x"
+        metadata
+            x_pconformance
+                kind "state"
+                note "No name yet"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "A state with no title is a warning while drafting and an error in a review; two states with one title (ignoring capital letters) are an error: the second is left out"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::p"
+                item
+                    id "conf::q"
+                item
+                    id "conf::x"
+        projection
+            options
+        background
+            color "#ffffff"

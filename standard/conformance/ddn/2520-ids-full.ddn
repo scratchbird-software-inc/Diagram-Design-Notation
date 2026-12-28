@@ -1,0 +1,326 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls carry a classification and a fire rating"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "REQ-01"
+                description "Every wall in the model is classified and has its fire rating written."
+                note "Checked at the end of each design stage."
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+            item
+                id "conf::s1f3"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "property"
+                property_set "Pset_WallCommon"
+                name "IsExternal"
+                value "TRUE"
+                data_type "IFCBOOLEAN"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "required"
+                value "EF_25"
+                system "Uniclass 2015"
+                note "The code is the one the cost plan uses."
+
+element "conf::s1f3" as "object"
+    with
+        id "conf::s1f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "required"
+                property_set "Pset_WallCommon"
+                name "FireRating"
+                data_type "IFCLABEL"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Doors are timber with a name"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "REQ-02"
+                description "Doors in the public areas are timber and every door has a name."
+        members
+            item
+                id "conf::s2f0"
+            item
+                id "conf::s2f1"
+            item
+                id "conf::s2f2"
+            item
+                id "conf::s2f3"
+
+element "conf::s2f0" as "object"
+    with
+        id "conf::s2f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCDOOR"
+                predefined_type "DOOR"
+
+element "conf::s2f1" as "object"
+    with
+        id "conf::s2f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+                value "Timber"
+
+element "conf::s2f2" as "object"
+    with
+        id "conf::s2f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+element "conf::s2f3" as "object"
+    with
+        id "conf::s2f3"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "optional"
+                property_set "Pset_DoorCommon"
+                name "AcousticRating"
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "Spaces belong to a storey"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC2X3"
+        members
+            item
+                id "conf::s3f0"
+            item
+                id "conf::s3f1"
+            item
+                id "conf::s3f2"
+
+element "conf::s3f0" as "object"
+    with
+        id "conf::s3f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCSPACE"
+
+element "conf::s3f1" as "object"
+    with
+        id "conf::s3f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "partof"
+                cardinality "required"
+                entity "IFCBUILDINGSTOREY"
+                relation "IFCRELAGGREGATES"
+
+element "conf::s3f2" as "object"
+    with
+        id "conf::s3f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "prohibited"
+                name "Description"
+                value "TBC"
+                note "A description of TBC means the room was never checked."
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "Pipes name their system"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4X3"
+                identifier "REQ-04"
+                description "Not yet checked by anyone."
+        members
+            item
+                id "conf::s4f0"
+            item
+                id "conf::s4f1"
+
+element "conf::s4f0" as "object"
+    with
+        id "conf::s4f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCPIPESEGMENT"
+
+element "conf::s4f1" as "object"
+    with
+        id "conf::s4f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "ObjectType"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Model v2, 3 October"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls carry a classification and a fire rating"
+                checker "Design team own script"
+                checked 140
+                failed 31
+                note "The first run, before the fire ratings were added."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Model v3, 2 November"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls carry a classification and a fire rating"
+                checker "Solibri"
+                checked 148
+                failed 12
+
+element "conf::r3" as "object"
+    with
+        id "conf::r3"
+        title "Model v3, 2 November"
+        metadata
+            x_ids
+                kind "result"
+                spec "Doors are timber with a name"
+                checker "Solibri"
+                checked 36
+                failed 0
+
+element "conf::r4" as "object"
+    with
+        id "conf::r4"
+        title "Model v3, 2 November"
+        metadata
+            x_ids
+                kind "result"
+                spec "Spaces belong to a storey"
+                checker "Solibri"
+                checked 52
+                failed 3
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "A full set: four specifications in the three IFC versions with every facet type, all three cardinalities, identifiers, descriptions and notes, four results (two for one specification, which are not added together) and one specification with no result"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::s1f3"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2f0"
+                item
+                    id "conf::s2f1"
+                item
+                    id "conf::s2f2"
+                item
+                    id "conf::s2f3"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s3f0"
+                item
+                    id "conf::s3f1"
+                item
+                    id "conf::s3f2"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s4f0"
+                item
+                    id "conf::s4f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::r3"
+                item
+                    id "conf::r4"
+        projection
+            options
+        background
+            color "#ffffff"

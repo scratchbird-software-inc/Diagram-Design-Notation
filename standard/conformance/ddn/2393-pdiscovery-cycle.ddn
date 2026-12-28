@@ -1,0 +1,84 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "A"
+                at "2026-03-01T00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "B"
+                at "2026-03-01T00:20"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "C"
+                at "2026-03-01T00:40"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "A"
+                at "2026-03-01T01:00"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "B"
+                at "2026-03-01T01:20"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "C"
+                at "2026-03-01T01:40"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "A log that is one cycle: A, B, C, A, B, C; the walk begins at A, the arrow C to A goes back and is dashed, and the rows are A, B, C"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+        projection
+            options
+        background
+            color "#ffffff"

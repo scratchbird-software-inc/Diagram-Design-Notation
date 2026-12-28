@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Register"
+                at "2026-03-01T00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "C1"
+                activity "Check"
+                at "2026-03-01T00:20"
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Times are in the shop's local clock written as UTC"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the graph and the tables"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::n9"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

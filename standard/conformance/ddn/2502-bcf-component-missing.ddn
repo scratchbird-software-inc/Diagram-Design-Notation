@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Missing parts"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "No GUID"
+        metadata
+            x_bcf
+                kind "component"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "A component with no name or no GUID is a warning while drafting and an error in a review: the row says no name or not written, and In topics is -"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+        background
+            color "#ffffff"

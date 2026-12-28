@@ -1,0 +1,140 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Walls are classified"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+                identifier "W-1"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "classification"
+                cardinality "required"
+                value "EF_25"
+                system "Uniclass 2015"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "property"
+                cardinality "required"
+                property_set "Pset_WallCommon"
+                name "FireRating"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Doors have a name"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4X3"
+        members
+            item
+                id "conf::s2f0"
+            item
+                id "conf::s2f1"
+
+element "conf::s2f0" as "object"
+    with
+        id "conf::s2f0"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCDOOR"
+
+element "conf::s2f1" as "object"
+    with
+        id "conf::s2f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "attribute"
+                cardinality "required"
+                name "Name"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Model v3"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Solibri"
+                checked 148
+                failed 12
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "Model v2"
+        metadata
+            x_ids
+                kind "result"
+                spec "Walls are classified"
+                checker "Own script"
+                checked 140
+                failed 31
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "The worked example: two specifications (Walls are classified with three facets, Doors have a name with two), two results for the walls (148 checked, 12 failed, 136 passed; 140 checked, 31 failed, 109 passed) and none for the doors, whose block says so"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2f0"
+                item
+                    id "conf::s2f1"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+        projection
+            options
+        background
+            color "#ffffff"

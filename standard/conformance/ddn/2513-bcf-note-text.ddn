@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Notes"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "North view"
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "north.png"
+                note "Taken at noon"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "South view"
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "south.png"
+                note "Taken at dusk"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "Model extract"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "extract.ifc"
+                supported "yes"
+                reason "Opens in any viewer"
+
+element "conf::t1c3" as "object"
+    with
+        id "conf::t1c3"
+        title "Point cloud"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "scan.e57"
+                supported "no"
+                reason "Too large to keep here"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "The note of a viewpoint, the title of an attachment and the reason of an unsupported one stand in their tables and the report, in the order written"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+                item
+                    id "conf::t1c3"
+        background
+            color "#ffffff"

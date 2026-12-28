@@ -1,0 +1,1469 @@
+version ddn-next-1
+
+element "conf::s0" as "object"
+    with
+        id "conf::s0"
+        title "Intake"
+        metadata
+            x_pconformance
+                kind "state"
+                initial "yes"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Triage"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Assess"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Quote"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Offer"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Accept"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Contract"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Prepare"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Deliver"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Invoice"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s10" as "object"
+    with
+        id "conf::s10"
+        title "Collect"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s11" as "object"
+    with
+        id "conf::s11"
+        title "Close"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::s12" as "object"
+    with
+        id "conf::s12"
+        title "Hold"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s13" as "object"
+    with
+        id "conf::s13"
+        title "Review"
+        metadata
+            x_pconformance
+                kind "state"
+
+element "conf::s14" as "object"
+    with
+        id "conf::s14"
+        title "Refuse"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::s15" as "object"
+    with
+        id "conf::s15"
+        title "Archive"
+        metadata
+            x_pconformance
+                kind "state"
+                final "yes"
+
+element "conf::K-1-1" as "object"
+    with
+        id "conf::K-1-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-1"
+                activity "Do Intake"
+                at "2026-03-02T08:00"
+
+element "conf::K-1-2" as "object"
+    with
+        id "conf::K-1-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-1"
+                activity "Do Triage"
+                at "2026-03-02T08:10"
+
+element "conf::K-1-3" as "object"
+    with
+        id "conf::K-1-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-1"
+                activity "Do Assess"
+                at "2026-03-02T08:20"
+
+element "conf::K-2-1" as "object"
+    with
+        id "conf::K-2-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Intake"
+                at "2026-03-03T08:00"
+
+element "conf::K-2-2" as "object"
+    with
+        id "conf::K-2-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Triage"
+                at "2026-03-03T08:10"
+
+element "conf::K-2-3" as "object"
+    with
+        id "conf::K-2-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Assess"
+                at "2026-03-03T08:20"
+
+element "conf::K-2-4" as "object"
+    with
+        id "conf::K-2-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Quote"
+                at "2026-03-03T08:30"
+
+element "conf::K-2-5" as "object"
+    with
+        id "conf::K-2-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Offer"
+                at "2026-03-03T08:40"
+
+element "conf::K-2-6" as "object"
+    with
+        id "conf::K-2-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Accept"
+                at "2026-03-03T08:50"
+
+element "conf::K-2-7" as "object"
+    with
+        id "conf::K-2-7"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Contract"
+                at "2026-03-03T09:00"
+
+element "conf::K-2-8" as "object"
+    with
+        id "conf::K-2-8"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-2"
+                activity "Do Prepare"
+                at "2026-03-03T09:10"
+
+element "conf::K-3-1" as "object"
+    with
+        id "conf::K-3-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-3"
+                activity "Do Intake"
+                at "2026-03-04T08:00"
+
+element "conf::K-3-2" as "object"
+    with
+        id "conf::K-3-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-3"
+                activity "Do Triage"
+                at "2026-03-04T08:10"
+
+element "conf::K-3-3" as "object"
+    with
+        id "conf::K-3-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-3"
+                activity "Do Assess"
+                at "2026-03-04T08:20"
+
+element "conf::K-3-4" as "object"
+    with
+        id "conf::K-3-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-3"
+                activity "Do Quote"
+                at "2026-03-04T08:30"
+
+element "conf::K-4-1" as "object"
+    with
+        id "conf::K-4-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Intake"
+                at "2026-03-05T08:00"
+
+element "conf::K-4-2" as "object"
+    with
+        id "conf::K-4-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Triage"
+                at "2026-03-05T08:10"
+
+element "conf::K-4-3" as "object"
+    with
+        id "conf::K-4-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Assess"
+                at "2026-03-05T08:20"
+
+element "conf::K-4-4" as "object"
+    with
+        id "conf::K-4-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Quote"
+                at "2026-03-05T08:30"
+
+element "conf::K-4-5" as "object"
+    with
+        id "conf::K-4-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Offer"
+                at "2026-03-05T08:40"
+
+element "conf::K-4-6" as "object"
+    with
+        id "conf::K-4-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Accept"
+                at "2026-03-05T08:50"
+
+element "conf::K-4-7" as "object"
+    with
+        id "conf::K-4-7"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Contract"
+                at "2026-03-05T09:00"
+
+element "conf::K-4-8" as "object"
+    with
+        id "conf::K-4-8"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Prepare"
+                at "2026-03-05T09:10"
+
+element "conf::K-4-9" as "object"
+    with
+        id "conf::K-4-9"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-4"
+                activity "Do Deliver"
+                at "2026-03-05T09:20"
+
+element "conf::K-5-1" as "object"
+    with
+        id "conf::K-5-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-5"
+                activity "Do Intake"
+                at "2026-03-06T08:00"
+
+element "conf::K-5-2" as "object"
+    with
+        id "conf::K-5-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-5"
+                activity "Do Triage"
+                at "2026-03-06T08:10"
+
+element "conf::K-5-3" as "object"
+    with
+        id "conf::K-5-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-5"
+                activity "Do Assess"
+                at "2026-03-06T08:20"
+
+element "conf::K-5-4" as "object"
+    with
+        id "conf::K-5-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-5"
+                activity "Do Quote"
+                at "2026-03-06T08:30"
+
+element "conf::K-5-5" as "object"
+    with
+        id "conf::K-5-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-5"
+                activity "Do Offer"
+                at "2026-03-06T08:40"
+
+element "conf::K-6-1" as "object"
+    with
+        id "conf::K-6-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Intake"
+                at "2026-03-07T08:00"
+
+element "conf::K-6-2" as "object"
+    with
+        id "conf::K-6-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Triage"
+                at "2026-03-07T08:10"
+
+element "conf::K-6-3" as "object"
+    with
+        id "conf::K-6-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Assess"
+                at "2026-03-07T08:20"
+
+element "conf::K-6-4" as "object"
+    with
+        id "conf::K-6-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Quote"
+                at "2026-03-07T08:30"
+
+element "conf::K-6-5" as "object"
+    with
+        id "conf::K-6-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Offer"
+                at "2026-03-07T08:40"
+
+element "conf::K-6-6" as "object"
+    with
+        id "conf::K-6-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Accept"
+                at "2026-03-07T08:50"
+
+element "conf::K-6-7" as "object"
+    with
+        id "conf::K-6-7"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Contract"
+                at "2026-03-07T09:00"
+
+element "conf::K-6-8" as "object"
+    with
+        id "conf::K-6-8"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Prepare"
+                at "2026-03-07T09:10"
+
+element "conf::K-6-9" as "object"
+    with
+        id "conf::K-6-9"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Deliver"
+                at "2026-03-07T09:20"
+
+element "conf::K-6-10" as "object"
+    with
+        id "conf::K-6-10"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-6"
+                activity "Do Invoice"
+                at "2026-03-07T09:30"
+
+element "conf::K-7-1" as "object"
+    with
+        id "conf::K-7-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-7"
+                activity "Do Intake"
+                at "2026-03-08T08:00"
+
+element "conf::K-7-2" as "object"
+    with
+        id "conf::K-7-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-7"
+                activity "Do Triage"
+                at "2026-03-08T08:10"
+
+element "conf::K-7-3" as "object"
+    with
+        id "conf::K-7-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-7"
+                activity "Do Assess"
+                at "2026-03-08T08:20"
+
+element "conf::K-7-4" as "object"
+    with
+        id "conf::K-7-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-7"
+                activity "Do Quote"
+                at "2026-03-08T08:30"
+
+element "conf::K-7-5" as "object"
+    with
+        id "conf::K-7-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-7"
+                activity "Do Offer"
+                at "2026-03-08T08:40"
+
+element "conf::K-7-6" as "object"
+    with
+        id "conf::K-7-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-7"
+                activity "Do Accept"
+                at "2026-03-08T08:50"
+
+element "conf::K-8-1" as "object"
+    with
+        id "conf::K-8-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Intake"
+                at "2026-03-09T08:00"
+
+element "conf::K-8-2" as "object"
+    with
+        id "conf::K-8-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Triage"
+                at "2026-03-09T08:10"
+
+element "conf::K-8-3" as "object"
+    with
+        id "conf::K-8-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Assess"
+                at "2026-03-09T08:20"
+
+element "conf::K-8-4" as "object"
+    with
+        id "conf::K-8-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Quote"
+                at "2026-03-09T08:30"
+
+element "conf::K-8-5" as "object"
+    with
+        id "conf::K-8-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Offer"
+                at "2026-03-09T08:40"
+
+element "conf::K-8-6" as "object"
+    with
+        id "conf::K-8-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Accept"
+                at "2026-03-09T08:50"
+
+element "conf::K-8-7" as "object"
+    with
+        id "conf::K-8-7"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Contract"
+                at "2026-03-09T09:00"
+
+element "conf::K-8-8" as "object"
+    with
+        id "conf::K-8-8"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Prepare"
+                at "2026-03-09T09:10"
+
+element "conf::K-8-9" as "object"
+    with
+        id "conf::K-8-9"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Deliver"
+                at "2026-03-09T09:20"
+
+element "conf::K-8-10" as "object"
+    with
+        id "conf::K-8-10"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Invoice"
+                at "2026-03-09T09:30"
+
+element "conf::K-8-11" as "object"
+    with
+        id "conf::K-8-11"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-8"
+                activity "Do Collect"
+                at "2026-03-09T09:40"
+
+element "conf::K-9-1" as "object"
+    with
+        id "conf::K-9-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-9"
+                activity "Do Intake"
+                at "2026-03-10T08:00"
+
+element "conf::K-9-2" as "object"
+    with
+        id "conf::K-9-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-9"
+                activity "Do Triage"
+                at "2026-03-10T08:10"
+
+element "conf::K-9-3" as "object"
+    with
+        id "conf::K-9-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-9"
+                activity "Do Assess"
+                at "2026-03-10T08:20"
+
+element "conf::K-9-4" as "object"
+    with
+        id "conf::K-9-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-9"
+                activity "Do Quote"
+                at "2026-03-10T08:30"
+
+element "conf::K-9-5" as "object"
+    with
+        id "conf::K-9-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-9"
+                activity "Do Offer"
+                at "2026-03-10T08:40"
+
+element "conf::K-9-6" as "object"
+    with
+        id "conf::K-9-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-9"
+                activity "Do Accept"
+                at "2026-03-10T08:50"
+
+element "conf::K-9-7" as "object"
+    with
+        id "conf::K-9-7"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-9"
+                activity "Do Contract"
+                at "2026-03-10T09:00"
+
+element "conf::K-10-1" as "object"
+    with
+        id "conf::K-10-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-10"
+                activity "Do Intake"
+                at "2026-03-11T08:00"
+
+element "conf::K-10-2" as "object"
+    with
+        id "conf::K-10-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-10"
+                activity "Do Triage"
+                at "2026-03-11T08:10"
+
+element "conf::K-10-3" as "object"
+    with
+        id "conf::K-10-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-10"
+                activity "Do Assess"
+                at "2026-03-11T08:20"
+
+element "conf::K-11-1" as "object"
+    with
+        id "conf::K-11-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Intake"
+                at "2026-03-12T08:00"
+
+element "conf::K-11-2" as "object"
+    with
+        id "conf::K-11-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Triage"
+                at "2026-03-12T08:10"
+
+element "conf::K-11-3" as "object"
+    with
+        id "conf::K-11-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Assess"
+                at "2026-03-12T08:20"
+
+element "conf::K-11-4" as "object"
+    with
+        id "conf::K-11-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Quote"
+                at "2026-03-12T08:30"
+
+element "conf::K-11-5" as "object"
+    with
+        id "conf::K-11-5"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Offer"
+                at "2026-03-12T08:40"
+
+element "conf::K-11-6" as "object"
+    with
+        id "conf::K-11-6"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Accept"
+                at "2026-03-12T08:50"
+
+element "conf::K-11-7" as "object"
+    with
+        id "conf::K-11-7"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Contract"
+                at "2026-03-12T09:00"
+
+element "conf::K-11-8" as "object"
+    with
+        id "conf::K-11-8"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-11"
+                activity "Do Prepare"
+                at "2026-03-12T09:10"
+
+element "conf::K-12-1" as "object"
+    with
+        id "conf::K-12-1"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-12"
+                activity "Do Intake"
+                at "2026-03-13T08:00"
+
+element "conf::K-12-2" as "object"
+    with
+        id "conf::K-12-2"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-12"
+                activity "Do Triage"
+                at "2026-03-13T08:10"
+
+element "conf::K-12-3" as "object"
+    with
+        id "conf::K-12-3"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-12"
+                activity "Do Assess"
+                at "2026-03-13T08:20"
+
+element "conf::K-12-4" as "object"
+    with
+        id "conf::K-12-4"
+        metadata
+            x_pconformance
+                kind "event"
+                case "K-12"
+                activity "Do Quote"
+                at "2026-03-13T08:30"
+
+relation "conf::t0" as "assoc"
+    with
+        id "conf::t0"
+        endpoints
+            item
+                definition
+                    id "conf::s0"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Intake"
+
+relation "conf::t1" as "assoc"
+    with
+        id "conf::t1"
+        endpoints
+            item
+                definition
+                    id "conf::s1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Triage"
+
+relation "conf::t2" as "assoc"
+    with
+        id "conf::t2"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Assess"
+
+relation "conf::t3" as "assoc"
+    with
+        id "conf::t3"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::s4"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Quote"
+
+relation "conf::t4" as "assoc"
+    with
+        id "conf::t4"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::s5"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Offer"
+
+relation "conf::t5" as "assoc"
+    with
+        id "conf::t5"
+        endpoints
+            item
+                definition
+                    id "conf::s5"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Accept"
+
+relation "conf::t6" as "assoc"
+    with
+        id "conf::t6"
+        endpoints
+            item
+                definition
+                    id "conf::s6"
+            item
+                definition
+                    id "conf::s7"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Contract"
+
+relation "conf::t7" as "assoc"
+    with
+        id "conf::t7"
+        endpoints
+            item
+                definition
+                    id "conf::s7"
+            item
+                definition
+                    id "conf::s8"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Prepare"
+
+relation "conf::t8" as "assoc"
+    with
+        id "conf::t8"
+        endpoints
+            item
+                definition
+                    id "conf::s8"
+            item
+                definition
+                    id "conf::s9"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Deliver"
+
+relation "conf::t9" as "assoc"
+    with
+        id "conf::t9"
+        endpoints
+            item
+                definition
+                    id "conf::s9"
+            item
+                definition
+                    id "conf::s10"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Invoice"
+
+relation "conf::t10" as "assoc"
+    with
+        id "conf::t10"
+        endpoints
+            item
+                definition
+                    id "conf::s10"
+            item
+                definition
+                    id "conf::s11"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Do Collect"
+
+relation "conf::t11" as "assoc"
+    with
+        id "conf::t11"
+        endpoints
+            item
+                definition
+                    id "conf::s2"
+            item
+                definition
+                    id "conf::s14"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Escalate"
+
+relation "conf::t12" as "assoc"
+    with
+        id "conf::t12"
+        endpoints
+            item
+                definition
+                    id "conf::s14"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Resume"
+
+relation "conf::t13" as "assoc"
+    with
+        id "conf::t13"
+        endpoints
+            item
+                definition
+                    id "conf::s3"
+            item
+                definition
+                    id "conf::s12"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Pause"
+
+relation "conf::t14" as "assoc"
+    with
+        id "conf::t14"
+        endpoints
+            item
+                definition
+                    id "conf::s12"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Continue"
+
+relation "conf::t15" as "assoc"
+    with
+        id "conf::t15"
+        endpoints
+            item
+                definition
+                    id "conf::s4"
+            item
+                definition
+                    id "conf::s15"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Decline"
+
+relation "conf::t16" as "assoc"
+    with
+        id "conf::t16"
+        endpoints
+            item
+                definition
+                    id "conf::s15"
+            item
+                definition
+                    id "conf::s11"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Close the file"
+
+relation "conf::t17" as "assoc"
+    with
+        id "conf::t17"
+        endpoints
+            item
+                definition
+                    id "conf::s8"
+            item
+                definition
+                    id "conf::s8"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Track"
+
+relation "conf::t18" as "assoc"
+    with
+        id "conf::t18"
+        endpoints
+            item
+                definition
+                    id "conf::s10"
+            item
+                definition
+                    id "conf::s5"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Chase"
+
+relation "conf::t19" as "assoc"
+    with
+        id "conf::t19"
+        endpoints
+            item
+                definition
+                    id "conf::s6"
+            item
+                definition
+                    id "conf::s13"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Cancel"
+
+relation "conf::t20" as "assoc"
+    with
+        id "conf::t20"
+        endpoints
+            item
+                definition
+                    id "conf::s13"
+            item
+                definition
+                    id "conf::s11"
+        metadata
+            x_pconformance
+                kind "step"
+                activity "Close early"
+
+view "view" as "process.conformance@1"
+    with
+        id "view"
+        title "The large case: sixteen states, twenty-one steps (loops, steps back, steps within a rank) and twelve cases; every state stands at its rank, nothing overlaps and the table lists all twelve"
+        selection
+            include
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::s12"
+                item
+                    id "conf::s13"
+                item
+                    id "conf::s14"
+                item
+                    id "conf::s15"
+                item
+                    id "conf::K-1-1"
+                item
+                    id "conf::K-1-2"
+                item
+                    id "conf::K-1-3"
+                item
+                    id "conf::K-2-1"
+                item
+                    id "conf::K-2-2"
+                item
+                    id "conf::K-2-3"
+                item
+                    id "conf::K-2-4"
+                item
+                    id "conf::K-2-5"
+                item
+                    id "conf::K-2-6"
+                item
+                    id "conf::K-2-7"
+                item
+                    id "conf::K-2-8"
+                item
+                    id "conf::K-3-1"
+                item
+                    id "conf::K-3-2"
+                item
+                    id "conf::K-3-3"
+                item
+                    id "conf::K-3-4"
+                item
+                    id "conf::K-4-1"
+                item
+                    id "conf::K-4-2"
+                item
+                    id "conf::K-4-3"
+                item
+                    id "conf::K-4-4"
+                item
+                    id "conf::K-4-5"
+                item
+                    id "conf::K-4-6"
+                item
+                    id "conf::K-4-7"
+                item
+                    id "conf::K-4-8"
+                item
+                    id "conf::K-4-9"
+                item
+                    id "conf::K-5-1"
+                item
+                    id "conf::K-5-2"
+                item
+                    id "conf::K-5-3"
+                item
+                    id "conf::K-5-4"
+                item
+                    id "conf::K-5-5"
+                item
+                    id "conf::K-6-1"
+                item
+                    id "conf::K-6-2"
+                item
+                    id "conf::K-6-3"
+                item
+                    id "conf::K-6-4"
+                item
+                    id "conf::K-6-5"
+                item
+                    id "conf::K-6-6"
+                item
+                    id "conf::K-6-7"
+                item
+                    id "conf::K-6-8"
+                item
+                    id "conf::K-6-9"
+                item
+                    id "conf::K-6-10"
+                item
+                    id "conf::K-7-1"
+                item
+                    id "conf::K-7-2"
+                item
+                    id "conf::K-7-3"
+                item
+                    id "conf::K-7-4"
+                item
+                    id "conf::K-7-5"
+                item
+                    id "conf::K-7-6"
+                item
+                    id "conf::K-8-1"
+                item
+                    id "conf::K-8-2"
+                item
+                    id "conf::K-8-3"
+                item
+                    id "conf::K-8-4"
+                item
+                    id "conf::K-8-5"
+                item
+                    id "conf::K-8-6"
+                item
+                    id "conf::K-8-7"
+                item
+                    id "conf::K-8-8"
+                item
+                    id "conf::K-8-9"
+                item
+                    id "conf::K-8-10"
+                item
+                    id "conf::K-8-11"
+                item
+                    id "conf::K-9-1"
+                item
+                    id "conf::K-9-2"
+                item
+                    id "conf::K-9-3"
+                item
+                    id "conf::K-9-4"
+                item
+                    id "conf::K-9-5"
+                item
+                    id "conf::K-9-6"
+                item
+                    id "conf::K-9-7"
+                item
+                    id "conf::K-10-1"
+                item
+                    id "conf::K-10-2"
+                item
+                    id "conf::K-10-3"
+                item
+                    id "conf::K-11-1"
+                item
+                    id "conf::K-11-2"
+                item
+                    id "conf::K-11-3"
+                item
+                    id "conf::K-11-4"
+                item
+                    id "conf::K-11-5"
+                item
+                    id "conf::K-11-6"
+                item
+                    id "conf::K-11-7"
+                item
+                    id "conf::K-11-8"
+                item
+                    id "conf::K-12-1"
+                item
+                    id "conf::K-12-2"
+                item
+                    id "conf::K-12-3"
+                item
+                    id "conf::K-12-4"
+                item
+                    id "conf::t0"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t8"
+                item
+                    id "conf::t9"
+                item
+                    id "conf::t10"
+                item
+                    id "conf::t11"
+                item
+                    id "conf::t12"
+                item
+                    id "conf::t13"
+                item
+                    id "conf::t14"
+                item
+                    id "conf::t15"
+                item
+                    id "conf::t16"
+                item
+                    id "conf::t17"
+                item
+                    id "conf::t18"
+                item
+                    id "conf::t19"
+                item
+                    id "conf::t20"
+        projection
+            options
+        background
+            color "#ffffff"

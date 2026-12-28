@@ -1,0 +1,72 @@
+version ddn-next-1
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "A"
+                activity "Register"
+                at "2026-03-02T09:00"
+
+element "conf::b1" as "object"
+    with
+        id "conf::b1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "B"
+                activity "Pack"
+                at "2026-03-02T10:00"
+
+element "conf::b2" as "object"
+    with
+        id "conf::b2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "B"
+                activity "Label"
+                at "2026-03-02T10:00"
+
+element "conf::c1" as "object"
+    with
+        id "conf::c1"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C"
+                activity "Label"
+                at "2026-03-02T10:00"
+
+element "conf::c2" as "object"
+    with
+        id "conf::c2"
+        metadata
+            x_pperformance
+                kind "event"
+                case "C"
+                activity "Pack"
+                at "2026-03-02T10:00"
+
+view "view" as "process.performance@1"
+    with
+        id "view"
+        title "Two events of one case with the same finish time (a warning) stand in the order written, and that order decides the variant: B and C are written in opposite orders and are two variants"
+        selection
+            include
+                item
+                    id "conf::a1"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::c1"
+                item
+                    id "conf::c2"
+        projection
+            options
+        background
+            color "#ffffff"

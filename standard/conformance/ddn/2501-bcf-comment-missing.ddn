@@ -1,0 +1,63 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Missing parts"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-03"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "No author"
+        metadata
+            x_bcf
+                kind "comment"
+                at "2026-03-03"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "No time"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "A comment with no text, no author or no time is a warning while drafting and an error in a review: the row says no text, not written; the comment with no time stands last"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+        background
+            color "#ffffff"

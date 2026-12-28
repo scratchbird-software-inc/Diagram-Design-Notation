@@ -1,0 +1,4258 @@
+{
+ "case": "2519-bcf-dark",
+ "title": "The issue record under the night theme: the cards and the cells keep their own fill and the text of each is repaired against it",
+ "rules": [
+  "rendering-bim-issues"
+ ],
+ "items": [
+  {
+   "target": "view",
+   "layer": "views",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1365.322,
+    "height": 1864
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1365.322,
+      "height": 1864
+     },
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "DDN / bim.issues@1 / ddn-next-1",
+       "x": 20,
+       "y": 16,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The issue record under the night theme: the cards and the cells keep their own fill and the text of each is repaired against it",
+       "x": 20,
+       "y": 40,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 24,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M20,1834H1345.322",
+     "paint": {
+      "fill": "none",
+      "stroke": "#000000",
+      "stroke-width": 0.5,
+      "opacity": 0.3
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "bim.issues@1",
+       "x": 20,
+       "y": 1852,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 10,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 64,
+    "width": 505,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M38,64H531Q537,64 537,70V86Q537,92 531,92H38Q32,92 32,86V70Q32,64 38,64Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#94a3b8",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "4 topics, 8 comments, 5 components, 3 viewpoints, 3 attachments",
+       "x": 40,
+       "y": 83,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 600
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 98,
+    "width": 480,
+    "height": 56
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Issue record as written; no geometry is read, no clash is detected and",
+       "x": 32,
+       "y": 109,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "no package is read or written. Created to due is the number of days",
+       "x": 32,
+       "y": 123,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "from the date of created to the date of due; the comments of a topic",
+       "x": 32,
+       "y": 137,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "are in the order of their time.",
+       "x": 32,
+       "y": 151,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 170,
+    "width": 114,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Open: 2 topics",
+       "x": 32,
+       "y": 183,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 191,
+    "width": 220,
+    "height": 186
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,191H248Q252,191 252,195V373Q252,377 248,377H36Q32,377 32,373V195Q32,191 36,191Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 192,
+      "width": 6,
+      "height": 184
+     },
+     "paint": {
+      "fill": "#0077b6",
+      "stroke": "#0077b6",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1 Supply duct passes",
+       "x": 44,
+       "y": 209,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "through the beam on level 2",
+       "x": 44,
+       "y": 224,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Priority: High",
+       "x": 44,
+       "y": 242,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Type: Coordination",
+       "x": 44,
+       "y": 256,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Assigned to: Priya",
+       "x": 44,
+       "y": 270,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "(mechanical)",
+       "x": 44,
+       "y": 284,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Creator: Tom Reyes",
+       "x": 44,
+       "y": 298,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created: 2026-03-09T10:15",
+       "x": 44,
+       "y": 312,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Due: 2026-03-20",
+       "x": 44,
+       "y": 326,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created to due: 11 days",
+       "x": 44,
+       "y": 340,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3 comments, 2 components, 1",
+       "x": 44,
+       "y": 354,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "viewpoint, 1 attachment",
+       "x": 44,
+       "y": 368,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 260,
+    "y": 191,
+    "width": 220,
+    "height": 186
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M264,191H476Q480,191 480,195V373Q480,377 476,377H264Q260,377 260,373V195Q260,191 264,191Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 260,
+      "y": 192,
+      "width": 6,
+      "height": 184
+     },
+     "paint": {
+      "fill": "#0077b6",
+      "stroke": "#0077b6",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T3 No slab opening where",
+       "x": 272,
+       "y": 209,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "the lift shaft stands",
+       "x": 272,
+       "y": 224,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Priority: High",
+       "x": 272,
+       "y": 242,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Type: Missing item",
+       "x": 272,
+       "y": 256,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Assigned to: not written",
+       "x": 272,
+       "y": 270,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Creator: Sam Okoye",
+       "x": 272,
+       "y": 284,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created: 2026-03-12T11:00",
+       "x": 272,
+       "y": 298,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Due: not written",
+       "x": 272,
+       "y": 312,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created to due: not computed",
+       "x": 272,
+       "y": 326,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1 comment, 2 components, 1",
+       "x": 272,
+       "y": 340,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "viewpoint, 1 attachment",
+       "x": 272,
+       "y": 354,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 393,
+    "width": 161,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "In progress: 1 topic",
+       "x": 32,
+       "y": 406,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 414,
+    "width": 220,
+    "height": 172
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,414H248Q252,414 252,418V582Q252,586 248,586H36Q32,586 32,582V418Q32,414 36,414Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 415,
+      "width": 6,
+      "height": 170
+     },
+     "paint": {
+      "fill": "#0077b6",
+      "stroke": "#0077b6",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T2 Fire door is narrower",
+       "x": 44,
+       "y": 432,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "than the drawing shows",
+       "x": 44,
+       "y": 447,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Priority: Medium",
+       "x": 44,
+       "y": 465,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Type: Design error",
+       "x": 44,
+       "y": 479,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Assigned to: Sam (architect)",
+       "x": 44,
+       "y": 493,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Creator: Tom Reyes",
+       "x": 44,
+       "y": 507,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created: 2026-03-11",
+       "x": 44,
+       "y": 521,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Due: 2026-03-27",
+       "x": 44,
+       "y": 535,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created to due: 16 days",
+       "x": 44,
+       "y": 549,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2 comments, 1 component, 1",
+       "x": 44,
+       "y": 563,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "viewpoint, 0 attachments",
+       "x": 44,
+       "y": 577,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 602,
+    "width": 119,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Closed: 1 topic",
+       "x": 32,
+       "y": 615,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 623,
+    "width": 220,
+    "height": 172
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,623H248Q252,623 252,627V791Q252,795 248,795H36Q32,795 32,791V627Q32,623 36,623Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 624,
+      "width": 6,
+      "height": 170
+     },
+     "paint": {
+      "fill": "#0077b6",
+      "stroke": "#0077b6",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T4 Column grid label D is",
+       "x": 44,
+       "y": 641,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "shown as E",
+       "x": 44,
+       "y": 656,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Priority: Low",
+       "x": 44,
+       "y": 674,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Type: Documentation",
+       "x": 44,
+       "y": 688,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Assigned to: Sam (architect)",
+       "x": 44,
+       "y": 702,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Creator: Priya Nair",
+       "x": 44,
+       "y": 716,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created: 2026-03-05",
+       "x": 44,
+       "y": 730,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Due: 2026-03-16",
+       "x": 44,
+       "y": 744,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Created to due: 11 days",
+       "x": 44,
+       "y": 758,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2 comments, 0 components, 0",
+       "x": 44,
+       "y": 772,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "viewpoints, 1 attachment",
+       "x": 44,
+       "y": 786,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 819,
+    "width": 209,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Comments by topic and time",
+       "x": 32,
+       "y": 832,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 840,
+    "width": 647,
+    "height": 26
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,840H84Q88,840 88,844V862Q88,866 84,866H36Q32,866 32,862V844Q32,840 36,840Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Topic",
+       "x": 38,
+       "y": 857,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,840H226Q230,840 230,844V862Q230,866 226,866H92Q88,866 88,862V844Q88,840 92,840Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Time",
+       "x": 94,
+       "y": 857,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,840H315Q319,840 319,844V862Q319,866 315,866H234Q230,866 230,862V844Q230,840 234,840Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Author",
+       "x": 236,
+       "y": 857,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,840H675Q679,840 679,844V862Q679,866 675,866H323Q319,866 319,862V844Q319,840 323,840Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Comment",
+       "x": 325,
+       "y": 857,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 866,
+    "width": 647,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,866H84Q88,866 88,870V904Q88,908 84,908H36Q32,908 32,904V870Q32,866 36,866Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1",
+       "x": 38,
+       "y": 884,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,866H226Q230,866 230,870V904Q230,908 226,908H92Q88,908 88,904V870Q88,866 92,866Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-09T10:20",
+       "x": 94,
+       "y": 884,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,866H315Q319,866 319,870V904Q319,908 315,908H234Q230,908 230,904V870Q230,866 234,866Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Tom Reyes",
+       "x": 236,
+       "y": 884,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,866H675Q679,866 679,870V904Q679,908 675,908H323Q319,908 319,904V870Q319,866 323,866Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The duct on grid line C meets the beam at the",
+       "x": 325,
+       "y": 884,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "corridor. Which one moves?",
+       "x": 325,
+       "y": 899,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 908,
+    "width": 647,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,908H84Q88,908 88,912V946Q88,950 84,950H36Q32,950 32,946V912Q32,908 36,908Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1",
+       "x": 38,
+       "y": 926,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,908H226Q230,908 230,912V946Q230,950 226,950H92Q88,950 88,946V912Q88,908 92,908Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-10T08:45",
+       "x": 94,
+       "y": 926,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,908H315Q319,908 319,912V946Q319,950 315,950H234Q230,950 230,946V912Q230,908 234,908Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Priya Nair",
+       "x": 236,
+       "y": 926,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,908H675Q679,908 679,912V946Q679,950 675,950H323Q319,950 319,946V912Q319,908 323,908Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The beam is structural, so the duct has to move.",
+       "x": 325,
+       "y": 926,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "I will send a new route.",
+       "x": 325,
+       "y": 941,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 950,
+    "width": 647,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,950H84Q88,950 88,954V988Q88,992 84,992H36Q32,992 32,988V954Q32,950 36,950Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1",
+       "x": 38,
+       "y": 968,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,950H226Q230,950 230,954V988Q230,992 226,992H92Q88,992 88,988V954Q88,950 92,950Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-10T14:05",
+       "x": 94,
+       "y": 968,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,950H315Q319,950 319,954V988Q319,992 315,992H234Q230,992 230,988V954Q230,950 234,950Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Tom Reyes",
+       "x": 236,
+       "y": 968,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,950H675Q679,950 679,954V988Q679,992 675,992H323Q319,992 319,988V954Q319,950 323,950Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "New route received. Checking the ceiling height",
+       "x": 325,
+       "y": 968,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "now.",
+       "x": 325,
+       "y": 983,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 992,
+    "width": 647,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,992H84Q88,992 88,996V1030Q88,1034 84,1034H36Q32,1034 32,1030V996Q32,992 36,992Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T2",
+       "x": 38,
+       "y": 1010,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,992H226Q230,992 230,996V1030Q230,1034 226,1034H92Q88,1034 88,1030V996Q88,992 92,992Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-11T16:30",
+       "x": 94,
+       "y": 1010,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,992H315Q319,992 319,996V1030Q319,1034 315,1034H234Q230,1034 230,1030V996Q230,992 234,992Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Tom Reyes",
+       "x": 236,
+       "y": 1010,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,992H675Q679,992 679,996V1030Q679,1034 675,1034H323Q319,1034 319,1030V996Q319,992 323,992Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Door D-31 measures 850 mm in the model and 900",
+       "x": 325,
+       "y": 1010,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "mm on the sheet.",
+       "x": 325,
+       "y": 1025,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1034,
+    "width": 647,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1034H84Q88,1034 88,1038V1058Q88,1062 84,1062H36Q32,1062 32,1058V1038Q32,1034 36,1034Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T2",
+       "x": 38,
+       "y": 1052,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1034H226Q230,1034 230,1038V1058Q230,1062 226,1062H92Q88,1062 88,1058V1038Q88,1034 92,1034Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-12T09:10",
+       "x": 94,
+       "y": 1052,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,1034H315Q319,1034 319,1038V1058Q319,1062 315,1062H234Q230,1062 230,1058V1038Q230,1034 234,1034Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Sam Okoye",
+       "x": 236,
+       "y": 1052,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,1034H675Q679,1034 679,1038V1058Q679,1062 675,1062H323Q319,1062 319,1058V1038Q319,1034 323,1034Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The sheet is right. I am changing the model.",
+       "x": 325,
+       "y": 1052,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1062,
+    "width": 647,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1062H84Q88,1062 88,1066V1100Q88,1104 84,1104H36Q32,1104 32,1100V1066Q32,1062 36,1062Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T3",
+       "x": 38,
+       "y": 1080,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1062H226Q230,1062 230,1066V1100Q230,1104 226,1104H92Q88,1104 88,1100V1066Q88,1062 92,1062Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-12T11:05",
+       "x": 94,
+       "y": 1080,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,1062H315Q319,1062 319,1066V1100Q319,1104 315,1104H234Q230,1104 230,1100V1066Q230,1062 234,1062Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Sam Okoye",
+       "x": 236,
+       "y": 1080,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,1062H675Q679,1062 679,1066V1100Q679,1104 675,1104H323Q319,1104 319,1100V1066Q319,1062 323,1062Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "The lift shaft has walls but the slab below has",
+       "x": 325,
+       "y": 1080,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "no opening.",
+       "x": 325,
+       "y": 1095,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1104,
+    "width": 647,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1104H84Q88,1104 88,1108V1128Q88,1132 84,1132H36Q32,1132 32,1128V1108Q32,1104 36,1104Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T4",
+       "x": 38,
+       "y": 1122,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1104H226Q230,1104 230,1108V1128Q230,1132 226,1132H92Q88,1132 88,1128V1108Q88,1104 92,1104Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-13T15:40",
+       "x": 94,
+       "y": 1122,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,1104H315Q319,1104 319,1108V1128Q319,1132 315,1132H234Q230,1132 230,1128V1108Q230,1104 234,1104Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Sam Okoye",
+       "x": 236,
+       "y": 1122,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,1104H675Q679,1104 679,1108V1128Q679,1132 675,1132H323Q319,1132 319,1128V1108Q319,1104 323,1104Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Label corrected on all sheets.",
+       "x": 325,
+       "y": 1122,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1132,
+    "width": 647,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1132H84Q88,1132 88,1136V1156Q88,1160 84,1160H36Q32,1160 32,1156V1136Q32,1132 36,1132Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T4",
+       "x": 38,
+       "y": 1150,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1132H226Q230,1132 230,1136V1156Q230,1160 226,1160H92Q88,1160 88,1156V1136Q88,1132 92,1132Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2026-03-14T09:00",
+       "x": 94,
+       "y": 1150,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M234,1132H315Q319,1132 319,1136V1156Q319,1160 315,1160H234Q230,1160 230,1156V1136Q230,1132 234,1132Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Priya Nair",
+       "x": 236,
+       "y": 1150,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M323,1132H675Q679,1132 679,1136V1156Q679,1160 675,1160H323Q319,1160 319,1156V1136Q319,1132 323,1132Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Confirmed on the new set.",
+       "x": 325,
+       "y": 1150,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1184,
+    "width": 183,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Referenced components",
+       "x": 32,
+       "y": 1197,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1205,
+    "width": 479,
+    "height": 26
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1205H84Q88,1205 88,1209V1227Q88,1231 84,1231H36Q32,1231 32,1227V1209Q32,1205 36,1205Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Topic",
+       "x": 38,
+       "y": 1222,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1205H276Q280,1205 280,1209V1227Q280,1231 276,1231H92Q88,1231 88,1227V1209Q88,1205 92,1205Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "IFC GUID",
+       "x": 94,
+       "y": 1222,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M284,1205H428Q432,1205 432,1209V1227Q432,1231 428,1231H284Q280,1231 280,1227V1209Q280,1205 284,1205Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Name",
+       "x": 286,
+       "y": 1222,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M436,1205H507Q511,1205 511,1209V1227Q511,1231 507,1231H436Q432,1231 432,1227V1209Q432,1205 436,1205Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "In topics",
+       "x": 438,
+       "y": 1222,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1231,
+    "width": 479,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1231H84Q88,1231 88,1235V1255Q88,1259 84,1259H36Q32,1259 32,1255V1235Q32,1231 36,1231Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1",
+       "x": 38,
+       "y": 1249,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1231H276Q280,1231 280,1235V1255Q280,1259 276,1259H92Q88,1259 88,1255V1235Q88,1231 92,1231Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2O2Fr$t4X7Zf8NOew3FLOH",
+       "x": 94,
+       "y": 1249,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M284,1231H428Q432,1231 432,1235V1255Q432,1259 428,1259H284Q280,1259 280,1255V1235Q280,1231 284,1231Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Supply duct SD-204",
+       "x": 286,
+       "y": 1249,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M436,1231H507Q511,1231 511,1235V1255Q511,1259 507,1259H436Q432,1259 432,1255V1235Q432,1231 436,1231Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 438,
+       "y": 1249,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1259,
+    "width": 479,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1259H84Q88,1259 88,1263V1283Q88,1287 84,1287H36Q32,1287 32,1283V1263Q32,1259 36,1259Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1",
+       "x": 38,
+       "y": 1277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1259H276Q280,1259 280,1263V1283Q280,1287 276,1287H92Q88,1287 88,1283V1263Q88,1259 92,1259Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "0Rx1BqAnL5DvGJm_c8hU$e",
+       "x": 94,
+       "y": 1277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M284,1259H428Q432,1259 432,1263V1283Q432,1287 428,1287H284Q280,1287 280,1283V1263Q280,1259 284,1259Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Steel beam B-17",
+       "x": 286,
+       "y": 1277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M436,1259H507Q511,1259 511,1263V1283Q511,1287 507,1287H436Q432,1287 432,1283V1263Q432,1259 436,1259Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2",
+       "x": 438,
+       "y": 1277,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1287,
+    "width": 479,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1287H84Q88,1287 88,1291V1311Q88,1315 84,1315H36Q32,1315 32,1311V1291Q32,1287 36,1287Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T2",
+       "x": 38,
+       "y": 1305,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1287H276Q280,1287 280,1291V1311Q280,1315 276,1315H92Q88,1315 88,1311V1291Q88,1287 92,1287Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "3pTz9kSd2WfQ7aYbN1Vi$_",
+       "x": 94,
+       "y": 1305,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M284,1287H428Q432,1287 432,1291V1311Q432,1315 428,1315H284Q280,1315 280,1311V1291Q280,1287 284,1287Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Fire door D-31",
+       "x": 286,
+       "y": 1305,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M436,1287H507Q511,1287 511,1291V1311Q511,1315 507,1315H436Q432,1315 432,1311V1291Q432,1287 436,1287Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 438,
+       "y": 1305,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1315,
+    "width": 479,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1315H84Q88,1315 88,1319V1339Q88,1343 84,1343H36Q32,1343 32,1339V1319Q32,1315 36,1315Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T3",
+       "x": 38,
+       "y": 1333,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1315H276Q280,1315 280,1319V1339Q280,1343 276,1343H92Q88,1343 88,1339V1319Q88,1315 92,1315Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1Kj8LmNoPq4RsTuVw6XyZ0",
+       "x": 94,
+       "y": 1333,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M284,1315H428Q432,1315 432,1319V1339Q432,1343 428,1343H284Q280,1343 280,1339V1319Q280,1315 284,1315Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Lift shaft LS-1",
+       "x": 286,
+       "y": 1333,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M436,1315H507Q511,1315 511,1319V1339Q511,1343 507,1343H436Q432,1343 432,1339V1319Q432,1315 436,1315Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "1",
+       "x": 438,
+       "y": 1333,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1343,
+    "width": 479,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1343H84Q88,1343 88,1347V1367Q88,1371 84,1371H36Q32,1371 32,1367V1347Q32,1343 36,1343Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T3",
+       "x": 38,
+       "y": 1361,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1343H276Q280,1343 280,1347V1367Q280,1371 276,1371H92Q88,1371 88,1367V1347Q88,1343 92,1343Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "0Rx1BqAnL5DvGJm_c8hU$e",
+       "x": 94,
+       "y": 1361,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M284,1343H428Q432,1343 432,1347V1367Q432,1371 428,1371H284Q280,1371 280,1367V1347Q280,1343 284,1343Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Steel beam B-17",
+       "x": 286,
+       "y": 1361,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M436,1343H507Q511,1343 511,1347V1367Q511,1371 507,1371H436Q432,1371 432,1367V1347Q432,1343 436,1343Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "2",
+       "x": 438,
+       "y": 1361,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1395,
+    "width": 87,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Viewpoints",
+       "x": 32,
+       "y": 1408,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1416,
+    "width": 589,
+    "height": 26
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1416H84Q88,1416 88,1420V1438Q88,1442 84,1442H36Q32,1442 32,1438V1420Q32,1416 36,1416Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Topic",
+       "x": 38,
+       "y": 1433,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1416H235Q239,1416 239,1420V1438Q239,1442 235,1442H92Q88,1442 88,1438V1420Q88,1416 92,1416Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Viewpoint",
+       "x": 94,
+       "y": 1433,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M243,1416H392Q396,1416 396,1420V1438Q396,1442 392,1442H243Q239,1442 239,1438V1420Q239,1416 243,1416Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Snapshot",
+       "x": 245,
+       "y": 1433,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M400,1416H617Q621,1416 621,1420V1438Q621,1442 617,1442H400Q396,1442 396,1438V1420Q396,1416 400,1416Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Note",
+       "x": 402,
+       "y": 1433,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1442,
+    "width": 589,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1442H84Q88,1442 88,1446V1466Q88,1470 84,1470H36Q32,1470 32,1466V1446Q32,1442 36,1442Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1",
+       "x": 38,
+       "y": 1460,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1442H235Q239,1442 239,1446V1466Q239,1470 235,1470H92Q88,1470 88,1466V1446Q88,1442 92,1442Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Corridor on level 2",
+       "x": 94,
+       "y": 1460,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M243,1442H392Q396,1442 396,1446V1466Q396,1470 392,1470H243Q239,1470 239,1466V1446Q239,1442 243,1442Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "level2-corridor.png",
+       "x": 245,
+       "y": 1460,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M400,1442H617Q621,1442 621,1446V1466Q621,1470 617,1470H400Q396,1470 396,1466V1446Q396,1442 400,1442Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Looking east from grid line B.",
+       "x": 402,
+       "y": 1460,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1470,
+    "width": 589,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1470H84Q88,1470 88,1474V1494Q88,1498 84,1498H36Q32,1498 32,1494V1474Q32,1470 36,1470Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T2",
+       "x": 38,
+       "y": 1488,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1470H235Q239,1470 239,1474V1494Q239,1498 235,1498H92Q88,1498 88,1494V1474Q88,1470 92,1470Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "path",
+     "d": "M243,1470H392Q396,1470 396,1474V1494Q396,1498 392,1498H243Q239,1498 239,1494V1474Q239,1470 243,1470Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "door-d31.jpg",
+       "x": 245,
+       "y": 1488,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M400,1470H617Q621,1470 621,1474V1494Q621,1498 617,1498H400Q396,1498 396,1494V1474Q396,1470 400,1470Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1498,
+    "width": 589,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1498H84Q88,1498 88,1502V1522Q88,1526 84,1526H36Q32,1526 32,1522V1502Q32,1498 36,1498Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T3",
+       "x": 38,
+       "y": 1516,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1498H235Q239,1498 239,1502V1522Q239,1526 235,1526H92Q88,1526 88,1522V1502Q88,1498 92,1498Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Shaft from below",
+       "x": 94,
+       "y": 1516,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M243,1498H392Q396,1498 396,1502V1522Q396,1526 392,1526H243Q239,1526 239,1522V1502Q239,1498 243,1498Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "shaft-below.png",
+       "x": 245,
+       "y": 1516,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M400,1498H617Q621,1498 621,1502V1522Q621,1526 617,1526H400Q396,1526 396,1522V1502Q396,1498 400,1498Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1550,
+    "width": 101,
+    "height": 15
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Attachments",
+       "x": 32,
+       "y": 1563,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 13,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1571,
+    "width": 985,
+    "height": 26
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1571H84Q88,1571 88,1575V1593Q88,1597 84,1597H36Q32,1597 32,1593V1575Q32,1571 36,1571Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Topic",
+       "x": 38,
+       "y": 1588,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1571H387Q391,1571 391,1575V1593Q391,1597 387,1597H92Q88,1597 88,1593V1575Q88,1571 92,1571Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Attachment",
+       "x": 94,
+       "y": 1588,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M395,1571H568Q572,1571 572,1575V1593Q572,1597 568,1597H395Q391,1597 391,1593V1575Q391,1571 395,1571Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "File",
+       "x": 397,
+       "y": 1588,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M576,1571H653Q657,1571 657,1575V1593Q657,1597 653,1597H576Q572,1597 572,1593V1575Q572,1571 576,1571Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Supported",
+       "x": 578,
+       "y": 1588,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M661,1571H1013Q1017,1571 1017,1575V1593Q1017,1597 1013,1597H661Q657,1597 657,1593V1575Q657,1571 661,1571Z",
+     "paint": {
+      "fill": "#2d3b50",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Reason",
+       "x": 663,
+       "y": 1588,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1597,
+    "width": 985,
+    "height": 28
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1597H84Q88,1597 88,1601V1621Q88,1625 84,1625H36Q32,1625 32,1621V1601Q32,1597 36,1597Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T1",
+       "x": 38,
+       "y": 1615,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1597H387Q391,1597 391,1601V1621Q391,1625 387,1625H92Q88,1625 88,1621V1601Q88,1597 92,1597Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Duct route drawing",
+       "x": 94,
+       "y": 1615,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M395,1597H568Q572,1597 572,1601V1621Q572,1625 568,1625H395Q391,1625 391,1621V1601Q391,1597 395,1597Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "duct-route-v3.pdf",
+       "x": 397,
+       "y": 1615,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M576,1597H653Q657,1597 657,1601V1621Q657,1625 653,1625H576Q572,1625 572,1621V1601Q572,1597 576,1597Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "yes",
+       "x": 578,
+       "y": 1615,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M661,1597H1013Q1017,1597 1017,1601V1621Q1017,1625 1013,1625H661Q657,1625 657,1621V1601Q657,1597 661,1597Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1625,
+    "width": 985,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1625H84Q88,1625 88,1629V1663Q88,1667 84,1667H36Q32,1667 32,1663V1629Q32,1625 36,1625Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T3",
+       "x": 38,
+       "y": 1643,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1625H387Q391,1625 391,1629V1663Q391,1667 387,1667H92Q88,1667 88,1663V1629Q88,1625 92,1625Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Clash results from the coordination tool",
+       "x": 94,
+       "y": 1643,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M395,1625H568Q572,1625 572,1629V1663Q572,1667 568,1667H395Q391,1667 391,1663V1629Q391,1625 395,1625Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "clash-run-07.nwd",
+       "x": 397,
+       "y": 1643,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M576,1625H653Q657,1625 657,1629V1663Q657,1667 653,1667H576Q572,1667 572,1663V1629Q572,1625 576,1625Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "no",
+       "x": 578,
+       "y": 1643,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M661,1625H1013Q1017,1625 1017,1629V1663Q1017,1667 1013,1667H661Q657,1667 657,1663V1629Q657,1625 661,1625Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A closed file format; kept as a file and not",
+       "x": 663,
+       "y": 1643,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "opened here.",
+       "x": 663,
+       "y": 1658,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1667,
+    "width": 985,
+    "height": 42
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "path",
+     "d": "M36,1667H84Q88,1667 88,1671V1705Q88,1709 84,1709H36Q32,1709 32,1705V1671Q32,1667 36,1667Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T4",
+       "x": 38,
+       "y": 1685,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M92,1667H387Q391,1667 391,1671V1705Q391,1709 387,1709H92Q88,1709 88,1705V1671Q88,1667 92,1667Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Mark-up of the old sheet",
+       "x": 94,
+       "y": 1685,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M395,1667H568Q572,1667 572,1671V1705Q572,1709 568,1709H395Q391,1709 391,1705V1671Q391,1667 395,1667Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "sheet-a201-markup.dwg",
+       "x": 397,
+       "y": 1685,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M576,1667H653Q657,1667 657,1671V1705Q657,1709 653,1709H576Q572,1709 572,1705V1671Q572,1667 576,1667Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "no",
+       "x": 578,
+       "y": 1685,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "path",
+     "d": "M661,1667H1013Q1017,1667 1017,1671V1705Q1017,1709 1013,1709H661Q657,1709 657,1705V1671Q657,1667 661,1667Z",
+     "paint": {
+      "fill": "#394b63",
+      "stroke": "#93a8c1",
+      "stroke-width": 1
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "A drawing file with no preview; listed so that it",
+       "x": 663,
+       "y": 1685,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "is not lost.",
+       "x": 663,
+       "y": 1700,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 12,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 1733,
+    "width": 985,
+    "height": 69
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Unsupported content",
+       "x": 32,
+       "y": 1748,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 15,
+        "fill": "#f1f5fc",
+        "font-weight": 700
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "Marked supported no: 2 of 3 attachments.",
+       "x": 44,
+       "y": 1765,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T3, clash-run-07.nwd: A closed file format; kept as a file and not opened here.",
+       "x": 44,
+       "y": 1781,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "T4, sheet-a201-markup.dwg: A drawing file with no preview; listed so that it is not lost.",
+       "x": 44,
+       "y": 1797,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#f1f5fc"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

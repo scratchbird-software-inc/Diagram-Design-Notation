@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Electricity"
+        metadata
+            x_emissions
+                kind "factor"
+                value 0.233
+                per "kWh"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Shop"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 2
+                amount 1000
+                unit "kWh"
+                evidence "Invoices"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "A period_start that is not a real date (2025-02-30) and a period_end that is not a date are errors: the period says not read"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::u1"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-02-30"
+                period_end "year end"
+                approach "Operational control"
+        background
+            color "#ffffff"

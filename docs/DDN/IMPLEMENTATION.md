@@ -1,6 +1,6 @@
 # Complete DDN implementation
 
-The viewer, visual designer and verifier under `project/ddn` implement the redesigned `ddn-next-1` dialect and all **235 adopted bounded profiles**. The incompatible proof of concept is excluded. [Build and test notes](BUILDING.md) say how to build and check it. The [tool packages guide](../../project/ddn/README.md) describes the offline HTML and ESM artifacts. The [coverage index](PROFILE-COVERAGE.md) links every implemented profile to its exact scope and exclusions.
+The viewer, visual designer and verifier under `project/ddn` implement the redesigned `ddn-next-1` dialect and all **241 adopted bounded profiles**. The incompatible proof of concept is excluded. [Build and test notes](BUILDING.md) say how to build and check it. The [tool packages guide](../../project/ddn/README.md) describes the offline HTML and ESM artifacts. The [coverage index](PROFILE-COVERAGE.md) links every implemented profile to its exact scope and exclusions.
 
 The [paper and stationery comparison](../../website/features/paper.html) adds
 plain paper, sticky notes, layered pads, four shadow silhouettes, push-pins,
@@ -24,7 +24,7 @@ central administration and distribution remain Weaver service work. See the
 
 *Partly reversed 2026-12-05 (owner, vision aids part A):* View > Display sets colours (including two high-contrast themes), a display profile, text size and focus ring; the default follows the computer. *Superseded 2026-12-04 (owner, designer plan D2):* the tools no longer offer an interface theme choice, UI colours, pop-out windows, command search or What's new. A host page may still choose the tools' look with the `theme` URL parameter.
 
-The gallery catalogue (`website/gallery/catalogue.json`) is the place that counts the gallery: it currently lists 275 entries and 587 views, with all 235 profiles in eleven groups. *(Until 2026-12-25 this read "232 example entries and 544 views, preserving all 164 converted original files and 466 views"; the later sections below keep their own dated counts.)* The maintained suites cover all 221 bounded profiles, source decoding, semantic verification, editing, workers, capture and offline browser delivery. Reproduce qualification with the commands below; current public migration evidence is recorded in [the migration notes](../MIGRATION.md).
+The gallery catalogue (`website/gallery/catalogue.json`) is the place that counts the gallery: it currently lists 281 entries and 593 views, with all 241 profiles in eleven groups. *(Until 2026-12-25 this read "232 example entries and 544 views, preserving all 164 converted original files and 466 views"; the later sections below keep their own dated counts.)* The maintained suites cover all 221 bounded profiles, source decoding, semantic verification, editing, workers, capture and offline browser delivery. Reproduce qualification with the commands below; current public migration evidence is recorded in [the migration notes](../MIGRATION.md).
 
 ## Delivered behavior
 
@@ -57,7 +57,7 @@ The native single-file viewer and designer pass their raw and gzip gates. The vi
 
 ## Evidence and qualification
 
-Maintained tests cover every profile through source decoding, semantic verification, defaults and finite scene generation; every profile also has a progressive creation/first-item/undo/redo test. Real-browser tests exercise all 235 profiles through workers and offline SVG capture, alongside editing, local assets, composed views, analysis, source preservation, provider transactions and lifecycle authority. Family tests check concrete algorithms, symbols, invalid inputs and contract bounds. Registration counts alone are not implementation evidence.
+Maintained tests cover every profile through source decoding, semantic verification, defaults and finite scene generation; every profile also has a progressive creation/first-item/undo/redo test. Real-browser tests exercise all 241 profiles through workers and offline SVG capture, alongside editing, local assets, composed views, analysis, source preservation, provider transactions and lifecycle authority. Family tests check concrete algorithms, symbols, invalid inputs and contract bounds. Registration counts alone are not implementation evidence.
 
 Generated test logs, qualification witnesses, screenshots, size manifests and performance observations stay in `.work`. The maintained [DDN website](../../website/index.html) maintains its own browser bundles, converted sources and gallery captures under `website/`. Reproduce the implementation checks with the commands in [BUILDING.md](BUILDING.md): `check`, `test:ddn`, `test:ddn:browser` and `test:ddn:website`.
 

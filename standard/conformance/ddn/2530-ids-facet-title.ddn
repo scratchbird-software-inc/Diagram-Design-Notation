@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Titled facets"
+        metadata
+            x_ids
+                kind "spec"
+                ifc_version "IFC4"
+        members
+            item
+                id "conf::s1f0"
+            item
+                id "conf::s1f1"
+            item
+                id "conf::s1f2"
+
+element "conf::s1f0" as "object"
+    with
+        id "conf::s1f0"
+        title "The walls we mean"
+        metadata
+            x_ids
+                kind "facet"
+                side "applicability"
+                facet_type "entity"
+                name "IFCWALL"
+
+element "conf::s1f1" as "object"
+    with
+        id "conf::s1f1"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "required"
+
+element "conf::s1f2" as "object"
+    with
+        id "conf::s1f2"
+        title "Any structural material"
+        metadata
+            x_ids
+                kind "facet"
+                side "requirement"
+                facet_type "material"
+                cardinality "optional"
+                value "Concrete"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "A facet may be given a title, drawn as written under the head of its card; a material facet with no value has only its head"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1f0"
+                item
+                    id "conf::s1f1"
+                item
+                    id "conf::s1f2"
+        projection
+            options
+        background
+            color "#ffffff"

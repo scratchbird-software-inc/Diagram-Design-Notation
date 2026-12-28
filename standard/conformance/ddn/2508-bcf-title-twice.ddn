@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Door too narrow"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title " door too narrow"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "Two topics with one title ignoring capital letters are a warning: both are drawn"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        background
+            color "#ffffff"

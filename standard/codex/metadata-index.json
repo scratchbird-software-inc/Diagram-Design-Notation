@@ -521,5 +521,27 @@
   "x_wardley": {
     "object": "meta_x_wardley_item",
     "assoc": "meta_x_wardley_link"
+  },
+  "x_pdiscovery": {
+    "object": "meta_x_pdiscovery_event"
+  },
+  "x_pconformance": {
+    "object": "meta_x_pconformance_element",
+    "assoc": "meta_x_pconformance_link"
+  },
+  "x_pperformance": {
+    "object": "meta_x_pperformance_event"
+  },
+  "x_bcf": {
+    "container": "meta_x_bcf_topic",
+    "object": "meta_x_bcf_item"
+  },
+  "x_ids": {
+    "container": "meta_x_ids_spec",
+    "object": "meta_x_ids_object"
+  },
+  "x_emissions": {
+    "object": "meta_x_emissions_item",
+    "assoc": "meta_x_emissions_use"
   }
 }

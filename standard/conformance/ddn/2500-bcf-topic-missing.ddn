@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "No creator"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                created "2026-03-02"
+        members
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "No created time"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+        members
+
+element "conf::t3" as "container"
+    with
+        id "conf::t3"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "A topic with no status, creator or created time is a warning while drafting and an error in a review; the card says not written and the topic stands in the band No status written; a topic with no title is drawn as no title"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        background
+            color "#ffffff"

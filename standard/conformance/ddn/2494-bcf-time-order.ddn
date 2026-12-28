@@ -1,0 +1,108 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Order of the thread"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                creator "Ana"
+                created "2026-03-02"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+            item
+                id "conf::t1c4"
+            item
+                id "conf::t1c5"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "Written first, latest time"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ana"
+                at "2026-03-04T09:00"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "Same time as the next, written first"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Ben"
+                at "2026-03-03T12:00"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "Same time as the previous, written second"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Cy"
+                at "2026-03-03T12:00:00"
+
+element "conf::t1c3" as "object"
+    with
+        id "conf::t1c3"
+        title "Date only"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Dee"
+                at "2026-03-03"
+
+element "conf::t1c4" as "object"
+    with
+        id "conf::t1c4"
+        title "Time that does not read"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Eli"
+                at "next Tuesday"
+
+element "conf::t1c5" as "object"
+    with
+        id "conf::t1c5"
+        title "Earliest of all"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Fay"
+                at "2026-03-01T23:59:59"
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "Comments are ordered by their time, not by how they were written: 2026-03-04T09:00 comes after 2026-03-03, a date alone counts as the start of that day, two comments at one time keep the order written, and a comment whose time does not read stands last, in the order written"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+                item
+                    id "conf::t1c3"
+                item
+                    id "conf::t1c4"
+                item
+                    id "conf::t1c5"
+        background
+            color "#ffffff"

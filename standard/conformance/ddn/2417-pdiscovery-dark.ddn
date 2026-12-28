@@ -1,0 +1,366 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1001"
+                activity "Receive order"
+                at "2026-03-01T00:00"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1001"
+                activity "Check stock"
+                at "2026-03-01T00:20"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1001"
+                activity "Pick items"
+                at "2026-03-01T00:40"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1001"
+                activity "Pack"
+                at "2026-03-01T01:00"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1001"
+                activity "Ship"
+                at "2026-03-01T01:20"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1002"
+                activity "Receive order"
+                at "2026-03-01T01:00"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1002"
+                activity "Check stock"
+                at "2026-03-01T01:20"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1002"
+                activity "Pick items"
+                at "2026-03-01T01:40"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1002"
+                activity "Pack"
+                at "2026-03-01T02:00"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1002"
+                activity "Ship"
+                at "2026-03-01T02:20"
+
+element "conf::e11" as "object"
+    with
+        id "conf::e11"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1003"
+                activity "Receive order"
+                at "2026-03-01T02:00"
+
+element "conf::e12" as "object"
+    with
+        id "conf::e12"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1003"
+                activity "Check stock"
+                at "2026-03-01T02:20"
+
+element "conf::e13" as "object"
+    with
+        id "conf::e13"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1003"
+                activity "Back-order"
+                at "2026-03-01T02:40"
+                note "The supplier delivered two days later."
+
+element "conf::e14" as "object"
+    with
+        id "conf::e14"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1003"
+                activity "Check stock"
+                at "2026-03-01T03:00"
+
+element "conf::e15" as "object"
+    with
+        id "conf::e15"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1003"
+                activity "Pick items"
+                at "2026-03-01T03:20"
+
+element "conf::e16" as "object"
+    with
+        id "conf::e16"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1003"
+                activity "Pack"
+                at "2026-03-01T03:40"
+
+element "conf::e17" as "object"
+    with
+        id "conf::e17"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1003"
+                activity "Ship"
+                at "2026-03-01T04:00"
+
+element "conf::e18" as "object"
+    with
+        id "conf::e18"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1004"
+                activity "Receive order"
+                at "2026-03-01T03:00"
+
+element "conf::e19" as "object"
+    with
+        id "conf::e19"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1004"
+                activity "Check stock"
+                at "2026-03-01T03:20"
+
+element "conf::e20" as "object"
+    with
+        id "conf::e20"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1004"
+                activity "Pick items"
+                at "2026-03-01T03:40"
+
+element "conf::e21" as "object"
+    with
+        id "conf::e21"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1004"
+                activity "Pack"
+                at "2026-03-01T04:00"
+
+element "conf::e22" as "object"
+    with
+        id "conf::e22"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1004"
+                activity "Pack"
+                at "2026-03-01T04:20"
+                note "The parcel was packed again after a label was torn."
+
+element "conf::e23" as "object"
+    with
+        id "conf::e23"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1004"
+                activity "Ship"
+                at "2026-03-01T04:40"
+
+element "conf::e24" as "object"
+    with
+        id "conf::e24"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1005"
+                activity "Receive order"
+                at "2026-03-01T04:00"
+
+element "conf::e25" as "object"
+    with
+        id "conf::e25"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1005"
+                activity "Check stock"
+                at "2026-03-01T04:20"
+
+element "conf::e26" as "object"
+    with
+        id "conf::e26"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1005"
+                activity "Pick items"
+                at "2026-03-01T04:40"
+                start "2026-03-01T04:30"
+
+element "conf::e27" as "object"
+    with
+        id "conf::e27"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1005"
+                activity "Ship"
+                at "2026-03-01T05:00"
+                note "Collected by the customer; the packing step was skipped."
+
+element "conf::e28" as "object"
+    with
+        id "conf::e28"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1006"
+                activity "Receive order"
+                at "2026-03-01T05:00"
+
+element "conf::e29" as "object"
+    with
+        id "conf::e29"
+        metadata
+            x_pdiscovery
+                kind "event"
+                case "W-1006"
+                activity "Cancel order"
+                at "2026-03-01T05:20"
+
+view "view" as "process.discovery@1"
+    with
+        id "view"
+        title "The process-discovery picture under the night theme: the boxes, the arrows, the count labels and the tables keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+                item
+                    id "conf::e11"
+                item
+                    id "conf::e12"
+                item
+                    id "conf::e13"
+                item
+                    id "conf::e14"
+                item
+                    id "conf::e15"
+                item
+                    id "conf::e16"
+                item
+                    id "conf::e17"
+                item
+                    id "conf::e18"
+                item
+                    id "conf::e19"
+                item
+                    id "conf::e20"
+                item
+                    id "conf::e21"
+                item
+                    id "conf::e22"
+                item
+                    id "conf::e23"
+                item
+                    id "conf::e24"
+                item
+                    id "conf::e25"
+                item
+                    id "conf::e26"
+                item
+                    id "conf::e27"
+                item
+                    id "conf::e28"
+                item
+                    id "conf::e29"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

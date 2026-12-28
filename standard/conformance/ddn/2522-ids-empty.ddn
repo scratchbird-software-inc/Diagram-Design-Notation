@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Nothing was written for this record yet"
+
+view "view" as "bim.requirements@1"
+    with
+        id "view"
+        title "No specification is a warning: only the caption (0 specifications, 0 facets, 0 results) stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::n1"
+        projection
+            options
+        background
+            color "#ffffff"

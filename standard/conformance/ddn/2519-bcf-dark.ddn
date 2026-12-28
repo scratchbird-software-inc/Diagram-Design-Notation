@@ -1,0 +1,343 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Supply duct passes through the beam on level 2"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                priority "High"
+                topic_type "Coordination"
+                assigned_to "Priya (mechanical)"
+                due "2026-03-20"
+                creator "Tom Reyes"
+                created "2026-03-09T10:15"
+        members
+            item
+                id "conf::t1c0"
+            item
+                id "conf::t1c1"
+            item
+                id "conf::t1c2"
+            item
+                id "conf::t1c3"
+            item
+                id "conf::t1c4"
+            item
+                id "conf::t1c5"
+            item
+                id "conf::t1c6"
+
+element "conf::t1c0" as "object"
+    with
+        id "conf::t1c0"
+        title "The duct on grid line C meets the beam at the corridor. Which one moves?"
+        metadata
+            x_bcf
+                kind "comment"
+                author "Tom Reyes"
+                at "2026-03-09T10:20"
+
+element "conf::t1c1" as "object"
+    with
+        id "conf::t1c1"
+        title "The beam is structural, so the duct has to move. I will send a new route."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Priya Nair"
+                at "2026-03-10T08:45"
+
+element "conf::t1c2" as "object"
+    with
+        id "conf::t1c2"
+        title "New route received. Checking the ceiling height now."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Tom Reyes"
+                at "2026-03-10T14:05"
+
+element "conf::t1c3" as "object"
+    with
+        id "conf::t1c3"
+        title "Supply duct SD-204"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "2O2Fr$t4X7Zf8NOew3FLOH"
+
+element "conf::t1c4" as "object"
+    with
+        id "conf::t1c4"
+        title "Steel beam B-17"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "0Rx1BqAnL5DvGJm_c8hU$e"
+
+element "conf::t1c5" as "object"
+    with
+        id "conf::t1c5"
+        title "Corridor on level 2"
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "level2-corridor.png"
+                note "Looking east from grid line B."
+
+element "conf::t1c6" as "object"
+    with
+        id "conf::t1c6"
+        title "Duct route drawing"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "duct-route-v3.pdf"
+                supported "yes"
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "Fire door is narrower than the drawing shows"
+        metadata
+            x_bcf
+                kind "topic"
+                status "In progress"
+                priority "Medium"
+                topic_type "Design error"
+                assigned_to "Sam (architect)"
+                due "2026-03-27"
+                creator "Tom Reyes"
+                created "2026-03-11"
+        members
+            item
+                id "conf::t2c0"
+            item
+                id "conf::t2c1"
+            item
+                id "conf::t2c2"
+            item
+                id "conf::t2c3"
+
+element "conf::t2c0" as "object"
+    with
+        id "conf::t2c0"
+        title "Door D-31 measures 850 mm in the model and 900 mm on the sheet."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Tom Reyes"
+                at "2026-03-11T16:30"
+
+element "conf::t2c1" as "object"
+    with
+        id "conf::t2c1"
+        title "The sheet is right. I am changing the model."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Sam Okoye"
+                at "2026-03-12T09:10"
+
+element "conf::t2c2" as "object"
+    with
+        id "conf::t2c2"
+        title "Fire door D-31"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "3pTz9kSd2WfQ7aYbN1Vi$_"
+
+element "conf::t2c3" as "object"
+    with
+        id "conf::t2c3"
+        title ""
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "door-d31.jpg"
+
+element "conf::t3" as "container"
+    with
+        id "conf::t3"
+        title "No slab opening where the lift shaft stands"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Open"
+                priority "High"
+                topic_type "Missing item"
+                creator "Sam Okoye"
+                created "2026-03-12T11:00"
+        members
+            item
+                id "conf::t3c0"
+            item
+                id "conf::t3c1"
+            item
+                id "conf::t3c2"
+            item
+                id "conf::t3c3"
+            item
+                id "conf::t3c4"
+
+element "conf::t3c0" as "object"
+    with
+        id "conf::t3c0"
+        title "The lift shaft has walls but the slab below has no opening."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Sam Okoye"
+                at "2026-03-12T11:05"
+
+element "conf::t3c1" as "object"
+    with
+        id "conf::t3c1"
+        title "Lift shaft LS-1"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "1Kj8LmNoPq4RsTuVw6XyZ0"
+
+element "conf::t3c2" as "object"
+    with
+        id "conf::t3c2"
+        title "Steel beam B-17"
+        metadata
+            x_bcf
+                kind "component"
+                ifc_guid "0Rx1BqAnL5DvGJm_c8hU$e"
+
+element "conf::t3c3" as "object"
+    with
+        id "conf::t3c3"
+        title "Shaft from below"
+        metadata
+            x_bcf
+                kind "viewpoint"
+                snapshot "shaft-below.png"
+
+element "conf::t3c4" as "object"
+    with
+        id "conf::t3c4"
+        title "Clash results from the coordination tool"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "clash-run-07.nwd"
+                supported "no"
+                reason "A closed file format; kept as a file and not opened here."
+
+element "conf::t4" as "container"
+    with
+        id "conf::t4"
+        title "Column grid label D is shown as E"
+        metadata
+            x_bcf
+                kind "topic"
+                status "Closed"
+                priority "Low"
+                topic_type "Documentation"
+                assigned_to "Sam (architect)"
+                due "2026-03-16"
+                creator "Priya Nair"
+                created "2026-03-05"
+        members
+            item
+                id "conf::t4c0"
+            item
+                id "conf::t4c1"
+            item
+                id "conf::t4c2"
+
+element "conf::t4c0" as "object"
+    with
+        id "conf::t4c0"
+        title "Label corrected on all sheets."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Sam Okoye"
+                at "2026-03-13T15:40"
+
+element "conf::t4c1" as "object"
+    with
+        id "conf::t4c1"
+        title "Confirmed on the new set."
+        metadata
+            x_bcf
+                kind "comment"
+                author "Priya Nair"
+                at "2026-03-14T09:00"
+
+element "conf::t4c2" as "object"
+    with
+        id "conf::t4c2"
+        title "Mark-up of the old sheet"
+        metadata
+            x_bcf
+                kind "attachment"
+                file "sheet-a201-markup.dwg"
+                supported "no"
+                reason "A drawing file with no preview; listed so that it is not lost."
+
+view "view" as "bim.issues@1"
+    with
+        id "view"
+        title "The issue record under the night theme: the cards and the cells keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1c0"
+                item
+                    id "conf::t1c1"
+                item
+                    id "conf::t1c2"
+                item
+                    id "conf::t1c3"
+                item
+                    id "conf::t1c4"
+                item
+                    id "conf::t1c5"
+                item
+                    id "conf::t1c6"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t2c0"
+                item
+                    id "conf::t2c1"
+                item
+                    id "conf::t2c2"
+                item
+                    id "conf::t2c3"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t3c0"
+                item
+                    id "conf::t3c1"
+                item
+                    id "conf::t3c2"
+                item
+                    id "conf::t3c3"
+                item
+                    id "conf::t3c4"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t4c0"
+                item
+                    id "conf::t4c1"
+                item
+                    id "conf::t4c2"
+        style
+            theme "night"
+        background
+            color "#ffffff"

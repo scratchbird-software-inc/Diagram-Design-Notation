@@ -1,0 +1,150 @@
+version ddn-next-1
+
+element "conf::f1" as "object"
+    with
+        id "conf::f1"
+        title "Unit factor"
+        metadata
+            x_emissions
+                kind "factor"
+                value 1
+                per "kg"
+                source "Supplier statement"
+                year 2025
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "One and a half"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 1.5
+                unit "kg"
+                evidence "Invoices"
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Just under"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 1.499
+                unit "kg"
+                evidence "Invoices"
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Half"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 0.5
+                unit "kg"
+                evidence "Invoices"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Just under half"
+        metadata
+            x_emissions
+                kind "activity"
+                scope 1
+                amount 0.499
+                unit "kg"
+                evidence "Invoices"
+
+relation "conf::u1" as "assoc"
+    with
+        id "conf::u1"
+        endpoints
+            item
+                definition
+                    id "conf::a1"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u2" as "assoc"
+    with
+        id "conf::u2"
+        endpoints
+            item
+                definition
+                    id "conf::a2"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u3" as "assoc"
+    with
+        id "conf::u3"
+        endpoints
+            item
+                definition
+                    id "conf::a3"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+relation "conf::u4" as "assoc"
+    with
+        id "conf::u4"
+        endpoints
+            item
+                definition
+                    id "conf::a4"
+            item
+                definition
+                    id "conf::f1"
+        metadata
+            x_emissions
+                kind "uses"
+
+view "view" as "emissions.inventory@1"
+    with
+        id "view"
+        title "Rounding half away from zero at three decimals of tonnes: 1.5 kg is 0.0015 t, drawn 0.002 t; 1.4999 kg is 0.001 t; 0.5 kg is 0.001 t; 0.4999 kg is 0.000 t"
+        selection
+            include
+                item
+                    id "conf::f1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a4"
+                item
+                    id "conf::u1"
+                item
+                    id "conf::u2"
+                item
+                    id "conf::u3"
+                item
+                    id "conf::u4"
+        projection
+            options
+                organisation "Corner Bakery Ltd: the bakery and its two shops"
+                period_start "2025-01-01"
+                period_end "2025-12-31"
+                approach "Operational control"
+        background
+            color "#ffffff"
