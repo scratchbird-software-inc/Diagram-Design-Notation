@@ -1,0 +1,37 @@
+TITLE: Procurement flow
+USE FOR: How does a purchase go from the need to the supplier, how do the alternatives compare on weighted criteria, and what is the status of each order?
+EXAMPLE:
+version ddn-next-1
+
+view Mixer as procurement.flow@1
+    element N1 as object : A mixer
+        with
+            metadata.x_procurement.kind need
+    element P1 as object : Ask for quotes
+        with
+            metadata.x_procurement.kind plan
+            metadata.x_procurement.need "A mixer"
+    element A1 as object : Hartley Machines
+        with
+            metadata.x_procurement.kind alternative
+    element A2 as object : Brennan Catering
+        with
+            metadata.x_procurement.kind alternative
+    element C1 as object : Price
+        with
+            metadata.x_procurement.kind criterion
+            metadata.x_procurement.weight 5
+            metadata.x_procurement.scores "Hartley Machines=4, Brennan Catering=3"
+    element H1 as container : Hartley desk
+        with
+            metadata.x_procurement.alternative "Hartley Machines"
+        element O1 as object : PO-1042
+            with
+                metadata.x_procurement.kind order
+                metadata.x_procurement.status ordered
+                metadata.x_procurement.as_of "2026-12-02"
+NOTES:
+- Need, plan, alternative, criterion = `object`s outside every handoff (set `kind`). A handoff = `container`; its orders = `object`s inside it (`kind order`).
+- A plan names its need, a handoff its alternative, by title. A criterion has `weight` (0 to 1000) and `scores "Alternative=number, ..."` for every alternative.
+- Status: planned, requested, ordered, shipped, received, closed or cancelled. `as_of` is a real date YYYY-MM-DD in quotes.
+- The weighted score is worked out for you. Never name or mark a winner.

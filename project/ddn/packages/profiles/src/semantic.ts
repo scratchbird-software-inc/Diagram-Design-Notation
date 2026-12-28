@@ -39,6 +39,7 @@ import { computeAir } from './air.js';
 import { computeRrp } from './rrp.js';
 import { computePm } from './pm.js';
 import { computeSup } from './sup.js';
+import { computeProcurement } from './procurement.js';
 import { computeVal } from './val.js';
 import { computeRbac } from './rbac.js';
 import { computeRunlin } from './runlin.js';
@@ -726,6 +727,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         // The review name (a warning while drafting, an error in a review), an unknown kind, a value that is not a finite number, a goal that is not atleast or atmost, an observed written with good or total, only one of good and total, a good greater than total and a minimum not below the maximum are errors; a target with no goal or no observation, an objective with no window, an id written twice and an empty review are warnings (the checks are in slr.ts). A missing kind is accepted. Nothing here reads a contract, computes a penalty or says more than met or missed.
         const found = computeSlr(nodes.filter(n => role(n) === 'object').map(n => { const x = object(meta(n, 'x_slr')); return { key: key(n), title: text(n.record.title) || text(n.record.name), kind: x.kind, id: x.id, service: x.service, window: x.window, measure: x.measure, unit: x.unit, target: x.target, goal: x.goal, observed: x.observed, good: x.good, total: x.total, min: x.min, max: x.max, note: x.note }; }),
             getPath(view.record, 'projection.options.slr_review'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'procurement.flow@1') {
+        // The kinds, the nesting (an order inside a handoff, the rest outside), the titles, the links (a plan to a need, a handoff to an alternative), the weights, the scores, the status words and the as-of dates are the checks of procurement.ts: a wrong value is an error; a missing one (a kind, a title, a link, a weight, a score, a status, a date) is a warning while drafting and an error in a review; repeated titles, a total weight of 0, nothing written, a matrix with no criterion or no alternative and a handoff with no order are warnings. Nothing here picks a supplier, ranks an alternative or compares a date with today.
+        const objects = nodes.filter(n => role(n) === 'object'), handoffs = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeProcurement(handoffs.map(c => { const x = object(meta(c, 'x_procurement')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, alternative: x.alternative, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_procurement')); return { key: key(n), title: text(n.record.title), kind: x.kind, need: x.need, weight: x.weight, scores: x.scores, status: x.status, as_of: x.as_of, note: x.note, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
