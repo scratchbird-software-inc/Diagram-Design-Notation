@@ -42,7 +42,7 @@ test('the gallery groups every diagram type by audience, in plain words, and its
  assert.deepEqual(gap,[]);
  assert.deepEqual(catalogue.counts,{profiles:catalogue.profiles.length,sheets:catalogue.sheets.length,entries:catalogue.corpus.length,views:catalogue.corpus.reduce((n,e)=>n+e.views.length,0),audiences:catalogue.audiences.length});
  const groups=new Map(catalogue.audiences.map(a=>[a.id,a]));
- assert.equal(groups.size,11);
+ assert.equal(groups.size,15);
  const banned=/\b(?:profile|projection|notation|leverage|seamless|robust|comprehensive|streamline)\b/i;
  for(const group of catalogue.audiences){
   assert.ok(group.title&&group.blurb.split(/\s+/).length<=14,group.id);assert.doesNotMatch(group.title+' '+group.blurb,banned,group.id);
