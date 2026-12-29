@@ -6,7 +6,7 @@
 import { Notes, Writer, q, type ConversionNote, type ConversionResult } from '../common.js';
 import { attr, kid, kids, parseXml, textOf, type XNode } from '../bpmn/xml.js';
 import { readZip, writeZip, type ZipEntry, type ZipItem } from '../zip.js';
-import { readDdn, type DdnElement } from './ddn-read.js';
+import { readDdn, type DdnElement } from '../ddn-read.js';
 import { computeBcf, isBcfGuid, parseBcfTime, type BcfObjectInput, type BcfTopicInput } from '../../../profiles/src/bcf.js';
 
 type Rec = Record<string, unknown>;
@@ -265,7 +265,7 @@ export function toBcf(ddn: string, options: BcfExportOptions = {}): BcfExportRes
         if (views.length > 1) notes.approximated(0, `The DDN has ${views.length} ${PROFILE} views; only view ${index + 1} is written (a BCF package is one project)`);
         const nodes = view.elements;
         const key = (n: DdnElement): string => n.id;
-        const meta = (n: DdnElement): Rec => asRec(asRec(n.props.metadata).x_bcf);
+        const meta = (n: DdnElement): Rec => Object.fromEntries(Object.entries(asRec(asRec(n.props.metadata).x_bcf)).map(([k, v]) => [k, typeof v === 'number' || typeof v === 'boolean' ? String(v) : v]));
         const members = (n: DdnElement): string[] => [...n.members];
         const title = (n: DdnElement): string => n.title;
         const byKey = new Map(nodes.map(n => [key(n), n] as const));

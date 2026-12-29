@@ -194,7 +194,7 @@ test('round trip of the gallery sample: spec names, ids, versions and facets sur
 test('the small DDN reader agrees with the real decoder on the samples it is used for', () => {
     const dirs = ['website/examples/basics', 'standard/conformance/ddn'];
     let compared = 0;
-    for (const dir of dirs) for (const f of readdirSync(dir).filter(n => /ids|bim-req|pdiscovery|pconformance|pperf|process-/.test(n) && n.endsWith('.ddn'))) {
+    for (const dir of dirs) for (const f of readdirSync(dir).filter(n => /ids|bim-req|bim-issues|bcf|pdiscovery|pconformance|pperf|process-/.test(n) && n.endsWith('.ddn'))) {
         const text = readFileSync(path.join(dir, f), 'utf8');
         const real = decodeSources({entry: 'a.ddn', files: [{id: 'a.ddn', text, revision: '0', encoding: 'utf-8', writable: true}]});
         if (!real.syntaxValid) continue;
@@ -205,7 +205,7 @@ test('the small DDN reader agrees with the real decoder on the samples it is use
         const defs = new Map(real.normalized.files[0].document.definitions.map(d => [d.id, d]));
         const flat = items => items.flatMap(i => [i, ...flat(i.children)]);
         const realList = real.normalized.files[0].document.definitions.filter(d => d.role === 'object' || d.role === 'container' || d.role === 'note');
-        const mineList = flat(mine.items);
+        const mineList = flat(mine.items).filter(i => ['object', 'container', 'note'].includes(i.role));
         assert.equal(mineList.length, realList.length, f);
         mineList.forEach((m, i) => { assert.equal(m.name, realList[i].name, f); assert.equal(m.title, realList[i].title, f + ' ' + m.name); assert.deepEqual(m.meta, realList[i].metadata ?? {}, f + ' ' + m.name); });
         compared++;
