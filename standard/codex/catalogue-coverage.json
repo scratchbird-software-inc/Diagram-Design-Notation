@@ -1,0 +1,137 @@
+{
+  "contract": "ddn-catalogue-coverage-1",
+  "purpose": "Every catalogue entry C001 to C161 is either mapped to a profile in catalogue-contracts.json, or recorded here as mapped to a profile that the contracts file does not list, as excluded (a NO-GO decision in the contracts), or as open (not built yet). Checked by project/tests/ddn/verification/catalogue-coverage.test.mjs.",
+  "entries": {
+    "C001": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C002": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C003": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C004": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C005": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C006": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C007": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C008": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C009": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C010": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C011": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C012": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C013": {
+      "status": "excluded",
+      "note": "NO-GO, coverage-only: a business process heading, not a diagram type (decision in catalogue-contracts.json)."
+    },
+    "C100": {
+      "status": "excluded",
+      "note": "NO-GO for the full pack; an existing subset is preserved (decision in catalogue-contracts.json)."
+    },
+    "C101": {
+      "status": "excluded",
+      "note": "NO-GO for the full pack; an existing subset is preserved (decision in catalogue-contracts.json)."
+    },
+    "C052": {
+      "status": "profile",
+      "profiles": [
+        "timeline.gantt@1"
+      ],
+      "note": "Gantt chart and milestones, with the critical path and windows."
+    },
+    "C055": {
+      "status": "profile",
+      "profiles": [
+        "timeline.gantt@1",
+        "pert.cpm@1"
+      ],
+      "note": "Typed dependencies and cycle checks (DDN-TIMELINE-CYCLE); all precedence types are excluded by the entry itself."
+    },
+    "C056": {
+      "status": "profile",
+      "profiles": [
+        "pdpc.chart@1"
+      ],
+      "note": "Contingencies as a process decision program chart. Partial: triggers, owners and scenario branches are what the profile's records carry; no separate contingency type."
+    },
+    "C058": {
+      "status": "profile",
+      "profiles": [
+        "vsm.basic@1"
+      ],
+      "note": "Value stream map, with declared lead and processing times."
+    },
+    "C073": {
+      "status": "profile",
+      "profiles": [
+        "bpmn.process@1"
+      ],
+      "note": "Swimlanes are the lanes of a BPMN process. Partial: no standalone swimlane view of a non-BPMN process."
+    },
+    "C079": {
+      "status": "profile",
+      "profiles": [
+        "idef0.basic@1"
+      ],
+      "note": "IDEF0 function model with typed inputs, controls, outputs and mechanisms."
+    },
+    "C123": {
+      "status": "open",
+      "note": "Tutorials: a document structure, not built. Planned as wave 10."
+    },
+    "C124": {
+      "status": "open",
+      "note": "How-to guidance: a document structure, not built. Planned as wave 10."
+    },
+    "C125": {
+      "status": "open",
+      "note": "Reference documentation: a document structure, not built. Planned as wave 10."
+    },
+    "C126": {
+      "status": "open",
+      "note": "Explanations: a document structure, not built. Planned as wave 10."
+    },
+    "C128": {
+      "status": "open",
+      "note": "Reusable topics and document maps: a document structure, not built. Planned as wave 10."
+    },
+    "C129": {
+      "status": "open",
+      "note": "Conditional publication: a document structure, not built. Planned as wave 10."
+    },
+    "C130": {
+      "status": "open",
+      "note": "Decision histories: a document structure, not built. Planned as wave 10."
+    }
+  }
+}
