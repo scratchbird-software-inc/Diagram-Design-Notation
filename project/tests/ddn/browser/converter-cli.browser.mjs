@@ -77,13 +77,18 @@ test('the format is taken from the file extension, and an explicit format works 
         'a.dsl': ['structurizr', 'workspace {\n model { u = person "User"\n s = softwareSystem "Shop"\n u -> s "uses" }\n views { systemContext s "ctx" { include * } }\n}\n'],
         'a.bpmn': ['bpmn', '<?xml version="1.0"?>\n<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="d"><process id="p1"><startEvent id="s"/><task id="t" name="Do it"/><sequenceFlow id="f" sourceRef="s" targetRef="t"/></process></definitions>'],
         'a.graphml': ['graphml', '<?xml version="1.0"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><graph id="G" edgedefault="directed"><node id="a"/><node id="b"/><edge source="a" target="b"/></graph></graphml>'],
-        'a.drawio': ['drawio', '<mxfile><diagram id="p1" name="One"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" value="A" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="40" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>']};
+        'a.drawio': ['drawio', '<mxfile><diagram id="p1" name="One"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" value="A" vertex="1" parent="1"><mxGeometry x="0" y="0" width="80" height="40" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>'],
+        'a.ids': ['ids', '<ids xmlns="http://standards.buildingsmart.org/IDS"><info><title>T</title></info><specifications><specification name="S" ifcVersion="IFC4"><applicability><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability></specification></specifications></ids>'],
+        'a.xes': ['xes', '<log><trace><string key="concept:name" value="c"/><event><string key="concept:name" value="A"/><date key="time:timestamp" value="2026-03-02T09:00:00Z"/></event></trace></log>']};
     for (const [name, [format, text]] of Object.entries(extra)) {
         const file = join(dir, name); writeFileSync(file, text);
         const inferred = run([file, '--quiet']), explicit = run([format, file, '--quiet']);
         assert.equal(inferred.status, explicit.status, name); assert.equal(inferred.stdout, explicit.stdout, name);
         assert.equal(inferred.status, 0, name + ' ' + inferred.stderr);
     }
+    const csv = join(dir, 'a.csv'); writeFileSync(csv, 'case,activity,timestamp\n1,A,2026-03-02T09:00\n');
+    assert.equal(run([csv]).status, 2, 'a .csv file is never guessed'); assert.match(run([csv]).stderr, /cannot tell the format of .*a\.csv/);
+    assert.equal(run(['csv-events', csv, '--quiet']).status, 0, 'but it converts when the format is named');
     const unknown = join(dir, 'a.txt'); writeFileSync(unknown, PIE);
     const r = run([unknown]);
     assert.equal(r.status, 2); assert.match(r.stderr, /cannot tell the format of .*a\.txt/);

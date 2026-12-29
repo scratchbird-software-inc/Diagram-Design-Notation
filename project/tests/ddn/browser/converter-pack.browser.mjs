@@ -132,6 +132,40 @@ test('the command line converts draw.io (plain and compressed), picks a page wit
     assert.match(run(['--list']).stdout, /drawio \(draw\.io\)/);
 });
 
+test('the command line converts IDS and event logs (CSV with --view and --map, XES), exports with --to, and refuses misuse', async () => {
+    const lib = await import(pathToFileURL(join(build, 'ddn/packages/convert/src/index.js')).href);
+    const IDS = '<?xml version="1.0"?>\n<ids xmlns="http://standards.buildingsmart.org/IDS"><info><title>Walls</title></info><specifications><specification name="Walls" ifcVersion="IFC4"><applicability minOccurs="1" maxOccurs="unbounded"><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability><requirements><attribute cardinality="required"><name><simpleValue>Name</simpleValue></name></attribute></requirements></specification></specifications></ids>';
+    const ids = run(['ids', '-'], IDS);
+    assert.equal(ids.status, 0); assert.equal(ids.stdout, lib.fromIds(IDS).ddn); assert.match(ids.stdout, /bim\.requirements@1/);
+    const CSV = 'order;task;done\n1;Pack;2026-03-02T09:00:00+01:00\n1;Ship;2026-03-02T11:00:00+01:00\n';
+    const csv = run(['csv-events', '-', '--map', 'case=order,activity=task,time=done', '--view', 'performance'], CSV);
+    assert.equal(csv.status, 0); assert.equal(csv.stdout, lib.fromCsvEvents(CSV, {view: 'performance', map: {case: 'order', activity: 'task', time: 'done'}}).ddn); assert.match(csv.stdout, /process\.performance@1/);
+    assert.match(csv.stderr, /converted to UTC/);
+    const unmapped = run(['csv-events', '-'], CSV);
+    assert.equal(unmapped.status, 1, 'without --map the case and time columns of this file are not found'); assert.match(unmapped.stderr, /no column for case, time \(the columns are: order, task, done\)/);
+    const XES = '<log><trace><string key="concept:name" value="c1"/><event><string key="concept:name" value="A"/><date key="time:timestamp" value="2026-03-02T09:00:00Z"/></event></trace></log>';
+    const xes = run(['xes', '-'], XES);
+    assert.equal(xes.status, 0); assert.equal(xes.stdout, lib.fromXes(XES).ddn);
+    assert.equal(run(['xes', '-', '--view', 'nope'], XES).status, 1);
+    assert.equal(run(['csv-events', '-', '--map', 'color=x'], CSV).status, 2);
+    // Export: the same text the package gives, to standard output or to a file, with the report on standard error.
+    const ddn = ids.stdout;
+    const out = run(['--to', 'ids', '-'], ddn);
+    assert.equal(out.status, 0); assert.equal(out.stdout, lib.toIds(ddn).text); assert.match(out.stdout, /<ids xmlns="http:\/\/standards\.buildingsmart\.org\/IDS"/);
+    const dir = mkdtempSync(join(root, '.work/tests', 'ddn-convert-to-')); mkdirSync(dir, {recursive: true});
+    try {
+        const file = join(dir, 'x.ddn'), target = join(dir, 'x.xes'); writeFileSync(file, xes.stdout);
+        assert.equal(run(['--to', 'xes', file, '--out', target]).status, 0); assert.equal(readFileSync(target, 'utf8'), lib.toXes(xes.stdout).text);
+        assert.equal(run(['--to', 'csv-events', file, '--quiet']).stdout, 'case,activity,timestamp\nc1,A,2026-03-02T09:00\n');
+        assert.equal(run(['--to', 'csv-events', join(dir, 'missing.ddn')]).status, 3);
+    } finally { rmSync(dir, {recursive: true, force: true}); }
+    const nothing = run(['--to', 'ids', '-'], 'version ddn-next-1\n\nview "V" as chart.basic@1\n');
+    assert.equal(nothing.status, 1); assert.equal(nothing.stdout, ''); assert.match(nothing.stderr, /Nothing was exported/);
+    assert.equal(run(['--to', 'bcf', '-'], '').status, 2); assert.equal(run(['--to', 'ids']).status, 2); assert.equal(run(['mermaid', '--to', 'ids', '-'], '').status, 2);
+    const list = run(['--list']).stdout;
+    assert.match(list, /ids \(IDS 1\.0\), csv-events \(event log in CSV\), xes \(XES event log\)/); assert.match(list, /Exports \(--to\): ids, csv-events, xes/);
+});
+
 test('the command-line tool exits 1 when nothing converts, 2 when misused, and lists the diagram types', () => {
     const unsupported = run(['mermaid', '-'], 'architecture-beta\n');
     assert.equal(unsupported.status, 1); assert.equal(unsupported.stdout, ''); assert.match(unsupported.stderr, /"architecture-beta" diagram is not supported yet[\s\S]*Nothing was converted/);

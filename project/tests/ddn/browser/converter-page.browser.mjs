@@ -55,7 +55,7 @@ test('the page is a tool of its own: it carries the converters and neither the v
     await open();
     const html = await page.content();
     assert.ok(!/createViewer|createDesigner/.test(html), 'no viewer or designer code');
-    assert.equal(await page.locator('textarea').count(), 2);
+    assert.equal(await page.locator('textarea').count(), 3, 'the diagram text, the DDN text, and the DDN to export');
     assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('input')).direction), 'ltr', 'diagram text stays left to right');
 });
 
@@ -126,8 +126,58 @@ test('the notation selector switches to Graphviz DOT: its own hint, its own supp
     await page.getByRole('button', {name: 'Convert', exact: true}).click();
     assert.match(await page.getByLabel('DDN text').inputValue(), /connect "a" to "b" as depends/);
     assert.match(await page.locator('#status').textContent(), /^Converted a draw\.io drawio to DDN \(ddn@1\)\.$/);
+    await page.locator('#notation').selectOption('ids');
+    assert.equal(await page.getByLabel('Diagram text').getAttribute('placeholder'), 'Paste an IDS 1.0 file here (<ids …>)');
+    assert.match(await page.locator('#supported').textContent(), /Reads IDS 1\.0 files/);
+    assert.equal(await page.locator('#event-opts').isHidden(), true, 'the view and column choices belong to event logs');
+    await page.getByLabel('Diagram text').fill('<ids xmlns="http://standards.buildingsmart.org/IDS"><info><title>Walls</title></info><specifications><specification name="Walls" ifcVersion="IFC4"><applicability><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability></specification></specifications></ids>');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /as bim\.requirements@1/);
+    assert.match(await page.locator('#status').textContent(), /^Converted a IDS 1\.0 ids to DDN \(bim\.requirements@1\)\.$/);
+    await page.locator('#notation').selectOption('csv-events');
+    assert.equal(await page.locator('#event-opts').isVisible(), true); assert.equal(await page.locator('#map').isVisible(), true);
+    await page.locator('#view').selectOption('performance'); await page.locator('#map').fill('case=order,activity=task,time=done');
+    await page.getByLabel('Diagram text').fill('order;task;done\n1;Pack;2026-03-02T09:00\n1;Ship;2026-03-02T11:00\n');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /view "Event log" as process\.performance@1/);
+    await page.locator('#notation').selectOption('xes');
+    assert.equal(await page.locator('#map').isHidden(), true, 'the column map is for CSV only'); assert.equal(await page.locator('#view').isVisible(), true);
+    await page.locator('#view').selectOption('discovery');
+    await page.getByLabel('Diagram text').fill('<log><trace><string key="concept:name" value="c1"/><event><string key="concept:name" value="A"/><date key="time:timestamp" value="2026-03-02T09:00:00Z"/></event></trace></log>');
+    await page.getByRole('button', {name: 'Convert', exact: true}).click();
+    assert.match(await page.getByLabel('DDN text').inputValue(), /view "Event log" as process\.discovery@1/);
     await page.locator('#notation').selectOption('mermaid');
     assert.match(await page.locator('#supported').textContent(), /Supported Mermaid diagrams/);
     assert.equal(await page.getByLabel('DDN text').inputValue() !== '', true, 'the result stays until the next conversion');
+    assert.deepEqual(errors, []);
+});
+
+test('export: DDN text becomes an IDS, CSV or XES file that downloads, with the report; empty and unsuitable text are explained', async () => {
+    await open();
+    await page.getByLabel('DDN to export').fill('version ddn-next-1\n\nview "Log" as process.performance@1\n    element E1 as object\n        with\n            metadata.x_pperformance.kind event\n            metadata.x_pperformance.case c1\n            metadata.x_pperformance.activity "Pack"\n            metadata.x_pperformance.at "2026-03-02T09:00"\n            metadata.x_pperformance.note "check"\n');
+    await page.locator('#export-format').selectOption('csv-events');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', {name: 'Export and download'}).click();
+    const file = await download;
+    assert.equal(file.suggestedFilename(), 'exported.csv');
+    assert.equal(readFileSync(await file.path(), 'utf8'), 'case,activity,timestamp\nc1,Pack,2026-03-02T09:00\n');
+    assert.equal(await page.locator('#export-status').textContent(), 'Exported and downloaded as exported.csv.');
+    assert.match(await page.locator('#export-report-body').innerText(), /1 note on events or in the drawing not exported \(left out\)/);
+    await page.locator('#export-format').selectOption('ids');
+    await page.getByRole('button', {name: 'Export and download'}).click();
+    assert.equal(await page.locator('#export-status').textContent(), 'Nothing was exported.');
+    assert.match(await page.locator('#export-report-body').innerText(), /no ids view|no bim\.requirements@1 view/);
+    await page.getByLabel('DDN to export').fill('  ');
+    await page.getByRole('button', {name: 'Export and download'}).click();
+    assert.equal(await page.locator('#export-status').textContent(), 'Paste DDN text first.');
+    assert.deepEqual(errors, []); assert.deepEqual(network, []);
+});
+
+test('the new texts exist in every language and the page shows them (French)', async () => {
+    const french = JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/fr/converter.json'), 'utf8'));
+    await open('?lang=fr');
+    await page.waitForFunction(() => document.documentElement.lang === 'fr');
+    assert.equal(await page.getByRole('button', {name: french['converter.export.button'], exact: true}).count(), 1);
+    assert.equal(await page.locator('h2#export-title').textContent(), french['converter.export.title']);
     assert.deepEqual(errors, []);
 });
