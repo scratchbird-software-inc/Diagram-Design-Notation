@@ -559,7 +559,18 @@ export function projectionDiagnostics(view, records, review) {
         const calendar = obj(view.record.calendar), holidays = arr(calendar.holidays);
         if (holidays.some(value => typeof value !== 'string' || value.length !== 10 || !validDate(value)) || new Set(holidays).size !== holidays.length)
             issue('DDN-TIMELINE-HOLIDAYS', 'Business holidays must be unique valid date-only values');
+        // A group of a gantt chart (a record some other record names as its parent, while `summary` is not false) may be written with no dates: it takes those of its leaves (rendering-grid.md, 14.14).
+        const groupParent = profile.id === 'timeline.gantt@1' ? str(obj(obj(options.grid).hierarchy).parent) : '', groupsOn = obj(obj(options.grid).hierarchy).summary !== false, named = new Set();
+        if (groupParent && groupsOn)
+            for (const row of rows) {
+                const raw = row.values[groupParent];
+                if (raw !== undefined && raw !== null && raw !== '')
+                    named.add(String(raw));
+            }
+        const undatedGroup = (row) => [row.source.id, row.values.id].some(id => id !== undefined && id !== null && id !== '' && named.has(String(id))) && [binding(row, 'start'), binding(row, 'end')].every(value => value === undefined || value === null || value === '');
         for (const row of rows) {
+            if (undatedGroup(row))
+                continue;
             const start = binding(row, 'start'), end = binding(row, 'end');
             if (typeof start !== 'string' || !validDate(start) || end !== undefined && end !== null && (typeof end !== 'string' || !validDate(end)))
                 issue('DDN-TIMELINE-DATE', 'Timeline requires ISO dates or explicitly zoned timestamps', row.source);

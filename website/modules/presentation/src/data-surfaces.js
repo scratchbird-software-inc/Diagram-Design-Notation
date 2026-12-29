@@ -677,7 +677,11 @@ export function drawTimeline(scene) {
     let formatter, items;
     try {
         formatter = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
-        items = data.map(datum => { const rawStart = valueAt(datum.values, startKey), rawEnd = valueAt(datum.values, endKey); return { datum, start: timelineMoment(rawStart, zone), end: timelineMoment(rawEnd == null ? rawStart : rawEnd, zone) }; });
+        // A group of a gantt chart may be written without dates: it takes those of its leaves (rendering-grid.md, 14.14); until then it holds a placeholder.
+        const parentField = scene.view.record.profile === 'timeline.gantt@1' && object(settings.grid).hierarchy !== undefined ? str(object(object(settings.grid).hierarchy).parent) : '', summaryOn = object(object(settings.grid).hierarchy).summary !== false;
+        const referenced = new Set(parentField && summaryOn ? data.map(datum => valueAt(datum.values, parentField)).filter(v => v !== undefined && v !== null && v !== '').map(String) : []);
+        const isParent = (datum) => [datum.source.ref.id, valueAt(datum.values, 'id')].some(id => id !== undefined && id !== null && id !== '' && referenced.has(String(id)));
+        items = data.map(datum => { const own = valueAt(datum.values, startKey), undated = (own === undefined || own === null || own === '') && isParent(datum), rawStart = undated ? '1970-01-01' : own, rawEnd = undated ? undefined : valueAt(datum.values, endKey); return { datum, start: timelineMoment(rawStart, zone), end: timelineMoment(rawEnd == null ? rawStart : rawEnd, zone) }; });
     }
     catch (error) {
         scene.issue(`Timezone/date ${zone}: ${errorText(error)}`);
@@ -903,7 +907,25 @@ export function drawTimeline(scene) {
                 criticalLinks.add(key);
     }
     const caption = lines(scene, `${calendar[0].toUpperCase() + calendar.slice(1)} calendar · ${zone} · Intervals are end-exclusive; diamonds are milestones.` + (calendar === 'business' ? ' Non-working weekdays and holidays are excluded.' : '') + (critical.size ? ' Red outlines mark the critical path.' : '') + (windows.length ? ` Shaded bands are windows: ${windows.map(w => String(valueAt(w.datum.values, labelKey) ?? titleOf(w.datum.source.record))).join(', ')}.` : ''), labelWidth + width, 11);
-    surfaceBounds(scene, labelWidth + width + 16 * s, axis - scene.bounds.y + bodyHeight + (caption.length * 16 + 30) * s);
+    // A legend of the colours when the bars are coloured by a field (gantt only): a swatch and the value, in the order the values first appear, wrapped to the width of the chart (rendering-grid.md, 14.15).
+    const legendField = gantt ? str(barSettings.color) : '', legendKeys = legendField && legendField !== 'parent' ? [...new Set(rows.map(row => valueAt(row.datum.values, legendField)))] : [];
+    const legendText = (key) => key === undefined || key === null || key === '' ? '(no value)' : String(key), legendPlace = [];
+    let legendRows = 0;
+    if (legendKeys.length) {
+        let lx = 0;
+        legendRows = 1;
+        for (const key of legendKeys) {
+            const need = (10 + 6) * s + scene.measure(legendText(key), 11) + 16 * s;
+            if (lx > 0 && lx + need > labelWidth + width) {
+                legendRows++;
+                lx = 0;
+            }
+            legendPlace.push({ x: lx, y: legendRows - 1, key });
+            lx += need;
+        }
+    }
+    const legendHeight = legendRows ? (legendRows * 18 + 8) * s : 0;
+    surfaceBounds(scene, labelWidth + width + 16 * s, axis - scene.bounds.y + bodyHeight + (caption.length * 16 + 30) * s + legendHeight);
     const format = (moment) => {
         const date = new Date(moment.civil), base = moment.dateOnly ? date.toISOString().slice(0, 10) : formatter.format(moment.instant);
         const month = date.getUTCMonth() + 1, fiscalYear = date.getUTCFullYear() + (fiscal > 1 && month >= fiscal ? 1 : 0), quarter = Math.floor((month - fiscal + 12) % 12 / 3) + 1;
@@ -1069,6 +1091,10 @@ export function drawTimeline(scene) {
             byRef.set(refKey(item.datum.source.ref), target);
     }
     scene.add('Timeline calendar', { x: scene.bounds.x, y: rowTop + 10 * s, width: labelWidth + width, height: (caption.length * 16 + 20) * s }, block(caption, scene.bounds.x, rowTop + 28 * s, 11, 16 * s));
+    if (legendPlace.length) {
+        const top = rowTop + (caption.length * 16 + 26) * s;
+        scene.add('Timeline legend', { x: scene.bounds.x, y: top, width: labelWidth + width, height: legendHeight }, legendPlace.flatMap(({ x, y, key }) => [box({ x: scene.bounds.x + x, y: top + y * 18 * s + 2 * s, width: 10 * s, height: 10 * s }, colors[(groupOrder.get(key) ?? 0) % colors.length], 'none', { rx: 2 * s, ry: 2 * s }), label(legendText(key), scene.bounds.x + x + 16 * s, top + y * 18 * s + 11 * s, 11)]));
+    }
     if (gantt && settings.today !== undefined) {
         // The day to mark is declared, never read from a clock, so the same file always draws the same picture. Outside the axis: no line.
         let moment;
