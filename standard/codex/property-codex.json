@@ -155783,6 +155783,34 @@
       "css": false,
       "storage": "authored",
       "meaning": "Emissions inventory: the consolidation approach as written, for example operational control. Drawn as written; never computed."
+    },
+    {
+      "id": "P07077",
+      "owner": "view_definition",
+      "path": "projection.options.critical_path",
+      "schema": {
+        "type": "boolean"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Marks the critical path of a gantt chart when true (default false): along its dependencies, the tasks that cannot move later without moving the end of the plan are outlined in red, and so are the links between them."
+    },
+    {
+      "id": "P07078",
+      "owner": "view_definition",
+      "path": "projection.options.window",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "The key of the field of a gantt record that makes it a window: a record whose field is a list of row ids or labels is not a row but a shaded band behind the bars of those rows, across its own dates."
     }
   ],
   "structured_properties": [
@@ -173355,7 +173383,7 @@
     }
   },
   "counts": {
-    "properties": 7076,
+    "properties": 7078,
     "structured_properties": 1055,
     "core_elements": 55,
     "relation_patterns": 94,

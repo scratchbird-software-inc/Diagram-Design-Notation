@@ -1,0 +1,210 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Specify"
+        metadata
+            x_record
+                id "c1"
+                label "Specify"
+                start "2026-10-05"
+                end "2026-10-09"
+                progress 100
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Build"
+        metadata
+            x_record
+                id "c2"
+                label "Build"
+                start "2026-10-09"
+                end "2026-10-16"
+                progress 60
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Test"
+        metadata
+            x_record
+                id "c3"
+                label "Test"
+                start "2026-10-16"
+                end "2026-10-22"
+                progress 0
+
+element "conf::t4" as "record"
+    with
+        id "conf::t4"
+        title "Draft the manual"
+        metadata
+            x_record
+                id "c4"
+                label "Draft the manual"
+                start "2026-10-05"
+                end "2026-10-08"
+                progress 100
+
+element "conf::t5" as "record"
+    with
+        id "conf::t5"
+        title "Print the manual"
+        metadata
+            x_record
+                id "c5"
+                label "Print the manual"
+                start "2026-10-12"
+                end "2026-10-16"
+                progress 0
+
+element "conf::t6" as "record"
+    with
+        id "conf::t6"
+        title "Launch"
+        metadata
+            x_record
+                id "c6"
+                label "Launch"
+                start "2026-10-22"
+                progress 0
+
+relation "conf::d1" as "depends"
+    with
+        id "conf::d1"
+        title "Specify, then build"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t2"
+
+relation "conf::d2" as "depends"
+    with
+        id "conf::d2"
+        title "Build, then test"
+        endpoints
+            item
+                definition
+                    id "conf::t2"
+            item
+                definition
+                    id "conf::t3"
+
+relation "conf::d3" as "depends"
+    with
+        id "conf::d3"
+        title "Test, then launch"
+        endpoints
+            item
+                definition
+                    id "conf::t3"
+            item
+                definition
+                    id "conf::t6"
+
+relation "conf::d4" as "depends"
+    with
+        id "conf::d4"
+        title "Draft, then print"
+        endpoints
+            item
+                definition
+                    id "conf::t4"
+            item
+                definition
+                    id "conf::t5"
+
+relation "conf::d5" as "depends"
+    with
+        id "conf::d5"
+        title "Print, then launch"
+        endpoints
+            item
+                definition
+                    id "conf::t5"
+            item
+                definition
+                    id "conf::t6"
+
+view "view" as "timeline.gantt@1"
+    with
+        id "view"
+        title "The critical path is off unless asked for"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+                    item
+                        id "conf::t4"
+                    item
+                        id "conf::t5"
+                    item
+                        id "conf::t6"
+                progress "progress"
+                grid
+                    header
+                        background "#f3f4f6"
+                        font
+                            size 11
+                            weight 700
+                            color "#374151"
+                        valign "middle"
+                    columns
+                        item
+                            field "label"
+                            title "RELEASE"
+                            kind "hierarchy"
+                            max_width 260
+                        item
+                            field "progress"
+                            title "Progress"
+                            kind "progress_ring"
+                    hierarchy
+                        parent "parent"
+                dependencies
+                    item
+                        id "conf::d1"
+                    item
+                        id "conf::d2"
+                    item
+                        id "conf::d3"
+                    item
+                        id "conf::d4"
+                    item
+                        id "conf::d5"
+        background
+            color "#ffffff"

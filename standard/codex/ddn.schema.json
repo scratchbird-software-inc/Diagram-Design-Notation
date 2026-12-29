@@ -11567,6 +11567,16 @@
           "x-ddn-property": "P06955",
           "x-ddn-storage": "authored"
         },
+        "critical_path": {
+          "type": "boolean",
+          "x-ddn-property": "P07077",
+          "x-ddn-storage": "authored"
+        },
+        "window": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P07078",
+          "x-ddn-storage": "authored"
+        },
         "records": {
           "anyOf": [
             {
@@ -44426,6 +44436,16 @@
                   "x-ddn-property": "P06955",
                   "x-ddn-storage": "authored"
                 },
+                "critical_path": {
+                  "type": "boolean",
+                  "x-ddn-property": "P07077",
+                  "x-ddn-storage": "authored"
+                },
+                "window": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07078",
+                  "x-ddn-storage": "authored"
+                },
                 "records": {
                   "anyOf": [
                     {
@@ -57319,6 +57339,16 @@
                 "today": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P06955",
+                  "x-ddn-storage": "authored"
+                },
+                "critical_path": {
+                  "type": "boolean",
+                  "x-ddn-property": "P07077",
+                  "x-ddn-storage": "authored"
+                },
+                "window": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07078",
                   "x-ddn-storage": "authored"
                 },
                 "records": {
@@ -211107,6 +211137,16 @@
         "today": {
           "$ref": "#/$defs/text",
           "x-ddn-property": "P06955",
+          "x-ddn-storage": "authored"
+        },
+        "critical_path": {
+          "type": "boolean",
+          "x-ddn-property": "P07077",
+          "x-ddn-storage": "authored"
+        },
+        "window": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P07078",
           "x-ddn-storage": "authored"
         }
       },

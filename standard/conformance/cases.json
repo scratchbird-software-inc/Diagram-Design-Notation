@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 2599,
+ "count": 2606,
  "cases": [
   {
    "name": "001-card-short",
@@ -20804,6 +20804,62 @@
     "rendering-emissions-inventory"
    ],
    "items": 27
+  },
+  {
+   "name": "2600-gantt-critical",
+   "title": "The critical path: the tasks that cannot move later without moving the end",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2601-gantt-critical-off",
+   "title": "The critical path is off unless asked for",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2602-gantt-critical-business",
+   "title": "The critical path on the business calendar counts working days",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2603-gantt-error-critical-cycle",
+   "title": "Dependencies that form a cycle are an error when the critical path is asked for",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 2
+  },
+  {
+   "name": "2604-gantt-window",
+   "title": "A window: a shaded band behind the bars of the rows it names, by id or by label",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2605-gantt-window-off",
+   "title": "Without the option a window record is an ordinary row",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2606-gantt-error-window-row",
+   "title": "A window that names a row that does not exist is an error",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 2
   }
  ]
 }
