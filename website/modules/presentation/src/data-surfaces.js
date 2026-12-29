@@ -689,6 +689,16 @@ export function drawTimeline(scene) {
     }
     if (!items.length)
         return;
+    // Windows (gantt only): records whose `window` field lists the rows they apply to; they are not rows, they shade the rows named behind the bars.
+    const windowKey = str(scene.view.record.profile) === 'timeline.gantt@1' ? str(settings.window) : '', windows = [];
+    if (windowKey) {
+        items = items.filter(item => { if (!Array.isArray(valueAt(item.datum.values, windowKey)))
+            return true; windows.push(item); return false; });
+        if (!items.length) {
+            scene.issue('A timeline has only windows and no row.');
+            return;
+        }
+    }
     const calendarSettings = { ...object(scene.effective.calendar), ...object(scene.view.record.calendar) }, weekdays = Array.isArray(calendarSettings.weekdays) ? array(calendarSettings.weekdays).filter(finite) : [1, 2, 3, 4, 5], holidays = array(calendarSettings.holidays).map(String), fiscal = num(settings.fiscal_year_start, num(calendarSettings.fiscal_start_month, 1));
     if (!Number.isInteger(fiscal) || fiscal < 1 || fiscal > 12) {
         scene.issue('Fiscal year start must be in 1..12.');
@@ -735,7 +745,7 @@ export function drawTimeline(scene) {
         };
         roots.forEach(summarise);
     }
-    const minimum = Math.min(...items.map(item => coordinate(item.start))), maximum = Math.max(...items.map(item => coordinate(item.end))), position = (moment) => calendar === 'business' ? businessPosition(moment.civil) : moment.instant - minimum;
+    const minimum = Math.min(...[...items, ...windows].map(item => coordinate(item.start))), maximum = Math.max(...[...items, ...windows].map(item => coordinate(item.end))), position = (moment) => calendar === 'business' ? businessPosition(moment.civil) : moment.instant - minimum;
     let businessPosition = time => time - minimum;
     let span;
     try {
@@ -824,7 +834,7 @@ export function drawTimeline(scene) {
     const tableCells = rows.flatMap((item, row) => colList.map((column, c) => ({ row, column: c, rowspan: 1, colspan: 1, text: cellText(item, row, c), size: textSize, weight: isGroup(item) && kindOf(c) === 'hierarchy' ? 600 : textWeight, lineHeight: textLine, indent: indentOf(item, c), ...(column.wrap !== undefined ? { wrap: column.wrap } : {}) })));
     const layout = layoutTable(scene, grid, { columns: nCols, rows: rows.length, cells: tableCells, specs: colList.map((column, c) => { const spec = column.width ?? (c === 0 && object(settings.grid).column_width === undefined ? { ...grid.columnWidth, min: Math.max(grid.columnWidth.min, 120 * s) } : grid.columnWidth), title = column.title ?? ''; if (!showHead || !title || spec.mode !== 'auto')
             return spec; const need = textNeeds(scene, title, grid.header.font.size ?? 12, grid.header.font.weight ?? 600).natural + (padL + padR); return { ...spec, min: Math.max(spec.min, Math.min(spec.max, need)) }; }), rowSpec: row => grid.rows.get(row)?.height ?? grid.rowHeight, target: undefined, padL, padR, padT, padB, gapX: 0, gapY: 0 });
-    const first = items.reduce((a, b) => coordinate(a.start) < coordinate(b.start) ? a : b).start, last = items.reduce((a, b) => coordinate(a.end) > coordinate(b.end) ? a : b).end;
+    const first = [...items, ...windows].reduce((a, b) => coordinate(a.start) < coordinate(b.start) ? a : b).start, last = [...items, ...windows].reduce((a, b) => coordinate(a.end) > coordinate(b.end) ? a : b).end;
     // The weekly scale (gantt only): a tick at every first day of a week (Monday unless `week_start` says otherwise) strictly inside the axis; fewer than two of them, and the chart keeps the automatic scale.
     const weekStart = Math.max(0, ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].indexOf(str(settings.week_start, 'monday')));
     const scaleName = gantt ? str(settings.scale, 'week') : 'auto', weekTicks = [];
@@ -839,7 +849,58 @@ export function drawTimeline(scene) {
     const weekly = weekTicks.length >= 2;
     const colLeft = (c) => scene.bounds.x + sum(layout.widths.slice(0, c)), labelWidth = sum(layout.widths), width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' || weekly ? 52 : 36) * s;
     const nameLines = layout.lines, rowHeights = layout.heights, bodyHeight = sum(rowHeights);
-    const caption = lines(scene, `${calendar[0].toUpperCase() + calendar.slice(1)} calendar · ${zone} · Intervals are end-exclusive; diamonds are milestones.` + (calendar === 'business' ? ' Non-working weekdays and holidays are excluded.' : ''), labelWidth + width, 11);
+    // The window of a row: the windows that name it (by id or by label), checked before anything is drawn.
+    const windowsOf = new Map();
+    for (const window of windows) {
+        const wanted = array(valueAt(window.datum.values, windowKey)).map(String), missing = wanted.filter(name => !items.some(item => idsOf(item).includes(name) || String(valueAt(item.datum.values, labelKey) ?? titleOf(item.datum.source.record)) === name));
+        if (missing.length) {
+            scene.issue(`A window names a row that does not exist: ${missing[0]}.`);
+            return;
+        }
+        for (const item of items)
+            if (wanted.some(name => idsOf(item).includes(name) || String(valueAt(item.datum.values, labelKey) ?? titleOf(item.datum.source.record)) === name))
+                windowsOf.set(item, [...windowsOf.get(item) ?? [], window]);
+    }
+    // The critical path (gantt only, option `critical_path`): along the dependencies, a task is critical when it cannot move later without moving the end (latest finish = the earliest of its successors' latest starts, the last task's own end for the last ones).
+    const critical = new Set(), criticalLinks = new Set();
+    if (gantt && settings.critical_path === true) {
+        const byKey = new Map(items.map(item => [refKey(item.datum.source.ref), item])), edges = [], successors = new Map();
+        for (const ref of array(settings.dependencies)) {
+            const relation = resolveRecord(scene.all, ref, scene.view.file), ends = relation ? array(relation.record.endpoints).map(end => resolveRecord(scene.all, object(end).definition, relation.file)) : [];
+            const from = ends[0] ? byKey.get(refKey(ends[0].ref)) : undefined, to = ends[1] ? byKey.get(refKey(ends[1].ref)) : undefined;
+            if (!from || !to || isGroup(from) || isGroup(to))
+                continue;
+            edges.push([from, to, refKey(relation.ref)]);
+            successors.set(from, [...successors.get(from) ?? [], to]);
+        }
+        const projectEnd = Math.max(...items.filter(item => !isGroup(item)).map(item => position(item.end))), latest = new Map(), walking = new Set();
+        let cyclic = false;
+        const latestFinish = (item) => {
+            if (latest.has(item))
+                return latest.get(item);
+            if (walking.has(item)) {
+                cyclic = true;
+                return projectEnd;
+            }
+            walking.add(item);
+            const next = successors.get(item) ?? [], value = next.length ? Math.min(...next.map(n => latestFinish(n) - (position(n.end) - position(n.start)))) : projectEnd;
+            walking.delete(item);
+            latest.set(item, value);
+            return value;
+        };
+        const linked = new Set(edges.flatMap(([a, b]) => [a, b]));
+        for (const item of linked)
+            if (latestFinish(item) - position(item.end) <= 1e-9)
+                critical.add(item);
+        if (cyclic) {
+            scene.issue('Timeline dependencies form a cycle.');
+            return;
+        }
+        for (const [a, b, key] of edges)
+            if (critical.has(a) && critical.has(b) && Math.abs(position(b.start) - position(a.end)) <= 1e-9)
+                criticalLinks.add(key);
+    }
+    const caption = lines(scene, `${calendar[0].toUpperCase() + calendar.slice(1)} calendar · ${zone} · Intervals are end-exclusive; diamonds are milestones.` + (calendar === 'business' ? ' Non-working weekdays and holidays are excluded.' : '') + (critical.size ? ' Red outlines mark the critical path.' : '') + (windows.length ? ` Shaded bands are windows: ${windows.map(w => String(valueAt(w.datum.values, labelKey) ?? titleOf(w.datum.source.record))).join(', ')}.` : ''), labelWidth + width, 11);
     surfaceBounds(scene, labelWidth + width + 16 * s, axis - scene.bounds.y + bodyHeight + (caption.length * 16 + 30) * s);
     const format = (moment) => {
         const date = new Date(moment.civil), base = moment.dateOnly ? date.toISOString().slice(0, 10) : formatter.format(moment.instant);
@@ -985,7 +1046,9 @@ export function drawTimeline(scene) {
             if (fillMode !== 'none' && share100 > 0)
                 bar.push(box({ ...b, width: Math.max(Math.min(b.width, 2 * radius), b.width * share100 / 100) }, over, 'none', { rx: radius, ry: radius }));
         }
-        const primitives = [...rowBackground(index, rowTop, height), ...grid.borderNone ? [] : [path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', { ...object(object(settings.grid).borders).width === undefined ? {} : { 'stroke-width': grid.borderWidth }, ...grid.borderDash === undefined ? {} : { 'stroke-dasharray': grid.borderDash } })], ...labelText(index, rowTop, height), ...bar];
+        if (critical.has(item))
+            bar.push(milestone ? path(pointsPath([[x, y], [x + 7 * s, y + thick / 2], [x, y + thick], [x - 7 * s, y + thick / 2]], true), '#dc2626', 'none', { 'stroke-width': 2 }) : box(b, 'none', '#dc2626', { rx: radius, ry: radius, 'stroke-width': 2 }));
+        const primitives = [...rowBackground(index, rowTop, height), ...(windowsOf.get(item) ?? []).map(w => box({ x: left + position(w.start) / span * width, y: rowTop, width: Math.max(2 * s, (position(w.end) - position(w.start)) / span * width), height }, '#fef3c7', 'none')), ...grid.borderNone ? [] : [path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', { ...object(object(settings.grid).borders).width === undefined ? {} : { 'stroke-width': grid.borderWidth }, ...grid.borderDash === undefined ? {} : { 'stroke-dasharray': grid.borderDash } })], ...labelText(index, rowTop, height), ...bar];
         const elapsed = (item.end.instant - item.start.instant) / 3600000, wall = (item.end.civil - item.start.civil) / 3600000;
         scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : '') + (gantt ? ` ${group ? 'Group; progress' : 'Progress'} ${Math.round(share100)}%.` : ''), false, toggles.get(item));
         byRef.set(refKey(item.datum.source.ref), [...byRef.get(refKey(item.datum.source.ref)) ?? [], b]);
@@ -1042,7 +1105,7 @@ export function drawTimeline(scene) {
                 box = { x: left0, y: top0, width: Math.max(1, right0 - left0), height: Math.max(1, bottom0 - top0) };
             }
         }
-        scene.add(titleOf(relation.record), box, [path(route), path(`M${x2 - 6 * s},${y2 - 4 * s}L${x2},${y2}L${x2 - 6 * s},${y2 + 4 * s}Z`, '#64748b', '#64748b')], relation);
+        scene.add(titleOf(relation.record), box, [...criticalLinks.has(refKey(relation.ref)) ? [path(route, '#dc2626', 'none', { 'stroke-width': 2 })] : [path(route)], path(`M${x2 - 6 * s},${y2 - 4 * s}L${x2},${y2}L${x2 - 6 * s},${y2 + 4 * s}Z`, criticalLinks.has(refKey(relation.ref)) ? '#dc2626' : '#64748b', criticalLinks.has(refKey(relation.ref)) ? '#dc2626' : '#64748b')], relation);
     }
 }
 function scalar(value) { return typeof value === 'string' ? JSON.stringify(value) : value === undefined ? 'missing' : JSON.stringify(value); }
