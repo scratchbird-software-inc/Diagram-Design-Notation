@@ -71,3 +71,5 @@ export { fromIds, toIds } from './ids/ids.js';
 export { fromCsvEvents, toCsvEvents, CSV_COLUMNS, type CsvEventsOptions } from './eventlog/csv.js';
 export { fromXes, toXes, type XesOptions } from './eventlog/xes.js';
 export type { TextExport } from './ddn-read.js';
+export { fromBcf, toBcf, derivedGuid, type BcfExportOptions, type BcfExportResult } from './bcf/bcf.js';
+export { readZip, writeZip, crc32, ZIP_LIMITS, type ZipEntry, type ZipItem, type ZipRead } from './zip.js';

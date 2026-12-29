@@ -31,7 +31,7 @@ The verifier reports this text as valid.
 
 ## Use it in your own project
 
-The tools are browser modules. They have no server code, and they do not fetch anything or send your data anywhere. Read the guide [Put a diagram on your page](website/guide/embed.html) and try [examples/embed/](examples/embed/README.md). The converter is one file for Node 18 or newer. It reads ten formats: Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS 1.0 and event logs as CSV and XES (IDS and the event logs it can also write out).
+The tools are browser modules. They have no server code, and they do not fetch anything or send your data anywhere. Read the guide [Put a diagram on your page](website/guide/embed.html) and try [examples/embed/](examples/embed/README.md). The converter is one file for Node 18 or newer. It reads eleven formats: Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS 1.0, event logs as CSV and XES, and BCF issue packages (IDS, the event logs and BCF it can also write out).
 
 ## Status
 
