@@ -52,7 +52,8 @@ for (const [name, entry, moduleEntry, rawLimit, gzipLimit] of [
     // Raised from 300 KiB to 320 KiB on 2026-12-07 (owner decision: the Tabler icon artwork, one icon per element role, about 14 KB gzipped).
         // Raised from 320 KiB to 336 KiB, the designer from 400 KiB to 440 KiB and the verifier from 192 KiB to 200 KiB on 2026-12-11 (owner decision, grid settings: the shared grid, which the native record table now draws and the verifier checks).
     // Viewer raised from 336 KiB to 338 KiB on 2026-12-27 (owner direction 2026-12-26: ceilings rise as needed while the missing diagram types are built, to be optimised afterwards; wave 8, six new types and the shared expression module, took it to 344,095 of 344,064).
-    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 338 * 1024],
+    // Viewer raised from 338 KiB to 340 KiB on 2026-12-29 (same owner direction; calendar.events@1 measured 346,216 gzip of 346,112).
+    ['ddn-viewer', 'viewer-entry', 'viewer', 2 * 1024 * 1024, 340 * 1024],
     ['ddn-visual-designer', 'designer-entry', 'designer', 3 * 1024 * 1024, 440 * 1024],
     // Verifier gzip ceiling raised from 100 KiB to 192 KiB on 2026-12-03 (owner decision, item V2); now enforced.
     // Verifier raised from 200 KiB to 201 KiB on 2026-12-26 (owner decision: size ceilings rise as needed while the missing diagram types are built, to be optimised afterwards; cohort.retention@1 took it to 204,835 of 204,800).

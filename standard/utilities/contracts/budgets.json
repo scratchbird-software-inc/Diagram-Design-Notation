@@ -8,7 +8,7 @@
   ],
   "gzip_bytes": {
     "verifier": 209920,
-    "viewer": 346112,
+    "viewer": 348160,
     "designer_increment": 153600,
     "designer_total": 450560
   },
@@ -178,6 +178,13 @@
       "from": 207872,
       "to": 209920,
       "reason": "Owner direction (2026-12-26): ceilings are raised as needed while the missing diagram types are built, and optimised after they are all done. Wave 11 (process.discovery@1, process.conformance@1, process.performance@1, bim.issues@1, bim.requirements@1, emissions.inventory@1 and the shared event-log module) took the native verifier to 208,429 gzip (557 over). Raised to 205 KiB, the same 2 KiB step as wave 8. The native viewer passes with 57 bytes to spare at 346,055 of 346,112 and was not raised."
+    },
+    {
+      "date": "2026-12-29",
+      "target": "gzip_bytes.viewer",
+      "from": 346112,
+      "to": 348160,
+      "reason": "Owner direction (2026-12-26): ceilings are raised as needed while the missing diagram types are built, and optimised after they are all done. calendar.events@1 (a calendar that names things) took the native viewer to 346,216 gzip (104 over)."
     }
   ]
 }
