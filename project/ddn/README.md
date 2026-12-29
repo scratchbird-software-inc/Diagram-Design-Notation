@@ -76,7 +76,7 @@ offline; system defaults remain unchanged when the pack is omitted.
 
 ## Embed the modules
 
-The short route is the guide [Put a diagram on your page](../../website/guide/embed.html) and the runnable [examples/embed](../../examples/embed/README.md). The converter is a single file for Node 18 or newer and reads seven formats (Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io). What follows is the detail.
+The short route is the guide [Put a diagram on your page](../../website/guide/embed.html) and the runnable [examples/embed](../../examples/embed/README.md). The converter is a single file for Node 18 or newer and reads ten formats (Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS 1.0, and event logs as CSV and XES; the last three also write out). What follows is the detail.
 
 The build also produces `ddn-viewer.js`, `ddn-visual-designer.js`, `ddn-verifier.js` and their shared `modules/` tree. Keep that directory structure. ESM loading follows the host's ordinary policy; the HTML files provide direct-from-disk use.
 

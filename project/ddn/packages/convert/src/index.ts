@@ -67,3 +67,7 @@ export { fromStructurizr, type StructurizrOptions } from './structurizr/structur
 export { fromBpmn, type BpmnOptions } from './bpmn/bpmn.js';
 export { fromGraphMl, type GraphMlOptions } from './graphml/graphml.js';
 export { fromDrawio, type DrawioOptions } from './drawio/drawio.js';
+export { fromIds, toIds } from './ids/ids.js';
+export { fromCsvEvents, toCsvEvents, CSV_COLUMNS, type CsvEventsOptions } from './eventlog/csv.js';
+export { fromXes, toXes, type XesOptions } from './eventlog/xes.js';
+export type { TextExport } from './ddn-read.js';
