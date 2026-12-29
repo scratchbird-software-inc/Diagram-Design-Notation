@@ -30,6 +30,7 @@ import { computeQfd } from './qfd.js';
 import { computeKano } from './kano.js';
 import { computeDiscovery } from './pdiscovery.js';
 import { computeRoleResp } from './role-resp.js';
+import { computeCalendar } from './calevents.js';
 import { computeEmissions } from './emissions.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
@@ -588,6 +589,14 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             objects.map(n => { const x = object(meta(n, 'x_role')); return { key: key(n), title: text(n.record.title), kind: x.kind, decision: x.decision, process: x.process, asset: x.asset, note: x.note, members: membersOf(n) }; }),
             mine.map(l => { const x = object(meta(l.item, 'x_role')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, raci: x.raci, note: x.note }; }));
         const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'calendar.events@1') {
+        // The month, the dates (a missing start is a warning while drafting and an error in a review; a start or an end that is not a real date, an end that is not after the start, a month that is not year-month and a week_start, language or today that is not read are errors), the missing title and the repeated id (warnings), the limit of 120 entries and an empty view are the checks of calevents.ts. Nothing here schedules, levels or suggests anything.
+        const objects = nodes.filter(n => role(n) === 'object');
+        const found = computeCalendar(objects.map(n => { const x = object(meta(n, 'x_calevent')); return { key: key(n), title: x.title, elementTitle: text(n.record.title), id: x.id, start: x.start, end: x.end, kind: x.kind, status: x.status, link: x.link }; }),
+            { month: getPath(view.record, 'projection.options.month'), week_start: getPath(view.record, 'projection.options.week_start'), language: getPath(view.record, 'projection.options.language'), today: getPath(view.record, 'projection.options.today') });
+        const targets = new Map<string, Ref>(objects.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'emissions.inventory@1') {
