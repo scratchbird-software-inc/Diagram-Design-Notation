@@ -61,7 +61,7 @@ test('the columns are as wide as their widest text and header; the axis takes th
     assert.equal(round(axis.bounds.width), round(896 - f.L - 16));
 });
 test('a group is a summary bar from the first start to the last end of its tasks, with a diamond at its end', () => {
-    const s = load('gantt-release'), rows = rowItems(s), t = tree(RELEASE), f = frame(t), left = 32 + f.L, width = 896 - f.L - 16, t0 = utc('2026-10-05'), span = utc('2026-11-06') - t0;
+    const s = load('gantt-release'), rows = rowItems(s), t = tree(RELEASE), f = frame(t), left = 32 + f.L + 8, width = 896 - f.L - 16 - 16, t0 = utc('2026-10-05'), span = utc('2026-11-06') - t0;
     t.forEach((r, i) => {
         const [a, b] = spanOf(RELEASE, r), x = left + (a - t0) / span * width, x2 = left + (b - t0) / span * width, top = 110 + f.tops[i], cs = rects(rows[i]).filter(p => p.paint.fill !== 'none');
         if (r.group) {
@@ -152,8 +152,8 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const mondays = (a, b, start = 0) => { const out = []; for (let d = Math.ceil(a); d <= b; d++) if ((d + 3) % 7 === start && d > a && d < b) out.push(d); return out; };
 function weekAxis(slug, first, last, start = 0) {
     const s = load(slug), axisItem = content(s).find(i => i.layer === 'content' && i.primitives.some(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)));
-    const left = axisItem.bounds.x, width = Number(axisItem.primitives.find(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)).d.match(/h([\d.]+)$/)[1]), a = day(first), b = day(last), at = d => left + (d - a) / (b - a) * width;
-    const body = axisItem.bounds.height - 52, ticks = mondays(a, b, start), spacing = 7 / (b - a) * width, every = Math.max(1, Math.ceil(40 / spacing));
+    const left = axisItem.bounds.x, width = Number(axisItem.primitives.find(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)).d.match(/h([\d.]+)$/)[1]), a = day(first), b = day(last), at = d => left + 8 + (d - a) / (b - a) * (width - 16);
+    const body = axisItem.bounds.height - 52, ticks = mondays(a, b, start), spacing = 7 / (b - a) * (width - 16), every = Math.max(1, Math.ceil(40 / spacing));
     const lines = axisItem.primitives.filter(p => p.kind === 'path' && p.paint.stroke === '#dbe3ed'), labels = axisItem.primitives.filter(p => p.kind === 'text').flatMap(p => p.runs);
     return {s, axisItem, left, width, at, body, ticks, every, lines, labels, a, b};
 }
@@ -165,7 +165,7 @@ test('the weekly scale: a line and a day at every Monday inside the axis, under 
     assert.deepEqual(w.labels.filter(l => l.y === 100).map(l => [l.text, round(l.x)]), marked.map(d => [String(new Date(d * DAYMS).getUTCDate()).padStart(2, '0'), round(w.at(d) + 3)]));
     // The band: October from the left edge, November from the first of the month, each named when it fits; a separator at the change.
     const nov = day('2026-11-01');
-    assert.deepEqual(w.labels.filter(l => l.y === 76).map(l => [l.text, round(l.x)]), [['Oct 2026', round(w.left + 3)], ['Nov 2026', round(w.at(nov) + 3)]]);
+    assert.deepEqual(w.labels.filter(l => l.y === 76).map(l => [l.text, round(l.x)]), [['Oct 2026', round(w.at(w.a) + 3)], ['Nov 2026', round(w.at(nov) + 3)]]);
     assert.ok(w.lines.some(l => l.d === `M${round(w.at(nov))},58v26`), 'the separator between the months');
 });
 test('with many weeks only every k-th Monday is marked, k the least number leaving 40 between two', () => {
