@@ -131,6 +131,7 @@ const profiles = {
     'kano.model@1': ['kano'],
     'process.discovery@1': ['pdiscovery'],
     'role.resp@1': ['roleresp'],
+    'calendar.events@1': ['calevents'],
     'emissions.inventory@1': ['emissions'],
     'cohort.retention@1': ['cohort'],
     'scenario.calc@1': ['scnc'],
@@ -851,6 +852,13 @@ function preview(document, example) {
         case 'roleresp': {
             [0, 1, 2].forEach(c => { rect(4 + c * 26, 4, 22, 10, colours[1], 1); [0, 1].forEach(r => rect(4 + c * 26, 18 + r * 12, 22, 10, colours[2], 1)); });
             rect(4, 46, 76, 3, muted, 1);
+            break;
+        }
+        case 'calevents': {
+            rect(4, 4, 100, 10, colours[2], 1);
+            [0, 1, 2, 3, 4].forEach(c => { rect(4 + c * 21, 18, 19, 16, colours[2], 1); rect(4 + c * 21, 36, 19, 16, colours[2], 1); });
+            rect(6, 22, 40, 5, colours[1], 1);
+            rect(48, 40, 36, 5, colours[3], 1);
             break;
         }
         case 'emissions': {

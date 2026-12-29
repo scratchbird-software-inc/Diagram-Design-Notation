@@ -50,6 +50,7 @@ import { computeQfd, qfdBand, qfdCaption, qfdNumber } from '../../profiles/src/q
 import { computeKano, kanoCaption, KANO_ANSWERS, KANO_CATEGORIES } from '../../profiles/src/kano.js';
 import { processDiscovery } from './process-discovery.js';
 import { roleResp } from './role-resp.js';
+import { calendarEvents } from './calendar-events.js';
 import { emissionsInventory } from './emissions-inventory.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
@@ -11825,6 +11826,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(processDiscovery(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'role.resp@1')
         return { entries: resolvedText(roleResp(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'calendar.events@1')
+        return { entries: resolvedText(calendarEvents(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'emissions.inventory@1')
         return { entries: resolvedText(emissionsInventory(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'cohort.retention@1')
