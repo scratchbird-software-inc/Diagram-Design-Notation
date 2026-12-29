@@ -89,7 +89,7 @@ The share is of the *whole* dated span, never of the clipped one.
 6 days: Thursday to Sunday (4 days) are in the week of 03-02, Monday and Tuesday (2 days) in the week of 03-09.
 `full`: 20 in each week. `prorate`: 20 × 4/6 = 13.33 and 20 × 2/6 = 6.67 (13.33 + 6.67 = 20).
 
-**Interpretation, Open: owner decision.** The owner's wording was "by the share of its dated span that falls in that bucket". That is
+**Interpretation, decided by the owner on 2026-12-29.** The owner's wording was "by the share of its dated span that falls in that bucket". That is
 implemented literally, which means that under `prorate` the amount behaves as a total spread over the span, not as "units per bucket": a
 4-week assignment of 20 gives 5 in each week, and a one-day assignment on a Friday still gives its whole amount in its week. The other reading
 is the share of the *bucket* that the assignment covers (amount per bucket, scaled by the covered days over the days of the bucket): the same

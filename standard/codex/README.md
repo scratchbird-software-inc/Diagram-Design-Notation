@@ -18,7 +18,7 @@ Contract `ddn-next-1`. Existing runtime 0.8.0 supplies the baseline. Owner decis
 | profiles | 151 |
 | catalogue | 312 |
 
-[All property settings](PROPERTIES.md) · [Every catalogue item](CATALOGUE.md) · [Every profile](PROFILES.md) · [Core elements](CORE.md) · [Relations](RELATIONS.md)
+[All property settings](PROPERTIES.md) · [Every catalogue item](CATALOGUE.md) · [Catalogue coverage records](catalogue-coverage.json) · [Every profile](PROFILES.md) · [Core elements](CORE.md) · [Relations](RELATIONS.md)
 
 Defaults: explicit file values > eligible CSS > versioned standards. Omission keeps authoring short. Semantic facts remain absent unless supplied.
 

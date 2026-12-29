@@ -249,13 +249,13 @@ Saturday and Sunday are tinted, capacity 0 (`/0`), load 0; *Audit* (8) counts 8 
 3. **Colour of bars.** All bars are one blue; the load strip, not the bar, carries the warning.
 4. **Not in this version:** levelling, optimal staffing, performance inference, skills matching, calendars and holidays, pro-rata, costs.
    *(Annotation, 2026-12-29: calendars and pro-rata are now optional, off by default: sections 11 and 12. The rest is still not in.)*
-5. **Open: owner decision, what `prorate` shares.** Implemented as you wrote it: the share of the assignment's **dated span** that falls in the bucket,
+5. **Decided by the owner, 2026-12-29: what `prorate` shares.** Implemented as you wrote it: the share of the assignment's **dated span** that falls in the bucket,
    times the amount. Then the amount behaves as a total spread over the span (20 over four weeks is 5 a week; a one-day assignment still gives its whole
    amount in its week). The other reading, the share of the **bucket** the assignment covers, keeps "units per bucket" (a Monday to Friday 40 would be
    40 × 5/7 = 28.57 a week without a calendar). Only the definition of `k / n` would change.
 6. **Open: owner decision, rounding.** Each contribution is rounded to the hundredth on its own, and the shown loads are compared with the capacity; the
    contributions of one assignment can add up to a hundredth off (9.99 for three thirds of 10).
-7. **Open: owner decision, two kinds of end.** An assignment's `to` is included, as before; a `days_off` range ends **before** its second date (as you
+7. **Decided by the owner, 2026-12-29: two kinds of end.** An assignment's `to` is included, as before; a `days_off` range ends **before** its second date (as you
    directed, like the timelines). One profile therefore has both.
 8. **Open: owner decision, working days with `full`.** On a calendar even `count: full` counts an assignment only in buckets where it has a working day,
    so that a weekend or a holiday week is not shown as over a capacity of 0. Taken literally ("every bucket it touches") it would be.
