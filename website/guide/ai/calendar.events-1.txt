@@ -1,0 +1,34 @@
+DDN RECIPE calendar.events@1: Calendar of events
+USE FOR: Showing one month as a grid in which days and ranges are named, coloured by kind and marked by status, for planning.
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view March as calendar.events@1
+    with
+        title "Platform team: March 2026"
+        projection
+            options
+                month "2026-03"
+                week_start monday
+                today "2026-03-12"
+    element E1 as object : Release 4.2
+        with
+            metadata.x_calevent.start "2026-03-17"
+            metadata.x_calevent.kind release
+            metadata.x_calevent.status planned
+            metadata.x_calevent.link "REL-42"
+    element E2 as object : Maintenance window
+        with
+            metadata.x_calevent.start "2026-03-07"
+            metadata.x_calevent.end "2026-03-11"
+            metadata.x_calevent.kind window
+            metadata.x_calevent.status done
+
+NOTES:
+- Each entry is an `object` with `x_calevent`; `start` is a date year-month-day. `end` is the first day AFTER the entry (absent is one day). `kind` colours it; `status` planned, active, done or cancelled has a mark.
+- Options: `month` (year-month; default the earliest entry's month), `week_start` (default monday), `language` (month name), `today` (rings that day; no clock is read).
+- `id` and `link` are text kept as data: the link is listed, the id is never drawn. Four lines to a day cell, the rest is +k more; 120 entries at most.
+- A missing start is a warning while drafting and an error in review; a wrong date, an end not after the start or a bad month is an error. Nothing is scheduled.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
