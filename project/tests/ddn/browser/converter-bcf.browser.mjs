@@ -40,7 +40,7 @@ test('the command line converts a BCF package (bytes, from a file or standard in
     assert.equal(refused.status, 1); assert.equal(refused.stdout, ''); assert.match(refused.stderr, /not a zip[\s\S]*Nothing was converted/);
     assert.equal(run(['bcf', join(dir, 'missing.bcfzip')]).status, 3);
     assert.match(run(['--list']).stdout, /bcf \(BCF 3\.0 issue package/);
-    assert.match(run(['--help']).stdout, /--to bcf/);
+    assert.match(run(['--help']).stdout, /--to ids\|csv-events\|xes\|bcf/);
 }));
 
 test('the command line exports DDN as a BCF package with --to bcf: bytes go to --out only; no --out, an unknown target or a bad view is refused', () => withDir(dir => {
