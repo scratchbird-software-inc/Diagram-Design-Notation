@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Elsewhere"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-08-03"
+                kind "work"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "A month with no entry is the empty grid of its weeks"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

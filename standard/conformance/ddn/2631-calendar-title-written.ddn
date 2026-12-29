@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Element title"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-03"
+                kind "work"
+                status "planned"
+                title "Entry title"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Only the element title"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-03-04"
+                kind "work"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "The title written in the entry is used; the title of the element is used only when the entry has none"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

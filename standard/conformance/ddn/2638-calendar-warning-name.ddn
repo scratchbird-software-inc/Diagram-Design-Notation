@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-03"
+                kind "work"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Same id one"
+        metadata
+            x_calevent
+                id "SAME"
+                start "2026-03-04"
+                kind "work"
+                status "planned"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Same id two"
+        metadata
+            x_calevent
+                id "SAME"
+                start "2026-03-05"
+                kind "work"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "An entry with no title is a warning and is drawn as Entry n; two entries with one id are a warning"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

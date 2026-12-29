@@ -1,0 +1,41 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Renew the long-term support licence for the build servers"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-03"
+                kind "licence"
+                status "planned"
+                link "LIC-2026-0087-RENEWAL"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "A very long title for a range of days that still needs more room than the bar has"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-03-09"
+                end "2026-03-11"
+                kind "work"
+                status "active"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "A title that does not fit its chip is cut with three dots and written in full in the list of entries, which wraps it"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Late"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-09-20"
+                kind "task"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Early"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-08-31"
+                end "2026-09-02"
+                kind "task"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "With no month option the month is the month of the earliest entry that can be drawn"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

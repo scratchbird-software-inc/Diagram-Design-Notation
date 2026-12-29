@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Bar A"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-16"
+                end "2026-03-21"
+                kind "x"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Bar B"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-03-16"
+                end "2026-03-20"
+                kind "y"
+                status "planned"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bar C"
+        metadata
+            x_calevent
+                id "ID-c"
+                start "2026-03-16"
+                end "2026-03-19"
+                kind "z"
+                status "planned"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Bar D"
+        metadata
+            x_calevent
+                id "ID-d"
+                start "2026-03-17"
+                end "2026-03-19"
+                kind "x"
+                status "planned"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Bar E"
+        metadata
+            x_calevent
+                id "ID-e"
+                start "2026-03-17"
+                end "2026-03-21"
+                kind "y"
+                status "planned"
+
+element "conf::f" as "object"
+    with
+        id "conf::f"
+        title "Chip F"
+        metadata
+            x_calevent
+                id "ID-f"
+                start "2026-03-18"
+                kind "z"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "Bars and chips take the lowest free lane, longer first: the three first are drawn and the three left (two bars and a chip) are hidden, so the cells under them say +2 more, +3 more, +1 more and +1 more"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::f"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

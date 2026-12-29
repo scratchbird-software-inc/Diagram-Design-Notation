@@ -1,0 +1,25 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "No date"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "soon"
+                kind "work"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "No month and no entry that can be placed: the picture says there is nothing to show and lists what is not drawn"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"

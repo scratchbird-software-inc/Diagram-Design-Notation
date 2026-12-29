@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 2607,
+ "count": 2641,
  "cases": [
   {
    "name": "001-card-short",
@@ -20868,6 +20868,278 @@
     "rendering-grid §14"
    ],
    "items": 8
+  },
+  {
+   "name": "2608-calendar-worked",
+   "title": "The worked example: March 2026 with Monday first, 11 entries (one in July, so not drawn and counted), the offsite that began in February, the window split at the end of the week, the 17th with five entries (three lines and +2 more), today ringed on the 12th",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2609-calendar-one-day",
+   "title": "One entry on one day is a chip in its day cell; the month is the month of the earliest entry",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2610-calendar-range-split",
+   "title": "A range from Saturday to Tuesday is two bars, one at the end of the first week row with a chevron at its right end and one at the start of the next with a chevron at its left end",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2611-calendar-range-long",
+   "title": "A range of three weeks is a bar in each of four week rows, the end day being the first day after the entry",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2612-calendar-month-edges",
+   "title": "An entry that begins before the month and ends after it is clipped to the month and has a chevron at both ends",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2613-calendar-leap-february",
+   "title": "February 2028 has 29 days and starts on a Tuesday: five week rows, the days before the first and after the last muted",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2614-calendar-four-rows",
+   "title": "February 2027 has 28 days and starts on a Monday: exactly four week rows and no muted day",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2615-calendar-week-sunday",
+   "title": "The week starts on Sunday: the weekday names and the grid begin with Sun",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2616-calendar-week-saturday",
+   "title": "The week starts on Saturday: the first of March stands in the second column and five week rows are enough",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2617-calendar-default-month",
+   "title": "With no month option the month is the month of the earliest entry that can be drawn",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2618-calendar-language-de",
+   "title": "The language names the month: German, Mär 2026; the weekday names stay English",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2619-calendar-language-ja",
+   "title": "The language names the month: Japanese, 2026年3月",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2620-calendar-today",
+   "title": "Today is only the date the author declares: its day number is ringed, whatever the clock says",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2621-calendar-today-outside",
+   "title": "A today that is not in the month rings no day",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2622-calendar-more",
+   "title": "Five entries on one day: three are drawn and the fourth line says +2 more; the other days of the week are not affected",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2623-calendar-more-bars",
+   "title": "Bars and chips take the lowest free lane, longer first: the three first are drawn and the three left (two bars and a chip) are hidden, so the cells under them say +2 more, +3 more, +1 more and +1 more",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2624-calendar-exactly-four",
+   "title": "Exactly four lanes in a week row fit: no +k more",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2625-calendar-statuses",
+   "title": "Each status has its mark: planned a hollow dot, active a filled dot, done a check, cancelled a struck title and a muted colour, any other word a neutral square, no status none; the legend lists the marks used",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2626-calendar-kinds-eight",
+   "title": "Eight kinds take the seven colours in order of first appearance and the eighth takes the first colour again; the legend lists the kinds in that order",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 27
+  },
+  {
+   "name": "2627-calendar-no-kind",
+   "title": "An entry with no kind has the neutral colour and the legend says no kind",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2628-calendar-outside-note",
+   "title": "Entries wholly outside the month are not drawn and are counted in one note line",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2629-calendar-outside-one",
+   "title": "One entry outside the month is written as 1 entry",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2630-calendar-long-title",
+   "title": "A title that does not fit its chip is cut with three dots and written in full in the list of entries, which wraps it",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2631-calendar-title-written",
+   "title": "The title written in the entry is used; the title of the element is used only when the entry has none",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2632-calendar-notes",
+   "title": "Notes of the drawing stand to the right of the grid",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2633-calendar-dark",
+   "title": "The calendar under the night theme: the cells and the chips keep their fills and the text of each is repaired against it",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2634-calendar-error-month",
+   "title": "A month that is not year-month is an error; the month of the earliest entry is drawn",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2635-calendar-error-date",
+   "title": "A start or an end that is not a real date is an error and the entry is listed under Not drawn; a missing start is a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2636-calendar-error-order",
+   "title": "An end that is not after the start is an error: the end is the first day after the entry, so an end equal to the start is an empty entry",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2637-calendar-error-today",
+   "title": "A today that is not a date is an error and no day is ringed",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2638-calendar-warning-name",
+   "title": "An entry with no title is a warning and is drawn as Entry n; two entries with one id are a warning",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2639-calendar-error-limit",
+   "title": "121 entries are more than the limit of 120: the first 120 are drawn, the last is not and the error names the count",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 125
+  },
+  {
+   "name": "2640-calendar-empty-month",
+   "title": "A month with no entry is the empty grid of its weeks",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2641-calendar-nothing",
+   "title": "No month and no entry that can be placed: the picture says there is nothing to show and lists what is not drawn",
+   "rules": [
+    "rendering-calendar-events"
+   ],
+   "items": 3
   }
  ]
 }

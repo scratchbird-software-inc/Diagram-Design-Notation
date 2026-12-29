@@ -1,0 +1,103 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Planned"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-02"
+                kind "work"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Active"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-03-03"
+                kind "work"
+                status "active"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Done"
+        metadata
+            x_calevent
+                id "ID-c"
+                start "2026-03-04"
+                kind "work"
+                status "done"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Cancelled"
+        metadata
+            x_calevent
+                id "ID-d"
+                start "2026-03-05"
+                kind "work"
+                status "cancelled"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Blocked"
+        metadata
+            x_calevent
+                id "ID-e"
+                start "2026-03-06"
+                kind "work"
+                status "blocked"
+
+element "conf::f" as "object"
+    with
+        id "conf::f"
+        title "No status"
+        metadata
+            x_calevent
+                id "ID-f"
+                start "2026-03-09"
+                kind "work"
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Upper case"
+        metadata
+            x_calevent
+                id "ID-g"
+                start "2026-03-10"
+                kind "work"
+                status "DONE"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "Each status has its mark: planned a hollow dot, active a filled dot, done a check, cancelled a struck title and a muted colour, any other word a neutral square, no status none; the legend lists the marks used"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::f"
+                item
+                    id "conf::g"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

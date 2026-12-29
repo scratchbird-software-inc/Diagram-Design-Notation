@@ -1,0 +1,25 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Audit"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-05-14"
+                kind "review"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "One entry on one day is a chip in its day cell; the month is the month of the earliest entry"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"

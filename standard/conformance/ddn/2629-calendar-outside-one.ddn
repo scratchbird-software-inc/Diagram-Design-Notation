@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "In March"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-10"
+                kind "work"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Before"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-02-27"
+                kind "work"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "One entry outside the month is written as 1 entry"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

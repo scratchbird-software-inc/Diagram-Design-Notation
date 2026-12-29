@@ -1,0 +1,27 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Migration"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-07"
+                end "2026-03-11"
+                kind "work"
+                status "active"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "A range from Saturday to Tuesday is two bars, one at the end of the first week row with a chevron at its right end and one at the start of the next with a chevron at its left end"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"
