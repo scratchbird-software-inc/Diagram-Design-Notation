@@ -557446,7 +557446,7 @@
     "id": "resource.load@1",
     "status": "COMPLETE-PROPOSED-BOUNDED-CONTRACT",
     "decision": "GO-PRESERVE-OPEN",
-    "scope": "Resource load: a picture of who is booked when and where people are over-booked, computed only from what the author declared. Resources have a capacity per time bucket; assignments under a resource have dates and an amount; each bucket shows its load and a warning when the load is over capacity. Nothing is levelled, optimised or inferred.",
+    "scope": "Resource load: a picture of who is booked when and where people are over-booked, computed only from what the author declared. Resources have a capacity per time bucket; assignments under a resource have dates and an amount; each bucket shows its load and a warning when the load is over capacity. Nothing is levelled, optimised or inferred. Two options, both off by default, change how a bucket counts: count prorate shares an assignment's amount over the days of its span, and calendar business gives each resource its working weekdays and days off, which reduce the capacity of a bucket; nothing is levelled, moved or suggested.",
     "projection": "graph",
     "diagram_families": [
       "Resource load"
@@ -557511,7 +557511,9 @@
       "analysis_budget",
       "traces",
       "iso",
-      "depth"
+      "depth",
+      "count",
+      "calendar"
     ],
     "common_property_contract": "evidence/runtime-contracts.json#/properties plus choices/defaults and frozen validators",
     "standard_overrides": {
@@ -557521,13 +557523,15 @@
     "default_resolution": "file > type-scoped CSS > profile standard > common standard; apply only applicable settings",
     "profile_rules": [
       "Each resource is a container with x_load.capacity (a number of units per bucket, required; for example 40 hours a week, or 100 for percent) and an optional x_load.unit label. Resources are drawn one row each in the order written. An element indented under a resource is an assignment of it (written without as, it is an object); the same assignment under two resources, or at the top level, is the error DDN-LOAD-DATES.",
-      "Each assignment (object) has x_load.from and x_load.to (dates, YYYY-MM-DD, both days included) and x_load.amount (units per bucket while active). The view options are bucket (day, week starting Monday, or month; default week), range_start and range_end (dates; default the earliest from and the latest to). A bucket of a resource has a load: the sum of the amounts of every assignment that overlaps the bucket. An assignment counts fully in every bucket it touches; nothing is pro-rated.",
-      "A load above capacity is the warning DDN-LOAD-OVER (it names the resource and the bucket) and is drawn in a red-outlined pill; a load within capacity is plain; a load of zero is muted. An unreal date, a to before the from, a capacity or amount that is not a number, an unknown bucket, a range ending before it starts, or more than 60 buckets is the error DDN-LOAD-DATES; so is something that is only missing (a capacity, a from, a to, an amount, or the resource of an assignment) in a review, while as a draft it is a warning. An assignment partly or wholly outside the stated range is clipped to it: the warning DDN-LOAD-RANGE."
+      "Each assignment (object) has x_load.from and x_load.to (dates, YYYY-MM-DD, both days included) and x_load.amount (units per bucket while active). The view options are bucket (day, week starting Monday, or month; default week), range_start and range_end (dates; default the earliest from and the latest to). A bucket of a resource has a load: the sum of the amounts of every assignment that overlaps the bucket. An assignment counts fully in every bucket it touches; nothing is pro-rated. (Annotation, 2026-12-29: that stays true by default. The option count: prorate shares the amount over the days of the assignment's span instead.)",
+      "A load above capacity is the warning DDN-LOAD-OVER (it names the resource and the bucket) and is drawn in a red-outlined pill; a load within capacity is plain; a load of zero is muted. An unreal date, a to before the from, a capacity or amount that is not a number, an unknown bucket, a range ending before it starts, or more than 60 buckets is the error DDN-LOAD-DATES; so is something that is only missing (a capacity, a from, a to, an amount, or the resource of an assignment) in a review, while as a draft it is a warning. An assignment partly or wholly outside the stated range is clipped to it: the warning DDN-LOAD-RANGE.",
+      "The option count is full (default) or prorate. With prorate an assignment counts in a bucket by the share of the days of its dated span that fall in that bucket, times its amount, each share rounded to the hundredth. The option calendar is none (default) or business. With business a resource may carry x_load.days_off (a list of dates YYYY-MM-DD and ranges YYYY-MM-DD/YYYY-MM-DD, end after the start and not included) and x_load.weekdays (its working weekdays, 1 Monday to 7 Sunday, default 1 to 5); the capacity of a bucket is the capacity times the working days of the bucket over the days of the bucket that fall on its working weekdays, and a bucket with no working day is tinted. Without a calendar days_off and weekdays are ignored and the warning DDN-LOAD-RANGE says so. A wrong count, calendar, days_off or weekdays is the error DDN-LOAD-DATES (the default is used for an option; a wrong days_off or weekdays is ignored); an assignment with no working day counts nowhere (warning DDN-LOAD-RANGE). The rules are in RESOURCE-LOAD-RULES.md."
     ],
     "baseline_declared_validation": [
       "dates are real, to is not before from, capacity and amount are numbers, every assignment is under one resource (DDN-LOAD-DATES: an error in a review, a warning for what is only missing while drafting)",
       "a resource is within capacity in every bucket (warning DDN-LOAD-OVER)",
       "assignments are inside the stated range (warning DDN-LOAD-RANGE)",
+      "count and calendar are known values, and days_off and weekdays are real dates, ranges and weekday numbers (DDN-LOAD-DATES)",
       "existing core contracts"
     ],
     "baseline_declared_exclusions": [
@@ -557535,13 +557539,13 @@
       "resource levelling",
       "people-performance inference",
       "skills matching",
-      "calendars and holidays",
-      "pro-rata of partly covered buckets",
+      "calendars and holidays (except the optional per-resource calendar: days_off, weekdays and calendar business)",
+      "pro-rata of partly covered buckets (except the optional count: prorate)",
       "costs"
     ],
     "bounded_analysis": "Structural verification and display only; no execution or implied process engine.",
     "designer_commands": [
-      "Create resources and assignments; set each resource's capacity and unit and each assignment's from, to and amount; set the view's bucket and range."
+      "Create resources and assignments; set each resource's capacity and unit and each assignment's from, to and amount; set the view's bucket and range. Optionally set count, calendar, and on a resource days_off and weekdays."
     ],
     "viewer_commands": [
       "load and verify",

@@ -388,11 +388,11 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
                 const a = object(meta(n, 'x_load'));
                 return [{ key: k, title: text(n.record.title) || text(n.record.name), from: a.from, to: a.to, amount: a.amount }];
             });
-            return { key: key(r), title: text(r.record.title) || text(r.record.name), capacity: x.capacity, unit: x.unit, assignments };
+            return { key: key(r), title: text(r.record.title) || text(r.record.name), capacity: x.capacity, unit: x.unit, daysOff: x.days_off, weekdays: x.weekdays, assignments };
         });
         const loose = nodes.filter(n => role(n) === 'object' && !owned.has(key(n))).map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name) }));
         const options = (name: string) => getPath(view.record, 'projection.options.' + name);
-        for (const f of computeLoad(resources, loose, options('bucket'), options('range_start'), options('range_end')).issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-LOAD-DATES' && !(f.incomplete && !review) ? 'error' : 'warning');
+        for (const f of computeLoad(resources, loose, options('bucket'), options('range_start'), options('range_end'), { count: options('count'), calendar: options('calendar') }).issues) issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-LOAD-DATES' && !(f.incomplete && !review) ? 'error' : 'warning');
     }
     if (profileId === 'spag.diagram@1') {
         // The scale and unit (a scale that is not a finite number above 0 is an error; a scale with no unit and a unit with no scale are warnings), the kinds, the order and the two ends of each step (errors), a path that is broken or repeats an order, repeated places and repeated steps, and a diagram with no place or no step (warnings); the checks are in spag.ts. Positions and lengths are drawing matters and are not checked here.

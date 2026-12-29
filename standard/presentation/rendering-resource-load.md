@@ -12,8 +12,9 @@ section 2. Nothing in it is guessed: every figure comes from the capacities, dat
 In a view of `resource.load@1`:
 
 - The view options `projection.options.bucket` (`day`, `week` or `month`; `week` when absent), `projection.options.range_start`
-  and `projection.options.range_end` (dates `YYYY-MM-DD`) choose the columns.
-- An element with the role `container` is a **resource**. It sets `x_load.capacity` (a number) and may set `x_load.unit` (text). The
+  and `projection.options.range_end` (dates `YYYY-MM-DD`) choose the columns. Two more options, both off by default (sections 11 and 12):
+  `projection.options.count` (`full` or `prorate`; `full` when absent) and `projection.options.calendar` (`none` or `business`; `none` when absent).
+- An element with the role `container` is a **resource**. It sets `x_load.capacity` (a number) and may set `x_load.unit` (text) and, with `calendar: business`, `x_load.days_off` and `x_load.weekdays` (section 12). The
   resources are in the order of the view.
 - An element with the role `object` that is one of a resource's members (written indented under it) is an **assignment** of that
   resource. It sets `x_load.from`, `x_load.to` (dates, both included) and `x_load.amount` (a number). The assignments of a resource
@@ -58,7 +59,9 @@ buckets that hold the first and the last of the days it kept.
 
 **The load** of a resource in a bucket is the sum of the amounts (in hundredths) of the resource's assignments whose first bucket is not
 after it and whose last bucket is not before it. An assignment counts **fully in every bucket it touches**; nothing is pro-rated. A
-load is **over capacity** when it is greater than the resource's capacity; equal is within it. A resource whose capacity is not a number
+load is **over capacity** when it is greater than the resource's capacity; equal is within it. *(Annotation, 2026-12-29: "an assignment counts
+fully in every bucket it touches; nothing is pro-rated" and "the resource's capacity" are the defaults and stay true unless the options `count: prorate`
+or `calendar: business` are written; section 11 changes the first and section 12 the second.)* A resource whose capacity is not a number
 of 0 or more has no capacity: it is never over capacity.
 
 **Lanes.** The valid assignments of a resource that are inside the range are taken in the order written. Each goes in the first lane
@@ -93,7 +96,7 @@ One row for each resource, in the order of the view. For a resource:
   take `lanesHeight = max(26, Σ (H_k + 4))`.
 - **The row height** is `max(lanesHeight + 30, labelHeight)`.
 
-The first row is at `y = rowsTop`; each next row is at the previous `y + height + 10`. A row is an item of the scene targeting its
+*(With `calendar: business` the strip is 34 high, not 24: the row height is then `max(lanesHeight + 40, labelHeight)`; section 12.)* The first row is at `y = rowsTop`; each next row is at the previous `y + height + 10`. A row is an item of the scene targeting its
 element, with the bounds `(left, y, 208 + n × BW, height)`. It holds, in this order: the title lines at `(left, y + 20 + 18 j)`, size 13,
 weight 600; the caption lines at `(left, y + 20 + 18 (T − 1) + 16 + 14 j)`, size 11, muted; the **rule** under the row, a line from
 `(left, y + height + 5)` to `(max(plotRight, left + 200), y + height + 5)`, `#cbd5e1`, width 1; and the load strip (section 7).
@@ -172,10 +175,90 @@ chapter, not from the code.
 12. **Nothing to show** (`load-empty`): no assignment and no range, so no columns; the line of section 4 and the row's label.
 13. **Night** (`load-dark`): the bounds are those of `load-board`; fills and text follow the theme.
 
+## 11. Option: counting by share (`count: prorate`)
+
+Off unless `projection.options.count` is `prorate` (any other value but `full` is the error `DDN-LOAD-DATES`, and `full` is used). Nothing
+else in the picture changes: the buckets, the bars, the lanes and the strip are placed as before; only the numbers of the loads differ.
+
+For an assignment whose bar is drawn (section 3), let `n` be the number of days from its `from` to its `to`, both included (**the whole dated
+span**, before clipping), and, for each bucket i from its first bucket to its last, `k` the number of days of the **kept** span (after clipping to
+the range) that lie in bucket i, a bucket counted as a whole even where it reaches past the range. Its contribution to the load of bucket i is
+
+> `contribution = ⌊(2 × amount × k + n) / (2 × n)⌋`, with `amount` in hundredths
+
+that is, `amount × k / n` rounded to the nearest hundredth, half up. **Each contribution is rounded on its own** and the load of a bucket is the sum
+of the whole numbers, so a load is exact and the contributions of one assignment can add to a hundredth more or less than its amount (10 shared in
+thirds is 3.33 + 3.33 + 3.33 = 9.99). The load is shown, and compared with the capacity, as those rounded hundredths.
+
+**Worked example** (case `load-prorate`, weeks, capacity 40 hours): *Audit* from Thursday 03-05 to Tuesday 03-10, amount 20. `n = 6`: Thursday to
+Sunday, 4 days, are in the week of 03-02 (`k = 4`) and Monday and Tuesday in the week of 03-09 (`k = 2`). The loads are `⌊(2×2000×4 + 6) / 12⌋ = 1333`
+and `⌊(2×2000×2 + 6) / 12⌋ = 667`: **13.33 and 6.67**. With no `count` (case `load-prorate-off`) it is 20 and 20.
+**With a range** (`load-prorate-clipped`, range 03-09 to 03-20, *Long project* 03-02 to 03-27, amount 40): `n = 26`; the week of 03-09 keeps
+`k = 7` days and the week of 03-16 keeps `k = 5`, so the loads are 40 × 7/26 = **10.77** and 40 × 5/26 = **7.69**; the other 14 days count in no bucket.
+
+## 12. Option: calendars (`calendar: business`)
+
+Off unless `projection.options.calendar` is `business` (any other value but `none` is the error `DDN-LOAD-DATES`, and `none` is used). With
+`none`, `x_load.days_off` and `x_load.weekdays` are **ignored**, not checked, and one note says so (`DDN-LOAD-RANGE`, a warning); the picture is the
+plain one (case `load-calendar-note`).
+
+**The calendar of a resource.** `weekdays` is a list of distinct whole numbers 1 (Monday) to 7 (Sunday), default 1 to 5 (the vocabulary of
+`rendering-timelines.md`, section 7). `days_off` is a list; an entry is a date `YYYY-MM-DD` (that one day) or a range `YYYY-MM-DD/YYYY-MM-DD`
+(from the first date up to **but not including** the second, which must be later). A day is a **day of the week** when its weekday is in `weekdays`
+and a **working day** when it is also in no `days_off` entry. A wrong `weekdays` or `days_off` is the error `DDN-LOAD-DATES` and that list is ignored
+(`weekdays` is then 1 to 5, `days_off` empty).
+
+**Per bucket.** For bucket i of a resource, over the *whole* bucket (even where it reaches past the range), `D` is the number of its days of the
+week and `W` the number of its working days.
+
+- **Capacity of the bucket** = `⌊(2 × capacity × W + D) / (2 × D)⌋` in hundredths, and 0 when `D = 0`. A week of Monday to Friday with Wednesday off:
+  `D = 5`, `W = 4`, capacity 40 gives **32**; a day bucket is the whole capacity on a working day and **0** on a day off or a day that is not of the week;
+  March 2026 with the 4th off: `D = 22`, `W = 21`, capacity 160 gives `⌊(2×16000×21 + 22) / 44⌋ = 15273`, **152.73**.
+- **Load.** An assignment counts on its working days only: `n` (section 11) is the number of **working** days of its whole dated span, `k` the number of
+  working days of its kept span in bucket i. With `count: full` it counts its whole amount in each bucket where `k ≥ 1`; with `count: prorate` the
+  contribution of section 11. An assignment with `n = 0` counts nowhere (the warning `DDN-LOAD-RANGE`) but its bar is drawn as always.
+- **Over capacity** is the load of the bucket greater than the capacity **of that bucket**, as the shown hundredths; the red pill is drawn then, and
+  `DDN-LOAD-OVER` gives the capacity of the bucket.
+
+**What is drawn differently.** Only when the calendar is `business`:
+
+- the strip is `STRIP = 34` high instead of 24 (so the row is `max(lanesHeight + 40, labelHeight)` high);
+- a bucket with `W = 0` for the resource is **tinted**, not hatched: before its number a rectangle `(PX + i × BW + 1, stripY, BW − 2, 34)` with fill
+  `#64748b` at opacity 0.14 and no outline (one fill, so every program draws it alike);
+- a bucket whose capacity is **less than the resource's capacity** has, under its load, the capacity written as `/` and the number (`/32`, `/0`,
+  `/152.73`) at `(cx, stripY + 29)`, size 9, muted, anchored at its middle. A bucket with the whole capacity has no such text;
+- the key, when at least one bucket is tinted, has a second entry to the right of the first: a rectangle `(left + 140, rowsBottom + 12, 36, 20)` with the
+  same tint and the text `no working day` at `(left + 184, rowsBottom + 26)`, size 11; the key's bounds are then 270 wide.
+
+**Worked examples.** *Audit* of section 11 with `calendar: business` and `count: prorate` (`load-calendar-prorate`): the working days of the
+span are Thursday, Friday, Monday and Tuesday, `n = 4`; each week has `k = 2`; the loads are 20 × 2/4 = **10 and 10**. Case `load-calendar`: *Dana Cruz*
+(capacity 40) has `days_off` of 03-04 and `2026-03-23/2026-03-25` (Monday and Tuesday); her weeks are 32 (03-02), 40 (03-09), 40 (03-16) and
+`⌊(2×4000×3 + 5) / 10⌋ = 2400`, **24** (03-23, `W = 3`); *Audit* (40, 03-02 to 03-13) is over the 32 of the first week and not over the second; the handover
+(30, week of 03-16) is within 40, and the rota (40, week of 03-23) is over 24. *Sam Okoye* has `weekdays` 2 to 6 (Tuesday to Saturday): a bucket of a week is `D = 5`, whole capacity; the
+bar of *Weekend cover* (40) over two weeks counts in both. Case `load-calendar-day`: day buckets from Monday 03-02 to Sunday 03-08, Wednesday off: the Wednesday,
+Saturday and Sunday are tinted, capacity 0 (`/0`), load 0; *Audit* (8) counts 8 on each of the four working days. Case `load-calendar-month`
+(months, capacity 160, 4th of March off): February 160 of 160; March 160 over `/152.73`. Case `load-calendar-no-working-day`: *Weekend work*
+(Saturday and Sunday) counts nowhere.
+
 ## Open points for the owner
 
 1. **Whole buckets.** An assignment counts fully in every bucket it touches, even when it covers one day of a week. This was your direction
-   (no pro-rating); it means a Friday-only assignment of 40 hours uses a whole week's capacity.
+   (no pro-rating); it means a Friday-only assignment of 40 hours uses a whole week's capacity. *(Annotation, 2026-12-29: still the default; the option
+   `count: prorate` of section 11 is the exception, on your approval of finding 2.5.)*
 2. **At most 60 columns.** A longer range is an error rather than a very wide picture; say if the limit should be different.
 3. **Colour of bars.** All bars are one blue; the load strip, not the bar, carries the warning.
 4. **Not in this version:** levelling, optimal staffing, performance inference, skills matching, calendars and holidays, pro-rata, costs.
+   *(Annotation, 2026-12-29: calendars and pro-rata are now optional, off by default: sections 11 and 12. The rest is still not in.)*
+5. **Open: owner decision, what `prorate` shares.** Implemented as you wrote it: the share of the assignment's **dated span** that falls in the bucket,
+   times the amount. Then the amount behaves as a total spread over the span (20 over four weeks is 5 a week; a one-day assignment still gives its whole
+   amount in its week). The other reading, the share of the **bucket** the assignment covers, keeps "units per bucket" (a Monday to Friday 40 would be
+   40 × 5/7 = 28.57 a week without a calendar). Only the definition of `k / n` would change.
+6. **Open: owner decision, rounding.** Each contribution is rounded to the hundredth on its own, and the shown loads are compared with the capacity; the
+   contributions of one assignment can add up to a hundredth off (9.99 for three thirds of 10).
+7. **Open: owner decision, two kinds of end.** An assignment's `to` is included, as before; a `days_off` range ends **before** its second date (as you
+   directed, like the timelines). One profile therefore has both.
+8. **Open: owner decision, working days with `full`.** On a calendar even `count: full` counts an assignment only in buckets where it has a working day,
+   so that a weekend or a holiday week is not shown as over a capacity of 0. Taken literally ("every bucket it touches") it would be.
+9. **Open: owner decision, tinted, not hatched.** A bucket with no working day is one flat tint, and a reduced capacity is written as `/N`; a hatch or another
+   mark is a matter of look only.
+10. **Public holidays** are not kept by the standard: they are written as `days_off` of each resource that observes them.

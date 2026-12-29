@@ -155825,6 +155825,20 @@
       "css": false,
       "storage": "authored",
       "meaning": "Calendar of events: the month shown, written year-month (for example 2026-03); the month of the earliest entry when it is not written."
+    },
+    {
+      "id": "P07080",
+      "owner": "view_definition",
+      "path": "projection.options.count",
+      "schema": {
+        "$ref": "#/$defs/text"
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "storage": "authored",
+      "meaning": "Resource load: how an assignment counts in a bucket, full (the whole amount in every bucket it touches, the default) or prorate (its amount shared over the days of its span, so each bucket gets the share of the span's days that fall in it; on a calendar, working days only)."
     }
   ],
   "structured_properties": [
@@ -173451,6 +173465,49 @@
       "persistence": "authored-if-present",
       "requiredness": "See enclosing schema required list and role completion stage",
       "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_load_container",
+      "path": "days_off",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
+    },
+    {
+      "schema": "meta_x_load_container",
+      "path": "weekdays",
+      "type": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      },
+      "default": {
+        "kind": "absent"
+      },
+      "css": false,
+      "persistence": "authored-if-present",
+      "requiredness": "See enclosing schema required list and role completion stage",
+      "provenance": "retained schema or explicit inferred closure in retained_types.py; version ddn-next-1"
     }
   ],
   "owners": {
@@ -173503,7 +173560,7 @@
     }
   },
   "counts": {
-    "properties": 7079,
+    "properties": 7080,
     "structured_properties": 1062,
     "core_elements": 55,
     "relation_patterns": 94,
