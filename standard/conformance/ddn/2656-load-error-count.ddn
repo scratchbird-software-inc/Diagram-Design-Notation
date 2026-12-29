@@ -1,0 +1,39 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Dana Cruz"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Audit"
+        metadata
+            x_load
+                from "2026-03-05"
+                to "2026-03-10"
+                amount 20
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "A count that is not full or prorate is an error and full is used"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a1"
+        projection
+            options
+                count "half"
+        background
+            color "#ffffff"

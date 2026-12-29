@@ -1,0 +1,102 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Dana Cruz"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+                days_off
+                    item "2026-03-04"
+                    item "2026-03-23/2026-03-25"
+        members
+            item
+                id "conf::a1"
+            item
+                id "conf::a2"
+            item
+                id "conf::a3"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Audit"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-13"
+                amount 40
+
+element "conf::a2" as "object"
+    with
+        id "conf::a2"
+        title "Handover"
+        metadata
+            x_load
+                from "2026-03-16"
+                to "2026-03-20"
+                amount 30
+
+element "conf::a3" as "object"
+    with
+        id "conf::a3"
+        title "Rota"
+        metadata
+            x_load
+                from "2026-03-23"
+                to "2026-03-27"
+                amount 40
+
+element "conf::s" as "container"
+    with
+        id "conf::s"
+        title "Sam Okoye"
+        metadata
+            x_load
+                capacity 40
+                unit "hours"
+                weekdays
+                    item 2
+                    item 3
+                    item 4
+                    item 5
+                    item 6
+        members
+            item
+                id "conf::a4"
+
+element "conf::a4" as "object"
+    with
+        id "conf::a4"
+        title "Weekend cover"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-13"
+                amount 40
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "A calendar: a day off cuts the capacity of its week (32 for one day, 16 for two) and a load of 40 there is over it"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::s"
+                item
+                    id "conf::a4"
+        projection
+            options
+                calendar "business"
+        background
+            color "#ffffff"
