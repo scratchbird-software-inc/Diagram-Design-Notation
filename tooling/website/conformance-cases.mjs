@@ -4872,3 +4872,4 @@ const WINDOWED = [...RELEASE, GT('w1', 'Code freeze', '2026-10-19', '2026-10-23'
 gantt('gantt-window', 'A window: a shaded band behind the bars of the rows it names, by id or by label', WINDOWED, { grid: PIC, window: 'rows' });
 gantt('gantt-window-off', 'Without the option a window record is an ordinary row', WINDOWED, { grid: PIC });
 gantt('gantt-error-window-row', 'A window that names a row that does not exist is an error', [...RELEASE, GT('w1', 'Code freeze', '2026-10-19', '2026-10-23', undefined, undefined, { rows: ['nowhere'] })], { grid: PIC, window: 'rows' });
+gantt('gantt-edge-milestones', 'A milestone on the first day and on the last day is whole: the axis keeps a margin at each end', [GT('m1', 'Kick-off', '2026-10-05', undefined, undefined, 0), GT('w', 'Build', '2026-10-05', '2026-10-30', undefined, 40), GT('m2', 'Launch', '2026-10-30', undefined, undefined, 0)], { grid: PIC });

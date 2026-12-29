@@ -64,3 +64,14 @@ test('a window that names a row that does not exist is an error', () => {
     const s = load('gantt-error-window-row');
     assert.equal(content(s).length, 1); assert.equal(content(s)[0].primitives[0].runs[0].text, 'A window names a row that does not exist: nowhere.');
 });
+test('the axis of a gantt chart keeps 8 clear at each end, so a milestone on the first or the last day is whole (14.13)', () => {
+    const s = load('gantt-edge-milestones'), rows = rowItems(s);
+    const axis = content(s).find(i => i.primitives.some(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d))), line = axis.primitives.find(p => p.kind === 'path' && /^M[\d.]+,110h/.test(p.d)).d;
+    const left = Number(line.match(/^M([\d.]+),/)[1]), width = Number(line.match(/h([\d.]+)$/)[1]), span = day('2026-10-30') - day('2026-10-05');
+    const xs = d => left + 8 + (day(d) - day('2026-10-05')) / span * (width - 16);
+    const points = item => item.primitives.find(p => p.kind === 'path' && p.paint.fill !== 'none').d.match(/[\d.]+,[\d.]+/g).map(q => Number(q.split(',')[0]));
+    const first = points(rows[0]), last = points(rows[2]);
+    assert.ok(Math.abs(Math.max(...first) - Math.min(...first) - 14) < 0.01 && Math.abs((Math.min(...first) + 7) - xs('2026-10-05')) < 0.01, 'Kick-off is centred on the first day, 8 inside');
+    assert.ok(Math.min(...first) >= left + 1 - 1e-9 && Math.max(...last) <= left + width - 1 + 1e-9, 'both diamonds are whole inside the plot');
+    assert.ok(Math.abs((Math.min(...last) + 7) - xs('2026-10-30')) < 0.01, 'Launch is centred on the last day');
+});
