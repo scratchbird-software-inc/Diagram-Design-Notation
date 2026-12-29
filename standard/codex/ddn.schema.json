@@ -12493,6 +12493,9 @@
         },
         "approach": {
           "$ref": "#/$defs/text"
+        },
+        "month": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -12930,6 +12933,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "calendar.events@1",
             "emissions.inventory@1",
             "bim.requirements@1",
             "bim.issues@1",
@@ -43904,6 +43908,7 @@
             "panels.journey@1",
             "matrix.storymap@1",
             "erd.crowfoot@1",
+            "calendar.events@1",
             "emissions.inventory@1",
             "bim.requirements@1",
             "bim.issues@1",
@@ -45693,6 +45698,11 @@
                 "approach": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07076",
+                  "x-ddn-storage": "authored"
+                },
+                "month": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07079",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -49347,6 +49357,45 @@
                 "properties": {
                   "options": {
                     "$ref": "#/$defs/profile_erd.crowfoot@1"
+                  },
+                  "defaults": {
+                    "type": "object",
+                    "properties": {
+                      "iso": {
+                        "$ref": "#/$defs/bool"
+                      },
+                      "depth": {
+                        "$ref": "#/$defs/nonnegative"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "calendar.events@1"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "$ref": "#/$defs/profile_calendar.events@1"
                   },
                   "defaults": {
                     "type": "object",
@@ -58599,6 +58648,11 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07076",
                   "x-ddn-storage": "authored"
+                },
+                "month": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07079",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -66287,6 +66341,9 @@
         },
         "x_emissions": {
           "$ref": "#/$defs/meta_x_emissions_item"
+        },
+        "x_calevent": {
+          "$ref": "#/$defs/meta_x_calevent_entry"
         }
       },
       "required": [],
@@ -67531,6 +67588,9 @@
         },
         "x_emissions": {
           "$ref": "#/$defs/partial_meta_x_emissions_item"
+        },
+        "x_calevent": {
+          "$ref": "#/$defs/partial_meta_x_calevent_entry"
         }
       },
       "required": [],
@@ -244469,6 +244529,150 @@
       "type": "object",
       "properties": {
         "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile_calendar.events@1": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/refs"
+            },
+            {
+              "$ref": "#/$defs/strings"
+            }
+          ]
+        },
+        "analysis_budget": {
+          "$ref": "#/$defs/positive_integer"
+        },
+        "traces": {
+          "$ref": "#/$defs/refs"
+        },
+        "iso": {
+          "$ref": "#/$defs/bool"
+        },
+        "depth": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "month": {
+          "$ref": "#/$defs/text"
+        },
+        "week_start": {
+          "type": "string",
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "x-ddn-property": "P06956",
+          "x-ddn-storage": "authored"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "cs",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pa",
+            "pl",
+            "pt-BR",
+            "ru",
+            "sv",
+            "zh-Hans",
+            "zh-Hant"
+          ],
+          "x-ddn-property": "P06957",
+          "x-ddn-storage": "authored"
+        },
+        "today": {
+          "$ref": "#/$defs/text",
+          "x-ddn-property": "P06955",
+          "x-ddn-storage": "authored"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "meta_x_calevent_entry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "string",
+          "minLength": 1
+        },
+        "end": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "link": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "partial_meta_x_calevent_entry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "string",
+          "minLength": 1
+        },
+        "end": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "link": {
           "type": "string",
           "minLength": 1
         }
