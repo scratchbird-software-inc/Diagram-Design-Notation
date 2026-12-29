@@ -1,0 +1,117 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Kind A"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-02"
+                kind "kind-a"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Kind B"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-03-03"
+                kind "kind-b"
+                status "planned"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Kind C"
+        metadata
+            x_calevent
+                id "ID-c"
+                start "2026-03-04"
+                kind "kind-c"
+                status "planned"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Kind D"
+        metadata
+            x_calevent
+                id "ID-d"
+                start "2026-03-05"
+                kind "kind-d"
+                status "planned"
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Kind E"
+        metadata
+            x_calevent
+                id "ID-e"
+                start "2026-03-06"
+                kind "kind-e"
+                status "planned"
+
+element "conf::f" as "object"
+    with
+        id "conf::f"
+        title "Kind F"
+        metadata
+            x_calevent
+                id "ID-f"
+                start "2026-03-07"
+                kind "kind-f"
+                status "planned"
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Kind G"
+        metadata
+            x_calevent
+                id "ID-g"
+                start "2026-03-08"
+                kind "kind-g"
+                status "planned"
+
+element "conf::h" as "object"
+    with
+        id "conf::h"
+        title "Kind H"
+        metadata
+            x_calevent
+                id "ID-h"
+                start "2026-03-09"
+                kind "kind-h"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "Eight kinds take the seven colours in order of first appearance and the eighth takes the first colour again; the legend lists the kinds in that order"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::f"
+                item
+                    id "conf::g"
+                item
+                    id "conf::h"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

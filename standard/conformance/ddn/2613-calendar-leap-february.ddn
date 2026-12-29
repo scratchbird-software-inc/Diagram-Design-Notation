@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Leap day party"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2028-02-29"
+                kind "social"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Close"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2028-02-26"
+                end "2028-03-01"
+                kind "finance"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "February 2028 has 29 days and starts on a Tuesday: five week rows, the days before the first and after the last muted"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+                month "2028-02"
+        background
+            color "#ffffff"

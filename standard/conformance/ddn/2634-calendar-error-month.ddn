@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Audit"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-05-14"
+                kind "review"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "A month that is not year-month is an error; the month of the earliest entry is drawn"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+                month "May 2026"
+        background
+            color "#ffffff"

@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Planning day"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2027-02-10"
+                kind "meeting"
+                status "done"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "February 2027 has 28 days and starts on a Monday: exactly four week rows and no muted day"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+                month "2027-02"
+        background
+            color "#ffffff"

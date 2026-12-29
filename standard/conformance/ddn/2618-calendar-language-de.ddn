@@ -1,0 +1,58 @@
+version ddn-next-1
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Offsite"
+        metadata
+            x_calevent
+                id "ID-e1"
+                start "2026-02-26"
+                end "2026-03-04"
+                kind "planning"
+                status "done"
+                link "NOTE-1"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Security review"
+        metadata
+            x_calevent
+                id "ID-e2"
+                start "2026-03-16"
+                end "2026-03-20"
+                kind "task"
+                status "active"
+                link "TASK-7"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Release 4.2"
+        metadata
+            x_calevent
+                id "ID-e3"
+                start "2026-03-17"
+                kind "release"
+                status "planned"
+                link "REL-42"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "The language names the month: German, Mär 2026; the weekday names stay English"
+        selection
+            include
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+        projection
+            options
+                month "2026-03"
+                language "de"
+        background
+            color "#ffffff"

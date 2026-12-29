@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Backwards"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-10"
+                end "2026-03-05"
+                kind "work"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Empty"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-03-12"
+                end "2026-03-12"
+                kind "work"
+                status "planned"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Fine"
+        metadata
+            x_calevent
+                id "ID-c"
+                start "2026-03-12"
+                end "2026-03-13"
+                kind "work"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "An end that is not after the start is an error: the end is the first day after the entry, so an end equal to the start is an empty entry"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"

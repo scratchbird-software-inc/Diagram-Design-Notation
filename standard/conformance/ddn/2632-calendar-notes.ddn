@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Release"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-12"
+                kind "release"
+                status "planned"
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Dates are the plan of 1 March."
+
+element "conf::n2" as "note"
+    with
+        id "conf::n2"
+        title "Second note."
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "Notes of the drawing stand to the right of the grid"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::n2"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60
+
+    use "conf::n2" named "appearance:n2"
+        with
+            id "appearance:n2"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

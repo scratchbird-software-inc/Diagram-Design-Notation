@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Good"
+        metadata
+            x_calevent
+                id "ID-a"
+                start "2026-03-03"
+                kind "work"
+                status "planned"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Bad start"
+        metadata
+            x_calevent
+                id "ID-b"
+                start "2026-02-30"
+                kind "work"
+                status "planned"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Bad end"
+        metadata
+            x_calevent
+                id "ID-c"
+                start "2026-03-05"
+                end "5 March"
+                kind "work"
+                status "planned"
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "No start"
+        metadata
+            x_calevent
+                id "ID-d"
+                kind "work"
+                status "planned"
+
+view "view" as "calendar.events@1"
+    with
+        id "view"
+        title "A start or an end that is not a real date is an error and the entry is listed under Not drawn; a missing start is a warning while drafting and an error in a review"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+        projection
+            options
+                month "2026-03"
+        background
+            color "#ffffff"
