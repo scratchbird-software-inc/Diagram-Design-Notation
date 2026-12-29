@@ -1,0 +1,17 @@
+DDN DIAGRAM TYPES FOR: IT service and security
+Incidents, requests, changes, risks and who may do what.
+
+PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)
+
+* adr.log@1 - Decision log: Keeps each design decision, why it was made, and which later decision replaced it.
+* air.risk@1 - AI risk record: Lists an AI system's risks, who they affect, how they were checked and what is done.
+* chg.log@1 - Change log: Lists each change with its plan, review criteria, recorded approvals, status and outcome.
+* csf.profile@1 - Security state and target: Shows where each security outcome stands now, where it should be, and what will close the gap.
+* cte.map@1 - Control evidence map: Lists the controls an organisation claims, the evidence offered for each, and review status.
+* incident.timeline@1 - Incident timeline: Shows what happened in an incident, when, what was tried and what is still open.
+* mon.board@1 - Monitoring snapshot: Shows each source's reading against its limits, how old it is, and listed events.
+* pm.record@1 - Postmortem record: Lists what happened, the factors the author names, and the follow-up actions with evidence.
+* rbac.record@1 - Role access record: Shows who holds each role and what each role is recorded as allowed or denied.
+* req.board@1 - Request management: Lists each request, its owner, the information still missing, and how far it has got.
+* slr.review@1 - Service-level review: Compares each service-level target with a supplied or computed observation, met or missed.
+* tm.model@1 - Threat model: Shows what could go wrong with a system, where, and what is done about each threat.
