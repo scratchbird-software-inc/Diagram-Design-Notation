@@ -1,6 +1,6 @@
 # Converters
 
-Converters turn a diagram written in another notation into DDN text; for IDS 1.0 and event logs they also write DDN text back out. They are **tools of their own**, separate from the
+Converters turn a diagram written in another notation into DDN text; for IDS 1.0, event logs and BCF issue packages they also write DDN back out. They are **tools of their own**, separate from the
 viewer and the designer. DDN describes diagrams, so only diagram notations are converted. Converting SQL, schemas or
 other metadata is the job of the program that uses DDN.
 
@@ -19,8 +19,8 @@ other metadata is the job of the program that uses DDN.
 
 | Way | Notes |
 |---|---|
-| **The converter page** `ddn-converter.html` | One self-contained page with the converters inside, and its own size budget. Nothing is uploaded. Its text is translated like the other tools. Its **Export** section turns pasted DDN text into an IDS 1.0, CSV or XES file and downloads it. |
-| **The command line** `ddn-convert.mjs` | Needs only Node. `node ddn-convert.mjs mermaid|dot|plantuml|structurizr|bpmn|graphml|drawio|ids|csv-events|xes <file> > out.ddn`; `-` reads standard input; `--out file` writes a file; `--quiet` silences the report; `--list` lists the diagram types. **Export:** `node ddn-convert.mjs --to ids|csv-events|xes <file.ddn | -> --out file` writes DDN text out as an IDS 1.0 file, an event-log CSV or an XES file (to standard output when `--out` is not given; these are text formats). For event logs `--view discovery|conformance|performance` chooses the diagram type and `--map case=COLUMN,activity=COLUMN,time=COLUMN,start=COLUMN,resource=COLUMN` names CSV columns. The report goes to standard error. Exit status 0: converted or exported; 1: nothing converted or exported; 2: bad use; 3: a file could not be read or written. |
+| **The converter page** `ddn-converter.html` | One self-contained page with the converters inside, and its own size budget. Nothing is uploaded. Its text is translated like the other tools. Its **Export** section turns pasted DDN text into an IDS 1.0, CSV, XES or BCF file and downloads it (BCF is a zip file: it is opened and written as bytes). |
+| **The command line** `ddn-convert.mjs` | Needs only Node. `node ddn-convert.mjs mermaid|dot|plantuml|structurizr|bpmn|graphml|drawio|ids|csv-events|xes|bcf <file> > out.ddn`; `-` reads standard input; `--out file` writes a file; `--quiet` silences the report; `--list` lists the diagram types. **Export:** `node ddn-convert.mjs --to ids|csv-events|xes|bcf <file.ddn | -> --out file` writes DDN text out as an IDS 1.0 file, an event-log CSV, an XES file or a BCF 3.0 package (text formats go to standard output when `--out` is not given; `bcf` is binary, so `--out` is required and `--view N|id|name` picks the view). For event logs `--view discovery|conformance|performance` chooses the diagram type and `--map case=COLUMN,activity=COLUMN,time=COLUMN,start=COLUMN,resource=COLUMN` names CSV columns. The report goes to standard error. Exit status 0: converted or exported; 1: nothing converted or exported; 2: bad use; 3: a file could not be read or written. |
 | **An optional pack** `ddn-convert.js` + `convert/pack.js` | A tiny loader and one script with the converters, beside a tool page, like the optional fonts and languages. A page loads it on first use. |
 | **The designer** | *File › Import from Mermaid…* converts through the pack and opens the result as a new document, with the report beside it. Without the pack beside the page it says the pack was not found and converts nothing. |
 | **The browser API** | `DDN.fromMermaid(text)` in the designer pages returns a promise of the result, because it loads the pack. |
@@ -170,3 +170,46 @@ These are readings the converters had to choose; each is marked here so the owne
 - **Open: owner decision, XES.** `xes.version="1.0"` is written (the content is the part both 1.0 and the IEEE 1849-2016 edition share); lifecycle `start` is paired with the next `complete` of the same activity; other transitions are not carried. The XES time of an event with a start is two events.
 - **Open: owner decision, the JavaScript API.** The `DDN` global of the designer pages still has the seven importers only; `DDN.fromIds`, `fromCsvEvents`, `fromXes` and the exporters are not on it (the contract `.d.ts` files would change).
 - **Open: owner decision, CSV details.** A `.csv` file is not recognised by its extension (the format is named). Day-first and month-first dates are not read. Times with no zone are read as UTC.
+## BCF issue packages (import and export)
+
+BCF (the buildingSMART BIM Collaboration Format) is how BIM tools pass issues to one another: one `.bcfzip` file, a zip with `bcf.version`, `project.bcfp` and a folder for each topic that holds `markup.bcf` (and optionally viewpoint files and snapshot images). It is the only converter that works **both ways** and the only one whose file is **binary**. Both directions use `bim.issues@1` (its rules are in `standard/codex/BIM-ISSUES-RULES.md`) and nothing else is added to that type.
+
+`fromBcf(bytes)` takes the bytes of the package (a `Uint8Array`) and returns the usual result (`diagram` is `bcf`, `profile` is `bim.issues@1`). `toBcf(ddn, {view})` takes DDN text and returns `{ bytes, report, topics }`: the package as bytes (empty when nothing could be written), the report, and the number of topics written. `view` picks one `bim.issues@1` view by number, id or name (the first by default); a package is one project. Neither function throws.
+
+**The zip.** A small reader and writer live in the converter (`src/zip.ts`). The reader reads stored and DEFLATE entries (the draw.io inflater), checks every size and CRC-32, and refuses, with a message, zip64, encrypted entries, other compression methods, paths that climb out (`..`, a leading `/`, a backslash), repeated names, more than 2,000 entries and more than 50 MB once inflated (checked against the directory before anything is inflated). The writer writes stored (not compressed) entries with a fixed time stamp, so the same DDN always gives the same bytes.
+
+### Import
+
+| BCF 3.0 | DDN (`bim.issues@1`) |
+|---|---|
+| `Topic` (`Guid`, `TopicType`, `TopicStatus`, `Title`, `Priority`, `AssignedTo`, `DueDate`, `CreationAuthor`, `CreationDate`) | a topic: the `container`; the Guid is its element name; `topic_type`, `status`, `priority`, `assigned_to`, `due`, `creator`, `created` |
+| `Comment` (`Date`, `Author`, `Comment`) | a comment (the text is the title; `author`, `at`) |
+| `Components/Selection/Component` of a viewpoint file | a referenced component, named by its IFC GUID (BCF has no component name) |
+| `ViewPoint` with a `Snapshot` | a viewpoint item with the snapshot file name (the image is not read) |
+| `DocumentReference` (`Url`, or `DocumentGuid` looked up in `documents.xml`) | an attachment, marked `supported no` with a fixed reason: the file is not read |
+| the name in `project.bcfp` | the title of the view |
+
+- **Times.** BCF times carry a zone; DDN times have none. A time with an offset is converted to UTC and written without the zone, a time ending in `Z` is written as it is, fractions of a second are dropped, seconds are written only when not zero, and a time of exactly 00:00 is written as a date alone. The first two are reported.
+- **Left out and reported, with the file and line and the file names:** snapshot images, camera data, component visibility and colouring, viewpoint lines, clipping planes and bitmaps, labels, descriptions, stages, indexes, reference links, related topics, BIM snippets, the IFC files named in the header, modified dates and authors, server-assigned ids, comments with no text (BCF uses them only to attach a viewpoint), viewpoints with no snapshot, selected components with no valid IFC GUID, and every other file in the package.
+- **Text** over several lines is joined into one line (a DDN title is one line); a topic with no title, status, creator or created time is written as it is and the verifier says so.
+- **BCF 2.0 and 2.1** are read as far as they match (comments and viewpoints next to the topic, document references inside the topic, selected components marked `Selected`), with a note. Any other version is refused.
+- The XML is read by the same tolerant reader as BPMN: a DOCTYPE or entity is never loaded and broken XML never throws.
+
+### Export
+
+`toBcf` writes BCF 3.0: `bcf.version` (`<Version VersionId="3.0"/>`), `project.bcfp` (the view's title as the project name) and a `<guid>/markup.bcf` for each topic, with its title, priority, creation date and author, due date, assignee, document references and comments, in the order the BCF 3.0 schema gives.
+
+- **No viewpoints are written.** A BCF viewpoint needs camera data DDN does not hold, so viewpoint items and referenced components (which BCF keeps inside viewpoints) are not written; the report counts them. *Open: owner decision.*
+- **Attachments** are written as document references whose `Url` is the file name (not a URL); the `supported` word and the reason are not carried.
+- **GUIDs.** DDN holds none. An element whose name is a GUID keeps it (so an imported package keeps its identities); every other topic, comment and attachment gets a GUID worked out from its name and text. It is deterministic and shaped like a version 4 UUID, not random.
+- **Times** are written as UTC with a trailing `Z`; a date alone is midnight. *Open: owner decision.*
+- **What BCF requires and DDN may lack** is filled and reported: an empty `TopicType` or `TopicStatus`, an empty `CreationAuthor` or `Author`, and the date `1970-01-01T00:00:00Z` for a missing created time. The problems the verifier would report in the DDN are listed too.
+- **Not written:** labels, descriptions, stages and modified dates (DDN holds none) and `extensions.xml`.
+
+### Round trip
+
+Importing a package, exporting it and importing it again keeps the topics, their words and times, the comments and their GUIDs. It loses the viewpoints and components (not written), and an attachment is written as a document reference only, so it comes back marked `supported no` with the fixed reason, whatever it was marked before; anything the import left out stays out. A time at exactly 00:00 is a date alone after the first import. The result of the second import exports to the identical package.
+
+### How export reads DDN
+
+Export reads DDN text with a **narrow reader** (`src/bcf/ddn-read.ts`), not the language decoder: the decoder bundles to 519,116 bytes (124,367 gzip), more than the whole converter pack (about 108,000 gzip), and would break the converter page's size budget. The narrow reader reads only the indentation tree: the compact `element "name" as role : "title"` form with nested elements and `with` properties (dotted or nested), and the long `element "name" as "role"` form with `members` and `selection.include`. It reports lines it does not read. A test compares it with the real decoder on every `bim.issues@1` example and conformance file. *Open: owner decision* (a shared, smaller reader, or the decoder behind a lazy load).
