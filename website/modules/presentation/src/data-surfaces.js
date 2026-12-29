@@ -849,6 +849,8 @@ export function drawTimeline(scene) {
     const weekly = weekTicks.length >= 2;
     const colLeft = (c) => scene.bounds.x + sum(layout.widths.slice(0, c)), labelWidth = sum(layout.widths), width = Math.max(360 * s, num(settings.width, scene.bounds.width) - labelWidth - 16 * s), left = scene.bounds.x + labelWidth, axis = scene.bounds.y + (calendar === 'fiscal' || weekly ? 52 : 36) * s;
     const nameLines = layout.lines, rowHeights = layout.heights, bodyHeight = sum(rowHeights);
+    // A gantt chart keeps 8 s clear at each end of its axis, so a diamond on the first or the last day is whole (rendering-grid.md, 14.13); the other timelines map the axis edge to edge.
+    const inset = gantt ? 8 * s : 0, plotLeft = left + inset, plotWidth = width - 2 * inset;
     // The window of a row: the windows that name it (by id or by label), checked before anything is drawn.
     const windowsOf = new Map();
     for (const window of windows) {
@@ -929,11 +931,11 @@ export function drawTimeline(scene) {
     let previous = -Infinity;
     if (weekly) {
         // Every k-th Monday, k the least whole number that leaves 40 units between two of them; the band above names the months.
-        const spacing = (position(weekTicks[1]) - position(weekTicks[0])) / span * width, every = Math.max(1, Math.ceil(40 * s / Math.max(spacing, 1e-6)));
+        const spacing = (position(weekTicks[1]) - position(weekTicks[0])) / span * plotWidth, every = Math.max(1, Math.ceil(40 * s / Math.max(spacing, 1e-6)));
         weekTicks.forEach((tick, i) => {
             if (i % every !== 0)
                 return;
-            const x = left + position(tick) / span * width, text = String(new Date(tick.civil).getUTCDate()).padStart(2, '0');
+            const x = plotLeft + position(tick) / span * plotWidth, text = String(new Date(tick.civil).getUTCDate()).padStart(2, '0');
             axisPrimitives.push(path(`M${x},${axis - 26 * s}v${bodyHeight + 26 * s}`, '#dbe3ed'), label(text, x + 3 * s, axis - 10 * s, 10));
         });
         const spans = [first];
@@ -943,7 +945,7 @@ export function drawTimeline(scene) {
                 spans.push(at);
         }
         spans.forEach((moment, i) => {
-            const x = left + position(moment) / span * width, next = i + 1 < spans.length ? left + position(spans[i + 1]) / span * width : left + width, date = new Date(moment.civil), text = monthLabel(str(settings.language, 'en'), date.getUTCMonth(), date.getUTCFullYear());
+            const x = plotLeft + position(moment) / span * plotWidth, next = i + 1 < spans.length ? plotLeft + position(spans[i + 1]) / span * plotWidth : plotLeft + plotWidth, date = new Date(moment.civil), text = monthLabel(str(settings.language, 'en'), date.getUTCMonth(), date.getUTCFullYear());
             if (i > 0)
                 axisPrimitives.push(path(`M${x},${axis - 52 * s}v${26 * s}`, '#dbe3ed'));
             if (next - x >= scene.measure(text, 10) + 6 * s)
@@ -952,7 +954,7 @@ export function drawTimeline(scene) {
     }
     else
         ticks.forEach((tick, i) => {
-            const x = left + position(tick) / span * width, text = tickText(tick), anchor = i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle', textWidth = scene.measure(text, 10), textLeft = x - (anchor === 'middle' ? textWidth / 2 : anchor === 'end' ? textWidth : 0);
+            const x = plotLeft + position(tick) / span * plotWidth, text = tickText(tick), anchor = i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle', textWidth = scene.measure(text, 10), textLeft = x - (anchor === 'middle' ? textWidth / 2 : anchor === 'end' ? textWidth : 0);
             axisPrimitives.push(path(`M${x},${axis}v${bodyHeight}`, '#dbe3ed'));
             // Always retain both endpoints; omit an intermediate label when it would collide.
             if (i !== 0 && i !== ticks.length - 1 && (textLeft < previous + 10 * s || x + textWidth / 2 > left + width - scene.measure(tickText(last), 10) - 12 * s))
@@ -1026,7 +1028,7 @@ export function drawTimeline(scene) {
     let rowTop = axis;
     const barHeight = (gantt ? num(barSettings.height, 18) : 22) * s, radius = (gantt ? num(barSettings.radius, 4) : 0) * s, fillMode = str(barSettings.progress, 'darker');
     rows.forEach((item, index) => {
-        const x = left + position(item.start) / span * width, end = left + position(item.end) / span * width, height = rowHeights[index], group = gantt && isGroup(item), thick = group ? 10 * s : barHeight, y = rowTop + (height - thick) / 2, b = { x, y, width: Math.max(4 * s, end - x), height: thick }, title = names[index], color = rowColor(item), milestone = item.start.instant === item.end.instant;
+        const x = plotLeft + position(item.start) / span * plotWidth, end = plotLeft + position(item.end) / span * plotWidth, height = rowHeights[index], group = gantt && isGroup(item), thick = group ? 10 * s : barHeight, y = rowTop + (height - thick) / 2, b = { x, y, width: Math.max(4 * s, end - x), height: thick }, title = names[index], color = rowColor(item), milestone = item.start.instant === item.end.instant;
         const share100 = progress.get(item) ?? 0, bar = [];
         if (milestone)
             bar.push(path(pointsPath([[x, y], [x + 7 * s, y + thick / 2], [x, y + thick], [x - 7 * s, y + thick / 2]], true), color, color));
@@ -1048,7 +1050,7 @@ export function drawTimeline(scene) {
         }
         if (critical.has(item))
             bar.push(milestone ? path(pointsPath([[x, y], [x + 7 * s, y + thick / 2], [x, y + thick], [x - 7 * s, y + thick / 2]], true), '#dc2626', 'none', { 'stroke-width': 2 }) : box(b, 'none', '#dc2626', { rx: radius, ry: radius, 'stroke-width': 2 }));
-        const primitives = [...rowBackground(index, rowTop, height), ...(windowsOf.get(item) ?? []).map(w => box({ x: left + position(w.start) / span * width, y: rowTop, width: Math.max(2 * s, (position(w.end) - position(w.start)) / span * width), height }, '#fef3c7', 'none')), ...grid.borderNone ? [] : [path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', { ...object(object(settings.grid).borders).width === undefined ? {} : { 'stroke-width': grid.borderWidth }, ...grid.borderDash === undefined ? {} : { 'stroke-dasharray': grid.borderDash } })], ...labelText(index, rowTop, height), ...bar];
+        const primitives = [...rowBackground(index, rowTop, height), ...(windowsOf.get(item) ?? []).map(w => box({ x: plotLeft + position(w.start) / span * plotWidth, y: rowTop, width: Math.max(2 * s, (position(w.end) - position(w.start)) / span * plotWidth), height }, '#fef3c7', 'none')), ...grid.borderNone ? [] : [path(`M${scene.bounds.x},${rowTop + height}H${left + width}`, grid.borderColor, 'none', { ...object(object(settings.grid).borders).width === undefined ? {} : { 'stroke-width': grid.borderWidth }, ...grid.borderDash === undefined ? {} : { 'stroke-dasharray': grid.borderDash } })], ...labelText(index, rowTop, height), ...bar];
         const elapsed = (item.end.instant - item.start.instant) / 3600000, wall = (item.end.civil - item.start.civil) / 3600000;
         scene.add(`${title}: ${format(item.start)}–${format(item.end)}`, b, primitives, item.datum.source, item.datum.contributors, `${elapsed} elapsed hours; ${wall} wall hours in ${zone}.` + (calendar === 'business' ? ' Business days are end-exclusive; local weekdays and holidays are excluded.' : '') + (gantt ? ` ${group ? 'Group; progress' : 'Progress'} ${Math.round(share100)}%.` : ''), false, toggles.get(item));
         byRef.set(refKey(item.datum.source.ref), [...byRef.get(refKey(item.datum.source.ref)) ?? [], b]);
@@ -1077,7 +1079,7 @@ export function drawTimeline(scene) {
             scene.issue('The today date must be an ISO date or a zoned timestamp.');
         }
         if (moment && coordinate(moment) >= minimum && coordinate(moment) <= maximum) {
-            const x = left + position(moment) / span * width;
+            const x = plotLeft + position(moment) / span * plotWidth;
             scene.add('Today', { x: x - 1, y: axis, width: 2, height: bodyHeight }, [path(`M${x},${axis}v${bodyHeight}`, '#2563eb', 'none', { 'stroke-width': 1.5 * s }), path(`M${x - 4 * s},${axis}h${8 * s}l${-4 * s},${6 * s}Z`, '#2563eb', '#2563eb')]);
         }
     }
