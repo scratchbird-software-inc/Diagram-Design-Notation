@@ -14,7 +14,9 @@ const BUCKETS: readonly string[] = ['day', 'week', 'month'];
 const DAY = 86400000;
 
 export interface LoadAssignmentInput { readonly key: string; readonly title: string; readonly from?: unknown; readonly to?: unknown; readonly amount?: unknown }
-export interface LoadResourceInput { readonly key: string; readonly title: string; readonly capacity?: unknown; readonly unit?: unknown; readonly assignments: readonly LoadAssignmentInput[] }
+export interface LoadResourceInput { readonly key: string; readonly title: string; readonly capacity?: unknown; readonly unit?: unknown; readonly daysOff?: unknown; readonly weekdays?: unknown; readonly assignments: readonly LoadAssignmentInput[] }
+/** The options `count` (`full` or `prorate`) and `calendar` (`none` or `business`), as written. */
+export interface LoadMode { readonly count?: unknown; readonly calendar?: unknown }
 /** `incomplete` marks something that is only missing (a capacity, a date, an amount, a resource): a warning while the file is a draft, an error in a review. */
 export interface LoadIssue { readonly code: 'DDN-LOAD-OVER' | 'DDN-LOAD-DATES' | 'DDN-LOAD-RANGE'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
 export type LoadStatus = 'ok' | 'invalid' | 'outside';
@@ -40,12 +42,18 @@ export interface LoadResource {
     readonly assignments: readonly LoadAssignment[];
     /** The load of each bucket, in hundredths. */
     readonly loads: readonly number[];
+    /** The capacity of each bucket in hundredths: the capacity, or less on a calendar; empty without a capacity. */
+    readonly capacities: readonly number[];
+    /** On a calendar: the buckets with no working day for this resource. */
+    readonly off: readonly boolean[];
     readonly lanes: number;
 }
 export interface LoadBucketSpan { readonly start: number; readonly end: number }
 export interface LoadResult {
     readonly issues: readonly LoadIssue[];
     readonly bucket: LoadBucket;
+    readonly count: 'full' | 'prorate';
+    readonly calendar: 'none' | 'business';
     readonly buckets: readonly LoadBucketSpan[];
     readonly resources: readonly LoadResource[];
     /** Assignments that are under no resource. */
@@ -72,7 +80,23 @@ export function formatUnits(h: number): string {
     return rest === 0 ? String(whole) : `${whole}.${String(rest).padStart(2, '0').replace(/0$/, '')}`;
 }
 
-export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseInputs: readonly { readonly key: string; readonly title: string }[], bucketText: unknown, startText: unknown, endText: unknown): LoadResult {
+/** a / b rounded half up, a and b whole numbers, b above 0. */
+const share = (a: number, b: number): number => Math.floor((2 * a + b) / (2 * b));
+/** The days from a to b (both included) that pass a test (all of them without one). */
+const tally = (a: number, b: number, test?: (d: number) => boolean): number => { if (!test) return b - a + 1; let n = 0; for (let d = a; d <= b; d++) if (test(d)) n++; return n; };
+/** Days off as [first, after-last) runs: dates and `YYYY-MM-DD/YYYY-MM-DD` ranges; undefined when an entry is wrong. */
+function daysOffRuns(value: unknown): [number, number][] | undefined {
+    if (!Array.isArray(value)) return undefined;
+    const runs: [number, number][] = [];
+    for (const v of value) {
+        const [a, b, c] = typeof v === 'string' ? v.split('/') : [];
+        const from = parseDay(a), to = b === undefined ? from : parseDay(b);
+        if (from === undefined || to === undefined || c !== undefined || (b !== undefined && to <= from)) return undefined;
+        runs.push([from, b === undefined ? from + 1 : to]);
+    }
+    return runs;
+}
+export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseInputs: readonly { readonly key: string; readonly title: string }[], bucketText: unknown, startText: unknown, endText: unknown, mode: LoadMode = {}): LoadResult {
     const issues: LoadIssue[] = [];
     const given = (v: unknown) => !(v === undefined || v === null || (typeof v === 'string' && !v.trim()));
     let bucket: LoadBucket = 'week';
@@ -80,6 +104,13 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
         if (typeof bucketText === 'string' && BUCKETS.includes(bucketText)) bucket = bucketText as LoadBucket;
         else issues.push({ code: 'DDN-LOAD-DATES', message: 'The bucket must be day, week or month; week is used' });
     }
+    const choice = <T extends string>(name: string, value: unknown, allowed: readonly T[]): T => {
+        if (given(value)) { if (typeof value === 'string' && (allowed as readonly string[]).includes(value)) return value as T; issues.push({ code: 'DDN-LOAD-DATES', message: `${name} must be ${allowed.join(' or ')}; ${allowed[0]} is used` }); }
+        return allowed[0]!;
+    };
+    const count = choice('count', mode.count, ['full', 'prorate']), calendar = choice('calendar', mode.calendar, ['none', 'business']);
+    const business = calendar === 'business';
+    if (!business && resourceInputs.some(r => given(r.daysOff) || given(r.weekdays))) issues.push({ code: 'DDN-LOAD-RANGE', message: 'days_off and weekdays are ignored: set calendar to business' });
     // Resources and their assignments, checked one by one.
     const seen = new Set<string>();
     const staged = resourceInputs.map(resource => {
@@ -103,7 +134,13 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
             if (amount === undefined) { bad(given(input.amount) ? 'the amount must be a number, 0 or more' : 'the amount is missing (x_load.amount, units per bucket)', !given(input.amount)); ok = false; }
             assignments.push({ key: input.key, title: input.title, status: ok ? 'ok' : 'invalid', ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}), ...(amount !== undefined ? { amount } : {}) });
         }
-        return { resource, capacity, assignments };
+        let off: [number, number][] = [], days = [1, 2, 3, 4, 5];
+        if (business) {
+            if (given(resource.daysOff)) { const runs = daysOffRuns(resource.daysOff); if (runs) off = runs; else issues.push({ code: 'DDN-LOAD-DATES', message: `${resource.title}: days_off must list dates YYYY-MM-DD or ranges YYYY-MM-DD/YYYY-MM-DD (end after start)`, key: resource.key }); }
+            const w = resource.weekdays;
+            if (given(w)) { if (Array.isArray(w) && w.every(d => Number.isInteger(d) && d >= 1 && d <= 7) && new Set(w).size === w.length) days = w as number[]; else issues.push({ code: 'DDN-LOAD-DATES', message: `${resource.title}: weekdays must be distinct whole numbers 1 (Monday) to 7 (Sunday)`, key: resource.key }); }
+        }
+        return { resource, capacity, assignments, off, days };
     });
     for (const l of looseInputs) issues.push({ code: 'DDN-LOAD-DATES', message: `${l.title}: an assignment must be under a resource`, key: l.key, incomplete: true });
     // The range: the stated days, else the earliest from and the latest to.
@@ -126,8 +163,11 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
         }
     } else { rangeStart = rangeEnd = undefined; }
     const indexOf = (day: number) => buckets.findIndex(b => b.start <= day && day <= b.end);
-    const resources: LoadResource[] = staged.map(({ resource, capacity, assignments }) => {
+    const resources: LoadResource[] = staged.map(({ resource, capacity, assignments, off, days }) => {
         const placed: LoadAssignment[] = [], laneEnds: number[] = [], loads: number[] = buckets.map(() => 0);
+        // A day of the resource's week (weekday 1 Monday to 7 Sunday); a working day is one of those that is not a day off.
+        const inWeek = (d: number) => days.includes((((d + 3) % 7) + 7) % 7 + 1), working = (d: number) => inWeek(d) && !off.some(([a, b]) => a <= d && d < b);
+        const ref = buckets.map(b => business ? tally(b.start, b.end, inWeek) : 0), open = buckets.map(b => business ? tally(b.start, b.end, working) : 0);
         for (const a of assignments) {
             if (a.status !== 'ok' || rangeStart === undefined || rangeEnd === undefined) { placed.push(a); continue; }
             const from = Math.max(a.from!, rangeStart), to = Math.min(a.to!, rangeEnd);
@@ -137,16 +177,24 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
             }
             if (from !== a.from || to !== a.to) issues.push({ code: 'DDN-LOAD-RANGE', message: `${a.title}: it is clipped to the stated range`, key: a.key });
             const first = indexOf(from), last = indexOf(to);
+            // What counts: every day, or only the working days on a calendar. n is the days of the whole dated span, k the days of the kept span in a bucket.
+            const test = business ? working : undefined, n = tally(a.from!, a.to!, test);
+            if (!n) issues.push({ code: 'DDN-LOAD-RANGE', message: `${a.title}: no working day, so it counts nowhere`, key: a.key });
+            else for (let i = first; i <= last; i++) {
+                const k = tally(Math.max(from, buckets[i]!.start), Math.min(to, buckets[i]!.end), test);
+                if (k) loads[i]! += count === 'full' ? a.amount! : share(a.amount! * k, n);
+            }
             let lane = laneEnds.findIndex(end => end < first);
             if (lane < 0) { lane = laneEnds.length; laneEnds.push(last); } else laneEnds[lane] = last;
-            for (let i = first; i <= last; i++) loads[i]! += a.amount!;
             placed.push({ ...a, first, last, lane });
         }
         const unit = typeof resource.unit === 'string' && resource.unit.trim() ? resource.unit : undefined;
+        // The capacity of each bucket: whole, or on a calendar scaled by the working days over the days of the resource's week in that bucket (0 when it has none).
+        const capacities = capacity === undefined ? [] : buckets.map((_, i) => business ? (ref[i] ? share(capacity * open[i]!, ref[i]!) : 0) : capacity);
         buckets.forEach((b, i) => {
-            if (capacity !== undefined && loads[i]! > capacity) issues.push({ code: 'DDN-LOAD-OVER', message: `${resource.title} is booked ${formatUnits(loads[i]!)} against a capacity of ${formatUnits(capacity)}${unit ? ' ' + unit : ''} in the ${bucket} bucket starting ${formatDay(b.start)}`, key: resource.key });
+            if (capacity !== undefined && loads[i]! > capacities[i]!) issues.push({ code: 'DDN-LOAD-OVER', message: `${resource.title} is booked ${formatUnits(loads[i]!)} against a capacity of ${formatUnits(capacities[i]!)}${unit ? ' ' + unit : ''} in the ${bucket} bucket starting ${formatDay(b.start)}`, key: resource.key });
         });
-        return { key: resource.key, title: resource.title, ...(capacity !== undefined ? { capacity } : {}), ...(unit ? { unit } : {}), assignments: placed, loads, lanes: laneEnds.length };
+        return { key: resource.key, title: resource.title, ...(capacity !== undefined ? { capacity } : {}), ...(unit ? { unit } : {}), assignments: placed, loads, capacities, off: open.map(o => business && !o), lanes: laneEnds.length };
     });
-    return { issues, bucket, buckets, resources, loose: looseInputs, ...(rangeStart !== undefined ? { rangeStart } : {}), ...(rangeEnd !== undefined ? { rangeEnd } : {}) };
+    return { issues, bucket, count, calendar, buckets, resources, loose: looseInputs, ...(rangeStart !== undefined ? { rangeStart } : {}), ...(rangeEnd !== undefined ? { rangeEnd } : {}) };
 }

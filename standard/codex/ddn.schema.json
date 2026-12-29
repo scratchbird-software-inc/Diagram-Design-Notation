@@ -12496,6 +12496,9 @@
         },
         "month": {
           "$ref": "#/$defs/text"
+        },
+        "count": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -45704,6 +45707,11 @@
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07079",
                   "x-ddn-storage": "authored"
+                },
+                "count": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07080",
+                  "x-ddn-storage": "authored"
                 }
               },
               "required": [],
@@ -58652,6 +58660,11 @@
                 "month": {
                   "$ref": "#/$defs/text",
                   "x-ddn-property": "P07079",
+                  "x-ddn-storage": "authored"
+                },
+                "count": {
+                  "$ref": "#/$defs/text",
+                  "x-ddn-property": "P07080",
                   "x-ddn-storage": "authored"
                 }
               },
@@ -234501,6 +234514,12 @@
         },
         "range_end": {
           "$ref": "#/$defs/text"
+        },
+        "count": {
+          "$ref": "#/$defs/text"
+        },
+        "calendar": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [],
@@ -234516,6 +234535,27 @@
         "unit": {
           "type": "string",
           "minLength": 1
+        },
+        "days_off": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          }
         }
       },
       "required": [],
@@ -234531,6 +234571,27 @@
         "unit": {
           "type": "string",
           "minLength": 1
+        },
+        "days_off": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          }
         }
       },
       "additionalProperties": false
