@@ -10562,11 +10562,11 @@ function resourceLoad(entries, all, frame, viewProperties, view) {
             owned.add(key);
             return { key, title: titleOf(card.definition.record), from: a.from, to: a.to, amount: a.amount };
         });
-        return { key: refKey(resource.definition.ref), title: titleOf(resource.definition.record), capacity: x.capacity, unit: x.unit, assignments };
+        return { key: refKey(resource.definition.ref), title: titleOf(resource.definition.record), capacity: x.capacity, unit: x.unit, daysOff: x.days_off, weekdays: x.weekdays, assignments };
     });
     const looseIn = nodes.filter(n => n.definition.record.role === 'object' && !owned.has(refKey(n.definition.ref)));
-    const load = computeLoad(inputs, looseIn.map(n => ({ key: refKey(n.definition.ref), title: titleOf(n.definition.record) })), options.bucket, options.range_start, options.range_end);
-    const LABEL_W = 200, PLOT_GAP = 8, BAR_PAD = 2, STRIP = 24, ink = '#1e293b', rule = '#cbd5e1', muted = { opacity: .7 }, warn = '#b91c1c';
+    const load = computeLoad(inputs, looseIn.map(n => ({ key: refKey(n.definition.ref), title: titleOf(n.definition.record) })), options.bucket, options.range_start, options.range_end, options);
+    const business = load.calendar === 'business', LABEL_W = 200, PLOT_GAP = 8, BAR_PAD = 2, STRIP = business ? 34 : 24, ink = '#1e293b', rule = '#cbd5e1', muted = { opacity: .7 }, warn = '#b91c1c';
     const BW = load.bucket === 'month' ? 60 : 44, n = load.buckets.length;
     const left = frame.x + 20, top = frame.y + 64, PX = left + LABEL_W + PLOT_GAP, plotRight = PX + n * BW;
     const wrap = (text, limit, size) => {
@@ -10637,7 +10637,11 @@ function resourceLoad(entries, all, frame, viewProperties, view) {
         const stripY = r.y + 4 + r.lanesH + 2;
         let over = 0;
         r.resource.loads.forEach((value, i) => {
-            const x = PX + i * BW, cx = x + BW / 2, text = formatUnits(value), isOver = r.resource.capacity !== undefined && value > r.resource.capacity;
+            const x = PX + i * BW, cx = x + BW / 2, text = formatUnits(value), cap = r.resource.capacities[i], isOver = cap !== undefined && value > cap;
+            if (r.resource.off[i])
+                prims.push({ ...box({ x: x + 1, y: stripY, width: BW - 2, height: STRIP }, '#64748b', 'none', 0), paint: { fill: '#64748b', 'fill-opacity': .14 } });
+            if (cap !== undefined && business && cap !== r.resource.capacity)
+                prims.push(label('/' + formatUnits(cap), cx, stripY + 29, 9, ink, { ...muted, 'text-anchor': 'middle' }));
             if (isOver) {
                 over++;
                 const pill = rounded({ x: x + 3, y: stripY + 2, width: BW - 6, height: 20 }, warn, warn, 10, 1.5);
@@ -10664,8 +10668,8 @@ function resourceLoad(entries, all, frame, viewProperties, view) {
     // The key, then what is not drawn.
     let below = rowsBottom;
     if (owner && n && rows.length) {
-        const pill = rounded({ x: left, y: rowsBottom + 12, width: 36, height: 20 }, warn, warn, 10, 1.5);
-        out.push(mark(owner, view, 'load-key', { x: left, y: rowsBottom + 12, width: 120, height: 20 }, [{ ...pill, paint: { ...pill.paint, 'fill-opacity': .15 } }, label('over capacity', left + 44, rowsBottom + 26, 11, ink)], 'Key: a red outline means the load is over capacity'));
+        const pill = rounded({ x: left, y: rowsBottom + 12, width: 36, height: 20 }, warn, warn, 10, 1.5), offKey = business && rows.some(r => r.resource.off.some(Boolean));
+        out.push(mark(owner, view, 'load-key', { x: left, y: rowsBottom + 12, width: offKey ? 270 : 120, height: 20 }, [{ ...pill, paint: { ...pill.paint, 'fill-opacity': .15 } }, label('over capacity', left + 44, rowsBottom + 26, 11, ink), ...(offKey ? [{ ...box({ x: left + 140, y: rowsBottom + 12, width: 36, height: 20 }, '#64748b', 'none', 0), paint: { fill: '#64748b', 'fill-opacity': .14 } }, label('no working day', left + 184, rowsBottom + 26, 11, ink)] : [])], 'Key: a red outline means the load is over capacity'));
         below = rowsBottom + 32;
     }
     const listed = [];

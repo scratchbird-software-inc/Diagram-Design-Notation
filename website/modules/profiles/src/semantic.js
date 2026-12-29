@@ -679,11 +679,11 @@ export function completeProfileDiagnostics(view, records, review = false) {
                 const a = object(meta(n, 'x_load'));
                 return [{ key: k, title: text(n.record.title) || text(n.record.name), from: a.from, to: a.to, amount: a.amount }];
             });
-            return { key: key(r), title: text(r.record.title) || text(r.record.name), capacity: x.capacity, unit: x.unit, assignments };
+            return { key: key(r), title: text(r.record.title) || text(r.record.name), capacity: x.capacity, unit: x.unit, daysOff: x.days_off, weekdays: x.weekdays, assignments };
         });
         const loose = nodes.filter(n => role(n) === 'object' && !owned.has(key(n))).map(n => ({ key: key(n), title: text(n.record.title) || text(n.record.name) }));
         const options = (name) => getPath(view.record, 'projection.options.' + name);
-        for (const f of computeLoad(resources, loose, options('bucket'), options('range_start'), options('range_end')).issues)
+        for (const f of computeLoad(resources, loose, options('bucket'), options('range_start'), options('range_end'), { count: options('count'), calendar: options('calendar') }).issues)
             issue(f.code, f.message, (f.key ? byKey.get(f.key)?.ref : undefined) ?? view.ref, f.code === 'DDN-LOAD-DATES' && !(f.incomplete && !review) ? 'error' : 'warning');
     }
     if (profileId === 'spag.diagram@1') {
