@@ -16061,6 +16061,61 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "calendar.events@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/calendar.events@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/calendar.events@1",
+      "schema_definition": "profile_calendar.events@1",
+      "catalogue": [
+        "C141"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view options are month (text year-month, for example 2026-03; the month of the earliest entry when it is not written), week_start (one of the seven days in lower case, monday by default), language (an interface language: it names the month; the weekday names are English for every language) and today (a date year-month-day: the day number of that day is ringed; no clock is ever read). An entry is an element with the role object and x_calevent: id (text kept as data and never drawn), title (the element's own title when it is not written), start (a date year-month-day), end (optional, the first day AFTER the entry, so an entry that is absent an end lasts that one day), kind (text), status (text: planned, active, done and cancelled have a mark, any other word is drawn with a neutral mark) and link (text, the key of the element the entry comes from, written in the list of entries and never resolved). Elements with the role note stand to the right.",
+        "The derived values are only these, all whole-day arithmetic on the dates written: the grid of weeks of the month (the first column is the week_start day); the part of each entry inside each week row, a bar split at the end of the row with a chevron where it continues; the lane of each part (first fit, parts sorted by first column, longer first, then the order written); four lines to a day cell, and when a row needs more lanes the last line of a cell is +k more, k being the number of parts hidden in that cell; the colour of a kind taken in order of first appearance from the palette of rendering-chart-common.md; the count of the entries that are in other months. Nothing is scheduled, levelled, suggested or executed, and no clock is read.",
+        "DDN-CALENDAR-MONTH (error): a month option that is not year-month with a month from 01 to 12 (the month of the earliest entry is used). DDN-CALENDAR-DATE: an entry with no start is a warning while drafting and an error in a review; a start or an end that is not a real date year-month-day is an error (the entry is not drawn). DDN-CALENDAR-ORDER (error): an end that is not after the start (the end is the first day after the entry; the entry is not drawn). DDN-CALENDAR-NAME (warning): an entry with no title (it is drawn as Entry n). DDN-CALENDAR-OPTION (error): a week_start that is not one of the seven days in lower case, a language that is not an interface language or a today that is not a date (the default is used). DDN-CALENDAR-DUPLICATE (warning): two entries with the same id. DDN-CALENDAR-LIMIT (error): more than 120 entries (the others are not drawn). DDN-CALENDAR-EMPTY (warning): no entry written. There is no diagnostic about the kind or the status of an entry, about the link, or about how full a day is."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Calendar of events (initial pack): one month as a grid of weeks, each entry an object with a title, a start day, an optional end (the first day after it), a kind, a status and a link kept as data. A one-day entry is a chip in its day cell, a longer entry is a bar split at the end of each week row; the colour is the kind (in order of first appearance), the status is a mark (done a check, cancelled a struck title and a muted colour, active a filled dot, planned a hollow dot), four lines to a day cell and the rest counted as +k more, a legend, a note of the entries in other months and the full list of every entry. The month, the first day of the week, the language of the month name and the day to ring (today) are options. Nothing is scheduled, levelled, suggested or executed, and no clock is read.",
+      "exclusions": [
+        "a complete calendar or groupware system",
+        "automatic schedule optimisation, levelling or suggestions",
+        "recurring events, time zones and times of day",
+        "reading or writing calendar file formats",
+        "resolving the link of an entry to the element it names"
+      ],
+      "editor_requirements": [
+        "Write the month and, when needed, the first day of the week, the language and today in the view; create one object for each entry with its title, its start (and its end, the first day after it, for a range), its kind, its status and the key of the element it comes from."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "calevents"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/calevents-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "emissions.inventory@1",
       "method": "MT01",
       "workarea": "WA01",
