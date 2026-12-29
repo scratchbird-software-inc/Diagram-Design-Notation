@@ -179,3 +179,17 @@ test('the scale and the declared today belong to the gantt chart; a bad today is
     assert.equal(scale.report.outcome, 'invalid');
     for (const options of [{scale: 'week'}, {today: '2026-01-14'}, {week_start: 'sunday'}]) assert.equal((await both({rows: PLAN, options})).report.outcome, 'invalid', JSON.stringify(options) + ' on timeline.basic@1');
 });
+
+test('a group may be written with no dates; a task may not (14.14): the verifier and the drawing agree', async () => {
+    const undated = [{id: 'g', label: 'Group'}, {...GANTT[1]}, {...GANTT[2]}];
+    const ok = await gantt(undated);
+    assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
+    assert.deepEqual(ok.drawn.diagnostics, []);
+    const nested = await gantt([{id: 'top', label: 'Top'}, {id: 'g', label: 'Group', parent: 'top'}, {...GANTT[1]}, {...GANTT[2]}]);
+    assert.equal(nested.report.outcome, 'valid', JSON.stringify(nested.report.diagnostics));
+    assert.deepEqual(nested.drawn.diagnostics, []);
+    const task = await gantt([{id: 'g', label: 'Group'}, {id: 'a', label: 'No start', end: '2026-01-16', parent: 'g'}, {...GANTT[2]}]);
+    assert.ok(codes(task.report.diagnostics, 'error').includes('DDN-TIMELINE-DATE'), JSON.stringify(task.report.diagnostics));
+    const off = await gantt(undated, {hierarchy: {parent: 'parent', summary: false}});
+    assert.ok(codes(off.report.diagnostics, 'error').includes('DDN-TIMELINE-DATE'), 'with summary off a record with children is a task and needs dates');
+});

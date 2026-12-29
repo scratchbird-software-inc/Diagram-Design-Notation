@@ -1,0 +1,126 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Releases"
+        metadata
+            x_record
+                id "l1"
+                label "Releases"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "1.0"
+        metadata
+            x_record
+                id "r1"
+                label "1.0"
+                start "2026-10-05"
+                parent "l1"
+                progress 0
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "1.1"
+        metadata
+            x_record
+                id "r2"
+                label "1.1"
+                start "2026-11-02"
+                parent "l1"
+                progress 0
+
+element "conf::t4" as "record"
+    with
+        id "conf::t4"
+        title "Windows"
+        metadata
+            x_record
+                id "l2"
+                label "Windows"
+
+element "conf::t5" as "record"
+    with
+        id "conf::t5"
+        title "Code freeze"
+        metadata
+            x_record
+                id "w1"
+                label "Code freeze"
+                start "2026-10-19"
+                end "2026-10-24"
+                parent "l2"
+                progress 0
+
+element "conf::t6" as "record"
+    with
+        id "conf::t6"
+        title "Holiday week"
+        metadata
+            x_record
+                id "w2"
+                label "Holiday week"
+                start "2026-12-21"
+                end "2026-12-28"
+                parent "l2"
+                progress 0
+
+view "view" as "timeline.gantt@1"
+    with
+        id "view"
+        title "A group written with no dates takes the dates of its tasks; a lane of milestones"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+                    item
+                        id "conf::t4"
+                    item
+                        id "conf::t5"
+                    item
+                        id "conf::t6"
+                progress "progress"
+                grid
+                    header
+                        background "#f3f4f6"
+                        font
+                            size 11
+                            weight 700
+                            color "#374151"
+                        valign "middle"
+                    columns
+                        item
+                            field "label"
+                            title "RELEASE"
+                            kind "hierarchy"
+                            max_width 260
+                        item
+                            field "progress"
+                            title "Progress"
+                            kind "progress_ring"
+                    hierarchy
+                        parent "parent"
+        background
+            color "#ffffff"

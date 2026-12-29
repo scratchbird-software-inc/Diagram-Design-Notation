@@ -1,0 +1,112 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Programme"
+        metadata
+            x_record
+                id "a"
+                label "Programme"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "Phase 1"
+        metadata
+            x_record
+                id "b"
+                label "Phase 1"
+                parent "a"
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Design"
+        metadata
+            x_record
+                id "t1"
+                label "Design"
+                start "2026-10-05"
+                end "2026-10-16"
+                parent "b"
+                progress 100
+
+element "conf::t4" as "record"
+    with
+        id "conf::t4"
+        title "Build"
+        metadata
+            x_record
+                id "t2"
+                label "Build"
+                start "2026-10-12"
+                end "2026-11-06"
+                parent "b"
+                progress 40
+
+element "conf::t5" as "record"
+    with
+        id "conf::t5"
+        title "Pilot"
+        metadata
+            x_record
+                id "t3"
+                label "Pilot"
+                start "2026-11-09"
+                end "2026-11-20"
+                parent "a"
+                progress 0
+
+view "view" as "timeline.gantt@1"
+    with
+        id "view"
+        title "Groups inside a group, none of them dated"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+                    item
+                        id "conf::t4"
+                    item
+                        id "conf::t5"
+                progress "progress"
+                grid
+                    header
+                        background "#f3f4f6"
+                        font
+                            size 11
+                            weight 700
+                            color "#374151"
+                        valign "middle"
+                    columns
+                        item
+                            field "label"
+                            title "RELEASE"
+                            kind "hierarchy"
+                            max_width 260
+                        item
+                            field "progress"
+                            title "Progress"
+                            kind "progress_ring"
+                    hierarchy
+                        parent "parent"
+        background
+            color "#ffffff"

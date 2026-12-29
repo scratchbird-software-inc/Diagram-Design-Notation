@@ -12,7 +12,7 @@
     "x": 0,
     "y": 0,
     "width": 960,
-    "height": 474
+    "height": 500
    },
    "transform": [
     1,
@@ -29,7 +29,7 @@
       "x": 0,
       "y": 0,
       "width": 960,
-      "height": 474
+      "height": 500
      },
      "paint": {
       "fill": "#ffffff",
@@ -71,7 +71,7 @@
     },
     {
      "kind": "path",
-     "d": "M20,444H940",
+     "d": "M20,470H940",
      "paint": {
       "fill": "none",
       "stroke": "#1f2933",
@@ -85,7 +85,7 @@
       {
        "text": "timeline.gantt@1",
        "x": 20,
-       "y": 462,
+       "y": 488,
        "fontKey": "sans",
        "style": {
         "font-size": 10,
@@ -1276,6 +1276,88 @@
        "text": "Gregorian calendar · UTC · Intervals are end-exclusive; diamonds are milestones.",
        "x": 32,
        "y": 394,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "view",
+   "layer": "content",
+   "bounds": {
+    "x": 32,
+    "y": 408,
+    "width": 880,
+    "height": 26
+   },
+   "transform": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "primitives": [
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 32,
+      "y": 410,
+      "width": 10,
+      "height": 10
+     },
+     "paint": {
+      "fill": "#337DB7",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 2,
+      "ry": 2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "north",
+       "x": 48,
+       "y": 419,
+       "fontKey": "sans",
+       "style": {
+        "font-size": 11,
+        "fill": "#1f2933"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "bounds": {
+      "x": 91.511,
+      "y": 410,
+      "width": 10,
+      "height": 10
+     },
+     "paint": {
+      "fill": "#34976E",
+      "stroke": "none",
+      "stroke-width": 1,
+      "rx": 2,
+      "ry": 2
+     }
+    },
+    {
+     "kind": "text",
+     "runs": [
+      {
+       "text": "south",
+       "x": 107.511,
+       "y": 419,
        "fontKey": "sans",
        "style": {
         "font-size": 11,

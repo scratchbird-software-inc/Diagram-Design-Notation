@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 2641,
+ "count": 2646,
  "cases": [
   {
    "name": "001-card-short",
@@ -4851,7 +4851,7 @@
    "rules": [
     "rendering-grid §14"
    ],
-   "items": 13
+   "items": 14
   },
   {
    "name": "606-gantt-weighted",
@@ -21140,6 +21140,46 @@
     "rendering-calendar-events"
    ],
    "items": 3
+  },
+  {
+   "name": "2642-gantt-undated-group",
+   "title": "A group written with no dates takes the dates of its tasks; a lane of milestones",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2643-gantt-undated-nested",
+   "title": "Groups inside a group, none of them dated",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2644-gantt-error-undated-task",
+   "title": "A task with no start is still an error: only a group may leave its dates out",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 2
+  },
+  {
+   "name": "2645-gantt-legend",
+   "title": "Bars coloured by a field have a legend of the colours under the chart",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2646-gantt-legend-wrap",
+   "title": "A legend that is wider than the chart wraps to a second line",
+   "rules": [
+    "rendering-grid §14"
+   ],
+   "items": 14
   }
  ]
 }

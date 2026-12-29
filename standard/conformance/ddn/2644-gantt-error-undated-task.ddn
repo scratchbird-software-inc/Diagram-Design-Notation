@@ -1,0 +1,78 @@
+version ddn-next-1
+
+element "conf::t1" as "record"
+    with
+        id "conf::t1"
+        title "Group"
+        metadata
+            x_record
+                id "g"
+                label "Group"
+
+element "conf::t2" as "record"
+    with
+        id "conf::t2"
+        title "No start"
+        metadata
+            x_record
+                id "x"
+                label "No start"
+                end "2026-01-09"
+                parent "g"
+
+element "conf::t3" as "record"
+    with
+        id "conf::t3"
+        title "Dated"
+        metadata
+            x_record
+                id "y"
+                label "Dated"
+                start "2026-01-05"
+                end "2026-01-09"
+                parent "g"
+
+view "view" as "timeline.gantt@1"
+    with
+        id "view"
+        title "A task with no start is still an error: only a group may leave its dates out"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+        projection
+            options
+                records
+                    item
+                        id "conf::t1"
+                    item
+                        id "conf::t2"
+                    item
+                        id "conf::t3"
+                progress "progress"
+                grid
+                    header
+                        background "#f3f4f6"
+                        font
+                            size 11
+                            weight 700
+                            color "#374151"
+                        valign "middle"
+                    columns
+                        item
+                            field "label"
+                            title "RELEASE"
+                            kind "hierarchy"
+                            max_width 260
+                        item
+                            field "progress"
+                            title "Progress"
+                            kind "progress_ring"
+                    hierarchy
+                        parent "parent"
+        background
+            color "#ffffff"

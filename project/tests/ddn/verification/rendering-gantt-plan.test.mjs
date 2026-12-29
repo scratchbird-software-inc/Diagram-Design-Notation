@@ -75,3 +75,22 @@ test('the axis of a gantt chart keeps 8 clear at each end, so a milestone on the
     assert.ok(Math.min(...first) >= left + 1 - 1e-9 && Math.max(...last) <= left + width - 1 + 1e-9, 'both diamonds are whole inside the plot');
     assert.ok(Math.abs((Math.min(...last) + 7) - xs('2026-10-30')) < 0.01, 'Launch is centred on the last day');
 });
+test('an undated group takes the dates of its leaves, and the legend names the colours of a field (14.14, 14.15)', () => {
+    const s = load('gantt-undated-group'), rows = rowItems(s);
+    assert.equal(rows.length, 6);
+    // The summary bar of a group runs from the first start to the last end of its leaves: the centres of the two milestone diamonds (a milestone has no length).
+    const bar = item => item.primitives.find(p => p.kind === 'rect' && p.paint.fill !== 'none').bounds, centre = item => { const xs = item.primitives.find(p => p.kind === 'path' && p.paint.fill !== 'none' && p.d.includes('Z')).d.match(/[\d.]+,[\d.]+/g).map(q => Number(q.split(',')[0])); return (Math.min(...xs) + Math.max(...xs)) / 2; };
+    assert.ok(Math.abs(bar(rows[0]).x - centre(rows[1])) < 0.01 && Math.abs(bar(rows[0]).x + bar(rows[0]).width - centre(rows[2])) < 0.01, 'Releases takes the dates of its two milestones');
+    const task = i => i.primitives.find(p => p.kind === 'rect' && p.paint.fill !== 'none').bounds;
+    assert.ok(Math.abs(bar(rows[3]).x - task(rows[4]).x) < 0.01 && Math.abs(bar(rows[3]).x + bar(rows[3]).width - (task(rows[5]).x + task(rows[5]).width)) < 0.01, 'Windows takes the dates of its two tasks');
+    const free = load('gantt-legend'), legend = content(free).find(i => i.primitives.some(p => p.kind === 'text' && p.runs.some(run => run.text === 'feature')));
+    assert.ok(legend, 'a legend item names the value feature');
+    const names = legend.primitives.filter(p => p.kind === 'text').flatMap(p => p.runs.map(run => run.text));
+    assert.deepEqual(names, ['feature', 'fix', 'docs'], 'values in the order they first appear in the rows');
+    const swatches = legend.primitives.filter(p => p.kind === 'rect').map(p => p.paint.fill);
+    assert.equal(new Set(swatches).size, 3);
+    assert.equal(content(load('gantt-release')).some(i => i.primitives.some(p => p.kind === 'text' && p.runs.some(run => run.text === '(no value)'))), false, 'no legend when the colour is the group');
+    const wrapped = content(load('gantt-legend-wrap')).find(i => i.primitives.some(p => p.kind === 'text' && p.runs.some(run => /kind number 1$/.test(run.text))));
+    const ys = new Set(wrapped.primitives.filter(p => p.kind === 'rect').map(p => p.bounds.y));
+    assert.ok(ys.size >= 2, 'six long names wrap to more than one line');
+});
