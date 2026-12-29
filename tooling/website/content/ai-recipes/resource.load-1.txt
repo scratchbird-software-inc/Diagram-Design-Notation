@@ -23,6 +23,7 @@ view Team workload as resource.load@1
 NOTES:
 - A resource is a `container` with x_load capacity (number per bucket, required) and unit (optional text). An assignment is an element indented under it, with x_load from, to (YYYY-MM-DD, both days included) and amount.
 - Options: `projection.options.bucket` day, week (starts Monday, the default) or month; optional `range_start` and `range_end`.
-- A bucket's load is the sum of the amounts of every assignment touching it, in full. Over capacity gives a warning.
+- A bucket's load is the sum of the amounts of every assignment touching it, in full (option `count: prorate` spreads an amount over its dated span instead). Over capacity gives a warning.
+- Optional calendars: `calendar: business`, and on a resource `days_off` (dates or `A/B` ranges, B not included) and `weekdays` (1 to 7).
 - Never write an assignment at the top level, a to before the from, or a missing capacity: those are errors.
-- Left out on purpose: levelling, staffing advice, skills, holidays, pro-rating, costs.
+- Left out on purpose: levelling, staffing advice, skills, public holidays, costs.
