@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 2646,
+ "count": 2658,
  "cases": [
   {
    "name": "001-card-short",
@@ -21180,6 +21180,102 @@
     "rendering-grid §14"
    ],
    "items": 14
+  },
+  {
+   "name": "2647-load-prorate",
+   "title": "Prorate: an assignment of 20 over six days counts 4/6 in the first week and 2/6 in the second",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2648-load-prorate-off",
+   "title": "Without count the same assignment counts fully in both weeks, so every earlier picture is unchanged",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2649-load-prorate-clipped",
+   "title": "Prorate and a range: the share is of the whole dated span, so the days cut off by the range count in no bucket",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2650-load-calendar",
+   "title": "A calendar: a day off cuts the capacity of its week (32 for one day, 16 for two) and a load of 40 there is over it",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2651-load-calendar-note",
+   "title": "Without calendar business the days off and weekdays are ignored (a note, not an error) and the picture is the plain one",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2652-load-calendar-prorate",
+   "title": "A calendar and prorate: only working days count, so the assignment of 20 gives 10 in each week",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2653-load-calendar-day",
+   "title": "Day buckets on a calendar: a weekend and a day off have no capacity, are tinted and carry no load",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2654-load-calendar-month",
+   "title": "Month buckets on a calendar: one day off in a month of 22 working days is 21/22 of the capacity",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2655-load-calendar-no-working-day",
+   "title": "An assignment with no working day counts nowhere and the warning says so; the bar is still drawn",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 6
+  },
+  {
+   "name": "2656-load-error-count",
+   "title": "A count that is not full or prorate is an error and full is used",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2657-load-error-days-off",
+   "title": "A days_off entry that is not a date or a range is an error and that list is ignored",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2658-load-calendar-dark",
+   "title": "The calendar picture under the night theme: the tint of a bucket with no working day follows the page",
+   "rules": [
+    "rendering-resource-load"
+   ],
+   "items": 9
   }
  ]
 }

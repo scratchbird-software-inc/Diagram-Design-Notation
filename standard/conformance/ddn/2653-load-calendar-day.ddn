@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Dana Cruz"
+        metadata
+            x_load
+                capacity 8
+                unit "hours"
+                days_off
+                    item "2026-03-04"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Audit"
+        metadata
+            x_load
+                from "2026-03-02"
+                to "2026-03-08"
+                amount 8
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "Day buckets on a calendar: a weekend and a day off have no capacity, are tinted and carry no load"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a1"
+        projection
+            options
+                calendar "business"
+                bucket "day"
+        background
+            color "#ffffff"

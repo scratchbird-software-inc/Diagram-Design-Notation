@@ -1,0 +1,42 @@
+version ddn-next-1
+
+element "conf::r" as "container"
+    with
+        id "conf::r"
+        title "Dana Cruz"
+        metadata
+            x_load
+                capacity 160
+                unit "hours"
+                days_off
+                    item "2026-03-04"
+        members
+            item
+                id "conf::a1"
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Audit"
+        metadata
+            x_load
+                from "2026-02-02"
+                to "2026-03-31"
+                amount 160
+
+view "view" as "resource.load@1"
+    with
+        id "view"
+        title "Month buckets on a calendar: one day off in a month of 22 working days is 21/22 of the capacity"
+        selection
+            include
+                item
+                    id "conf::r"
+                item
+                    id "conf::a1"
+        projection
+            options
+                calendar "business"
+                bucket "month"
+        background
+            color "#ffffff"
