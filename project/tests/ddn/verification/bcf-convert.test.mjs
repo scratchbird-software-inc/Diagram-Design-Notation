@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
 const mod = rel => import(pathToFileURL(path.join(build, 'ddn/packages', rel)));
 const {fromBcf, toBcf, derivedGuid, readZip, writeZip} = await mod('convert/src/index.js');
-const {readDdn} = await mod('convert/src/bcf/ddn-read.js');
+const {readDdn} = await mod('convert/src/ddn-read.js');
 const {decodeSources} = await mod('language/src/index.js');
 const {verifyText} = await mod('runtime/src/index.js');
 const enc = t => new TextEncoder().encode(t), dec = b => new TextDecoder().decode(b);
