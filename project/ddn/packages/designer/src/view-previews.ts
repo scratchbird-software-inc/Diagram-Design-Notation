@@ -135,6 +135,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'role.resp@1': ['roleresp'],
     'calendar.events@1': ['calevents'],
     'emissions.inventory@1': ['emissions'],
+    'doc.tutorial@1': ['tutorial'],
     'cohort.retention@1': ['cohort'],
     'scenario.calc@1': ['scnc'],
     'process.conformance@1': ['pconformance'],
@@ -492,6 +493,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         case 'roleresp': { [0,1,2].forEach(c=>{rect(4+c*26,4,22,10,colours[1]!,1);[0,1].forEach(r=>rect(4+c*26,18+r*12,22,10,colours[2]!,1));});rect(4,46,76,3,muted,1); break; }
         case 'calevents': { rect(4,4,100,10,colours[2]!,1); [0,1,2,3,4].forEach(c=>{ rect(4+c*21,18,19,16,colours[2]!,1); rect(4+c*21,36,19,16,colours[2]!,1); }); rect(6,22,40,5,colours[1]!,1); rect(48,40,36,5,colours[3]!,1); break; }
         case 'emissions': { rect(4,4,100,14,colours[1]!,2);rect(4,22,100,10,colours[2]!,1);rect(4,34,100,10,colours[2]!,1);rect(4,46,100,10,colours[2]!,1);line(36,22,36,56,muted,1);line(70,22,70,56,muted,1);rect(74,48,30,8,colours[3]!,1); break; }
+        case 'tutorial': { [0,1,2].forEach(r=>{ ellipse(14,16+r*28,8,8,colours[1]!); rect(30,8+r*28,120,16,colours[2]!,3); if(r<2)line(14,24+r*28,14,36+r*28,muted,1); }); break; }
         case 'cohort': {
             [0,1,2,3,4].forEach(r=>[0,1,2,3,4].forEach(c=>{if(c<5-r)rect(4+c*15,4+r*11,13,9,colours[(c+r)%2===0?1:2]!,1);}));rect(4,60,73,3,muted,1);
             break;

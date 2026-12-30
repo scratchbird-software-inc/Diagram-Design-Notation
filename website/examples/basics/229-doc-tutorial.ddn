@@ -1,0 +1,53 @@
+version ddn-next-1
+
+view Tutorial as doc.tutorial@1
+    with
+        id "tutorial"
+        title "Your first board: five steps"
+    element T1 as container : Your first board
+        with
+            metadata.x_tutorial.kind tutorial
+            metadata.x_tutorial.audience "People who have never used a board before."
+            metadata.x_tutorial.note "Examples are shown, never run: follow each step on your own board."
+        element S1 as object : Open a blank board
+            with
+                metadata.x_tutorial.kind step
+                metadata.x_tutorial.order 1
+                metadata.x_tutorial.action "Create a new board and name it Welcome."
+                metadata.x_tutorial.state "The board is empty."
+                metadata.x_tutorial.diagram "board-empty"
+                metadata.x_tutorial.outcome "You see a blank board with three empty columns: To do, Doing and Done."
+                metadata.x_tutorial.note "Takes about a minute."
+        element S2 as object : Add your first card
+            with
+                metadata.x_tutorial.kind step
+                metadata.x_tutorial.order 2
+                metadata.x_tutorial.action "Click the plus in the To do column and type a short title for a task."
+                metadata.x_tutorial.state "After step 2 the board has one card."
+                metadata.x_tutorial.diagram "board-one-card.ddn"
+                metadata.x_tutorial.outcome "The new card sits at the top of the To do column."
+        element S3 as object : Add two more cards
+            with
+                metadata.x_tutorial.kind step
+                metadata.x_tutorial.order 3
+                metadata.x_tutorial.action "Repeat the last step twice with a different title each time."
+                metadata.x_tutorial.state "After step 3 the board has three cards."
+                metadata.x_tutorial.diagram "board-three-cards"
+                metadata.x_tutorial.outcome "All three cards are listed in the To do column, newest first."
+        element S4 as object : Move a card to Doing
+            with
+                metadata.x_tutorial.kind step
+                metadata.x_tutorial.order 4
+                metadata.x_tutorial.action "Drag one card from the To do column and drop it on the Doing column."
+                metadata.x_tutorial.state "After step 4 two cards wait and one is in progress."
+                metadata.x_tutorial.diagram "board-in-progress"
+                metadata.x_tutorial.outcome "The card is now in the Doing column and To do shows two cards."
+                metadata.x_tutorial.note "Drop the card inside the column, not on the border."
+        element S5 as object : Finish a card
+            with
+                metadata.x_tutorial.kind step
+                metadata.x_tutorial.order 5
+                metadata.x_tutorial.action "Drag the card in the Doing column to the Done column."
+                metadata.x_tutorial.state "After step 5 one card is done."
+                metadata.x_tutorial.diagram "board-done"
+                metadata.x_tutorial.outcome "The card is in the Done column and the other columns are unchanged."
