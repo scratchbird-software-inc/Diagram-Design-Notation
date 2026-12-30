@@ -85,6 +85,7 @@ import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES, type
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS, type A3Section, type A3Kind } from '../../profiles/src/a3.js';
 import { bimRequirements } from './bim-requirements.js';
 import { wardleyMap } from './wardley-map.js';
+import { topicmap } from './topicmap.js';
 import { scorMap } from './scor-map.js';
 import { circularReturns } from './circular-returns.js';
 import type { ProjectedRecord } from './project-core.js';
@@ -9859,6 +9860,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(bimRequirements(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'wardley.map@1')
         return { entries: resolvedText(wardleyMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.topicmap@1')
+        return { entries: resolvedText(topicmap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scor.map@1')
         return { entries: resolvedText(scorMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'force.field@1')

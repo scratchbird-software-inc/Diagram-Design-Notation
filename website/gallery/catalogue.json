@@ -473,6 +473,18 @@
       "formal": "Value stream map"
     },
     {
+      "id": "doc.topicmap@1",
+      "title": "Kettle handbook: topics written once and used in several maps",
+      "entry": "examples/basics/233-doc-topicmap.ddn",
+      "view": "handbook",
+      "svg": "gallery/profiles/doc-topicmap-1.svg",
+      "description": "doc.topicmap@1: reusable topics and the maps that include them in an authored order, composed into one numbered outline with reuse lines, cross-reference chips, reuse counts and cycle checking.",
+      "audience": "every",
+      "name": "Topic map",
+      "summary": "Shows reusable topics and the maps that include them as one numbered outline, with cross-references.",
+      "third": "sketch"
+    },
+    {
       "id": "scor.map@1",
       "title": "Online bakery: the supply chain on one page",
       "entry": "examples/basics/213-scor-map.ddn",
@@ -10029,6 +10041,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-222-process-discovery.ddn.svg"
+    },
+    {
+      "id": "examples-basics-233-doc-topicmap.ddn",
+      "entry": "examples/basics/233-doc-topicmap.ddn",
+      "title": "Kettle handbook: topics written once and used in several maps",
+      "views": [
+        {
+          "id": "handbook",
+          "title": "Kettle handbook: topics written once and used in several maps",
+          "profile": "doc.topicmap@1",
+          "elements": 12,
+          "relations": 14
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-233-doc-topicmap.ddn.svg"
     },
     {
       "id": "examples-basics-213-scor-map.ddn",
