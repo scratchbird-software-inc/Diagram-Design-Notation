@@ -71,17 +71,30 @@ function inPage({once}) {
     if (clipped.size >= 8) break;
     const s = getComputedStyle(el);
     if ((s.overflowX === 'hidden' || s.overflowX === 'clip') && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0 && visible(el) && (el.textContent || '').trim()
-        && s.textOverflow !== 'ellipsis' && !el.closest('[aria-hidden="true"]') && !/^(svg|img|canvas)$/i.test(el.tagName)) clipped.add(describe(el));
+        && s.textOverflow !== 'ellipsis' && s.clipPath === 'none' && !el.closest('[aria-hidden="true"], .sr-only') && !/^(svg|img|canvas)$/i.test(el.tagName)) clipped.add(describe(el));
   }
   for (const c of clipped) out.push(['text-clipped', c]);
   const wrapped = new Set();
   for (const el of document.querySelectorAll('a, button, summary, [role=button], [role=tab]')) {
     if (wrapped.size >= 8) break;
-    const text = (el.textContent || '').trim();
-    if (!text || /\s/.test(text) || !visible(el)) continue;
-    const range = document.createRange(); range.selectNodeContents(el);
-    const tops = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top / 4)));
-    if (tops.size > 1) wrapped.add(describe(el));
+    if (!visible(el)) continue;
+    // One text node at a time: a control that shows a name and an identifier in two blocks is two words on two lines, not a split word.
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = (node.textContent || '').trim();
+      if (!text || /\s/.test(text) || text.length < 4 || text.length > 80) continue;
+      // A line may end at a hyphen, a dot or a slash (those are places to break). It must not end between two letters or digits.
+      const raw = node.textContent, at = raw.indexOf(text), range = document.createRange();
+      let split = false;
+      for (let i = 1; i < text.length && !split; i++) {
+        if (!/[A-Za-z0-9\u00C0-\uFFFF]/.test(text[i - 1]) || !/[A-Za-z0-9\u00C0-\uFFFF]/.test(text[i])) continue;
+        range.setStart(node, at + i - 1); range.setEnd(node, at + i);
+        const a = range.getClientRects()[0]; range.setStart(node, at + i); range.setEnd(node, at + i + 1);
+        const b = range.getClientRects()[0];
+        if (a && b && b.top > a.top + 4) split = true;
+      }
+      if (split) { wrapped.add(describe(el)); break; }
+    }
   }
   for (const w of wrapped) out.push(['word-split-in-control', w]);
   const broken = new Set();
@@ -104,7 +117,7 @@ function inPage({once}) {
     const noalt = [...document.images].filter(i => !i.hasAttribute('alt')).slice(0, 6);
     for (const i of noalt) out.push(['image-without-alt', (i.getAttribute('src') || '').slice(0, 70)]);
     for (const el of document.querySelectorAll('svg[role=img]:not([aria-label]):not([aria-labelledby])')) out.push(['svg-image-without-label', describe(el)]);
-    const nodim = [...document.images].filter(i => !(i.hasAttribute('width') && i.hasAttribute('height'))).slice(0, 6);
+    const nodim = [...document.images].filter(i => !(i.hasAttribute('width') && i.hasAttribute('height')) && !i.hasAttribute('data-brand') && !i.closest('.pg-tile-art, .category-art, .role-symbol, .view-frame, .pg-detail-art')).slice(0, 6);  // logos are sized by the stylesheet; these pictures sit in boxes whose size the stylesheet fixes
     for (const i of nodim) out.push(['image-without-width-height', (i.getAttribute('src') || '').slice(0, 70)]);
     const links = [...new Set([...document.querySelectorAll('a[href]')].map(a => a.href))].filter(h => h.startsWith(location.origin));
     out.push(['__links', links]);

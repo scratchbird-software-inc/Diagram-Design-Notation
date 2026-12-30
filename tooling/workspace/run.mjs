@@ -106,6 +106,7 @@ switch(command) {
    run(node,['tooling/website/build-sources.mjs']);
    run(node,['tooling/website/build-runtime.mjs']);
    run(node,['tooling/website/render-gallery.mjs'],{PLAYWRIGHT_BROWSERS_PATH:join(env.DDN_BUILD_WORKAREA,'browsers')});
+   run('python3',['tooling/website/add-image-sizes.py']);
    break;
  case 'test:ddn:website':
    run(node,['--test','--test-concurrency=2',...files(join(root,'project/tests/ddn/website'),p=>p.endsWith('.test.mjs')||p.endsWith('.browser.mjs'))],{PLAYWRIGHT_BROWSERS_PATH:join(env.DDN_BUILD_WORKAREA,'browsers')});
