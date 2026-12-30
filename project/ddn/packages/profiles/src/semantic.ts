@@ -32,6 +32,7 @@ import { computeDiscovery } from './pdiscovery.js';
 import { computeRoleResp } from './role-resp.js';
 import { computeCalendar } from './calevents.js';
 import { computeEmissions } from './emissions.js';
+import { computeTutorial } from './tutorial.js';
 import { computeCohort } from './cohort.js';
 import { computeAttribution } from './attribution.js';
 import { computePconformance } from './pconformance.js';
@@ -607,6 +608,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
             mine.map(l => { const x = object(meta(l.item, 'x_emissions')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind }; }),
             { organisation: getPath(view.record, 'projection.options.organisation'), period_start: getPath(view.record, 'projection.options.period_start'), period_end: getPath(view.record, 'projection.options.period_end'), approach: getPath(view.record, 'projection.options.approach') });
         const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'doc.tutorial@1') {
+        // The kinds, the titles, the audience line, the order numbers (missing, not read, written twice, a gap), the action and outcome texts, the diagram references, the text limits, the repeated titles, the nesting and the empty tutorial are the checks of tutorial.ts: a wrong value is an error; a missing one (a title, an audience, an action, an outcome, an order number) is a warning while drafting and an error in a review; a gap between order numbers, repeated titles and an empty tutorial are warnings. Nothing here runs, grades, tracks or certifies anything.
+        const objects = nodes.filter(n => role(n) === 'object'), tutorials = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeTutorial(tutorials.map(c => { const x = object(meta(c, 'x_tutorial')); return { key: key(c), title: text(c.record.title), kind: x.kind, audience: x.audience, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_tutorial')); return { key: key(n), title: text(n.record.title), kind: x.kind, order: x.order, action: x.action, state: x.state, diagram: x.diagram, outcome: x.outcome, note: x.note, members: membersOf(n) }; }));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'cohort.retention@1') {

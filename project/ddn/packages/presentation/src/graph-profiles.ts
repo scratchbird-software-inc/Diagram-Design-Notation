@@ -54,6 +54,7 @@ import { processDiscovery } from './process-discovery.js';
 import { roleResp } from './role-resp.js';
 import { calendarEvents } from './calendar-events.js';
 import { emissionsInventory } from './emissions-inventory.js';
+import { docTutorial } from './tutorial.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
 import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
@@ -9789,6 +9790,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(calendarEvents(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'emissions.inventory@1')
         return { entries: resolvedText(emissionsInventory(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.tutorial@1')
+        return { entries: resolvedText(docTutorial(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'cohort.retention@1')
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scenario.calc@1')
