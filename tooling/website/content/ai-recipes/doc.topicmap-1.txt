@@ -1,0 +1,43 @@
+TITLE: Topic map
+USE FOR: Which topics a document is made of, which maps include them in which order, where a topic is reused and what refers to what?
+EXAMPLE:
+version ddn-next-1
+
+view Guide as doc.topicmap@1
+    with
+        title "Short guide"
+    element M1 as container : Guide
+        with
+            metadata.x_topicmap.id "guide"
+    element M2 as container : Setup
+        with
+            metadata.x_topicmap.id "setup"
+    element T1 as object : Safety
+        with
+            metadata.x_topicmap.id "safety"
+            metadata.x_topicmap.body "Read this first."
+    element T2 as object : Install
+        with
+            metadata.x_topicmap.id "install"
+            metadata.x_topicmap.body "Run the installer."
+    connect M1 to M2 as assoc
+        with
+            metadata.x_topicmap.kind include
+            metadata.x_topicmap.order 1
+    connect M1 to T1 as assoc
+        with
+            metadata.x_topicmap.kind include
+            metadata.x_topicmap.order 2
+    connect M2 to T2 as assoc
+        with
+            metadata.x_topicmap.kind include
+            metadata.x_topicmap.order 1
+    connect T2 to T1 as assoc
+        with
+            metadata.x_topicmap.kind xref
+            metadata.x_topicmap.link "Before you start, read"
+NOTES:
+- Map = `container`, topic = `object`; both need an `id` word (one word, unique). A topic needs a `body`. Nothing is written inside anything else.
+- Connect with `assoc` and `kind`: `include` (map to topic or map, whole-number `order` 1 to 9999) or `xref` (topic to a different topic, `link` text).
+- Option `root`: the id word of the map to draw; default the first map that no other map includes. A map that includes itself through others is an error (cycle).
+- Left out: DITA, publishing or export, filters, opening a link. Shown as an outline numbered 1, 1.1; a topic reached again is a reuse line.
