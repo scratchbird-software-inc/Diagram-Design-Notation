@@ -1,0 +1,41 @@
+DDN RECIPE decision.history@1: Decision history
+USE FOR: Why was a choice made, what else was considered, who approved it and what replaced it?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Records as decision.history@1
+    with
+        title "How the member list was decided"
+    element Sheet as container : Keep the list in a spreadsheet
+        with
+            metadata.x_decision.kind decision
+            metadata.x_decision.date "2025-03-10"
+            metadata.x_decision.status superseded
+            metadata.x_decision.question "Where is the member list kept?"
+    element Base as container : Move the list to a database
+        with
+            metadata.x_decision.kind decision
+            metadata.x_decision.date "2026-01-14"
+            metadata.x_decision.status accepted
+            metadata.x_decision.question "Should the list move?"
+        element BaseA as object : Database
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "No overwriting."
+                metadata.x_decision.chosen yes
+        element BaseP as object : Ana
+            with
+                metadata.x_decision.kind approval
+                metadata.x_decision.role "Chair"
+                metadata.x_decision.date "2026-01-15"
+    connect Base to Sheet as assoc
+        with
+            metadata.x_decision.kind supersedes
+
+NOTES:
+- Decision = `container` (kind decision; `date` and `question` text; `status` one of proposed, accepted, rejected, superseded; optional `rationale`). Inside it `object` elements by `kind`: alternative (`reason`; `chosen yes` on at most one), approval (title = name, `role`, `date`), evidence, change. Supersession = `connect` of `assoc` FROM the newer decision TO the older.
+- Warnings: accepted with no chosen alternative or no approval; superseded with no newer decision. Errors: accepted but superseded; a cycle.
+- Dates are text, never compared. Nothing is signed or run: a file you can edit is a record, not legal proof.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

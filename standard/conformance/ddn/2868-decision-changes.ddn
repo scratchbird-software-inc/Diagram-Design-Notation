@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "accepted"
+                question "Should the list move?"
+        members
+            item
+                id "conf::ak0"
+            item
+                id "conf::ak1"
+            item
+                id "conf::ak2"
+            item
+                id "conf::ak3"
+            item
+                id "conf::ak4"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "Database"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "No overwriting."
+                chosen "yes"
+
+element "conf::ak1" as "object"
+    with
+        id "conf::ak1"
+        title "Ana"
+        metadata
+            x_decision
+                kind "approval"
+                role "Chair"
+                date "2026-01-15"
+
+element "conf::ak2" as "object"
+    with
+        id "conf::ak2"
+        title "Imported the members"
+        metadata
+            x_decision
+                kind "change"
+
+element "conf::ak3" as "object"
+    with
+        id "conf::ak3"
+        title "Closed the spreadsheet for editing and wrote a note on the sheet that says where the list now lives and who to ask"
+        metadata
+            x_decision
+                kind "change"
+
+element "conf::ak4" as "object"
+    with
+        id "conf::ak4"
+        title "Trained two volunteers"
+        metadata
+            x_decision
+                kind "change"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Changes made are a numbered list in the order written; a long one wraps at spaces under its number"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::ak1"
+                item
+                    id "conf::ak2"
+                item
+                    id "conf::ak3"
+                item
+                    id "conf::ak4"
+        projection
+            options
+        background
+            color "#ffffff"

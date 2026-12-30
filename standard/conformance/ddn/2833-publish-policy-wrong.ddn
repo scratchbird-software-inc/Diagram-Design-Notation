@@ -1,0 +1,76 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                variants "web"
+                policy "skip"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Print"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers; installers"
+                variants "print"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; installers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Torque table"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_publish
+                kind "ref"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A policy that is not fail or omit is an error and is drawn not read with the word as written; its unresolved references are warnings"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,156 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Other guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m1"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Here"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Shown."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Elsewhere"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Not shown in this outline."
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Also elsewhere"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-c"
+                body "Not shown either."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::x1" as "assoc"
+    with
+        id "conf::x1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "Next:"
+
+relation "conf::x2" as "assoc"
+    with
+        id "conf::x2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "Up:"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A topic that is not in the outline is listed with its body and its cross-references, so that every text is drawn"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+        projection
+            options
+                root "m-m0"
+        background
+            color "#ffffff"

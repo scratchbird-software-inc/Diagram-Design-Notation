@@ -1,0 +1,167 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Ordered"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Order 1."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "No order"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Nothing written."
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Zero"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-c"
+                body "Order 0."
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Fraction"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-d"
+                body "Order 1.5."
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Word"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-e"
+                body "Order five."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_topicmap
+                kind "include"
+                order 0
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1.5
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::e"
+        metadata
+            x_topicmap
+                kind "include"
+                order "five"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "An include with no order is a warning while drafting and an error in a review, and an order that is not a whole number from 1 to 9999 (0, 1.5, five) is an error: the order table says not written or not read: and the include comes after the others"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+        projection
+            options
+        background
+            color "#ffffff"

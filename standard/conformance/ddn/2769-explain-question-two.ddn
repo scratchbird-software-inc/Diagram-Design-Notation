@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::q1" as "object"
+    with
+        id "conf::q1"
+        title "The first question"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::q2" as "object"
+    with
+        id "conf::q2"
+        title "The second question"
+        metadata
+            x_explain
+                kind "question"
+                text "Left out."
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A concept"
+        metadata
+            x_explain
+                kind "concept"
+                text "Some text."
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "A second question is an error: only the first is read and the second is listed"
+        selection
+            include
+                item
+                    id "conf::q1"
+                item
+                    id "conf::q2"
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+            item
+                id "conf::t1s2"
+            item
+                id "conf::t1s3"
+            item
+                id "conf::t1s4"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Step 1"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do thing 1."
+                outcome "Thing 1 is done."
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "Step 2"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Do thing 2."
+                outcome "Thing 2 is done."
+
+element "conf::t1s2" as "object"
+    with
+        id "conf::t1s2"
+        title "Step 5"
+        metadata
+            x_tutorial
+                kind "step"
+                order 5
+                action "Do thing 5."
+                outcome "Thing 5 is done."
+
+element "conf::t1s3" as "object"
+    with
+        id "conf::t1s3"
+        title "Step 6"
+        metadata
+            x_tutorial
+                kind "step"
+                order 6
+                action "Do thing 6."
+                outcome "Thing 6 is done."
+
+element "conf::t1s4" as "object"
+    with
+        id "conf::t1s4"
+        title "Step 9"
+        metadata
+            x_tutorial
+                kind "step"
+                order 9
+                action "Do thing 9."
+                outcome "Thing 9 is done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A gap between two written numbers is a warning, once for each gap: 1, 2, 5, 6, 9 read gap after 2 and gap after 6 (a first number above 1 is not a gap)"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+                item
+                    id "conf::t1s2"
+                item
+                    id "conf::t1s3"
+                item
+                    id "conf::t1s4"
+        background
+            color "#ffffff"

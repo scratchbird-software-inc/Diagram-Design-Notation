@@ -1,0 +1,200 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Book"
+        metadata
+            x_topicmap
+                kind "map"
+                id "book"
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Part one"
+        metadata
+            x_topicmap
+                kind "map"
+                id "one"
+
+element "conf::m2" as "container"
+    with
+        id "conf::m2"
+        title "Part two"
+        metadata
+            x_topicmap
+                kind "map"
+                id "two"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Alpha"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "alpha"
+                body "The first topic."
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Beta"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "beta"
+                body "The second topic."
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Gamma"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "gamma"
+                body "The third topic."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i6" as "assoc"
+    with
+        id "conf::i6"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::x1" as "assoc"
+    with
+        id "conf::x1"
+        endpoints
+            item
+                definition
+                    id "conf::t2"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "see also"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "The worked example: a book of two parts, three topics, Alpha in both parts (shown at 1.1, a reuse line at 2.1, also in 1 map), a cross-reference from Beta to Gamma with its place 2.2; the caption 3 topics, 3 maps, 6 includes, 1 cross-reference"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

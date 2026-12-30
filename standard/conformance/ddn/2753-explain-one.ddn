@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "What is a cache?"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A stored copy"
+        metadata
+            x_explain
+                kind "concept"
+                text "A copy that is served again."
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "One concept and a question and nothing else: no chip column, no evidence map; the checks say that no claim has evidence linked is 0 of nothing"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

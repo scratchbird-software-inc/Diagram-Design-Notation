@@ -100,7 +100,14 @@
       "x_bcf": "meta_x_bcf_item",
       "x_ids": "meta_x_ids_object",
       "x_emissions": "meta_x_emissions_item",
-      "x_calevent": "meta_x_calevent_entry"
+      "x_calevent": "meta_x_calevent_entry",
+      "x_tutorial": "meta_x_tutorial_step",
+      "x_howto": "meta_x_howto_object",
+      "x_refdoc": "meta_x_refdoc_entry",
+      "x_explain": "meta_x_explain_element",
+      "x_topicmap": "meta_x_topicmap_topic",
+      "x_publish": "meta_x_publish_topic",
+      "x_decision": "meta_x_decision_item"
     },
     "data_properties": "data_properties_kind_object",
     "catalogue": [
@@ -492,7 +499,14 @@
       "bim.issues@1",
       "bim.requirements@1",
       "emissions.inventory@1",
-      "calendar.events@1"
+      "calendar.events@1",
+      "doc.tutorial@1",
+      "doc.howto@1",
+      "doc.reference@1",
+      "doc.explain@1",
+      "doc.topicmap@1",
+      "doc.publish@1",
+      "decision.history@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -36569,7 +36583,13 @@
       "x_role": "meta_x_role_role",
       "x_capability": "meta_x_capability_capability",
       "x_bcf": "meta_x_bcf_topic",
-      "x_ids": "meta_x_ids_spec"
+      "x_ids": "meta_x_ids_spec",
+      "x_tutorial": "meta_x_tutorial_tutorial",
+      "x_howto": "meta_x_howto_alternative",
+      "x_refdoc": "meta_x_refdoc_section",
+      "x_topicmap": "meta_x_topicmap_map",
+      "x_publish": "meta_x_publish_profile",
+      "x_decision": "meta_x_decision_decision"
     },
     "data_properties": "data_properties_kind_container",
     "catalogue": [
@@ -36909,7 +36929,13 @@
       "role.resp@1",
       "capability.plan@1",
       "bim.issues@1",
-      "bim.requirements@1"
+      "bim.requirements@1",
+      "doc.tutorial@1",
+      "doc.howto@1",
+      "doc.reference@1",
+      "doc.topicmap@1",
+      "doc.publish@1",
+      "decision.history@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -48317,7 +48343,14 @@
       "bim.issues@1",
       "bim.requirements@1",
       "emissions.inventory@1",
-      "calendar.events@1"
+      "calendar.events@1",
+      "doc.tutorial@1",
+      "doc.howto@1",
+      "doc.reference@1",
+      "doc.explain@1",
+      "doc.topicmap@1",
+      "doc.publish@1",
+      "decision.history@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },
@@ -123674,7 +123707,11 @@
       "x_stakeholder": "meta_x_stakeholder_relation",
       "x_wardley": "meta_x_wardley_link",
       "x_pconformance": "meta_x_pconformance_link",
-      "x_emissions": "meta_x_emissions_use"
+      "x_emissions": "meta_x_emissions_use",
+      "x_explain": "meta_x_explain_link",
+      "x_topicmap": "meta_x_topicmap_link",
+      "x_publish": "meta_x_publish_ref",
+      "x_decision": "meta_x_decision_supersession"
     },
     "data_properties": "data_properties_relation_assoc",
     "catalogue": [
@@ -123952,7 +123989,11 @@
       "stakeholder.map@1",
       "wardley.map@1",
       "process.conformance@1",
-      "emissions.inventory@1"
+      "emissions.inventory@1",
+      "doc.explain@1",
+      "doc.topicmap@1",
+      "doc.publish@1",
+      "decision.history@1"
     ],
     "absence": "Unspecified semantic metadata/data properties remain absent; rendering inherits registered core/owner defaults."
   },

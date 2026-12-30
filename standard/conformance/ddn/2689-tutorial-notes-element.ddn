@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Open a blank board"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Create a new board and name it Welcome."
+                outcome "The board is empty."
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Written for the spring release"
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the tutorial"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::n9"
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Move the whole of the member list, the renewal records and the event sign-up sheets to one small database run by the club"
+        metadata
+            x_decision
+                kind "decision"
+                date "the fourteenth of January in the year two thousand and twenty-six"
+                status "accepted"
+                question "Should the member list, the renewal records and the event sign-up sheets all leave the shared spreadsheets and live in one place?"
+                rationale "Renewals were entered twice and two people had overwritten each other in the sheet more than once during the busy weeks before the season."
+        members
+            item
+                id "conf::ak0"
+            item
+                id "conf::ak1"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "One small database that the treasurer looks after and the chair can read"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Extraordinarilylongreasonwithoutanyspaceinit that forces the card to grow wide enough for the word."
+                chosen "yes"
+
+element "conf::ak1" as "object"
+    with
+        id "conf::ak1"
+        title "Ana"
+        metadata
+            x_decision
+                kind "approval"
+                role "Chair"
+                date "2026-01-15"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens every card: a title, a question, a reason, a rationale, an approver; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::ak1"
+        projection
+            options
+        background
+            color "#ffffff"

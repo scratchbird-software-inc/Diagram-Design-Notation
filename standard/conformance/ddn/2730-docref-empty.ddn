@@ -1,0 +1,24 @@
+version ddn-next-1
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Zoom"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "The size of the page."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "No section is a warning: only the caption 0 sections, 0 entries, order authored stands, with the line that says how the numbers were computed and the entry that stands outside every section (the only element, which a picture needs to belong to)"
+        selection
+            include
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

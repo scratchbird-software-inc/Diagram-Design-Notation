@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Mounting"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_publish
+                kind "ref"
+                note "First text"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_publish
+                kind "ref"
+                note "Second text"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "The same reference twice is a warning: it is counted once and the second is written under the tables with its link text"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,245 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Manual"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Install"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m1"
+
+element "conf::m2" as "container"
+    with
+        id "conf::m2"
+        title "Operate"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m2"
+
+element "conf::m3" as "container"
+    with
+        id "conf::m3"
+        title "Repair"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m3"
+
+element "conf::s" as "object"
+    with
+        id "conf::s"
+        title "Safety"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-s"
+                body "Switch the power off first."
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Tools"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "A screwdriver and a spanner."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Fault codes"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "The display shows a code."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m3"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i6" as "assoc"
+    with
+        id "conf::i6"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i7" as "assoc"
+    with
+        id "conf::i7"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::s"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i8" as "assoc"
+    with
+        id "conf::i8"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i9" as "assoc"
+    with
+        id "conf::i9"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A topic used in three maps: shown in full at 1.1 with also in 2 maps, then reuse lines at 2.1 and 3.1; Tools in two maps (also in 1 map); the reuse table gives 3, 2 and 1 maps and names them"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::s"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::i7"
+                item
+                    id "conf::i8"
+                item
+                    id "conf::i9"
+        projection
+            options
+        background
+            color "#ffffff"

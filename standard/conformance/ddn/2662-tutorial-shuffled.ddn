@@ -1,0 +1,67 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+            item
+                id "conf::t1s2"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Third step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 3
+                action "Do the third thing."
+                outcome "The third thing is done."
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "First step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do the first thing."
+                outcome "The first thing is done."
+
+element "conf::t1s2" as "object"
+    with
+        id "conf::t1s2"
+        title "Second step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Do the second thing."
+                outcome "The second thing is done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "Steps written in the order 3, 1, 2 are drawn in the order of their numbers (1, 2, 3); steps with the same number stay in the order written"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+                item
+                    id "conf::t1s2"
+        background
+            color "#ffffff"

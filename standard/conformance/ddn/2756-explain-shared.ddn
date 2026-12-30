@@ -1,0 +1,115 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "Why one test report?"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "It shows speed"
+        metadata
+            x_explain
+                kind "rationale"
+                text "The report has the timings."
+
+element "conf::r2" as "object"
+    with
+        id "conf::r2"
+        title "It shows cost"
+        metadata
+            x_explain
+                kind "rationale"
+                text "The report has the bill."
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Skip the report"
+        metadata
+            x_explain
+                kind "alternative"
+                text "Trust the supplier."
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The March test report"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E1"
+                source "Test lab"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::r1"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::r2"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::a1"
+        metadata
+            x_explain
+                kind "supports"
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "One evidence item linked to three claims is drawn as a chip beside each of them and is one column of the map with 3 claims; a link with no kind written is accepted"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::r2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Open day"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "press; guests"
+                variants "web"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Programme"
+        metadata
+            x_publish
+                kind "topic"
+                for "staff; guests; press"
+                variant "web"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "The cell names the audience words that matched, in the order the topic wrote them: the topic writes staff, guests and press, the profile lists press and guests and Staff is not one of them, so guests and press are named"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::n9" as "note"
+    with
+        id "conf::n9"
+        title "Written for the new starters"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "A note element of the drawing stands to the right of the how-to"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::n9"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n9" named "appearance:n9"
+        with
+            id "appearance:n9"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Settings"
+        metadata
+            x_refdoc
+                kind "chapter"
+        members
+            item
+                id "conf::s1e0"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "theme"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour scheme."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "A section with another kind (chapter) is an error and is still drawn as a section"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,35 @@
+DDN RECIPE doc.tutorial@1: Tutorial
+USE FOR: Which steps does a learner follow, in what order, what should each step show, and which diagram goes with it?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Tutorial as doc.tutorial@1
+    with
+        title "Your first board"
+    element T1 as container : Your first board
+        with
+            metadata.x_tutorial.kind tutorial
+            metadata.x_tutorial.audience "People who have never used a board before."
+        element S1 as object : Open a blank board
+            with
+                metadata.x_tutorial.kind step
+                metadata.x_tutorial.order 1
+                metadata.x_tutorial.action "Create a new board and name it Welcome."
+                metadata.x_tutorial.state "The board is empty."
+                metadata.x_tutorial.diagram "board-empty"
+                metadata.x_tutorial.outcome "You see three empty columns."
+        element S2 as object : Add a card
+            with
+                metadata.x_tutorial.kind step
+                metadata.x_tutorial.order 2
+                metadata.x_tutorial.action "Click the plus in the To do column and type a title."
+                metadata.x_tutorial.outcome "The card sits at the top of To do."
+
+NOTES:
+- The tutorial is a `container`; each learning step is an `object` written inside it. No view options.
+- A step has an `order` (a whole number from 1 to 999), an `action`, an `outcome`, and optionally a `state` (the example state, text), a `diagram` (a view id or file name, one line of at most 120 characters) and a `note`. Each text has at most 600 characters.
+- The cards are drawn in order. A number written twice is an error, a gap between numbers a warning; a missing order, action or outcome is a warning while drafting and an error in a review.
+- A diagram is only drawn as a chip: it is never opened or checked. Examples are shown, never run. Left out: an LMS, grading, certification, progress tracking.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

@@ -1,0 +1,49 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+        members
+            item
+                id "conf::t2"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Mounting"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "An element written inside a topic is an error"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

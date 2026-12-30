@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Appendix"
+        metadata
+            x_publish
+                kind "chapter"
+                for "customers"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_publish
+                kind "ref"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A topic with another kind (chapter) is an error: it is not counted and is written under the tables, and a reference to it is not counted"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

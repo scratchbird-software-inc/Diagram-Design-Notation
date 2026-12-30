@@ -1,0 +1,132 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Setup"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "First."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "SETUP"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Second, same title."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+relation "conf::x1" as "assoc"
+    with
+        id "conf::x1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "See"
+
+relation "conf::x2" as "assoc"
+    with
+        id "conf::x2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "see"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "Repeats are warnings and all are drawn: two topics with one title (ignoring capitals), the same topic included twice in one map (the first include is used, the second is written under Not counted) and the same cross-reference twice"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+        projection
+            options
+        background
+            color "#ffffff"

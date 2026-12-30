@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "What is there to say?"
+        metadata
+            x_explain
+                kind "question"
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "Only a question and no section is a warning: the header, the checks and the notes stand and no block, no chip and no map is drawn"
+        selection
+            include
+                item
+                    id "conf::q"
+        projection
+            options
+        background
+            color "#ffffff"

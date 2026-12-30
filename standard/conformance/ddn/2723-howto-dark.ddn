@@ -1,0 +1,196 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Get back a file that was deleted or changed by mistake, using last night's backup"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "A computer on the office network"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "The folder where the file used to be"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::p3" as "object"
+    with
+        id "conf::p3"
+        title "Permission to use the backup console"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Open the backup console and sign in"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "The list of nights shows last night's date"
+                runbook "backup-console-guide"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Browse to the folder that held the file"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Tick the file and choose Restore to a new place"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+                check "A green banner says the restore has started"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Open the restored copy and look it over"
+        metadata
+            x_howto
+                kind "step"
+                order 4
+                check "The size and the date look right"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Copy it back to the folder and tell the owner"
+        metadata
+            x_howto
+                kind "step"
+                order 5
+                note "Keep the restored copy for a week."
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "Large folder"
+        metadata
+            x_howto
+                kind "alternative"
+                step 2
+                use_when "The folder holds more than 10,000 files"
+        members
+            item
+                id "conf::a1s0"
+            item
+                id "conf::a1s1"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Type part of the file name in the search box"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1s1" as "object"
+    with
+        id "conf::a1s1"
+        title "Narrow the list with the date filter"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+                check "Fewer than 50 files are listed"
+
+element "conf::a2" as "container"
+    with
+        id "conf::a2"
+        title "No permission"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "You are not allowed to use the console"
+                note "Ask the help desk to run the restore for you."
+        members
+            item
+                id "conf::a2s0"
+            item
+                id "conf::a2s1"
+
+element "conf::a2s0" as "object"
+    with
+        id "conf::a2s0"
+        title "Send the help desk the file name and the day it was lost"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                runbook "help-desk-request"
+
+element "conf::a2s1" as "object"
+    with
+        id "conf::a2s1"
+        title "Wait for the reply"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+                check "The reply names the restored copy"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "The how-to under the night theme: the goal banner and the number circles keep their own deep fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a1s1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a2s0"
+                item
+                    id "conf::a2s1"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

@@ -1,0 +1,77 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Settings"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s2"
+            item
+                id "conf::a"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Inner"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "theme"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour scheme."
+        members
+            item
+                id "conf::b"
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "inner entry"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "Inside an entry."
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "stray entry"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "Outside every section."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "An entry that stands outside every section, a section inside a section and an entry inside an entry are errors: the first is not read and is listed; the inner section is drawn as a section of its own after the outer one; the inner entry is not read"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

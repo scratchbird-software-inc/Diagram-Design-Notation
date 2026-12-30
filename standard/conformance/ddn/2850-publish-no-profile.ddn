@@ -1,0 +1,34 @@
+version ddn-next-1
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Safety notes"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "Topics and no profile is a warning: the matrix has no profile column and every optional topic is not reported as unused, because there is no profile to be in"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

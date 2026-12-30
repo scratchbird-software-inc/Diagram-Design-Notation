@@ -1,0 +1,69 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Loop"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-a"
+
+element "conf::t" as "object"
+    with
+        id "conf::t"
+        title "Inside"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t"
+                body "Written once."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::t"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A map that includes itself is a cycle of one: the list says Loop includes Loop and the include is a cycle line"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::t"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+        background
+            color "#ffffff"

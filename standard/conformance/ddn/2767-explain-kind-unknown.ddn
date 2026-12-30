@@ -1,0 +1,44 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "What is unknown?"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A concept"
+        metadata
+            x_explain
+                kind "concept"
+                text "Some text."
+
+element "conf::x" as "object"
+    with
+        id "conf::x"
+        title "A summary"
+        metadata
+            x_explain
+                kind "summary"
+                text "Not a kind."
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "A kind that is not question, concept, rationale, alternative or evidence (summary) is an error: the element is not read and is listed with its kind and its text"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::c"
+                item
+                    id "conf::x"
+        projection
+            options
+        background
+            color "#ffffff"

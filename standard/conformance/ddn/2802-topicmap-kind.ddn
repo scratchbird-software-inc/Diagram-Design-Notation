@@ -1,0 +1,114 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "book"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Real topic"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Counted."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Odd one"
+        metadata
+            x_topicmap
+                kind "chapter"
+                id "t-b"
+                body "Not counted."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::x1" as "assoc"
+    with
+        id "conf::x1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "link"
+                link "x"
+
+relation "conf::x2" as "assoc"
+    with
+        id "conf::x2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                link "no kind written"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "Other kinds are errors: a map with the kind book is still a map; a topic with the kind chapter is not counted; a connector with the kind link or with no kind is not counted: each is written under Not counted"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+        projection
+            options
+        background
+            color "#ffffff"

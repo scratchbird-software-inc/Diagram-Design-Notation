@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "accepted"
+                question "Should the list move?"
+        members
+            item
+                id "conf::ak0"
+            item
+                id "conf::ak1"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "Database"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "No overwriting."
+
+element "conf::ak1" as "object"
+    with
+        id "conf::ak1"
+        title "Keep the sheet"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "No change."
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "An accepted decision with no chosen alternative and no approval is a warning twice: the checks read D1 Use a database: no choice and D1 Use a database: no approval"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::ak1"
+        projection
+            options
+        background
+            color "#ffffff"

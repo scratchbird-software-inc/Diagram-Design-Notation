@@ -1,0 +1,46 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "No kettle"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "You have no kettle"
+        members
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "An alternative with no steps is a warning: it is drawn with the words no steps written"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::a1"
+        projection
+            options
+        background
+            color "#ffffff"

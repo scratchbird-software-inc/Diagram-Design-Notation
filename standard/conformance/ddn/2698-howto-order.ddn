@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Close the shop"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Lock the door"
+        metadata
+            x_howto
+                kind "step"
+                order 5
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Count the till"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Set the alarm"
+        metadata
+            x_howto
+                kind "step"
+                order 9
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "Steps are drawn in ascending order and the number drawn is the order written: written as 5, 2 and 9 they are drawn as 2, 5 and 9 with no renumbering"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+        projection
+            options
+        background
+            color "#ffffff"

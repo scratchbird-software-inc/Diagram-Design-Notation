@@ -1,0 +1,110 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "proposed"
+                question "Should the list move?"
+        members
+            item
+                id "conf::ak0"
+            item
+                id "conf::ak1"
+            item
+                id "conf::ak2"
+            item
+                id "conf::ak3"
+            item
+                id "conf::ak4"
+            item
+                id "conf::ak5"
+            item
+                id "conf::ak6"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "Support requests"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::ak1" as "object"
+    with
+        id "conf::ak1"
+        title "Trial import"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::ak2" as "object"
+    with
+        id "conf::ak2"
+        title "Member survey, March 2025"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::ak3" as "object"
+    with
+        id "conf::ak3"
+        title "Minutes of the January meeting"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::ak4" as "object"
+    with
+        id "conf::ak4"
+        title "Cost quote from the hosting service for one year of storage and support, with the terms that apply after the first renewal"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::ak5" as "object"
+    with
+        id "conf::ak5"
+        title "Test log"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::ak6" as "object"
+    with
+        id "conf::ak6"
+        title "Pilot with twelve members"
+        metadata
+            x_decision
+                kind "evidence"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Evidence chips flow in rows: short ones side by side, a new row when one does not fit, and a long text that wraps inside one chip as wide as the card"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::ak1"
+                item
+                    id "conf::ak2"
+                item
+                    id "conf::ak3"
+                item
+                    id "conf::ak4"
+                item
+                    id "conf::ak5"
+                item
+                    id "conf::ak6"
+        projection
+            options
+        background
+            color "#ffffff"

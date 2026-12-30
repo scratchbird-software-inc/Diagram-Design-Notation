@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Short guide"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Video walkthrough"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+                variant "web"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A profile that lists no variant keeps only the topics that write no variant: a topic with a Variant word has no variant to match and is out (no variant match)"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

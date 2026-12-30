@@ -1,0 +1,1021 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Output 1"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers; installers"
+                variants "web; print"
+                policy "omit"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Output 2"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "installers; press"
+                variants "large print"
+                policy "omit"
+
+element "conf::p3" as "container"
+    with
+        id "conf::p3"
+        title "Output 3"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "press; staff"
+                variants "web; print"
+                policy "fail"
+
+element "conf::p4" as "container"
+    with
+        id "conf::p4"
+        title "Output 4"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "staff; partners"
+                variants "large print"
+                policy "omit"
+
+element "conf::p5" as "container"
+    with
+        id "conf::p5"
+        title "Output 5"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "partners; students"
+                variants "web; print"
+                policy "omit"
+
+element "conf::p6" as "container"
+    with
+        id "conf::p6"
+        title "Output 6"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "students; customers"
+                variants "large print"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Topic 1"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Topic 2"
+        metadata
+            x_publish
+                kind "topic"
+                for "press"
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Topic 3"
+        metadata
+            x_publish
+                kind "topic"
+                for "staff; students"
+
+element "conf::t4" as "object"
+    with
+        id "conf::t4"
+        title "Topic 4"
+        metadata
+            x_publish
+                kind "topic"
+                for "partners"
+                variant "print"
+
+element "conf::t5" as "object"
+    with
+        id "conf::t5"
+        title "Topic 5"
+        metadata
+            x_publish
+                kind "topic"
+
+element "conf::t6" as "object"
+    with
+        id "conf::t6"
+        title "Topic 6"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; press"
+
+element "conf::t7" as "object"
+    with
+        id "conf::t7"
+        title "Topic 7"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+
+element "conf::t8" as "object"
+    with
+        id "conf::t8"
+        title "Topic 8"
+        metadata
+            x_publish
+                kind "topic"
+                for "press"
+                variant "large print"
+
+element "conf::t9" as "object"
+    with
+        id "conf::t9"
+        title "Topic 9"
+        metadata
+            x_publish
+                kind "topic"
+                for "staff; students"
+
+element "conf::t10" as "object"
+    with
+        id "conf::t10"
+        title "Topic 10"
+        metadata
+            x_publish
+                kind "topic"
+
+element "conf::t11" as "object"
+    with
+        id "conf::t11"
+        title "Topic 11"
+        metadata
+            x_publish
+                kind "topic"
+                for "students"
+
+element "conf::t12" as "object"
+    with
+        id "conf::t12"
+        title "Topic 12"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; press"
+                variant "web"
+
+element "conf::t13" as "object"
+    with
+        id "conf::t13"
+        title "Topic 13"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+                note "Note of topic 13"
+
+element "conf::t14" as "object"
+    with
+        id "conf::t14"
+        title "Topic 14"
+        metadata
+            x_publish
+                kind "topic"
+                for "press"
+
+element "conf::t15" as "object"
+    with
+        id "conf::t15"
+        title "Topic 15"
+        metadata
+            x_publish
+                kind "topic"
+
+element "conf::t16" as "object"
+    with
+        id "conf::t16"
+        title "Topic 16"
+        metadata
+            x_publish
+                kind "topic"
+                for "partners"
+                variant "print"
+
+element "conf::t17" as "object"
+    with
+        id "conf::t17"
+        title "Topic 17"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+                for "students"
+
+element "conf::t18" as "object"
+    with
+        id "conf::t18"
+        title "Topic 18"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; press"
+
+element "conf::t19" as "object"
+    with
+        id "conf::t19"
+        title "Topic 19"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+
+element "conf::t20" as "object"
+    with
+        id "conf::t20"
+        title "Topic 20"
+        metadata
+            x_publish
+                kind "topic"
+                variant "large print"
+
+element "conf::t21" as "object"
+    with
+        id "conf::t21"
+        title "Topic 21"
+        metadata
+            x_publish
+                kind "topic"
+                for "staff; students"
+
+element "conf::t22" as "object"
+    with
+        id "conf::t22"
+        title "Topic 22"
+        metadata
+            x_publish
+                kind "topic"
+                for "partners"
+
+element "conf::t23" as "object"
+    with
+        id "conf::t23"
+        title "Topic 23"
+        metadata
+            x_publish
+                kind "topic"
+                for "students"
+
+element "conf::t24" as "object"
+    with
+        id "conf::t24"
+        title "Topic 24"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; press"
+                variant "web"
+
+element "conf::t25" as "object"
+    with
+        id "conf::t25"
+        title "Topic 25"
+        metadata
+            x_publish
+                kind "topic"
+
+element "conf::t26" as "object"
+    with
+        id "conf::t26"
+        title "Topic 26"
+        metadata
+            x_publish
+                kind "topic"
+                for "press"
+                note "Note of topic 26"
+
+element "conf::t27" as "object"
+    with
+        id "conf::t27"
+        title "Topic 27"
+        metadata
+            x_publish
+                kind "topic"
+                for "staff; students"
+
+element "conf::t28" as "object"
+    with
+        id "conf::t28"
+        title "Topic 28"
+        metadata
+            x_publish
+                kind "topic"
+                for "partners"
+                variant "print"
+
+element "conf::t29" as "object"
+    with
+        id "conf::t29"
+        title "Topic 29"
+        metadata
+            x_publish
+                kind "topic"
+                for "students"
+
+element "conf::t30" as "object"
+    with
+        id "conf::t30"
+        title "Topic 30"
+        metadata
+            x_publish
+                kind "topic"
+
+element "conf::t31" as "object"
+    with
+        id "conf::t31"
+        title "Topic 31"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+
+element "conf::t32" as "object"
+    with
+        id "conf::t32"
+        title "Topic 32"
+        metadata
+            x_publish
+                kind "topic"
+                for "press"
+                variant "large print"
+
+element "conf::t33" as "object"
+    with
+        id "conf::t33"
+        title "Topic 33"
+        metadata
+            x_publish
+                kind "topic"
+                for "staff; students"
+
+element "conf::t34" as "object"
+    with
+        id "conf::t34"
+        title "Topic 34"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+                for "partners"
+
+element "conf::t35" as "object"
+    with
+        id "conf::t35"
+        title "Topic 35"
+        metadata
+            x_publish
+                kind "topic"
+
+element "conf::t36" as "object"
+    with
+        id "conf::t36"
+        title "Topic 36"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; press"
+                variant "web"
+
+element "conf::t37" as "object"
+    with
+        id "conf::t37"
+        title "Topic 37"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+
+element "conf::t38" as "object"
+    with
+        id "conf::t38"
+        title "Topic 38"
+        metadata
+            x_publish
+                kind "topic"
+                for "press"
+
+element "conf::t39" as "object"
+    with
+        id "conf::t39"
+        title "Topic 39"
+        metadata
+            x_publish
+                kind "topic"
+                for "staff; students"
+                note "Note of topic 39"
+
+element "conf::t40" as "object"
+    with
+        id "conf::t40"
+        title "Topic 40"
+        metadata
+            x_publish
+                kind "topic"
+                variant "print"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::t2"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::t3"
+            item
+                definition
+                    id "conf::t4"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::t4"
+            item
+                definition
+                    id "conf::t5"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::t5"
+            item
+                definition
+                    id "conf::t6"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::t6"
+            item
+                definition
+                    id "conf::t7"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l7" as "assoc"
+    with
+        id "conf::l7"
+        endpoints
+            item
+                definition
+                    id "conf::t7"
+            item
+                definition
+                    id "conf::t8"
+        metadata
+            x_publish
+                kind "ref"
+                note "See topic 8"
+
+relation "conf::l8" as "assoc"
+    with
+        id "conf::l8"
+        endpoints
+            item
+                definition
+                    id "conf::t8"
+            item
+                definition
+                    id "conf::t9"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l9" as "assoc"
+    with
+        id "conf::l9"
+        endpoints
+            item
+                definition
+                    id "conf::t9"
+            item
+                definition
+                    id "conf::t10"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l10" as "assoc"
+    with
+        id "conf::l10"
+        endpoints
+            item
+                definition
+                    id "conf::t10"
+            item
+                definition
+                    id "conf::t11"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l11" as "assoc"
+    with
+        id "conf::l11"
+        endpoints
+            item
+                definition
+                    id "conf::t11"
+            item
+                definition
+                    id "conf::t12"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l12" as "assoc"
+    with
+        id "conf::l12"
+        endpoints
+            item
+                definition
+                    id "conf::t12"
+            item
+                definition
+                    id "conf::t13"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l13" as "assoc"
+    with
+        id "conf::l13"
+        endpoints
+            item
+                definition
+                    id "conf::t13"
+            item
+                definition
+                    id "conf::t14"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l14" as "assoc"
+    with
+        id "conf::l14"
+        endpoints
+            item
+                definition
+                    id "conf::t14"
+            item
+                definition
+                    id "conf::t15"
+        metadata
+            x_publish
+                kind "ref"
+                note "See topic 15"
+
+relation "conf::l15" as "assoc"
+    with
+        id "conf::l15"
+        endpoints
+            item
+                definition
+                    id "conf::t15"
+            item
+                definition
+                    id "conf::t16"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l16" as "assoc"
+    with
+        id "conf::l16"
+        endpoints
+            item
+                definition
+                    id "conf::t16"
+            item
+                definition
+                    id "conf::t17"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l17" as "assoc"
+    with
+        id "conf::l17"
+        endpoints
+            item
+                definition
+                    id "conf::t17"
+            item
+                definition
+                    id "conf::t18"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l18" as "assoc"
+    with
+        id "conf::l18"
+        endpoints
+            item
+                definition
+                    id "conf::t18"
+            item
+                definition
+                    id "conf::t19"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l19" as "assoc"
+    with
+        id "conf::l19"
+        endpoints
+            item
+                definition
+                    id "conf::t19"
+            item
+                definition
+                    id "conf::t20"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l20" as "assoc"
+    with
+        id "conf::l20"
+        endpoints
+            item
+                definition
+                    id "conf::t20"
+            item
+                definition
+                    id "conf::t21"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l21" as "assoc"
+    with
+        id "conf::l21"
+        endpoints
+            item
+                definition
+                    id "conf::t21"
+            item
+                definition
+                    id "conf::t22"
+        metadata
+            x_publish
+                kind "ref"
+                note "See topic 22"
+
+relation "conf::l22" as "assoc"
+    with
+        id "conf::l22"
+        endpoints
+            item
+                definition
+                    id "conf::t22"
+            item
+                definition
+                    id "conf::t23"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l23" as "assoc"
+    with
+        id "conf::l23"
+        endpoints
+            item
+                definition
+                    id "conf::t23"
+            item
+                definition
+                    id "conf::t24"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l24" as "assoc"
+    with
+        id "conf::l24"
+        endpoints
+            item
+                definition
+                    id "conf::t24"
+            item
+                definition
+                    id "conf::t25"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l25" as "assoc"
+    with
+        id "conf::l25"
+        endpoints
+            item
+                definition
+                    id "conf::t25"
+            item
+                definition
+                    id "conf::t26"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l26" as "assoc"
+    with
+        id "conf::l26"
+        endpoints
+            item
+                definition
+                    id "conf::t26"
+            item
+                definition
+                    id "conf::t27"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l27" as "assoc"
+    with
+        id "conf::l27"
+        endpoints
+            item
+                definition
+                    id "conf::t27"
+            item
+                definition
+                    id "conf::t28"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l28" as "assoc"
+    with
+        id "conf::l28"
+        endpoints
+            item
+                definition
+                    id "conf::t28"
+            item
+                definition
+                    id "conf::t29"
+        metadata
+            x_publish
+                kind "ref"
+                note "See topic 29"
+
+relation "conf::l29" as "assoc"
+    with
+        id "conf::l29"
+        endpoints
+            item
+                definition
+                    id "conf::t29"
+            item
+                definition
+                    id "conf::t30"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l30" as "assoc"
+    with
+        id "conf::l30"
+        endpoints
+            item
+                definition
+                    id "conf::t30"
+            item
+                definition
+                    id "conf::t31"
+        metadata
+            x_publish
+                kind "ref"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "The large case: six output profiles, forty topics and thirty references: every column is as wide as its widest word needs, every cell as high as its text needs and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t8"
+                item
+                    id "conf::t9"
+                item
+                    id "conf::t10"
+                item
+                    id "conf::t11"
+                item
+                    id "conf::t12"
+                item
+                    id "conf::t13"
+                item
+                    id "conf::t14"
+                item
+                    id "conf::t15"
+                item
+                    id "conf::t16"
+                item
+                    id "conf::t17"
+                item
+                    id "conf::t18"
+                item
+                    id "conf::t19"
+                item
+                    id "conf::t20"
+                item
+                    id "conf::t21"
+                item
+                    id "conf::t22"
+                item
+                    id "conf::t23"
+                item
+                    id "conf::t24"
+                item
+                    id "conf::t25"
+                item
+                    id "conf::t26"
+                item
+                    id "conf::t27"
+                item
+                    id "conf::t28"
+                item
+                    id "conf::t29"
+                item
+                    id "conf::t30"
+                item
+                    id "conf::t31"
+                item
+                    id "conf::t32"
+                item
+                    id "conf::t33"
+                item
+                    id "conf::t34"
+                item
+                    id "conf::t35"
+                item
+                    id "conf::t36"
+                item
+                    id "conf::t37"
+                item
+                    id "conf::t38"
+                item
+                    id "conf::t39"
+                item
+                    id "conf::t40"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+                item
+                    id "conf::l7"
+                item
+                    id "conf::l8"
+                item
+                    id "conf::l9"
+                item
+                    id "conf::l10"
+                item
+                    id "conf::l11"
+                item
+                    id "conf::l12"
+                item
+                    id "conf::l13"
+                item
+                    id "conf::l14"
+                item
+                    id "conf::l15"
+                item
+                    id "conf::l16"
+                item
+                    id "conf::l17"
+                item
+                    id "conf::l18"
+                item
+                    id "conf::l19"
+                item
+                    id "conf::l20"
+                item
+                    id "conf::l21"
+                item
+                    id "conf::l22"
+                item
+                    id "conf::l23"
+                item
+                    id "conf::l24"
+                item
+                    id "conf::l25"
+                item
+                    id "conf::l26"
+                item
+                    id "conf::l27"
+                item
+                    id "conf::l28"
+                item
+                    id "conf::l29"
+                item
+                    id "conf::l30"
+        projection
+            options
+        background
+            color "#ffffff"

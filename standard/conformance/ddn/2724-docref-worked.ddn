@@ -1,0 +1,109 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Options"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "Zoom"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "The size of the page on the screen."
+                default "100"
+                constraint "from 25 to 400"
+                since "1.0"
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "Colour"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour of the page."
+                default "white"
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        title "Border"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "Draws a line around the page."
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Actions"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s2e0"
+            item
+                id "conf::s2e1"
+
+element "conf::s2e0" as "object"
+    with
+        id "conf::s2e0"
+        title "Print"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "Sends the page to the printer."
+                since "1.1"
+
+element "conf::s2e1" as "object"
+    with
+        id "conf::s2e1"
+        title "Save"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "Writes the page to a file."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "The worked example: two sections (Options with Zoom, Colour and Border; Actions with Print and Save), five entries in the order written; the caption reads 2 sections, 5 entries, order authored; the contents table counts 3, 2 and 5 entries and no missing definition; an empty Default, Constraint or Since cell is left blank"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2e0"
+                item
+                    id "conf::s2e1"
+        projection
+            options
+        background
+            color "#ffffff"

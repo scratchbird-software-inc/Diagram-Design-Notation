@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Outer"
+        metadata
+            x_decision
+                kind "decision"
+                status "proposed"
+                date "2026-01-14"
+                question "Q?"
+        members
+            item
+                id "conf::b"
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Inner"
+        metadata
+            x_decision
+                kind "decision"
+                status "proposed"
+                date "2026-01-15"
+                question "Q?"
+
+element "conf::x" as "object"
+    with
+        id "conf::x"
+        title "Stray alternative"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Why."
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "An object outside every decision and a decision inside a decision are errors: the stray object is listed and the inner decision is drawn as a decision of its own after the outer one"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::x"
+        projection
+            options
+        background
+            color "#ffffff"

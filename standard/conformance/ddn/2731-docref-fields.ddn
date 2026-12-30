@@ -1,0 +1,71 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Settings"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "margin"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "The space around the text."
+                default 0
+                constraint "at least 0"
+                since "1.0"
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "font_size"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "The size of the text, in points."
+                default 14.5
+                constraint "from 10 to 28"
+                since "1.2"
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        title "title"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The title of the page."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "Every optional cell written: a default of 0 and of 14.5 (numbers are drawn as written), a constraint, a since; and a row with none of them, whose three cells are blank"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Leaflet"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Welcome"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Thank you for choosing us."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "One map and one topic: the caption uses the singular (1 topic, 1 map, 1 include, 0 cross-references)"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::i1"
+        projection
+            options
+        background
+            color "#ffffff"

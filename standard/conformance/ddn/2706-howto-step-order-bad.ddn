@@ -1,0 +1,99 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Zero"
+        metadata
+            x_howto
+                kind "step"
+                order 0
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Hundred"
+        metadata
+            x_howto
+                kind "step"
+                order 100
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Words"
+        metadata
+            x_howto
+                kind "step"
+                order "two"
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Half"
+        metadata
+            x_howto
+                kind "step"
+                order 2.5
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Leading zero"
+        metadata
+            x_howto
+                kind "step"
+                order "01"
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Pour"
+        metadata
+            x_howto
+                kind "step"
+                order 12
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "An order that is not a whole number from 1 to 99 is an error: 0, 100, two, 2.5 and 01 are left out and listed, 12 is drawn"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+        projection
+            options
+        background
+            color "#ffffff"

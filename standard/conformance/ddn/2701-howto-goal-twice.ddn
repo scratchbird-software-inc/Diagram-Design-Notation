@@ -1,0 +1,43 @@
+version ddn-next-1
+
+element "conf::g1" as "object"
+    with
+        id "conf::g1"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::g2" as "object"
+    with
+        id "conf::g2"
+        title "Make coffee"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "A second goal is an error: the first is drawn as the goal, the second is left out and listed"
+        selection
+            include
+                item
+                    id "conf::g1"
+                item
+                    id "conf::g2"
+                item
+                    id "conf::s1"
+        projection
+            options
+        background
+            color "#ffffff"

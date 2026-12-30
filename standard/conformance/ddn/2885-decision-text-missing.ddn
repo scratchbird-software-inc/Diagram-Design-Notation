@@ -1,0 +1,60 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "proposed"
+                question "Should the list move?"
+        members
+            item
+                id "conf::ak0"
+            item
+                id "conf::ak1"
+            item
+                id "conf::ak2"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::ak1" as "object"
+    with
+        id "conf::ak1"
+        metadata
+            x_decision
+                kind "change"
+
+element "conf::ak2" as "object"
+    with
+        id "conf::ak2"
+        title "Trial import"
+        metadata
+            x_decision
+                kind "evidence"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "An evidence chip or a change with no text is a warning while drafting and an error in a review: it is not drawn and is listed"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::ak1"
+                item
+                    id "conf::ak2"
+        projection
+            options
+        background
+            color "#ffffff"

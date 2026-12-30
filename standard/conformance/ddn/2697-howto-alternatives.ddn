@@ -1,0 +1,174 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Send the monthly report"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Export the report"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Check the totals"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Email it to the team"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "Export is slow"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "The export takes longer than five minutes"
+        members
+            item
+                id "conf::a1s0"
+            item
+                id "conf::a1s1"
+            item
+                id "conf::a1s2"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Export one region at a time"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1s1" as "object"
+    with
+        id "conf::a1s1"
+        title "Join the files"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::a1s2" as "object"
+    with
+        id "conf::a1s2"
+        title "Check the row count"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+                check "The rows add up"
+
+element "conf::a2" as "container"
+    with
+        id "conf::a2"
+        title "No access to the tool"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "You have no licence"
+        members
+            item
+                id "conf::a2s0"
+
+element "conf::a2s0" as "object"
+    with
+        id "conf::a2s0"
+        title "Ask a colleague to export it"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a3" as "container"
+    with
+        id "conf::a3"
+        title "Mail is down"
+        metadata
+            x_howto
+                kind "alternative"
+                step 3
+                use_when "The mail server does not answer"
+        members
+            item
+                id "conf::a3s0"
+            item
+                id "conf::a3s1"
+
+element "conf::a3s0" as "object"
+    with
+        id "conf::a3s0"
+        title "Put the file on the shared drive"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a3s1" as "object"
+    with
+        id "conf::a3s1"
+        title "Post the link in the team chat"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+                runbook "team-chat-guide"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "Several alternatives: two on step 1 (stacked in the order written, the row grows to hold them) and one on step 3; a step with a tall stack leaves a gap before the next step; each alternative has its own numbered steps"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a1s1"
+                item
+                    id "conf::a1s2"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a2s0"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a3s0"
+                item
+                    id "conf::a3s1"
+        projection
+            options
+        background
+            color "#ffffff"

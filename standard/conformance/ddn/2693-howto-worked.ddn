@@ -1,0 +1,117 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Reset a password"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "The name of the account"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "A phone that can receive a code"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Open the sign-in page"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Choose Forgot password"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+                check "A code is sent"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Type the code and a new password"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+                runbook "password-rules"
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "No phone"
+        metadata
+            x_howto
+                kind "alternative"
+                step 2
+                use_when "You cannot receive a code"
+        members
+            item
+                id "conf::a1s0"
+            item
+                id "conf::a1s1"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Call the help desk"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1s1" as "object"
+    with
+        id "conf::a1s1"
+        title "Give the account name"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+                check "The desk confirms it"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "The worked example: the goal Reset a password, two prerequisites, three steps (step 2 has a check, step 3 a runbook chip) and one alternative (No phone, used instead of step 2, with two steps). Counts: 2 prerequisites, 3 steps, 1 alternative; 1 of 3 steps with a check, 1 of 3 with a runbook reference, 1 of 3 with an alternative, 2 alternative steps"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a1s1"
+        projection
+            options
+        background
+            color "#ffffff"

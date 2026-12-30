@@ -1,0 +1,525 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "The large case: twelve sections and twelve evidence items"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::s0" as "object"
+    with
+        id "conf::s0"
+        title "Section 1 of the explanation"
+        metadata
+            x_explain
+                kind "concept"
+                text "The text of section 1, which is long enough to take a line or two inside the block."
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Section 2 of the explanation"
+        metadata
+            x_explain
+                kind "alternative"
+                text "The text of section 2, which is long enough to take a line or two inside the block."
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Section 3 of the explanation"
+        metadata
+            x_explain
+                kind "rationale"
+                text "The text of section 3, which is long enough to take a line or two inside the block."
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Section 4 of the explanation"
+        metadata
+            x_explain
+                kind "alternative"
+                text "The text of section 4, which is long enough to take a line or two inside the block."
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Section 5 of the explanation"
+        metadata
+            x_explain
+                kind "rationale"
+                text "The text of section 5, which is long enough to take a line or two inside the block."
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Section 6 of the explanation"
+        metadata
+            x_explain
+                kind "alternative"
+                text "The text of section 6, which is long enough to take a line or two inside the block."
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "Section 7 of the explanation"
+        metadata
+            x_explain
+                kind "rationale"
+                text "The text of section 7, which is long enough to take a line or two inside the block."
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Section 8 of the explanation"
+        metadata
+            x_explain
+                kind "alternative"
+                text "The text of section 8, which is long enough to take a line or two inside the block."
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Section 9 of the explanation"
+        metadata
+            x_explain
+                kind "rationale"
+                text "The text of section 9, which is long enough to take a line or two inside the block."
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Section 10 of the explanation"
+        metadata
+            x_explain
+                kind "alternative"
+                text "The text of section 10, which is long enough to take a line or two inside the block."
+
+element "conf::s10" as "object"
+    with
+        id "conf::s10"
+        title "Section 11 of the explanation"
+        metadata
+            x_explain
+                kind "rationale"
+                text "The text of section 11, which is long enough to take a line or two inside the block."
+
+element "conf::s11" as "object"
+    with
+        id "conf::s11"
+        title "Section 12 of the explanation"
+        metadata
+            x_explain
+                kind "alternative"
+                text "The text of section 12, which is long enough to take a line or two inside the block."
+
+element "conf::e0" as "object"
+    with
+        id "conf::e0"
+        title "Evidence item 1 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E1"
+                source "Source 1"
+                diagram "diagram-1.ddn"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Evidence item 2 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E2"
+                source "Source 2"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Evidence item 3 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E3"
+                source "Source 3"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Evidence item 4 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E4"
+                source "Source 4"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "Evidence item 5 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E5"
+                source "Source 5"
+                diagram "diagram-5.ddn"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Evidence item 6 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E6"
+                source "Source 6"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        title "Evidence item 7 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E7"
+                source "Source 7"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        title "Evidence item 8 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E8"
+                source "Source 8"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        title "Evidence item 9 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E9"
+                source "Source 9"
+                diagram "diagram-9.ddn"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        title "Evidence item 10 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E10"
+                source "Source 10"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        title "Evidence item 11 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E11"
+                source "Source 11"
+
+element "conf::e11" as "object"
+    with
+        id "conf::e11"
+        title "Evidence item 12 stated in a few words"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E12"
+                source "Source 12"
+
+relation "conf::b1" as "assoc"
+    with
+        id "conf::b1"
+        endpoints
+            item
+                definition
+                    id "conf::e0"
+            item
+                definition
+                    id "conf::s1"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b2" as "assoc"
+    with
+        id "conf::b2"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::s2"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b3" as "assoc"
+    with
+        id "conf::b3"
+        endpoints
+            item
+                definition
+                    id "conf::e2"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::c3" as "assoc"
+    with
+        id "conf::c3"
+        endpoints
+            item
+                definition
+                    id "conf::e8"
+            item
+                definition
+                    id "conf::s3"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b4" as "assoc"
+    with
+        id "conf::b4"
+        endpoints
+            item
+                definition
+                    id "conf::e3"
+            item
+                definition
+                    id "conf::s4"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b5" as "assoc"
+    with
+        id "conf::b5"
+        endpoints
+            item
+                definition
+                    id "conf::e4"
+            item
+                definition
+                    id "conf::s5"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b6" as "assoc"
+    with
+        id "conf::b6"
+        endpoints
+            item
+                definition
+                    id "conf::e5"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::c6" as "assoc"
+    with
+        id "conf::c6"
+        endpoints
+            item
+                definition
+                    id "conf::e11"
+            item
+                definition
+                    id "conf::s6"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b7" as "assoc"
+    with
+        id "conf::b7"
+        endpoints
+            item
+                definition
+                    id "conf::e6"
+            item
+                definition
+                    id "conf::s7"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b8" as "assoc"
+    with
+        id "conf::b8"
+        endpoints
+            item
+                definition
+                    id "conf::e7"
+            item
+                definition
+                    id "conf::s8"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b9" as "assoc"
+    with
+        id "conf::b9"
+        endpoints
+            item
+                definition
+                    id "conf::e8"
+            item
+                definition
+                    id "conf::s9"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::c9" as "assoc"
+    with
+        id "conf::c9"
+        endpoints
+            item
+                definition
+                    id "conf::e2"
+            item
+                definition
+                    id "conf::s9"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b10" as "assoc"
+    with
+        id "conf::b10"
+        endpoints
+            item
+                definition
+                    id "conf::e9"
+            item
+                definition
+                    id "conf::s10"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::b11" as "assoc"
+    with
+        id "conf::b11"
+        endpoints
+            item
+                definition
+                    id "conf::e10"
+            item
+                definition
+                    id "conf::s11"
+        metadata
+            x_explain
+                kind "supports"
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "The large case: a question, twelve sections and twelve evidence items with fourteen links: the evidence map has twelve evidence columns of one width, every block is as high as its text or its chips need and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::e0"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+                item
+                    id "conf::e11"
+                item
+                    id "conf::b1"
+                item
+                    id "conf::b2"
+                item
+                    id "conf::b3"
+                item
+                    id "conf::c3"
+                item
+                    id "conf::b4"
+                item
+                    id "conf::b5"
+                item
+                    id "conf::b6"
+                item
+                    id "conf::c6"
+                item
+                    id "conf::b7"
+                item
+                    id "conf::b8"
+                item
+                    id "conf::b9"
+                item
+                    id "conf::c9"
+                item
+                    id "conf::b10"
+                item
+                    id "conf::b11"
+        projection
+            options
+        background
+            color "#ffffff"

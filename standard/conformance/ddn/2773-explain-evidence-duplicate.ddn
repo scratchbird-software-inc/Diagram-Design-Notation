@@ -1,0 +1,89 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "Which E1?"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "A reason"
+        metadata
+            x_explain
+                kind "rationale"
+                text "Backed by both."
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "The first item"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E1"
+                source "Report A"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "The second item"
+        metadata
+            x_explain
+                kind "evidence"
+                id "e1"
+                source "Report B"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::r"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e2"
+            item
+                definition
+                    id "conf::r"
+        metadata
+            x_explain
+                kind "supports"
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "Two evidence items with one id ignoring capital letters are an error: both are drawn and both columns carry the id"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::r"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

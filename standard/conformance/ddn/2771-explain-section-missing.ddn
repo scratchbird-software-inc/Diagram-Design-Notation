@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "What is missing?"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        metadata
+            x_explain
+                kind "concept"
+                text "No heading."
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "A reason with no text"
+        metadata
+            x_explain
+                kind "rationale"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "An alternative"
+        metadata
+            x_explain
+                kind "alternative"
+                text "Some text."
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "A section with no heading is left out and listed; a section with no text is drawn with the words text not written; both are warnings while drafting and errors in a review"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::c"
+                item
+                    id "conf::r"
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"

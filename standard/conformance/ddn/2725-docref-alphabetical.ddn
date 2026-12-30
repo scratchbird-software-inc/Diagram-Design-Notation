@@ -1,0 +1,133 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Options"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+            item
+                id "conf::s1e3"
+            item
+                id "conf::s1e4"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "Zoom"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "The size of the page."
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "colour"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour of the page."
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        title "Border"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "A line around the page."
+
+element "conf::s1e3" as "object"
+    with
+        id "conf::s1e3"
+        title "alpha channel"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "Lets the page show what is behind it."
+
+element "conf::s1e4" as "object"
+    with
+        id "conf::s1e4"
+        title "Alpha"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The first letter."
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Actions"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s2e0"
+            item
+                id "conf::s2e1"
+
+element "conf::s2e0" as "object"
+    with
+        id "conf::s2e0"
+        title "Save"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "Writes the page to a file."
+
+element "conf::s2e1" as "object"
+    with
+        id "conf::s2e1"
+        title "Print"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "Sends the page to the printer."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "The order option alphabetical sorts the entries of each section by name ignoring capital letters, character by character; entries with the same name stay in the order written; the sections stay in the order written"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+                item
+                    id "conf::s1e3"
+                item
+                    id "conf::s1e4"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2e0"
+                item
+                    id "conf::s2e1"
+        projection
+            options
+                order "alphabetical"
+        background
+            color "#ffffff"

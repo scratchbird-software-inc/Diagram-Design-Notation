@@ -1,0 +1,57 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+        members
+            item
+                id "conf::a1s0"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Heat a pan"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "An alternative with no name and no use-instead-when text is a warning while drafting and an error in a review: it is drawn with the words no name written and Use instead when: not written"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+        projection
+            options
+        background
+            color "#ffffff"

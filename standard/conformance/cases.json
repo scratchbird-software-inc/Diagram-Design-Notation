@@ -1,6 +1,6 @@
 {
  "format": "ddn-conformance-cases-1",
- "count": 2658,
+ "count": 2895,
  "cases": [
   {
    "name": "001-card-short",
@@ -21276,6 +21276,1902 @@
     "rendering-resource-load"
    ],
    "items": 9
+  },
+  {
+   "name": "2659-tutorial-full",
+   "title": "A full tutorial: a title, an audience line and a note, six steps each with an action, an outcome and (for some) an example state, a diagram chip and a note. The caption reads 6 steps, 5 with a diagram, 0 with no outcome; the order check reads 1 to 6 with no repeat and no gap",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2660-tutorial-worked",
+   "title": "The worked example: five steps numbered 1 to 5, three with a diagram (steps 1, 3 and 4) and one with no outcome (step 4). The caption reads 5 steps, 3 with a diagram, 1 with no outcome; the orders written are 1, 2, 3, 4, 5 with no repeat and no gap",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2661-tutorial-single",
+   "title": "One step: the caption uses the singular (1 step, 0 with a diagram, 0 with no outcome)",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2662-tutorial-shuffled",
+   "title": "Steps written in the order 3, 1, 2 are drawn in the order of their numbers (1, 2, 3); steps with the same number stay in the order written",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2663-tutorial-order-text",
+   "title": "An order written as a text of digits (2) is read like a number; the badge shows the number",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2664-tutorial-state-diagram",
+   "title": "An example state and a diagram chip: the state is drawn as text under Do and the diagram as a chip (a view id or a file name) that is never opened; a step with neither draws neither block",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2665-tutorial-diagrams-long",
+   "title": "A long diagram reference (exactly 120 characters) is read and wraps inside its chip, which is never wider than the text column; a file name with folders is read too",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2666-tutorial-order-twice",
+   "title": "An order written twice (order 2) is an error: both steps are drawn, in the order written, and the check reads order 2 twice",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2667-tutorial-order-thrice",
+   "title": "An order written three times reads 3 times (order 1 3 times) and every step with it is an error",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2668-tutorial-order-gap",
+   "title": "A gap between two written numbers is a warning, once for each gap: 1, 2, 5, 6, 9 read gap after 2 and gap after 6 (a first number above 1 is not a gap)",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2669-tutorial-order-missing",
+   "title": "A step with no order is a warning while drafting and an error in a review: its badge is a question mark and it follows the numbered steps",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2670-tutorial-order-bad",
+   "title": "An order that is not a whole number from 1 to 999 (abc, 0, 1.5, 1000) is an error: it is drawn as written (order not read), the badge is a question mark and it is left out of the order check",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2671-tutorial-outcome-missing",
+   "title": "A step with no outcome is a warning while drafting and an error in a review: the outcome box is dashed and reads no outcome, and the caption and the table count it",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2672-tutorial-action-missing",
+   "title": "A step with no action is a warning while drafting and an error in a review: Do reads not written",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2673-tutorial-step-title-missing",
+   "title": "A step with no title is a warning while drafting and an error in a review: it is drawn as Step 1",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2674-tutorial-title-missing",
+   "title": "A tutorial with no title is a warning while drafting and an error in a review: the header reads Untitled tutorial",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2675-tutorial-audience-missing",
+   "title": "A tutorial with no audience line is a warning while drafting and an error in a review: the header reads For: not written",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2676-tutorial-kind-tutorial",
+   "title": "A tutorial with another kind (course) is an error; it is still drawn as the tutorial",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2677-tutorial-kind-step",
+   "title": "A step with another kind (task) is an error: it is not counted and is written under the table with everything written about it",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2678-tutorial-diagram-bad",
+   "title": "A diagram reference that is over 120 characters (here 131 and 122; a line break is the other way to be wrong, which a quoted DDN text cannot write) is an error: the chip is dashed, the text is drawn as written and the step is not counted as having a diagram",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2679-tutorial-text-limit",
+   "title": "An action text of more than 600 characters is an error: it is drawn in full (nothing is cut) and the step is still counted",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2680-tutorial-steps-limit",
+   "title": "More than 40 steps is an error: all 41 steps are drawn and counted, and the check says so",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 129
+  },
+  {
+   "name": "2681-tutorial-duplicate-title",
+   "title": "Two steps with one title ignoring capital letters are a warning: both are drawn and counted",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2682-tutorial-outside-step",
+   "title": "A step outside every tutorial is an error: it is not counted and is written under the table with everything written about it",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2683-tutorial-outside-tutorial",
+   "title": "A tutorial inside a tutorial is an error: the outer one is drawn and the inner one is not drawn and is listed",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2684-tutorial-two-tutorials",
+   "title": "Only one tutorial is drawn in a view: a second tutorial is an error, it is not drawn and its steps are listed as in a tutorial that is not drawn",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2685-tutorial-outside-object",
+   "title": "An object inside a step is an error: the inner object is not counted and is written under the table",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2686-tutorial-empty",
+   "title": "No tutorial is a warning: only the caption (0 steps, 0 with a diagram, 0 with no outcome) stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2687-tutorial-no-steps",
+   "title": "A tutorial with no step is a warning: the header and the caption stand and the order check reads Orders written: none",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2688-tutorial-long",
+   "title": "Long names wrap at spaces and a long word widens every card: the title, the audience line, the note, a step title, the action, the state, the outcome and the diagram; nothing is cut",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2689-tutorial-notes-element",
+   "title": "A note element of the drawing stands to the right of the tutorial",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2690-tutorial-grid",
+   "title": "The large case: forty steps (the most a tutorial may have), every third with a diagram and some with an example state: every card is as high as its text needs, every card has the same width, and nothing overlaps",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 126
+  },
+  {
+   "name": "2691-tutorial-dark",
+   "title": "The tutorial under the night theme: the cards keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-tutorial"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2692-howto-full",
+   "title": "A full how-to: a goal, three prerequisites, five steps (three with a check, one with a runbook chip, one with a note) and two alternatives (one on step 2, one on step 1, each with two short steps, one with a runbook chip). The counts line says 3 of 5 steps have a check, 1 of 5 a runbook reference and 2 of 5 an alternative",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2693-howto-worked",
+   "title": "The worked example: the goal Reset a password, two prerequisites, three steps (step 2 has a check, step 3 a runbook chip) and one alternative (No phone, used instead of step 2, with two steps). Counts: 2 prerequisites, 3 steps, 1 alternative; 1 of 3 steps with a check, 1 of 3 with a runbook reference, 1 of 3 with an alternative, 2 alternative steps",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2694-howto-one-step",
+   "title": "The smallest how-to: a goal and one step. The caption reads 0 prerequisites, 1 step, 0 alternatives; there is no checklist and no side branch",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 7
+  },
+  {
+   "name": "2695-howto-no-prerequisites",
+   "title": "Prerequisites are optional: with none written the heading Prerequisites and the checklist are not drawn",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2696-howto-checks",
+   "title": "Steps with and without a check text and a runbook chip: a check is a line Check: and the text; a runbook is a chip Runbook: and the text; both can stand on one card; the chip is never opened",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2697-howto-alternatives",
+   "title": "Several alternatives: two on step 1 (stacked in the order written, the row grows to hold them) and one on step 3; a step with a tall stack leaves a gap before the next step; each alternative has its own numbered steps",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2698-howto-order",
+   "title": "Steps are drawn in ascending order and the number drawn is the order written: written as 5, 2 and 9 they are drawn as 2, 5 and 9 with no renumbering",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2699-howto-notes",
+   "title": "Notes: of the goal, a prerequisite, a step, an alternative and a step of an alternative are listed under the counts",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2700-howto-long",
+   "title": "Long names wrap at spaces and a long word widens the column: the goal, a prerequisite, an action, a check, a runbook, an alternative name, its use-instead-when text and its steps; nothing is cut",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2701-howto-goal-twice",
+   "title": "A second goal is an error: the first is drawn as the goal, the second is left out and listed",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2702-howto-goal-missing",
+   "title": "No goal is a warning while drafting and an error in a review: the banner is drawn with a dashed outline and the words no goal written",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2703-howto-goal-empty",
+   "title": "A goal with no text is a warning while drafting and an error in a review: it is left out and listed, and the banner reads no goal written",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2704-howto-prerequisite-empty",
+   "title": "A prerequisite with no text is a warning while drafting and an error in a review: it is left out and listed",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2705-howto-step-order-missing",
+   "title": "A step with no order is a warning while drafting and an error in a review: it cannot be numbered, so it is left out and listed with its check",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2706-howto-step-order-bad",
+   "title": "An order that is not a whole number from 1 to 99 is an error: 0, 100, two, 2.5 and 01 are left out and listed, 12 is drawn",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2707-howto-step-order-twice",
+   "title": "An order used twice in one list is an error: the second step with the order 2 is left out and listed; an alternative may use the same orders as the procedure",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2708-howto-step-action-missing",
+   "title": "A step with no action is a warning while drafting and an error in a review: it is drawn with the words no action written",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2709-howto-alt-no-step",
+   "title": "An alternative that does not say which step it replaces is a warning while drafting and an error in a review: it is left out and listed with its steps",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2710-howto-alt-bad-step",
+   "title": "A step that is not a whole number from 1 to 99 (first) is an error: the alternative is left out and listed",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2711-howto-alt-points-nowhere",
+   "title": "An alternative that points at no step (step 7 when the steps are 1 and 2) is an error: it is left out and listed with its steps",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2712-howto-alt-incomplete",
+   "title": "An alternative with no name and no use-instead-when text is a warning while drafting and an error in a review: it is drawn with the words no name written and Use instead when: not written",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2713-howto-alt-no-steps",
+   "title": "An alternative with no steps is a warning: it is drawn with the words no steps written",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2714-howto-alt-too-many",
+   "title": "More than 5 steps in an alternative is an error: the first 5 (in ascending order) are drawn, the others are left out and listed",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2715-howto-alt-step-twice",
+   "title": "An order used twice inside one alternative is an error: the second is left out and listed",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2716-howto-kind-container",
+   "title": "A container with another kind (branch) or no kind is not an alternative: it is not read and is listed with the steps it holds; a kind is an error, no kind a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2717-howto-kind-object",
+   "title": "An object with another kind (task) outside every container, or with no kind, is not read and is listed; inside an alternative only a step is read",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2718-howto-outside",
+   "title": "A goal or a prerequisite written inside an alternative, an alternative inside an alternative and an object inside an object are errors: they are not read and are listed",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2719-howto-no-step",
+   "title": "No step is a warning: the goal and the prerequisites are drawn, with the caption 1 prerequisite, 0 steps, 0 alternatives and no procedure and no counts",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2720-howto-empty",
+   "title": "Only an element that cannot be read: the caption 0 prerequisites, 0 steps, 0 alternatives and the line for what is not drawn stand alone",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2721-howto-notes-element",
+   "title": "A note element of the drawing stands to the right of the how-to",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 8
+  },
+  {
+   "name": "2722-howto-big",
+   "title": "The large case: twelve steps, three prerequisites and five alternatives (two on the same step); every row is as high as its card or its stack of alternatives, every alternative card has the same width and nothing overlaps",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 54
+  },
+  {
+   "name": "2723-howto-dark",
+   "title": "The how-to under the night theme: the goal banner and the number circles keep their own deep fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-doc-howto"
+   ],
+   "items": 28
+  },
+  {
+   "name": "2724-docref-worked",
+   "title": "The worked example: two sections (Options with Zoom, Colour and Border; Actions with Print and Save), five entries in the order written; the caption reads 2 sections, 5 entries, order authored; the contents table counts 3, 2 and 5 entries and no missing definition; an empty Default, Constraint or Since cell is left blank",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2725-docref-alphabetical",
+   "title": "The order option alphabetical sorts the entries of each section by name ignoring capital letters, character by character; entries with the same name stay in the order written; the sections stay in the order written",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2726-docref-selected",
+   "title": "The include option names entries (matched ignoring capital letters and extra spaces, over every section): Zoom, Border and Print are selected, so the caption reads 2 sections, 3 of 5 entries selected and the contents counts read 2 of 3, 1 of 2 and 3 of 5",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2727-docref-selected-none",
+   "title": "A section none of whose entries is selected is drawn as a heading, the column headings and the line no entry selected; its count reads 0 of 2 entries selected",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2728-docref-one-section",
+   "title": "One section with one entry: the words are singular (1 section, 1 entry, 1 entry)",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2729-docref-empty-section",
+   "title": "A section with no entry is a warning: its sheet reads no entry and its counts are 0",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2730-docref-empty",
+   "title": "No section is a warning: only the caption 0 sections, 0 entries, order authored stands, with the line that says how the numbers were computed and the entry that stands outside every section (the only element, which a picture needs to belong to)",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 4
+  },
+  {
+   "name": "2731-docref-fields",
+   "title": "Every optional cell written: a default of 0 and of 14.5 (numbers are drawn as written), a constraint, a since; and a row with none of them, whose three cells are blank",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2732-docref-long",
+   "title": "Long names wrap at spaces and a long word widens its column in every sheet: a section title, a name, a definition, a default, a constraint and a since; nothing is cut",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2733-docref-notes",
+   "title": "Notes of a section and of an entry are listed under the sheets, the section first",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2734-docref-numbers",
+   "title": "Entries that are numbered and lettered alike are not duplicates unless the names are the same after capital letters and extra spaces are ignored: v1, v10 and V1 (the third repeats the first)",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2735-docref-same-name-two-sections",
+   "title": "The same name in two different sections is not a duplicate: duplicates are looked for inside one section only",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2736-docref-duplicate",
+   "title": "Two entries of one section with the same name ignoring capital letters and extra spaces are an error: both are drawn, the second says duplicate name in its cell and the contents table counts 1 duplicate name",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2737-docref-duplicate-selected",
+   "title": "Both entries of a repeated name are selected by one name in include; the marker and the count stay",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2738-docref-no-definition",
+   "title": "An entry with no definition, one with no type and one with no name are warnings while drafting and errors in a review: each cell says what is not written (no definition, no type, no name) on a tinted cell, and the contents table counts 1 entry with no definition",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2739-docref-kind-missing",
+   "title": "An entry with no kind is a warning while drafting and an error in a review, and is still read as an entry",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2740-docref-kind-wrong",
+   "title": "An element inside a section with another kind (setting) is an error: it is not read and is listed with its kind",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2741-docref-section-kind",
+   "title": "A section with another kind (chapter) is an error and is still drawn as a section",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2742-docref-section-no-title",
+   "title": "A section with an empty title (in source an element with no title is named by its id, so this is a model built another way) is a warning while drafting and an error in a review: it is drawn with the heading no title, and the contents table says no title",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2743-docref-outside",
+   "title": "An entry that stands outside every section, a section inside a section and an entry inside an entry are errors: the first is not read and is listed; the inner section is drawn as a section of its own after the outer one; the inner entry is not read",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2744-docref-option-order",
+   "title": "An order option that is not authored or alphabetical (newest) is an error: the order written is used and the caption says order authored",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2745-docref-option-include-unknown",
+   "title": "An include option that names something that is not an entry (Zoomm) is an error: it is listed under the picture, the names that are entries are still selected",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2746-docref-option-include-blank",
+   "title": "An include option with only separators and spaces selects nothing and is not used: every entry is drawn and the caption has no selection",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2747-docref-limit",
+   "title": "121 entries are more than the limit of 120: the first 120 (section by section, in the order written) are drawn, the last is not and is listed, and the error names the count",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 133
+  },
+  {
+   "name": "2748-docref-notes-element",
+   "title": "A note element of the drawing stands to the right of the sheets",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2749-docref-grid",
+   "title": "The large case: six sections with from two to six entries each, every column the same width in every sheet, entries with and without a default, a constraint and a since, and a note; nothing overlaps",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 47
+  },
+  {
+   "name": "2750-docref-dark",
+   "title": "Reference documentation under the night theme: the heading band, the heavy cells and the tinted cells (a missing definition, a repeated name) keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-doc-reference"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2751-explain-full",
+   "title": "A full explanation: a question with its text, a concept, two rationales and two alternatives, four evidence items (one with a diagram chip) and four links. One evidence item supports two rationales, one alternative has no evidence linked and one evidence item is linked to no claim; the map counts the links",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2752-explain-worked",
+   "title": "The worked example: one concept, two rationales and one alternative (four sections) and three evidence items with four links. R1 has 1 link, R2 has 2 and A1 has 1; E1 supports 2 claims, E2 1 and E3 1; the map ends with 4 links, nothing is unsupported and nothing is unlinked",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 18
+  },
+  {
+   "name": "2753-explain-one",
+   "title": "One concept and a question and nothing else: no chip column, no evidence map; the checks say that no claim has evidence linked is 0 of nothing",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2754-explain-no-question",
+   "title": "No question is written: the header says so and it is a warning while drafting and an error in a review",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 5
+  },
+  {
+   "name": "2755-explain-kinds",
+   "title": "The three kinds of section, each with its kind label and colour (concept blue, rationale green, alternative amber); the kind is also written as a word",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2756-explain-shared",
+   "title": "One evidence item linked to three claims is drawn as a chip beside each of them and is one column of the map with 3 claims; a link with no kind written is accepted",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2757-explain-no-evidence",
+   "title": "Rationales and alternatives with no evidence linked say so in their block and in the checks; the map shows a 0 for each; the picture states what is linked, not whether it is true",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2758-explain-unlinked",
+   "title": "Evidence linked to no claim is drawn under the blocks, with its own heading, and is listed in the checks; its column in the map has 0 claims",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2759-explain-notes",
+   "title": "Notes of an element, of the question, of an evidence item and of a link are listed under the checks in the order the elements are written, then the notes of the links",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2760-explain-note-element",
+   "title": "A note element of the drawing stands to the right of the explanation",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 6
+  },
+  {
+   "name": "2761-explain-long",
+   "title": "Long names wrap at spaces and a long word widens the blocks and the chips; the question, headings, texts, ids, statements, sources and diagrams are never cut",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2762-explain-grid",
+   "title": "The large case: a question, twelve sections and twelve evidence items with fourteen links: the evidence map has twelve evidence columns of one width, every block is as high as its text or its chips need and nothing overlaps",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 44
+  },
+  {
+   "name": "2763-explain-dark",
+   "title": "The explanation under the night theme: the kind colours keep their own fill from the dark ramp and the text of each is repaired against it",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2764-explain-empty",
+   "title": "Only a question and no section is a warning: the header, the checks and the notes stand and no block, no chip and no map is drawn",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 4
+  },
+  {
+   "name": "2765-explain-limit-sections",
+   "title": "More than 30 sections are an error: the first 30 are read and drawn, the 31st is not read and is listed under the picture with its text",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 68
+  },
+  {
+   "name": "2766-explain-limit-evidence",
+   "title": "More than 20 evidence items are an error: the first 20 are read and drawn, the 21st is not read and is listed; a link that ends at it is an error and is left out",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 31
+  },
+  {
+   "name": "2767-explain-kind-unknown",
+   "title": "A kind that is not question, concept, rationale, alternative or evidence (summary) is an error: the element is not read and is listed with its kind and its text",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 6
+  },
+  {
+   "name": "2768-explain-kind-missing",
+   "title": "An element with no kind is a warning while drafting and an error in a review: it is not read and is listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 6
+  },
+  {
+   "name": "2769-explain-question-two",
+   "title": "A second question is an error: only the first is read and the second is listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 6
+  },
+  {
+   "name": "2770-explain-question-untitled",
+   "title": "A question with no title is a warning while drafting and an error in a review: it is not read as the question (the header says no question is written) and is listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 6
+  },
+  {
+   "name": "2771-explain-section-missing",
+   "title": "A section with no heading is left out and listed; a section with no text is drawn with the words text not written; both are warnings while drafting and errors in a review",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2772-explain-evidence-missing",
+   "title": "An evidence item with no id, no statement or no source is a warning while drafting and an error in a review: the chip says no id, no statement or source not written",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2773-explain-evidence-duplicate",
+   "title": "Two evidence items with one id ignoring capital letters are an error: both are drawn and both columns carry the id",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2774-explain-link-reversed",
+   "title": "A link written from a claim to its evidence (the wrong way round) is an error: it is not read and is listed; the link written the right way is drawn",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2775-explain-link-concept",
+   "title": "A link to a concept is an error: a concept is not a claim and has no evidence; the link is not read and is listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2776-explain-link-kinds",
+   "title": "A link from evidence to evidence and a link from a claim to a claim are errors: neither is read and both are listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2777-explain-link-kind",
+   "title": "A link kind other than supports (refutes) is an error: the link is not read and is listed; this profile draws only what supports a claim",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2778-explain-link-twice",
+   "title": "The same link written twice is a warning: the second is not read and is listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2779-explain-link-end",
+   "title": "A link that ends at the question, and a link that starts at a section left out because it has no heading, are errors: neither is read and both are listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2780-explain-outside",
+   "title": "An element written inside another element is an error: the inner one is not read and is listed",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 6
+  },
+  {
+   "name": "2781-explain-unused-fields",
+   "title": "Fields that a kind does not use are written under the picture, not lost: the id, source and diagram of a question or a section, the text of an evidence item, and the title of a link, which is listed with its note",
+   "rules": [
+    "rendering-doc-explain"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2782-topicmap-worked",
+   "title": "The worked example: a book of two parts, three topics, Alpha in both parts (shown at 1.1, a reuse line at 2.1, also in 1 map), a cross-reference from Beta to Gamma with its place 2.2; the caption 3 topics, 3 maps, 6 includes, 1 cross-reference",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2783-topicmap-full",
+   "title": "A full map: four maps, seven topics, notes on a map, a topic, an include and a cross-reference, the root named by its id, Warranty reached in the Help map and used again as a reuse line, two cross-references as chips, a note element of the drawing",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 42
+  },
+  {
+   "name": "2784-topicmap-order",
+   "title": "The order numbers decide, not the order written: includes written 3, 1, 2 come out 1, 2, 3; equal numbers keep the order written (a warning) and an include with no readable number comes last",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2785-topicmap-reuse",
+   "title": "A topic used in three maps: shown in full at 1.1 with also in 2 maps, then reuse lines at 2.1 and 3.1; Tools in two maps (also in 1 map); the reuse table gives 3, 2 and 1 maps and names them",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 30
+  },
+  {
+   "name": "2786-topicmap-nested",
+   "title": "Maps inside maps: a map included by a map is shown once with its own includes under it, indented by level (1, 1.1, 1.1.1)",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2787-topicmap-depth-limit",
+   "title": "Eight maps one inside the next: the outline has six levels, the map at the sixth level is not expanded (a line says so, and a warning) and the two maps under it are listed as not in the outline",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 26
+  },
+  {
+   "name": "2788-topicmap-cycle",
+   "title": "A cycle is an error that names the cycle: Guide includes Setup includes Options includes Guide; the closing include is drawn as a cycle line and is not followed, and the list Cycles says it in words",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2789-topicmap-cycle-self",
+   "title": "A map that includes itself is a cycle of one: the list says Loop includes Loop and the include is a cycle line",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2790-topicmap-cycle-hidden",
+   "title": "A cycle between two maps that the root does not reach is still found: the root Guide is fine, and the maps X and Y are listed as not in the outline and as a cycle",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2791-topicmap-root-option",
+   "title": "The view option root names the map to draw (matched ignoring capitals): the second map is drawn and the first is listed as not in the outline",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2792-topicmap-root-default",
+   "title": "With no root, the root is the first map that no other map includes: the first map written is included by the second, so the second is the root",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2793-topicmap-root-all-included",
+   "title": "When every map is included by another map the first map written is the root (and the include that comes back to it is a cycle)",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2794-topicmap-root-wrong",
+   "title": "A root that is no map id is an error: the default root is drawn",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2795-topicmap-chips",
+   "title": "Cross-references as chips under their topic: the link text, the title of the target and its number in the outline; three on one topic (one forward, one back, one to a topic reached through another map); a chip wraps in the width of its row",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2796-topicmap-target-missing",
+   "title": "A cross-reference whose target is not in the outline is a warning: the chip says not in this map; the topic Elsewhere is in a map the root does not include",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2797-topicmap-xref-unshown",
+   "title": "A topic that is not in the outline is listed with its body and its cross-references, so that every text is drawn",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2798-topicmap-unused",
+   "title": "A topic that no map includes is a warning: it is in the reuse table with 0 maps and in the list, which says it is not included by any map",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2799-topicmap-single",
+   "title": "One map and one topic: the caption uses the singular (1 topic, 1 map, 1 include, 0 cross-references)",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2800-topicmap-empty",
+   "title": "Nothing written is a warning: only the caption (0 topics, 0 maps, 0 includes, 0 cross-references) stands (the only element is a note, because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2801-topicmap-map-empty",
+   "title": "A map that includes nothing is a warning: it is drawn as a heading with no rows under it and has one blank row in the order table",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2802-topicmap-kind",
+   "title": "Other kinds are errors: a map with the kind book is still a map; a topic with the kind chapter is not counted; a connector with the kind link or with no kind is not counted: each is written under Not counted",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2803-topicmap-title-missing",
+   "title": "A map or a topic with no title is a warning while drafting and an error in a review: the first is drawn as Map 1 and the second as Topic 2",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2804-topicmap-id-missing",
+   "title": "A map or a topic with no id word is a warning while drafting and an error in a review: no id is drawn, and the reuse table says not written",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2805-topicmap-id-bad",
+   "title": "An id that is not one word, and an id two elements share (ignoring capitals), are errors: the first is drawn as written in the reuse table; the second is drawn on both rows",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2806-topicmap-body-missing",
+   "title": "A topic with no body is a warning while drafting and an error in a review: the row has the title and no body text",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2807-topicmap-order-bad",
+   "title": "An include with no order is a warning while drafting and an error in a review, and an order that is not a whole number from 1 to 9999 (0, 1.5, five) is an error: the order table says not written or not read: and the include comes after the others",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 24
+  },
+  {
+   "name": "2808-topicmap-include-ends",
+   "title": "An include from a topic, and one to an element that is neither a topic nor a map (a note), are errors: both are not counted and are written under Not counted",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2809-topicmap-xref-ends",
+   "title": "A cross-reference from a map, and one from a topic to itself, are errors: both are not counted and are written under Not counted",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2810-topicmap-xref-link-missing",
+   "title": "A cross-reference with no link text is a warning while drafting and an error in a review: the chip says link text not written",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2811-topicmap-duplicate",
+   "title": "Repeats are warnings and all are drawn: two topics with one title (ignoring capitals), the same topic included twice in one map (the first include is used, the second is written under Not counted) and the same cross-reference twice",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2812-topicmap-misplaced",
+   "title": "A link text on an include and an order on a cross-reference are warnings: neither is read there and both are written under Not counted",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2813-topicmap-notes",
+   "title": "Notes of maps, topics, includes and cross-references are listed under the tables (the name, a colon and the note); a note element of the drawing stands to the right",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2814-topicmap-outside",
+   "title": "An element written inside a map or a topic is an error: the inner elements are still counted as what their kinds say, and their includes decide where they stand",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2815-topicmap-limit-maps",
+   "title": "More than 30 maps is a warning: the first 30 are read and the thirty-first is written under Not counted with its title and id",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 43
+  },
+  {
+   "name": "2816-topicmap-limit-topics",
+   "title": "More than 120 topics is a warning: the first 120 are read, the 121st is written under Not counted, and the first map includes the first three",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 137
+  },
+  {
+   "name": "2817-topicmap-long",
+   "title": "Long titles, ids and bodies wrap at spaces and a long word widens the row: a long map title, a long unbroken id, a long body, a long link text in a chip, and a long note; nothing is cut",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2818-topicmap-large",
+   "title": "The large case: six parts and 36 topics, every topic in one part and every sixth in a second part too (reuse lines and also in 1 map), a cross-reference from each fourth topic; every row is as high as its text needs",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 141
+  },
+  {
+   "name": "2819-topicmap-dark",
+   "title": "The topic map under the night theme: the rows, the chips and the cycle line keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-topicmap"
+   ],
+   "items": 42
+  },
+  {
+   "name": "2820-publish-worked",
+   "title": "The worked example: two output profiles and four topics. Safety notes is required and in both; Getting started is for customers; Video walkthrough is for customers on the web variant, so Print drops it (no variant match); Torque table is for installers on the print variant, so Web drops it (no audience match, no variant match). Two references, both resolved",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2821-publish-full",
+   "title": "A full plan: three output profiles with both policies, eight topics with required, For and Variant words, notes of a profile and of a topic, and six references with link texts; every topic that a profile keeps has its references kept too, so nothing is lost and nothing is unresolved",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2822-publish-all-in",
+   "title": "Topics with no For and no Variant words are in every profile and the cell says so (all audiences, all variants)",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2823-publish-audience-words",
+   "title": "The cell names the audience words that matched, in the order the topic wrote them: the topic writes staff, guests and press, the profile lists press and guests and Staff is not one of them, so guests and press are named",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2824-publish-case-spaces",
+   "title": "Words are compared ignoring capital letters and extra spaces: Staff and  staff  are one word, and the cell shows the word as the topic wrote it",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2825-publish-variant-only",
+   "title": "A topic whose audience matches but whose variant does not is out with only no variant match",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2826-publish-no-variants",
+   "title": "A profile that lists no variant keeps only the topics that write no variant: a topic with a Variant word has no variant to match and is out (no variant match)",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2827-publish-required-ok",
+   "title": "A required topic that every profile keeps is drawn as required and nothing is reported",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2828-publish-required-lost",
+   "title": "A required topic that a profile would drop is an error that names the topic and the profile: the cell says required topic lost and the block of the profile lists it",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2829-publish-unresolved-fail",
+   "title": "A reference from a topic that is in a profile to a topic that is out of it is an error under the policy fail: Getting started refers to Torque table, which Web does not keep (Print keeps both)",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2830-publish-unresolved-omit",
+   "title": "The same reference under the policy omit is a warning that names the dropped reference",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2831-publish-unresolved-source-out",
+   "title": "A reference is examined only in a profile that keeps its source: Torque table refers to Getting started; Web does not keep Torque table, so it does not examine the reference, and Installer pack keeps Torque table but not Getting started, so it reports the problem",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2832-publish-unresolved-policy-missing",
+   "title": "A profile with no policy is a warning while drafting and an error in a review; an unresolved reference in it is drawn with policy not read and is a warning",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2833-publish-policy-wrong",
+   "title": "A policy that is not fail or omit is an error and is drawn not read with the word as written; its unresolved references are warnings",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2834-publish-required-wrong",
+   "title": "A required value that is not yes or no is an error and is drawn not read with the word as written; the topic is taken as optional",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2835-publish-kind-topic",
+   "title": "A topic with another kind (chapter) is an error: it is not counted and is written under the tables, and a reference to it is not counted",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2836-publish-kind-ref",
+   "title": "A reference with another kind (includes) is an error: it is not counted and is written under the tables",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2837-publish-missing-topic-title",
+   "title": "A topic with no title is a warning while drafting and an error in a review; it is drawn as Topic k",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2838-publish-missing-profile-title",
+   "title": "A profile with no title is a warning while drafting and an error in a review; it is drawn as Profile k",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2839-publish-missing-audiences",
+   "title": "A profile with no audience is a warning while drafting and an error in a review: only the topics that write no For words are in it",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2840-publish-words",
+   "title": "An empty word and a repeated word in a list are warnings and are left out: customers; ; Customers is the one word customers",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2841-publish-link-self",
+   "title": "A reference from a topic to itself is an error: it is not counted and is written under the tables",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2842-publish-link-profile",
+   "title": "A reference that goes from a topic to a profile is an error: it is not counted and is written under the tables",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2843-publish-duplicate-topic",
+   "title": "Two topics with one title (ignoring capital letters) are a warning",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2844-publish-duplicate-ref",
+   "title": "The same reference twice is a warning: it is counted once and the second is written under the tables with its link text",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2845-publish-unused",
+   "title": "An optional topic that is in no profile is a warning (its row is out everywhere); a required topic in no profile is the error instead",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2846-publish-profile-empty",
+   "title": "A profile that keeps no topic is a warning: its column is all out and its block lists none",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2847-publish-outside-profile",
+   "title": "A topic written inside a profile is an error: the topic is still drawn as a topic of its own",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2848-publish-outside-topic",
+   "title": "An element written inside a topic is an error",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2849-publish-empty",
+   "title": "No profile and no topic is a warning: only the caption (0 topics, 0 profiles, 0 references) stands (the only element is a note, which is unavoidable because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 3
+  },
+  {
+   "name": "2850-publish-no-profile",
+   "title": "Topics and no profile is a warning: the matrix has no profile column and every optional topic is not reported as unused, because there is no profile to be in",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 7
+  },
+  {
+   "name": "2851-publish-no-topic",
+   "title": "Profiles and no topic is a warning: the profiles are listed with 0 of 0 topics",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 9
+  },
+  {
+   "name": "2852-publish-single",
+   "title": "One topic, one profile and no reference: the caption uses the singular (1 topic, 1 profile, 0 references)",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 10
+  },
+  {
+   "name": "2853-publish-notes",
+   "title": "Notes of the topics and of the profiles are listed in that order, and the link text of each counted reference stands after its two topics in the list of references",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2854-publish-notes-element",
+   "title": "A note element of the drawing stands to the right of the plan",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2855-publish-long",
+   "title": "Long names wrap at spaces and a long word widens the columns: profile names, topic titles, audience and variant words, policy and notes; nothing is cut",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2856-publish-grid",
+   "title": "The large case: six output profiles, forty topics and thirty references: every column is as wide as its widest word needs, every cell as high as its text needs and nothing overlaps",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 61
+  },
+  {
+   "name": "2857-publish-limit-profiles",
+   "title": "Seven profiles are an error: the first six are drawn and the seventh is written under the tables",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2858-publish-limit-topics",
+   "title": "Forty-one topics are an error: the first forty are drawn and the forty-first is written under the tables, and a reference to it is not counted",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 51
+  },
+  {
+   "name": "2859-publish-dark",
+   "title": "The conditional publication plan under the night theme: the cells keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-doc-publish"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2860-decision-full",
+   "title": "A full history: four decisions (superseded, accepted, proposed, rejected) with alternatives and a chosen one, rationale, evidence chips, numbered changes, approvals, notes, and one supersession arrow; the table counts what is written, the status counts read 1 proposed, 1 accepted, 1 rejected, 1 superseded, and no check is raised",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2861-decision-worked",
+   "title": "The worked example: three decisions (Use a spreadsheet, superseded; Use a database, accepted; Add an export, proposed) and one supersession (Use a database over Use a spreadsheet): 3 decisions, 5 alternatives, 3 approvals, 1 supersession; status counts 1 proposed, 1 accepted, 0 rejected, 1 superseded; totals 5 alternatives, 3 approvals, 1 evidence, 1 change; no check is raised",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 17
+  },
+  {
+   "name": "2862-decision-one",
+   "title": "One decision with no supersession: the caption reads 1 decision, 2 alternatives, 1 approval, 0 supersessions and no arrow line is drawn",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2863-decision-bare",
+   "title": "Decisions with only a title, a date, a status and a question draw only their header and question: no section is drawn for what is not written",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2864-decision-statuses",
+   "title": "Each status word on one card: proposed (amber), accepted (green), rejected (red) and superseded (grey); the status is also written in the stamp as text",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 19
+  },
+  {
+   "name": "2865-decision-chain",
+   "title": "A chain of three supersessions between neighbours (D4 over D3, D3 over D2, D2 over D1): three brackets in the gutter, the shortest spans first, equal spans in the order written",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 21
+  },
+  {
+   "name": "2866-decision-skip",
+   "title": "Supersessions that skip a decision: the fourth over the first (span 3) and the third over the first (span 2) go on lanes after the short ones; two ends on one card are ranked by lane and step 8 down the edge",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 22
+  },
+  {
+   "name": "2867-decision-evidence",
+   "title": "Evidence chips flow in rows: short ones side by side, a new row when one does not fit, and a long text that wraps inside one chip as wide as the card",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2868-decision-changes",
+   "title": "Changes made are a numbered list in the order written; a long one wraps at spaces under its number",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2869-decision-approvals",
+   "title": "Approvals are a small table of the approver, the role and the date; long cells wrap at spaces and a row grows to its tallest cell",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2870-decision-notes",
+   "title": "Notes of a decision, an alternative, an approval, an evidence chip and a supersession are listed under the picture",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2871-decision-long",
+   "title": "Long names wrap at spaces and a long word widens every card: a title, a question, a reason, a rationale, an approver; nothing is cut",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2872-decision-note-element",
+   "title": "A note element of the drawing stands to the right of the history",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2873-decision-grid",
+   "title": "The large case: eight decisions with different numbers of alternatives, approvals, evidence chips and changes, and five supersessions (neighbours and skipping): every card has the same width and nothing overlaps",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 32
+  },
+  {
+   "name": "2874-decision-dark",
+   "title": "The decision history under the night theme: the stamps, the chosen mark and the cards keep their own fill and the text of each is repaired against it",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 20
+  },
+  {
+   "name": "2875-decision-kind-decision",
+   "title": "A decision with another kind (ruling) is an error; it is still drawn as a decision",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2876-decision-status-word",
+   "title": "A status that is not one of the four words (approved) is an error: the stamp reads approved (not read) with a dashed outline and the decision is not counted by status",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2877-decision-missing",
+   "title": "A decision with no title, date, status or question is a warning while drafting and an error in a review: the card says no title, no date, status not written and Question not written",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2878-decision-duplicate-title",
+   "title": "Two decisions with one title ignoring capital letters are a warning: both are drawn",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 13
+  },
+  {
+   "name": "2879-decision-kind-inside",
+   "title": "An element inside a decision with another kind (task) is an error, and one with no kind is a warning while drafting and an error in a review: neither is read and each is listed",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2880-decision-outside",
+   "title": "An object outside every decision and a decision inside a decision are errors: the stray object is listed and the inner decision is drawn as a decision of its own after the outer one",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2881-decision-alt-missing",
+   "title": "An alternative with no text or no reason is a warning while drafting and an error in a review: the row says no text or reason not written",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2882-decision-chosen-word",
+   "title": "A chosen that is not yes or no (maybe) is an error: the alternative is not marked and a line says so",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2883-decision-two-chosen",
+   "title": "Two alternatives marked chosen in one decision are an error: both are drawn marked",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2884-decision-approval-missing",
+   "title": "An approval with no name, role or date is a warning while drafting and an error in a review: the cell says not written",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 11
+  },
+  {
+   "name": "2885-decision-text-missing",
+   "title": "An evidence chip or a change with no text is a warning while drafting and an error in a review: it is not drawn and is listed",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2886-decision-link-kind",
+   "title": "A supersession with another kind (replaces) is an error: it is left out and listed",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 15
+  },
+  {
+   "name": "2887-decision-link-ends",
+   "title": "A supersession that does not join two decisions (to an alternative) and one from a decision to itself are errors: both are left out and listed",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2888-decision-link-twice",
+   "title": "Two supersessions for the same ordered pair are an error: the second is left out and listed; the opposite direction is another pair (and a cycle)",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2889-decision-cycle",
+   "title": "A supersession cycle (D1 over D2, D2 over D3, D3 over D1) is an error: the three arrows are drawn dashed in red and the checks name the decisions D1, D2, D3; a fourth decision outside the cycle is drawn as usual",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 23
+  },
+  {
+   "name": "2890-decision-no-choice",
+   "title": "An accepted decision with no chosen alternative and no approval is a warning twice: the checks read D1 Use a database: no choice and D1 Use a database: no approval",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2891-decision-no-successor",
+   "title": "A decision whose status is superseded and that no decision supersedes is a warning: the check reads D1 Old: no successor",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 14
+  },
+  {
+   "name": "2892-decision-status-disagree",
+   "title": "An accepted decision that another decision supersedes is an error: the check reads that the status words disagree",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 16
+  },
+  {
+   "name": "2893-decision-limit",
+   "title": "More than the limits in one decision (7 alternatives, 7 approvals, 9 evidence chips, 9 changes) is an error: the first 6, 6, 8 and 8 are drawn and the rest are listed",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 12
+  },
+  {
+   "name": "2894-decision-limit-decisions",
+   "title": "More than 20 decisions is an error: the first 20 are drawn and the 21st is listed",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 50
+  },
+  {
+   "name": "2895-decision-empty",
+   "title": "No decision is a warning: only the caption 0 decisions, 0 alternatives, 0 approvals, 0 supersessions stands, with the fixed note and the line for what is not drawn (the only element is an object outside every decision, because a picture needs one element to belong to)",
+   "rules": [
+    "rendering-decision-history"
+   ],
+   "items": 5
   }
  ]
 }

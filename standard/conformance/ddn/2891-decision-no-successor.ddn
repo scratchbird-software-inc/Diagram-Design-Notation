@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Old"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-01-01"
+                status "superseded"
+                question "Q1?"
+        members
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Unrelated"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Q2?"
+        members
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "A decision whose status is superseded and that no decision supersedes is a warning: the check reads D1 Old: no successor"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "A tutorial about setting up and running the weekly planning meeting for the whole department"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "Team leads, assistants and anybody else who has to run the weekly planning meeting for a department"
+                note "Written by the planning office, reviewed each spring before the new year starts."
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Prepare the agenda for the meeting before everybody arrives in the room"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Collect the items from every team lead and put them in the order that the chair has agreed for the discussion."
+                outcome "The agenda is printed and a copy is on every chair in the meeting room."
+                state "After step 1 the agenda has twelve items and a timekeeper has been named."
+                diagram "meeting-agenda-template-for-the-weekly-planning"
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "Configure Internationalisationconfigurationspecification-parametersandsettingsfor-everyregion"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Open the settings."
+                outcome "The settings are open."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens every card: the title, the audience line, the note, a step title, the action, the state, the outcome and the diagram; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+        background
+            color "#ffffff"

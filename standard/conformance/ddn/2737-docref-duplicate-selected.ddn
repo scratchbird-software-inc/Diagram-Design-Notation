@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Settings"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "Theme"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour scheme."
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "units"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The units of amounts."
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        title "theme"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour scheme again."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "Both entries of a repeated name are selected by one name in include; the marker and the count stay"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+        projection
+            options
+                include "THEME"
+        background
+            color "#ffffff"

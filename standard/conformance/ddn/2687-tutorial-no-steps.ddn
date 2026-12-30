@@ -1,0 +1,22 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A tutorial with no step is a warning: the header and the caption stand and the order check reads Orders written: none"
+        selection
+            include
+                item
+                    id "conf::t1"
+        background
+            color "#ffffff"

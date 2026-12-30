@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title ""
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "theme"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour scheme."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "A section with an empty title (in source an element with no title is named by its id, so this is a model built another way) is a warning while drafting and an error in a review: it is drawn with the heading no title, and the contents table says no title"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+        projection
+            options
+        background
+            color "#ffffff"

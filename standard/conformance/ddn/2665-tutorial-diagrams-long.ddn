@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Long reference"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Open the linked diagram."
+                outcome "The diagram opens in the viewer."
+                diagram "architecture-overview-of-the-whole-board-application-including-every-column-and-every-card-state-as-drawn-in-the-firstxx"
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "A file name"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Open the second diagram."
+                outcome "The second diagram opens."
+                diagram "diagrams/boards/board-with-three-cards.ddn"
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A long diagram reference (exactly 120 characters) is read and wraps inside its chip, which is never wider than the text column; a file name with folders is read too"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+        background
+            color "#ffffff"

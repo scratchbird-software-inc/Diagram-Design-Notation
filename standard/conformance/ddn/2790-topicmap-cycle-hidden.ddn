@@ -1,0 +1,109 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-a"
+
+element "conf::x" as "container"
+    with
+        id "conf::x"
+        title "Map X"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-x"
+
+element "conf::y" as "container"
+    with
+        id "conf::y"
+        title "Map Y"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-y"
+
+element "conf::t" as "object"
+    with
+        id "conf::t"
+        title "Topic"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t"
+                body "In the guide."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::t"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::x"
+            item
+                definition
+                    id "conf::y"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::y"
+            item
+                definition
+                    id "conf::x"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A cycle between two maps that the root does not reach is still found: the root Guide is fine, and the maps X and Y are listed as not in the outline and as a cycle"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::x"
+                item
+                    id "conf::y"
+                item
+                    id "conf::t"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+        projection
+            options
+                root "m-a"
+        background
+            color "#ffffff"

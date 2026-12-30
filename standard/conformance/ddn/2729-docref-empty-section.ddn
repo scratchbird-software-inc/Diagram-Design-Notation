@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Options"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "Zoom"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "The size of the page on the screen."
+                default "100"
+                constraint "from 25 to 400"
+                since "1.0"
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "Colour"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour of the page."
+                default "white"
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        title "Border"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "Draws a line around the page."
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Future options"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "A section with no entry is a warning: its sheet reads no entry and its counts are 0"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+                item
+                    id "conf::s2"
+        projection
+            options
+        background
+            color "#ffffff"

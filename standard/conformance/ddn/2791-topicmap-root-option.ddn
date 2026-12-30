@@ -1,0 +1,110 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Short guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "Short"
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Long guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "LONG"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Intro"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t1"
+                body "One page."
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Details"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t2"
+                body "Many pages."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "The view option root names the map to draw (matched ignoring capitals): the second map is drawn and the first is listed as not in the outline"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+        projection
+            options
+                root "long"
+        background
+            color "#ffffff"

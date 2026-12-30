@@ -1,0 +1,54 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "With both"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Add a card."
+                outcome "One card is shown."
+                state "After step 1 the board has one card."
+                diagram "board-one-card"
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "With neither"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Add another card."
+                outcome "Two cards are shown."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "An example state and a diagram chip: the state is drawn as text under Do and the diagram as a chip (a view id or a file name) that is never opened; a step with neither draws neither block"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+        background
+            color "#ffffff"

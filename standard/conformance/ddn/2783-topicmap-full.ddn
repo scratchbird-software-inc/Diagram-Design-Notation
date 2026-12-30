@@ -1,0 +1,402 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Kettle handbook"
+        metadata
+            x_topicmap
+                kind "map"
+                id "handbook"
+                note "The map that is printed in the box."
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Getting started"
+        metadata
+            x_topicmap
+                kind "map"
+                id "start"
+
+element "conf::m2" as "container"
+    with
+        id "conf::m2"
+        title "Care"
+        metadata
+            x_topicmap
+                kind "map"
+                id "care"
+                note "Written for the 2026 model."
+
+element "conf::m3" as "container"
+    with
+        id "conf::m3"
+        title "Help"
+        metadata
+            x_topicmap
+                kind "map"
+                id "help"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Safety notice"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "safety"
+                body "Read the safety rules before the first use. Keep the kettle away from water and from children."
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Unpack the kettle"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "unpack"
+                body "Remove the packing and wash the lid and the jug with warm water."
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Fill and boil"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "boil"
+                body "Fill the jug to the mark, close the lid and switch on. It stops by itself when the water boils."
+
+element "conf::t4" as "object"
+    with
+        id "conf::t4"
+        title "Remove limescale"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "descale"
+                body "Fill the jug with equal parts of water and vinegar, boil it once and rinse it twice."
+
+element "conf::t5" as "object"
+    with
+        id "conf::t5"
+        title "Clean the outside"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "clean"
+                body "Wipe the outside with a damp cloth. Never put the base in water."
+
+element "conf::t6" as "object"
+    with
+        id "conf::t6"
+        title "It does not switch on"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "no-power"
+                body "Check the plug, then check that the jug sits flat on the base."
+
+element "conf::t7" as "object"
+    with
+        id "conf::t7"
+        title "Warranty"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "warranty"
+                body "The kettle has a two-year warranty. Keep the receipt."
+                note "Ask the shop whether the length is the same in your country."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "Draft for the spring print run"
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m3"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::t7"
+        metadata
+            x_topicmap
+                kind "include"
+                order 4
+                note "Repeated at the end of the book."
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i6" as "assoc"
+    with
+        id "conf::i6"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i7" as "assoc"
+    with
+        id "conf::i7"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+relation "conf::i8" as "assoc"
+    with
+        id "conf::i8"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i9" as "assoc"
+    with
+        id "conf::i9"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::t4"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i10" as "assoc"
+    with
+        id "conf::i10"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::t5"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+relation "conf::i11" as "assoc"
+    with
+        id "conf::i11"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::t6"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i12" as "assoc"
+    with
+        id "conf::i12"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::t7"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::x1" as "assoc"
+    with
+        id "conf::x1"
+        endpoints
+            item
+                definition
+                    id "conf::t3"
+            item
+                definition
+                    id "conf::t4"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "When the kettle is scaled up, see"
+
+relation "conf::x2" as "assoc"
+    with
+        id "conf::x2"
+        endpoints
+            item
+                definition
+                    id "conf::t6"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "Before you open the base, read"
+                note "Added after a customer call."
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A full map: four maps, seven topics, notes on a map, a topic, an include and a cross-reference, the root named by its id, Warranty reached in the Help map and used again as a reuse line, two cross-references as chips, a note element of the drawing"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::i7"
+                item
+                    id "conf::i8"
+                item
+                    id "conf::i9"
+                item
+                    id "conf::i10"
+                item
+                    id "conf::i11"
+                item
+                    id "conf::i12"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+        projection
+            options
+                root "handbook"
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

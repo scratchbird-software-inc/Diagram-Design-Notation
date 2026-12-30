@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-a"
+
+element "conf::t" as "object"
+    with
+        id "conf::t"
+        title "Topic"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t"
+                body "Text."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::t"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A root that is no map id is an error: the default root is drawn"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::t"
+                item
+                    id "conf::i1"
+        projection
+            options
+                root "nothing"
+        background
+            color "#ffffff"

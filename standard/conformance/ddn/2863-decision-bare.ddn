@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "proposed"
+                question "Should the list move?"
+        members
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Add an export"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-02-02"
+                status "rejected"
+                question "Do we need an export?"
+        members
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Decisions with only a title, a date, a status and a question draw only their header and question: no section is drawn for what is not written"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

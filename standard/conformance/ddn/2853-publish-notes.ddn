@@ -1,0 +1,82 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+                note "Reviewed every quarter"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+                note "Needs new screenshots"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Mounting"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+                note "Photos by the workshop"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_publish
+                kind "ref"
+                note "Mount it before you ride"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::t2"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_publish
+                kind "ref"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "Notes of the topics and of the profiles are listed in that order, and the link text of each counted reference stands after its two topics in the list of references"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

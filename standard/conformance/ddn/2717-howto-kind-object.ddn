@@ -1,0 +1,93 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "A task"
+        metadata
+            x_howto
+                kind "task"
+                order 2
+
+element "conf::x2" as "object"
+    with
+        id "conf::x2"
+        title "No kind written"
+        metadata
+            x_howto
+                note "Nothing else"
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "No kettle"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "You have no kettle"
+        members
+            item
+                id "conf::a1s0"
+            item
+                id "conf::a1s1"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Heat a pan"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1s1" as "object"
+    with
+        id "conf::a1s1"
+        title "Odd"
+        metadata
+            x_howto
+                kind "task"
+                order 2
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "An object with another kind (task) outside every container, or with no kind, is not read and is listed; inside an alternative only a step is read"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a1s1"
+        projection
+            options
+        background
+            color "#ffffff"

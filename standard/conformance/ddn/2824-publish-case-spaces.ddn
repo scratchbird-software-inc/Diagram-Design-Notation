@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Intranet"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "  staff ;  Contract   workers"
+                variants " Web "
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Holiday rules"
+        metadata
+            x_publish
+                kind "topic"
+                for "Staff"
+                variant "WEB"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Site map"
+        metadata
+            x_publish
+                kind "topic"
+                for "contract workers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "Words are compared ignoring capital letters and extra spaces: Staff and  staff  are one word, and the cell shows the word as the topic wrote it"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

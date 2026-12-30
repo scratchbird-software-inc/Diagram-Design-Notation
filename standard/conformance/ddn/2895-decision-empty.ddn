@@ -1,0 +1,23 @@
+version ddn-next-1
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Stray alternative"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Why."
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "No decision is a warning: only the caption 0 decisions, 0 alternatives, 0 approvals, 0 supersessions stands, with the fixed note and the line for what is not drawn (the only element is an object outside every decision, because a picture needs one element to belong to)"
+        selection
+            include
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

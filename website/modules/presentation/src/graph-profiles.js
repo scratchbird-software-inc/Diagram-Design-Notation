@@ -36,6 +36,7 @@ import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computePm, pmCaption } from '../../profiles/src/pm.js';
 import { computeSup, supCaption } from '../../profiles/src/sup.js';
+import { docPublish } from './doc-publish.js';
 import { procurementFlow } from './procurement-flow.js';
 import { computeVal, valCaption } from '../../profiles/src/val.js';
 import { computeRbac, rbacCaption } from '../../profiles/src/rbac.js';
@@ -52,11 +53,15 @@ import { processDiscovery } from './process-discovery.js';
 import { roleResp } from './role-resp.js';
 import { calendarEvents } from './calendar-events.js';
 import { emissionsInventory } from './emissions-inventory.js';
+import { docTutorial } from './tutorial.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
+import { docHowto } from './howto.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
+import { docReference } from './refdoc.js';
 import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
 import { bimIssues } from './bim-issues.js';
 import { stakeholderMap } from './stakeholder-map.js';
+import { docExplain } from './doc-explain.js';
 import { computeCausal, causalCaption, CAUSAL_MAX_VARIABLES } from '../../profiles/src/causal.js';
 import { computeSpag, spagCaption, spagLengthText } from '../../profiles/src/spag.js';
 import { computeCheck, checkCaption, checkNumber, tallyStrokes, tallyWidth, TALLY_HEIGHT, TALLY_OVERSHOOT } from '../../profiles/src/check.js';
@@ -79,8 +84,10 @@ import { computeForce, forceName, forceCountText, forceWeight, FORCE_SIDES } fro
 import { computeA3, a3Name, a3Description, a3OwnerText, a3MeasureText, a3CountsActions, A3_SECTIONS } from '../../profiles/src/a3.js';
 import { bimRequirements } from './bim-requirements.js';
 import { wardleyMap } from './wardley-map.js';
+import { topicmap } from './topicmap.js';
 import { scorMap } from './scor-map.js';
 import { circularReturns } from './circular-returns.js';
+import { decisionHistory } from './decision-history.js';
 import { productionFlow } from './production-flow.js';
 import { capabilityPlan } from './capability-plan.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf } from './model.js';
@@ -11796,6 +11803,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(slrReview(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mon.board@1')
         return { entries: resolvedText(monBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.publish@1')
+        return { entries: resolvedText(docPublish(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'procurement.flow@1')
         return { entries: resolvedText(procurementFlow(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'sup.record@1')
@@ -11834,6 +11843,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(calendarEvents(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'emissions.inventory@1')
         return { entries: resolvedText(emissionsInventory(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.tutorial@1')
+        return { entries: resolvedText(docTutorial(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'cohort.retention@1')
         return { entries: resolvedText(cohortRetention(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scenario.calc@1')
@@ -11842,20 +11853,28 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(processConformance(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'capability.plan@1')
         return { entries: resolvedText(capabilityPlan(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.howto@1')
+        return { entries: resolvedText(docHowto(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'attribution.record@1')
         return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'process.performance@1')
         return { entries: resolvedText(processPerformance(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'org.change@1')
         return { entries: resolvedText(orgChange(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.reference@1')
+        return { entries: resolvedText(docReference(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'olap.cube@1')
         return { entries: resolvedText(olapCube(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'bim.issues@1')
         return { entries: resolvedText(bimIssues(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'stakeholder.map@1')
         return { entries: resolvedText(stakeholderMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.explain@1')
+        return { entries: resolvedText(docExplain(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'causal.loop@1')
         return { entries: resolvedText(causalLoop(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'decision.history@1')
+        return { entries: resolvedText(decisionHistory(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'production.flow@1')
         return { entries: resolvedText(productionFlow(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'circular.returns@1')
@@ -11892,6 +11911,8 @@ export function projectGraphProfile(snapshot, view, entries, options = {}) {
         return { entries: resolvedText(bimRequirements(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'wardley.map@1')
         return { entries: resolvedText(wardleyMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.topicmap@1')
+        return { entries: resolvedText(topicmap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'scor.map@1')
         return { entries: resolvedText(scorMap(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'force.field@1')

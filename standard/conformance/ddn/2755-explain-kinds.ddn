@@ -1,0 +1,55 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "What do the kinds look like?"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A concept explains a word"
+        metadata
+            x_explain
+                kind "concept"
+                text "It says what something is."
+
+element "conf::r" as "object"
+    with
+        id "conf::r"
+        title "A rationale gives a reason"
+        metadata
+            x_explain
+                kind "rationale"
+                text "It says why a choice was made."
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "An alternative names another way"
+        metadata
+            x_explain
+                kind "alternative"
+                text "It says what else could have been done."
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "The three kinds of section, each with its kind label and colour (concept blue, rationale green, alternative amber); the kind is also written as a word"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::c"
+                item
+                    id "conf::r"
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"

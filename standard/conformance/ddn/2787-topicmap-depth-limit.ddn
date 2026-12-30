@@ -1,0 +1,248 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Level 0"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Level 1"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m1"
+
+element "conf::m2" as "container"
+    with
+        id "conf::m2"
+        title "Level 2"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m2"
+
+element "conf::m3" as "container"
+    with
+        id "conf::m3"
+        title "Level 3"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m3"
+
+element "conf::m4" as "container"
+    with
+        id "conf::m4"
+        title "Level 4"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m4"
+
+element "conf::m5" as "container"
+    with
+        id "conf::m5"
+        title "Level 5"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m5"
+
+element "conf::m6" as "container"
+    with
+        id "conf::m6"
+        title "Level 6"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m6"
+
+element "conf::m7" as "container"
+    with
+        id "conf::m7"
+        title "Level 7"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m7"
+
+element "conf::t" as "object"
+    with
+        id "conf::t"
+        title "Bottom topic"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t"
+                body "Written at the deepest level."
+
+relation "conf::i0" as "assoc"
+    with
+        id "conf::i0"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::m2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::m3"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::m4"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m4"
+            item
+                definition
+                    id "conf::m5"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m5"
+            item
+                definition
+                    id "conf::m6"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i6" as "assoc"
+    with
+        id "conf::i6"
+        endpoints
+            item
+                definition
+                    id "conf::m6"
+            item
+                definition
+                    id "conf::m7"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i9" as "assoc"
+    with
+        id "conf::i9"
+        endpoints
+            item
+                definition
+                    id "conf::m7"
+            item
+                definition
+                    id "conf::t"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "Eight maps one inside the next: the outline has six levels, the map at the sixth level is not expanded (a line says so, and a warning) and the two maps under it are listed as not in the outline"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::m4"
+                item
+                    id "conf::m5"
+                item
+                    id "conf::m6"
+                item
+                    id "conf::m7"
+                item
+                    id "conf::t"
+                item
+                    id "conf::i0"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+                item
+                    id "conf::i9"
+        projection
+            options
+        background
+            color "#ffffff"

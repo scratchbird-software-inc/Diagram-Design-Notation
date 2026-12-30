@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "First step"
+        metadata
+            x_tutorial
+                kind "step"
+                order "1"
+                action "Do the first thing."
+                outcome "The first thing is done."
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "Second step"
+        metadata
+            x_tutorial
+                kind "step"
+                order "2"
+                action "Do the second thing."
+                outcome "The second thing is done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "An order written as a text of digits (2) is read like a number; the badge shows the number"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+        background
+            color "#ffffff"
