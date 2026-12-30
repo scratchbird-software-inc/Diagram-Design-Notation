@@ -1,0 +1,52 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Add a card"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Add the first card."
+                outcome "One card."
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "add a card"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Add the second card."
+                outcome "Two cards."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "Two steps with one title ignoring capital letters are a warning: both are drawn and counted"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+        background
+            color "#ffffff"

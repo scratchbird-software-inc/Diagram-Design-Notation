@@ -546,5 +546,36 @@
   },
   "x_calevent": {
     "object": "meta_x_calevent_entry"
+  },
+  "x_tutorial": {
+    "container": "meta_x_tutorial_tutorial",
+    "object": "meta_x_tutorial_step"
+  },
+  "x_howto": {
+    "container": "meta_x_howto_alternative",
+    "object": "meta_x_howto_object"
+  },
+  "x_refdoc": {
+    "container": "meta_x_refdoc_section",
+    "object": "meta_x_refdoc_entry"
+  },
+  "x_explain": {
+    "object": "meta_x_explain_element",
+    "assoc": "meta_x_explain_link"
+  },
+  "x_topicmap": {
+    "container": "meta_x_topicmap_map",
+    "object": "meta_x_topicmap_topic",
+    "assoc": "meta_x_topicmap_link"
+  },
+  "x_publish": {
+    "container": "meta_x_publish_profile",
+    "object": "meta_x_publish_topic",
+    "assoc": "meta_x_publish_ref"
+  },
+  "x_decision": {
+    "container": "meta_x_decision_decision",
+    "object": "meta_x_decision_item",
+    "assoc": "meta_x_decision_supersession"
   }
 }

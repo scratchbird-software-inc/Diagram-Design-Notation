@@ -1,0 +1,194 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Library"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Hardware"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m1"
+
+element "conf::m2" as "container"
+    with
+        id "conf::m2"
+        title "Kitchen"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m2"
+
+element "conf::m3" as "container"
+    with
+        id "conf::m3"
+        title "Small appliances"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m3"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Kettle"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t1"
+                body "Boils water."
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Toaster"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t2"
+                body "Browns bread."
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Warranty rules"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t3"
+                body "Apply to every product."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::m2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m2"
+            item
+                definition
+                    id "conf::m3"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m3"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i6" as "assoc"
+    with
+        id "conf::i6"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "Maps inside maps: a map included by a map is shown once with its own includes under it, indented by level (1, 1.1, 1.1.1)"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::m2"
+                item
+                    id "conf::m3"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::i6"
+        projection
+            options
+        background
+            color "#ffffff"

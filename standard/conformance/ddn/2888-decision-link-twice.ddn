@@ -1,0 +1,73 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Old"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-01-01"
+                status "proposed"
+                question "Q1?"
+        members
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "New"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Q2?"
+        members
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_decision
+                kind "supersedes"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_decision
+                kind "supersedes"
+                note "Written twice."
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Two supersessions for the same ordered pair are an error: the second is left out and listed; the opposite direction is another pair (and a cycle)"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

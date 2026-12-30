@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                variants "web"
+                policy "fail"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Print"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                variants "print"
+                policy "omit"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "Profiles and no topic is a warning: the profiles are listed with 0 of 0 topics"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,248 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web guide"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                variants "web"
+                policy "omit"
+                note "Published on the support site."
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Printed manual"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers; installers"
+                variants "print"
+                policy "fail"
+
+element "conf::p3" as "container"
+    with
+        id "conf::p3"
+        title "Installer pack"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "installers"
+                variants "web; print"
+                policy "fail"
+                note "Sent to partner shops with each pallet."
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Safety notes"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+                note "Reviewed by the safety officer each spring."
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Warranty terms"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+                for "customers; installers"
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+element "conf::t4" as "object"
+    with
+        id "conf::t4"
+        title "Mounting on a bike"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; installers"
+
+element "conf::t5" as "object"
+    with
+        id "conf::t5"
+        title "Wiring to a hub dynamo"
+        metadata
+            x_publish
+                kind "topic"
+                required "no"
+                for "installers"
+
+element "conf::t6" as "object"
+    with
+        id "conf::t6"
+        title "Video walkthrough"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+                variant "web"
+                note "Captions in three languages."
+
+element "conf::t7" as "object"
+    with
+        id "conf::t7"
+        title "Quick-start card"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+                variant "print"
+
+element "conf::t8" as "object"
+    with
+        id "conf::t8"
+        title "Torque table"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+                variant "print; web"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::t3"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_publish
+                kind "ref"
+                note "Read before the first ride"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::t3"
+            item
+                definition
+                    id "conf::t4"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::t4"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l4" as "assoc"
+    with
+        id "conf::l4"
+        endpoints
+            item
+                definition
+                    id "conf::t5"
+            item
+                definition
+                    id "conf::t8"
+        metadata
+            x_publish
+                kind "ref"
+                note "Use the values in the table"
+
+relation "conf::l5" as "assoc"
+    with
+        id "conf::l5"
+        endpoints
+            item
+                definition
+                    id "conf::t6"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_publish
+                kind "ref"
+
+relation "conf::l6" as "assoc"
+    with
+        id "conf::l6"
+        endpoints
+            item
+                definition
+                    id "conf::t7"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_publish
+                kind "ref"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "The conditional publication plan under the night theme: the cells keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::t4"
+                item
+                    id "conf::t5"
+                item
+                    id "conf::t6"
+                item
+                    id "conf::t7"
+                item
+                    id "conf::t8"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+                item
+                    id "conf::l4"
+                item
+                    id "conf::l5"
+                item
+                    id "conf::l6"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

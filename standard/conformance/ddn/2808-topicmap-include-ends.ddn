@@ -1,0 +1,116 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "First"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Text."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Second"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Text."
+
+element "conf::n1" as "note"
+    with
+        id "conf::n1"
+        title "A note of the drawing"
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::n1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "An include from a topic, and one to an element that is neither a topic nor a map (a note), are errors: both are not counted and are written under Not counted"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::n1"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+        projection
+            options
+        background
+            color "#ffffff"
+
+    use "conf::n1" named "appearance:n1"
+        with
+            id "appearance:n1"
+            position
+                x 0
+                y 0
+            pinned true
+            size
+                width 150
+                height 60

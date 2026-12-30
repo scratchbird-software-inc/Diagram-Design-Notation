@@ -1,0 +1,81 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "guide"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Spaced"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "two words"
+                body "Has two words."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Shared one"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "GUIDE"
+                body "Same id as the map."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "An id that is not one word, and an id two elements share (ignoring capitals), are errors: the first is drawn as written in the reuse table; the second is drawn on both rows"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+        background
+            color "#ffffff"

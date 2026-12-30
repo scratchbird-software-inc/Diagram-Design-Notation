@@ -1,0 +1,38 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+        members
+            item
+                id "conf::t1"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A topic written inside a profile is an error: the topic is still drawn as a topic of its own"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

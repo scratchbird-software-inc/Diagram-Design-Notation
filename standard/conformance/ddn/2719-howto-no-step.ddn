@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "A kettle"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "No step is a warning: the goal and the prerequisites are drawn, with the caption 1 prerequisite, 0 steps, 0 alternatives and no procedure and no counts"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::p1"
+        projection
+            options
+        background
+            color "#ffffff"

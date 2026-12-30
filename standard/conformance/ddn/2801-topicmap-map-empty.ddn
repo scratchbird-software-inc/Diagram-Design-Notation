@@ -1,0 +1,80 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Empty part"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m1"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Only topic"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Alone."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A map that includes nothing is a warning: it is drawn as a heading with no rows under it and has one blank row in the order table"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+        background
+            color "#ffffff"

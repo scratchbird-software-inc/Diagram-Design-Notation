@@ -1,0 +1,47 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Press kit"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "press"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A profile that keeps no topic is a warning: its column is all out and its block lists none"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

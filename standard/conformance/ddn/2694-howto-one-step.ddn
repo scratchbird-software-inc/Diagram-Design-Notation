@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Open the door"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Turn the handle"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "The smallest how-to: a goal and one step. The caption reads 0 prerequisites, 1 step, 0 alternatives; there is no checklist and no side branch"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+        projection
+            options
+        background
+            color "#ffffff"

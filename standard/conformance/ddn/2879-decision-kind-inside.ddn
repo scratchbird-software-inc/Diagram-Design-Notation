@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "proposed"
+                question "Should the list move?"
+        members
+            item
+                id "conf::ak0"
+            item
+                id "conf::ak1"
+            item
+                id "conf::ak2"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "Database"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "No overwriting."
+
+element "conf::ak1" as "object"
+    with
+        id "conf::ak1"
+        title "Odd one"
+        metadata
+            x_decision
+                kind "task"
+
+element "conf::ak2" as "object"
+    with
+        id "conf::ak2"
+        title "Unfinished"
+        metadata
+            x_decision
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "An element inside a decision with another kind (task) is an error, and one with no kind is a warning while drafting and an error in a review: neither is read and each is listed"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::ak1"
+                item
+                    id "conf::ak2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,26 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "ruling"
+                date "2026-01-14"
+                status "proposed"
+                question "Should the list move?"
+        members
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "A decision with another kind (ruling) is an error; it is still drawn as a decision"
+        selection
+            include
+                item
+                    id "conf::a"
+        projection
+            options
+        background
+            color "#ffffff"

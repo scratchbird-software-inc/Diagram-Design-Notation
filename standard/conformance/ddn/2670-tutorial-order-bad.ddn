@@ -1,0 +1,97 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+            item
+                id "conf::t1s2"
+            item
+                id "conf::t1s3"
+            item
+                id "conf::t1s4"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Letters"
+        metadata
+            x_tutorial
+                kind "step"
+                order "abc"
+                action "Do the first thing."
+                outcome "Done."
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "Zero"
+        metadata
+            x_tutorial
+                kind "step"
+                order 0
+                action "Do the second thing."
+                outcome "Done."
+
+element "conf::t1s2" as "object"
+    with
+        id "conf::t1s2"
+        title "Fraction"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1.5
+                action "Do the third thing."
+                outcome "Done."
+
+element "conf::t1s3" as "object"
+    with
+        id "conf::t1s3"
+        title "Too large"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1000
+                action "Do the fourth thing."
+                outcome "Done."
+
+element "conf::t1s4" as "object"
+    with
+        id "conf::t1s4"
+        title "Good"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do the fifth thing."
+                outcome "Done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "An order that is not a whole number from 1 to 999 (abc, 0, 1.5, 1000) is an error: it is drawn as written (order not read), the badge is a question mark and it is left out of the order check"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+                item
+                    id "conf::t1s2"
+                item
+                    id "conf::t1s3"
+                item
+                    id "conf::t1s4"
+        background
+            color "#ffffff"

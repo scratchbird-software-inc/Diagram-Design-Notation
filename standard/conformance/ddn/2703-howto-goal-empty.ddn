@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        metadata
+            x_howto
+                kind "goal"
+                note "To be written"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "A goal with no text is a warning while drafting and an error in a review: it is left out and listed, and the banner reads no goal written"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+        projection
+            options
+        background
+            color "#ffffff"

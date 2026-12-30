@@ -1,0 +1,40 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "approved"
+                question "Should the list move?"
+        members
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Add an export"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-02-02"
+                status "proposed"
+                question "Do we need an export?"
+        members
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "A status that is not one of the four words (approved) is an error: the stamp reads approved (not read) with a dashed outline and the decision is not counted by status"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+        projection
+            options
+        background
+            color "#ffffff"

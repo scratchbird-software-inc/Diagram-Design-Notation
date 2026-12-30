@@ -16061,6 +16061,409 @@
       "capability_state": "specified; redesigned implementation and acceptance evidence required"
     },
     {
+      "id": "decision.history@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/decision.history@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/decision.history@1",
+      "schema_definition": "profile_decision.history@1",
+      "catalogue": [
+        "C130"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "There are no view options. A decision is an element with the role container (x_decision.kind decision, optional): its title is the decision, x_decision.date its date as text (never compared, never read as a timestamp), x_decision.status one of the fixed words proposed, accepted, rejected and superseded, x_decision.question the question that was decided, x_decision.rationale the reason given (optional) and x_decision.note text listed in the notes. The decisions are drawn in the order written. What a decision holds is written inside it as elements with the role object, each with x_decision.kind: alternative (the title is the option, x_decision.reason its reason, x_decision.chosen the word yes on at most one, or no), approval (the title is the name of the approver, x_decision.role and x_decision.date are text), evidence (the title is a short text drawn as a chip; it is never opened, looked up or resolved) and change (the title is a change made, in the order written). A supersession is a connector with the relation role assoc (x_decision.kind supersedes, optional) from the newer decision to the older one; x_decision.note is text. Names and words are matched ignoring capital letters and extra spaces. Elements with the role note stand to the right.",
+        "The derived values are only these. d, a, p and s, the numbers of decisions, alternatives, approvals and supersessions drawn; the number of decisions with each status word; for each decision its numbers of alternatives, approvals, evidence chips and changes, its chosen alternative, and the decisions it supersedes and the decisions that supersede it; and the plain checks of the structure, written in the picture in these words: no choice (an accepted decision with no alternative marked chosen), no approval (an accepted decision with no approval), no successor (a decision whose status is superseded and that no other decision supersedes), status words disagree (an accepted decision that another decision supersedes: an error) and supersession cycle (decisions that supersede each other, directly or through others: an error). The caption reads d decisions, a alternatives, p approvals, s supersessions. Nothing is compared with a date, a clock, a signature or another file, nothing is run, published, graded or certified, and no hash or signature is produced or checked.",
+        "DDN-DECISION-DECISION: a kind other than decision, a status that is not one of the four words and two decisions with the same title ignoring capital letters (a warning) are reported; a decision with no title, date, status or question is a warning while drafting and an error in a review. DDN-DECISION-KIND: an element inside a decision with a kind that is not alternative, approval, evidence or change is an error; an element with no kind is a warning while drafting and an error in a review. DDN-DECISION-ALTERNATIVE: a chosen that is not yes or no and more than one alternative marked chosen in a decision are errors; an alternative with no text or no reason is a warning while drafting and an error in a review. DDN-DECISION-APPROVAL: an approval with no name, role or date is a warning while drafting and an error in a review. DDN-DECISION-TEXT: an evidence chip or a change with no text is a warning while drafting and an error in a review. DDN-DECISION-SUPERSEDES (error): a link kind other than supersedes, a link that does not join two decisions, a decision that supersedes itself, a second supersession for the same ordered pair and a supersession cycle. DDN-DECISION-STATUS (error): a decision that is accepted and is superseded by another. DDN-DECISION-GAP (warning): no choice, no approval, no successor. DDN-DECISION-OUTSIDE (error): a decision inside a decision, an object inside an object, an element outside every decision. DDN-DECISION-LIMIT (error): more than 20 decisions, 6 alternatives, 6 approvals, 8 evidence chips or 8 changes in one decision, or more than 24 supersessions (the rest are listed under the picture). DDN-DECISION-EMPTY (warning): no decision. Not in version 1: signatures, hashes or timestamps, tamper-proof recordkeeping, links that are opened or resolved, an ordering or checking of the dates, and any claim about how good a decision was."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Decision histories (initial pack): the decisions stand one under the other in the order written, each a card with a number, a status stamp (proposed, accepted, rejected or superseded, also written as a word), its date, its question, its alternatives (each with its reason, the chosen one marked with the word chosen), its rationale, its evidence as chips, its changes made as a numbered list and its approvals (the approver, the role and the date) as a small table; a supersession is an arrow from the newer decision to the older one it supersedes, drawn in a gutter at the right. Under the cards a table of the decisions with their counts, the status counts, how the numbers were computed, the plain checks (no choice, no approval, no successor, status words that disagree, a supersession cycle), the notes and what is written but not drawn. The fixed note says that a file you can edit is a record, not legal proof. Nothing is run, published, signed, graded or certified: the picture records what the author wrote and counts it.",
+      "exclusions": [
+        "tamper-proof legal recordkeeping in a standalone mutable file",
+        "signatures, hashes or timestamps (none is produced or checked)",
+        "opening, looking up or resolving a link or a reference",
+        "checking or ordering the dates",
+        "running, publishing, grading or certifying anything",
+        "any claim about how good a decision was"
+      ],
+      "editor_requirements": [
+        "Create one container for each decision (with a date, a status, a question and a rationale); inside it one object for each alternative (kind alternative, a reason, and chosen yes on the one that was chosen), approval (kind approval, the approver as the title, a role and a date), evidence chip (kind evidence) and change made (kind change); connect each newer decision to the older one it supersedes."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "decision-history"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/decision-history-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "doc.publish@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/doc.publish@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/doc.publish@1",
+      "schema_definition": "profile_doc.publish@1",
+      "catalogue": [
+        "C129"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "There are no view options. An output profile is an element with the role container (x_publish.kind profile, optional): its title is the name of the output as the author words it; x_publish.audiences is a text of audience words separated by semicolons (at least one); x_publish.variants is a text of variant words separated by semicolons (optional); x_publish.policy is the reference policy, one of the words fail and omit; x_publish.note is listed in the notes. Nothing is written inside a profile. A topic is an element with the role object (x_publish.kind topic, optional): its title is the topic; x_publish.required is yes or no (optional, no when absent); x_publish.for is a text of audience words separated by semicolons and x_publish.variant a text of variant words separated by semicolons (each optional, an empty list meaning all); x_publish.note is text. A reference is a connector with the relation role assoc (x_publish.kind ref, optional) from a topic to another topic; x_publish.note is its link text. Words are compared ignoring capital letters and extra spaces. A reference is authored text and is never opened or resolved outside the plan. Elements with the role note stand to the right.",
+        "The derived values are only these. A topic is in a profile when its For list is empty or shares a word with the audiences of the profile, and its Variant list is empty or shares a word with the variants of the profile; otherwise it is out, and the cell of the matrix says in or out with the words of the rule: in with the matched audience and variant words (or all audiences, all variants), out with no audience match, no variant match or both, and required topic lost for a required topic. For each profile: how many topics are in, the required topics it would drop, and the references from a topic that is in to a topic that is out (unresolved). A reference is counted once for a pair of topics. At most 6 profiles and 40 topics are drawn. The caption reads t topics, p profiles, r references. Nothing is scored, ranked or inferred, and no audience is read from a person.",
+        "DDN-PUBLISH-KIND (error): a profile with a kind other than profile, a topic with a kind other than topic, a reference with a kind other than ref (the last two are not counted). DDN-PUBLISH-TOPIC and DDN-PUBLISH-PROFILE: a topic or a profile with no title, and a profile with no audience, are warnings while drafting and errors in a review. DDN-PUBLISH-POLICY: a policy that is not fail or omit is an error; no policy is a warning while drafting and an error in a review. DDN-PUBLISH-REQUIRED (error): a required value that is not yes or no. DDN-PUBLISH-WORDS (warning): an empty word or a repeated word in a list of words. DDN-PUBLISH-LINK (error): a reference that does not go from a topic to another topic, and a reference from a topic to itself (not counted). DDN-PUBLISH-LOSS (error): a required topic that a profile would drop, naming the topic and the profile. DDN-PUBLISH-UNRESOLVED: a reference from a topic that is in a profile to a topic that is out of it is an error under the policy fail and a warning, naming the dropped reference, under omit or when the policy is not read. DDN-PUBLISH-DUPLICATE (warning): two topics or two profiles with the same title, the same reference twice. DDN-PUBLISH-UNUSED (warning): an optional topic that is in no profile. DDN-PUBLISH-OUTSIDE (error): a topic or a profile written inside a profile, an element inside a topic. DDN-PUBLISH-EMPTY (warning): no topic, no profile, a profile with no topic in it. DDN-PUBLISH-LIMIT (error): more than 6 profiles or more than 40 topics (the rest is not drawn and is listed). There is no diagnostic about which audiences or variants exist, how many topics a profile holds, the words chosen or the people behind an audience. Not in version 1: building, publishing, sending or checking any output, resolving a reference against another diagram, inferring an audience, scoring or ranking a topic, conditions other than audience and variant words, and a policy other than fail and omit."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Conditional publication (initial pack): a matrix of the topics by output profile, each cell saying in or out with the words of the one rule that decided it (the matched audience and variant words, or no audience match, no variant match), a table of the profiles (audiences, variants, policy, how many topics are in, how many required topics are lost, how many references are unresolved), for each profile its resolved topics, its lost required topics and its reference problems, and the lists of the references, the notes and what is not drawn. A topic is an object with an optional required yes or no, an audience list For and a variant list Variant (words separated by semicolons; an empty list means all); an output profile is a container with audiences, variants and a reference policy fail or omit; a reference is a connector (assoc) from one topic to another with an optional link text. A topic is in a profile when its For list is empty or shares a word with the audiences of the profile and its Variant list is empty or shares a word with the variants of the profile. A required topic that a profile would drop is an error that names both, an unresolved reference is an error under the policy fail and a warning that names the dropped reference under omit. At most 6 profiles and 40 topics are drawn. It is a plan written by hand: nothing is built, published, sent, graded or certified, a reference is never opened, and no audience is read from a person.",
+      "exclusions": [
+        "hidden loss of required content",
+        "inferring an audience from sensitive data or from a person",
+        "building, publishing, sending or certifying an output",
+        "resolving a reference outside the plan",
+        "conditions other than audience and variant words",
+        "a score or ranking of a topic or a profile"
+      ],
+      "editor_requirements": [
+        "Create one container for each output profile (its audiences, variants and policy fail or omit) and one object for each topic (title, required yes or no, the For and Variant words); connect a topic to each topic it refers to with a connector of assoc and give the connector its link text."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "role-resp"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/doc-publish-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "doc.topicmap@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/doc.topicmap@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/doc.topicmap@1",
+      "schema_definition": "profile_doc.topicmap@1",
+      "catalogue": [
+        "C128"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "The view option is root (text, optional): the id word of the map whose outline is drawn, matched ignoring capital letters; by default the first map (in the order written) that no other map includes, and the first map when every map is included. A root that is no map's id is an error and the default is used. A map is an element with the role container (x_topicmap.kind map, optional): its title is the map; x_topicmap.id is its id word (letters, digits, points, hyphens and underscores, at most 40 characters, written once in the whole view) and x_topicmap.note is text. A topic is an element with the role object (x_topicmap.kind topic, optional): its title, x_topicmap.id (an id word), x_topicmap.body (text, the body of the topic) and x_topicmap.note (text). An include is a connect with the relation role assoc with x_topicmap.kind include, from a map to a topic or a map, and x_topicmap.order (a whole number from 1 to 9999, a number or a text); a cross-reference is a connect with the relation role assoc with x_topicmap.kind xref, from a topic to a different topic, and x_topicmap.link (text, the link text). assoc is used because it is a plain line that claims nothing: the picture draws no line for a connector, the outline shows the includes and the chips show the cross-references. Nothing is read from writing one element inside another. Elements with the role note stand to the right. At most 30 maps and 120 topics are read; the outline has at most 6 levels.",
+        "The outline is built from the root map by following its includes in the order of their order numbers (equal numbers in the order written; an include with no readable order after the others), depth first, and numbered 1, 2 and 1.1, 1.2. A topic is shown in full where it is first reached, with its title, id and body, the words also in n maps (n is the number of other maps that include it) and one chip for each of its cross-references (the link text, the title of the target and the number where the target is shown or the words not in this map); reached again it is a reuse line naming the number where it was shown. A map is shown once and then its includes; reached again it is a reuse line; a map that is already above on the same path is a cycle line and is not followed; a map at the sixth level is not expanded. The derived values are only these: the counts in the caption (topics, maps, includes, cross-references), the numbers, the reuse count of each topic (the number of different maps that include it) and the cycles. Nothing is published, converted, run or resolved, and no word is inferred.",
+        "DDN-TOPICMAP-KIND: a map kind other than map, a topic kind other than topic (not counted) and a connector kind other than include or xref (not counted) are errors; a connector with no kind is a warning while drafting and an error in a review. DDN-TOPICMAP-TITLE: a map or a topic with no title is a warning while drafting and an error in a review. DDN-TOPICMAP-ID: a missing id word is a warning while drafting and an error in a review; an id that is not one word of the allowed characters, or that two elements have, is an error. DDN-TOPICMAP-BODY: a topic with no body is a warning while drafting and an error in a review. DDN-TOPICMAP-INCLUDE (error): an include that does not run from a map to a topic or a map (not counted); a link text written on an include is a warning (listed, not read). DDN-TOPICMAP-ORDER: an include with no order is a warning while drafting and an error in a review; an order that is not a whole number from 1 to 9999 is an error; two includes of one map with the same order are a warning. DDN-TOPICMAP-XREF: a cross-reference that does not run from a topic to a different topic is an error (not counted); one with no link text is a warning while drafting and an error in a review; an order written on a cross-reference is a warning (listed, not read). DDN-TOPICMAP-DUPLICATE (warning): two maps or two topics with one title ignoring capital letters, the same element included twice in one map (the first is used), the same cross-reference written twice. DDN-TOPICMAP-CYCLE (error): a map that includes itself through other maps, naming the cycle. DDN-TOPICMAP-ROOT (error): a root that is no map's id. DDN-TOPICMAP-UNUSED (warning): a topic that no map includes. DDN-TOPICMAP-TARGET (warning): a cross-reference of a topic shown in the outline whose target is not in the outline (target not in this map). DDN-TOPICMAP-LIMIT (warning): more than 30 maps or 120 topics (the others are listed, not read), or a map that is not expanded at the sixth level. DDN-TOPICMAP-OUTSIDE (error): an element written inside a map or a topic. DDN-TOPICMAP-EMPTY (warning): no map, no topic, a map that includes nothing. There is no diagnostic about the length of a body, the number of includes or the words of a link text. Not in version 1: DITA conformance, DITA import or export, an XSL-FO or any other publishing, scoped publication by filters, following or opening a link, several roots drawn at once, conditional inclusion, and resolving a cross-reference to another diagram."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Topic map (initial pack): reusable topics, maps that include topics or other maps in an order the author gave, and cross-references from topic to topic. A topic is an object with an id word, a title, a body text and an optional note; a map is a container with an id word and a title; an include is an assoc connector of kind include from a map to a topic or a map with a whole-number order; a cross-reference is an assoc connector of kind xref from a topic to a topic with a link text. The picture is the composed outline of the root map (the view option root is the id word of a map; by default the first map that no other map includes): numbered 1, 1.1, 1.2 in the order of the includes, each topic shown in full where it is first reached (title, id, body, \"also in n maps\" and its cross-references as chips with the title and the place of the target), later uses as reuse lines, a map that is already above on its path as a cycle line. Under the outline: the cycles, a table of the order of the includes in each map, a table of the reuse of each topic, and the lists of what the outline does not show, the notes and what is not counted. It records what the author wrote: nothing is published, converted, run or resolved, a cross-reference is authored text and never opened, and the picture does not say DITA.",
+      "exclusions": [
+        "DITA conformance",
+        "DITA import or export",
+        "XSL-FO or any other publishing",
+        "scoped publication by filters",
+        "conditional inclusion",
+        "following or opening a link",
+        "resolving a cross-reference to another diagram"
+      ],
+      "editor_requirements": [
+        "Create one container for each map and one object for each topic (an id word, a title and a body), connect a map to what it includes with an assoc of kind include and an order, connect a topic to another topic with an assoc of kind xref and a link text, and write the id of the map to draw in the view option root if it is not the first map that no other map includes."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "topicmap"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/topicmap-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "doc.explain@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/doc.explain@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/doc.explain@1",
+      "schema_definition": "profile_doc.explain@1",
+      "catalogue": [
+        "C126"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [
+        "assoc"
+      ],
+      "rule_requirements": [
+        "There are no view options. Everything is an element with the role object and x_explain.kind: question (the one question; its title is the question and an optional x_explain.text is a line of context), concept, rationale or alternative (a titled block: the title is the heading and x_explain.text is the text), or evidence (the title is the statement, x_explain.id the id, x_explain.source the source and an optional x_explain.diagram the name of a diagram, kept as text and never opened). An optional x_explain.note on any element is listed in the notes. A link is a connect with the relation role assoc and x_explain.kind supports (optional), written from an evidence item to the rationale or alternative it supports; assoc is used because it is a plain line that claims nothing, the picture draws the evidence as a chip beside the claim. Objects are not written inside one another. Elements with the role note stand to the right.",
+        "The derived values are only counts of what is written: the caption s sections (concepts, rationales and alternatives read), e evidence items and l links read; for each rationale or alternative the number of evidence items linked to it and for each evidence item the number of claims it is linked to, in the evidence map; the rationales and alternatives with no evidence linked and the evidence items linked to no claim, in the checks. A link is read when its kind is supports or is not written, it goes from an evidence item to a rationale or an alternative that are read, and it is the first for that pair. At most 30 sections and 20 evidence items are read, in the order written. Nothing is run, proved, graded, published or certified: the picture states what is linked, not whether it is true.",
+        "DDN-EXPLAIN-KIND: a kind that is not question, concept, rationale, alternative or evidence is an error; an element with no kind is a warning while drafting and an error in a review (it is not read and is listed). DDN-EXPLAIN-QUESTION: no question and a question with no title are warnings while drafting and errors in a review; a second question is an error (it is not read). DDN-EXPLAIN-SECTION: a concept, rationale or alternative with no title (it is left out and listed) or no text is a warning while drafting and an error in a review. DDN-EXPLAIN-EVIDENCE: an evidence item with no id, no statement or no source is a warning while drafting and an error in a review; two with one id, ignoring capital letters, are an error. DDN-EXPLAIN-LINK: a link kind other than supports, a link that does not go from an evidence item to a rationale or an alternative that are read (written the wrong way round, to a concept or to the question, between two claims or between two evidence items, or at an element not read) are errors (the link is not read and is listed); the same link written twice is a warning. DDN-EXPLAIN-LIMIT (error): more than 30 sections or more than 20 evidence items (the rest are not read and are listed). DDN-EXPLAIN-OUTSIDE (error): an element written inside another element (the inner one is not read). DDN-EXPLAIN-EMPTY (warning): no concept, rationale or alternative. There is no diagnostic about whether an explanation is true, complete or well argued, or about a claim with no evidence (the picture says so). Not in version 1: automatic truthfulness, grading, links that refute, several explanations in one picture, resolving or opening a diagram."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Explanation (initial pack): one explanation as a page layout of authored text. A header stands on top with the fixed words Explanation: why, not how, the question, its optional text and a caption (s sections, e evidence items, l links). Under it the concepts, rationales and alternatives stand one under the other in the order written, each a titled block with a kind label, its text and, for a rationale or an alternative with no evidence linked, the words No evidence linked; the evidence items linked to a block stand beside it as chips (id, statement, source and, when written, the diagram as a dashed chip that is only text). Evidence linked to no claim stands under the blocks. An evidence map (claims by evidence) counts the links of each claim and the claims of each evidence item, and the checks, how the numbers are computed, the notes and what is not drawn are written under it. Nothing is run, proved, graded, published or certified: the picture states what is linked, not whether it is true.",
+      "exclusions": [
+        "automatic truthfulness",
+        "a claim that a tutorial and an explanation are interchangeable",
+        "grading, proving or certifying an explanation",
+        "running or publishing anything",
+        "resolving or opening the diagram an evidence item names",
+        "links that refute or weigh evidence"
+      ],
+      "editor_requirements": [
+        "Create one object for the question, one for each concept, rationale and alternative (its title is the heading, its text is the body) and one for each evidence item (its title is the statement, with an id, a source and optionally a diagram name); connect each evidence item to the rationale or alternative it supports with a link of the kind supports."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "explain"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/explain-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "doc.reference@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/doc.reference@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/doc.reference@1",
+      "schema_definition": "profile_doc.reference@1",
+      "catalogue": [
+        "C125"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view options are include (text: the names of the entries to draw, separated by ;, matched ignoring capital letters and extra spaces over every section; absent or only separators means every entry; when present the picture says n of m entries selected) and order (authored, the default, or alphabetical). A section is an element with the role container (x_refdoc.kind section, optional); its title is the section name and an optional x_refdoc.note is listed in the notes. The sections stand one under the other in the order written. An entry is an element with the role object written inside a section with x_refdoc.kind entry: its title is the name, x_refdoc.type a type word (any authored text), x_refdoc.definition the definition, and the optional x_refdoc.default, x_refdoc.constraint and x_refdoc.since (text or a number, drawn as written) and x_refdoc.note. Elements with the role note stand to the right.",
+        "The derived values are only these. For each section the number of its entries (all read, and with a selection the number selected), the number of drawn entries with no definition, and the number of drawn entries that repeat the name of an earlier entry of the same section (ignoring capital letters and extra spaces); for all sections the sums of those. The caption reads s sections, e entries, order authored or alphabetical (with a selection s sections, n of m entries selected, order authored or alphabetical). Alphabetical order compares the names ignoring capital letters, character by character, and keeps entries with the same name in the order written. Nothing is read from a schema, a program or a database, and nothing says that an entry is right, complete or current. At most 120 entries are read: the others are listed under the picture and not drawn.",
+        "DDN-REFDOC-SECTION: a kind other than section is an error; a section with no title is a warning while drafting and an error in a review (it is drawn as no title). DDN-REFDOC-KIND: an element inside a section with a kind other than entry, and an element outside every section with a kind other than entry, are errors (not read, listed); an element with no kind inside a section is a warning while drafting and an error in a review and is read as an entry; an element with no kind outside every section is the same and is not read. DDN-REFDOC-ENTRY: an entry with no name or no type word is a warning while drafting and an error in a review. DDN-REFDOC-DEFINITION: an entry with no definition is a warning while drafting and an error in a review (it is drawn as no definition and counted). DDN-REFDOC-DUPLICATE (error): two entries of one section with the same name. DDN-REFDOC-OPTION (error): an order that is not authored or alphabetical, an include that is not text, and a name in include that is no entry (the option is used for the names that are entries). DDN-REFDOC-OUTSIDE (error): a section inside a section, an entry inside an entry, an entry outside every section. DDN-REFDOC-LIMIT (error): more than 120 entries. DDN-REFDOC-EMPTY (warning): no section; a section with no entry. There is no diagnostic about the quality, the truth or the age of a definition. Not in version 1: reading a schema, a program or a database, generating a reference from anything, links between entries, search, versions of an entry and treating the internal debug form of DDN as a reference."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Reference documentation (initial pack): one reference sheet written by the author. Sections stand one under the other in the order written; each is a sheet with a heading band (the section title and the count of its entries) and a table with one row for each entry: its name, a type word, its definition and the optional default, constraint and since. A contents table counts the entries of each section, the entries with no definition and the entries that repeat a name of their section. The view option include (names of entries separated by ;) draws only those entries and says n of m entries selected; the view option order (authored or alphabetical) sorts the entries of each section. Everything is what the author wrote or pasted: nothing is read from a schema, a program or a database, and nothing says that an entry is right, complete or current.",
+      "exclusions": [
+        "treating the internal debug form of DDN as a stable public reference",
+        "reading or generating anything from a schema, a program or a database",
+        "any claim that an entry is right, complete or current"
+      ],
+      "editor_requirements": [
+        "Create one container for each section, in the order to show them (with an optional note); inside it one object for each entry (kind entry, the name as the title, a type word, a definition and, if wanted, a default, a constraint, a since and a note). Write include and order in the view to show only some entries or to sort them."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "refdoc"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/refdoc-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "doc.howto@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/doc.howto@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/doc.howto@1",
+      "schema_definition": "profile_doc.howto@1",
+      "catalogue": [
+        "C124"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "The view has no options of its own. The goal is an element with the role object and x_howto.kind goal (exactly one; its title is the goal text). A prerequisite is an element with the role object written outside every container with x_howto.kind prerequisite (its title is the text); prerequisites are drawn in the order written as empty boxes. A step is an element with the role object with x_howto.kind step, x_howto.order a whole number from 1 to 99 (the number drawn; no order is used twice in one list), its title the action, an optional x_howto.check text, an optional x_howto.runbook reference text (drawn as a chip, never resolved) and an optional x_howto.note; written outside every container it is a step of the procedure, drawn in ascending order. An alternative is an element with the role container with x_howto.kind alternative, its title the name, x_howto.step the order of the step it is used instead of (a whole number from 1 to 99), x_howto.use_when the text of the use-instead-when line and an optional x_howto.note; it holds its own short steps (objects of kind step with their own order, at most 5) and is drawn to the right of the step it names, in the order written. Elements with the role note stand to the right.",
+        "The derived values are only counts of what was written: the caption p prerequisites, s steps, a alternatives; the steps with a check; the steps with a runbook reference; the steps with an alternative; the steps of the alternatives. A step has an alternative when an alternative's step is its order. Nothing is run, ticked, graded, published or certified, a runbook reference is text that is never resolved, opened or run, and no state of a procedure (done, ticked, skipped) is recorded.",
+        "DDN-HOWTO-KIND: a container kind other than alternative, an object kind other than goal, prerequisite or step outside every container, and an object kind other than step inside an alternative are errors; an element with no kind is a warning while drafting and an error in a review. DDN-HOWTO-GOAL: a second goal is an error (it is left out and listed); no goal and a goal with no text are warnings while drafting and errors in a review. DDN-HOWTO-PREREQ: a prerequisite with no text is a warning while drafting and an error in a review (it is left out and listed). DDN-HOWTO-STEP: an order that is not a whole number from 1 to 99 and an order used twice in one list are errors (the step is left out and listed); a step with no order or no action is a warning while drafting and an error in a review. DDN-HOWTO-ALT: a step that is not a whole number from 1 to 99, a step that is no step of the procedure (an alternative that points at no step) and more than 5 steps in an alternative are errors (the alternative or the extra steps are left out and listed); an alternative with no name, no use_when or no step is a warning while drafting and an error in a review; an alternative with no steps is a warning. DDN-HOWTO-OUTSIDE (error): an alternative inside an alternative, an object inside an object, a goal or a prerequisite inside an alternative. DDN-HOWTO-EMPTY (warning): no step. There is no diagnostic about how good, complete or clear a procedure is. Not in version 1: running or ticking a procedure, a state of a step, resolving or opening a runbook reference, links drawn between steps other than the numbering, alternatives of alternatives and conditions that are evaluated."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "How-to guidance (initial pack): one how-to document drawn as a page layout. A goal banner, a checklist of prerequisites (the boxes are drawn empty and are not interactive), then the procedure as numbered steps one under the other joined by arrows; each step has an action, an optional check text and an optional runbook reference drawn as a chip (text that is never resolved, opened or run). An alternative is a container attached to one step by that step's number, with a use-instead-when text and its own short steps (at most 5); it is drawn as a side branch to the right of the step. The only derived values are counts: the prerequisites, the steps, the alternatives, the steps with a check, with a runbook reference and with an alternative, and the steps of the alternatives; the picture says how they were counted. Nothing is run, ticked, graded, published or certified by the picture.",
+      "exclusions": [
+        "executing procedures just by rendering them",
+        "a recorded state of a step (done, ticked, skipped)",
+        "resolving, opening or running a runbook reference",
+        "conditions that are evaluated",
+        "alternatives of alternatives",
+        "any claim about how good or complete a procedure is"
+      ],
+      "editor_requirements": [
+        "Create one object for the goal (kind goal), one for each prerequisite (kind prerequisite) and one for each step of the procedure (kind step, an order, the action as the title, optionally a check and a runbook reference); create one container for each alternative (kind alternative, a name, the order of the step it is used instead of, and a use_when text) and inside it one object for each of its steps."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "howto"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/howto-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
+      "id": "doc.tutorial@1",
+      "method": "MT01",
+      "workarea": "WA01",
+      "projection": "graph",
+      "native_distribution": false,
+      "profile_pack": "profile/doc.tutorial@1",
+      "render_pack": "projection/graph",
+      "editor_pack": "editor/graph",
+      "contract": "../2026-10-property-codex/profile-contracts.json#/doc.tutorial@1",
+      "schema_definition": "profile_doc.tutorial@1",
+      "catalogue": [
+        "C123"
+      ],
+      "related_catalogue": [],
+      "admitted_roles": [
+        "container",
+        "object"
+      ],
+      "context_roles": [
+        "note"
+      ],
+      "relation_roles": [],
+      "rule_requirements": [
+        "There are no view options. The tutorial is an element with the role container (x_tutorial.kind tutorial, optional): its title is the tutorial title, x_tutorial.audience is the audience line (text) and an optional x_tutorial.note is drawn under it. One tutorial is drawn in a view. A learning step is an element with the role object written inside the tutorial (x_tutorial.kind step, optional): its title is the step title and its optional parts are x_tutorial.order (a whole number from 1 to 999, written as a number or as a text of digits), x_tutorial.action (text), x_tutorial.state (the example state, text such as after step 2 the board has three cards), x_tutorial.diagram (a diagram reference, text on one line of 1 to 120 characters: a view id or a file name, drawn as a chip and never opened), x_tutorial.outcome (the expected outcome, text) and x_tutorial.note (text). Each text has at most 600 characters. Elements with the role note stand to the right.",
+        "The derived values are only these. n, the number of steps inside the tutorial whose kind is step or not written; d, the number of those with a diagram reference that is read; m, the number of those with no outcome text; the order numbers written, sorted, with each number written more than once and each gap between two consecutive different numbers. The cards stand in the order of their order numbers (equal numbers in the order written), then the steps with no readable order in the order written. The caption reads n steps, d with a diagram, m with no outcome. Nothing is run, graded, tracked, certified or resolved: a diagram reference is only text.",
+        "DDN-TUTORIAL-KIND (error): a tutorial with a kind other than tutorial, a step with a kind other than step (not counted). DDN-TUTORIAL-TUTORIAL: a tutorial with no title or no audience line is a warning while drafting and an error in a review. DDN-TUTORIAL-STEP: a step with no title or no action text is a warning while drafting and an error in a review. DDN-TUTORIAL-ORDER: a step with no order number is a warning while drafting and an error in a review; an order that is not a whole number from 1 to 999 and an order number written by two or more steps (order 3 twice) are errors; a gap between two consecutive written order numbers (gap after 2) is a warning. DDN-TUTORIAL-OUTCOME: a step with no outcome text is a warning while drafting and an error in a review. DDN-TUTORIAL-DIAGRAM (error): a diagram reference longer than 120 characters or with a line break. DDN-TUTORIAL-DUPLICATE (warning): two steps with one title ignoring capital letters and extra spaces. DDN-TUTORIAL-LIMIT (error): more than 40 steps; an audience, note, action, state or outcome text of more than 600 characters. DDN-TUTORIAL-OUTSIDE (error): a step outside the tutorial, a tutorial inside a tutorial, a second tutorial in the view, an object inside a step. DDN-TUTORIAL-EMPTY (warning): no tutorial, or a tutorial with no step. There is no diagnostic about whether a tutorial is good, complete or teaches anything."
+      ],
+      "inherited_profile": null,
+      "bounded_scope": "Tutorials (initial pack): one tutorial as a page of authored text. A header (the title, the audience line and an optional note) and a caption (n steps, d with a diagram, m with no outcome) stand on top; the step cards follow in the order of their order numbers, each with a numbered badge, the step title, the action (Do), an optional example state, an optional diagram reference drawn as a chip and the expected outcome (You should see), joined by short arrows; under the cards a table of the steps at a glance, the order check (a number written twice is an error, a gap a warning), a line saying how the counts were computed and what is not counted. Nothing is run, graded, tracked or certified; a diagram chip is only text and is never opened.",
+      "exclusions": [
+        "a learning management system",
+        "learner certification, grading or progress tracking",
+        "running or automatically running examples",
+        "opening or resolving a diagram reference",
+        "any claim about whether a tutorial teaches well"
+      ],
+      "editor_requirements": [
+        "Create one container for the tutorial (kind tutorial, with its title, an audience line and an optional note) and inside it one object for each learning step (kind step, with its title, an order number, the action, an optional example state, an optional diagram reference, the expected outcome and an optional note)."
+      ],
+      "geometry_editor": "legal graph/frame/route/placement or interaction-order controls under the profile",
+      "metadata_contract": "metadata-index.json and exact role-contracts.json dispatch into ddn.schema.json; retained semantic owner predicates remain mandatory",
+      "descriptor_paths": [
+        "metadata_editor_fields",
+        "metadata_contract",
+        "element_contracts",
+        "relation_contracts",
+        "property_bindings",
+        "relation_endpoint_contracts"
+      ],
+      "regression_suites": [
+        "tutorial"
+      ],
+      "witness": "../2026-10-profile-contracts/examples/tutorial-v1/witness.json",
+      "capability_state": "specified; redesigned implementation and acceptance evidence required"
+    },
+    {
       "id": "calendar.events@1",
       "method": "MT01",
       "workarea": "WA01",

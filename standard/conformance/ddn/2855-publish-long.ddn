@@ -1,0 +1,93 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Printed regional installation manual for the northern depots"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "regional installation engineers; maintenance contractors"
+                variants "print on demand; large print"
+                policy "fail"
+                note "Printed in batches of fifty by the northern print shop and sent out with every pallet"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                variants "web"
+                policy "omit"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Wiring to a hub dynamo with a twelve volt regulator and a spare connector"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+                for "regional installation engineers; customers"
+                variant "print on demand; web"
+                note "The regulator part number changes every spring"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Supercalifragilisticexpialidocious troubleshooting appendix"
+        metadata
+            x_publish
+                kind "topic"
+                for "maintenance contractors"
+                variant "large print"
+
+element "conf::t3" as "object"
+    with
+        id "conf::t3"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::t1"
+            item
+                definition
+                    id "conf::t3"
+        metadata
+            x_publish
+                kind "ref"
+                note "Read the getting started topic first, then come back to the wiring"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the columns: profile names, topic titles, audience and variant words, policy and notes; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t3"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

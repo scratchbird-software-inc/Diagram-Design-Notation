@@ -1,0 +1,99 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "The complete guide to installing, operating and looking after the equipment in every one of our regional offices"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Extraordinarilylongtopictitlewithoutanyspaces"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "a-very-long-identifier-without-spaces-in-it"
+                body "A very long body text that goes on for several lines because the author wanted to explain every step of the procedure in full, including what to check before starting and what to do afterwards."
+                note "A long note that is listed under the tables and wraps there at spaces."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Target of the long chip"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Short."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::x1" as "assoc"
+    with
+        id "conf::x1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "For the full explanation of every step of this procedure, including the rarely used options, please read"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "Long titles, ids and bodies wrap at spaces and a long word widens the row: a long map title, a long unbroken id, a long body, a long link text in a chip, and a long note; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

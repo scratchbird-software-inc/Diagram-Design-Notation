@@ -1,0 +1,154 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-a"
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Setup"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-b"
+
+element "conf::c" as "container"
+    with
+        id "conf::c"
+        title "Options"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-c"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Install"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t1"
+                body "Run the installer."
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Choose a folder"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-t2"
+                body "Pick where the files go."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::a"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::t1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::t2"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A cycle is an error that names the cycle: Guide includes Setup includes Options includes Guide; the closing include is drawn as a cycle line and is not followed, and the list Cycles says it in words"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+        projection
+            options
+        background
+            color "#ffffff"

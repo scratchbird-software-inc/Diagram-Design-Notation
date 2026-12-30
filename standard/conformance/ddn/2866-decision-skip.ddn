@@ -1,0 +1,144 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "First"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-01-01"
+                status "superseded"
+                question "Q1?"
+        members
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Second"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-06-01"
+                status "superseded"
+                question "Q2?"
+        members
+
+element "conf::c" as "container"
+    with
+        id "conf::c"
+        title "Third"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-12-01"
+                status "superseded"
+                question "Q3?"
+        members
+
+element "conf::d" as "container"
+    with
+        id "conf::d"
+        title "Fourth"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-05-01"
+                status "accepted"
+                question "Q4?"
+        members
+            item
+                id "conf::dk0"
+            item
+                id "conf::dk1"
+
+element "conf::dk0" as "object"
+    with
+        id "conf::dk0"
+        title "Yes"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Reason."
+                chosen "yes"
+
+element "conf::dk1" as "object"
+    with
+        id "conf::dk1"
+        title "Ana"
+        metadata
+            x_decision
+                kind "approval"
+                role "Chair"
+                date "2026-05-02"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::d"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_decision
+                kind "supersedes"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::c"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_decision
+                kind "supersedes"
+
+relation "conf::l3" as "assoc"
+    with
+        id "conf::l3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_decision
+                kind "supersedes"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Supersessions that skip a decision: the fourth over the first (span 3) and the third over the first (span 2) go on lanes after the short ones; two ends on one card are ranked by lane and step 8 down the edge"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::dk0"
+                item
+                    id "conf::dk1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+                item
+                    id "conf::l3"
+        projection
+            options
+        background
+            color "#ffffff"

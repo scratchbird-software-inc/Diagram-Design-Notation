@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Very long action"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. Press the button once and wait for the light to turn green. "
+                outcome "The light is green."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "An action text of more than 600 characters is an error: it is drawn in full (nothing is cut) and the step is still counted"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+        background
+            color "#ffffff"

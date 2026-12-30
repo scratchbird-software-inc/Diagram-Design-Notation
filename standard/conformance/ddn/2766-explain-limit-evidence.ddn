@@ -1,0 +1,317 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "Too much evidence"
+        metadata
+            x_explain
+                kind "question"
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "One reason"
+        metadata
+            x_explain
+                kind "rationale"
+                text "Backed by the first and the last item."
+
+element "conf::e0" as "object"
+    with
+        id "conf::e0"
+        title "Item 1"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E1"
+                source "Source 1"
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Item 2"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E2"
+                source "Source 2"
+
+element "conf::e2" as "object"
+    with
+        id "conf::e2"
+        title "Item 3"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E3"
+                source "Source 3"
+
+element "conf::e3" as "object"
+    with
+        id "conf::e3"
+        title "Item 4"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E4"
+                source "Source 4"
+
+element "conf::e4" as "object"
+    with
+        id "conf::e4"
+        title "Item 5"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E5"
+                source "Source 5"
+
+element "conf::e5" as "object"
+    with
+        id "conf::e5"
+        title "Item 6"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E6"
+                source "Source 6"
+
+element "conf::e6" as "object"
+    with
+        id "conf::e6"
+        title "Item 7"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E7"
+                source "Source 7"
+
+element "conf::e7" as "object"
+    with
+        id "conf::e7"
+        title "Item 8"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E8"
+                source "Source 8"
+
+element "conf::e8" as "object"
+    with
+        id "conf::e8"
+        title "Item 9"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E9"
+                source "Source 9"
+
+element "conf::e9" as "object"
+    with
+        id "conf::e9"
+        title "Item 10"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E10"
+                source "Source 10"
+
+element "conf::e10" as "object"
+    with
+        id "conf::e10"
+        title "Item 11"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E11"
+                source "Source 11"
+
+element "conf::e11" as "object"
+    with
+        id "conf::e11"
+        title "Item 12"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E12"
+                source "Source 12"
+
+element "conf::e12" as "object"
+    with
+        id "conf::e12"
+        title "Item 13"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E13"
+                source "Source 13"
+
+element "conf::e13" as "object"
+    with
+        id "conf::e13"
+        title "Item 14"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E14"
+                source "Source 14"
+
+element "conf::e14" as "object"
+    with
+        id "conf::e14"
+        title "Item 15"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E15"
+                source "Source 15"
+
+element "conf::e15" as "object"
+    with
+        id "conf::e15"
+        title "Item 16"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E16"
+                source "Source 16"
+
+element "conf::e16" as "object"
+    with
+        id "conf::e16"
+        title "Item 17"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E17"
+                source "Source 17"
+
+element "conf::e17" as "object"
+    with
+        id "conf::e17"
+        title "Item 18"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E18"
+                source "Source 18"
+
+element "conf::e18" as "object"
+    with
+        id "conf::e18"
+        title "Item 19"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E19"
+                source "Source 19"
+
+element "conf::e19" as "object"
+    with
+        id "conf::e19"
+        title "Item 20"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E20"
+                source "Source 20"
+
+element "conf::e20" as "object"
+    with
+        id "conf::e20"
+        title "Item 21"
+        metadata
+            x_explain
+                kind "evidence"
+                id "E21"
+                source "Source 21"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::e0"
+            item
+                definition
+                    id "conf::r1"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e20"
+            item
+                definition
+                    id "conf::r1"
+        metadata
+            x_explain
+                kind "supports"
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "More than 20 evidence items are an error: the first 20 are read and drawn, the 21st is not read and is listed; a link that ends at it is an error and is left out"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::e0"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::e2"
+                item
+                    id "conf::e3"
+                item
+                    id "conf::e4"
+                item
+                    id "conf::e5"
+                item
+                    id "conf::e6"
+                item
+                    id "conf::e7"
+                item
+                    id "conf::e8"
+                item
+                    id "conf::e9"
+                item
+                    id "conf::e10"
+                item
+                    id "conf::e11"
+                item
+                    id "conf::e12"
+                item
+                    id "conf::e13"
+                item
+                    id "conf::e14"
+                item
+                    id "conf::e15"
+                item
+                    id "conf::e16"
+                item
+                    id "conf::e17"
+                item
+                    id "conf::e18"
+                item
+                    id "conf::e19"
+                item
+                    id "conf::e20"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

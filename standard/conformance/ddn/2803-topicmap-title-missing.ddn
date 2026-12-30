@@ -1,0 +1,79 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "First"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Has a title."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Has no title."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A map or a topic with no title is a warning while drafting and an error in a review: the first is drawn as Map 1 and the second as Topic 2"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+        projection
+            options
+        background
+            color "#ffffff"

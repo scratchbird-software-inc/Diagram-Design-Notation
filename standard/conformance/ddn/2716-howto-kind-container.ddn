@@ -1,0 +1,84 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "Odd one"
+        metadata
+            x_howto
+                kind "branch"
+                step 1
+                use_when "Never"
+        members
+            item
+                id "conf::a1s0"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Heat a pan"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a2" as "container"
+    with
+        id "conf::a2"
+        title "Unfinished"
+        metadata
+            x_howto
+                step 1
+                use_when "Never"
+        members
+            item
+                id "conf::a2s0"
+
+element "conf::a2s0" as "object"
+    with
+        id "conf::a2s0"
+        title "Wait"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "A container with another kind (branch) or no kind is not an alternative: it is not read and is listed with the steps it holds; a kind is an error, no kind a warning while drafting and an error in a review"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a2s0"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Ship a parcel"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Weigh the parcel"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Print the label"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+                check "The barcode is sharp"
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Hand it over"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+                runbook "courier-handover"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Keep the receipt"
+        metadata
+            x_howto
+                kind "step"
+                order 4
+                check "The tracking number is on it"
+                runbook "receipt-filing"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "Steps with and without a check text and a runbook chip: a check is a line Check: and the text; a runbook is a chip Runbook: and the text; both can stand on one card; the chip is never opened"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+        projection
+            options
+        background
+            color "#ffffff"

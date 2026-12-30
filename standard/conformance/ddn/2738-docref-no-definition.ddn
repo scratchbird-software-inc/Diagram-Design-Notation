@@ -1,0 +1,62 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Settings"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "theme"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "units"
+        metadata
+            x_refdoc
+                kind "entry"
+                definition "The units of amounts."
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The font."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "An entry with no definition, one with no type and one with no name are warnings while drafting and errors in a review: each cell says what is not written (no definition, no type, no name) on a tinted cell, and the contents table counts 1 entry with no definition"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+        projection
+            options
+        background
+            color "#ffffff"

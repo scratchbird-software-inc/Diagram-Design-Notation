@@ -1,0 +1,85 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Old"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-01-01"
+                status "proposed"
+                question "Q1?"
+        members
+            item
+                id "conf::ak0"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "Yes"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Reason."
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "New"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Q2?"
+        members
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::ak0"
+        metadata
+            x_decision
+                kind "supersedes"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_decision
+                kind "supersedes"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "A supersession that does not join two decisions (to an alternative) and one from a decision to itself are errors: both are left out and listed"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::b"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

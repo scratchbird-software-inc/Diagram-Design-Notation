@@ -1,0 +1,137 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "No kettle"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "You have no kettle"
+        members
+            item
+                id "conf::a1s0"
+            item
+                id "conf::a1s1"
+            item
+                id "conf::a1s2"
+            item
+                id "conf::a1s3"
+            item
+                id "conf::a1s4"
+            item
+                id "conf::a1s5"
+            item
+                id "conf::a1s6"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Find a pan"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a1s1" as "object"
+    with
+        id "conf::a1s1"
+        title "Fill it"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::a1s2" as "object"
+    with
+        id "conf::a1s2"
+        title "Heat it"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+
+element "conf::a1s3" as "object"
+    with
+        id "conf::a1s3"
+        title "Watch it"
+        metadata
+            x_howto
+                kind "step"
+                order 4
+
+element "conf::a1s4" as "object"
+    with
+        id "conf::a1s4"
+        title "Take it off"
+        metadata
+            x_howto
+                kind "step"
+                order 5
+
+element "conf::a1s5" as "object"
+    with
+        id "conf::a1s5"
+        title "Pour it"
+        metadata
+            x_howto
+                kind "step"
+                order 6
+
+element "conf::a1s6" as "object"
+    with
+        id "conf::a1s6"
+        title "Wipe the hob"
+        metadata
+            x_howto
+                kind "step"
+                order 7
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "More than 5 steps in an alternative is an error: the first 5 (in ascending order) are drawn, the others are left out and listed"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a1s1"
+                item
+                    id "conf::a1s2"
+                item
+                    id "conf::a1s3"
+                item
+                    id "conf::a1s4"
+                item
+                    id "conf::a1s5"
+                item
+                    id "conf::a1s6"
+        projection
+            options
+        background
+            color "#ffffff"

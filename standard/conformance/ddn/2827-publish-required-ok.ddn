@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Print"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "installers"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Safety notes"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Cleaning"
+        metadata
+            x_publish
+                kind "topic"
+                required "no"
+                for "customers; installers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A required topic that every profile keeps is drawn as required and nothing is reported"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

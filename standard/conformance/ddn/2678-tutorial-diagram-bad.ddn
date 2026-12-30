@@ -1,0 +1,70 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+            item
+                id "conf::t1s2"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Too long"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Open the diagram."
+                outcome "It opens."
+                diagram "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-reference-reference-reference-reference-reference-reference-reference-reference-reference-reference-"
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "One too many"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Open the other diagram."
+                outcome "It opens."
+                diagram "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+
+element "conf::t1s2" as "object"
+    with
+        id "conf::t1s2"
+        title "Fine"
+        metadata
+            x_tutorial
+                kind "step"
+                order 3
+                action "Open the third diagram."
+                outcome "It opens."
+                diagram "board-done"
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A diagram reference that is over 120 characters (here 131 and 122; a line break is the other way to be wrong, which a quoted DDN text cannot write) is an error: the chip is dashed, the text is drawn as written and the step is not counted as having a diagram"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+                item
+                    id "conf::t1s2"
+        background
+            color "#ffffff"

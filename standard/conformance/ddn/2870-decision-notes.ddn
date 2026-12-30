@@ -1,0 +1,128 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a spreadsheet"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-03-10"
+                status "superseded"
+                question "Where is the list kept?"
+                note "The first decision."
+        members
+            item
+                id "conf::ak0"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "Spreadsheet"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Easy."
+                chosen "yes"
+                note "The binder was the other option."
+
+element "conf::b" as "container"
+    with
+        id "conf::b"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "accepted"
+                question "Should the list move?"
+        members
+            item
+                id "conf::bk0"
+            item
+                id "conf::bk1"
+            item
+                id "conf::bk2"
+            item
+                id "conf::bk3"
+
+element "conf::bk0" as "object"
+    with
+        id "conf::bk0"
+        title "Database"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "No overwriting."
+                chosen "yes"
+
+element "conf::bk1" as "object"
+    with
+        id "conf::bk1"
+        title "Ana"
+        metadata
+            x_decision
+                kind "approval"
+                role "Chair"
+                date "2026-01-15"
+                note "By email."
+
+element "conf::bk2" as "object"
+    with
+        id "conf::bk2"
+        title "Trial import"
+        metadata
+            x_decision
+                kind "evidence"
+                note "Kept in the shared folder."
+
+element "conf::bk3" as "object"
+    with
+        id "conf::bk3"
+        title "Imported 212 members"
+        metadata
+            x_decision
+                kind "change"
+                note "Done on a Sunday."
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_decision
+                kind "supersedes"
+                note "Read-only until checked."
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Notes of a decision, an alternative, an approval, an evidence chip and a supersession are listed under the picture"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::b"
+                item
+                    id "conf::bk0"
+                item
+                    id "conf::bk1"
+                item
+                    id "conf::bk2"
+                item
+                    id "conf::bk3"
+                item
+                    id "conf::l1"
+        projection
+            options
+        background
+            color "#ffffff"

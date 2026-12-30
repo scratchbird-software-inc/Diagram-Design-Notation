@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "A kettle"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "No goal is a warning while drafting and an error in a review: the banner is drawn with a dashed outline and the words no goal written"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::s1"
+        projection
+            options
+        background
+            color "#ffffff"

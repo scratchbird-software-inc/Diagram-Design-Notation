@@ -1,0 +1,107 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Output 1"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Output 2"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::p3" as "container"
+    with
+        id "conf::p3"
+        title "Output 3"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::p4" as "container"
+    with
+        id "conf::p4"
+        title "Output 4"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::p5" as "container"
+    with
+        id "conf::p5"
+        title "Output 5"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::p6" as "container"
+    with
+        id "conf::p6"
+        title "Output 6"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::p7" as "container"
+    with
+        id "conf::p7"
+        title "Output 7"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "Seven profiles are an error: the first six are drawn and the seventh is written under the tables"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::p3"
+                item
+                    id "conf::p4"
+                item
+                    id "conf::p5"
+                item
+                    id "conf::p6"
+                item
+                    id "conf::p7"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Versions"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "v1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The first."
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "v10"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The tenth."
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        title "V1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The first again."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "Entries that are numbered and lettered alike are not duplicates unless the names are the same after capital letters and extra spaces are ignored: v1, v10 and V1 (the third repeats the first)"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+        projection
+            options
+        background
+            color "#ffffff"

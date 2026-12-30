@@ -1,0 +1,33 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        metadata
+            x_explain
+                kind "question"
+                text "A question with only context."
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A concept"
+        metadata
+            x_explain
+                kind "concept"
+                text "Some text."
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "A question with no title is a warning while drafting and an error in a review: it is not read as the question (the header says no question is written) and is listed"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

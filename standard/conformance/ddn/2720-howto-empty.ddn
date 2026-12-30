@@ -1,0 +1,19 @@
+version ddn-next-1
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Loose thought"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "Only an element that cannot be read: the caption 0 prerequisites, 0 steps, 0 alternatives and the line for what is not drawn stand alone"
+        selection
+            include
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

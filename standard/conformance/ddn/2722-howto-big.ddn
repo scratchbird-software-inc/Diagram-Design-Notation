@@ -1,0 +1,364 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "File the quarterly expense report"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::p0" as "object"
+    with
+        id "conf::p0"
+        title "A login to the expense system"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Last quarter's report"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::p2" as "object"
+    with
+        id "conf::p2"
+        title "All receipts and statements"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::s0" as "object"
+    with
+        id "conf::s0"
+        title "Gather the receipts"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "Step 1 is complete"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Sort them by month"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+                runbook "guide-2"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Enter them in the sheet"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+
+element "conf::s3" as "object"
+    with
+        id "conf::s3"
+        title "Check the totals"
+        metadata
+            x_howto
+                kind "step"
+                order 4
+                check "Step 4 is complete"
+
+element "conf::s4" as "object"
+    with
+        id "conf::s4"
+        title "Add the bank statements"
+        metadata
+            x_howto
+                kind "step"
+                order 5
+
+element "conf::s5" as "object"
+    with
+        id "conf::s5"
+        title "Match the payments"
+        metadata
+            x_howto
+                kind "step"
+                order 6
+                runbook "guide-6"
+
+element "conf::s6" as "object"
+    with
+        id "conf::s6"
+        title "List what is missing"
+        metadata
+            x_howto
+                kind "step"
+                order 7
+                check "Step 7 is complete"
+
+element "conf::s7" as "object"
+    with
+        id "conf::s7"
+        title "Ask for the missing receipts"
+        metadata
+            x_howto
+                kind "step"
+                order 8
+
+element "conf::s8" as "object"
+    with
+        id "conf::s8"
+        title "Fill in the form"
+        metadata
+            x_howto
+                kind "step"
+                order 9
+
+element "conf::s9" as "object"
+    with
+        id "conf::s9"
+        title "Read it through"
+        metadata
+            x_howto
+                kind "step"
+                order 10
+                check "Step 10 is complete"
+                runbook "guide-10"
+
+element "conf::s10" as "object"
+    with
+        id "conf::s10"
+        title "Sign it"
+        metadata
+            x_howto
+                kind "step"
+                order 11
+
+element "conf::s11" as "object"
+    with
+        id "conf::s11"
+        title "Send it in"
+        metadata
+            x_howto
+                kind "step"
+                order 12
+
+element "conf::a0" as "container"
+    with
+        id "conf::a0"
+        title "Alternative 1"
+        metadata
+            x_howto
+                kind "alternative"
+                step 2
+                use_when "Use this when case 1 applies"
+        members
+            item
+                id "conf::a0s0"
+
+element "conf::a0s0" as "object"
+    with
+        id "conf::a0s0"
+        title "Do the part 1 another way"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "It looks right"
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "Alternative 2"
+        metadata
+            x_howto
+                kind "alternative"
+                step 5
+                use_when "Use this when case 2 applies"
+        members
+            item
+                id "conf::a1s0"
+            item
+                id "conf::a1s1"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Do the part 1 another way"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "It looks right"
+
+element "conf::a1s1" as "object"
+    with
+        id "conf::a1s1"
+        title "Do the part 2 another way"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::a2" as "container"
+    with
+        id "conf::a2"
+        title "Alternative 3"
+        metadata
+            x_howto
+                kind "alternative"
+                step 8
+                use_when "Use this when case 3 applies"
+        members
+            item
+                id "conf::a2s0"
+            item
+                id "conf::a2s1"
+            item
+                id "conf::a2s2"
+
+element "conf::a2s0" as "object"
+    with
+        id "conf::a2s0"
+        title "Do the part 1 another way"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "It looks right"
+
+element "conf::a2s1" as "object"
+    with
+        id "conf::a2s1"
+        title "Do the part 2 another way"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::a2s2" as "object"
+    with
+        id "conf::a2s2"
+        title "Do the part 3 another way"
+        metadata
+            x_howto
+                kind "step"
+                order 3
+
+element "conf::a3" as "container"
+    with
+        id "conf::a3"
+        title "Alternative 4"
+        metadata
+            x_howto
+                kind "alternative"
+                step 9
+                use_when "Use this when case 4 applies"
+        members
+            item
+                id "conf::a3s0"
+
+element "conf::a3s0" as "object"
+    with
+        id "conf::a3s0"
+        title "Do the part 1 another way"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "It looks right"
+
+element "conf::ax" as "container"
+    with
+        id "conf::ax"
+        title "Second way to match"
+        metadata
+            x_howto
+                kind "alternative"
+                step 5
+                use_when "The bank statement is a picture"
+        members
+            item
+                id "conf::axs0"
+
+element "conf::axs0" as "object"
+    with
+        id "conf::axs0"
+        title "Type the lines by hand"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "The large case: twelve steps, three prerequisites and five alternatives (two on the same step); every row is as high as its card or its stack of alternatives, every alternative card has the same width and nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::p0"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s6"
+                item
+                    id "conf::s7"
+                item
+                    id "conf::s8"
+                item
+                    id "conf::s9"
+                item
+                    id "conf::s10"
+                item
+                    id "conf::s11"
+                item
+                    id "conf::a0"
+                item
+                    id "conf::a0s0"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a1s1"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a2s0"
+                item
+                    id "conf::a2s1"
+                item
+                    id "conf::a2s2"
+                item
+                    id "conf::a3"
+                item
+                    id "conf::a3s0"
+                item
+                    id "conf::ax"
+                item
+                    id "conf::axs0"
+        projection
+            options
+        background
+            color "#ffffff"

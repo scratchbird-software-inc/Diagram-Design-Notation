@@ -1,0 +1,378 @@
+version ddn-next-1
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Keep the member list in a shared spreadsheet"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-03-10"
+                status "superseded"
+                question "Where should the club keep its member list?"
+                rationale "Everyone already knows how to use a spreadsheet, and it costs nothing."
+                note "Replaced in January 2026."
+        members
+            item
+                id "conf::d1k0"
+            item
+                id "conf::d1k1"
+            item
+                id "conf::d1k2"
+            item
+                id "conf::d1k3"
+            item
+                id "conf::d1k4"
+            item
+                id "conf::d1k5"
+
+element "conf::d1k0" as "object"
+    with
+        id "conf::d1k0"
+        title "Shared spreadsheet"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "No new tool to learn."
+                chosen "yes"
+
+element "conf::d1k1" as "object"
+    with
+        id "conf::d1k1"
+        title "Paper binder"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Hard to search and impossible to share."
+
+element "conf::d1k2" as "object"
+    with
+        id "conf::d1k2"
+        title "Mina Okafor"
+        metadata
+            x_decision
+                kind "approval"
+                role "Treasurer"
+                date "2025-03-12"
+
+element "conf::d1k3" as "object"
+    with
+        id "conf::d1k3"
+        title "Member survey, March 2025"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::d1k4" as "object"
+    with
+        id "conf::d1k4"
+        title "Created the shared sheet"
+        metadata
+            x_decision
+                kind "change"
+
+element "conf::d1k5" as "object"
+    with
+        id "conf::d1k5"
+        title "Moved the old binder pages into it"
+        metadata
+            x_decision
+                kind "change"
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Move the member list to a small database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "accepted"
+                question "Should the member list leave the spreadsheet?"
+                rationale "Renewals were being entered twice, and two people had overwritten each other in the sheet."
+        members
+            item
+                id "conf::d2k0"
+            item
+                id "conf::d2k1"
+            item
+                id "conf::d2k2"
+            item
+                id "conf::d2k3"
+            item
+                id "conf::d2k4"
+            item
+                id "conf::d2k5"
+            item
+                id "conf::d2k6"
+            item
+                id "conf::d2k7"
+            item
+                id "conf::d2k8"
+
+element "conf::d2k0" as "object"
+    with
+        id "conf::d2k0"
+        title "Small database"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "One record per member and no overwriting."
+                chosen "yes"
+                note "Needs one volunteer to look after it."
+
+element "conf::d2k1" as "object"
+    with
+        id "conf::d2k1"
+        title "Keep the spreadsheet"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Nothing changes, but the errors continue."
+
+element "conf::d2k2" as "object"
+    with
+        id "conf::d2k2"
+        title "Hire a hosting service"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Too expensive for the club."
+
+element "conf::d2k3" as "object"
+    with
+        id "conf::d2k3"
+        title "Mina Okafor"
+        metadata
+            x_decision
+                kind "approval"
+                role "Treasurer"
+                date "2026-01-16"
+
+element "conf::d2k4" as "object"
+    with
+        id "conf::d2k4"
+        title "Jules Berger"
+        metadata
+            x_decision
+                kind "approval"
+                role "Chair"
+                date "2026-01-16"
+                note "Approved at the January meeting."
+
+element "conf::d2k5" as "object"
+    with
+        id "conf::d2k5"
+        title "Support requests, 2025"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::d2k6" as "object"
+    with
+        id "conf::d2k6"
+        title "Trial import, December 2025"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::d2k7" as "object"
+    with
+        id "conf::d2k7"
+        title "Imported the 212 members"
+        metadata
+            x_decision
+                kind "change"
+
+element "conf::d2k8" as "object"
+    with
+        id "conf::d2k8"
+        title "Closed the spreadsheet for editing"
+        metadata
+            x_decision
+                kind "change"
+
+element "conf::d3" as "container"
+    with
+        id "conf::d3"
+        title "Stop printing membership cards"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-02-02"
+                status "proposed"
+                question "Do members still need a printed card?"
+                rationale "Printing costs about 60 dollars a year and few members show the card."
+        members
+            item
+                id "conf::d3k0"
+            item
+                id "conf::d3k1"
+            item
+                id "conf::d3k2"
+
+element "conf::d3k0" as "object"
+    with
+        id "conf::d3k0"
+        title "Stop printing cards"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Saves the printing cost."
+
+element "conf::d3k1" as "object"
+    with
+        id "conf::d3k1"
+        title "Keep printing cards"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Some members like to carry one."
+
+element "conf::d3k2" as "object"
+    with
+        id "conf::d3k2"
+        title "Card use at the last three events"
+        metadata
+            x_decision
+                kind "evidence"
+
+element "conf::d4" as "container"
+    with
+        id "conf::d4"
+        title "Charge a fee for late renewals"
+        metadata
+            x_decision
+                kind "decision"
+                date "2025-11-20"
+                status "rejected"
+                question "Should late renewals cost extra?"
+                rationale "The members voted against it at the meeting."
+        members
+            item
+                id "conf::d4k0"
+            item
+                id "conf::d4k1"
+            item
+                id "conf::d4k2"
+            item
+                id "conf::d4k3"
+
+element "conf::d4k0" as "object"
+    with
+        id "conf::d4k0"
+        title "Charge a late fee"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Would bring in a little money."
+
+element "conf::d4k1" as "object"
+    with
+        id "conf::d4k1"
+        title "No late fee"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Keeps renewals friendly."
+                chosen "yes"
+
+element "conf::d4k2" as "object"
+    with
+        id "conf::d4k2"
+        title "Jules Berger"
+        metadata
+            x_decision
+                kind "approval"
+                role "Chair"
+                date "2025-11-21"
+
+element "conf::d4k3" as "object"
+    with
+        id "conf::d4k3"
+        title "Meeting vote, 9 against and 4 for"
+        metadata
+            x_decision
+                kind "evidence"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::d2"
+            item
+                definition
+                    id "conf::d1"
+        metadata
+            x_decision
+                kind "supersedes"
+                note "The spreadsheet stayed read-only until the import was checked."
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "The decision history under the night theme: the stamps, the chosen mark and the cards keep their own fill and the text of each is repaired against it"
+        selection
+            include
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d1k0"
+                item
+                    id "conf::d1k1"
+                item
+                    id "conf::d1k2"
+                item
+                    id "conf::d1k3"
+                item
+                    id "conf::d1k4"
+                item
+                    id "conf::d1k5"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d2k0"
+                item
+                    id "conf::d2k1"
+                item
+                    id "conf::d2k2"
+                item
+                    id "conf::d2k3"
+                item
+                    id "conf::d2k4"
+                item
+                    id "conf::d2k5"
+                item
+                    id "conf::d2k6"
+                item
+                    id "conf::d2k7"
+                item
+                    id "conf::d2k8"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d3k0"
+                item
+                    id "conf::d3k1"
+                item
+                    id "conf::d3k2"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d4k0"
+                item
+                    id "conf::d4k1"
+                item
+                    id "conf::d4k2"
+                item
+                    id "conf::d4k3"
+                item
+                    id "conf::l1"
+        projection
+            options
+        style
+            theme "night"
+        background
+            color "#ffffff"

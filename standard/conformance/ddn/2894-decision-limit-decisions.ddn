@@ -1,0 +1,322 @@
+version ddn-next-1
+
+element "conf::d0" as "container"
+    with
+        id "conf::d0"
+        title "Decision 1"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 1?"
+        members
+
+element "conf::d1" as "container"
+    with
+        id "conf::d1"
+        title "Decision 2"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 2?"
+        members
+
+element "conf::d2" as "container"
+    with
+        id "conf::d2"
+        title "Decision 3"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 3?"
+        members
+
+element "conf::d3" as "container"
+    with
+        id "conf::d3"
+        title "Decision 4"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 4?"
+        members
+
+element "conf::d4" as "container"
+    with
+        id "conf::d4"
+        title "Decision 5"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 5?"
+        members
+
+element "conf::d5" as "container"
+    with
+        id "conf::d5"
+        title "Decision 6"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 6?"
+        members
+
+element "conf::d6" as "container"
+    with
+        id "conf::d6"
+        title "Decision 7"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 7?"
+        members
+
+element "conf::d7" as "container"
+    with
+        id "conf::d7"
+        title "Decision 8"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 8?"
+        members
+
+element "conf::d8" as "container"
+    with
+        id "conf::d8"
+        title "Decision 9"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 9?"
+        members
+
+element "conf::d9" as "container"
+    with
+        id "conf::d9"
+        title "Decision 10"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 10?"
+        members
+
+element "conf::d10" as "container"
+    with
+        id "conf::d10"
+        title "Decision 11"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 11?"
+        members
+
+element "conf::d11" as "container"
+    with
+        id "conf::d11"
+        title "Decision 12"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 12?"
+        members
+
+element "conf::d12" as "container"
+    with
+        id "conf::d12"
+        title "Decision 13"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 13?"
+        members
+
+element "conf::d13" as "container"
+    with
+        id "conf::d13"
+        title "Decision 14"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 14?"
+        members
+
+element "conf::d14" as "container"
+    with
+        id "conf::d14"
+        title "Decision 15"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 15?"
+        members
+
+element "conf::d15" as "container"
+    with
+        id "conf::d15"
+        title "Decision 16"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 16?"
+        members
+
+element "conf::d16" as "container"
+    with
+        id "conf::d16"
+        title "Decision 17"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 17?"
+        members
+
+element "conf::d17" as "container"
+    with
+        id "conf::d17"
+        title "Decision 18"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 18?"
+        members
+
+element "conf::d18" as "container"
+    with
+        id "conf::d18"
+        title "Decision 19"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 19?"
+        members
+
+element "conf::d19" as "container"
+    with
+        id "conf::d19"
+        title "Decision 20"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 20?"
+        members
+
+element "conf::d20" as "container"
+    with
+        id "conf::d20"
+        title "Decision 21"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-01"
+                status "proposed"
+                question "Question 21?"
+                rationale "Left out rationale"
+                note "Left out note"
+        members
+            item
+                id "conf::d20k0"
+
+element "conf::d20k0" as "object"
+    with
+        id "conf::d20k0"
+        title "Left out option"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "Left out reason"
+                chosen "no"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "More than 20 decisions is an error: the first 20 are drawn and the 21st is listed"
+        selection
+            include
+                item
+                    id "conf::d0"
+                item
+                    id "conf::d1"
+                item
+                    id "conf::d2"
+                item
+                    id "conf::d3"
+                item
+                    id "conf::d4"
+                item
+                    id "conf::d5"
+                item
+                    id "conf::d6"
+                item
+                    id "conf::d7"
+                item
+                    id "conf::d8"
+                item
+                    id "conf::d9"
+                item
+                    id "conf::d10"
+                item
+                    id "conf::d11"
+                item
+                    id "conf::d12"
+                item
+                    id "conf::d13"
+                item
+                    id "conf::d14"
+                item
+                    id "conf::d15"
+                item
+                    id "conf::d16"
+                item
+                    id "conf::d17"
+                item
+                    id "conf::d18"
+                item
+                    id "conf::d19"
+                item
+                    id "conf::d20"
+                item
+                    id "conf::d20k0"
+        projection
+            options
+        background
+            color "#ffffff"

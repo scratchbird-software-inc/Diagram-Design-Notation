@@ -1,0 +1,84 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Migrate the whole of the customer records from the old accounting system into the new one without losing any history"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "Administrator rights on both the old accounting system and the new accounting system"
+        metadata
+            x_howto
+                kind "prerequisite"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Export every customer record from the old accounting system into one large comma separated file"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "The number of rows in the file equals the number of customers shown in the old system"
+                runbook "Extraordinarilylongrunbookreferencewithoutanyspaces"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Import it"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "The old system cannot export a single file"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "The old accounting system stops with a memory error when it is asked for all customers at once"
+        members
+            item
+                id "conf::a1s0"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Export the customers in groups of one thousand and import each group in turn"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                check "Each group is checked against the old system before the next one starts"
+                runbook "Extraordinarilylongscriptnamewithoutanyspacesatall"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the column: the goal, a prerequisite, an action, a check, a runbook, an alternative name, its use-instead-when text and its steps; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+        projection
+            options
+        background
+            color "#ffffff"

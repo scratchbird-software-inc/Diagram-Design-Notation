@@ -1,0 +1,419 @@
+version ddn-next-1
+
+element "conf::s0" as "container"
+    with
+        id "conf::s0"
+        title "Display"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s0e0"
+            item
+                id "conf::s0e1"
+
+element "conf::s0e0" as "object"
+    with
+        id "conf::s0e0"
+        title "display_1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "What the setting 1 of Display does, written for a person who has not met it before."
+                constraint "from 1 to 10"
+                since "1.0"
+
+element "conf::s0e1" as "object"
+    with
+        id "conf::s0e1"
+        title "display_2"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "What the setting 2 of Display does, written for a person who has not met it before."
+                default 10
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Sync"
+        metadata
+            x_refdoc
+                kind "section"
+                note "Needs an account."
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+            item
+                id "conf::s1e2"
+            item
+                id "conf::s1e3"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "sync_1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "What the setting 1 of Sync does, written for a person who has not met it before."
+                constraint "from 1 to 10"
+                since "1.0"
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "sync_2"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "What the setting 2 of Sync does, written for a person who has not met it before."
+                default 10
+
+element "conf::s1e2" as "object"
+    with
+        id "conf::s1e2"
+        title "sync_3"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "What the setting 3 of Sync does, written for a person who has not met it before."
+                since "1.2"
+
+element "conf::s1e3" as "object"
+    with
+        id "conf::s1e3"
+        title "sync_4"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "list"
+                definition "What the setting 4 of Sync does, written for a person who has not met it before."
+                default 30
+                constraint "from 1 to 25"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Export"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s2e0"
+            item
+                id "conf::s2e1"
+            item
+                id "conf::s2e2"
+            item
+                id "conf::s2e3"
+            item
+                id "conf::s2e4"
+            item
+                id "conf::s2e5"
+
+element "conf::s2e0" as "object"
+    with
+        id "conf::s2e0"
+        title "export_1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "What the setting 1 of Export does, written for a person who has not met it before."
+                constraint "from 1 to 10"
+                since "1.0"
+
+element "conf::s2e1" as "object"
+    with
+        id "conf::s2e1"
+        title "export_2"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "What the setting 2 of Export does, written for a person who has not met it before."
+                default 10
+
+element "conf::s2e2" as "object"
+    with
+        id "conf::s2e2"
+        title "export_3"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "list"
+                definition "What the setting 3 of Export does, written for a person who has not met it before."
+                since "1.2"
+
+element "conf::s2e3" as "object"
+    with
+        id "conf::s2e3"
+        title "export_4"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "What the setting 4 of Export does, written for a person who has not met it before."
+                default 30
+                constraint "from 1 to 25"
+
+element "conf::s2e4" as "object"
+    with
+        id "conf::s2e4"
+        title "export_5"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "What the setting 5 of Export does, written for a person who has not met it before."
+                since "1.4"
+
+element "conf::s2e5" as "object"
+    with
+        id "conf::s2e5"
+        title "export_6"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "What the setting 6 of Export does, written for a person who has not met it before."
+                default 50
+
+element "conf::s3" as "container"
+    with
+        id "conf::s3"
+        title "Privacy"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s3e0"
+            item
+                id "conf::s3e1"
+            item
+                id "conf::s3e2"
+
+element "conf::s3e0" as "object"
+    with
+        id "conf::s3e0"
+        title "privacy_1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "What the setting 1 of Privacy does, written for a person who has not met it before."
+                constraint "from 1 to 10"
+                since "1.0"
+
+element "conf::s3e1" as "object"
+    with
+        id "conf::s3e1"
+        title "privacy_2"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "list"
+                definition "What the setting 2 of Privacy does, written for a person who has not met it before."
+                default 10
+
+element "conf::s3e2" as "object"
+    with
+        id "conf::s3e2"
+        title "privacy_3"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "What the setting 3 of Privacy does, written for a person who has not met it before."
+                since "1.2"
+
+element "conf::s4" as "container"
+    with
+        id "conf::s4"
+        title "Limits"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s4e0"
+            item
+                id "conf::s4e1"
+            item
+                id "conf::s4e2"
+            item
+                id "conf::s4e3"
+            item
+                id "conf::s4e4"
+
+element "conf::s4e0" as "object"
+    with
+        id "conf::s4e0"
+        title "limits_1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "list"
+                definition "What the setting 1 of Limits does, written for a person who has not met it before."
+                constraint "from 1 to 10"
+                since "1.0"
+
+element "conf::s4e1" as "object"
+    with
+        id "conf::s4e1"
+        title "limits_2"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "What the setting 2 of Limits does, written for a person who has not met it before."
+                default 10
+
+element "conf::s4e2" as "object"
+    with
+        id "conf::s4e2"
+        title "limits_3"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "What the setting 3 of Limits does, written for a person who has not met it before."
+                since "1.2"
+
+element "conf::s4e3" as "object"
+    with
+        id "conf::s4e3"
+        title "limits_4"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "switch"
+                definition "What the setting 4 of Limits does, written for a person who has not met it before."
+                default 30
+                constraint "from 1 to 25"
+
+element "conf::s4e4" as "object"
+    with
+        id "conf::s4e4"
+        title "limits_5"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "What the setting 5 of Limits does, written for a person who has not met it before."
+                since "1.4"
+
+element "conf::s5" as "container"
+    with
+        id "conf::s5"
+        title "Shortcuts"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s5e0"
+            item
+                id "conf::s5e1"
+
+element "conf::s5e0" as "object"
+    with
+        id "conf::s5e0"
+        title "shortcuts_1"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "What the setting 1 of Shortcuts does, written for a person who has not met it before."
+                constraint "from 1 to 10"
+                since "1.0"
+
+element "conf::s5e1" as "object"
+    with
+        id "conf::s5e1"
+        title "shortcuts_2"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "number"
+                definition "What the setting 2 of Shortcuts does, written for a person who has not met it before."
+                default 10
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "The large case: six sections with from two to six entries each, every column the same width in every sheet, entries with and without a default, a constraint and a since, and a note; nothing overlaps"
+        selection
+            include
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s0e0"
+                item
+                    id "conf::s0e1"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s1e2"
+                item
+                    id "conf::s1e3"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2e0"
+                item
+                    id "conf::s2e1"
+                item
+                    id "conf::s2e2"
+                item
+                    id "conf::s2e3"
+                item
+                    id "conf::s2e4"
+                item
+                    id "conf::s2e5"
+                item
+                    id "conf::s3"
+                item
+                    id "conf::s3e0"
+                item
+                    id "conf::s3e1"
+                item
+                    id "conf::s3e2"
+                item
+                    id "conf::s4"
+                item
+                    id "conf::s4e0"
+                item
+                    id "conf::s4e1"
+                item
+                    id "conf::s4e2"
+                item
+                    id "conf::s4e3"
+                item
+                    id "conf::s4e4"
+                item
+                    id "conf::s5"
+                item
+                    id "conf::s5e0"
+                item
+                    id "conf::s5e1"
+        projection
+            options
+                order "alphabetical"
+        background
+            color "#ffffff"

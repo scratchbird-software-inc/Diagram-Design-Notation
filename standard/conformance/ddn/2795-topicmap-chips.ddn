@@ -1,0 +1,218 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::m1" as "container"
+    with
+        id "conf::m1"
+        title "Part"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m1"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Start here"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Read this first."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Settings"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Where the options are."
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Troubleshooting"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-c"
+                body "When something fails."
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Reference card"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-d"
+                body "One page to print."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::m1"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m1"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+relation "conf::x1" as "assoc"
+    with
+        id "conf::x1"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "If it does not work, go to"
+
+relation "conf::x2" as "assoc"
+    with
+        id "conf::x2"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "Back to"
+
+relation "conf::x3" as "assoc"
+    with
+        id "conf::x3"
+        endpoints
+            item
+                definition
+                    id "conf::b"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_topicmap
+                kind "xref"
+                link "A printable summary of all these settings is on the reference card, see"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "Cross-references as chips under their topic: the link text, the title of the target and its number in the outline; three on one topic (one forward, one back, one to a topic reached through another map); a chip wraps in the width of its row"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::m1"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+                item
+                    id "conf::x1"
+                item
+                    id "conf::x2"
+                item
+                    id "conf::x3"
+        projection
+            options
+        background
+            color "#ffffff"

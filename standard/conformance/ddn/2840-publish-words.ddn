@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers;; installers"
+                variants "web; Web"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers; ; Customers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "An empty word and a repeated word in a list are warnings and are left out: customers; ; Customers is the one word customers"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,40 @@
+DDN RECIPE doc.howto@1: How-to guidance
+USE FOR: How do I do this, what do I need first, and what can I do instead if a step cannot be done?
+
+EXAMPLE (checked with the DDN verifier):
+version ddn-next-1
+
+view Restore as doc.howto@1
+    element G1 as object : Get back a deleted file from last night's backup
+        with
+            metadata.x_howto.kind goal
+    element P1 as object : Permission to use the backup console
+        with
+            metadata.x_howto.kind prerequisite
+    element S1 as object : Open the backup console and sign in
+        with
+            metadata.x_howto.kind step
+            metadata.x_howto.order 1
+            metadata.x_howto.check "The list shows last night's date"
+            metadata.x_howto.runbook "backup-console-guide"
+    element S2 as object : Browse to the folder and restore the file
+        with
+            metadata.x_howto.kind step
+            metadata.x_howto.order 2
+    element A1 as container : No permission
+        with
+            metadata.x_howto.kind alternative
+            metadata.x_howto.step 1
+            metadata.x_howto.use_when "You are not allowed to use the console"
+        element A1S1 as object : Ask the help desk to run it
+            with
+                metadata.x_howto.kind step
+                metadata.x_howto.order 1
+
+NOTES:
+- Goal and prerequisites = `object` outside every container with `kind goal` (one) or `kind prerequisite`; the title is the text. A step = `object` with `kind step`, `order` 1 to 99 (the number drawn), the action as title, optional `check` and `runbook` (a chip, never opened).
+- Alternative = `container`, `kind alternative`, `step` (order of the step it replaces), `use_when`, its own steps inside (at most 5, own `order`).
+- Counts only (steps with a check, a runbook, an alternative). Nothing is run or ticked.
+- Missing value: warning in a draft, error in a review. An alternative whose `step` matches no step: error.
+
+Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt

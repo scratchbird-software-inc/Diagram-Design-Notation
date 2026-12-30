@@ -1,0 +1,53 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::s0"
+
+element "conf::s0" as "object"
+    with
+        id "conf::s0"
+        title "First step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do the first thing."
+                outcome "Done."
+        members
+            item
+                id "conf::s1"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Nested step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Do the nested thing."
+                outcome "Done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "An object inside a step is an error: the inner object is not counted and is written under the table"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"

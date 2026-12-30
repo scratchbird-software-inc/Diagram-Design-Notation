@@ -1,0 +1,79 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "Settings"
+        metadata
+            x_refdoc
+                kind "section"
+                note "Stored on each device."
+        members
+            item
+                id "conf::s1e0"
+            item
+                id "conf::s1e1"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "theme"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The colour scheme."
+                note "Auto follows the device."
+
+element "conf::s1e1" as "object"
+    with
+        id "conf::s1e1"
+        title "units"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "The units of amounts."
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Commands"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s2e0"
+
+element "conf::s2e0" as "object"
+    with
+        id "conf::s2e0"
+        title "export"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "command"
+                definition "Writes recipes to a file."
+                note "At most 200 at a time."
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "Notes of a section and of an entry are listed under the sheets, the section first"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s1e1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2e0"
+        projection
+            options
+        background
+            color "#ffffff"

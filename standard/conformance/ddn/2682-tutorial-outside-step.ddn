@@ -1,0 +1,51 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Open a blank board"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Create a new board and name it Welcome."
+                outcome "The board is empty."
+
+element "conf::x1" as "object"
+    with
+        id "conf::x1"
+        title "Stray step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 9
+                action "Do a stray thing."
+                outcome "Done."
+                diagram "board-stray"
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A step outside every tutorial is an error: it is not counted and is written under the table with everything written about it"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::x1"
+        background
+            color "#ffffff"

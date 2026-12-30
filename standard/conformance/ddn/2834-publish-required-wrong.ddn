@@ -1,0 +1,48 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "fail"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Getting started"
+        metadata
+            x_publish
+                kind "topic"
+                required "maybe"
+                for "customers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Torque table"
+        metadata
+            x_publish
+                kind "topic"
+                required "Yes"
+                for "customers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A required value that is not yes or no is an error and is drawn not read with the word as written; the topic is taken as optional"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"

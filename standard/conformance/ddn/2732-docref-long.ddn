@@ -1,0 +1,65 @@
+version ddn-next-1
+
+element "conf::s1" as "container"
+    with
+        id "conf::s1"
+        title "The settings that change how a recipe is shown on the screen of a phone or of a tablet when the device is turned"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s1e0"
+
+element "conf::s1e0" as "object"
+    with
+        id "conf::s1e0"
+        title "Extraordinarilylongsettingnamewithoutanyspaces"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "text"
+                definition "Decides whether the ingredients of a recipe are listed above the steps or beside them, and whether each ingredient that is also an ingredient of another recipe in the same box is marked with a small dot that you can touch to see the other recipe."
+                default "beside the steps unless the screen is narrower than five centimetres"
+                constraint "one of above, beside or automatic; automatic follows the width of the screen"
+                since "the first release of the second year"
+
+element "conf::s2" as "container"
+    with
+        id "conf::s2"
+        title "Small"
+        metadata
+            x_refdoc
+                kind "section"
+        members
+            item
+                id "conf::s2e0"
+
+element "conf::s2e0" as "object"
+    with
+        id "conf::s2e0"
+        title "a"
+        metadata
+            x_refdoc
+                kind "entry"
+                type "x"
+                definition "y"
+
+view "view" as "doc.reference@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens its column in every sheet: a section title, a name, a definition, a default, a constraint and a since; nothing is cut"
+        selection
+            include
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s1e0"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::s2e0"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Print"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                variants "print"
+                policy "omit"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Video walkthrough"
+        metadata
+            x_publish
+                kind "topic"
+                for "customers"
+                variant "web"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A topic whose audience matches but whose variant does not is out with only no variant match"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::t1"
+        projection
+            options
+        background
+            color "#ffffff"

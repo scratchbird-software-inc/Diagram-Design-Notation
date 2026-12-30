@@ -1,0 +1,104 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+                note "Follow each step on your own board."
+        members
+            item
+                id "conf::t1s0"
+            item
+                id "conf::t1s1"
+            item
+                id "conf::t1s2"
+            item
+                id "conf::t1s3"
+            item
+                id "conf::t1s4"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Open a blank board"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Create a new board and name it Welcome."
+                outcome "You see three empty columns."
+                state "The board is empty."
+                diagram "board-empty"
+
+element "conf::t1s1" as "object"
+    with
+        id "conf::t1s1"
+        title "Add your first card"
+        metadata
+            x_tutorial
+                kind "step"
+                order 2
+                action "Click the plus in the To do column and type a title."
+                outcome "The card sits at the top of To do."
+                state "After step 2 the board has one card."
+
+element "conf::t1s2" as "object"
+    with
+        id "conf::t1s2"
+        title "Add two more cards"
+        metadata
+            x_tutorial
+                kind "step"
+                order 3
+                action "Repeat the last step twice."
+                outcome "Three cards are listed in To do."
+                state "After step 3 the board has three cards."
+                diagram "board-three-cards.ddn"
+
+element "conf::t1s3" as "object"
+    with
+        id "conf::t1s3"
+        title "Move a card to Doing"
+        metadata
+            x_tutorial
+                kind "step"
+                order 4
+                action "Drag one card to the Doing column."
+                state "After step 4 two cards wait and one is in progress."
+                diagram "board-in-progress"
+
+element "conf::t1s4" as "object"
+    with
+        id "conf::t1s4"
+        title "Finish a card"
+        metadata
+            x_tutorial
+                kind "step"
+                order 5
+                action "Drag the card in Doing to Done."
+                outcome "The card is in the Done column."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "The worked example: five steps numbered 1 to 5, three with a diagram (steps 1, 3 and 4) and one with no outcome (step 4). The caption reads 5 steps, 3 with a diagram, 1 with no outcome; the orders written are 1, 2, 3, 4, 5 with no repeat and no gap"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t1s1"
+                item
+                    id "conf::t1s2"
+                item
+                    id "conf::t1s3"
+                item
+                    id "conf::t1s4"
+        background
+            color "#ffffff"

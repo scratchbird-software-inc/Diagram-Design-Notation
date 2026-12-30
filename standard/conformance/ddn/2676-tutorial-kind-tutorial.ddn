@@ -1,0 +1,37 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "course"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "First step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do the first thing."
+                outcome "Done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A tutorial with another kind (course) is an error; it is still drawn as the tutorial"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+        background
+            color "#ffffff"

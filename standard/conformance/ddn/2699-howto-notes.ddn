@@ -1,0 +1,85 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Bake bread"
+        metadata
+            x_howto
+                kind "goal"
+                note "For a loaf of about 800 grams"
+
+element "conf::p1" as "object"
+    with
+        id "conf::p1"
+        title "An oven that reaches 220 degrees"
+        metadata
+            x_howto
+                kind "prerequisite"
+                note "A fan oven needs 20 degrees less"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Mix the dough"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                note "Use cold water"
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Bake it"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "No oven"
+        metadata
+            x_howto
+                kind "alternative"
+                step 2
+                use_when "You have no oven"
+                note "The crust is paler"
+        members
+            item
+                id "conf::a1s0"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Use a heavy pot on the hob"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+                note "Keep the lid on"
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "Notes: of the goal, a prerequisite, a step, an alternative and a step of an alternative are listed under the counts"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::p1"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+        projection
+            options
+        background
+            color "#ffffff"

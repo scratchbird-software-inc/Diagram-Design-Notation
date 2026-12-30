@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "Open a blank board"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Create a new board and name it Welcome."
+                outcome "The board is empty."
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "A second tutorial"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "Other people"
+        members
+            item
+                id "conf::t2s0"
+
+element "conf::t2s0" as "object"
+    with
+        id "conf::t2s0"
+        title "Second tutorial step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do something else."
+                outcome "Done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "Only one tutorial is drawn in a view: a second tutorial is an error, it is not drawn and its steps are listed as in a tutorial that is not drawn"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::t2s0"
+        background
+            color "#ffffff"

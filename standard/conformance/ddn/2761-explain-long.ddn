@@ -1,0 +1,90 @@
+version ddn-next-1
+
+element "conf::q" as "object"
+    with
+        id "conf::q"
+        title "Why does the whole organisation, including the part-time staff in the regional offices, keep every product page in a cache near the customer instead of building it afresh?"
+        metadata
+            x_explain
+                kind "question"
+                text "A long question needs a long answer that is written for people who are new to the subject and who have never seen the shop."
+
+element "conf::r1" as "object"
+    with
+        id "conf::r1"
+        title "Extraordinarilylongheadingwithoutanyspacesatallwhichwidensthewholeblock"
+        metadata
+            x_explain
+                kind "rationale"
+                text "A long text wraps at spaces. Supercalifragilisticexpialidociousandmoreletterswithoutspaces widen the block so that no word is ever split in two."
+
+element "conf::a1" as "object"
+    with
+        id "conf::a1"
+        title "Build every single page afresh for every single visit that the shop receives"
+        metadata
+            x_explain
+                kind "alternative"
+                text "The same thing said at length so that the block is tall and the chip beside it is shorter than the block."
+
+element "conf::e1" as "object"
+    with
+        id "conf::e1"
+        title "Median page time for visitors in the far regions fell from one point eight seconds to just over half a second"
+        metadata
+            x_explain
+                kind "evidence"
+                id "EVIDENCE-2026-03-0001"
+                source "The speed report written by the performance team for the board in March"
+                diagram "a-very-long-diagram-file-name-that-is-never-opened-or-resolved-page-timing-overview.ddn"
+
+relation "conf::l1" as "assoc"
+    with
+        id "conf::l1"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::r1"
+        metadata
+            x_explain
+                kind "supports"
+
+relation "conf::l2" as "assoc"
+    with
+        id "conf::l2"
+        endpoints
+            item
+                definition
+                    id "conf::e1"
+            item
+                definition
+                    id "conf::a1"
+        metadata
+            x_explain
+                kind "supports"
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "Long names wrap at spaces and a long word widens the blocks and the chips; the question, headings, texts, ids, statements, sources and diagrams are never cut"
+        selection
+            include
+                item
+                    id "conf::q"
+                item
+                    id "conf::r1"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::e1"
+                item
+                    id "conf::l1"
+                item
+                    id "conf::l2"
+        projection
+            options
+        background
+            color "#ffffff"

@@ -1,0 +1,32 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+        members
+
+element "conf::x1" as "container"
+    with
+        id "conf::x1"
+        metadata
+            x_decision
+                kind "decision"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "A decision with no title, date, status or question is a warning while drafting and an error in a review: the card says no title, no date, status not written and Question not written"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::x1"
+        projection
+            options
+        background
+            color "#ffffff"

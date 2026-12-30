@@ -1,0 +1,36 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t1s0"
+
+element "conf::t1s0" as "object"
+    with
+        id "conf::t1s0"
+        title "First step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do the first thing."
+                outcome "Done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A tutorial with no title is a warning while drafting and an error in a review: the header reads Untitled tutorial"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t1s0"
+        background
+            color "#ffffff"

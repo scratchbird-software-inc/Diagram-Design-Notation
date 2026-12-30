@@ -1,0 +1,168 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Written first"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Has order 3."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Written second"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Has order 1."
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "Written third"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-c"
+                body "Has order 2."
+
+element "conf::d" as "object"
+    with
+        id "conf::d"
+        title "Written fourth"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-d"
+                body "Has order 2 as well."
+
+element "conf::e" as "object"
+    with
+        id "conf::e"
+        title "Written fifth"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-e"
+                body "Has no readable order."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 3
+
+relation "conf::i2" as "assoc"
+    with
+        id "conf::i2"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::b"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+relation "conf::i3" as "assoc"
+    with
+        id "conf::i3"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::c"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i4" as "assoc"
+    with
+        id "conf::i4"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::d"
+        metadata
+            x_topicmap
+                kind "include"
+                order 2
+
+relation "conf::i5" as "assoc"
+    with
+        id "conf::i5"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::e"
+        metadata
+            x_topicmap
+                kind "include"
+                order "later"
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "The order numbers decide, not the order written: includes written 3, 1, 2 come out 1, 2, 3; equal numbers keep the order written (a warning) and an include with no readable number comes last"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::c"
+                item
+                    id "conf::d"
+                item
+                    id "conf::e"
+                item
+                    id "conf::i1"
+                item
+                    id "conf::i2"
+                item
+                    id "conf::i3"
+                item
+                    id "conf::i4"
+                item
+                    id "conf::i5"
+        projection
+            options
+        background
+            color "#ffffff"

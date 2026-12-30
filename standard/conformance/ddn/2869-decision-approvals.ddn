@@ -1,0 +1,68 @@
+version ddn-next-1
+
+element "conf::a" as "container"
+    with
+        id "conf::a"
+        title "Use a database"
+        metadata
+            x_decision
+                kind "decision"
+                date "2026-01-14"
+                status "accepted"
+                question "Should the list move?"
+        members
+            item
+                id "conf::ak0"
+            item
+                id "conf::ak1"
+            item
+                id "conf::ak2"
+
+element "conf::ak0" as "object"
+    with
+        id "conf::ak0"
+        title "Database"
+        metadata
+            x_decision
+                kind "alternative"
+                reason "No overwriting."
+                chosen "yes"
+
+element "conf::ak1" as "object"
+    with
+        id "conf::ak1"
+        title "Ana Maria de la Fuente-Lindqvist"
+        metadata
+            x_decision
+                kind "approval"
+                role "Treasurer and member of the finance subcommittee"
+                date "2026-01-15"
+
+element "conf::ak2" as "object"
+    with
+        id "conf::ak2"
+        title "Ben"
+        metadata
+            x_decision
+                kind "approval"
+                role "Chair"
+                date "the fifteenth of January 2026, after the meeting"
+
+view "view" as "decision.history@1"
+    with
+        id "view"
+        title "Approvals are a small table of the approver, the role and the date; long cells wrap at spaces and a row grows to its tallest cell"
+        selection
+            include
+                item
+                    id "conf::a"
+                item
+                    id "conf::ak0"
+                item
+                    id "conf::ak1"
+                item
+                    id "conf::ak2"
+        projection
+            options
+        background
+            color "#ffffff"

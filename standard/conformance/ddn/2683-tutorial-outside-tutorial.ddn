@@ -1,0 +1,66 @@
+version ddn-next-1
+
+element "conf::t1" as "container"
+    with
+        id "conf::t1"
+        title "Your first board"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "People who have never used a board before"
+        members
+            item
+                id "conf::t2"
+            item
+                id "conf::s0"
+
+element "conf::t2" as "container"
+    with
+        id "conf::t2"
+        title "Inner tutorial"
+        metadata
+            x_tutorial
+                kind "tutorial"
+                audience "Nobody"
+        members
+            item
+                id "conf::s1"
+
+element "conf::s0" as "object"
+    with
+        id "conf::s0"
+        title "First step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do the first thing."
+                outcome "Done."
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Inner step"
+        metadata
+            x_tutorial
+                kind "step"
+                order 1
+                action "Do the inner thing."
+                outcome "Done."
+
+view "view" as "doc.tutorial@1"
+    with
+        id "view"
+        title "A tutorial inside a tutorial is an error: the outer one is drawn and the inner one is not drawn and is listed"
+        selection
+            include
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+                item
+                    id "conf::s0"
+                item
+                    id "conf::s1"
+        background
+            color "#ffffff"

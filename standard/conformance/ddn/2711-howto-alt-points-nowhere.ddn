@@ -1,0 +1,96 @@
+version ddn-next-1
+
+element "conf::g" as "object"
+    with
+        id "conf::g"
+        title "Make tea"
+        metadata
+            x_howto
+                kind "goal"
+
+element "conf::s1" as "object"
+    with
+        id "conf::s1"
+        title "Boil the water"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::s2" as "object"
+    with
+        id "conf::s2"
+        title "Pour the water"
+        metadata
+            x_howto
+                kind "step"
+                order 2
+
+element "conf::a1" as "container"
+    with
+        id "conf::a1"
+        title "No cups"
+        metadata
+            x_howto
+                kind "alternative"
+                step 7
+                use_when "You have no cups"
+        members
+            item
+                id "conf::a1s0"
+
+element "conf::a1s0" as "object"
+    with
+        id "conf::a1s0"
+        title "Use a jar"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+element "conf::a2" as "container"
+    with
+        id "conf::a2"
+        title "No kettle"
+        metadata
+            x_howto
+                kind "alternative"
+                step 1
+                use_when "You have no kettle"
+        members
+            item
+                id "conf::a2s0"
+
+element "conf::a2s0" as "object"
+    with
+        id "conf::a2s0"
+        title "Heat a pan"
+        metadata
+            x_howto
+                kind "step"
+                order 1
+
+view "view" as "doc.howto@1"
+    with
+        id "view"
+        title "An alternative that points at no step (step 7 when the steps are 1 and 2) is an error: it is left out and listed with its steps"
+        selection
+            include
+                item
+                    id "conf::g"
+                item
+                    id "conf::s1"
+                item
+                    id "conf::s2"
+                item
+                    id "conf::a1"
+                item
+                    id "conf::a1s0"
+                item
+                    id "conf::a2"
+                item
+                    id "conf::a2s0"
+        projection
+            options
+        background
+            color "#ffffff"

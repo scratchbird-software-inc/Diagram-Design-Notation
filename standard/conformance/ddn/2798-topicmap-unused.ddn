@@ -1,0 +1,64 @@
+version ddn-next-1
+
+element "conf::m0" as "container"
+    with
+        id "conf::m0"
+        title "Guide"
+        metadata
+            x_topicmap
+                kind "map"
+                id "m-m0"
+
+element "conf::a" as "object"
+    with
+        id "conf::a"
+        title "Used"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-a"
+                body "Included once."
+
+element "conf::b" as "object"
+    with
+        id "conf::b"
+        title "Forgotten"
+        metadata
+            x_topicmap
+                kind "topic"
+                id "t-b"
+                body "Written but never included."
+
+relation "conf::i1" as "assoc"
+    with
+        id "conf::i1"
+        endpoints
+            item
+                definition
+                    id "conf::m0"
+            item
+                definition
+                    id "conf::a"
+        metadata
+            x_topicmap
+                kind "include"
+                order 1
+
+view "view" as "doc.topicmap@1"
+    with
+        id "view"
+        title "A topic that no map includes is a warning: it is in the reuse table with 0 maps and in the list, which says it is not included by any map"
+        selection
+            include
+                item
+                    id "conf::m0"
+                item
+                    id "conf::a"
+                item
+                    id "conf::b"
+                item
+                    id "conf::i1"
+        projection
+            options
+        background
+            color "#ffffff"

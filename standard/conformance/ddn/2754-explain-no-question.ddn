@@ -1,0 +1,23 @@
+version ddn-next-1
+
+element "conf::c" as "object"
+    with
+        id "conf::c"
+        title "A stored copy"
+        metadata
+            x_explain
+                kind "concept"
+                text "A copy that is served again."
+
+view "view" as "doc.explain@1"
+    with
+        id "view"
+        title "No question is written: the header says so and it is a warning while drafting and an error in a review"
+        selection
+            include
+                item
+                    id "conf::c"
+        projection
+            options
+        background
+            color "#ffffff"

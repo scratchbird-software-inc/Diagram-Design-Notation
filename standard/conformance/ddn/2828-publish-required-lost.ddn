@@ -1,0 +1,59 @@
+version ddn-next-1
+
+element "conf::p1" as "container"
+    with
+        id "conf::p1"
+        title "Web"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "customers"
+                policy "omit"
+
+element "conf::p2" as "container"
+    with
+        id "conf::p2"
+        title "Installer pack"
+        metadata
+            x_publish
+                kind "profile"
+                audiences "installers"
+                policy "omit"
+
+element "conf::t1" as "object"
+    with
+        id "conf::t1"
+        title "Warranty terms"
+        metadata
+            x_publish
+                kind "topic"
+                required "yes"
+                for "customers"
+
+element "conf::t2" as "object"
+    with
+        id "conf::t2"
+        title "Torque table"
+        metadata
+            x_publish
+                kind "topic"
+                for "installers"
+
+view "view" as "doc.publish@1"
+    with
+        id "view"
+        title "A required topic that a profile would drop is an error that names the topic and the profile: the cell says required topic lost and the block of the profile lists it"
+        selection
+            include
+                item
+                    id "conf::p1"
+                item
+                    id "conf::p2"
+                item
+                    id "conf::t1"
+                item
+                    id "conf::t2"
+        projection
+            options
+        background
+            color "#ffffff"
