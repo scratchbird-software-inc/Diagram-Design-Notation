@@ -15,6 +15,7 @@ from urllib.parse import urlencode
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 import markdown_html
+import review_site_a  # website review trial (agent A): the Features demos, the Paper and Appearance labs, DDN in Action, Showcase and the symbol library
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'website'
@@ -147,6 +148,26 @@ def _inline_logo():
 LOGO = _inline_logo()
 
 
+# The six page layouts (website review, item 10). Every page the generator writes gets one, as data-layout on <body>; the CSS
+# for a layout is the "Layouts" block at the end of site.css, and the design-system page lists them from this table. The same
+# assignment is drawn in website/examples/site/page-layouts.ddn. A page that matches nothing here is a reading page: "learning".
+LAYOUTS = {
+    'landing': ('Landing', 'Introduces an idea with a large demonstration, then leads to the next step.', 'Home, Features, DDN in action'),
+    'gallery': ('Gallery', 'Many pictures to browse, search and inspect.', 'Gallery, Showcase, Icons'),
+    'learning': ('Learning', 'Text to read, one idea at a time, with the diagram beside it.', 'Field guide, Quick start, Bring your diagrams, FAQ, Associated projects, License'),
+    'reference': ('Reference', 'Exact facts to look up: a contents list, a narrow column and tables.', 'Reference, Docs, Standard, Rendering specification'),
+    'application': ('Application', 'Picks and opens a working tool; the tools keep their own dense screens.', 'Tools'),
+    'distribution': ('Distribution', 'Packages to get, each with the same facts: version, size, licence, needs.', 'Download'),
+}
+LAYOUT_OF = [('index.html', 'landing'), ('features/', 'landing'), ('action/', 'landing'), ('gallery/', 'gallery'), ('showcase/', 'gallery'),
+             ('icons/', 'gallery'), ('guide/', 'learning'), ('faq/', 'learning'), ('projects/', 'learning'), ('reference/', 'reference'),
+             ('docs/', 'reference'), ('standard/', 'reference'), ('tools/', 'application'), ('download/', 'distribution')]
+
+
+def layout_of(path):
+    return next((kind for start, kind in LAYOUT_OF if path == start or (start.endswith('/') and path.startswith(start))), 'learning')
+
+
 def page(path, title, body, active='', scripts=(), hero=False):
     parts = Path(path).parts
     if len(parts) == 2 and parts[0] == 'guide' and parts[1].startswith('from-'):
@@ -159,13 +180,31 @@ def page(path, title, body, active='', scripts=(), hero=False):
     project_bar = esc(WEB['web.project.bar']).replace('{notation}', f'<a href="{prefix}license/index.html#notation" data-slot="notation" {K("web.project.notation")}>{T("web.project.notation")}</a>').replace('{licence}', f'<a href="{prefix}license/index.html#tools" rel="license" data-slot="licence" {K("web.project.licence")}>{T("web.project.licence")}</a>').replace('{sponsor}', f'<a href="{SPONSOR}" data-slot="sponsor">ScratchBird Software Inc.</a>')
     theme_options = ''.join(f'<option value="{value}" {K("web.theme." + value)}>{T("web.theme." + value)}</option>' for value in ['system', 'dark', 'light', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'])
     nav_keys = {'Home': 'home', 'Features': 'features', 'Gallery': 'gallery', 'Icons': 'icons', 'Guide': 'guide', 'Reference': 'reference', 'Docs': 'docs', 'Standard': 'standard', 'Tools': 'tools', 'Download': 'download'}
-    nav = ''.join(f'<a href="{prefix}{href}"' + (' class="active" aria-current="page"' if label == active else '') + f' {K("web.nav." + nav_keys[label])}>{T("web.nav." + nav_keys[label])}</a>' for href, label in NAV)
+    # Five groups instead of ten equal links (website review, 2026-12-29). A group is a details element: it opens on click with no script, and
+    # the script only closes the others, handles Escape and outside clicks, and opens every group inside the narrow-screen menu.
+    nav_keys.update({'Overview': 'overview', 'Quick start': 'quickstart', 'Bring': 'bring', 'FAQ': 'faq', 'Source': 'source', 'Projects': 'projects', 'Rendering': 'rendering'})
+    own = {'Overview': ('web.nav.overview', None), 'Quick start': ('web.footer.start', 'guide/quick-start.html'), 'Bring': ('web.nav.bring', 'guide/bring-your-diagrams.html'), 'FAQ': ('web.footer.faq', 'faq/index.html'), 'Source': ('web.footer.project', PUBLIC_PROJECT), 'Projects': ('web.footer.projects', 'projects/index.html'), 'Rendering': ('web.nav.rendering', 'standard/rendering/index.html')}
+    pages = {label: href for href, label in NAV}
+    def nav_link(label, text_key=None, href=None, overview_of=None):
+        target = href or pages[overview_of or label]
+        url = target if target.startswith('http') else prefix + target
+        key = text_key or 'web.nav.' + nav_keys[label]
+        on = label == active and not href
+        return f'<a href="{url}"' + (' class="active" aria-current="page"' if on else '') + f' {K(key)}>{T(key)}</a>'
+    def new_link(text, href):  # review trial: English only, no translation key yet
+        return f'<a href="{prefix}{href}">{text}</a>'
+    groups = [('explore', [nav_link('Gallery'), new_link('Showcase', 'showcase/index.html'), nav_link('Features'), new_link('DDN in action', 'action/index.html'), nav_link('Icons')], {'Gallery', 'Features', 'Icons'}),
+              ('learn', [nav_link('Guide'), nav_link('Quick start', *own['Quick start']), nav_link('Bring', *own['Bring']), nav_link('FAQ', *own['FAQ'])], {'Guide'}),
+              ('develop', [nav_link('Docs'), new_link('Design system', 'design/index.html'), new_link('This site in DDN', 'site-model/index.html'), nav_link('Source', *own['Source']), nav_link('Projects', *own['Projects'])], {'Docs'}),
+              ('standard', [nav_link('Standard', 'web.nav.overview', None, 'Standard'), nav_link('Reference'), nav_link('Rendering', *own['Rendering'])], {'Standard', 'Reference'}),
+              ('tools', [nav_link('Tools', 'web.nav.overview', None, 'Tools'), nav_link('Download')], {'Tools', 'Download'})]
+    nav = ''.join(f'<details class="nav-group{" active" if active in members else ""}"><summary {K("web.nav." + name)}>{T("web.nav." + name)}</summary><div class="nav-menu">{"".join(links)}</div></details>' for name, links, members in groups)
     body = body.replace('{{PROFILE_COUNT}}', PROFILE_COUNT).replace('{{GALLERY_PROFILE_COVERAGE}}', GALLERY_PROFILE_COVERAGE)
     if path in TRANSLATED:
         body = mark_translatable(body)
     text = f'''<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="DDN is free, open-source diagramming with an open notation and GPLv2-or-later tools, sponsored by ScratchBird Software Inc. Explore the language, viewer, designer and verifier."><title>{esc(title)} · DDN</title><link rel="icon" href="{prefix}assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/site.css"><script>try{{const ok=['light','dark','midnight','warm','forest','graphite','contrast-light','contrast-dark'],m=s=>!!matchMedia(s).matches;let n=JSON.parse(localStorage.getItem('ddn.interface.v1')||'null')?.name,q=new URLSearchParams(location.search).get('theme');if(ok.includes(q))n=q;if(!ok.includes(n))n=m('(prefers-contrast: more)')||m('(forced-colors: active)')?(m('(prefers-color-scheme: dark)')?'contrast-dark':'contrast-light'):m('(prefers-color-scheme: dark)')?'dark':'light';document.documentElement.dataset.theme=n;}}catch{{}}</script></head>
-<body data-site-root="{prefix}"><a class="skip-link" href="#main" {K("web.skip")}>{T("web.skip")}</a><header class="site-header"><div class="bar"><a class="wordmark" href="{prefix}index.html">{LOGO}<span class="name">Diagram Design Notation<small {K("web.tagline")}>{T("web.tagline")}</small></span></a><nav class="site-nav" id="site-nav" aria-label="{T("web.nav.label")}" {K("web.nav.label", "aria-label")}>{nav}</nav><div class="header-controls"><label class="site-language" hidden><span class="sr-only" {K("web.language.label")}>{T("web.language.label")}</span><select data-site-language aria-label="{T("web.language.label")}" {K("web.language.label", "aria-label")}></select></label><label class="site-theme"><span class="sr-only" {K("web.theme.label")}>{T("web.theme.label")}</span><select data-site-theme aria-label="{T("web.theme.label")}" {K("web.theme.label", "aria-label")}>{theme_options}</select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" {K("web.menu")}>{T("web.menu")}</button></div></div><div class="project-bar"><p {K("web.project.bar", "slots")}>{project_bar}</p><a class="cta primary header-cta" href="{prefix}tools/index.html?mode=design" {K("web.header.designer")}>{T("web.header.designer")}</a></div></header>
+<body data-site-root="{prefix}" data-layout="{layout_of(path)}"><a class="skip-link" href="#main" {K("web.skip")}>{T("web.skip")}</a><header class="site-header"><div class="bar"><a class="wordmark" href="{prefix}index.html">{LOGO}<span class="name">Diagram Design Notation<small {K("web.tagline")}>{T("web.tagline")}</small></span></a><nav class="site-nav" id="site-nav" aria-label="{T("web.nav.label")}" {K("web.nav.label", "aria-label")}>{nav}</nav><div class="header-controls"><form class="site-search" role="search" action="{prefix}gallery/index.html" method="get"><label><span class="sr-only">Search diagrams</span><input type="search" name="q" placeholder="Search" aria-label="Search diagrams" autocomplete="off"></label></form><label class="site-language" hidden><span class="sr-only" {K("web.language.label")}>{T("web.language.label")}</span><select data-site-language aria-label="{T("web.language.label")}" {K("web.language.label", "aria-label")}></select></label><label class="site-theme"><span class="sr-only" {K("web.theme.label")}>{T("web.theme.label")}</span><select data-site-theme aria-label="{T("web.theme.label")}" {K("web.theme.label", "aria-label")}>{theme_options}</select></label><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" {K("web.menu")}>{T("web.menu")}</button></div></div><div class="project-bar"><p {K("web.project.bar", "slots")}>{project_bar}</p><a class="cta primary header-cta" href="{prefix}tools/index.html?mode=design" {K("web.header.designer")}>{T("web.header.designer")}</a></div></header>
 {body if hero else '<main id="main">' + body + '</main>'}
 <footer class="site-footer"><div class="inner"><div class="footer-brand"><a href="{SPONSOR}" aria-label="ScratchBird Software Inc."><img data-brand="scratchbird" src="{prefix}assets/brand/scratchbird-dark.svg" alt="ScratchBird"></a><p><span {K("web.footer.copyright")}>{T("web.footer.copyright")}</span><br><a href="{prefix}license/index.html" rel="license" {K("web.footer.licence")}>{T("web.footer.licence")}</a></p></div><span class="spacer"></span><ul class="footer-links"><li><a href="{prefix}guide/quick-start.html" {K("web.footer.start")}>{T("web.footer.start")}</a></li><li><a href="{PUBLIC_PROJECT}" {K("web.footer.project")}>{T("web.footer.project")}</a></li><li><a href="{prefix}projects/index.html" {K("web.footer.projects")}>{T("web.footer.projects")}</a></li><li><a href="{prefix}faq/index.html" {K("web.footer.faq")}>{T("web.footer.faq")}</a></li><li><a href="{prefix}contact/index.html" {K("web.footer.contact")}>{T("web.footer.contact")}</a></li><li><a href="{prefix}license/index.html" {K("web.footer.sponsorship")}>{T("web.footer.sponsorship")}</a></li></ul><nav class="suite-links" aria-label="{T("web.suite.label")}" {K("web.suite.label", "aria-label")}><a href="https://scratchbird.ca">ScratchBird Software Inc.</a><a href="https://scratchbird.ca/weaver" {K("web.suite.weaver")}>{T("web.suite.weaver")}</a><a href="https://scratchbird.ca/bird">ScratchBird CDE</a><a href="https://scratchbird.ca/robin">ScratchRobin</a></nav><p class="project-note" {K("web.footer.note")}>{T("web.footer.note")}</p></div></footer>
 <script src="{prefix}assets/ddn-languages.js"></script><script src="{prefix}assets/site.js"></script>{''.join('<script src="' + prefix + script + '"></script>' for script in scripts)}
@@ -188,6 +227,63 @@ def tool(entry, view, mode, prefix='../'):
 
 def actions(entry, view, prefix='../'):
     return '<div class="cta-row">' + ''.join(f'<a class="cta light" href="{tool(entry, view, mode, prefix)}">{label}</a>' for mode, label in [('view', 'Open viewer'), ('design', 'Open designer'), ('verify', 'Run verifier')]) + f'<a class="cta light" href="{prefix}{esc(entry)}" download>Download DDN</a></div>'
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Website review trial, part B (field guide, reference, developer docs, standard). Helpers shared by those pages. Their styles
+# are one marked block at the end of website/assets/site.css (selectors start pg-), their scripts are assets/ddn-highlight.js
+# and assets/ddn-docs.js.
+# ---------------------------------------------------------------------------------------------------------------------------
+from html import unescape
+FIGURES = json.loads((CONTENT / 'doc-figures.json').read_text())
+PAGE_SCRIPTS = ('assets/ddn-highlight.js', 'assets/ddn-docs.js')
+
+
+def ddn_code(value):
+    """A block of DDN source; assets/ddn-highlight.js colours it."""
+    return '<pre class="pg-ddn"><code class="language-ddn">' + esc(value.strip()) + '</code></pre>'
+
+
+def example(name, prefix='../'):
+    """A DDN source and the picture the real viewer draws from exactly that source, side by side (tooling/website/render-doc-figures.mjs)."""
+    figure = FIGURES[name]
+    assert (SITE / 'docs/figures' / (name + '.svg')).exists(), 'run render-doc-figures.mjs: no picture for ' + name
+    return ('<div class="pg-example"><div class="pg-example-src"><p class="pg-label">DDN source</p>' + ddn_code(figure['source']) + '</div>'
+            '<figure class="pg-example-out"><p class="pg-label">What it draws</p><div class="pg-sheet"><img src="' + prefix + 'docs/figures/' + name + '.svg" alt="' + esc(figure['alt']) + '" loading="lazy"></div></figure></div>')
+
+
+def with_ids(html, informative=()):
+    """Give every second-level heading an id (keeping one it has) and return the html with the list of (id, heading html).
+    A heading whose text matches one of the `informative` patterns gets an Informative label."""
+    found, used = [], set(re.findall(r'<h2 id="([^"]+)"', html))
+
+    def put(match):
+        attributes, inner = match.group(1), match.group(2)
+        text = unescape(re.sub(r'<[^>]+>', '', inner))
+        existing = re.search(r'id="([^"]+)"', attributes)
+        if existing:
+            ident = existing.group(1)
+        else:
+            ident = base = slug(text) or 'section'
+            number = 2
+            while ident in used:
+                ident, number = f'{base}-{number}', number + 1
+            used.add(ident)
+            attributes += f' id="{ident}"'
+        found.append((ident, inner))
+        label = ' <span class="pg-kind">Informative</span>' if any(re.search(pattern, text, re.I) for pattern in informative) else ''
+        return f'<h2{attributes}>{inner}{label}</h2>'
+    return re.sub(r'<h2([^>]*)>(.*?)</h2>', put, html, flags=re.S), found
+
+
+def toc_nav(items, label='On this page', extra=''):
+    return ('<nav class="pg-toc" aria-label="' + label + '"><p class="pg-toc-title">' + label + '</p><ul>' +
+            ''.join(f'<li><a href="#{ident}">{re.sub(r"<[^>]+>", "", inner)}</a></li>' for ident, inner in items) + '</ul>' + extra + '</nav>')
+
+
+def relative_link(path, target):
+    """The link from the page at `path` to the site file `target`."""
+    return '../' * (len(Path(path).parts) - 1) + target
 
 
 profiles = read('profile-contracts')
@@ -311,6 +407,13 @@ VIEW_IDS = ['flowchart', 'responsibility_graph', 'raci', 'crud', 'dfd_gane', 'df
             'chart_line', 'chart_area', 'chart_pie', 'chart_donut', 'scatter', 'time_series', 'record_table', 'decision_table', 'gantt', 'schedule_table',
             'swot', 'sipoc', 'journey', 'matrix_general', 'shape_atlas']
 HOME_MODEL_FIRST_VIEW = 'raci'
+# The 27 views grouped by what they look at (website review, 2026-12-29). Every view is in exactly one group, in this order; building fails otherwise.
+VIEW_GROUPS = [('process', ['flowchart', 'dfd_gane', 'dfd_yourdon', 'sipoc', 'journey', 'decision_table']),
+               ('responsibility', ['responsibility_graph', 'raci', 'crud']),
+               ('data', ['erd', 'chen', 'record_table']),
+               ('architecture', ['structure', 'usecases', 'requirements', 'shape_atlas']),
+               ('analytics', ['chart_bar', 'chart_line', 'chart_area', 'chart_pie', 'chart_donut', 'scatter', 'time_series']),
+               ('planning', ['gantt', 'schedule_table', 'swot', 'matrix_general'])]
 
 
 def _model_views(source):
@@ -344,12 +447,18 @@ def _one_model():
         assert item['entry'] == 'examples/projections/views.ddn' and item['view'] == view, entry + ' is not drawn from the shared file'
     tiles = ''.join(_tile(x) for x in shown)
     base = 'examples-projections-views.ddn--'
-    tabs, first = [], next(v for v in found if v['id'] == HOME_MODEL_FIRST_VIEW)
-    for number, view in enumerate(found, 1):
-        picture = f'gallery/views/{base}{view["id"]}.svg'
-        assert (SITE / picture).exists(), 'the build did not draw ' + picture
-        selected = view is first
-        tabs.append(f'<button type="button" role="tab" aria-selected="{"true" if selected else "false"}" tabindex="{0 if selected else -1}" data-view="{view["id"]}" data-profile="{esc(view["profile"])}" data-title="{esc(view["title"])}" {K("web.home.views.name." + view["id"])}>{T("web.home.views.name." + view["id"])}</button>')
+    assert sorted(i for _, ids in VIEW_GROUPS for i in ids) == sorted(VIEW_IDS), 'VIEW_GROUPS must hold every view exactly once'
+    by_id = {v['id']: v for v in found}
+    ordered = [(group, [by_id[i] for i in ids]) for group, ids in VIEW_GROUPS]
+    tabs, first = [], by_id[HOME_MODEL_FIRST_VIEW]
+    for group, members in ordered:
+      tabs.append(f'<div class="view-group" role="presentation"><span class="view-group-name" aria-hidden="true" {K("web.home.views.group." + group)}>{T("web.home.views.group." + group)}</span>')
+      for view in members:
+          picture = f'gallery/views/{base}{view["id"]}.svg'
+          assert (SITE / picture).exists(), 'the build did not draw ' + picture
+          selected = view is first
+          tabs.append(f'<button type="button" role="tab" aria-selected="{"true" if selected else "false"}" tabindex="{0 if selected else -1}" data-view="{view["id"]}" data-profile="{esc(view["profile"])}" data-title="{esc(view["title"])}" {K("web.home.views.name." + view["id"])}>{T("web.home.views.name." + view["id"])}</button>')
+      tabs.append('</div>')
     switcher = (f'<div class="view-switcher" data-home-views hidden><div class="view-tabs" role="tablist" data-picture="gallery/views/{base}{{id}}.svg" {K("web.home.views.label", "aria-label")} aria-label="{T("web.home.views.label")}" aria-describedby="view-keys">{"".join(tabs)}</div>'
                 f'<p class="view-keys" id="view-keys" {K("web.home.views.keys")}>{T("web.home.views.keys")}</p>'
                 f'<div class="view-panel" id="view-panel" role="tabpanel" aria-labelledby="view-tab-{first["id"]}" tabindex="0"><div class="view-frame"><img class="on" src="gallery/views/{base}{first["id"]}.svg" alt="{esc(first["title"])}, {esc(first["profile"])}"><img alt="" aria-hidden="true"></div>'
@@ -403,14 +512,16 @@ def _open_block():
             f'<p><a href="license/index.html" {K("web.home.open.more")}>{T("web.home.open.more")}</a></p></section>')
 
 
+review_site_a.setup(globals())
 page('index.html', 'Diagrams from plain text', f"""
-<main id="main"><div class="home-intro"><h1>Diagrams from plain text.</h1><p class="lede">Describe what is in your diagram in a few lines. DDN draws it, checks it and keeps it readable. It is free and open source.</p><div class="cta-row"><a class="cta primary" href="tools/index.html?mode=design" {K("web.header.designer")}>{T("web.header.designer")}</a><a class="cta" href="gallery/index.html" {K("web.home.browse")}>{T("web.home.browse")}</a></div></div>
+<main id="main"><div class="home-intro"><h1>Describe once.<br>Visualize in many ways.</h1><p class="lede">Write what is in your diagram in a few plain lines. DDN draws it, checks it and keeps it readable, and one description can become many diagrams. It is free and open source.</p><div class="cta-row"><a class="cta primary" href="tools/index.html?mode=design" {K("web.header.designer")}>{T("web.header.designer")}</a><a class="cta" href="gallery/index.html" {K("web.home.browse")}>{T("web.home.browse")}</a></div></div>
 {_kanban_sheet()}
-<div class="facts"><div><h2>{{{{PROFILE_COUNT}}}} kinds of diagram</h2><p>Boards, org charts, data models, charts, process maps and more.</p></div><div><h2>Runs in your browser</h2><p>Nothing to install. Your file stays on your computer.</p></div><div><h2>An open format</h2><p>The format is documented, so other programs can read and draw it too.</p></div></div>
-<div class="pick"><h2>What do you want to draw?</h2><div class="chips">{_chips}</div></div>
 {_one_model()}
+<div class="pick"><h2>What do you want to draw?</h2><div class="chips">{_chips}</div></div>
 {_range_strip()}
+<section class="home-look-lab">{review_site_a.look_lab(compact=True, root=True)}</section>
 {_tools_strip()}
+<div class="facts"><div><h2>{{{{PROFILE_COUNT}}}} kinds of diagram</h2><p>Boards, org charts, data models, charts, process maps and more.</p></div><div><h2>Runs in your browser</h2><p>Nothing to install. Your file stays on your computer.</p></div><div><h2>An open format</h2><p>The format is documented, so other programs can read and draw it too.</p></div></div>
 {_open_block()}
 <section class="live-panel"><h2>Live render, generated in your browser</h2><p class="sub">This embedded view runs the new viewer. Open the tools to select another view, inspect the source, edit a copy or check diagnostics.</p><iframe class="live-embed" src="tools/index.html?embed=1&amp;mode=view" title="Live DDN viewer" loading="lazy"></iframe><p><a href="tools/index.html?mode=view">Open the full viewer</a></p></section>
 <section><h2>From the first sketch to the reference contract</h2><div class="grid">""" +
@@ -424,9 +535,9 @@ card('docs/index.html', 'Embed the utilities', 'Use the shared runtime with a re
 card('standard/rendering/index.html', 'Draw the same everywhere', 'The rendering specification says, step by step, how each diagram is drawn, so any program can draw the same picture.', f'{CONFORMANCE_CASES} test cases to check against') +
 card('guide/free-fonts-and-icons.html', 'Free icons and fonts', 'Where to find them, and how to use them in your diagrams.', 'Downloaded once, kept with your file') +
 card('standard/index.html', 'Language and standard', 'Read the new source rules, lifecycle model, defaults hierarchy and profile boundaries.', 'ddn-next-1') + """</div></section>
-<section><h2>The ScratchBird suite of systems software</h2><p>DDN is the free, open-source diagramming project sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The suite also includes Weaver, ScratchBird CDE and ScratchRobin, each with its own product and licensing terms.</p><div class="family-grid">""" + ''.join(f'<article class="family-card"><img class="family-mark" data-brand="{logo}" src="assets/brand/{logo}-dark.svg" alt="{name}"><h3><a href="{href}">{name}</a></h3><p>{desc}</p></article>' for logo, name, href, desc in [('ddn','DDN',PUBLIC_PROJECT,'The open notation (PostgreSQL License), plus proof-of-concept viewer, designer and verifier tools (GPLv2 or later).'), *SUITE]) + '</div></section></main>', active='Home', hero=True, scripts=('assets/home-live.js',))
+<section><h2>The ScratchBird suite of systems software</h2><p>DDN is the free, open-source diagramming project sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The suite also includes Weaver, ScratchBird CDE and ScratchRobin, each with its own product and licensing terms.</p><div class="family-grid">""" + ''.join(f'<article class="family-card"><img class="family-mark" data-brand="{logo}" src="assets/brand/{logo}-dark.svg" alt="{name}"><h3><a href="{href}">{name}</a></h3><p>{desc}</p></article>' for logo, name, href, desc in [('ddn','DDN',PUBLIC_PROJECT,'The open notation (PostgreSQL License), plus proof-of-concept viewer, designer and verifier tools (GPLv2 or later).'), *SUITE]) + '</div></section></main>', active='Home', hero=True, scripts=('assets/home-live.js','assets/review-a.js'))
 
-page('features/index.html', 'Features', heading('A shared model, many ways to see it.', 'Create connected diagrams with short notation, reusable definitions and method-specific rules.', 'Features') + '''
+_features_old_body = ('''
 <div class="grid">''' +
 card('../guide/quick-start.html', 'Readable notation', 'Indentation gives the document structure. Write only the values you need to override.') +
 card('../guide/language.html#views', 'Multiple views', 'Reuse the same definition in several views without duplicating its identity or facts.') +
@@ -440,7 +551,9 @@ card('../gallery/index.html', 'Three looks, same data', 'Every diagram type in t
 card('../guide/free-fonts-and-icons.html', 'Your own icons and fonts', 'Use free icons and fonts from other sites. DDN never goes online for them.') +
 card('../standard/rendering/index.html', 'A drawing specification', f'Plain-language rules with {CONFORMANCE_CASES} test cases, so independent programs draw the same picture.') +
 card('../tools/index.html', 'Tools in your language', f'The pages and the tools speak {INTERFACE_LANGUAGES} languages and share your theme.') + '''</div>
-<section><h2>Three standalone utilities</h2><div class="table-scroll"><table><thead><tr><th>Utility</th><th>Purpose</th><th>Try it</th></tr></thead><tbody><tr><td>Viewer</td><td>Read-only display, navigation, inspection and supported snapshot capture. It may receive supplied live updates.</td><td><a href="../tools/index.html?mode=view">Open viewer</a></td></tr><tr><td>Visual designer</td><td>Uses the viewer and adds editing, legal palettes, source changes, history and lifecycle actions.</td><td><a href="../tools/index.html?mode=design">Open designer</a></td></tr><tr><td>Verifier</td><td>Checks source, references, properties, profile rules and completeness for the requested scope.</td><td><a href="../tools/index.html?mode=verify">Open verifier</a></td></tr></tbody></table></div><p>The utilities work locally in the browser. Multi-user participation, meetings, media and coordinated server services belong to Weaver.</p></section><section><h2>Each method keeps its own rules</h2><p>A native DDN ERD is distinct from Chen or crow’s-foot notation. Selecting a profile sets the palette, connection rules and projection. A familiar symbol does not silently import another method’s assumptions.</p><p><a href="uml.html">Read the bounded UML support guide</a> · <a href="../reference/profiles.html">Browse every profile</a></p></section>''', active='Features')
+<section><h2>Three standalone utilities</h2><div class="table-scroll"><table><thead><tr><th>Utility</th><th>Purpose</th><th>Try it</th></tr></thead><tbody><tr><td>Viewer</td><td>Read-only display, navigation, inspection and supported snapshot capture. It may receive supplied live updates.</td><td><a href="../tools/index.html?mode=view">Open viewer</a></td></tr><tr><td>Visual designer</td><td>Uses the viewer and adds editing, legal palettes, source changes, history and lifecycle actions.</td><td><a href="../tools/index.html?mode=design">Open designer</a></td></tr><tr><td>Verifier</td><td>Checks source, references, properties, profile rules and completeness for the requested scope.</td><td><a href="../tools/index.html?mode=verify">Open verifier</a></td></tr></tbody></table></div><p>The utilities work locally in the browser. Multi-user participation, meetings, media and coordinated server services belong to Weaver.</p></section><section><h2>Each method keeps its own rules</h2><p>A native DDN ERD is distinct from Chen or crow’s-foot notation. Selecting a profile sets the palette, connection rules and projection. A familiar symbol does not silently import another method’s assumptions.</p><p><a href="uml.html">Read the bounded UML support guide</a> · <a href="../reference/profiles.html">Browse every profile</a></p></section>''')
+review_site_a.setup(globals())
+review_site_a.features_page(_features_old_body)
 
 page('features/uml.html', 'UML support', heading('UML, with explicit boundaries.', 'The complete edition provides the adopted structural, behavioral and interaction profiles. Each profile documents its own roles and rules.') + '<p>These are diagramming and bounded verification contracts. They do not imply full UML execution, all UML metamodel features or external certification.</p><div class="grid">' + ''.join(card('../reference/profiles/' + slug(key) + '.html', esc(key), esc(value.get('scope', ''))) for key, value in profiles.items() if key.startswith('uml.')) + '</div>', active='Features')
 
@@ -457,7 +570,9 @@ for view, title, description in [
 ]:
     paper_body += '<section><h2>' + title + '</h2><p>' + description + '</p><a href="' + tool(paper_entry, view, 'view') + '"><img style="width:100%;height:auto;border:1px solid #d7e0e9;border-radius:8px" loading="lazy" src="../gallery/paper/' + view.lower() + '.svg" alt="' + title + '"></a>' + actions(paper_entry, view) + '</section>'
 paper_body += '<section><h2>Short notation, optional detail</h2>' + code('element Idea as note\n    with\n        paper note\n        shadow centre\n        background.color "#d7efc7"\n        decorations\n            item\n                kind push-pin\n                color "#c63f54"\nview Workshop as ddn@1\n    use Idea') + '<p>Omit colour, size, position or angle to use their defaults. Paper notes and pads default to pale yellow; explicit file colour overrides CSS, and CSS overrides the standard. Use <code>shadow none</code>, <code>paper plain</code>, or an empty decorations list to remove an effect. The same appearance can be saved as a scoped default and reused.</p><p>Shadow settings include colour, opacity, blur, lift, offset and spread. Attachment positions use <code>lt ct rt lm cm rm lb cb rb</code> for left/centre/right and top/middle/bottom. Numeric size and offsets use logical pixels; rotation uses degrees. SVG and PNG exports contain the same local vector effects.</p></section>'
-page('features/paper.html', 'Paper, shadows and stationery', paper_body, active='Features')
+review_site_a.setup(globals())
+paper_body = review_site_a.insert_after_lede(paper_body, review_site_a.lab_section('paper'))
+page('features/paper.html', 'Paper, shadows and stationery', paper_body, active='Features', scripts=('assets/review-a.js',))
 
 appearance_entry = 'examples/appearance/standards.ddn'
 appearance_body = heading('One compact set of appearance tools.', 'Choose a texture, font or colour in compact, movable forms with sliders. Reuse appearance settings across workareas, views and elements.', 'Standards and presets')
@@ -468,7 +583,8 @@ appearance_body += '<section><h2>Floating forms, complete controls</h2><div clas
 appearance_body += '<section><h2>User and company presets</h2><p>Save a user preset in this browser, export it as JSON, or import a company pack. Imported company entries are read-only in the library; copy one into a new user preset to customise it. Applying a preset writes the chosen settings into the selected source scope. The existing file &gt; CSS &gt; standard hierarchy stays unchanged.</p><p><a class="cta light" href="../examples/appearance/company-presets.json" download>Download example company presets</a></p><p>Central company publishing, identity, permissions and mandatory brand policy belong to Weaver services. These standalone utilities consume portable packs without requiring those services.</p></section>'
 appearance_body += '<section><h2>Keep the resources with the page</h2><p>The standard font pack uses seven variable WOFF2 faces across four families. Keep <code>ddn-fonts.js</code> and its <code>fonts/</code> directory beside the downloaded viewer/designer HTML; obtain both from the modular ZIP. Only the family/style faces in use load. The core retains system fallbacks when the optional pack is absent. Custom WOFF2, WOFF, TTF and OTF files can be loaded locally and exported/imported as a font resource pack. SVG and PNG snapshots embed used local fonts and procedural textures.</p><p><a href="../download/ddn-fonts-LICENSES.txt">Font licences</a> · <a href="../download/ddn-fonts-manifest.json">Pinned font provenance</a></p></section>'
 appearance_body += '<section><h2>Symbols, images and unboxed notes</h2><p>Use an SVG or image as the element itself. In the designer, select the item and choose <strong>Symbol &amp; label</strong>. Place its name at any of the eight outside positions, inside, or hide it. Connections attach to the image body independently of its caption. Text presentation provides transparent, unboxed annotations.</p>' + actions('examples/appearance/symbols.ddn', 'LabelPositions') + actions('examples/appearance/symbols.ddn', 'ImageSymbols') + '<p>The electrical symbol example uses terminal attachment points and hidden redundant captions. It illustrates symbol presentation; it does not perform circuit simulation.</p>' + actions('examples/basics/105-electrical-symbols.ddn', 'sch') + '</section>'
-page('features/appearance.html','Appearance standards and presets',appearance_body,active='Features')
+appearance_body = review_site_a.insert_after_lede(appearance_body, review_site_a.look_lab() + review_site_a.lab_section('appearance'))
+page('features/appearance.html','Appearance standards and presets',appearance_body,active='Features',scripts=('assets/review-a.js',))
 
 _cat = json.loads((SITE / 'gallery/catalogue.json').read_text())
 # The counts on the page come from the lists, so they cannot drift from what is shown.
@@ -524,18 +640,18 @@ page('gallery/index.html', 'Gallery', heading('Every diagram DDN can draw.', 'Fi
 <div class="fact-row"><span class="pill"><strong id="profile-total">{gallery_counts['profiles']}</strong> diagram types</span><span class="pill"><strong id="audience-total">{gallery_counts['audiences']}</strong> groups</span><span class="pill"><strong id="sheet-total">{gallery_counts['sheets']}</strong> variation sheets</span><span class="pill"><strong id="corpus-total">{gallery_counts['entries']}</strong> example entries</span></div><p id="gallery-status" class="muted" role="status"></p>
 <div class="gallery-layout"><aside class="gallery-tree" id="gallery-tree" aria-label="Browse by group"><h2 data-ddn-i18n="gallery.tree.title">Browse</h2><ul>{_gallery_tree_static()}</ul></aside><div class="gallery-main"><div class="tab-strip" aria-label="Gallery collection"><button type="button" data-gallery-tab="audience" aria-pressed="true">By audience</button><button type="button" data-gallery-tab="profiles" aria-pressed="false">All, A to Z</button><button type="button" data-gallery-tab="sheets" aria-pressed="false">Variation sheets</button><button type="button" data-gallery-tab="corpus" aria-pressed="false">Example library</button></div><div class="search-controls"><label class="grow" for="gallery-search">Search<input type="search" id="gallery-search" placeholder="A diagram, a word or a file name"></label><label for="gallery-family">Family<select id="gallery-family"><option value="">All families</option></select></label></div><p id="gallery-count" class="count" aria-live="polite"></p><div id="gallery-results">{_gallery_static()}</div></div></div>""", active='Gallery', scripts=('assets/catalogue.js', 'assets/gallery-ratios.js', 'assets/fit-grid.js', 'assets/gallery.js'))
 
-page('guide/quick-start.html', 'Quick start', heading('Create a diagram in a few lines.', 'Use spaces to indent, one declaration per line, and leave ordinary settings at their defaults.', 'Quick start') + '''
+page('guide/quick-start.html', 'Quick start', '<div class="pg-copy">' + heading('Create a diagram in a few lines.', 'Use spaces to indent, one declaration per line, and leave ordinary settings at their defaults.', 'Quick start') + '''
 <section><h2>Start visually</h2><p>On the empty designer, choose <strong>New document…</strong> and name the workarea. Choose <strong>Create Standalone View</strong> for one view whose workarea follows its size, or <strong>Create WorkArea</strong> for a surface holding multiple views and documents. Workarea setup lists its views and dashboards: name each view and choose its diagram type, add dashboards that show chosen views in a grid, optionally add data sources in a grid whose first row holds the column names, pick the view to open first, and choose <strong>Create</strong>. For a standalone view, select a diagram-method preview and one of its diagram-type previews, enter a view name and choose <strong>Create view</strong>. Views follow their contents; a fixed TV-dashboard size is a view property (<code>surface.preset</code>). Use <strong>All diagram methods</strong> to go back, or search the types within a method. The view inherits the selected type’s defaults and opens the matching element palette, or data and projection controls for charts and tables. To replace an existing document, choose <strong>File → New diagram…</strong>. New confirms unsaved work, then clears the current source, workarea and undo history; download any work you want to keep first. Use <strong>Add element</strong> to open the palette, choose a type and click on the canvas. Double-click an element to rename it; <strong>Properties</strong> opens its inspector. <strong>File → Open a sample…</strong> provides starter diagrams. Cancelling creation leaves an empty document. Standalone mode is saved in the DDN source; it hides workarea navigation and the commands for adding another view. Adding a view also starts with layout selection. Changing the diagram type of an existing empty view preserves its layout. Dashboard sizes remain fixed as content changes; content scales to fit, and fonts, colours and backgrounds remain customisable.</p></section>
 <section><h2>Adjust the diagram live</h2><p>Choose sample buttons for textures, fonts, paper, shadows and symbols. Sliders and exact values update the diagram immediately. <strong>Close</strong> keeps valid changes; <strong>Revert changes</strong> restores the settings session, and <strong>Undo</strong> reverses it after closing. Invalid values leave the last valid diagram visible. Font sizes in Appearance are shown in points.</p><p>The element palette previews the actual symbols for the selected diagram type and groups available items with tabs on the left. Close a drawer to free canvas space, reopen it from its tab, or use <strong>Float</strong> to move its controls over the page. Use <strong>Dock</strong> to return it. Drag the lower-right grip to resize a floating panel or form. Selected editable elements also show a lower-right resize grip; release to keep the new size, or press Escape during the drag to cancel.</p></section>
 <section><h2>Place and arrange elements</h2><p>Drag an element type from the palette onto the view, or click the type then its position. New elements stay where placed until connected, then join the diagram’s automatic layout. Moving an already connected element fixes its position. Choose <strong>Reflow</strong> to release fixed positions and custom route waypoints in the active view and arrange it using its diagram type and relationships. Undo restores the previous layout.</p><p>The corner status dot is amber for Draft, blue for In progress, purple for In review, and green for Accepted. Hover over or keyboard-focus the dot for an explanation. Select the element and choose <strong>More → Status</strong> to change its status.</p></section>
 <section><h2>Relation labels and legends</h2><p>Right-click a relation to toggle <strong>Label visible</strong>, <strong>Number instead of text</strong> and <strong>Include in legend</strong>. Each setting updates immediately and affects this appearance only. A hidden label can still appear in the legend. Undo restores each change; saving keeps these settings in the DDN source. Internal mind-map links stay unlabelled and out of the legend.</p></section>
-<section><h2>1. Name the view and its entities</h2>''' + code('erd Sales\n    Customer\n    Order\n    connect Customer to Order') + '''<p><code>erd Sales</code> creates a native DDN ERD view. The two indented names create entities. The connection uses the profile’s default relationship. There is no requirement to invent fields or keys before the ideas are ready.</p><p><a class="cta light" href="../tools/index.html?mode=design">Open the designer and start a document</a></p></section>
-<section><h2>2. Choose a connection type when you need one</h2>''' + code('erd Sales\n    Customer\n    Order\n    connect Customer to Order as assoc : places') + '''<p><code>as</code> selects a relation role; the colon introduces its displayed label. The selected profile determines which relations and endpoint roles are legal.</p></section>
-<section><h2>3. Add fields gradually</h2>''' + code('erd Sales as field:lt.type:ct.domain:lt.key:ct\n    Customer\n        Id.int..primary key\n        Name.varchar(25)\n    Order\n    connect Customer to Order') + '''<p>Dots separate cells. Two dots leave an empty cell, and missing trailing cells remain empty. Each physical line is one row; long cell text wraps on screen. A field’s name does not need a datatype until the design is ready for it.</p></section>
-<section><h2>4. Try a different type of view</h2><div class="two-column"><div><h3>A mind map</h3>''' + code('mindmap Launch\n    Research\n        Interviews\n    Delivery\n        Release notes') + '''</div><div><h3>A small chart</h3>''' + code('bar SalesTotals\n    North 120\n    South 95') + '''</div></div><p>Mind-map nesting creates branches because that recipe defines it. Ordinary indentation in other profiles does not invent relationships.</p></section>
-<section><h2>5. Add only the settings you want to change</h2>''' + code('erd Sales\n    Customer\n    with\n        look handdrawn\n        font serif') + '''<p>File settings override eligible CSS presentation settings. CSS overrides the selected version’s standard defaults. Semantic facts and status are explicit data; they are not supplied by a theme.</p></section>
+<section><h2>1. Name the view and its entities</h2>''' + example('erd-basic') + '''<p><code>erd Sales</code> creates a native DDN ERD view. The two indented names create entities. The connection uses the profile’s default relationship. There is no requirement to invent fields or keys before the ideas are ready.</p><p><a class="cta light" href="../tools/index.html?mode=design">Open the designer and start a document</a></p></section>
+<section><h2>2. Choose a connection type when you need one</h2>''' + example('erd-assoc') + '''<p><code>as</code> selects a relation role; the colon introduces its displayed label. The selected profile determines which relations and endpoint roles are legal.</p></section>
+<section><h2>3. Add fields gradually</h2>''' + example('erd-fields') + '''<p>Dots separate cells. Two dots leave an empty cell, and missing trailing cells remain empty. Each physical line is one row; long cell text wraps on screen. A field’s name does not need a datatype until the design is ready for it.</p></section>
+<section><h2>4. Try a different type of view</h2><div class="two-column"><div><h3>A mind map</h3>''' + example('mindmap') + '''</div><div><h3>A small chart</h3>''' + example('bar') + '''</div></div><p>Mind-map nesting creates branches because that recipe defines it. Ordinary indentation in other profiles does not invent relationships.</p></section>
+<section><h2>5. Add only the settings you want to change</h2>''' + example('erd-look') + '''<p>File settings override eligible CSS presentation settings. CSS overrides the selected version’s standard defaults. Semantic facts and status are explicit data; they are not supplied by a theme.</p></section>
 <section><h2>6. Review the source and the result</h2><ol><li>Open an example from the gallery in the viewer and inspect the source.</li><li>Open its designer, make a small change and apply it.</li><li>Check the diagnostics in the verifier. Draft content may be incomplete; review requires complete, passing content.</li><li>Download the edited source and a supported rendered snapshot.</li></ol><p><a href="language.html">Continue with the language reference</a> · <a href="index.html">Choose a field-guide lesson</a></p></section>
-<section><h2>7. Add your own icons and fonts</h2><p>Free icons and fonts are easy to find. <a href="free-fonts-and-icons.html">Free icons and fonts</a> lists good places to look and shows how to use them.</p></section>''', active='Guide')
+<section><h2>7. Add your own icons and fonts</h2><p>Free icons and fonts are easy to find. <a href="free-fonts-and-icons.html">Free icons and fonts</a> lists good places to look and shows how to use them.</p></section>''' + '</div>', active='Guide', scripts=PAGE_SCRIPTS)
 
 page('guide/language.html', 'Language guide', heading('The DDN language', 'Short notation for a structured workarea, with optional settings when more detail is needed.', 'ddn-next-1') + '''
 <div class="code-list"><a href="#structure">Structure</a><a href="#views">Views</a><a href="#tables">Tables</a><a href="#data">Data</a><a href="#notes">Notes</a><a href="#defaults">Defaults</a><a href="#drafts">Lifecycle</a><a href="#files">Files</a></div>
@@ -553,20 +669,52 @@ page('guide/language.html', 'Language guide', heading('The DDN language', 'Short
 groups = defaultdict(list)
 for lesson in lessons:
     groups[lesson['category']].append(lesson)
-guide_body = heading('Understand the diagram.<br>Change the actual design.', 'A field guide to the diagrams and processes in the example collection. Each lesson links to its converted source and all three new utilities.', 'Field guide') + '<div class="grid">' + card('quick-start.html', 'New to DDN?', 'Write a simple ERD, add fields and choose a connection type.') + card('language.html', 'Language guide', 'Indentation, tables, notes, shared definitions, defaults and lifecycle.') + card('ddn-ai-reference.txt', 'DDN for AI assistants', 'Download one self-contained text reference. Attach it with your diagram description to generate the new DDN dialect.') + card('../gallery/index.html', 'Visual gallery', 'Browse examples by profile, process or presentation variation.') + card('diagram-only.html', 'Show only the finished diagram', 'Display a diagram on its own, with no buttons or panels: in a link, a web page or a dashboard.') + card('embed.html', 'Put a diagram on your page', 'The smallest working embed, checking a file from Node, and the converter command line.') + card('bring-your-diagrams.html', 'Bring your diagrams with you', 'Convert Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML and draw.io files to DDN, with a guide for each.') + '</div><div class="search-controls"><label class="grow" for="lesson-search">Search the field guide<input type="search" id="lesson-search" data-filter="lesson-list" data-count="lesson-count" placeholder="Try schema, sequence, planning or chart"></label></div><p id="lesson-count" class="count" aria-live="polite">160 lessons</p><div id="lesson-list">'
+guide_body = heading('Understand the diagram.<br>Change the actual design.', 'A field guide to the diagrams and processes in the example collection. Each lesson links to its converted source and all three new utilities.', 'Field guide') + '<div class="grid">' + card('quick-start.html', 'New to DDN?', 'Write a simple ERD, add fields and choose a connection type.') + card('language.html', 'Language guide', 'Indentation, tables, notes, shared definitions, defaults and lifecycle.') + card('ddn-ai-reference.txt', 'DDN for AI assistants', 'Download one self-contained text reference. Attach it with your diagram description to generate the new DDN dialect.') + card('../gallery/index.html', 'Visual gallery', 'Browse examples by profile, process or presentation variation.') + card('diagram-only.html', 'Show only the finished diagram', 'Display a diagram on its own, with no buttons or panels: in a link, a web page or a dashboard.') + card('embed.html', 'Put a diagram on your page', 'The smallest working embed, checking a file from Node, and the converter command line.') + card('bring-your-diagrams.html', 'Bring your diagrams with you', 'Convert Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML and draw.io files to DDN, with a guide for each.') + '</div><div class="search-controls"><label class="grow" for="lesson-search">Search the field guide<input type="search" id="lesson-search" data-filter="lesson-list" data-count="lesson-count" placeholder="Try schema, sequence, planning or chart"></label></div><p id="lesson-count" class="count" aria-live="polite">160 lessons</p><p class="pg-key">Levels, a first proposal: <strong>Start here</strong> (few rules to keep in mind), <strong>Some practice</strong> and <strong>Advanced</strong> (many rules). Each level counts the rules and checks of the diagram type.</p><div id="lesson-list">'
+# Knowledge level of a lesson (website review, first proposal for the owner to edit). The rule counts what a learner has to keep in
+# mind to draw this diagram correctly: the rules of the lesson's profile contract plus its declared validation checks.
+# 5 or fewer: Start here. 6 to 9: Some practice. 10 or more: Advanced. (Of the 160 lessons that is 96, 31 and 33.)
+LEVELS = [('start', 'Start here', 1), ('practice', 'Some practice', 2), ('advanced', 'Advanced', 3)]
+
+
+def lesson_level(lesson):
+    spec = profiles[lesson['profile']]
+    load = len(spec.get('profile_rules', [])) + len(spec.get('baseline_declared_validation', []))
+    return LEVELS[0] if load <= 5 else LEVELS[1] if load <= 9 else LEVELS[2]
+
+
+def level_label(lesson):
+    key, name, pips = lesson_level(lesson)
+    return f'<span class="pg-level pg-level-{key}"><span class="pg-pips" aria-hidden="true">' + '<i class="on"></i>' * pips + '<i></i>' * (3 - pips) + f'</span>{name}</span>'
+
+
+def diagram_name(profile_id):
+    """The formal name of a diagram type: the gallery's formal name where it has one, else the label the profile contract gives it."""
+    shown = next((x for x in _cat['profiles'] if x['id'] == profile_id), {})
+    return shown.get('formal') or profiles[profile_id]['label']
+
+
+def lesson_card(lesson):
+    shown = next((x for x in _cat['profiles'] if x['id'] == lesson.get('profile')), None)
+    thumb = f'<span class="pg-thumb"><img src="../{shown["svg"]}" alt="" loading="lazy"></span>' if shown else '<span class="pg-thumb"></span>'
+    name = f'<span class="pg-lname">Diagram: {esc(diagram_name(lesson["profile"]))}</span>' if shown else ''
+    return (f'<a class="pg-lcard" href="lessons/{esc(lesson["id"])}.html">{thumb}<span class="pg-lbody"><span class="pg-ltitle">{esc(lesson["title"])}</span>{name}'
+            f'<span class="pg-lwhat">{esc(lesson.get("what", ""))}</span><span class="pg-lmeta">{level_label(lesson)}<code>{esc(lesson.get("profile") or "DDN")}</code></span></span></a>')
+
+
 for category, items in groups.items():
-    guide_body += f'<section class="lesson-category" data-filter-section><h2>{esc(category)}</h2><ul>'
+    guide_body += f'<section class="pg-lesson-group" data-filter-section><h2>{esc(category)}</h2><ul class="pg-lcards">'
     for lesson in items:
-        guide_body += f'<li data-search="{esc(lesson["title"] + " " + category + " " + " ".join(lesson.get("tags", [])))}"><a href="lessons/{esc(lesson["id"])}.html">{esc(lesson["title"])}<small>{esc(lesson.get("profile") or "DDN")}</small></a></li>'
+        guide_body += f'<li data-search="{esc(lesson["title"] + " " + category + " " + " ".join(lesson.get("tags", [])) + " " + lesson_level(lesson)[1])}">{lesson_card(lesson)}</li>'
     guide_body += '</ul></section>'
 guide_body += '</div>'
+guide_body = '<div class="pg-guide">' + guide_body + '</div>'
 page('guide/index.html', 'Field guide', guide_body, active='Guide')
 for index, lesson in enumerate(lessons):
     _shown = next((x for x in _cat['profiles'] if x['id'] == lesson.get('profile')), None)
-    _fig = f'<figure class="lesson-figure"><img src="../../{_shown["svg"]}" alt="{esc(_shown["name"])}: {esc(_shown["summary"])}" loading="lazy"></figure>' if _shown else ''
-    body = _fig + '<p class="breadcrumbs"><a href="../index.html">Field guide</a> / ' + esc(lesson['category']) + '</p>' + heading(esc(lesson['title']), esc(lesson.get('what', '')))
+    _fig = f'<figure class="pg-lesson-figure"><div class="pg-sheet"><img src="../../{_shown["svg"]}" alt="{esc(_shown["name"])}: {esc(_shown["summary"])}"></div><figcaption>{esc(diagram_name(lesson["profile"]))}</figcaption></figure>' if _shown else ''
+    body = '<p class="breadcrumbs"><a href="../index.html">Field guide</a> / ' + esc(lesson['category']) + '</p>' + heading(esc(lesson['title']), esc(lesson.get('what', ''))) + _fig
     if lesson.get('profile'):
-        body += f'<div class="fact-row"><a class="pill" href="../../reference/profiles/{slug(lesson["profile"])}.html">{esc(lesson["profile"])}</a><span class="pill">New DDN source</span></div>'
+        body += f'<div class="fact-row"><a class="pill" href="../../reference/profiles/{slug(lesson["profile"])}.html">{esc(lesson["profile"])}</a><span class="pill">New DDN source</span>{level_label(lesson)}</div>'
     body += actions(lesson['entry'], lesson['view'], '../../')
     body += '<section class="two-column"><div><h2>Why use it?</h2><p>' + esc(lesson.get('why', '')) + '</p></div><div><h2>When it helps</h2><p>' + esc(lesson.get('when', '')) + '</p></div></section>'
     for key, title in [('read','How to read it'),('inputs','What you need'),('pitfalls','Things to check')]:
@@ -581,33 +729,169 @@ for index, lesson in enumerate(lessons):
     if index: body += f'<a href="{lessons[index-1]["id"]}.html">← {esc(lessons[index-1]["title"])}</a>'
     if index + 1 < len(lessons): body += f'<a href="{lessons[index+1]["id"]}.html">{esc(lessons[index+1]["title"])} →</a>'
     body += '</nav>'
-    page('guide/lessons/' + lesson['id'] + '.html', lesson['title'], body, active='Guide')
+    body, _items = with_ids(body)
+    # Three columns (website review): the lessons of the same topic on the left, the lesson with its large picture in the middle,
+    # the contents of this page on the right. The lesson's own text is not changed.
+    _topic = ''.join(f'<li><a href="{x["id"]}.html"' + (' aria-current="page"' if x is lesson else '') + f'>{esc(x["title"])}</a></li>' for x in groups[lesson['category']])
+    body = ('<div class="pg-lesson"><nav class="pg-lessons" aria-label="Lessons in this topic"><p class="pg-toc-title">' + esc(lesson['category']) + '</p><ul>' + _topic + '</ul><p><a href="../index.html">All lessons</a></p></nav>'
+            '<article class="pg-lesson-main">' + body + '</article>' + toc_nav(_items) + '</div>')
+    page('guide/lessons/' + lesson['id'] + '.html', lesson['title'], body, active='Guide', scripts=PAGE_SCRIPTS)
 
-page('reference/index.html', 'Reference', heading('The vocabulary, rules and defaults.', 'Use the adopted codex to see what a profile permits and what a property means. The reference is local to this website.', 'Reference') + '<div class="grid">' + card('profiles.html','{{PROFILE_COUNT}} profile contracts','Palettes, relationship endpoints, validation rules and profile defaults.') + card('roles.html','Element and relation roles','Meaning, semantic core type and reverse usage across profiles.') + card('properties.html','Property and default codex','Search property ownership, omission rules and CSS eligibility.') + card('../guide/language.html','Source spelling','How to express views, definitions, data and properties in the new dialect.') + '</div><section><h2>Read the rules in context</h2><p>The profile selects a method and projection. Its legal palette and endpoint contracts determine which items and relationships belong in a view. Presentation defaults are scoped by profile; a similar-looking shape does not make two roles interchangeable.</p><p>Draft material may be incomplete. A completed review applies the same identity, data and semantic rules used by the viewer and designer.</p></section>', active='Reference')
+# Reference index (website review: a formal reference, short entries, detail moved to the pages and to expandable rows).
+page('reference/index.html', 'Reference', heading('The vocabulary, rules and defaults.', 'The adopted codex, local to this website.', 'Reference') + '<div class="pg-ref-index"><div class="table-scroll"><table class="pg-index-table"><thead><tr><th scope="col">Part</th><th scope="col">Entries</th><th scope="col">Holds</th></tr></thead><tbody>'
+     + f'<tr><th scope="row"><a href="profiles.html">Profile contracts</a></th><td>{PROFILE_COUNT}</td><td>Palettes, relationship rules, validation, defaults.</td></tr>'
+     + f'<tr><th scope="row"><a href="roles.html">Element and relation roles</a></th><td>{len(roles)}</td><td>Meaning and the profiles that use each role.</td></tr>'
+     + f'<tr><th scope="row"><a href="properties.html">Property and default codex</a></th><td>{len(properties["properties"])}</td><td>Owner, default and CSS eligibility of each property.</td></tr>'
+     + '<tr><th scope="row"><a href="../guide/language.html">Source spelling</a></th><td>1 page</td><td>How to write views, definitions, data and properties.</td></tr></tbody></table></div>'
+     '<details class="pg-more"><summary>Read the rules in context</summary><p>The profile selects a method and projection. Its legal palette and endpoint contracts determine which items and relationships belong in a view. Presentation defaults are scoped by profile; a similar-looking shape does not make two roles interchangeable.</p><p>Draft material may be incomplete. A completed review applies the same identity, data and semantic rules used by the viewer and designer.</p></details></div>', active='Reference')
 
-profile_index = heading('Every profile has a contract.', 'Choose a profile to inspect its palette, legal relationships, validation rules and default settings.', '{{PROFILE_COUNT}} profiles') + '<div class="search-controls"><label class="grow" for="profile-search">Search profiles<input type="search" id="profile-search" data-filter="profile-list" data-count="profile-count" placeholder="Try UML, ERD, timeline or chart"></label></div><p id="profile-count" class="count" aria-live="polite">{{PROFILE_COUNT}} profiles</p><div id="profile-list" class="grid">'
+# Profile index: one compact row for each profile; the scope text opens under the row.
+profile_index = heading('Every profile has a contract.', 'Choose a profile to open its contract.', '{{PROFILE_COUNT}} profiles') + '<div class="search-controls"><label class="grow" for="profile-search">Search profiles<input type="search" id="profile-search" data-filter="profile-list" data-count="profile-count" placeholder="Try UML, ERD, timeline or chart"></label></div><p id="profile-count" class="count" aria-live="polite">{{PROFILE_COUNT}} profiles</p><div id="profile-list" class="pg-rows"><div class="pg-row-head" aria-hidden="true"><span>Formal name</span><span>Identifier</span><span>Projection</span></div>'
 for identifier, spec in sorted(profiles.items()):
-    profile_index += '<div data-search="' + esc(identifier + ' ' + spec.get('scope','') + ' ' + ' '.join(spec.get('diagram_families', []))) + '">' + card('profiles/' + slug(identifier) + '.html', esc(identifier), esc(spec.get('scope','')), esc(spec['projection']) + ' projection') + '</div>'
+    profile_index += ('<details class="pg-row" data-search="' + esc(identifier + ' ' + spec.get('scope','') + ' ' + ' '.join(spec.get('diagram_families', [])) + ' ' + diagram_name(identifier)) + '">'
+                      '<summary><span class="pg-row-name">' + esc(diagram_name(identifier)) + '</span><code>' + esc(identifier) + '</code><span class="pg-row-proj">' + esc(spec['projection']) + '</span></summary>'
+                      '<div class="pg-row-body"><p>' + esc(spec.get('scope', '')) + '</p><p><a href="profiles/' + slug(identifier) + '.html">Open the full contract</a></p></div></details>')
 profile_index += '</div>'
-page('reference/profiles.html','Profile contracts',profile_index,active='Reference')
-for identifier, spec in sorted(profiles.items()):
-    body = '<p class="breadcrumbs"><a href="../index.html">Reference</a> / <a href="../profiles.html">Profiles</a></p>' + heading(esc(identifier), esc(spec.get('scope','')), 'Profile contract')
-    body += '<div class="fact-row"><span class="pill">' + esc(spec['projection']) + ' projection</span><span class="pill">' + esc(' · '.join(spec.get('diagram_families',[]))) + '</span></div><p><a class="cta light" href="../../gallery/index.html#profile-' + slug(identifier) + '">Open this profile in the gallery</a></p>'
-    body += '<section><h2>Primary palette</h2>' + code_links(spec.get('primary_palette',[]),'../roles/') + '</section>'
-    if spec.get('context_roles'): body += '<details><summary>Additional context roles</summary>' + code_links(spec['context_roles'],'../roles/') + '</details>'
-    if spec.get('relation_roles'): body += '<section><h2>Relationship roles</h2>' + code_links(spec['relation_roles'],'../roles/','relation') + '</section>'
+page('reference/profiles.html','Profile contracts','<div class="pg-ref-index">' + profile_index + '</div>',active='Reference')
+
+_prop_by_id = {prop['id']: prop for prop in properties['properties']}
+_rule_id = re.compile(r'\bDDN-[A-Z0-9]+(?:-[A-Z0-9]+)*\b')
+NOT_LISTED = '<p class="pg-empty">Not listed yet.</p>'
+ROOT_VERSION = 'ddn-next-1'
+
+
+def _view_block(item):
+    """The source of the view the gallery draws for this profile: the view's own block of its example file (None if it cannot be found)."""
+    lines = (SITE / item['entry']).read_text(encoding='utf-8').split('\n')
+    blocks, current = [], None
+    for number, line in enumerate(lines):
+        if line and not line[0].isspace():
+            if current:
+                blocks.append(current)
+            current = [number, number + 1] if line.startswith('view ') else None
+        elif current:
+            current[1] = number + 1
+    if current:
+        blocks.append(current)
+    named = [b for b in blocks if lines[b[0]].rstrip().endswith(' as ' + item['id']) or lines[b[0]].rstrip().endswith(' as "' + item['id'] + '"')]
+    for b in named:
+        if re.match(r'view\s+"?' + re.escape(item['view']) + r'"?\s', lines[b[0]]) or any(re.fullmatch(r'\s*id\s+"' + re.escape(item['view']) + r'"\s*', x) for x in lines[b[0]:b[1]]):
+            return lines[b[0]:b[1]]
+    return lines[named[0][0]:named[0][1]] if len(named) == 1 else None
+
+
+def _default_text(value):
+    if isinstance(value, dict):
+        return str(value['value']) if 'value' in value and value['value'] != '' else str(value.get('kind', ''))
+    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+
+
+def profile_page(identifier, spec):
+    """One profile contract in a fixed order (website review): identity, overview, scope, element palette, relationship rules,
+    properties, defaults, validation, examples, version history. A part with no data in the codex says so."""
+    here = 'reference/profiles/' + slug(identifier) + '.html'
+    name, _, version = identifier.rpartition('@')
+    item = next((x for x in _cat['profiles'] if x['id'] == identifier), None)
+    sections = []
+    rows = [('Formal name', esc(diagram_name(identifier))), ('Identifier', '<code>' + esc(identifier) + '</code>'), ('Version', 'Version ' + esc(version) + ' of the <code>' + esc(name) + '</code> profile, in the <code>' + esc(ROOT_VERSION) + '</code> standard'),
+            ('Projection', esc(spec['projection'])), ('Diagram families', esc(' · '.join(spec.get('diagram_families', [])) or 'Not listed yet')), ('Status in the codex', esc(spec['status'].replace('-', ' ').lower())),
+            ('Edition', esc(spec.get('edition', '')))]
+    if spec.get('inherits'):
+        rows.append(('Inherits from', '<a href="' + slug(spec['inherits']) + '.html"><code>' + esc(spec['inherits']) + '</code></a>'))
+    sections.append(('identity', 'Profile identity', '<dl class="pg-dl">' + ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows) + '</dl>'))
+    if item:
+        overview = (f'<figure class="pg-lesson-figure pg-overview"><div class="pg-sheet"><img src="../../{item["svg"]}" alt="{esc(item["name"])}: {esc(item["summary"])}"></div>'
+                    f'<figcaption>{esc(item["name"])}. {esc(item["summary"])} A gallery example, drawn from <code>{esc(item["entry"])}</code>.</figcaption></figure><p><a class="cta light" href="../../gallery/index.html#profile-{slug(identifier)}">Open this profile in the gallery</a></p>')
+    else:
+        overview = NOT_LISTED
+    sections.append(('overview', 'Overview', overview))
+    scope = '<p>' + esc(spec.get('scope', '')) + '</p>'
+    if spec.get('designer_commands'):
+        scope += '<h3>Supported design operations</h3>' + ul(spec['designer_commands'])
+    if spec.get('permitted_projection_properties'):
+        scope += '<h3>Projection options</h3><p><code>' + esc(', '.join(spec['permitted_projection_properties'])) + '</code></p>'
+    scope += '<h3>Limitations</h3>' + (ul(spec['baseline_declared_exclusions']) if spec.get('baseline_declared_exclusions') else '<p class="pg-empty">No exclusions are listed for this profile.</p>')
+    if spec.get('bounded_analysis'):
+        scope += '<div class="callout"><strong>Bounded analysis</strong><p>' + esc(spec['bounded_analysis']) + '</p></div>'
+    if spec.get('implementation_state'):
+        scope += '<p class="pg-note"><strong>Implementation note in the codex.</strong> ' + esc(spec['implementation_state']) + '</p>'
+    sections.append(('scope', 'Scope', scope))
+
+    def symbol(role, kind):
+        key = slug(('relation::' if kind == 'relation' else '') + role)
+        file = 'assets/symbols/' + key + '.svg'
+        image = f'<span class="pg-sheet"><img src="../../{file}" alt="" loading="lazy"></span>' if (SITE / file).exists() else '<span class="pg-sheet pg-nosymbol"></span>'
+        return f'<a class="pg-symbol" href="../roles/{key}.html">{image}<code>{esc(role)}</code></a>'
+    palette = ('<div class="pg-symbols">' + ''.join(symbol(r, 'element') for r in spec.get('primary_palette', [])) + '</div>') if spec.get('primary_palette') else NOT_LISTED
+    if spec.get('context_roles'):
+        palette += '<details><summary>Additional context roles (' + str(len(spec['context_roles'])) + ')</summary>' + code_links(spec['context_roles'], '../roles/') + '</details>'
+    sections.append(('palette', 'Element palette', palette))
+    rel = ''
+    if spec.get('relation_roles'):
+        rel += '<h3>Relationship roles</h3><div class="pg-symbols">' + ''.join(symbol(r, 'relation') for r in spec['relation_roles']) + '</div>'
     if spec.get('relation_endpoint_contracts'):
-        body += '<details><summary>Legal endpoints</summary><div class="table-scroll"><table><thead><tr><th>Relation</th><th>Source roles</th><th>Target roles</th><th>Self relation</th></tr></thead><tbody>'
+        rel += '<h3>Legal endpoints</h3><div class="table-scroll pg-tall"><table><thead><tr><th scope="col">Relation</th><th scope="col">Source roles</th><th scope="col">Target roles</th><th scope="col">Self relation</th></tr></thead><tbody>'
         for row in spec['relation_endpoint_contracts']:
-            body += '<tr><td><code>' + esc(row['role']) + '</code></td><td>' + esc(', '.join(row.get('source_roles',[]))) + '</td><td>' + esc(', '.join(row.get('target_roles',[]))) + '</td><td>' + ('Allowed' if row.get('self_allowed') else 'Not allowed') + '</td></tr>'
-        body += '</tbody></table></div></details>'
-    if spec.get('profile_rules'): body += '<section><h2>Profile verification</h2>' + ul(spec['profile_rules']) + '</section>'
-    body += '<section><h2>Profile defaults</h2><p>Explicit file settings override eligible CSS, then these profile defaults and the common standard apply. Unspecified semantic facts remain unspecified.</p>' + code(json.dumps(spec.get('standard_overrides',{}),indent=2,ensure_ascii=False)) + '</section>'
-    if spec.get('permitted_projection_properties'): body += '<section><h2>Projection properties</h2><p><code>' + esc(', '.join(spec['permitted_projection_properties'])) + '</code></p><p><a href="../properties.html?q=' + esc(identifier) + '">Search the property codex</a></p></section>'
-    if spec.get('designer_commands'): body += '<section><h2>Design operations</h2>' + ul(spec['designer_commands']) + '</section>'
-    if spec.get('bounded_analysis'): body += '<div class="callout"><strong>Bounded analysis</strong><p>' + esc(spec['bounded_analysis']) + '</p></div>'
-    if spec.get('baseline_declared_exclusions'): body += '<section><h2>Outside this profile</h2>' + ul(spec['baseline_declared_exclusions']) + '</section>'
-    page('reference/profiles/' + slug(identifier) + '.html',identifier,body,active='Reference')
+            rel += '<tr><th scope="row"><code>' + esc(row['role']) + '</code></th><td>' + esc(', '.join(row.get('source_roles', []))) + '</td><td>' + esc(', '.join(row.get('target_roles', []))) + '</td><td>' + ('Allowed' if row.get('self_allowed') else 'Not allowed') + '</td></tr>'
+        rel += '</tbody></table></div>'
+    sections.append(('relationships', 'Relationship rules', rel or '<p class="pg-empty">This profile defines no relationship roles.</p>'))
+    prop_rows = []
+    for pid in spec.get('property_bindings', []):
+        prop = _prop_by_id.get(pid)
+        if prop:
+            prop_rows.append((prop['path'], prop['owner'], prop.get('meaning', ''), _default_text(prop.get('default', ''))))
+    for option in spec.get('permitted_projection_properties', []):
+        found = spec.get('defaults', {}).get('projection.options.' + option)
+        prop_rows.append(('projection.' + option, 'projection (this profile)', 'A projection option this profile permits.', _default_text(found) if found else 'no default listed'))
+    if prop_rows:
+        props = ('<div class="search-controls"><label class="grow" for="pf-search">Search these properties<input type="search" id="pf-search" data-filter="pf-props" data-count="pf-count" placeholder="Name, owner or meaning"></label></div>'
+                 f'<p id="pf-count" class="count" aria-live="polite">{len(prop_rows)} entries</p><div class="table-scroll pg-tall"><table><thead><tr><th scope="col">Property</th><th scope="col">Owner</th><th scope="col">Meaning</th><th scope="col">Default</th></tr></thead><tbody id="pf-props">'
+                 + ''.join(f'<tr data-search="{esc(" ".join(r))}"><th scope="row"><code>{esc(r[0])}</code></th><td>{esc(r[1])}</td><td>{esc(r[2])}</td><td>{esc(r[3])}</td></tr>' for r in prop_rows)
+                 + '</tbody></table></div><p><a href="../properties.html?q=' + esc(identifier) + '">Search the whole property codex</a></p>')
+    else:
+        props = NOT_LISTED
+    sections.append(('properties', 'Properties', props))
+    owners = defaultdict(list)
+    for key, value in spec.get('standard_overrides', {}).items():
+        owners[key.split('.')[0]].append((key, _default_text(value), 'profile standard value'))
+    for key, value in spec.get('defaults', {}).items():
+        owners[key.split('.')[0]].append((key, _default_text(value), 'default rule'))
+    defaults = '<p>Explicit file settings override eligible CSS, then these profile defaults and the common standard apply. Unspecified semantic facts remain unspecified.</p>'
+    if owners:
+        for owner, entries in sorted(owners.items()):
+            defaults += f'<details><summary>{esc(owner)} ({len(entries)})</summary><div class="table-scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Stated as</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row"><code>{esc(k)}</code></th><td><code>{esc(v)}</code></td><td>{esc(how)}</td></tr>' for k, v, how in entries) + '</tbody></table></div></details>'
+    else:
+        defaults += '<p class="pg-empty">The codex lists no defaults of this profile\'s own; the common standard applies.</p>'
+    sections.append(('defaults', 'Defaults', defaults))
+    rules = [('Profile rule', text) for text in spec.get('profile_rules', [])] + [('Declared check', text) for text in spec.get('baseline_declared_validation', [])]
+    if rules:
+        validation = '<div class="table-scroll"><table><thead><tr><th scope="col">Kind</th><th scope="col">Rule</th><th scope="col">Identifier</th></tr></thead><tbody>' + ''.join(
+            f'<tr><td>{kind}</td><td>{esc(text)}</td><td>' + (' '.join('<code>' + esc(i) + '</code>' for i in dict.fromkeys(_rule_id.findall(text))) or '<span class="pg-empty">none listed</span>') + '</td></tr>' for kind, text in rules) + '</tbody></table></div>'
+    else:
+        validation = NOT_LISTED
+    validation += '<h3>Examples of a failing rule</h3>' + NOT_LISTED
+    if spec.get('acceptance_requirements'):
+        validation += '<details><summary>What a completed review must show</summary>' + ul(spec['acceptance_requirements']) + '</details>'
+    sections.append(('validation', 'Validation', validation))
+    block = _view_block(item) if item else None
+    if item and block:
+        shown = block[:48]
+        more = f'<p class="pg-note">The first {len(shown)} of {len(block)} lines.</p>' if len(block) > len(shown) else ''
+        examples = ('<div class="pg-example"><div class="pg-example-src"><p class="pg-label">DDN source: the view in <code>' + esc(item['entry']) + '</code></p>' + ddn_code('\n'.join(shown)) + more +
+                    f'<p class="pg-note">A view can use definitions declared elsewhere in its file. <a href="../../{esc(item["entry"])}" download>Download the whole file</a>.</p></div>'
+                    f'<figure class="pg-example-out"><p class="pg-label">What the viewer draws from it</p><div class="pg-sheet"><img src="../../{item["svg"]}" alt="{esc(item["name"])}" loading="lazy"></div></figure></div>')
+    else:
+        examples = NOT_LISTED
+    sections.append(('examples', 'Examples', examples))
+    sections.append(('history', 'Version history', f'<p class="pg-empty">Not listed yet. No change record is kept for this profile. Its identifier ends in <code>@{esc(version)}</code>, which is its version, and the standard it belongs to is <code>{esc(ROOT_VERSION)}</code>.</p>'))
+    html = '<article class="pg-ref-main"><p class="breadcrumbs"><a href="../index.html">Reference</a> / <a href="../profiles.html">Profiles</a></p>' + heading(esc(diagram_name(identifier)), esc(spec.get('scope', '')), 'Profile contract')
+    html += ''.join(f'<section id="{ident}"><h2>{title}</h2>{content}</section>' for ident, title, content in sections) + '</article>'
+    toc = toc_nav([(ident, esc(title)) for ident, title, _ in sections], 'Contents')
+    page(here, identifier, '<div class="pg-ref pg-ref-profile">' + html + toc + '</div>', active='Reference', scripts=PAGE_SCRIPTS)
+
+
+for identifier, spec in sorted(profiles.items()):
+    profile_page(identifier, spec)
 
 compact_roles = []
 core_names = {k: v.get('name','') for name in ('core-contracts.json','relation-contracts.json') for k, v in json.loads((ROOT / 'standard/codex' / name).read_text()).items()}
@@ -628,11 +912,14 @@ for identifier, spec in sorted(roles.items()):
     body += '<p><a href="../properties.html?q=' + esc(identifier) + '">Search properties for this role</a></p>'
     page('reference/roles/' + slug(identifier) + '.html',identifier,body,active='Reference')
 
-for path, title, mode, intro, active in [('reference/roles.html','Element and relation roles','roles','Look up a role’s meaning and the profiles that admit it. Previews show base contours and default endpoint marks from the current renderer; full profile examples add their contextual detail.','Reference'),('icons/index.html','Symbols and icon roles','roles','DDN symbols identify semantic roles. Explore base contours from the new renderer, then open a profile for instance-specific symbols, compartments and connectors.','Icons'),('reference/properties.html','Properties and defaults','properties','Search the adopted property codex by owner, path, role or profile. File settings override eligible CSS, which overrides the fixed standard default.','Reference')]:
+for path, title, mode, intro, active in [('reference/roles.html','Element and relation roles','roles','Look up a role’s meaning and the profiles that admit it. Previews show base contours and default endpoint marks from the current renderer; full profile examples add their contextual detail.','Reference'),('reference/properties.html','Properties and defaults','properties','Search the adopted property codex by owner, path, role or profile. File settings override eligible CSS, which overrides the fixed standard default.','Reference')]:
     body = heading(title,intro,'Reference catalogue') + '<div class="search-controls"><label class="grow" for="reference-search">Search ' + ('properties' if mode=='properties' else 'roles') + '<input type="search" id="reference-search" placeholder="Name, meaning, owner or profile"></label><label for="reference-kind">' + ('Owner' if mode=='properties' else 'Category') + '<select id="reference-kind"><option value="">All</option></select></label></div><p id="reference-count" class="count" aria-live="polite"></p><div id="reference-results" data-mode="' + mode + '"></div><noscript><p>This search needs JavaScript. <a href="' + ('../reference/' if active=='Icons' else '') + 'profiles.html">Browse the static profile contracts</a> for palettes, rules and defaults.</p></noscript>'
     if active == 'Icons':
         body = body.replace('<div class="search-controls">', '<p><a class="cta light" href="art.html">Browse the example icon and illustration packs</a></p><div class="search-controls">', 1)
     page(path,title,body,active=active,scripts=('assets/reference-data.js','assets/reference.js'))
+
+review_site_a.setup(globals())
+review_site_a.icons_page()
 
 art_manifest_path = SITE / 'assets/icons/manifest.json'
 if art_manifest_path.exists():
@@ -658,13 +945,42 @@ if art_manifest_path.exists():
 compact_properties = [{key:prop.get(key) for key in ['id','owner','path','meaning','default','css']} for prop in properties['properties']]
 (SITE/'assets/reference-data.js').write_text('/* Generated from the adopted ddn-next-1 codex. */\nwindow.DDN_WEBSITE_REFERENCE=' + json.dumps({'version':'ddn-next-1','roles':compact_roles,'properties':compact_properties},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c') + ';\n')
 
-page('docs/index.html','Documentation',heading('Build with the DDN utilities.','The model, language and rule modules are independent of the browser. DOM adapters provide viewing and editing; the host supplies IO and authority.','Developer guide') + '<div class="grid">' + card('embedding.html','Embed a viewer','Create a complete runtime, open source files and mount the read-only browser adapter.') + card('../guide/embed.html','Put a diagram on your page','The shortest way: about nine lines, then check a file in Node, then convert a file.') + card('modular.html','Load only the required tools','Offline packs, shared modules and automatic diagram-family loading.') + card('architecture.html','Module responsibilities','How parser, model, profiles, defaults, runtime, presentation and utility adapters fit together.') + card('../guide/language.html','Author the source','Use the adopted dialect and property codex rather than the deprecated prototype language.') + card('../download/index.html','Local distributions','Open complete HTML utilities directly from disk or embed the shared module tree.') + '</div><section><h2>Choose the API for the responsibility</h2><p>The viewer observes and captures. The designer applies authorized commands through the shared runtime. The verifier checks the selected scope and reports completeness and unsupported capabilities explicitly. Source parsing does not execute arbitrary scripts or fetch missing dependencies.</p></section>',active='Docs')
+# Developer documentation layout (website review): a persistent sidebar, breadcrumbs, an on-page contents list and a narrow reading column
+# on a solid background. Code gets copy controls (assets/ddn-docs.js) and DDN source is coloured (assets/ddn-highlight.js).
+DOCS_PAGES = [('docs/index.html', 'Overview'), ('docs/embedding.html', 'Embed a viewer'), ('docs/modular.html', 'Load only the tools you need'), ('docs/architecture.html', 'Architecture')]
+DOCS_RELATED = [('guide/embed.html', 'Put a diagram on your page'), ('guide/diagram-only.html', 'Show only the finished diagram'), ('guide/language.html', 'The language guide'), ('download/index.html', 'Download the tools')]
 
-page('docs/embedding.html','Embedding',heading('Embed the complete viewer.','Use the shared module directory with the complete profile pack. ESM loading follows the host’s normal browser policy; the HTML utilities also open directly from disk.','Developer guide') + code("import { createRuntime, createCompleteRuntimeOptions, createViewer }\n    from './download/ddn-viewer.js';\n\nconst runtime = createRuntime(createCompleteRuntimeOptions());\nconst viewer = createViewer(document.querySelector('#diagram'), { runtime });\nawait viewer.open({\n    entry: 'main.ddn',\n    files: [{\n        id: 'main.ddn',\n        text: 'erd Sales\\n    Customer\\n    Order\\n    connect Customer to Order\\n',\n        revision: '1', encoding: 'utf-8', writable: true,\n    }],\n});\n\n// When the host removes the view:\nviewer.destroy();\nruntime.destroy();") + '''<section><h2>Show only the diagram</h2><p>Pass <code>controls: \'host\'</code> to <code>createViewer</code> to show the diagram with no toolbar or navigator; your page provides any buttons it needs. The diagram keeps keyboard focus and its screen-reader text. See <a href="../guide/diagram-only.html">Show only the finished diagram</a>.</p>''' + code("const viewer = createViewer(document.querySelector('#diagram'), { runtime, controls: 'host' });") + '''</section><section><h2>Add editing deliberately</h2><p><code>createDesigner(viewer, { authority })</code> adds editing controls to an existing viewer. The authority provider decides the distinct grants for model edits, lifecycle review, acceptance and reopening. Prepared changes recheck authority and revisions before commit.</p><p>A viewer receiving a supplied update remains read-only. The host calls <code>runtime.ingest()</code> with identified provider data and a matching base revision; displaying it does not grant participation rights.</p></section><section><h2>Use the verifier independently</h2><p>The verifier module exports <code>createVerifier</code>, <code>createCompletePack</code> and <code>createCompleteRuntimeOptions</code>. The same profile rules are used by the viewer and designer. Inspect complete, partial and unsupported results instead of treating the absence of a thrown error as acceptance.</p></section><section><h2>Keep the files together</h2><p>Distribute the JavaScript facades with their shared <code>modules/</code> directory. Supply the document’s included source files, stylesheets and local assets explicitly. A missing file remains an unresolved dependency until the host supplies it.</p><p><a href="../download/index.html">Download the complete tools</a> · <a href="../guide/embed.html">The shortest embed</a></p></section>''',active='Docs')
 
-page('docs/architecture.html','Architecture',heading('One model and shared rules.','Small modules separate semantic work from rendering, editing, IO and optional services.','Architecture') + '''<div class="table-scroll"><table><thead><tr><th>Modules</th><th>Responsibility</th></tr></thead><tbody><tr><td>types</td><td>Core, scene and browser API contracts.</td></tr><tr><td>model, language</td><td>Qualified identities, indentation parsing, typed records and source patches.</td></tr><tr><td>profiles, defaults</td><td>Codex, profile rules and file &gt; CSS &gt; standard resolution.</td></tr><tr><td>execution</td><td>Fingerprints, budgets, cancellation and optional worker execution.</td></tr><tr><td>runtime</td><td>Immutable revisions, data providers, commands, lifecycle protection and history.</td></tr><tr><td>presentation, viewer</td><td>Profile scenes, tables, safe Markdown, navigation, inspection and capture.</td></tr><tr><td>designer</td><td>Editing controls using the shared viewer and command service.</td></tr><tr><td>verifier, standalone</td><td>Staged verification and local browser application shells.</td></tr></tbody></table></div><section><h2>Versioned identity and updates</h2><p>Definitions carry stable identity separate from the displayed label. Files retain their identity when included in a main workarea. Commands and data revisions check their base state so a stale operation cannot quietly overwrite newer work.</p></section><section><h2>Boundary with Weaver</h2><p>The DDN foundation is a standalone single-user client system. Commercial coordination, multi-user collaboration, meetings, media and server paging are Weaver responsibilities. None is required to open or edit a local DDN diagram.</p></section><section><h2>Scope and qualification</h2><p>The complete edition implements the adopted bounded profiles. Full standards execution and external certification are not implied. Browser, accessibility, performance and release qualification remain separate from the presence of a profile in the registry.</p></section>''',active='Docs')
+def docs_page(path, title, body):
+    def link(target, label):
+        current = ' aria-current="page"' if target == path else ''
+        return f'<li><a href="{relative_link(path, target)}"{current}>{label}</a></li>'
+    side = ('<nav class="pg-docs-nav" aria-label="Developer documentation"><p class="pg-toc-title">Developer guide</p><ul>' + ''.join(link(t, l) for t, l in DOCS_PAGES) +
+            '</ul><p class="pg-toc-title">Related</p><ul>' + ''.join(link(t, l) for t, l in DOCS_RELATED) + '</ul></nav>')
+    crumbs = '<p class="breadcrumbs"><a href="' + relative_link(path, 'index.html') + '">Home</a> / <a href="' + relative_link(path, 'docs/index.html') + '">Documentation</a>' + ('' if path == 'docs/index.html' else ' / ' + esc(title)) + '</p>'
+    body, items = with_ids(body)
+    page(path, title, '<div class="pg-docs pg-copy">' + side + '<article class="pg-docs-main">' + crumbs + body + '</article>' + toc_nav(items) + '</div>', active='Docs', scripts=PAGE_SCRIPTS)
 
-page('standard/index.html','The DDN standard',heading('A small language. Explicit contracts.','The adopted ddn-next-1 language and codex define source spelling, data, defaults and rules independently of any one application.','Standard') + f'<p class="open-note">{W("web.open.note.standard")}</p>' + '<div class="grid">' + card('../guide/language.html','Language reference','Declarations, indentation, table cells, quotes, notes, files and status.') + card('../reference/properties.html','Property and default codex','Every property’s ownership, meaning, omission rule and CSS eligibility.') + card('../reference/profiles.html','Profile contracts','All {{PROFILE_COUNT}} method-specific palettes, connections, projections and bounded rules.') + card('../reference/roles.html','Elements and relations','Roles and semantic meanings connected to their permitted profiles.') + card('rendering/index.html','Rendering specification','How every element, connector, layout and diagram family is drawn, exactly, with a conformance set to test a program against.','Draft for review') + card('../docs/architecture.html','Utility architecture','Viewer, designer, verifier and shared runtime responsibilities.') + card('../guide/quick-start.html','Readable authoring','Minimal examples with progressive detail.') + '</div><section><h2>How the contracts fit together</h2><ol><li>A file declares one workarea and contains views, documents, definitions and data.</li><li>The selected profile supplies method-specific rules and defaults.</li><li>Elements and relations retain identity independently of appearances.</li><li>Explicit file settings override eligible type-scoped CSS, then versioned standards.</li><li>Verification reports logical consistency and completeness for the requested scope.</li></ol></section><section><h2>Version and release status</h2><p><code>ddn-next-1</code> is the current implementation contract identifier. It is distinct from the deprecated prototype dialect. A change to standard defaults requires a new version; software upgrades do not silently alter an existing file’s defaults.</p><p>DDN is an open-source project and open standard proposal, sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The notation itself is open and free under the <a href="../license/index.html">PostgreSQL License</a>: use it, copy it and build on it for any purpose. The tools and examples are under GPLv2 or later.</p></section>',active='Standard')
+
+docs_page('docs/index.html','Documentation',heading('Build with the DDN utilities.','The model, language and rule modules are independent of the browser. DOM adapters provide viewing and editing; the host supplies IO and authority.','Developer guide') + '<div class="grid">' + card('embedding.html','Embed a viewer','Create a complete runtime, open source files and mount the read-only browser adapter.') + card('../guide/embed.html','Put a diagram on your page','The shortest way: about nine lines, then check a file in Node, then convert a file.') + card('modular.html','Load only the required tools','Offline packs, shared modules and automatic diagram-family loading.') + card('architecture.html','Module responsibilities','How parser, model, profiles, defaults, runtime, presentation and utility adapters fit together.') + card('../guide/language.html','Author the source','Use the adopted dialect and property codex rather than the deprecated prototype language.') + card('../download/index.html','Local distributions','Open complete HTML utilities directly from disk or embed the shared module tree.') + '</div><section><h2>Choose the API for the responsibility</h2><p>The viewer observes and captures. The designer applies authorized commands through the shared runtime. The verifier checks the selected scope and reports completeness and unsupported capabilities explicitly. Source parsing does not execute arbitrary scripts or fetch missing dependencies.</p></section>')
+
+docs_page('docs/embedding.html','Embedding',heading('Embed the complete viewer.','Use the shared module directory with the complete profile pack. ESM loading follows the host’s normal browser policy; the HTML utilities also open directly from disk.','Developer guide') + code("import { createRuntime, createCompleteRuntimeOptions, createViewer }\n    from './download/ddn-viewer.js';\n\nconst runtime = createRuntime(createCompleteRuntimeOptions());\nconst viewer = createViewer(document.querySelector('#diagram'), { runtime });\nawait viewer.open({\n    entry: 'main.ddn',\n    files: [{\n        id: 'main.ddn',\n        text: 'erd Sales\\n    Customer\\n    Order\\n    connect Customer to Order\\n',\n        revision: '1', encoding: 'utf-8', writable: true,\n    }],\n});\n\n// When the host removes the view:\nviewer.destroy();\nruntime.destroy();") + '<section><h2>What the example draws</h2><p>The file text in the example above is a short entity-relationship diagram. Here is that text beside the picture the viewer draws from it.</p>' + example('erd-basic') + '</section>' + '''<section><h2>Show only the diagram</h2><p>Pass <code>controls: \'host\'</code> to <code>createViewer</code> to show the diagram with no toolbar or navigator; your page provides any buttons it needs. The diagram keeps keyboard focus and its screen-reader text. See <a href="../guide/diagram-only.html">Show only the finished diagram</a>.</p>''' + code("const viewer = createViewer(document.querySelector('#diagram'), { runtime, controls: 'host' });") + '''</section><section><h2>Add editing deliberately</h2><p><code>createDesigner(viewer, { authority })</code> adds editing controls to an existing viewer. The authority provider decides the distinct grants for model edits, lifecycle review, acceptance and reopening. Prepared changes recheck authority and revisions before commit.</p><p>A viewer receiving a supplied update remains read-only. The host calls <code>runtime.ingest()</code> with identified provider data and a matching base revision; displaying it does not grant participation rights.</p></section><section><h2>Use the verifier independently</h2><p>The verifier module exports <code>createVerifier</code>, <code>createCompletePack</code> and <code>createCompleteRuntimeOptions</code>. The same profile rules are used by the viewer and designer. Inspect complete, partial and unsupported results instead of treating the absence of a thrown error as acceptance.</p></section><section><h2>Keep the files together</h2><p>Distribute the JavaScript facades with their shared <code>modules/</code> directory. Supply the document’s included source files, stylesheets and local assets explicitly. A missing file remains an unresolved dependency until the host supplies it.</p><p><a href="../download/index.html">Download the complete tools</a> · <a href="../guide/embed.html">The shortest embed</a></p></section>''')
+
+docs_page('docs/architecture.html','Architecture',heading('One model and shared rules.','Small modules separate semantic work from rendering, editing, IO and optional services.','Architecture') + '''<div class="table-scroll"><table><thead><tr><th>Modules</th><th>Responsibility</th></tr></thead><tbody><tr><td>types</td><td>Core, scene and browser API contracts.</td></tr><tr><td>model, language</td><td>Qualified identities, indentation parsing, typed records and source patches.</td></tr><tr><td>profiles, defaults</td><td>Codex, profile rules and file &gt; CSS &gt; standard resolution.</td></tr><tr><td>execution</td><td>Fingerprints, budgets, cancellation and optional worker execution.</td></tr><tr><td>runtime</td><td>Immutable revisions, data providers, commands, lifecycle protection and history.</td></tr><tr><td>presentation, viewer</td><td>Profile scenes, tables, safe Markdown, navigation, inspection and capture.</td></tr><tr><td>designer</td><td>Editing controls using the shared viewer and command service.</td></tr><tr><td>verifier, standalone</td><td>Staged verification and local browser application shells.</td></tr></tbody></table></div><section><h2>Versioned identity and updates</h2><p>Definitions carry stable identity separate from the displayed label. Files retain their identity when included in a main workarea. Commands and data revisions check their base state so a stale operation cannot quietly overwrite newer work.</p></section><section><h2>Boundary with Weaver</h2><p>The DDN foundation is a standalone single-user client system. Commercial coordination, multi-user collaboration, meetings, media and server paging are Weaver responsibilities. None is required to open or edit a local DDN diagram.</p></section><section><h2>Scope and qualification</h2><p>The complete edition implements the adopted bounded profiles. Full standards execution and external certification are not implied. Browser, accessibility, performance and release qualification remain separate from the presence of a profile in the registry.</p></section>''')
+
+# The standard as a published specification (website review): a status strip that stays in view, numbered headings (by CSS counters on the
+# pages whose headings carry no number of their own), informative parts labelled, an on-page contents list with anchors, one reading
+# column near 70 characters on a solid background, and a print stylesheet (the CSS block at the end of site.css).
+def standard_page(path, title, body, status, part, numbered=False, earlier=False):
+    body, items = with_ids(body, informative=(r'worked example', r'open points'))
+    facts = [('Standard', '<code>' + esc(ROOT_VERSION) + '</code>'), ('Status', '<span class="pg-status-' + slug(status) + '">' + esc(status) + '</span>'), ('Part', esc(part))]
+    if earlier:
+        facts.append(('Earlier dialect', 'The prototype dialect is deprecated'))
+    strip = '<div class="pg-status" role="group" aria-label="Document status"><dl>' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + '</dl></div>'
+    page(path, title, '<div class="pg-standard' + (' pg-numbered' if numbered else '') + '">' + strip + '<div class="pg-std-grid"><article class="pg-std-body">' + body + '</article>' + toc_nav(items, 'Contents') + '</div></div>', active='Standard', scripts=PAGE_SCRIPTS)
+
+
+standard_page('standard/index.html','The DDN standard',heading('A small language. Explicit contracts.','The adopted ddn-next-1 language and codex define source spelling, data, defaults and rules independently of any one application.','Standard') + f'<p class="open-note">{W("web.open.note.standard")}</p>' + '<div class="grid">' + card('../guide/language.html','Language reference','Declarations, indentation, table cells, quotes, notes, files and status.') + card('../reference/properties.html','Property and default codex','Every property’s ownership, meaning, omission rule and CSS eligibility.') + card('../reference/profiles.html','Profile contracts','All {{PROFILE_COUNT}} method-specific palettes, connections, projections and bounded rules.') + card('../reference/roles.html','Elements and relations','Roles and semantic meanings connected to their permitted profiles.') + card('rendering/index.html','Rendering specification','How every element, connector, layout and diagram family is drawn, exactly, with a conformance set to test a program against.','Draft for review') + card('../docs/architecture.html','Utility architecture','Viewer, designer, verifier and shared runtime responsibilities.') + card('../guide/quick-start.html','Readable authoring','Minimal examples with progressive detail.') + '</div><section><h2>How the contracts fit together</h2><ol><li>A file declares one workarea and contains views, documents, definitions and data.</li><li>The selected profile supplies method-specific rules and defaults.</li><li>Elements and relations retain identity independently of appearances.</li><li>Explicit file settings override eligible type-scoped CSS, then versioned standards.</li><li>Verification reports logical consistency and completeness for the requested scope.</li></ol></section><section><h2>Version and release status</h2><p><code>ddn-next-1</code> is the current implementation contract identifier. It is distinct from the deprecated prototype dialect. A change to standard defaults requires a new version; software upgrades do not silently alter an existing file’s defaults.</p><p>DDN is an open-source project and open standard proposal, sponsored by <a href="https://scratchbird.ca">ScratchBird Software Inc.</a> The notation itself is open and free under the <a href="../license/index.html">PostgreSQL License</a>: use it, copy it and build on it for any purpose. The tools and examples are under GPLv2 or later.</p></section>','Adopted','The DDN standard',numbered=True,earlier=True)
 
 
 # ---- The rendering specification: pages built from standard/presentation/*.md and standard/conformance ----
@@ -849,38 +1165,79 @@ def pager(position):
 for position, (file, slug_, summary) in enumerate(RENDERING_FLAT):
     title_html, body_html = split_title(rendering_markdown(PRESENTATION / file))
     source = BLOB + 'standard/presentation/' + file
-    page(f'standard/rendering/{slug_}.html', re.sub(r'<[^>]+>', '', title_html),
+    standard_page(f'standard/rendering/{slug_}.html', re.sub(r'<[^>]+>', '', title_html),
          '<p><a href="index.html">&larr; The rendering specification</a></p>' + heading(title_html, esc(summary), 'Rendering specification') +
          body_html + f'<p class="meta">This chapter is <a href="{esc(source)}"><code>standard/presentation/{esc(file)}</code></a> in the repository, and is checked against the reference code by the project&rsquo;s tests.</p>' + pager(position),
-         active='Standard')
+         'Draft for review', f'Rendering specification, chapter {position + 1} of {len(RENDERING_FLAT)}')
 
 _cases = json.loads((CONFORMANCE / 'cases.json').read_text())
 _readme_html = markdown_html.Renderer(rendering_link).render((CONFORMANCE / 'README.md').read_text(encoding='utf-8'))
 _title_html, _readme_body = split_title(_readme_html)
 _index_html = markdown_html.Renderer(rendering_link).render((CONFORMANCE / 'index.md').read_text(encoding='utf-8'))
 _index_table = _index_html[_index_html.index('<div class="table-scroll">'):]
-page('standard/rendering/conformance.html', 'Rendering conformance set',
+standard_page('standard/rendering/conformance.html', 'Rendering conformance set',
      '<p><a href="index.html">&larr; The rendering specification</a></p>' + heading('Rendering conformance set', f'{_cases["count"]} small DDN files, the scene the reference code draws from each, and the width of every measured string in Inter.', 'Rendering specification') +
      _readme_body + '<h2>The cases</h2>' + _index_table +
      f'<p class="meta">The files are in <a href="{TREE}standard/conformance"><code>standard/conformance</code></a> in the repository: the DDN files, the scenes, <code>widths.json</code> and the generator.</p>' +
-     '<nav class="pager" aria-label="Chapters"><p><a href="index.html">&uarr; The rendering specification</a></p></nav>', active='Standard')
+     '<nav class="pager" aria-label="Chapters"><p><a href="index.html">&uarr; The rendering specification</a></p></nav>', 'Draft for review', 'Rendering specification, conformance set')
 
 _groups = ''.join('<section><h2>' + esc(group) + '</h2><div class="grid">' + ''.join(card(slug_ + '.html', esc(re.sub(r'<[^>]+>', '', split_title(rendering_markdown(PRESENTATION / file))[0])), esc(summary)) for file, slug_, summary in items) + '</div></section>' for group, items in RENDERING)
-page('standard/rendering/index.html', 'The rendering specification',
+standard_page('standard/rendering/index.html', 'The rendering specification',
      heading('Draw the same graphic from the same DDN.', 'The rendering specification says, in plain language with the arithmetic, how every element, connector, label and layout is drawn, so that two programs with no shared code produce the same picture.', 'Standard') +
      '<section><h2>How it is written</h2><ul><li>Each chapter is <strong>checked against the reference code</strong>: its worked examples are recomputed by a test, and the generated tables are regenerated and compared, so a chapter cannot drift from the viewer.</li>'
      '<li>The numbers are in <strong>logical pixels</strong>; text is measured in <strong>Inter</strong>, the standard font, and the specification says exactly how.</li>'
      '<li>Each chapter ends with the <strong>open points</strong> it leaves for decision. It is a draft for review, not yet a final standard.</li></ul></section>' +
      f'<section><h2>The conformance set</h2><p>A program can test itself: <a href="conformance.html">{_cases["count"]} cases</a>, each a small DDN file with the scene the reference code draws, and the width of every measured string in Inter.</p></section>' +
-     _groups + '<section><h2>Related</h2><ul><li><a href="../index.html">The DDN standard</a></li><li><a href="../../reference/properties.html">Property and default codex</a></li><li><a href="../../icons/index.html">Icons</a></li></ul></section>', active='Standard')
+     _groups + '<section><h2>Related</h2><ul><li><a href="../index.html">The DDN standard</a></li><li><a href="../../reference/properties.html">Property and default codex</a></li><li><a href="../../icons/index.html">Icons</a></li></ul></section>', 'Draft for review', 'Rendering specification', numbered=True)
 
-page('tools/choose.html','Tools',heading('Choose a tool.','Four tools share one file format and one look. Each runs in your browser; nothing is uploaded. Pick the one you need; you can switch between the first three from the bar at the top of each.','Tools')
-    + '<div class="grid">'
-    + card('index.html?mode=view','Viewer','Read-only viewing, navigation, source inspection and snapshot capture of any DDN file.','Open the viewer')
-    + card('index.html?mode=design','Visual designer','The viewer plus visual and source editing, profile selection, history and lifecycle actions.','Open the designer')
-    + card('index.html?mode=verify','Verifier','Independent source, property, reference and semantic diagnostics for a DDN file.','Open the verifier')
-    + card('../download/ddn-converter.html','Converter','Turn a diagram from another tool (Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS or an event log) into DDN text, with a report of what was approximated.','Open the converter')
-    + '</div><p>To keep a tool on your computer, or to run it offline, see <a href="../download/index.html">Download</a>. <a href="../guide/bring-your-diagrams.html">All the formats the converter reads</a>.</p>',active='Tools')
+# Tools page: the four tools as stages of one workflow (website review, 2026-12-29). Order is Convert, Design, Verify, View; a visitor can start at any stage.
+def _tool_stage(number, name, start_when, text, shot, shot_alt, href, button):
+    return (f'<div class="pg-stage" role="listitem"><a class="pg-stage-shot" href="{href}" tabindex="-1" aria-hidden="true"><img src="../assets/tools/{shot}" width="1280" height="720" loading="lazy" alt=""></a>'
+            f'<div class="pg-stage-text"><p class="pg-tstep"><span>Step {number}</span> {start_when}</p><h2>{name}</h2><p>{text}</p>'
+            f'<p class="pg-shot-note">Screenshot: {shot_alt}</p><a class="cta primary" href="{href}">{button}</a></div></div>')
+
+page('tools/choose.html','Tools',heading('Choose a tool.','Four tools share one file format and one look. Each runs in your browser; nothing is uploaded. They work as one flow, from an old diagram to a checked, finished one. Start at any step.','Tools')
+    + '<div class="pg-tools"><div class="pg-flow" role="list" aria-label="The four tools as steps of one workflow">'
+    + _tool_stage(1, 'Converter', 'Start here if your diagram is in another tool.', 'Turns a Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS, event-log or BCF file into DDN text. It lists what it had to approximate.', 'converter.webp', 'the converter after turning a Mermaid flowchart into DDN.', '../download/ddn-converter.html', 'Open the converter')
+    + '<span class="pg-arrow" aria-hidden="true"></span>'
+    + _tool_stage(2, 'Visual designer', 'Start here to make or change a diagram.', 'Lets you edit the picture or the DDN text, and shows both together. It also keeps the history of your changes.', 'designer.webp', 'the designer with an example diagram.', 'index.html?mode=design', 'Open the designer')
+    + '<span class="pg-arrow" aria-hidden="true"></span>'
+    + _tool_stage(3, 'Verifier', 'Start here to check a file.', 'Reads a DDN file on its own and reports each problem in the source, the properties, the references and the meaning.', 'verifier.webp', 'the verifier after checking an example file.', 'index.html?mode=verify', 'Open the verifier')
+    + '<span class="pg-arrow" aria-hidden="true"></span>'
+    + _tool_stage(4, 'Viewer', 'Start here to read a finished file.', 'Shows a DDN file and lets you move around it, inspect its source and save a picture. It never changes the file.', 'viewer.webp', 'the viewer with an example diagram.', 'index.html?mode=view', 'Open the viewer')
+    + '</div><p class="pg-tools-note">The tools look different because they do different jobs: the designer needs many controls and the viewer needs few. They share their fonts, colours, icons and words. From the bar at the top of each tool you can switch to the others.</p>'
+    + '<p>To keep a tool on your computer, or to run it offline, see <a href="../download/index.html">Download</a>. <a href="../guide/bring-your-diagrams.html">All the formats the converter reads</a>.</p></div>',active='Tools')
+# The website described in DDN (website review 10.3). The sources and their drawings are in website/examples/site/; the drawings are made with
+# tooling/website/render-site-model.mjs and committed beside the sources.
+_SITE_MODEL = [('site-structure', 'Pages and menus', 'The five menus and the pages in each. The tree reads from left to right.', 'A tree of the website: the DDN website, its five menus (Explore, Learn, Develop, Standard and Tools) and the pages under each menu.'),
+               ('page-layouts', 'Page layouts', 'Six kinds of page layout, and which pages use which. This is the author’s reading of the pages, so a page can move to another layout.', 'A map joining six page layouts (Landing, Gallery, Learning, Reference, Application and Distribution) to the pages that use them.'),
+               ('identities', 'The three identities', 'The website speaks to three kinds of visitor: people who look, people who make and people who build on the standard.', 'A mind map of the DDN website with three branches, Visual Library, Design Studio and Open Standard, and their pages.')]
+_site_model_body = heading('This website is described in DDN.', 'Three pictures of this website, each drawn by the DDN viewer from a small DDN file. The file is shown under its picture.', 'Site model') + '<div class="pg-model"><p class="pg-model-note">This website is described in DDN. The pictures are made from the files in <code>examples/site/</code>, and the DDN verifier accepts each file. The pages listed here are the plan for the menus; they may not all exist yet.</p>'
+for _stem, _title, _text, _alt in _SITE_MODEL:
+    _source = (SITE / 'examples/site' / (_stem + '.ddn')).read_text(encoding='utf-8')
+    _site_model_body += f'<section class="pg-model-pic"><h2>{_title}</h2><p>{_text}</p><figure><img src="../examples/site/{_stem}.svg" alt="{esc(_alt)}"></figure><p><a href="../examples/site/{_stem}.ddn" download>Download {_stem}.ddn</a> &middot; <a href="../examples/site/{_stem}.svg">Open the picture</a></p><pre class="pg-model-src" tabindex="0"><code data-ddn-no-i18n>{esc(_source)}</code></pre></section>'
+_site_model_body += '</div>'
+page('site-model/index.html', 'Site model', _site_model_body, active='')
+
+# The design-system page (item 10): the colour tokens (filled in from the live theme by design-system.js), the other tokens, and the six layouts.
+_COLOUR_TOKENS = [('bg', 'Page'), ('surface', 'Raised surface'), ('input', 'Controls and code'), ('text', 'Text'), ('muted', 'Secondary text'), ('border', 'Border'),
+                  ('border-strong', 'Strong border'), ('brand', 'Brand'), ('link', 'Links'), ('focus', 'Focus ring'), ('selection', 'Selection')]
+_STEPS = [('--step--1', 'Small print', '.85rem'), ('--step-0', 'Body text', '1rem'), ('--step-1', 'Lead text', '1.25rem'), ('--step-2', 'Section heading', '1.6rem'),
+          ('--step-3', 'Page section title', '2.1rem'), ('--step-4', 'Page title', '2.8rem'), ('--step-5', 'Home headline', '3.9rem')]
+_SPACES = [('--space-1', '.25rem'), ('--space-2', '.5rem'), ('--space-3', '.75rem'), ('--space-4', '1rem'), ('--space-5', '1.5rem'), ('--space-6', '2.25rem'), ('--space-7', '3.5rem')]
+_design_body = heading('The design system.', 'The colours, sizes and page layouts every page of this site is made from. A page picks a step from these lists instead of inventing a number, so the whole site changes together.', 'Develop')
+_design_body += '<section id="colour"><h2>Colour</h2><p>Eight themes set the same eleven names. The swatches show the theme you are using now; change the theme in the header to see them change. The contrast of every pair is checked by a test.</p><div class="ds-grid" data-ds-colours>'
+_design_body += ''.join(f'<div class="ds-swatch"><div class="chip" style="background:var(--{n})"></div><p>{esc(label)}<code>--{n}</code><code data-ds-value="--{n}"></code></p></div>' for n, label in _COLOUR_TOKENS)
+_design_body += '</div></section><section id="type"><h2>Type</h2><p>One family, Inter, in a seven-step scale. Headings use weight 600; text uses 400.</p><div class="ds-type">'
+_design_body += ''.join(f'<div><code>{n} · {size}</code><span style="font-size:var({n})">{esc(label)}</span></div>' for n, label, size in _STEPS)
+_design_body += '</div></section><section id="space"><h2>Spacing</h2><div class="ds-space">'
+_design_body += ''.join(f'<div><code>{n} · {size}</code><i style="width:var({n})"></i></div>' for n, size in _SPACES)
+_design_body += '</div></section><section id="shape"><h2>Corners and widths</h2><p>Corners are small: 3, 4 and 8 pixels. Page widths: narrow 56rem, reading 72rem, wide 90rem. Running text never runs wider than 72 characters.</p><div class="ds-radius"><span style="border-radius:var(--radius-1)">3px</span><span style="border-radius:var(--radius-2)">4px</span><span style="border-radius:var(--radius-3)">8px</span></div></section>'
+_design_body += '<section id="layouts"><h2>Page layouts</h2><p>Every page has one of six layouts, set as <code>data-layout</code> on the page. The map of which page uses which is drawn in DDN on <a href="../site-model/index.html">the site model page</a>.</p><div class="ds-layouts">'
+_design_body += ''.join(f'<article><h3>{esc(name)}</h3><p>{esc(what)}</p><p class="muted">{esc(pages)}</p><span class="layout-chip">data-layout="{key}"</span></article>' for key, (name, what, pages) in LAYOUTS.items())
+_design_body += '</div></section>'
+page('design/index.html', 'The design system', _design_body, active='', scripts=('assets/design-system.js',))
+
 # Which interface languages the owner has signed off and which still await review, written from the manifest (the language menu no longer says "draft").
 _LANGUAGE_NAMES_EN = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'hi': 'Hindi', 'id': 'Indonesian', 'it': 'Italian', 'ja': 'Japanese', 'ko': 'Korean', 'pa': 'Punjabi', 'pl': 'Polish', 'pt-BR': 'Brazilian Portuguese', 'ru': 'Russian', 'sv': 'Swedish', 'zh-Hans': 'Simplified Chinese', 'zh-Hant': 'Traditional Chinese'}
 def _languages_status_section():
@@ -892,7 +1249,72 @@ def _languages_status_section():
     waiting = sorted(_LANGUAGE_NAMES_EN[e['locale']] for e in entries if e.get('draft'))
     return '<section><h2>Interface languages</h2><p>' + join_names(signed) + ' have been signed off. ' + (join_names(waiting) + ' are machine drafts that still await review.' if waiting else '') + '</p></section>'
 
-page('download/index.html','Download',heading('Choose how to run DDN.','The free proof-of-concept viewer, designer and verifier. Choose modular tools or complete single-file utilities, with all {{PROFILE_COUNT}} adopted profiles supported.','Download') + f'<p class="open-note">{W("web.open.note.download")}</p>' + _languages_status_section() + '<section><h2>Modular tools</h2><p>Open <a href="modular/viewer.html">Viewer</a>, <a href="modular/designer.html">Designer</a> or <a href="modular/verifier.html">Verifier</a>. For offline use, <a href="ddn-modular.zip" download>download the complete folder as a ZIP</a>, extract it and open the appropriate HTML file. Keep its chunks and resource files together.</p><p><a href="../docs/modular.html">Modular embedding and deployment</a></p></section><section><h2>Complete single-file utilities</h2></section><div class="grid">' + card('ddn-viewer.html','DDN viewer','Read-only viewing, navigation, source inspection and supported snapshot capture.') + card('ddn-visual-designer.html','DDN visual designer','The viewer plus authorized visual and source editing, history and lifecycle actions.') + card('ddn-verifier.html','DDN verifier','Independent source, property, reference and semantic diagnostics.') + card('ddn-converter.html','DDN converter','Turn a file from another tool (Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS or an event log) into DDN text, with a report of what was approximated. Separate from the viewer and designer.') + '</div><p><a href="../guide/bring-your-diagrams.html">All the formats the converter reads</a>.</p><section><h2>Command-line converter</h2><p>The same converters run in Node 18 or newer with no dependencies: <a href="ddn-convert.mjs" download>ddn-convert.mjs</a>. Try <code>node ddn-convert.mjs mermaid diagram.mmd &gt; diagram.ddn</code> (you can leave out the format when the file name ends in <code>.mmd</code>, <code>.gv</code>, <code>.puml</code>, <code>.dsl</code>, <code>.bpmn</code>, <code>.graphml</code>, <code>.drawio</code>, <code>.ids</code> or <code>.xes</code>; the formats are <code>mermaid</code>, <code>dot</code>, <code>plantuml</code>, <code>structurizr</code>, <code>bpmn</code>, <code>graphml</code>, <code>drawio</code>, <code>ids</code>, <code>csv-events</code> and <code>xes</code>; <code>--to ids|csv-events|xes</code> writes DDN text out as that format); the report goes to standard error, and <code>--list</code> shows what each format reads. <code>--help</code> shows all the options and <code>--version</code> the version. The exit code is 0 when it converted, 1 when nothing converted, 2 for wrong use and 3 when a file could not be read or written. <a href="../guide/bring-your-diagrams.html">A guide for each format</a> · <a href="../guide/embed.html">Put a diagram on your page</a>.</p></section><section><h2>JavaScript modules</h2><p>For embedding, use these facades together with the shared <code>modules/</code> directory. Downloading only a facade does not include its dependencies.</p><ul><li><a href="ddn-viewer.js" download>ddn-viewer.js</a></li><li><a href="ddn-visual-designer.js" download>ddn-visual-designer.js</a></li><li><a href="ddn-verifier.js" download>ddn-verifier.js</a></li></ul><p>The converters are an optional pack: keep <a href="ddn-convert.js" download>ddn-convert.js</a> and its <code>convert/pack.js</code> beside a designer page and its <em>Import from Mermaid…</em> command works. Without them the designer simply says the pack was not found.</p><p><a href="../docs/embedding.html">Embedding instructions</a> · <a href="../gallery/index.html">Converted example sources</a></p></section><section><h2>Saving your work</h2><p>The designer returns edited source for download. The browser’s download action controls where it is stored. Opening the viewer or verifier does not alter your original file.</p><p>The DDN proof-of-concept tools are free for general public use under <a href="../license/index.html#tools">GPLv2 or later</a>, and the notation is under the PostgreSQL License. No Weaver subscription is required. Keep the <a href="LICENSE">licence text</a>, <a href="NOTICE.md">notices</a> and third-party resource licences with redistributed copies. Visit the <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation">public DDN project</a> for source and contributions.</p></section>',active='Download')
+# Download page, divided by what the visitor wants to do (website review, 2026-12-29). Sizes are read from the files in website/download at build time.
+def _file_size(name):
+    return (SITE / 'download' / name).stat().st_size
+
+
+def _human_size(count):
+    if count < 1024:
+        return f'{count} bytes'
+    if count < 1024 * 1024:
+        return f'{count / 1024:.0f} KB'
+    return f'{count / 1024 / 1024:.1f} MB'
+
+
+_PACKAGE_VERSION = json.loads((ROOT / 'package.json').read_text())['version']
+_VERSION_TEXT = f'{_PACKAGE_VERSION} (staging build), file format ddn-next-1'
+_LICENCE_TOOLS = '<a href="../license/index.html#tools">GPL-2.0-or-later</a>'
+_LICENCE_NOTATION = '<a href="../license/index.html#notation">PostgreSQL License</a>'
+
+
+def _pack(name, text, size, kind, audience, needs, actions, licence=None):
+    """One download, with the same six facts every time: version, file type, size, who it is for, licence, what it needs."""
+    facts = [('Version', _VERSION_TEXT), ('File type', kind), ('Size', size), ('For', audience), ('Licence', licence or _LICENCE_TOOLS), ('Needs', needs)]
+    return (f'<article class="pg-pack"><h3>{name}</h3><p>{text}</p><dl class="pg-meta">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + f'</dl><p class="pg-pack-actions">{actions}</p></article>')
+
+
+def _intent(anchor, want, title, intro, body):
+    return f'<section class="pg-intent" id="{anchor}"><p class="pg-want">I want to {want}</p><h2>{title}</h2><p class="pg-intro">{intro}</p><div class="pg-packs">{body}</div></section>'
+
+
+_UTILITIES = [('ddn-viewer.html', 'DDN viewer', 'Read-only viewing, navigation, source inspection and supported snapshot capture.', 'People who read diagrams'),
+              ('ddn-visual-designer.html', 'DDN visual designer', 'The viewer plus authorized visual and source editing, history and lifecycle actions.', 'People who make diagrams'),
+              ('ddn-verifier.html', 'DDN verifier', 'Independent source, property, reference and semantic diagnostics.', 'People who check files'),
+              ('ddn-converter.html', 'DDN converter', 'Turn a file from another tool (Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS or an event log) into DDN text, with a report of what was approximated. Separate from the viewer and designer.', 'People moving diagrams from another tool')]
+_INTENTS = [('use-now', 'Use DDN immediately', 'Open the browser tools'), ('use-offline', 'Use DDN offline', 'Complete offline package'), ('standalone', 'Use a standalone application', 'Individual HTML utilities'),
+            ('convert', 'Convert existing diagrams', 'Browser or command-line converter'), ('embed', 'Embed DDN into software', 'JavaScript modules'), ('develop', 'Develop DDN itself', 'Repository and build instructions')]
+_FACADES = [('ddn-viewer.js', 'Viewer module'), ('ddn-visual-designer.js', 'Designer module'), ('ddn-verifier.js', 'Verifier module')]
+
+_download_body = (heading('Choose how to run DDN.', 'The free proof-of-concept viewer, designer and verifier. Choose modular tools or complete single-file utilities, with all {{PROFILE_COUNT}} adopted profiles supported.', 'Download') + f'<p class="open-note">{W("web.open.note.download")}</p>'
+    + '<div class="pg-download"><nav class="pg-intents" aria-label="What do you want to do?"><h2>I want to&hellip;</h2><ul>' + ''.join(f'<li><a href="#{a}"><strong>{w}</strong><span>{t}</span></a></li>' for a, w, t in _INTENTS) + '</ul></nav>'
+    + _intent('use-now', 'use DDN immediately', 'Open the browser tools', 'Nothing to download. The tools run in this browser, and your files are not uploaded.',
+        _pack('Browser tools', 'The viewer, designer and verifier on this website, and the converter. Reload the page and they are ready.', 'No download', 'Web pages (HTML and JavaScript)', 'Anyone', 'A current web browser',
+              '<a class="cta primary" href="../tools/choose.html">Choose a tool</a> <a class="cta light" href="../tools/index.html?mode=design">Open the designer</a>'))
+    + _intent('use-offline', 'use DDN offline', 'Complete offline package', 'One ZIP folder. Extract it, then open the HTML file you need. Keep its chunks and resource files together.',
+        _pack('Offline package (modular tools)', 'Viewer, designer and verifier as one folder, with the diagram families that load only when a document needs them. The <a href="../docs/modular.html">modular deployment notes</a> explain how it fits together.', _human_size(_file_size('ddn-modular.zip')), 'ZIP archive of HTML and JavaScript files',
+              'Anyone, and teams that cannot use the network', 'A current web browser. No server and no network once extracted',
+              '<a class="cta primary" href="ddn-modular.zip" download>Download the ZIP</a> <a class="cta light" href="modular/viewer.html">Viewer</a> <a class="cta light" href="modular/designer.html">Designer</a> <a class="cta light" href="modular/verifier.html">Verifier</a>'))
+    + _intent('standalone', 'use a standalone application', 'Individual HTML utilities', 'Each tool is one file that opens straight from your disk.',
+        ''.join(_pack(n, t, _human_size(_file_size(f)), 'Single HTML file', who, 'A current web browser', f'<a class="cta primary" href="{f}" download>Download {_human_size(_file_size(f))}</a> <a class="cta light" href="{f}">Open it here</a>') for f, n, t, who in _UTILITIES))
+    + _intent('convert', 'convert existing diagrams', 'Browser or command-line converter', 'The same converters work in a web page and on the command line. Both give DDN text and a report of what was approximated or left out.',
+        _pack('Converter in the browser', 'Choose the format, paste the text or open the file, and press Convert. Nothing is uploaded.', _human_size(_file_size('ddn-converter.html')), 'Single HTML file', 'People moving diagrams from another tool', 'A current web browser',
+              '<a class="cta primary" href="ddn-converter.html">Open the converter</a> <a class="cta light" href="ddn-converter.html" download>Download it</a>')
+        + _pack('Converter on the command line', 'One file with no dependencies. It reads eleven formats and writes DDN back out as IDS, event-log CSV, XES or BCF.', _human_size(_file_size('ddn-convert.mjs')), 'JavaScript module (ddn-convert.mjs)', 'People who convert many files or script it', 'Node 18 or newer. No other packages',
+              '<a class="cta primary" href="ddn-convert.mjs" download>Download ddn-convert.mjs</a>')
+        + '<div class="pg-more"><p>Try <code>node ddn-convert.mjs mermaid diagram.mmd &gt; diagram.ddn</code> (you can leave out the format when the file name ends in <code>.mmd</code>, <code>.gv</code>, <code>.puml</code>, <code>.dsl</code>, <code>.bpmn</code>, <code>.graphml</code>, <code>.drawio</code>, <code>.ids</code> or <code>.xes</code>; the formats are <code>mermaid</code>, <code>dot</code>, <code>plantuml</code>, <code>structurizr</code>, <code>bpmn</code>, <code>graphml</code>, <code>drawio</code>, <code>ids</code>, <code>csv-events</code> and <code>xes</code>; <code>--to ids|csv-events|xes</code> writes DDN text out as that format); the report goes to standard error, and <code>--list</code> shows what each format reads. <code>--help</code> shows all the options and <code>--version</code> the version. The exit code is 0 when it converted, 1 when nothing converted, 2 for wrong use and 3 when a file could not be read or written.</p><p><a href="../guide/bring-your-diagrams.html">A guide for each format</a> &middot; <a href="../guide/embed.html">Put a diagram on your page</a></p></div>')
+    + _intent('embed', 'embed DDN into software', 'JavaScript modules', 'Use these facades together with the shared <code>modules/</code> directory. Downloading only a facade does not include its dependencies.',
+        ''.join(_pack(n, f'Entry file for the {f.split("-", 1)[1].rsplit(".", 1)[0].replace("-", " ")} API.', _human_size(_file_size(f)), 'JavaScript module (ES module)', 'Developers', 'The shared modules/ directory (see the embedding page) and a browser or bundler that loads ES modules', f'<a class="cta primary" href="{f}" download>Download {f}</a>') for f, n in _FACADES)
+        + _pack('Converter pack for the designer', 'An optional pack. Keep <code>ddn-convert.js</code> and its <code>convert/pack.js</code> beside a designer page and its <em>Import from Mermaid…</em> command works. Without them the designer simply says the pack was not found.', _human_size(_file_size('ddn-convert.js') + _file_size('convert/pack.js')), 'Two JavaScript files', 'Developers who host the designer', 'A designer page to sit beside',
+              '<a class="cta primary" href="ddn-convert.js" download>Download ddn-convert.js</a> <a class="cta light" href="convert/pack.js" download>Download convert/pack.js</a>')
+        + '<div class="pg-more"><p><a href="../docs/embedding.html">Embedding instructions</a> &middot; <a href="../gallery/index.html">Converted example sources</a></p></div>')
+    + _intent('develop', 'develop DDN itself', 'Repository and build instructions', 'The source, the build and the tests are in the public repository. Its README and CONTRIBUTING files explain how to build and how to contribute.',
+        _pack('Source repository', 'The notation, the standard, the tools and this website, with their history.', 'Not a download: clone it with Git', 'Git repository', 'Contributors', 'Git, Node and Python 3 (the repository files give the versions)',
+              f'<a class="cta primary" href="{PUBLIC_PROJECT}">Open the repository</a> <a class="cta light" href="../docs/index.html">Developer guide</a>', _LICENCE_TOOLS + ' for the tools, ' + _LICENCE_NOTATION + ' for the notation')
+        )
+    + '</div>' + _languages_status_section()
+    + '<section><h2>Saving your work</h2><p>The designer returns edited source for download. The browser’s download action controls where it is stored. Opening the viewer or verifier does not alter your original file.</p><p>The DDN proof-of-concept tools are free for general public use under <a href="../license/index.html#tools">GPLv2 or later</a>, and the notation is under the PostgreSQL License. No Weaver subscription is required. Keep the <a href="LICENSE">licence text</a>, <a href="NOTICE.md">notices</a> and third-party resource licences with redistributed copies. Visit the <a href="https://github.com/scratchbird-software-inc/Diagram-Design-Notation">public DDN project</a> for source and contributions.</p></section>')
+page('download/index.html', 'Download', _download_body, active='Download')
 
 (SITE / 'license').mkdir(parents=True, exist_ok=True)
 for name in ['LICENSE', 'NOTICE.md']:
@@ -1112,7 +1534,11 @@ page('guide/embed.html', 'Put a diagram on your page', heading('Put a diagram on
 page('guide/portable.html','Portable field guide',heading('A field guide that stays with the examples.','This open-source website carries its lessons, profile reference, examples and free browser utilities together.'),active='Guide')
 print('Built open-source DDN website content:', len(lessons), 'lessons,', len(profiles), 'profile pages,', len(roles), 'role pages,', len(compact_properties), 'searchable properties')
 
-page('docs/modular.html','Modular DDN',heading('Load the tools your document needs.','Shared code, independent utilities and optional diagram families preserve the existing grammar and defaults.','Developer guide') + '<section><h2>Use without a server</h2><p>Extract <a href="../download/ddn-modular.zip">the offline ZIP</a> and open viewer.html, designer.html or verifier.html. Keep the folder intact. A lightweight index starts first; the full schema loads before the first document. Nineteen smaller graph, chart, geography and management-surface packs load when needed. Designer panels load when opened. Fonts remain separate optional resources.</p></section>' + code('<script src="./download/modular/ddn-loader.js"></script>\n<script>\n(async () => {\n  const DDN = await DDN_LOADER.loadEntry(\'api:viewer\');\n  const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());\n  const viewer = DDN.createViewer(document.querySelector(\'#diagram\'), { runtime });\n  await viewer.open({ entry: \'main.ddn\', files: [{\n    id: \'main.ddn\', text: \'erd Sales\\n    Customer\\n\',\n    revision: \'1\', encoding: \'utf-8\', writable: true\n  }] });\n  // Later: viewer.destroy(); runtime.destroy();\n})().catch(error => console.error(error));\n</script>') + '<section><h2>Embedding</h2><p>API entries api:viewer, api:designer and api:verifier provide factories without mounting the application shell. Utility entries viewer, designer and verifier mount the interface. Verification loads rules without diagram renderers. Missing or incompatible packs produce explicit failures; they never verify as valid or substitute a different diagram type.</p></section><section><h2>Deploy one release together</h2><p>Publish the loader, manifest and its referenced chunks together. Chunks and font faces have content-based names and unchanged resources can be cached across releases; revalidate HTML and loader. Retain previous release chunks while older pages remain open. Documents select known profile IDs, never executable URLs. Workers contain computation modules and selected verification packs.</p><p>Late installation into an existing runtime may use cooperative verification when its original worker configuration differs. A new verifier uses selected rules in its worker. Optional fonts are measured separately.</p></section><section><h2>Other delivery options</h2><p>Native and complete single-file HTML builds remain available. Native includes four DDN profiles; complete embeds all {{PROFILE_COUNT}}. Standalone builds use a final compression pass and a lossless compact catalogue. The native viewer and designer pass their original size limits; the verifier compressed-size target remains open. Complete ESM convenience APIs remain supported. Lean consumers use native entries and explicit family installers. Loading every modular feature still transfers the combined total, with some extra chunk metadata.</p><p><a href="embedding.html">Complete ESM example</a> · <a href="../download/index.html">All downloads</a></p></section>',active='Docs')
+docs_page('docs/modular.html','Modular DDN',heading('Load the tools your document needs.','Shared code, independent utilities and optional diagram families preserve the existing grammar and defaults.','Developer guide') + '<section><h2>Use without a server</h2><p>Extract <a href="../download/ddn-modular.zip">the offline ZIP</a> and open viewer.html, designer.html or verifier.html. Keep the folder intact. A lightweight index starts first; the full schema loads before the first document. Nineteen smaller graph, chart, geography and management-surface packs load when needed. Designer panels load when opened. Fonts remain separate optional resources.</p></section>' + code('<script src="./download/modular/ddn-loader.js"></script>\n<script>\n(async () => {\n  const DDN = await DDN_LOADER.loadEntry(\'api:viewer\');\n  const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());\n  const viewer = DDN.createViewer(document.querySelector(\'#diagram\'), { runtime });\n  await viewer.open({ entry: \'main.ddn\', files: [{\n    id: \'main.ddn\', text: \'erd Sales\\n    Customer\\n\',\n    revision: \'1\', encoding: \'utf-8\', writable: true\n  }] });\n  // Later: viewer.destroy(); runtime.destroy();\n})().catch(error => console.error(error));\n</script>') + '<section><h2>Embedding</h2><p>API entries api:viewer, api:designer and api:verifier provide factories without mounting the application shell. Utility entries viewer, designer and verifier mount the interface. Verification loads rules without diagram renderers. Missing or incompatible packs produce explicit failures; they never verify as valid or substitute a different diagram type.</p></section><section><h2>Deploy one release together</h2><p>Publish the loader, manifest and its referenced chunks together. Chunks and font faces have content-based names and unchanged resources can be cached across releases; revalidate HTML and loader. Retain previous release chunks while older pages remain open. Documents select known profile IDs, never executable URLs. Workers contain computation modules and selected verification packs.</p><p>Late installation into an existing runtime may use cooperative verification when its original worker configuration differs. A new verifier uses selected rules in its worker. Optional fonts are measured separately.</p></section><section><h2>Other delivery options</h2><p>Native and complete single-file HTML builds remain available. Native includes four DDN profiles; complete embeds all {{PROFILE_COUNT}}. Standalone builds use a final compression pass and a lossless compact catalogue. The native viewer and designer pass their original size limits; the verifier compressed-size target remains open. Complete ESM convenience APIs remain supported. Lean consumers use native entries and explicit family installers. Loading every modular feature still transfers the combined total, with some extra chunk metadata.</p><p><a href="embedding.html">Complete ESM example</a> · <a href="../download/index.html">All downloads</a></p></section>')
+
+review_site_a.setup(globals())
+review_site_a.action_page()
+review_site_a.showcase_page()
 
 # The English source of every translatable page text, for translators and the language checks.
 _content = {**PAGE_TEXT, **GALLERY_TEXT}

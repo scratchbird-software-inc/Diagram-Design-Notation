@@ -49,6 +49,34 @@
     if (audienceTotal) audienceTotal.textContent = String(audiences.length);
     document.querySelector('#corpus-total').textContent = String(corpus.length);
     status.textContent = 'Previews and source use the new DDN implementation. Open a view to inspect it, edit a copy, or run verification.';
+    // Quick inspection (review trial): a larger picture with the names, what it is for and the ways to open it.
+    function openInspector(item) {
+        let dialog = document.getElementById('gallery-inspector');
+        if (!dialog) {
+            dialog = document.createElement('dialog');
+            dialog.id = 'gallery-inspector';
+            dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+            document.body.append(dialog);
+        }
+        dialog.replaceChildren();
+        const close = element('button', 'Close');
+        close.type = 'button';
+        close.className = 'inspector-close';
+        close.addEventListener('click', () => dialog.close());
+        const title = element('h2', item.name || item.title || item.id);
+        if (item.formal) title.append(' ', element('span', `(${item.formal})`, 'formal'));
+        const body = element('div', undefined, 'inspector-body');
+        if (item.svg) { const img = document.createElement('img'); img.src = root + item.svg; img.alt = item.title || item.id; body.append(img); }
+        const side = element('div', undefined, 'inspector-side');
+        if (item.summary) side.append(element('p', item.summary));
+        side.append(element('p', item.id || item.profile, 'profile-id'), element('p', item.entry, 'source-name'));
+        const links = element('div', undefined, 'gallery-actions');
+        for (const [mode, name] of [['view', 'Open in viewer'], ['design', 'Open in designer'], ['verify', 'Verify']]) { const a = element('a', name); a.href = tool(item.entry, item.view, mode); links.append(a); }
+        side.append(links);
+        body.append(side);
+        dialog.append(close, title, body);
+        dialog.showModal();
+    }
     function card(item) {
         const figure = element('figure', undefined, 'gallery-card');
         figure.id = item.key;
@@ -81,8 +109,12 @@
             }
         }
         const caption = element('figcaption');
-        const heading = element('h3', item.name || item.title || item.id || item.entry), summary = (item.summary || item.description) && element('p', item.summary || item.description, 'description');
-        if (item.audience) { tr(heading, `gallery.${item.profile}.name`); if (summary) tr(summary, `gallery.${item.profile}.summary`); }
+        const heading = element('h3'), summary = (item.summary || item.description) && element('p', item.summary || item.description, 'description');
+        // Both names in the title (owner, 2026-12-29): the plain name, which a language can translate, then the professional name, which is kept as it is.
+        const plain = element('span', item.name || item.title || item.id || item.entry);
+        heading.append(plain);
+        if (item.formal) heading.append(' ', element('span', `(${item.formal})`, 'formal'));
+        if (item.audience) { tr(plain, `gallery.${item.profile}.name`); if (summary) tr(summary, `gallery.${item.profile}.summary`); }
         caption.append(heading);
         if (summary) caption.append(summary);
         caption.append(element('span', item.profile || item.group || 'DDN example', 'profile-id'));
@@ -111,6 +143,11 @@
             link.dataset.mode = mode;
             actions.append(link);
         }
+        const inspect = element('button', 'Inspect');
+        inspect.type = 'button';
+        inspect.className = 'inspect-button';
+        inspect.addEventListener('click', () => openInspector(item));
+        actions.prepend(inspect);
         const source = element('a', 'DDN source');
         source.href = root + item.entry;
         source.setAttribute('download', item.entry.split('/').at(-1));
@@ -214,7 +251,22 @@
             }
         }
     }
+    function renderCategoryTiles() {
+        const tiles = element('nav', undefined, 'category-tiles');
+        tiles.setAttribute('aria-label', 'Groups of diagram types');
+        for (const group of audiences) {
+            const lead = all.profiles.find(item => item.audience === group.id && group.thumbs?.includes(item.profile) && item.svg) || all.profiles.find(item => item.audience === group.id && item.svg);
+            const tile = element('a', undefined, 'category-tile');
+            tile.href = '#audience-' + group.id;
+            const art = element('span', undefined, 'category-art');
+            if (lead) { const img = document.createElement('img'); img.src = root + lead.svg; img.alt = ''; img.loading = 'lazy'; art.append(img); }
+            tile.append(art, element('strong', group.title), element('span', `${all.profiles.filter(item => item.audience === group.id).length} types`, 'muted'));
+            tiles.append(tile);
+        }
+        host.append(tiles);
+    }
     function renderAudiences() {
+        if (!selected) renderCategoryTiles();
         for (const group of audiences) {
             if (selected && group.id !== selected) continue;
             const section = element('section', undefined, 'audience-section');
@@ -243,7 +295,7 @@
         }
         const source = tab === 'audience' ? 'profiles' : tab;
         const query = search.value.trim().toLocaleLowerCase();
-        const items = all[source].filter(item => (!family.value || String(item.profile).split(/[.@]/)[0] === family.value) && [item.id, item.name, item.summary, item.title, item.profile, item.description, item.entry, item.group].join(' ').toLocaleLowerCase().includes(query));
+        const items = all[source].filter(item => (!family.value || String(item.profile).split(/[.@]/)[0] === family.value) && [item.id, item.name, item.formal, item.summary, item.title, item.profile, item.description, item.entry, item.group].join(' ').toLocaleLowerCase().includes(query));
         page = Math.max(0, Math.min(page, Math.ceil(items.length / pageSize) - 1));
         host.replaceChildren();
         if (!items.length) host.append(element('p', 'No examples match these filters.', 'empty-state'));
@@ -275,6 +327,7 @@
         history.replaceState(null, '', location.pathname + location.search);
         render(false);
     });
+    { const q = new URLSearchParams(location.search).get('q'); if (q) { search.value = q; } }
     search.addEventListener('input', () => { page = 0; render(false); });
     family.addEventListener('change', () => { page = 0; render(false); });
     function fromHash() {
@@ -305,6 +358,30 @@
             for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.galleryTab === tab));
         }
         render(false);
+    }
+    // Tree width is the reader's to set (review trial): drag the grip on the tree's right edge, or use the arrow keys on it; the width is kept for the next visit.
+    if (tree) {
+        const KEY = 'ddn.gallery.tree.v1', MIN = 224, MAX = 560;
+        const setWidth = (w, save) => { w = Math.max(MIN, Math.min(MAX, Math.round(w))); tree.style.width = w + 'px'; grip.setAttribute('aria-valuenow', String(w)); if (save) localStorage.setItem(KEY, String(w)); };
+        const grip = document.createElement('div');
+        grip.className = 'tree-grip';
+        grip.setAttribute('role', 'separator');
+        grip.setAttribute('aria-orientation', 'vertical');
+        grip.setAttribute('aria-label', 'Resize the browse tree');
+        grip.setAttribute('aria-valuemin', String(MIN));
+        grip.setAttribute('aria-valuemax', String(MAX));
+        grip.tabIndex = 0;
+        tree.after(grip);
+        const saved = Number(localStorage.getItem(KEY));
+        setWidth(saved >= MIN && saved <= MAX ? saved : tree.getBoundingClientRect().width, false);
+        grip.addEventListener('pointerdown', event => {
+            grip.setPointerCapture(event.pointerId);
+            const left = tree.getBoundingClientRect().left;
+            const move = e => setWidth(e.clientX - left, false);
+            const up = () => { grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); setWidth(tree.getBoundingClientRect().width, true); };
+            grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up);
+        });
+        grip.addEventListener('keydown', event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); setWidth(tree.getBoundingClientRect().width + (event.key === 'ArrowRight' ? 24 : -24), true); } });
     }
     buildTree();
     window.addEventListener('hashchange', fromHash);

@@ -239,14 +239,21 @@ test('on a narrow screen a long line scrolls with the sheet instead of being cut
 });
 
 // ---- One model, many pictures ----------------------------------------------------------------------------------------------------------
-const views = readFileSync(join(site, 'examples/projections/views.ddn'), 'utf8').split('\n').map(text => /^view "([^"]+)" as "([^"]+)"$/.exec(text)).filter(Boolean).map(([text, id, profile]) => ({id, profile, text}));
+const fileViews = readFileSync(join(site, 'examples/projections/views.ddn'), 'utf8').split('\n').map(text => /^view "([^"]+)" as "([^"]+)"$/.exec(text)).filter(Boolean).map(([text, id, profile]) => ({id, profile, text}));
+// The tabs are grouped in six perspectives, so they are in the groups' order, which is what the visible row shows. The tests read that
+// order from the page (the unit test checks it holds every view of the file once) and then look each view up in the file.
+const orderedViews = async page => { const ids = await page.locator('[role=tab]').evaluateAll(tabs => tabs.map(tab => tab.dataset.view)); return ids.map(id => fileViews.find(view => view.id === id)); };
 const frontImage = page => page.locator('.view-frame img.on');
 
 test('the switcher has one tab for every view of the file; each tab shows its own view and the line that asks for it', async () => {
     const {context, page, requested, errors, network} = await open();
     await page.waitForLoadState('load');
-    const tabs = page.getByRole('tab');
-    assert.equal(await tabs.count(), views.length, 'as many tabs as the file has views');
+    const tabs = page.getByRole('tab'), views = await orderedViews(page);
+    assert.equal(views.length, fileViews.length, 'as many tabs as the file has views');
+    assert.equal(await tabs.count(), fileViews.length);
+    assert.ok(views.every(Boolean) && new Set(views).size === fileViews.length, 'each view of the file once');
+    assert.equal(await page.locator('.view-tabs .view-group').count(), 6, 'six perspective groups');
+    assert.equal(await page.locator('.view-tabs .view-group [role=tab]').count(), fileViews.length, 'every tab is inside a group');
     assert.ok(views.length >= 27);
     assert.match(await page.locator('.model .measure').innerText(), new RegExp(`in ${views.length} different views\\. Choose a view to see it\\.`), 'the count comes from the file');
     assert.equal(await page.locator('.model-pictures').isHidden(), true, 'the three still pictures give way to the tabs');
@@ -272,7 +279,7 @@ test('the switcher has one tab for every view of the file; each tab shows its ow
 
 test('the tabs work from the keyboard: arrows move, Enter or Space shows, Home and End jump', async () => {
     const {context, page} = await open();
-    const tabs = page.getByRole('tab'), selected = () => page.locator('[role=tab][aria-selected=true]').getAttribute('data-view');
+    const tabs = page.getByRole('tab'), selected = () => page.locator('[role=tab][aria-selected=true]').getAttribute('data-view'), views = await orderedViews(page);
     const start = await selected();
     await tabs.nth(views.findIndex(view => view.id === start)).focus();
     await page.keyboard.press('ArrowRight');
@@ -317,9 +324,9 @@ test('the tabs and the live sheet speak French when the page does', async () => 
     assert.equal(await page.locator('.view-tabs').getAttribute('aria-label'), french['web.home.views.label']);
     assert.equal(await line(page, WIP).getAttribute('aria-label'), french['web.home.live.line'].replace('{line}', String(WIP)));
     assert.equal((await page.locator('.live-reset').textContent()).trim(), french['web.home.live.reset']);
-    await page.getByRole('tab').nth(2).click();
+    await page.locator('[role=tab][data-view=raci]').click();
     await page.waitForFunction(() => document.querySelector('.view-frame img.on')?.getAttribute('src')?.endsWith('--raci.svg'));
-    assert.equal((await page.locator('.view-caption').textContent()).startsWith('Vue 3 sur '), true);
+    assert.match(await page.locator('.view-caption').textContent(), /^Vue \d+ sur /);
     await line(page, WIP).fill('                    wip abc');
     await page.waitForSelector('.live-problem:not([hidden])', {timeout: 60000});
     assert.match(await page.locator('.live-problem-lead').textContent(), /^Le vérificateur a trouvé un problème à la ligne \d+ :$/);

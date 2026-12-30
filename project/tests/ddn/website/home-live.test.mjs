@@ -1,6 +1,6 @@
 // The home page's two live parts are generated from real files, so these checks read the built page and compare it with those files:
 //   - the hero sheet quotes real lines of the kanban example (each line with its true number) and the lazy payload is that whole file;
-//   - the "One model, many pictures" tabs are the views of views.ddn, in file order, and every tab's picture is the build's drawing of that view;
+//   - the "One model, many pictures" tabs are the views of views.ddn, grouped by perspective, and every tab's picture is the build's drawing of that view;
 //   - every string the new parts use exists in every interface language.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,7 +32,7 @@ test('the lazy payload is the whole real file and the page script files exist', 
     assert.doesNotMatch(home, /home-live-edit|home-live-file/);
 });
 
-test('the view tabs are exactly the views of views.ddn, in file order, each with the build\'s own picture of that view', () => {
+test('the view tabs are exactly the views of views.ddn, grouped by perspective, each with the build\'s own picture of that view', () => {
     const source = readFileSync(join(site, 'examples/projections/views.ddn'), 'utf8').split('\n');
     const views = [];
     for (const line of source) {
@@ -43,10 +43,15 @@ test('the view tabs are exactly the views of views.ddn, in file order, each with
     assert.ok(views.length >= 27);
     const tabs = [...home.matchAll(/<button type="button" role="tab"([^>]*)>([^<]*)<\/button>/g)].map(([, attributes, label]) => ({label, get: name => decode(new RegExp(' ' + name + '="([^"]*)"').exec(attributes)?.[1] ?? '')}));
     assert.equal(tabs.length, views.length, 'one tab for every view of the file');
-    tabs.forEach((tab, index) => {
-        const view = views[index];
-        assert.equal(tab.get('data-view'), view.id, 'order of views');
-        assert.equal(tab.get('data-profile'), view.profile);
+    // The tabs are grouped in six perspectives, so their order is the groups' order, not the file's: every view of the file is there exactly once.
+    assert.deepEqual(tabs.map(tab => tab.get('data-view')).sort(), views.map(view => view.id).sort(), 'every view of the file, once');
+    const groups = [...home.matchAll(/<div class="view-group"[^>]*><span class="view-group-name"[^>]*data-ddn-i18n="web\.home\.views\.group\.([a-z]+)"[^>]*>[^<]*<\/span>((?:<button[^>]*role="tab"[^>]*>[^<]*<\/button>)+)/g)];
+    assert.deepEqual(groups.map(group => group[1]), ['process', 'responsibility', 'data', 'architecture', 'analytics', 'planning'], 'the six groups, in order');
+    assert.equal(groups.reduce((sum, group) => sum + (group[2].match(/role="tab"/g) ?? []).length, 0), views.length, 'every tab is inside a group');
+    tabs.forEach(tab => {
+        const view = views.find(candidate => candidate.id === tab.get('data-view'));
+        assert.ok(view, 'the tab is a view of the file');
+                assert.equal(tab.get('data-profile'), view.profile);
         assert.equal(tab.get('data-title'), view.title);
         // The page script works out the line shown under the picture and the picture's path from these attributes; the browser test checks the result.
         assert.equal(`view "${tab.get('data-view')}" as "${tab.get('data-profile')}"`, view.line, 'the line shown under the picture is the real line of the file');

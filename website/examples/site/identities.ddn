@@ -1,0 +1,41 @@
+version ddn-next-1
+
+view "The three identities and their pages" as mindmap.basic@1
+    with
+        id "identities"
+        title "The three identities and their pages"
+    element "DDN website" as domain : "DDN website"
+    element "Visual Library" as domain : "Visual Library"
+    element "Design Studio" as domain : "Design Studio"
+    element "Open Standard" as domain : "Open Standard"
+    element "Visual Library: Gallery" as object : "Gallery"
+    element "Visual Library: Showcase" as object : "Showcase"
+    element "Visual Library: Icons" as object : "Icons"
+    element "Visual Library: Features" as object : "Features"
+    element "Design Studio: Tools" as object : "Tools"
+    element "Design Studio: Download" as object : "Download"
+    element "Design Studio: Quick start" as object : "Quick start"
+    element "Design Studio: Bring your diagrams" as object : "Bring your diagrams"
+    element "Design Studio: Action" as object : "Action"
+    element "Open Standard: Standard overview" as object : "Standard overview"
+    element "Open Standard: Reference" as object : "Reference"
+    element "Open Standard: Rendering specification" as object : "Rendering specification"
+    element "Open Standard: Docs" as object : "Docs"
+    element "Open Standard: Licence" as object : "Licence"
+    connect "DDN website" to "Visual Library" as assoc
+    connect "Visual Library" to "Visual Library: Gallery" as assoc
+    connect "Visual Library" to "Visual Library: Showcase" as assoc
+    connect "Visual Library" to "Visual Library: Icons" as assoc
+    connect "Visual Library" to "Visual Library: Features" as assoc
+    connect "DDN website" to "Design Studio" as assoc
+    connect "Design Studio" to "Design Studio: Tools" as assoc
+    connect "Design Studio" to "Design Studio: Download" as assoc
+    connect "Design Studio" to "Design Studio: Quick start" as assoc
+    connect "Design Studio" to "Design Studio: Bring your diagrams" as assoc
+    connect "Design Studio" to "Design Studio: Action" as assoc
+    connect "DDN website" to "Open Standard" as assoc
+    connect "Open Standard" to "Open Standard: Standard overview" as assoc
+    connect "Open Standard" to "Open Standard: Reference" as assoc
+    connect "Open Standard" to "Open Standard: Rendering specification" as assoc
+    connect "Open Standard" to "Open Standard: Docs" as assoc
+    connect "Open Standard" to "Open Standard: Licence" as assoc
