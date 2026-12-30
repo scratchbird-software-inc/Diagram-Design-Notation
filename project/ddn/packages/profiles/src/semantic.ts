@@ -44,6 +44,7 @@ import { computeRefdoc } from './refdoc.js';
 import { computeOlap } from './olap.js';
 import { computeBcf } from './bcf.js';
 import { computeStakeholders } from './stakeholder.js';
+import { computeExplain } from './explain.js';
 import { computeCausal } from './causal.js';
 import { computeTm } from './tm.js';
 import { computeCsf } from './csf.js';
@@ -794,6 +795,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeStakeholders(objects.map(n => { const x = object(meta(n, 'x_stakeholder')); return { key: key(n), title: text(n.record.title), kind: x.kind, role: x.role, concerns: x.concerns, x: x.x, y: x.y, note: x.note, members: membersOf(n) }; }),
             mine.map(l => { const x = object(meta(l.item, 'x_stakeholder')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, type: x.type, direction: x.direction, note: x.note }; }),
             { x_axis: getPath(view.record, 'projection.options.x_axis'), y_axis: getPath(view.record, 'projection.options.y_axis'), scale_min: getPath(view.record, 'projection.options.scale_min'), scale_max: getPath(view.record, 'projection.options.scale_max') });
+        const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'doc.explain@1') {
+        // The kinds, the one question, the headings and texts, the evidence (id, statement, source, a repeated id), the links (supports, from the evidence to a rationale or an alternative, once for each pair), the nesting and the limits are the checks of explain.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a repeated link and no section are warnings. Nothing here judges an explanation or whether it is true.
+        const objects = nodes.filter(n => role(n) === 'object'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeExplain(objects.map(n => { const x = object(meta(n, 'x_explain')); return { key: key(n), title: text(n.record.title), kind: x.kind, text: x.text, id: x.id, source: x.source, diagram: x.diagram, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_explain')); return { key: key(l.item), from: key(l.from), to: key(l.to), title: text(l.item.record.title), kind: x.kind, note: x.note }; }));
         const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }

@@ -1,0 +1,30 @@
+TITLE: Explanation
+USE FOR: Why was this chosen, what else was possible, and what evidence backs each reason?
+EXAMPLE:
+version ddn-next-1
+
+view Cache as doc.explain@1
+    element Q as object : Why keep a copy of each page near the customer?
+        with
+            metadata.x_explain.kind question
+    element R1 as object : Pages arrive sooner
+        with
+            metadata.x_explain.kind rationale
+            metadata.x_explain.text "The copy sits near the customer, so the page crosses fewer networks."
+    element A1 as object : Build every page for every visit
+        with
+            metadata.x_explain.kind alternative
+            metadata.x_explain.text "Prices are never old, but every visit waits."
+    element E1 as object : Median page time fell from 1.8 s to 0.6 s
+        with
+            metadata.x_explain.kind evidence
+            metadata.x_explain.id "E1"
+            metadata.x_explain.source "Speed report, March 2026"
+    connect E1 to R1 as assoc
+        with
+            metadata.x_explain.kind supports
+NOTES:
+- Every part is an `object` with `metadata.x_explain.kind`: question (one), concept, rationale, alternative (title = heading, `text` = body) or evidence (title = statement, `id`, `source`, optional `diagram` name kept as text).
+- A link is `connect <evidence> to <rationale or alternative> as assoc` with kind `supports`, in that direction only. A claim with no evidence is drawn saying so.
+- The picture counts links and lists what is unlinked. It does not judge whether anything is true. Missing id, source or text: warning in a draft, error in a review.
+- Left out: grading, links that refute, opening the named diagram.

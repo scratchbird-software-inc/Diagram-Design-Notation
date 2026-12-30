@@ -148,7 +148,11 @@ export function createGraphFixture(profile) {
     if (profile === 'bim.issues@1') { definitions[0].metadata = { x_bcf: { kind: 'topic', status: 'open', creator: 'Ana', created: '2026-01-05' } }; definitions[1].metadata = { x_bcf: { kind: 'comment', author: 'Ana', at: '2026-01-05T09:00' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'doc.reference@1') { definitions[0].metadata = { x_refdoc: { kind: 'section' } }; definitions[1].metadata = { x_refdoc: { kind: 'entry', type: 'text', definition: 'A definition' } }; definitions[0].members = [ref(definitions[1].id)]; }
     if (profile === 'bim.requirements@1') { definitions[0].metadata = { x_ids: { kind: 'spec', ifc_version: 'IFC4' } }; definitions[1].metadata = { x_ids: { kind: 'facet', side: 'applicability', facet_type: 'entity', name: 'IFCWALL' } }; definitions[0].members = [ref(definitions[1].id)]; }
+<<<<<<< HEAD
     if (profile === 'doc.tutorial@1') { definitions[0].metadata = { x_tutorial: { kind: 'tutorial' } }; definitions[1].metadata = { x_tutorial: { kind: 'step', order: 1 } }; definitions[0].members = [ref(definitions[1].id)]; }
+=======
+    if (profile === 'doc.explain@1') { definitions[0].title = 'Why a cache'; definitions[0].metadata = { x_explain: { kind: 'concept', text: 'A stored copy.' } }; for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_explain: { kind: 'supports' } }; }
+>>>>>>> 8b431ea3d (doc.explain@1: explanation document structure (C126), hand-written sources: compute module, renderer, rules, chapter, tests with an independent layout model, 31 conformance cases, example, recipe, gallery card and corpus entry, shared-file hooks)
     const document = { version: 'ddn-next-1', definitions, views: [view], appearances: [] };
     const snapshot = { contract: 'ddn-next-1', rootFile: 'main.ddn', revision: { model: '1', sources: { 'main.ddn': '1' }, data: {} }, versions: { api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {} }, semanticFingerprint: 'graph-fixture-' + profile, coverage: { scope: { kind: 'workarea' }, complete: true, checked: [], unavailable: [] }, normalized: { version: 'ddn-next-1', entry: 'main.ddn', files: [{ location: 'main.ddn', document }] } };
     return { snapshot, document, view, definitions };

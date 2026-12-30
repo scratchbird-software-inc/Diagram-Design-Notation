@@ -1,0 +1,66 @@
+version ddn-next-1
+
+view Cache as doc.explain@1
+    with
+        id "cache"
+        title "Why the shop keeps product pages in a cache"
+    element Q as object : Why does the shop keep a copy of each product page near the customer?
+        with
+            metadata.x_explain.kind question
+            metadata.x_explain.text "Written for the new support team, who ask this every week."
+    element C1 as object : What the cache is
+        with
+            metadata.x_explain.kind concept
+            metadata.x_explain.text "A cache is a stored copy of a page that is served again, so the page does not have to be built for every visit."
+            metadata.x_explain.note "The copy is replaced whenever a price or a photo changes."
+    element R1 as object : Pages arrive sooner
+        with
+            metadata.x_explain.kind rationale
+            metadata.x_explain.text "A copy sits in a data centre near the customer, so the page crosses fewer networks and the first picture appears sooner."
+    element R2 as object : The shop survives a sale day
+        with
+            metadata.x_explain.kind rationale
+            metadata.x_explain.text "On a sale day most visits ask for the same few pages. The copies answer those visits and the shop builds each page once."
+    element A1 as object : Build every page for every visit
+        with
+            metadata.x_explain.kind alternative
+            metadata.x_explain.text "The shop could build each page when it is asked for. Prices would never be out of date, but every visit would wait for the build."
+    element A2 as object : Add more shop servers instead
+        with
+            metadata.x_explain.kind alternative
+            metadata.x_explain.text "More servers would also cope with a sale day, at a higher monthly cost, and the pages would still be built far from the customer."
+    element E1 as object : Median page time fell from 1.8 s to 0.6 s
+        with
+            metadata.x_explain.kind evidence
+            metadata.x_explain.id "E1"
+            metadata.x_explain.source "Speed report, March 2026"
+            metadata.x_explain.diagram "page-timing.ddn"
+    element E2 as object : 92 percent of sale-day visits hit a stored copy
+        with
+            metadata.x_explain.kind evidence
+            metadata.x_explain.id "E2"
+            metadata.x_explain.source "Sale-day log summary"
+    element E3 as object : Server quote: 4 extra servers cost 3 times the cache fee
+        with
+            metadata.x_explain.kind evidence
+            metadata.x_explain.id "E3"
+            metadata.x_explain.source "Supplier quote 1042"
+            metadata.x_explain.note "The quote is valid until June."
+    element E4 as object : Customers in two far regions asked for faster pages
+        with
+            metadata.x_explain.kind evidence
+            metadata.x_explain.id "E4"
+            metadata.x_explain.source "Support tickets, first quarter"
+    connect E1 to R1 as assoc
+        with
+            metadata.x_explain.kind supports
+    connect E2 to R2 as assoc
+        with
+            metadata.x_explain.kind supports
+            metadata.x_explain.note "Counted over the three busiest days."
+    connect E1 to R2 as assoc
+        with
+            metadata.x_explain.kind supports
+    connect E3 to A2 as assoc
+        with
+            metadata.x_explain.kind supports
