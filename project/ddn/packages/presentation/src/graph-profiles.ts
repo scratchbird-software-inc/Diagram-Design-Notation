@@ -90,6 +90,7 @@ import { topicmap } from './topicmap.js';
 import { scorMap } from './scor-map.js';
 import { circularReturns } from './circular-returns.js';
 import type { ProjectedRecord } from './project-core.js';
+import { decisionHistory } from './decision-history.js';
 import { productionFlow } from './production-flow.js';
 import { capabilityPlan } from './capability-plan.js';
 import { array, object, str, num, pathValue, records, resolveRecord, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
@@ -9827,6 +9828,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(docExplain(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'causal.loop@1')
         return { entries: resolvedText(causalLoop(entries, all, frame, view), profile), diagnostics, unavailable };
+    if (profile === 'decision.history@1')
+        return { entries: resolvedText(decisionHistory(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'production.flow@1')
         return { entries: resolvedText(productionFlow(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'circular.returns@1')

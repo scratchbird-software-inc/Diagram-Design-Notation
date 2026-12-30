@@ -143,6 +143,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'capability.plan@1': ['capability'],
     'doc.howto@1': ['howto'],
     'attribution.record@1': ['attribution'],
+    'decision.history@1': ['decisionhistory'],
     'production.flow@1': ['production'],
     'circular.returns@1': ['returns'],
     'process.performance@1': ['pperf'],
@@ -522,6 +523,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         case 'scor': { rect(4,4,80,10,colours[1]!,1); rect(4,17,80,10,colours[1]!,1); [0,1,2,3].forEach(c=>rect(4+c*21,30,17,16,colours[2]!,1)); rect(4,49,80,10,colours[3]!,1); break; }
         case 'publish': { rect(4,4,80,8,colours[1]!,1); [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(4+c*27,16+r*11,24,9,colours[(r+c)%2===0?2:3]!,1))); break; }
         case 'procurement': { [0,1,2,3].forEach(c=>rect(2+c*21,4+(c%2)*4,17,10,colours[1+c%3]!,2)); [0,1,2].forEach(c=>line(19+c*21,9,23+c*21,9,muted,1)); [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(24+c*18,22+r*10,16,8,colours[r===2?3:2]!,1))); break; }
+        case 'decisionhistory': { [0,1,2].forEach(r=>{ rect(4,4+r*15,60,12,colours[1]!,1); rect(68,6+r*15,12,8,colours[2]!,1); }); break; }
         case 'production': { [0,1,2].forEach(c=>{ rect(4+c*26,4,22,8,colours[1]!,1); [0,1].forEach(r=>rect(4+c*26,16+r*12,22,10,colours[2]!,1)); }); break; }
         case 'returns': { [0,1,2,3,4].forEach(c=>{rect(2+c*16,4,13,12,colours[c%2===0?1:2]!,1);if(c<4)line(15+c*16,10,18+c*16,10,muted,1);});line(8,26,74,26,muted,1); break; }
         case 'qplan': {

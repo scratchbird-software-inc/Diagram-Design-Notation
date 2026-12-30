@@ -2947,6 +2947,18 @@
       "third": "sketch"
     },
     {
+      "id": "decision.history@1",
+      "title": "Club records: how the member list was decided",
+      "entry": "examples/basics/235-decision-history.ddn",
+      "view": "records",
+      "svg": "gallery/profiles/decision-history-1.svg",
+      "description": "decision.history@1: decisions as cards with a status, alternatives with the chosen one marked, rationale, evidence, changes, approvals, supersession arrows and plain checks.",
+      "audience": "every",
+      "name": "Decision history",
+      "summary": "Shows why a choice was made, what else was considered, who approved it and what replaced it.",
+      "third": "sketch"
+    },
+    {
       "id": "production.flow@1",
       "title": "Chair workshop: from cutting to delivery",
       "entry": "examples/basics/215-production-flow.ddn",
@@ -10143,6 +10155,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-211-stock-flow.ddn.svg"
+    },
+    {
+      "id": "examples-basics-235-decision-history.ddn",
+      "entry": "examples/basics/235-decision-history.ddn",
+      "title": "Club records: how the member list was decided",
+      "views": [
+        {
+          "id": "records",
+          "title": "Club records: how the member list was decided",
+          "profile": "decision.history@1",
+          "elements": 26,
+          "relations": 1
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-235-decision-history.ddn.svg"
     },
     {
       "id": "examples-basics-215-production-flow.ddn",

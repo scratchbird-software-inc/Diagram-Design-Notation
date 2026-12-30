@@ -1,0 +1,127 @@
+version ddn-next-1
+
+view Records as decision.history@1
+    with
+        id "records"
+        title "Club records: how the member list was decided"
+    element D1 as container : Keep the member list in a shared spreadsheet
+        with
+            metadata.x_decision.kind decision
+            metadata.x_decision.date "2025-03-10"
+            metadata.x_decision.status superseded
+            metadata.x_decision.question "Where should the club keep its member list?"
+            metadata.x_decision.rationale "Everyone already knows how to use a spreadsheet, and it costs nothing."
+            metadata.x_decision.note "Replaced in January 2026."
+        element D1A1 as object : Shared spreadsheet
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "No new tool to learn."
+                metadata.x_decision.chosen yes
+        element D1A2 as object : Paper binder
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "Hard to search and impossible to share."
+        element D1P1 as object : Mina Okafor
+            with
+                metadata.x_decision.kind approval
+                metadata.x_decision.role "Treasurer"
+                metadata.x_decision.date "2025-03-12"
+        element D1E1 as object : Member survey, March 2025
+            with
+                metadata.x_decision.kind evidence
+        element D1C1 as object : Created the shared sheet
+            with
+                metadata.x_decision.kind change
+        element D1C2 as object : Moved the old binder pages into it
+            with
+                metadata.x_decision.kind change
+    element D2 as container : Move the member list to a small database
+        with
+            metadata.x_decision.kind decision
+            metadata.x_decision.date "2026-01-14"
+            metadata.x_decision.status accepted
+            metadata.x_decision.question "Should the member list leave the spreadsheet?"
+            metadata.x_decision.rationale "Renewals were being entered twice, and two people had overwritten each other in the sheet."
+        element D2A1 as object : Small database
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "One record per member and no overwriting."
+                metadata.x_decision.chosen yes
+                metadata.x_decision.note "Needs one volunteer to look after it."
+        element D2A2 as object : Keep the spreadsheet
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "Nothing changes, but the errors continue."
+        element D2A3 as object : Hire a hosting service
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "Too expensive for the club."
+        element D2P1 as object : Mina Okafor
+            with
+                metadata.x_decision.kind approval
+                metadata.x_decision.role "Treasurer"
+                metadata.x_decision.date "2026-01-16"
+        element D2P2 as object : Jules Berger
+            with
+                metadata.x_decision.kind approval
+                metadata.x_decision.role "Chair"
+                metadata.x_decision.date "2026-01-16"
+                metadata.x_decision.note "Approved at the January meeting."
+        element D2E1 as object : Support requests, 2025
+            with
+                metadata.x_decision.kind evidence
+        element D2E2 as object : Trial import, December 2025
+            with
+                metadata.x_decision.kind evidence
+        element D2C1 as object : Imported the 212 members
+            with
+                metadata.x_decision.kind change
+        element D2C2 as object : Closed the spreadsheet for editing
+            with
+                metadata.x_decision.kind change
+    element D3 as container : Stop printing membership cards
+        with
+            metadata.x_decision.kind decision
+            metadata.x_decision.date "2026-02-02"
+            metadata.x_decision.status proposed
+            metadata.x_decision.question "Do members still need a printed card?"
+            metadata.x_decision.rationale "Printing costs about 60 dollars a year and few members show the card."
+        element D3A1 as object : Stop printing cards
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "Saves the printing cost."
+        element D3A2 as object : Keep printing cards
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "Some members like to carry one."
+        element D3E1 as object : Card use at the last three events
+            with
+                metadata.x_decision.kind evidence
+    element D4 as container : Charge a fee for late renewals
+        with
+            metadata.x_decision.kind decision
+            metadata.x_decision.date "2025-11-20"
+            metadata.x_decision.status rejected
+            metadata.x_decision.question "Should late renewals cost extra?"
+            metadata.x_decision.rationale "The members voted against it at the meeting."
+        element D4A1 as object : Charge a late fee
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "Would bring in a little money."
+        element D4A2 as object : No late fee
+            with
+                metadata.x_decision.kind alternative
+                metadata.x_decision.reason "Keeps renewals friendly."
+                metadata.x_decision.chosen yes
+        element D4P1 as object : Jules Berger
+            with
+                metadata.x_decision.kind approval
+                metadata.x_decision.role "Chair"
+                metadata.x_decision.date "2025-11-21"
+        element D4E1 as object : Meeting vote, 9 against and 4 for
+            with
+                metadata.x_decision.kind evidence
+    connect D2 to D1 as assoc
+        with
+            metadata.x_decision.kind supersedes
+            metadata.x_decision.note "The spreadsheet stayed read-only until the import was checked."

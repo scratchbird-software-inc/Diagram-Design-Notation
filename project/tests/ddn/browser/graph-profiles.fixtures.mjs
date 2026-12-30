@@ -154,6 +154,8 @@ export function createGraphFixture(profile) {
     if (profile === 'doc.explain@1') { definitions[0].title = 'Why a cache'; definitions[0].metadata = { x_explain: { kind: 'concept', text: 'A stored copy.' } }; for (const edge of definitions.filter(definition => definition.category === 'relation')) edge.metadata = { x_explain: { kind: 'supports' } }; }
 
     if (profile === 'doc.topicmap@1') { definitions[0].metadata = { x_topicmap: { kind: 'map', id: 'guide' } }; definitions[1].metadata = { x_topicmap: { kind: 'topic', id: 'intro', body: 'Text.' } }; }
+
+    if (profile === 'decision.history@1') { definitions[0].metadata = { x_decision: { kind: 'decision', date: '2026-01-14', status: 'proposed', question: 'Should the list move?' } }; definitions[1].metadata = { x_decision: { kind: 'alternative', reason: 'No overwriting.' } }; definitions[0].members = [ref(definitions[1].id)]; }
     const document = { version: 'ddn-next-1', definitions, views: [view], appearances: [] };
     const snapshot = { contract: 'ddn-next-1', rootFile: 'main.ddn', revision: { model: '1', sources: { 'main.ddn': '1' }, data: {} }, versions: { api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {} }, semanticFingerprint: 'graph-fixture-' + profile, coverage: { scope: { kind: 'workarea' }, complete: true, checked: [], unavailable: [] }, normalized: { version: 'ddn-next-1', entry: 'main.ddn', files: [{ location: 'main.ddn', document }] } };
     return { snapshot, document, view, definitions };

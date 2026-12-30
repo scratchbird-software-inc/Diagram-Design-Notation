@@ -83,6 +83,7 @@ import { computeTopicmap } from './topicmap.js';
 import { computeScor } from './scor.js';
 import { computePublish } from './doc-publish.js';
 import { computeProcurement } from './procurement.js';
+import { computeDecision } from './decision.js';
 import { computeProduction } from './production.js';
 import { computeReturns } from './circular-returns.js';
 import { computeStockFlow } from './stockflow.js';
@@ -763,6 +764,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeProcurement(handoffs.map(c => { const x = object(meta(c, 'x_procurement')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, alternative: x.alternative, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_procurement')); return { key: key(n), title: text(n.record.title), kind: x.kind, need: x.need, weight: x.weight, scores: x.scores, status: x.status, as_of: x.as_of, note: x.note, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'decision.history@1') {
+        // The kinds, the titles, the dates, the status words, the alternatives (a reason, chosen yes or no, at most one chosen), the approvals (a name, a role, a date), the evidence and change texts, the supersession links (two different decisions, once for each ordered pair, no cycle), the nesting, the limits and the plain checks "no choice", "no approval", "no successor" and "status words disagree" are the checks of decision.ts: a wrong value is an error; a missing one (a title, a date, a status, a question, a reason, a role) is a warning while drafting and an error in a review; the plain checks and no decision are warnings, except status words that disagree and a cycle, which are errors. Nothing here runs, signs, grades or certifies anything.
+        const objects = nodes.filter(n => role(n) === 'object'), decisions = nodes.filter(n => role(n) === 'container'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeDecision(decisions.map(c => { const x = object(meta(c, 'x_decision')); return { key: key(c), title: text(c.record.title), kind: x.kind, date: x.date, status: x.status, question: x.question, rationale: x.rationale, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_decision')); return { key: key(n), title: text(n.record.title), kind: x.kind, reason: x.reason, chosen: x.chosen, role: x.role, date: x.date, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_decision')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, note: x.note }; }));
+        const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'production.flow@1') {
