@@ -57,3 +57,12 @@ test('appearance review opens themed tools with local font resources and compact
  await page.getByRole('button',{name:'Appearance & presets',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Appearance & presets'});await dialog.getByRole('group',{name:'Texture',exact:true}).waitFor();assert.equal((await dialog.boundingBox()).width,480);await page.screenshot({path:join(reports,'appearance-dark-dialog.png')});
  await dialog.getByRole('tab',{name:'Font',exact:true}).click();assert.equal(await dialog.getByRole('group',{name:'Font family',exact:true}).locator('[aria-pressed="true"]').getAttribute('data-choice-value'),'Inter');await page.screenshot({path:join(reports,'appearance-font-dialog.png')});await dialog.getByRole('button',{name:'Close',exact:true}).click();assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
 });
+test('the tools page hands the chosen theme to every tool it opens, the converter included',async()=>{
+ // Regression: "Open the converter" went to a page in its own default theme because the hand-off only knew the tool shell.
+ for(const [label,theme] of [['Open the converter','light'],['Open the viewer','forest'],['Open the converter','midnight']]){
+  await page.goto(pathToFileURL(join(site,'tools/choose.html')).href+'?theme='+theme);
+  await page.getByRole('link',{name:label,exact:true}).click();await page.waitForLoadState('load');
+  assert.equal(new URL(page.url()).searchParams.get('theme'),theme,label+' carries the theme in its address');
+  await page.waitForFunction(t=>document.documentElement.dataset.ddnUiTheme===t||document.body.dataset.ddnUiTheme===t,theme,{timeout:5000});
+ }
+});
