@@ -138,6 +138,13 @@
         const open = nav.classList.toggle('open');
         button.setAttribute('aria-expanded', String(open));
     });
+    // Navigation groups: every group is open inside the narrow-screen menu; on a wide screen one opens at a time and Escape or an outside click closes it.
+    const groups = [...document.querySelectorAll('.nav-group')], narrow = matchMedia('(max-width:900px)');
+    const syncGroups = () => { for (const group of groups) group.open = narrow.matches; };
+    narrow.addEventListener?.('change', syncGroups); syncGroups();
+    for (const group of groups) group.addEventListener('toggle', () => { if (group.open && !narrow.matches) for (const other of groups) if (other !== group) other.open = false; });
+    document.addEventListener('click', event => { if (!narrow.matches && !event.target.closest('.nav-group')) for (const group of groups) group.open = false; });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !narrow.matches) { const open = groups.find(group => group.open); if (open) { open.open = false; open.querySelector('summary')?.focus(); } } });
     nav?.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav?.classList.contains('open')) { closeMenu(); button.focus(); } });
     document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });

@@ -1,0 +1,46 @@
+{
+ "note": "Recorded from the real verifier by tooling/website/build-review-a-validation.mjs; do not edit.",
+ "kanbanFixed": "home-fixed.ddn: valid (semantic)",
+ "cases": [
+  {
+   "id": "valid",
+   "label": "A good file",
+   "note": "Start, a step and an end, joined in order. The verifier finds nothing wrong.",
+   "source": "view \"Orders\" as flow.documented@2\n    element \"A\" as flow.start : \"Start\"\n    element \"B\" as flow.process : \"Take order\"\n    element \"C\" as flow.end : \"Done\"\n    connect \"A\" to \"B\" as flow.next\n    connect \"B\" to \"C\" as flow.next\n",
+   "output": "orders.ddn: valid (semantic)",
+   "ok": true
+  },
+  {
+   "id": "relation",
+   "label": "A connection this type does not have",
+   "note": "A flowchart has flow.next for its arrows. A class-diagram association is not one of its connections.",
+   "source": "view \"Orders\" as flow.documented@2\n    element \"A\" as flow.start : \"Start\"\n    element \"B\" as flow.process : \"Take order\"\n    connect \"A\" to \"B\" as uml.association\n",
+   "output": "orders.ddn: NOT valid (semantic)\n  error DDN-PROFILE-RELATION: uml.association is not allowed in flow.documented@2",
+   "ok": false
+  },
+  {
+   "id": "role",
+   "label": "A thing this type does not have",
+   "note": "A class is not a flowchart shape, so it is refused, and so is the arrow that ends on it.",
+   "source": "view \"Orders\" as flow.documented@2\n    element \"A\" as flow.start : \"Start\"\n    element \"B\" as uml.class : \"Customer\"\n    connect \"A\" to \"B\" as flow.next\n",
+   "output": "orders.ddn: NOT valid (semantic)\n  error DDN-PROFILE-ROLE: uml.class is not allowed in flow.documented@2\n  error DDN-RELATION-ENDPOINT: Endpoint roles flow.start → uml.class are not allowed for flow.next",
+   "ok": false
+  },
+  {
+   "id": "self",
+   "label": "A step that points at itself",
+   "note": "In a flowchart an arrow may not loop back to the same start, and a start has no arrow coming in.",
+   "source": "view \"Orders\" as flow.documented@2\n    element \"A\" as flow.start : \"Start\"\n    connect \"A\" to \"A\" as flow.next\n",
+   "output": "orders.ddn: NOT valid (semantic)\n  error DDN-RELATION-SELF: flow.next does not permit a self connection\n  error DDN-FLOW-START: Start cannot have incoming control flow",
+   "ok": false
+  },
+  {
+   "id": "missing",
+   "label": "A name that is not defined",
+   "note": "The arrow ends on Z, which the view never declares.",
+   "source": "view \"Orders\" as flow.documented@2\n    element \"A\" as flow.start : \"Start\"\n    connect \"A\" to \"Z\" as flow.next\n",
+   "output": "orders.ddn: NOT valid (semantic)\n  error reference.unresolved: Unresolved or ambiguous reference: Z",
+   "ok": false
+  }
+ ]
+}

@@ -12,7 +12,7 @@ const english = read('en');
 const {seededKeys} = await import(pathToFileURL(join(root, '../../tooling/language-fill.mjs')).href);
 const locales = readdirSync(root).filter(name => name !== 'en' && existsSync(join(root, name, 'website.json'))).sort();
 // Product names, licence names and words that are the same in some languages (kept short and reviewed by hand).
-const SAME_ALLOWED = new Set(['web.project.notation', 'web.theme.system', 'web.theme.light', 'web.theme.dark', 'web.footer.contact', 'web.footer.faq', 'web.nav.tools', 'web.nav.standard', 'web.nav.download', 'web.nav.gallery', 'web.nav.features', 'web.nav.icons', 'web.nav.guide', 'web.nav.reference', 'web.nav.docs', 'web.nav.home', 'web.suite.weaver', 'web.home.viewer.title', 'web.home.designer.title', 'web.home.verifier.title', 'web.theme.midnight', 'web.theme.warm', 'web.theme.graphite', 'web.menu', 'web.nav.guide', 'web.nav.reference', 'web.footer.copyright']);
+const SAME_ALLOWED = new Set(['web.project.notation', 'web.theme.system', 'web.theme.light', 'web.theme.dark', 'web.footer.contact', 'web.footer.faq', 'web.nav.tools', 'web.nav.standard', 'web.nav.download', 'web.nav.gallery', 'web.nav.features', 'web.nav.icons', 'web.nav.guide', 'web.nav.reference', 'web.nav.docs', 'web.suite.weaver', 'web.home.viewer.title', 'web.home.designer.title', 'web.home.verifier.title', 'web.theme.midnight', 'web.theme.warm', 'web.theme.graphite', 'web.menu', 'web.nav.guide', 'web.nav.reference', 'web.footer.copyright']);
 const slots = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort().join(',');
 test('there are 16 other languages with a website catalogue', () => assert.equal(locales.length, 16, locales.join(' ')));
 for (const locale of locales) {

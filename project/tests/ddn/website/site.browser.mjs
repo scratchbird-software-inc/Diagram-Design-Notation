@@ -35,7 +35,8 @@ test('tools require no network and reject unknown example paths',async()=>{
 });
 test('paper comparison links open live examples and colour controls edit the displayed occurrence',async()=>{
  await page.goto(pathToFileURL(join(site,'features/paper.html')).href);
- assert.equal(await page.locator('img[src^="../gallery/paper/"]').count(),4);
+ assert.equal(await page.locator('a img[src^="../gallery/paper/"]').count(),4,'the four comparison pictures each link to a live example');
+ assert.equal(await page.locator('.pg-lab img[src^="../gallery/paper/"]').count(),1,'the page starts with its laboratory sheet');
  await page.locator('iframe').scrollIntoViewIfNeeded();const embedded=page.frameLocator('iframe');await embedded.locator('html[data-ready="true"]').waitFor();
  assert.ok(await embedded.locator('svg filter').count()>0);
  await page.screenshot({path:join(reports,'paper-feature.png'),fullPage:true});

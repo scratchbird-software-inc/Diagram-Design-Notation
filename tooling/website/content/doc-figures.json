@@ -1,0 +1,32 @@
+{
+ "erd-basic": {
+  "view": "Sales",
+  "source": "erd Sales\n    Customer\n    Order\n    connect Customer to Order",
+  "alt": "An entity-relationship diagram with two boxes, Customer and Order, joined by a line."
+ },
+ "erd-assoc": {
+  "view": "Sales",
+  "source": "erd Sales\n    Customer\n    Order\n    connect Customer to Order as assoc : places",
+  "alt": "The same two boxes, Customer and Order, joined by a line labelled places."
+ },
+ "erd-fields": {
+  "view": "Sales",
+  "source": "erd Sales as field:lt.type:ct.domain:lt.key:ct\n    Customer\n        Id.int..primary key\n        Name.varchar(25)\n    Order\n    connect Customer to Order",
+  "alt": "Customer and Order boxes; Customer lists two fields, Id and Name, with their types and the key."
+ },
+ "mindmap": {
+  "view": "Launch",
+  "source": "mindmap Launch\n    Research\n        Interviews\n    Delivery\n        Release notes",
+  "alt": "A mind map named Launch with two branches, Research and Delivery, and their sub-topics."
+ },
+ "bar": {
+  "view": "SalesTotals",
+  "source": "bar SalesTotals\n    North 120\n    South 95",
+  "alt": "A bar chart with two bars, North at 120 and South at 95."
+ },
+ "erd-look": {
+  "view": "Sales",
+  "source": "erd Sales\n    Customer\n    with\n        look handdrawn\n        font serif",
+  "alt": "A Customer box drawn in the hand-drawn look with a serif font."
+ }
+}
