@@ -2789,6 +2789,18 @@
       "third": "sketch"
     },
     {
+      "id": "doc.publish@1",
+      "title": "Trail lamp guide: one set of topics, three outputs",
+      "entry": "examples/basics/234-doc-publish.ddn",
+      "view": "lamp",
+      "svg": "gallery/profiles/doc-publish-1.svg",
+      "description": "doc.publish@1: topics by output profile, in or out by audience and variant words, required topics lost and unresolved references for each profile.",
+      "audience": "every",
+      "name": "Conditional publication",
+      "summary": "Shows which topics go into each output by audience and variant, and flags lost required topics.",
+      "third": "sketch"
+    },
+    {
       "id": "calendar.events@1",
       "title": "Platform team: March 2026",
       "entry": "examples/basics/228-calendar-events.ddn",
@@ -10086,6 +10098,21 @@
         }
       ],
       "svg": "gallery/corpus/examples-basics-214-procurement-flow.ddn.svg"
+    },
+    {
+      "id": "examples-basics-234-doc-publish.ddn",
+      "entry": "examples/basics/234-doc-publish.ddn",
+      "title": "Trail lamp guide: one set of topics, three outputs",
+      "views": [
+        {
+          "id": "lamp",
+          "title": "Trail lamp guide: one set of topics, three outputs",
+          "profile": "doc.publish@1",
+          "elements": 11,
+          "relations": 6
+        }
+      ],
+      "svg": "gallery/corpus/examples-basics-234-doc-publish.ddn.svg"
     },
     {
       "id": "examples-basics-216-circular-returns.ddn",

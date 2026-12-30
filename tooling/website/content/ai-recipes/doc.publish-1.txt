@@ -1,0 +1,32 @@
+TITLE: Conditional publication
+USE FOR: Which topics go into which output (web, print, partner pack) by audience and variant, and is anything required lost?
+EXAMPLE:
+version ddn-next-1
+
+view Guide as doc.publish@1
+    with
+        title "One guide, two outputs"
+    element Web as container : Web guide
+        with
+            metadata.x_publish.audiences "customers"
+            metadata.x_publish.variants "web"
+            metadata.x_publish.policy omit
+    element Print as container : Printed manual
+        with
+            metadata.x_publish.audiences "customers; installers"
+            metadata.x_publish.variants "print"
+            metadata.x_publish.policy fail
+    element Safety as object : Safety notes
+        with
+            metadata.x_publish.required "yes"
+    element Start as object : Getting started
+        with
+            metadata.x_publish.for "customers"
+    connect Start to Safety as assoc
+        with
+            metadata.x_publish.note "Read first"
+NOTES:
+- Profile = `container` (audiences, optional variants, policy `fail` or `omit`); topic = `object` (optional `required` "yes", `for` and `variant` words); reference = `connect` of `assoc` FROM a topic TO a topic. Words are separated by `;`. Nothing is written inside a profile. No view options.
+- A topic is in a profile when its `for` list is empty or shares a word with the profile's audiences AND its `variant` list is empty or shares a word with the variants. Empty list means all.
+- A required topic that a profile drops is an error; a reference to a topic that is out is an error under `fail`, a warning under `omit`.
+- Left out: building or sending outputs, opening references, inferring an audience from a person.

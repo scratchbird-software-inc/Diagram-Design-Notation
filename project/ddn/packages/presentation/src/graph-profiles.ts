@@ -38,6 +38,7 @@ import { computeCte, cteCaption, cteName } from '../../profiles/src/cte.js';
 import { computeRrp, rrpCaption } from '../../profiles/src/rrp.js';
 import { computePm, pmCaption } from '../../profiles/src/pm.js';
 import { computeSup, supCaption } from '../../profiles/src/sup.js';
+import { docPublish } from './doc-publish.js';
 import { procurementFlow } from './procurement-flow.js';
 import { computeVal, valCaption } from '../../profiles/src/val.js';
 import { computeRbac, rbacCaption } from '../../profiles/src/rbac.js';
@@ -9756,6 +9757,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(slrReview(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'mon.board@1')
         return { entries: resolvedText(monBoard(entries, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.publish@1')
+        return { entries: resolvedText(docPublish(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'procurement.flow@1')
         return { entries: resolvedText(procurementFlow(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'sup.record@1')

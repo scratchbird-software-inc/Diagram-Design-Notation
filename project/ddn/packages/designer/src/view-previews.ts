@@ -122,6 +122,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'chg.log@1': ['chg'],
     'slr.review@1': ['slr'],
     'sup.record@1': ['sup'],
+    'doc.publish@1': ['publish'],
     'procurement.flow@1': ['procurement'],
     'val.plan@1': ['val'],
     'rbac.record@1': ['rbac'],
@@ -519,6 +520,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         case 'wardley': { rect(4,4,80,8,colours[1]!,1); [[14,28],[44,28],[22,44],[62,44],[40,58]].forEach(([x,y])=>rect(x!,y!,8,8,colours[2]!,4)); line(18,12,26,28,muted,1); line(48,12,48,28,muted,1); line(26,36,26,44,muted,1); arrow(40,60,70,60,muted); break; }
         case 'topicmap': { rect(4,4,80,10,colours[1]!,1); [0,1].forEach(r=>{ rect(14,17+r*20,70,9,colours[2]!,1); rect(24,28+r*20,60,7,colours[3]!,1); }); line(8,14,8,55,muted,1); break; }
         case 'scor': { rect(4,4,80,10,colours[1]!,1); rect(4,17,80,10,colours[1]!,1); [0,1,2,3].forEach(c=>rect(4+c*21,30,17,16,colours[2]!,1)); rect(4,49,80,10,colours[3]!,1); break; }
+        case 'publish': { rect(4,4,80,8,colours[1]!,1); [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(4+c*27,16+r*11,24,9,colours[(r+c)%2===0?2:3]!,1))); break; }
         case 'procurement': { [0,1,2,3].forEach(c=>rect(2+c*21,4+(c%2)*4,17,10,colours[1+c%3]!,2)); [0,1,2].forEach(c=>line(19+c*21,9,23+c*21,9,muted,1)); [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(24+c*18,22+r*10,16,8,colours[r===2?3:2]!,1))); break; }
         case 'production': { [0,1,2].forEach(c=>{ rect(4+c*26,4,22,8,colours[1]!,1); [0,1].forEach(r=>rect(4+c*26,16+r*12,22,10,colours[2]!,1)); }); break; }
         case 'returns': { [0,1,2,3,4].forEach(c=>{rect(2+c*16,4,13,12,colours[c%2===0?1:2]!,1);if(c<4)line(15+c*16,10,18+c*16,10,muted,1);});line(8,26,74,26,muted,1); break; }

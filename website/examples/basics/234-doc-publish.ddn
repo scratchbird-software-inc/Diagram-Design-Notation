@@ -1,0 +1,85 @@
+version ddn-next-1
+
+view Lamp as doc.publish@1
+    with
+        id "lamp"
+        title "Trail lamp guide: one set of topics, three outputs"
+    element Web as container : Web guide
+        with
+            metadata.x_publish.kind profile
+            metadata.x_publish.audiences "customers"
+            metadata.x_publish.variants "web"
+            metadata.x_publish.policy omit
+            metadata.x_publish.note "Published on the support site."
+    element Print as container : Printed manual
+        with
+            metadata.x_publish.kind profile
+            metadata.x_publish.audiences "customers; installers"
+            metadata.x_publish.variants "print"
+            metadata.x_publish.policy fail
+    element Pack as container : Installer pack
+        with
+            metadata.x_publish.kind profile
+            metadata.x_publish.audiences "installers"
+            metadata.x_publish.variants "web; print"
+            metadata.x_publish.policy fail
+            metadata.x_publish.note "Sent to partner shops with each pallet."
+    element Safety as object : Safety notes
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.required "yes"
+            metadata.x_publish.note "Reviewed by the safety officer each spring."
+    element Warranty as object : Warranty terms
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.required "yes"
+            metadata.x_publish.for "customers; installers"
+    element Start as object : Getting started
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.for "customers"
+    element Mount as object : Mounting on a bike
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.for "customers; installers"
+    element Wiring as object : Wiring to a hub dynamo
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.required "no"
+            metadata.x_publish.for "installers"
+    element Video as object : Video walkthrough
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.for "customers"
+            metadata.x_publish.variant "web"
+            metadata.x_publish.note "Captions in three languages."
+    element Card as object : Quick-start card
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.for "customers"
+            metadata.x_publish.variant "print"
+    element Torque as object : Torque table
+        with
+            metadata.x_publish.kind topic
+            metadata.x_publish.for "installers"
+            metadata.x_publish.variant "print; web"
+    connect Start to Safety as assoc
+        with
+            metadata.x_publish.kind ref
+            metadata.x_publish.note "Read before the first ride"
+    connect Start to Mount as assoc
+        with
+            metadata.x_publish.kind ref
+    connect Mount to Safety as assoc
+        with
+            metadata.x_publish.kind ref
+    connect Wiring to Torque as assoc
+        with
+            metadata.x_publish.kind ref
+            metadata.x_publish.note "Use the values in the table"
+    connect Video to Start as assoc
+        with
+            metadata.x_publish.kind ref
+    connect Card to Start as assoc
+        with
+            metadata.x_publish.kind ref

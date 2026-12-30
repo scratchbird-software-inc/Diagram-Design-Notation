@@ -81,6 +81,7 @@ import { computeIds } from './ids.js';
 import { computeWardley } from './wardley.js';
 import { computeTopicmap } from './topicmap.js';
 import { computeScor } from './scor.js';
+import { computePublish } from './doc-publish.js';
 import { computeProcurement } from './procurement.js';
 import { computeProduction } from './production.js';
 import { computeReturns } from './circular-returns.js';
@@ -743,6 +744,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeScor(cats.map(c => { const x = object(meta(c, 'x_scor')); return { key: key(c), title: text(c.record.title), kind: x.kind, category: x.category, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_scor')); return { key: key(n), title: text(n.record.title), kind: x.kind, owner: x.owner, link: x.link, value: x.value, unit: x.unit, target: x.target, note: x.note, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'doc.publish@1') {
+        // The kinds, the titles, the audiences and the policy of a profile, the required words, the lists of words, the references (from a topic to another topic), the required topics that a profile would drop, the references that a profile leaves unresolved, the repeated titles, the topics that are in no profile, the nesting, the empty plan and the limits are the checks of doc-publish.ts: a wrong value is an error; a missing one (a title, an audience, a policy) is a warning while drafting and an error in a review; a required topic that a profile would drop is always an error; an unresolved reference is an error under the policy fail and a warning under omit. Nothing here builds, publishes, grades or certifies, and no audience is read from a person.
+        const objects = nodes.filter(n => role(n) === 'object'), profiles = nodes.filter(n => role(n) === 'container'), mine = links.filter(l => role(l.item) === 'assoc');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computePublish(profiles.map(c => { const x = object(meta(c, 'x_publish')); return { key: key(c), title: text(c.record.title), kind: x.kind, audiences: x.audiences, variants: x.variants, policy: x.policy, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_publish')); return { key: key(n), title: text(n.record.title), kind: x.kind, required: x.required, for: x.for, variant: x.variant, note: x.note, members: membersOf(n) }; }),
+            mine.map(l => { const x = object(meta(l.item, 'x_publish')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, note: x.note }; }));
+        const targets = new Map<string, Ref>([...nodes.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'procurement.flow@1') {
