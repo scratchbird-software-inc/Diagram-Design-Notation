@@ -1,0 +1,32 @@
+TITLE: Reference documentation
+USE FOR: A reference sheet for settings, commands or terms: sections of entries with a type, a definition and optional extras.
+EXAMPLE:
+version ddn-next-1
+
+view Recipes as doc.reference@1
+    with
+        id "recipes"
+        projection
+            options
+                order "alphabetical"
+    element S1 as container : Settings
+        with
+            metadata.x_refdoc.kind section
+        element E1 as object : theme
+            with
+                metadata.x_refdoc.kind entry
+                metadata.x_refdoc.type "text"
+                metadata.x_refdoc.definition "Which colour scheme the app uses."
+                metadata.x_refdoc.default "light"
+                metadata.x_refdoc.since "1.0"
+        element E2 as object : units
+            with
+                metadata.x_refdoc.kind entry
+                metadata.x_refdoc.type "text"
+                metadata.x_refdoc.definition "How amounts are shown."
+                metadata.x_refdoc.constraint "metric or imperial"
+NOTES:
+- Section = `container`; entry = `object` inside it with `kind entry`, the name as the title, `type` (any word), `definition`, and optional `default`, `constraint`, `since`, `note`.
+- View options: `include "name;name"` draws only those entries (n of m selected); `order` is `authored` (default) or `alphabetical`.
+- Nothing is read from a schema or a program: the text is what you wrote or pasted.
+- Same name twice in one section: error. Missing name, type or definition: warning in a draft, error in a review. At most 120 entries.

@@ -40,6 +40,7 @@ import { computePconformance } from './pconformance.js';
 import { computeCapability } from './capability.js';
 import { computePerformance } from './pperformance.js';
 import { computeOrgChange } from './orgchange.js';
+import { computeRefdoc } from './refdoc.js';
 import { computeOlap } from './olap.js';
 import { computeBcf } from './bcf.js';
 import { computeStakeholders } from './stakeholder.js';
@@ -682,6 +683,16 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeOrgChange(objects.map(n => { const x = object(meta(n, 'x_orgchange')); return { key: key(n), title: text(n.record.title), kind: x.kind, group: x.group, raisedBy: x.raised_by, owner: x.owner, due: x.due, status: x.status, measure: x.measure, unit: x.unit, before: x.before, after: x.after, note: x.note, members: membersOf(n) }; }),
             mine.map(l => { const x = object(meta(l.item, 'x_orgchange')); return { key: key(l.item), from: key(l.from), to: key(l.to), kind: x.kind, note: x.note }; }), text(view.record.title));
         const targets = new Map<string, Ref>([...objects.map(n => [key(n), n.ref] as const), ...mine.map(l => [key(l.item), l.item.ref] as const)]);
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'doc.reference@1') {
+        // The kinds, the names, types and definitions, the repeated names of a section, the options include and order, the nesting and the limit are the checks of refdoc.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; a section with no entry and no section are warnings. Nothing here judges an entry.
+        const objects = nodes.filter(n => role(n) === 'object'), sections = nodes.filter(n => role(n) === 'container'), option = (name: string) => getPath(view.record, 'projection.options.' + name);
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeRefdoc(sections.map(c => { const x = object(meta(c, 'x_refdoc')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_refdoc')); return { key: key(n), title: text(n.record.title), kind: x.kind, type: x.type, definition: x.definition, default: x.default, constraint: x.constraint, since: x.since, note: x.note, members: membersOf(n) }; }),
+            { include: option('include'), order: option('order') });
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
     if (profileId === 'olap.cube@1') {

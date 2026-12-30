@@ -146,6 +146,7 @@ const profiles: Readonly<Record<string, Drawing>> = {
     'circular.returns@1': ['returns'],
     'process.performance@1': ['pperf'],
     'org.change@1': ['orgchange'],
+    'doc.reference@1': ['docref'],
     'olap.cube@1': ['olap'],
     'bim.issues@1': ['bcf'],
     'stakeholder.map@1': ['stakeholder'],
@@ -509,6 +510,7 @@ function preview(document: Document, example: Example | undefined): SVGSVGElemen
         }
         case 'pperf': { [0,1,2].forEach(r=>{ [0,1,2,3].forEach(c=>rect(4+c*20,4+r*14,18,10,colours[r===0?1:2]!,1)); }); rect(4,48,78,6,colours[3]!,1); break; }
         case 'orgchange': { [0,1,2].forEach(c=>{ rect(4+c*26,4,22,8,colours[1]!,1); rect(4+c*26,16,22,10,colours[2]!,1); }); rect(4,32,74,8,colours[0]!,1); rect(4,44,34,8,colours[3]!,1); break; }
+        case 'docref': { rect(4,4,80,8,colours[1]!,1); [0,1,2].forEach(r=>{ rect(4,16+r*12,22,10,colours[2]!,1); rect(28,16+r*12,56,10,colours[2]!,1); }); break; }
         case 'olap': { [0,1,2].forEach(r=>[0,1,2].forEach(c=>rect(4+c*26,4+r*12,24,10,colours[r*c===0?1:2]!,1))); break; }
         case 'idsreq': { [0,1,2].forEach(r=>{ rect(4,4+r*20,80,6,colours[1]!,1); rect(4,12+r*20,38,10,colours[2]!,1); rect(46,12+r*20,38,10,colours[2]!,1); }); break; }
         case 'wardley': { rect(4,4,80,8,colours[1]!,1); [[14,28],[44,28],[22,44],[62,44],[40,58]].forEach(([x,y])=>rect(x!,y!,8,8,colours[2]!,4)); line(18,12,26,28,muted,1); line(48,12,48,28,muted,1); line(26,36,26,44,muted,1); arrow(40,60,70,60,muted); break; }
