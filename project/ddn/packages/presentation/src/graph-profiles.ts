@@ -58,6 +58,7 @@ import { docTutorial } from './tutorial.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
 import { docHowto } from './howto.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
+import { docReference } from './refdoc.js';
 import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
 import { bimIssues } from './bim-issues.js';
 import { stakeholderMap } from './stakeholder-map.js';
@@ -9809,6 +9810,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(processPerformance(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'org.change@1')
         return { entries: resolvedText(orgChange(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.reference@1')
+        return { entries: resolvedText(docReference(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'olap.cube@1')
         return { entries: resolvedText(olapCube(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'bim.issues@1')
