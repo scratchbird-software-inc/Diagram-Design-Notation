@@ -56,6 +56,7 @@ import { calendarEvents } from './calendar-events.js';
 import { emissionsInventory } from './emissions-inventory.js';
 import { docTutorial } from './tutorial.js';
 import { computeCohort, cohortCaption } from '../../profiles/src/cohort.js';
+import { docHowto } from './howto.js';
 import { computeAttribution, attributionCaption, attributionNumber, attributionPercent } from '../../profiles/src/attribution.js';
 import { computeOlap, olapCaption } from '../../profiles/src/olap.js';
 import { bimIssues } from './bim-issues.js';
@@ -9800,6 +9801,8 @@ export function projectGraphProfile(snapshot: ModelSnapshot, view: LocatedRecord
         return { entries: resolvedText(processConformance(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'capability.plan@1')
         return { entries: resolvedText(capabilityPlan(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
+    if (profile === 'doc.howto@1')
+        return { entries: resolvedText(docHowto(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'attribution.record@1')
         return { entries: resolvedText(attributionRecord(entries, all, frame, options.viewProperties ?? view.record, view), profile), diagnostics, unavailable };
     if (profile === 'process.performance@1')

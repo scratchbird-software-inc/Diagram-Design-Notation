@@ -34,6 +34,7 @@ import { computeCalendar } from './calevents.js';
 import { computeEmissions } from './emissions.js';
 import { computeTutorial } from './tutorial.js';
 import { computeCohort } from './cohort.js';
+import { computeHowto } from './howto.js';
 import { computeAttribution } from './attribution.js';
 import { computePconformance } from './pconformance.js';
 import { computeCapability } from './capability.js';
@@ -644,6 +645,15 @@ export function completeProfileDiagnostics(view: IndexedRecord, records: readonl
         const found = computeCapability(caps.map(c => { const x = object(meta(c, 'x_capability')); return { key: key(c), title: text(c.record.title) || text(c.record.name), kind: x.kind, current: x.current, target: x.target, note: x.note, members: membersOf(c) }; }),
             objects.map(n => { const x = object(meta(n, 'x_capability')); return { key: key(n), title: text(n.record.title), kind: x.kind, source: x.source, owner: x.owner, due: x.due, status: x.status, note: x.note, members: membersOf(n) }; }),
             getPath(view.record, 'projection.options.levels'));
+        const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
+        for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
+    }
+    if (profileId === 'doc.howto@1') {
+        // The kinds, the goal (one), the prerequisites, the steps (order 1 to 99, no order used twice in a list), the alternatives (name, use_when, the step they stand for, at most 5 steps) and the nesting are the checks of howto.ts: a wrong value is an error; a missing one is a warning while drafting and an error in a review; an alternative with no step and no step at all are warnings. Nothing here runs, ticks, grades or publishes a procedure, and a runbook reference is never resolved.
+        const objects = nodes.filter(n => role(n) === 'object'), alternatives = nodes.filter(n => role(n) === 'container');
+        const membersOf = (n: typeof nodes[number]) => (Array.isArray(n.record.members) ? n.record.members : []).map(m => { const member = object(m); return (text(member.file) || n.file) + '\0' + text(member.id); });
+        const found = computeHowto(alternatives.map(c => { const x = object(meta(c, 'x_howto')); return { key: key(c), title: text(c.record.title), kind: x.kind, step: x.step, useWhen: x.use_when, note: x.note, members: membersOf(c) }; }),
+            objects.map(n => { const x = object(meta(n, 'x_howto')); return { key: key(n), title: text(n.record.title), kind: x.kind, order: x.order, check: x.check, runbook: x.runbook, note: x.note, members: membersOf(n) }; }));
         const targets = new Map<string, Ref>(nodes.map(n => [key(n), n.ref] as const));
         for (const f of found.issues) issue(f.code, f.message, (f.key ? targets.get(f.key) : undefined) ?? view.ref, f.error || (f.incomplete && review) ? 'error' : 'warning');
     }
