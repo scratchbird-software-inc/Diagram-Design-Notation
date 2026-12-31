@@ -4,11 +4,11 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const build=process.env.DDN_BUILD_ROOT??join(root,'.work/builds/ddn');
-const tool=process.env.DDN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
+const build=process.env.SBN_BUILD_ROOT??join(root,'.work/builds/sbn');
+const tool=process.env.SBN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
 const {chromium}=await import(pathToFileURL(join(tool,'index.mjs')));
-const module='data:text/javascript;base64,'+Buffer.from(await readFile(join(build,'ddn/packages/viewer/src/texture.js'))).toString('base64');
-const reports=join(root,'.work/reports/ddn-textures');
+const module='data:text/javascript;base64,'+Buffer.from(await readFile(join(build,'sbn/packages/viewer/src/texture.js'))).toString('base64');
+const reports=join(root,'.work/reports/sbn-textures');
 let browser,context,page;const network=[],errors=[];
 before(async()=>{
  await mkdir(reports,{recursive:true});browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1150,height:620}});

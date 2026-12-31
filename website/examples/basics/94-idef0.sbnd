@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:context"
     with
@@ -32,9 +32,9 @@ publication "publication:detail"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.idef0::m.a0.orders" as "core::Port"
+element "sbn.examples.idef0::m.a0.orders" as "core::Port"
     with
-        id "ddn.examples.idef0::m.a0.orders"
+        id "sbn.examples.idef0::m.a0.orders"
         title "orders"
         properties
             side "west"
@@ -43,13 +43,13 @@ element "ddn.examples.idef0::m.a0.orders" as "core::Port"
                 type "input"
         content
             owner
-                id "ddn.examples.idef0::m.a0"
+                id "sbn.examples.idef0::m.a0"
             direction "input"
 
 
-element "ddn.examples.idef0::m.a0.policy" as "core::Port"
+element "sbn.examples.idef0::m.a0.policy" as "core::Port"
     with
-        id "ddn.examples.idef0::m.a0.policy"
+        id "sbn.examples.idef0::m.a0.policy"
         title "policy"
         properties
             side "north"
@@ -58,13 +58,13 @@ element "ddn.examples.idef0::m.a0.policy" as "core::Port"
                 type "control"
         content
             owner
-                id "ddn.examples.idef0::m.a0"
+                id "sbn.examples.idef0::m.a0"
             direction "input"
 
 
-element "ddn.examples.idef0::m.a0.service" as "core::Port"
+element "sbn.examples.idef0::m.a0.service" as "core::Port"
     with
-        id "ddn.examples.idef0::m.a0.service"
+        id "sbn.examples.idef0::m.a0.service"
         title "service"
         properties
             side "east"
@@ -73,13 +73,13 @@ element "ddn.examples.idef0::m.a0.service" as "core::Port"
                 type "output"
         content
             owner
-                id "ddn.examples.idef0::m.a0"
+                id "sbn.examples.idef0::m.a0"
             direction "output"
 
 
-element "ddn.examples.idef0::m.a0.staff" as "core::Port"
+element "sbn.examples.idef0::m.a0.staff" as "core::Port"
     with
-        id "ddn.examples.idef0::m.a0.staff"
+        id "sbn.examples.idef0::m.a0.staff"
         title "staff"
         properties
             side "south"
@@ -88,13 +88,13 @@ element "ddn.examples.idef0::m.a0.staff" as "core::Port"
                 type "mechanism"
         content
             owner
-                id "ddn.examples.idef0::m.a0"
+                id "sbn.examples.idef0::m.a0"
             direction "input"
 
 
-element "ddn.examples.idef0::m.a0" as "idef0.activity"
+element "sbn.examples.idef0::m.a0" as "idef0.activity"
     with
-        id "ddn.examples.idef0::m.a0"
+        id "sbn.examples.idef0::m.a0"
         title "Manage shop"
         metadata
             x_idef0
@@ -103,18 +103,18 @@ element "ddn.examples.idef0::m.a0" as "idef0.activity"
                 view "detail"
         members
             item
-                id "ddn.examples.idef0::m.a0.orders"
+                id "sbn.examples.idef0::m.a0.orders"
             item
-                id "ddn.examples.idef0::m.a0.policy"
+                id "sbn.examples.idef0::m.a0.policy"
             item
-                id "ddn.examples.idef0::m.a0.service"
+                id "sbn.examples.idef0::m.a0.service"
             item
-                id "ddn.examples.idef0::m.a0.staff"
+                id "sbn.examples.idef0::m.a0.staff"
 
 
-element "ddn.examples.idef0::d.a1.packed" as "core::Port"
+element "sbn.examples.idef0::d.a1.packed" as "core::Port"
     with
-        id "ddn.examples.idef0::d.a1.packed"
+        id "sbn.examples.idef0::d.a1.packed"
         title "packed"
         properties
             side "east"
@@ -123,25 +123,25 @@ element "ddn.examples.idef0::d.a1.packed" as "core::Port"
                 type "output"
         content
             owner
-                id "ddn.examples.idef0::d.a1"
+                id "sbn.examples.idef0::d.a1"
             direction "output"
 
 
-element "ddn.examples.idef0::d.a1" as "idef0.activity"
+element "sbn.examples.idef0::d.a1" as "idef0.activity"
     with
-        id "ddn.examples.idef0::d.a1"
+        id "sbn.examples.idef0::d.a1"
         title "Take orders"
         metadata
             x_idef0
                 node "A01"
         members
             item
-                id "ddn.examples.idef0::d.a1.packed"
+                id "sbn.examples.idef0::d.a1.packed"
 
 
-element "ddn.examples.idef0::d.a3.packed" as "core::Port"
+element "sbn.examples.idef0::d.a3.packed" as "core::Port"
     with
-        id "ddn.examples.idef0::d.a3.packed"
+        id "sbn.examples.idef0::d.a3.packed"
         title "packed"
         properties
             side "west"
@@ -150,25 +150,25 @@ element "ddn.examples.idef0::d.a3.packed" as "core::Port"
                 type "input"
         content
             owner
-                id "ddn.examples.idef0::d.a3"
+                id "sbn.examples.idef0::d.a3"
             direction "input"
 
 
-element "ddn.examples.idef0::d.a3" as "idef0.activity"
+element "sbn.examples.idef0::d.a3" as "idef0.activity"
     with
-        id "ddn.examples.idef0::d.a3"
+        id "sbn.examples.idef0::d.a3"
         title "Stock shelves"
         metadata
             x_idef0
                 node "A03"
         members
             item
-                id "ddn.examples.idef0::d.a3.packed"
+                id "sbn.examples.idef0::d.a3.packed"
 
 
-element "ddn.examples.idef0::d.a2.packed" as "core::Port"
+element "sbn.examples.idef0::d.a2.packed" as "core::Port"
     with
-        id "ddn.examples.idef0::d.a2.packed"
+        id "sbn.examples.idef0::d.a2.packed"
         title "packed"
         properties
             side "west"
@@ -177,13 +177,13 @@ element "ddn.examples.idef0::d.a2.packed" as "core::Port"
                 type "input"
         content
             owner
-                id "ddn.examples.idef0::d.a2"
+                id "sbn.examples.idef0::d.a2"
             direction "input"
 
 
-element "ddn.examples.idef0::d.a2.carrier" as "core::Port"
+element "sbn.examples.idef0::d.a2.carrier" as "core::Port"
     with
-        id "ddn.examples.idef0::d.a2.carrier"
+        id "sbn.examples.idef0::d.a2.carrier"
         title "carrier"
         properties
             side "south"
@@ -192,13 +192,13 @@ element "ddn.examples.idef0::d.a2.carrier" as "core::Port"
                 type "mechanism"
         content
             owner
-                id "ddn.examples.idef0::d.a2"
+                id "sbn.examples.idef0::d.a2"
             direction "input"
 
 
-element "ddn.examples.idef0::d.a2.shipped" as "core::Port"
+element "sbn.examples.idef0::d.a2.shipped" as "core::Port"
     with
-        id "ddn.examples.idef0::d.a2.shipped"
+        id "sbn.examples.idef0::d.a2.shipped"
         title "shipped"
         properties
             side "east"
@@ -207,63 +207,63 @@ element "ddn.examples.idef0::d.a2.shipped" as "core::Port"
                 type "output"
         content
             owner
-                id "ddn.examples.idef0::d.a2"
+                id "sbn.examples.idef0::d.a2"
             direction "output"
 
 
-element "ddn.examples.idef0::d.a2" as "idef0.activity"
+element "sbn.examples.idef0::d.a2" as "idef0.activity"
     with
-        id "ddn.examples.idef0::d.a2"
+        id "sbn.examples.idef0::d.a2"
         title "Ship orders"
         metadata
             x_idef0
                 node "A02"
         members
             item
-                id "ddn.examples.idef0::d.a2.packed"
+                id "sbn.examples.idef0::d.a2.packed"
             item
-                id "ddn.examples.idef0::d.a2.carrier"
+                id "sbn.examples.idef0::d.a2.carrier"
             item
-                id "ddn.examples.idef0::d.a2.shipped"
+                id "sbn.examples.idef0::d.a2.shipped"
 
 
-relation "ddn.examples.idef0::d.f1" as "idef0.flow"
+relation "sbn.examples.idef0::d.f1" as "idef0.flow"
     with
-        id "ddn.examples.idef0::d.f1"
+        id "sbn.examples.idef0::d.f1"
         title "packed orders"
         endpoints
             item
                 definition
-                    id "ddn.examples.idef0::d.a1"
+                    id "sbn.examples.idef0::d.a1"
                 member
-                    id "ddn.examples.idef0::d.a1.packed"
+                    id "sbn.examples.idef0::d.a1.packed"
             item
                 definition
-                    id "ddn.examples.idef0::d.a2"
+                    id "sbn.examples.idef0::d.a2"
                 member
-                    id "ddn.examples.idef0::d.a2.packed"
+                    id "sbn.examples.idef0::d.a2.packed"
 
 
-relation "ddn.examples.idef0::d.f2" as "idef0.flow"
+relation "sbn.examples.idef0::d.f2" as "idef0.flow"
     with
-        id "ddn.examples.idef0::d.f2"
+        id "sbn.examples.idef0::d.f2"
         title "packed orders"
         endpoints
             item
                 definition
-                    id "ddn.examples.idef0::d.a1"
+                    id "sbn.examples.idef0::d.a1"
                 member
-                    id "ddn.examples.idef0::d.a1.packed"
+                    id "sbn.examples.idef0::d.a1.packed"
             item
                 definition
-                    id "ddn.examples.idef0::d.a3"
+                    id "sbn.examples.idef0::d.a3"
                 member
-                    id "ddn.examples.idef0::d.a3.packed"
+                    id "sbn.examples.idef0::d.a3.packed"
 
 
-relation "ddn.examples.idef0::d.f3" as "idef0.flow"
+relation "sbn.examples.idef0::d.f3" as "idef0.flow"
     with
-        id "ddn.examples.idef0::d.f3"
+        id "sbn.examples.idef0::d.f3"
         title "returns"
         metadata
             x_tunnel
@@ -271,19 +271,19 @@ relation "ddn.examples.idef0::d.f3" as "idef0.flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.idef0::d.a3"
+                    id "sbn.examples.idef0::d.a3"
                 member
-                    id "ddn.examples.idef0::d.a3.packed"
+                    id "sbn.examples.idef0::d.a3.packed"
             item
                 definition
-                    id "ddn.examples.idef0::d.a1"
+                    id "sbn.examples.idef0::d.a1"
                 member
-                    id "ddn.examples.idef0::d.a1.packed"
+                    id "sbn.examples.idef0::d.a1.packed"
 
 
-relation "ddn.examples.idef0::d.call1" as "idef0.call"
+relation "sbn.examples.idef0::d.call1" as "idef0.call"
     with
-        id "ddn.examples.idef0::d.call1"
+        id "sbn.examples.idef0::d.call1"
         title "Call"
         metadata
             x_tunnel
@@ -291,10 +291,10 @@ relation "ddn.examples.idef0::d.call1" as "idef0.call"
         endpoints
             item
                 definition
-                    id "ddn.examples.idef0::d.a2"
+                    id "sbn.examples.idef0::d.a2"
             item
                 definition
-                    id "ddn.examples.idef0::d.a1"
+                    id "sbn.examples.idef0::d.a1"
 
 
 view "context" as "idef0.basic@1"
@@ -304,16 +304,16 @@ view "context" as "idef0.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.idef0::m.a0"
+                    id "sbn.examples.idef0::m.a0"
             exclude
                 item
-                    id "ddn.examples.idef0::d.f1"
+                    id "sbn.examples.idef0::d.f1"
                 item
-                    id "ddn.examples.idef0::d.f2"
+                    id "sbn.examples.idef0::d.f2"
                 item
-                    id "ddn.examples.idef0::d.f3"
+                    id "sbn.examples.idef0::d.f3"
                 item
-                    id "ddn.examples.idef0::d.call1"
+                    id "sbn.examples.idef0::d.call1"
         layout
             center "pins"
             algorithm "auto"
@@ -322,9 +322,9 @@ view "context" as "idef0.basic@1"
         publication
             id "publication:context"
 
-    use "ddn.examples.idef0::m.a0" named "appearance:context:ddn.examples.idef0::m.a0"
+    use "sbn.examples.idef0::m.a0" named "appearance:context:sbn.examples.idef0::m.a0"
         with
-            id "appearance:context:ddn.examples.idef0::m.a0"
+            id "appearance:context:sbn.examples.idef0::m.a0"
 
 
 view "detail" as "idef0.basic@1"
@@ -334,19 +334,19 @@ view "detail" as "idef0.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.idef0::d.a1"
+                    id "sbn.examples.idef0::d.a1"
                 item
-                    id "ddn.examples.idef0::d.a3"
+                    id "sbn.examples.idef0::d.a3"
                 item
-                    id "ddn.examples.idef0::d.a2"
+                    id "sbn.examples.idef0::d.a2"
                 item
-                    id "ddn.examples.idef0::d.f1"
+                    id "sbn.examples.idef0::d.f1"
                 item
-                    id "ddn.examples.idef0::d.f2"
+                    id "sbn.examples.idef0::d.f2"
                 item
-                    id "ddn.examples.idef0::d.f3"
+                    id "sbn.examples.idef0::d.f3"
                 item
-                    id "ddn.examples.idef0::d.call1"
+                    id "sbn.examples.idef0::d.call1"
         layout
             center "pins"
             algorithm "auto"
@@ -355,30 +355,30 @@ view "detail" as "idef0.basic@1"
         publication
             id "publication:detail"
 
-    use "ddn.examples.idef0::d.a1" named "appearance:detail:ddn.examples.idef0::d.a1"
+    use "sbn.examples.idef0::d.a1" named "appearance:detail:sbn.examples.idef0::d.a1"
         with
-            id "appearance:detail:ddn.examples.idef0::d.a1"
+            id "appearance:detail:sbn.examples.idef0::d.a1"
 
-    use "ddn.examples.idef0::d.a3" named "appearance:detail:ddn.examples.idef0::d.a3"
+    use "sbn.examples.idef0::d.a3" named "appearance:detail:sbn.examples.idef0::d.a3"
         with
-            id "appearance:detail:ddn.examples.idef0::d.a3"
+            id "appearance:detail:sbn.examples.idef0::d.a3"
 
-    use "ddn.examples.idef0::d.a2" named "appearance:detail:ddn.examples.idef0::d.a2"
+    use "sbn.examples.idef0::d.a2" named "appearance:detail:sbn.examples.idef0::d.a2"
         with
-            id "appearance:detail:ddn.examples.idef0::d.a2"
+            id "appearance:detail:sbn.examples.idef0::d.a2"
 
-    use "ddn.examples.idef0::d.f1" named "appearance:detail:ddn.examples.idef0::d.f1"
+    use "sbn.examples.idef0::d.f1" named "appearance:detail:sbn.examples.idef0::d.f1"
         with
-            id "appearance:detail:ddn.examples.idef0::d.f1"
+            id "appearance:detail:sbn.examples.idef0::d.f1"
 
-    use "ddn.examples.idef0::d.f2" named "appearance:detail:ddn.examples.idef0::d.f2"
+    use "sbn.examples.idef0::d.f2" named "appearance:detail:sbn.examples.idef0::d.f2"
         with
-            id "appearance:detail:ddn.examples.idef0::d.f2"
+            id "appearance:detail:sbn.examples.idef0::d.f2"
 
-    use "ddn.examples.idef0::d.f3" named "appearance:detail:ddn.examples.idef0::d.f3"
+    use "sbn.examples.idef0::d.f3" named "appearance:detail:sbn.examples.idef0::d.f3"
         with
-            id "appearance:detail:ddn.examples.idef0::d.f3"
+            id "appearance:detail:sbn.examples.idef0::d.f3"
 
-    use "ddn.examples.idef0::d.call1" named "appearance:detail:ddn.examples.idef0::d.call1"
+    use "sbn.examples.idef0::d.call1" named "appearance:detail:sbn.examples.idef0::d.call1"
         with
-            id "appearance:detail:ddn.examples.idef0::d.call1"
+            id "appearance:detail:sbn.examples.idef0::d.call1"

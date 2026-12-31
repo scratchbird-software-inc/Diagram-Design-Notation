@@ -32,7 +32,7 @@ export interface OlapOptions {
     readonly slice?: unknown;
     readonly totals?: unknown;
 }
-export type OlapCode = 'DDN-OLAP-DIMENSION' | 'DDN-OLAP-MEMBER' | 'DDN-OLAP-MEASURE' | 'DDN-OLAP-FACT' | 'DDN-OLAP-VIEW' | 'DDN-OLAP-OUTSIDE' | 'DDN-OLAP-EMPTY';
+export type OlapCode = 'SBN-OLAP-DIMENSION' | 'SBN-OLAP-MEMBER' | 'SBN-OLAP-MEASURE' | 'SBN-OLAP-FACT' | 'SBN-OLAP-VIEW' | 'SBN-OLAP-OUTSIDE' | 'SBN-OLAP-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface OlapIssue {
     readonly code: OlapCode;

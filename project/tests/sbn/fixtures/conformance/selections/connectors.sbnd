@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 element A as entity
 element B as entity
@@ -8,19 +8,19 @@ connect A to B as assoc
 connect B to C as assoc
 bind A to Data
 
-view "Between" as "ddn@1"
+view "Between" as "sbn@1"
     use A
     use B
     use Data
 
-view "Explicit" as "ddn@1"
+view "Explicit" as "sbn@1"
     with
         selection
             relations explicit
     use A
     use B
 
-view "None" as "ddn@1"
+view "None" as "sbn@1"
     with
         selection
             relations none

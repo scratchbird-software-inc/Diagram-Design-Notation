@@ -1,4 +1,4 @@
-import type { Bounds, Diagnostic, Json, SceneItem } from '@ddn/types';
+import type { Bounds, Diagnostic, Json, SceneItem } from '@sbn/types';
 import { wrapCell } from './table.js';
 import { object, pathValue, num, str, type LocatedRecord, type DataRecord } from './model.js';
 

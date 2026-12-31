@@ -1,8 +1,8 @@
-DDN RECIPE timeline.gantt@1: Project schedule (Gantt)
+SBN RECIPE timeline.gantt@1: Project schedule (Gantt)
 USE FOR: What has to be done, when, and how far along is each task?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 element Choose the venue as record
     with
@@ -52,4 +52,4 @@ NOTES:
 - List the tasks in `records` under `projection.options`, then `use` each one. `today` draws a date line (optional).
 - A task with no end date is a milestone.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

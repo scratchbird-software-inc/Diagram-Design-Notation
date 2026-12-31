@@ -27,7 +27,7 @@ column or a strategy-map perspective). A record is an `object`, the plain box. I
 phase that holds it, which makes it a member of that phase.
 
 The arrow is `sysml.trace`, the same plain directed link the strategy map uses: an existing directed link between any two elements that
-claims nothing stronger than "is connected to", with the arrowhead at the target. DDN has no relation role called "led to", and none is
+claims nothing stronger than "is connected to", with the arrowhead at the target. SBN has no relation role called "led to", and none is
 added. In this profile the rule gives the direction its meaning: **`connect A to B as sysml.trace` says that A led to B.**
 
 ## Settings
@@ -74,13 +74,13 @@ The drawing arithmetic is in `standard/presentation/rendering-double-diamond.md`
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-DD-PHASE` | error, or warning while drafting | a phase word that is not one of the four, a phase written twice, and a record held by no phase are always errors; a missing phase word is a warning while drafting and an error in a review |
-| `DDN-DD-KIND` | error, or warning while drafting | a record kind that is not one of the four, or a phase kind that is not `phase`, is always an error; a missing kind is a warning while drafting and an error in a review |
-| `DDN-DD-SELF` | error | an arrow runs from a record to itself |
-| `DDN-DD-DUPLICATE` | warning | the same arrow (the same two records, the same direction) is written twice |
-| `DDN-DD-WHY` | warning while drafting, error in a review | an arrow has no `why` text |
-| `DDN-DD-EVIDENCE` | warning | the deliver phase has records but none of kind `evidence` |
-| `DDN-DD-ORPHAN` | warning | a record has no arrow in or out, in a record of two or more records |
+| `SBN-DD-PHASE` | error, or warning while drafting | a phase word that is not one of the four, a phase written twice, and a record held by no phase are always errors; a missing phase word is a warning while drafting and an error in a review |
+| `SBN-DD-KIND` | error, or warning while drafting | a record kind that is not one of the four, or a phase kind that is not `phase`, is always an error; a missing kind is a warning while drafting and an error in a review |
+| `SBN-DD-SELF` | error | an arrow runs from a record to itself |
+| `SBN-DD-DUPLICATE` | warning | the same arrow (the same two records, the same direction) is written twice |
+| `SBN-DD-WHY` | warning while drafting, error in a review | an arrow has no `why` text |
+| `SBN-DD-EVIDENCE` | warning | the deliver phase has records but none of kind `evidence` |
+| `SBN-DD-ORPHAN` | warning | a record has no arrow in or out, in a record of two or more records |
 
 There is no check on an arrow that goes back to an earlier phase, on an arrow that skips a phase, or on a phase that is missing.
 The picture is still drawn when a warning or an error is reported.
@@ -94,4 +94,4 @@ The picture is still drawn when a warning or an error is reported.
 - **Other frameworks' phase names.** Only discover, define, develop and deliver are known.
 - **Avoiding crossings.** The arrows are straight.
 
-Gallery example: `website/examples/basics/173-double-diamond.ddn`.
+Gallery example: `website/examples/basics/173-double-diamond.sbnd`.

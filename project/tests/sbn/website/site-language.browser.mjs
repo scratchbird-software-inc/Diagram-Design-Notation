@@ -7,14 +7,14 @@ import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url)), site = join(root, 'website');
 const {chromium} = await import(pathToFileURL(join(root, '.work/tools/browser/node_modules/playwright/index.mjs')));
-const french = JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/fr/website.json'), 'utf8'));
+const french = JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/fr/website.json'), 'utf8'));
 let browser, context, page, errors;
 before(async () => { browser = await chromium.launch({headless: true}); });
 after(async () => { await context?.close(); await browser?.close(); });
 async function fresh({saved, block} = {}) {
     await context?.close();
     context = await browser.newContext({viewport: {width: 1400, height: 900}, locale: 'en-US'});
-    if (saved) await context.addInitScript(value => { try { localStorage.setItem('ddn.language.v1', value); } catch { /* optional */ } }, saved);
+    if (saved) await context.addInitScript(value => { try { localStorage.setItem('sbn.language.v1', value); } catch { /* optional */ } }, saved);
     if (block) await context.route(block, route => route.abort());
     page = await context.newPage(); errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -57,7 +57,7 @@ test('choosing a language in the selector is remembered, applies live, and is sh
     await page.goto(home());
     await page.locator('[data-site-language]').selectOption('fr');
     await page.waitForFunction(() => document.documentElement.lang === 'fr');
-    assert.equal(await page.evaluate(() => localStorage.getItem('ddn.language.v1')), 'fr', 'the tools read the same key');
+    assert.equal(await page.evaluate(() => localStorage.getItem('sbn.language.v1')), 'fr', 'the tools read the same key');
     await page.locator('[data-site-language]').selectOption('en');
     await page.waitForFunction(() => document.documentElement.lang === 'en');
     assert.equal((await navText())[0], 'Gallery', 'back to English without a reload');
@@ -77,12 +77,12 @@ test('a saved choice applies on every page, and the filter count follows the lan
 });
 
 test('without the pack the page is English, the selector is hidden, and nothing errors', async () => {
-    await fresh({saved: 'fr', block: /ddn-languages\.js|languages\/fr\.js/});
+    await fresh({saved: 'fr', block: /sbn-languages\.js|languages\/fr\.js/});
     await page.goto(home());
     assert.equal((await navText())[0], 'Gallery');
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
     assert.ok(!(await page.locator('.site-language').isVisible()));
-    assert.deepEqual(errors.filter(message => !/ddn-languages|Failed to load/i.test(message)), []);
+    assert.deepEqual(errors.filter(message => !/sbn-languages|Failed to load/i.test(message)), []);
 });
 
 test('with Italian shown, the selector lists the language shown alone and the others with their Italian names', async () => {

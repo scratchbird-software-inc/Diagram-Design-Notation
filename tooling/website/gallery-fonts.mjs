@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {root,environment,outputPath} from '../workspace/context.mjs';
 
 export function galleryFontEnvironment() {
- const env=environment(),assets=join(root,'project/ddn/assets/fonts');
+ const env=environment(),assets=join(root,'project/sbn/assets/fonts');
  const manifest=JSON.parse(readFileSync(join(assets,'manifest.json'),'utf8'));
  const hashes={};
  for(const family of manifest.families)for(const face of family.files){
@@ -14,11 +14,11 @@ export function galleryFontEnvironment() {
   if(hash!==face.sha256)throw Error('Gallery font integrity mismatch: '+face.path);
   hashes[face.path]=hash;
  }
- const fallback=join(root,'project/tests/ddn/fixtures/fonts');
+ const fallback=join(root,'project/tests/sbn/fixtures/fonts');
  const fallbackHash=createHash('sha256').update(readFileSync(join(fallback,'DejaVuSans.ttf'))).digest('hex');
  if(fallbackHash!=='ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280')throw Error('Gallery fallback font integrity mismatch');
- const config=outputPath(join(env.DDN_BUILD_WORKAREA,'config/gallery-fonts.conf'));
- const cache=outputPath(join(env.DDN_BUILD_WORKAREA,'cache/gallery-fontconfig'));
+ const config=outputPath(join(env.SBN_BUILD_WORKAREA,'config/gallery-fonts.conf'));
+ const cache=outputPath(join(env.SBN_BUILD_WORKAREA,'cache/gallery-fontconfig'));
  mkdirSync(dirname(config),{recursive:true});mkdirSync(cache,{recursive:true});
  const xml=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const aliases={
@@ -40,7 +40,7 @@ export function galleryFontEnvironment() {
   if(found!==file)throw Error('Uncontrolled gallery font resolution: '+family+' -> '+found);
   resolved[family]=relative(root,file);
  }
- const report=outputPath(join(env.DDN_BUILD_WORKAREA,'reports/ddn-website/gallery-fonts.json'));
+ const report=outputPath(join(env.SBN_BUILD_WORKAREA,'reports/sbn-website/gallery-fonts.json'));
  mkdirSync(dirname(report),{recursive:true});
  writeFileSync(report,JSON.stringify({fontManifest:relative(root,join(assets,'manifest.json')),hashes,fallback:{file:relative(root,join(fallback,'DejaVuSans.ttf')),sha256:fallbackHash},resolved},null,2)+'\n');
  return result;

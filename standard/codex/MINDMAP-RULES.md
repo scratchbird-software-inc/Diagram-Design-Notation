@@ -1,7 +1,7 @@
 # Mind-map interaction and presentation correction
 
 Owner direction, 24 October 2026. This correction governs `mindmap.basic@1` in
-the unreleased `ddn-next-1` candidate and supersedes conflicting retained
+the unreleased `sbnd_v1.00` candidate and supersedes conflicting retained
 pure-profile restrictions. It changes no source grammar, general default value,
 public utility ABI or commercial/open-source boundary.
 
@@ -21,7 +21,7 @@ external incoming link still counts against the single-incoming limit.
 
 A relation with exactly one selected-topic endpoint is an external link.
 It can display a non-topic context element or point to an element selected in
-another view. Known DDN role, endpoint and member rules still apply; unknown
+another view. Known SBN role, endpoint and member rules still apply; unknown
 roles and invalid endpoints do not become legal merely by crossing a view.
 A non-topic context item must be directly linked to a topic. A relation with
 neither endpoint in the topic set is not a mind-map relation. An endpoint shown
@@ -29,7 +29,7 @@ only to display an external link does not automatically become a topic.
 
 `profile-contracts.json` retains the compact internal palette and contracts.
 Its `external_context_profile` and `external_relation_profile` references import
-the existing `ddn@1` contracts for external links only. Runtime profile
+the existing `sbn@1` contracts for external links only. Runtime profile
 descriptors expose the combined choices; verification applies the internal or
 external rules according to the endpoints. These references are catalogue
 metadata, not new source-language settings or executable modules.

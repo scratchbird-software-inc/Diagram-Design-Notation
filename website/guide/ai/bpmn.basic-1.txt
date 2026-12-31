@@ -1,8 +1,8 @@
-DDN RECIPE bpmn.basic@1: Business process
+SBN RECIPE bpmn.basic@1: Business process
 USE FOR: Who does each step of a process, and how do the parties talk to each other?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 element Need a quote as flow.start
     with
@@ -51,4 +51,4 @@ NOTES:
 - Steps in one pool: `as uml.flow`. Between pools: `as bpmn.messageflow`, not in one pool.
 - Start and end events need `content.form definition`; gateways do not.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -1,8 +1,8 @@
-DDN RECIPE air.risk@1: AI risk assessment
+SBN RECIPE air.risk@1: AI risk assessment
 USE FOR: Which risks did we find in this AI system, who is affected, at which stage of its life, what did we check, and what will we do?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view LoanModel as air.risk@1
     with
@@ -31,4 +31,4 @@ NOTES:
 - `response` is exactly `mitigate`, `accept`, `transfer`, `avoid` or `monitor`; `status` is `open`, `in progress` or `done`.
 - Warnings: `accept` or `monitor` with no `evaluation`; `mitigate`, `transfer` or `avoid` with no `action`. No score or completeness claim.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

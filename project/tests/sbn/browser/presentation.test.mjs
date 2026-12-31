@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const output=process.env.DDN_BUILD_ROOT??resolve(root,'.work/builds/typescript');
-const {columnPercentages,layoutTable,wrapCell,inlineMarkdown,markdownBlocks,safeURL,projectSnapshot,recordTableData,records}=await import(pathToFileURL(join(output,'ddn/packages/presentation/src/index.js')));
+const output=process.env.SBN_BUILD_ROOT??resolve(root,'.work/builds/typescript');
+const {columnPercentages,layoutTable,wrapCell,inlineMarkdown,markdownBlocks,safeURL,projectSnapshot,recordTableData,records}=await import(pathToFileURL(join(output,'sbn/packages/presentation/src/index.js')));
 
 test('column overflow water-fills ties and crosses successive largest groups',()=>{
  assert.deepEqual(columnPercentages([{id:'a',percentage:70},{id:'b',percentage:70},{id:'c',percentage:10}]),[45,45,10]);
@@ -44,8 +44,8 @@ test('Markdown remains bounded text, with safe links and paragraphs',()=>{
  assert.equal(markdownBlocks('one\ntwo\n\n# Heading')[0].runs[0].text,'one two');
  assert.equal(markdownBlocks('# Heading')[0].heading,1);
 });
-function snapshot(profile='ddn@1'){
- return {contract:'ddn-next-1',rootFile:'main.ddn',revision:{model:'1',sources:{'main.ddn':'1'},data:{}},versions:{api:'1.0',language:'ddn-next-1',defaults:'ddn-next-1',packs:{}},semanticFingerprint:'test',coverage:{scope:{kind:'workarea'},complete:true,checked:[],unavailable:[]},normalized:{version:'ddn-next-1',entry:'main.ddn',files:[{location:'main.ddn',document:{definitions:[{id:'entity',role:'entity',name:'Customer'}],views:[{id:'view',name:'Sales',profile,selection:{include:[{id:'entity'}]}}],appearances:[{id:'one',target:{id:'entity'},parent:{id:'view'},position:{x:20,y:60}},{id:'two',target:{id:'entity'},parent:{id:'view'},position:{x:400,y:60}}]}}]}};
+function snapshot(profile='sbn@1'){
+ return {contract:'sbnd_v1.00',rootFile:'main.sbnd',revision:{model:'1',sources:{'main.sbnd':'1'},data:{}},versions:{api:'1.0',language:'sbnd_v1.00',defaults:'sbnd_v1.00',packs:{}},semanticFingerprint:'test',coverage:{scope:{kind:'workarea'},complete:true,checked:[],unavailable:[]},normalized:{version:'sbnd_v1.00',entry:'main.sbnd',files:[{location:'main.sbnd',document:{definitions:[{id:'entity',role:'entity',name:'Customer'}],views:[{id:'view',name:'Sales',profile,selection:{include:[{id:'entity'}]}}],appearances:[{id:'one',target:{id:'entity'},parent:{id:'view'},position:{x:20,y:60}},{id:'two',target:{id:'entity'},parent:{id:'view'},position:{x:400,y:60}}]}}]}};
 }
 const resolver=input=>(target,{appearance}={})=>{
  const records=input.normalized.files[0].document;const record=[...records.definitions,...records.views,...records.appearances].find(r=>r.id===(appearance?.id??target.id))??{};
@@ -57,7 +57,7 @@ test('repeated appearances have distinct identities while sharing their definiti
  assert.equal(occurrences[0].item.bounds.x,20);assert.equal(occurrences[1].item.bounds.x,400);
 });
 test('profiles excluded by the installed capability set stay explicit unsupported frames',()=>{
- const source=snapshot('chen.basic@1');const projection=projectSnapshot(source,{resolve:resolver(source),supports:profile=>profile==='ddn@1'});
+ const source=snapshot('chen.basic@1');const projection=projectSnapshot(source,{resolve:resolver(source),supports:profile=>profile==='sbn@1'});
  assert.equal(projection.coverage.complete,false);assert.ok(projection.coverage.unavailable.includes('profile:chen.basic@1'));assert.equal(projection.items.length,1);assert.equal(projection.items[0].evidence,'invalid');
 });
 test('canonical endpoint definitions connect native elements',()=>{
@@ -73,7 +73,7 @@ test('connection routes select the named occurrence rather than another copy of 
  // last-definition lookup would choose the wrong physical copy.
  document.appearances.reverse();
  document.definitions.push({id:'order',role:'entity',name:'Order'},{id:'edge',category:'relation',role:'assoc',endpoints:[{definition:{id:'entity'}},{definition:{id:'order'}}]});
- document.appearances.push({id:'order-instance',target:{id:'order'},parent:{id:'view'},position:{x:760,y:60}},{id:'edge-instance',target:{id:'edge'},parent:{id:'view'},route:{from:{file:'main.ddn',id:'two'},to:{file:'main.ddn',id:'order-instance'}}});
+ document.appearances.push({id:'order-instance',target:{id:'order'},parent:{id:'view'},position:{x:760,y:60}},{id:'edge-instance',target:{id:'edge'},parent:{id:'view'},route:{from:{file:'main.sbnd',id:'two'},to:{file:'main.sbnd',id:'order-instance'}}});
  const projection=projectSnapshot(source,{resolve:resolver(source)});
  const from=projection.items.find(item=>item.occurrence==='two');
  const edge=projection.items.find(item=>item.occurrence==='edge-instance');

@@ -5,8 +5,8 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const {symbolTerminals, symbolTerminal, standaloneChoice} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/symbol-presentation.js')));
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const {symbolTerminals, symbolTerminal, standaloneChoice} = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/symbol-presentation.js')));
 
 test('the generated terminal table is current with the data file', () => {
     const result = spawnSync(process.execPath, [path.join(root, 'tooling/website/build-icon-terminals.mjs'), '--check'], {encoding: 'utf8'});
@@ -50,9 +50,9 @@ test('a terminal named by the connector is used, and an unknown name falls back 
 });
 
 test('route.source_terminal and route.target_terminal are registered: a source that uses them verifies', async () => {
-    const {createRuntime, createCompleteRuntimeOptions} = await import(pathToFileURL(path.join(build, 'ddn/packages/runtime/src/index.js')));
-    const {sourceSet} = await import(pathToFileURL(path.join(root, 'project/tests/ddn/profiles/fixtures.mjs')));
-    const text = `version ddn-next-1
+    const {createRuntime, createCompleteRuntimeOptions} = await import(pathToFileURL(path.join(build, 'sbn/packages/runtime/src/index.js')));
+    const {sourceSet} = await import(pathToFileURL(path.join(root, 'project/tests/sbn/profiles/fixtures.mjs')));
+    const text = `version sbnd_v1.00
 
 element A as object
 element B as object
@@ -60,7 +60,7 @@ connect A to B as assoc
     with
         id "wire"
 
-view "V" as "ddn@1"
+view "V" as "sbn@1"
     use A
     use B
     use "wire"

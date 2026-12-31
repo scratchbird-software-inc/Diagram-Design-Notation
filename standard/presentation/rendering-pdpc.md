@@ -143,7 +143,7 @@ All come from the conformance cases `pdpc-*`, tested by `rendering-pdpc.test.mjs
 ## Open points for the owner
 
 1. **Words in other languages.** `Failures listed:`, `step(s)`, `possible failure(s)` and `countermeasure(s)` are fixed English words in the drawing. A reader's language is not yet applied to
-   them; DDN has no general way to translate words drawn inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Eight Disciplines panel
+   them; SBN has no general way to translate words drawn inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Eight Disciplines panel
    names, the Five whys words, the A3 section names, the force-field words and the interrelationship words).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
 3. **No routing around boxes.** The rails run inside the indent, so they do not cross boxes in a well-formed chart; a link the rules do not allow may cross boxes.

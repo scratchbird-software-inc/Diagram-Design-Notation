@@ -1,4 +1,4 @@
-import type { Json, Ref } from '@ddn/types';
+import type { Json, Ref } from '@sbn/types';
 import { decodeSources, encodeDefinition, quoteText } from '../../language/src/index.js';
 import { listRecords } from '../../model/src/index.js';
 
@@ -19,18 +19,18 @@ export function clipRecord(record: Readonly<Record<string, unknown>>): RecordVal
     return copy;
 }
 
-/** DDN text for the system clipboard; it pastes into the source panel, a text file, or another designer. */
+/** SBN text for the system clipboard; it pastes into the source panel, a text file, or another designer. */
 export function clipboardText(items: readonly ClipItem[]): string {
     return items.map(item => encodeDefinition({ ...item.record, ...(item.position ? { position: { x: item.position.x, y: item.position.y } } : {}) }).replace(/\n?$/, '\n')).join('');
 }
 
-/** Reads DDN element declarations copied as text (from another tab or a file). */
+/** Reads SBN element declarations copied as text (from another tab or a file). */
 export function parseClipboardText(text: string): ClipItem[] {
     const body = text.replace(/\r\n/g, '\n').replace(/^\n+|\n+$/g, '');
     if (!/^\s*element\b/.test(body)) return [];
     const minimum = Math.min(...body.split('\n').filter(line => line.trim()).map(line => line.length - line.trimStart().length));
-    const wrapped = 'view clipboard as "ddn@1"\n' + body.split('\n').map(line => '    ' + line.slice(minimum)).join('\n') + '\n';
-    const decoded = decodeSources({ entry: 'clipboard.ddn', files: [{ id: 'clipboard.ddn', text: wrapped, revision: '0', encoding: 'utf-8', writable: true }] });
+    const wrapped = 'view clipboard as "sbn@1"\n' + body.split('\n').map(line => '    ' + line.slice(minimum)).join('\n') + '\n';
+    const decoded = decodeSources({ entry: 'clipboard.sbnd', files: [{ id: 'clipboard.sbnd', text: wrapped, revision: '0', encoding: 'utf-8', writable: true }] });
     if (decoded.diagnostics.some(d => d.severity === 'error')) return [];
     const all = listRecords(decoded.normalized);
     return all.filter(entry => entry.kind === 'definition' && entry.record.category !== 'relation' && !Array.isArray(entry.record.endpoints)).map(entry => {

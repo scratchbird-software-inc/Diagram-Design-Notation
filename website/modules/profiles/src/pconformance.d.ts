@@ -29,7 +29,7 @@ export interface PconfLinkInput {
     readonly activity?: unknown;
     readonly note?: unknown;
 }
-export type PconfCode = 'DDN-PCONFORMANCE-TITLE' | 'DDN-PCONFORMANCE-KIND' | 'DDN-PCONFORMANCE-EVENT' | 'DDN-PCONFORMANCE-STATE' | 'DDN-PCONFORMANCE-MODEL' | 'DDN-PCONFORMANCE-STEP' | 'DDN-PCONFORMANCE-OUTSIDE' | 'DDN-PCONFORMANCE-EMPTY';
+export type PconfCode = 'SBN-PCONFORMANCE-TITLE' | 'SBN-PCONFORMANCE-KIND' | 'SBN-PCONFORMANCE-EVENT' | 'SBN-PCONFORMANCE-STATE' | 'SBN-PCONFORMANCE-MODEL' | 'SBN-PCONFORMANCE-STEP' | 'SBN-PCONFORMANCE-OUTSIDE' | 'SBN-PCONFORMANCE-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface PconfIssue {
     readonly code: PconfCode;

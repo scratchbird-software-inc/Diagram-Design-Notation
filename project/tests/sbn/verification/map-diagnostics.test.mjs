@@ -6,11 +6,11 @@ import {pathToFileURL} from 'node:url';
 import {geoSource, feature, collection, polygon, box} from './geo-fixtures.mjs';
 
 // The verifier (profile rules) and the drawing must agree on what is wrong with a map: this runs both on the same source.
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {projectSnapshot} = await load('presentation');
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true}]});
 async function verify(text, level = 'semantic') {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try { return await runtime.verifier.verifySources(source(text), {scope: {kind: 'workarea'}, purpose: 'design', level}); } finally { runtime.destroy(); }
@@ -42,7 +42,7 @@ test('valid maps verify without a problem and draw without a diagnostic; so do t
         assert.deepEqual(drawn.diagnostics, [], JSON.stringify(spec.options));
     }
     for (const name of ['136-map-islands', '137-map-choropleth-inline', '138-map-symbols-sized', '139-map-floor-plan']) {
-        const text = readFileSync(`website/examples/basics/${name}.ddn`, 'utf8'), r = await verify(text), d = await draw(text);
+        const text = readFileSync(`website/examples/basics/${name}.sbnd`, 'utf8'), r = await verify(text), d = await draw(text);
         assert.equal(r.outcome, 'valid', name + JSON.stringify(r.diagnostics));
         assert.deepEqual(codes(r.diagnostics, 'warning'), [], name);
         assert.deepEqual(d.diagnostics, [], name);
@@ -62,20 +62,20 @@ test('the fields are read the same way: region and value, longitude and latitude
 
 test('a choropleth key that is repeated or a value that is not a number is an error in both', async () => {
     const dup = await both({profile: 'geo.choropleth@1', geography: LAND, rows: [{region: 'A', value: 1}, {region: 'A', value: 2}]});
-    assert.ok(codes(dup.report.diagnostics, 'error').includes('DDN-GEO-REGION'));
+    assert.ok(codes(dup.report.diagnostics, 'error').includes('SBN-GEO-REGION'));
     assert.deepEqual(dup.drawn.diagnostics.map(d => d.message), ['Choropleth keys must be unique with finite values.']);
     const text = await both({profile: 'geo.choropleth@1', geography: LAND, rows: [{region: 'A', value: 'high'}]});
-    assert.ok(codes(text.report.diagnostics, 'error').includes('DDN-GEO-VALUE'));
+    assert.ok(codes(text.report.diagnostics, 'error').includes('SBN-GEO-VALUE'));
     assert.deepEqual(text.drawn.diagnostics.map(d => d.message), ['Choropleth keys must be unique with finite values.']);
 });
 
 test('a symbol out of range or of a negative size is an error in both; the other symbols are drawn', async () => {
     const range = await both({profile: 'geo.symbols@1', geography: LAND, rows: [{longitude: 200, latitude: 0}, {longitude: 10, latitude: 20}]});
-    assert.ok(codes(range.report.diagnostics, 'error').includes('DDN-GEO-COORDINATE'));
+    assert.ok(codes(range.report.diagnostics, 'error').includes('SBN-GEO-COORDINATE'));
     assert.deepEqual(range.drawn.diagnostics.map(d => d.severity), ['error']);
     assert.match(range.drawn.diagnostics[0].message, /^Geographic symbols require valid lon\/lat/);
     const size = await both({profile: 'geo.symbols@1', geography: LAND, options: {size: 'size'}, rows: [{longitude: 0, latitude: 0, size: -4}, {longitude: 10, latitude: 20, size: 4}]});
-    assert.ok(codes(size.report.diagnostics, 'error').includes('DDN-GEO-SIZE'));
+    assert.ok(codes(size.report.diagnostics, 'error').includes('SBN-GEO-SIZE'));
     assert.equal(size.drawn.diagnostics.length, 1);
     assert.equal(size.drawn.items.filter(i => /^r\d$/.test(i.target?.id ?? '')).length, 1, 'only the valid symbol is drawn');
 });
@@ -95,7 +95,7 @@ test('the drawing finds what the verifier cannot see: the content of the geograp
 test('unmatched features and records are warnings in the drawing only', async () => {
     const {report, drawn} = await both({profile: 'geo.choropleth@1', geography: LAND, rows: [{region: 'A', value: 1}, {region: 'Z', value: 2}]});
     assert.equal(report.outcome, 'valid', JSON.stringify(report.diagnostics));
-    assert.deepEqual(drawn.diagnostics.map(d => [d.code, d.severity, d.message]), [['DDN-GEO-UNMATCHED', 'warning', 'No record matches feature B.'], ['DDN-GEO-UNMATCHED', 'warning', 'Record Z has no geographic feature.']]);
+    assert.deepEqual(drawn.diagnostics.map(d => [d.code, d.severity, d.message]), [['SBN-GEO-UNMATCHED', 'warning', 'No record matches feature B.'], ['SBN-GEO-UNMATCHED', 'warning', 'Record Z has no geographic feature.']]);
 });
 
 test('a geography that is not named is incomplete in the verifier', async () => {

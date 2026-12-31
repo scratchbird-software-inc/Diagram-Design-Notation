@@ -1,6 +1,6 @@
 # Style rules for the Hindi (hi) and Punjabi (pa) translations
 
-Read this and the language's `_glossary.json` before translating. The English source files are in `en/`; the files to fill are in `hi/` and `pa/` (they start as copies of the English; `untranslated-seed.json` lists what is still English). Work through the chunks described in the translators' instructions and apply them with `node project/ddn/tooling/language-fill.mjs apply <locale> done-NN.json`, which refuses an entry that breaks a rule below.
+Read this and the language's `_glossary.json` before translating. The English source files are in `en/`; the files to fill are in `hi/` and `pa/` (they start as copies of the English; `untranslated-seed.json` lists what is still English). Work through the chunks described in the translators' instructions and apply them with `node project/sbn/tooling/language-fill.mjs apply <locale> done-NN.json`, which refuses an entry that breaks a rule below.
 
 ## Which languages
 
@@ -18,7 +18,7 @@ Read this and the language's `_glossary.json` before translating. The English so
 
 - Technical terms: use the **common English loanword written in the language's own script** as Indian software does (Hindi: डायग्राम, व्यूअर, वेरिफ़ायर, डिज़ाइनर; Punjabi: ਡਾਇਗ੍ਰਾਮ, ਵਿਊਅਰ, ਵੈਰੀਫਾਇਰ, ਡਿਜ਼ਾਈਨਰ). Ordinary words are plain Hindi or plain Punjabi. Use the terms of `_glossary.json` every time; the same English word gets the same translation everywhere.
 - Where Hindi and Punjabi have a well-known plain word that users know from phones and common software (save, open, delete, search, close, settings), use it rather than a loanword.
-- **Names stay in Latin script as written**: DDN, DDNN, DDNA, SVG, PNG, JSON, CSS, Mermaid, PlantUML, draw.io, GraphML, BPMN, Graphviz, Structurizr, ScratchBird Software Inc., ScratchWeaver, GPL-2.0-or-later, scratchbird.ca, Inter, Tabler, Iconoir, file names (`ddn-viewer.html`), keyboard keys written as in the English (Ctrl, Alt, Shift) and anything inside `<code>…</code>`, which is copied unchanged.
+- **Names stay in Latin script as written**: SBN, SBNN, SBNA, SVG, PNG, JSON, CSS, Mermaid, PlantUML, draw.io, GraphML, BPMN, Graphviz, Structurizr, ScratchBird Software Inc., ScratchWeaver, GPL-2.0-or-later, scratchbird.ca, Inter, Tabler, Iconoir, file names (`sbn-viewer.html`), keyboard keys written as in the English (Ctrl, Alt, Shift) and anything inside `<code>…</code>`, which is copied unchanged.
 - Words drawn inside diagrams are not translated and are not in these files.
 
 ## Numbers, dates and units
@@ -40,4 +40,4 @@ Only text with no words to translate (a lone product name, a file name, a number
 
 ## Review
 
-Both languages stay marked **draft** in the language menu until a native-speaking reviewer has signed off on the site; then the `draft` flag is removed from `manifest.json`, `untranslated-seed.json` must be empty and the stamps are written with `node project/ddn/tooling/language-source.mjs --stamp hi` (and `pa`). See `REVIEW-NOTES.md` for the glossary decisions that need a native check first.
+Both languages stay marked **draft** in the language menu until a native-speaking reviewer has signed off on the site; then the `draft` flag is removed from `manifest.json`, `untranslated-seed.json` must be empty and the stamps are written with `node project/sbn/tooling/language-source.mjs --stamp hi` (and `pa`). See `REVIEW-NOTES.md` for the glossary decisions that need a native check first.

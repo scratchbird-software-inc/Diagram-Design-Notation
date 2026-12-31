@@ -70,7 +70,7 @@ export function drawMatrix(scene) {
         if (row < 0 || column < 0) {
             const inside = (end) => rows.some(r => refKey(r.ref) === refKey(end.ref)) || columns.some(r => refKey(r.ref) === refKey(end.ref));
             if (inside(ends[0]) || inside(ends[1]))
-                scene.issue(`Relation ${titleOf(relation.record)} is ignored: its first endpoint must be a row and its second a column.`, 'DDN-MATRIX-RELATION', 'warning', relation.ref);
+                scene.issue(`Relation ${titleOf(relation.record)} is ignored: its first endpoint must be a row and its second a column.`, 'SBN-MATRIX-RELATION', 'warning', relation.ref);
             continue;
         }
         const key = `${row}:${column}`;
@@ -107,7 +107,7 @@ export function drawMatrix(scene) {
             const fail = () => { failed.add(`${ri}:${ci}`); };
             if (contributors.length > 1 && duplicateMode === 'error') {
                 fail();
-                scene.issue('Duplicate matrix assignments are not permitted.', 'DDN-MATRIX-DUPLICATE', 'error', contributors[1].ref);
+                scene.issue('Duplicate matrix assignments are not permitted.', 'SBN-MATRIX-DUPLICATE', 'error', contributors[1].ref);
             }
             let result = contributors.map(relation => {
                 const metadata = object(relation.record.metadata), raw = ['matrix.raci@1', 'matrix.crud@1'].includes(profile) ? pathValue(metadata, 'x_assignment.code') : rawValue(relation);
@@ -164,7 +164,7 @@ export function drawMatrix(scene) {
             return result.join(' / ') || (heatmap ? '— no record' : '—');
         });
         if (profile === 'matrix.raci@1' && (accountable !== 1 || responsible < 1))
-            scene.issue(`RACI row ${titleOf(row.record)} needs exactly one A and at least one R.`, 'DDN-RACI-COMPLETE', 'warning', row.ref);
+            scene.issue(`RACI row ${titleOf(row.record)} needs exactly one A and at least one R.`, 'SBN-RACI-COMPLETE', 'warning', row.ref);
         return cells;
     });
     const s = fontScale(scene), cellSize = profile === 'matrix.relations@1' || heatmap ? 13 : 17;
@@ -1166,7 +1166,7 @@ export function drawDecision(scene) {
     const rules = data.map((datum, index) => {
         const rule = datum.source.owner === 'data' || datum.row !== undefined ? datum.values : object(pathValue(datum.source.record, 'metadata.x_rule')), conditions = object(rule.inputs), conclusions = object(rule.outputs);
         if (outputs.some(k => !Object.hasOwn(conclusions, k)))
-            scene.issue('Each decision rule must supply every output.', 'DDN-DECISION-OUTPUT', 'error', datum.source.ref);
+            scene.issue('Each decision rule must supply every output.', 'SBN-DECISION-OUTPUT', 'error', datum.source.ref);
         const title = datum.source.owner === 'data' || datum.row !== undefined ? str(rule.title, str(rule.label, str(rule.name, `Rule ${index + 1}`))) : titleOf(datum.source.record);
         return { datum, cells: [title, ...inputs.map(k => predicateText(conditions[k])), ...outputs.map(k => Object.hasOwn(conclusions, k) ? scalar(conclusions[k]) : 'missing')], evidence: ['', ...inputs.map(k => JSON.stringify(conditions[k]) ?? 'any'), ...outputs.map(k => JSON.stringify(conclusions[k]) ?? 'missing')] };
     });

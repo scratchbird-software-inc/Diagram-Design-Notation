@@ -1,5 +1,5 @@
-// GraphML → DDN. GraphML is the XML exchange format for graphs (yEd, Gephi, NetworkX, igraph, Cytoscape, Neo4j tools and others
-// write it). A graph becomes a generic DDN diagram (ddn@1): every node is a box, a directed edge a dependency arrow and an
+// GraphML → SBN. GraphML is the XML exchange format for graphs (yEd, Gephi, NetworkX, igraph, Cytoscape, Neo4j tools and others
+// write it). A graph becomes a generic SBN diagram (sbn@1): every node is a box, a directed edge a dependency arrow and an
 // undirected edge a plain association line; nested graphs (yEd groups) are groups; a node's data keys are its data table.
 // Where the file records shape geometry (yEd's yFiles extension), the positions are kept as pinned.
 import { Names, Notes, Writer, q, type ConversionResult } from '../common.js';
@@ -10,7 +10,7 @@ export interface GraphMlOptions {
     readonly graph?: number | string;
 }
 
-const PROFILE = 'ddn@1';
+const PROFILE = 'sbn@1';
 const MAX_ROWS = 40, MAX_TEXT = 2000;
 const LABEL_KEYS = new Set(['label', 'name', 'title', 'text']);
 const NODE_GRAPHICS = new Set(['ShapeNode', 'GenericNode', 'ImageNode', 'SVGNode', 'TableNode', 'GroupNode']);
@@ -35,10 +35,10 @@ const clean = (value: string | undefined): string => clip((value ?? '').replace(
 
 const kindOf = (type: string, value: string): string => /^(int|long|float|double)$/.test(type) && value !== '' && Number.isFinite(Number(value)) ? 'number' : type === 'boolean' && /^(true|false)$/i.test(value) ? 'boolean' : 'string';
 
-/** Convert one graph of a GraphML file to DDN. Never throws. */
+/** Convert one graph of a GraphML file to SBN. Never throws. */
 export function fromGraphMl(source: string, options: GraphMlOptions = {}): ConversionResult {
     const notes = new Notes();
-    const empty = (message: string): ConversionResult => ({ ddn: '', diagram: 'graphml', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
+    const empty = (message: string): ConversionResult => ({ sbn: '', diagram: 'graphml', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
     try {
         const text = String(source ?? '');
         if (!text.trim()) return empty('No GraphML found');
@@ -67,11 +67,11 @@ function convert(root: XNode, options: GraphMlOptions, notes: Notes): Conversion
     }
 
     const graphs = kids(root, 'graph');
-    if (!graphs.length) return { ddn: '', diagram: 'graphml', report: [...notes.list, { line: root.line, kind: 'unsupported', message: 'The file has no <graph>' }] };
+    if (!graphs.length) return { sbn: '', diagram: 'graphml', report: [...notes.list, { line: root.line, kind: 'unsupported', message: 'The file has no <graph>' }] };
     const wanted = options.graph ?? 1;
     const index = typeof wanted === 'number' ? wanted - 1 : /^\d+$/.test(wanted) ? Number(wanted) - 1 : graphs.findIndex(g => attr(g, 'id') === wanted);
     const top = graphs[index];
-    if (!top) return { ddn: '', diagram: 'graphml', report: [...notes.list, { line: root.line, kind: 'unsupported', message: `The file has ${graphs.length} graph${graphs.length === 1 ? '' : 's'}; there is no graph ${String(wanted)}` }] };
+    if (!top) return { sbn: '', diagram: 'graphml', report: [...notes.list, { line: root.line, kind: 'unsupported', message: `The file has ${graphs.length} graph${graphs.length === 1 ? '' : 's'}; there is no graph ${String(wanted)}` }] };
     graphs.forEach((g, i) => { if (g !== top) notes.unsupported(g.line, `Graph ${i + 1}${attr(g, 'id') ? ` ("${attr(g, 'id')}")` : ''} is not converted: one graph is converted at a time (this one is graph ${index + 1})`); });
 
     // ---- reading
@@ -171,7 +171,7 @@ function convert(root: XNode, options: GraphMlOptions, notes: Notes): Conversion
                 if (label) edge.label = label;
                 if (rest.length) edge.description = rest.join('; ');
                 if (attr(el, 'sourceport') || attr(el, 'targetport')) report('dropped', 'port', el.line, 'Ports are not carried; an edge that names a port is drawn between the nodes');
-                if (graphics && kid(graphics, 'Path')) report('approximated', 'bends', el.line, 'Edge routes (bends and anchors) are not carried; DDN routes connections itself');
+                if (graphics && kid(graphics, 'Path')) report('approximated', 'bends', el.line, 'Edge routes (bends and anchors) are not carried; SBN routes connections itself');
                 edges.push(edge);
             } else if (el.local === 'hyperedge') notes.unsupported(el.line, 'Hyperedges (an edge between more than two nodes) are not supported; it is left out');
             else if (!['data', 'desc', 'locator'].includes(el.local)) notes.unsupported(el.line, `<${el.name}> is not understood; it is ignored`);
@@ -186,11 +186,11 @@ function convert(root: XNode, options: GraphMlOptions, notes: Notes): Conversion
     for (const e of edges) {
         const a = nodes.get(e.from), b = nodes.get(e.to);
         if (!a || !b) { notes.unsupported(e.line, `Edge ${e.from} to ${e.to}: ${!a ? e.from : e.to} is not a node of the graph; it is left out`); continue; }
-        if (a.group || b.group) { notes.unsupported(e.line, `Edge ${e.from} to ${e.to} ends at a group, which DDN cannot connect to; it is left out`); continue; }
-        if (a === b) { notes.unsupported(e.line, `Edge ${e.from} to itself cannot be drawn in DDN; it is left out`); continue; }
+        if (a.group || b.group) { notes.unsupported(e.line, `Edge ${e.from} to ${e.to} ends at a group, which SBN cannot connect to; it is left out`); continue; }
+        if (a === b) { notes.unsupported(e.line, `Edge ${e.from} to itself cannot be drawn in SBN; it is left out`); continue; }
         good.push(e);
     }
-    if (!shown.size) return { ddn: '', diagram: 'graphml', report: [...notes.list, { line: top.line, kind: 'unsupported', message: 'The graph has no nodes that can be drawn' }] };
+    if (!shown.size) return { sbn: '', diagram: 'graphml', report: [...notes.list, { line: top.line, kind: 'unsupported', message: 'The graph has no nodes that can be drawn' }] };
 
     // ---- writing
     const names = new Names(), out = new Writer();
@@ -223,7 +223,7 @@ function convert(root: XNode, options: GraphMlOptions, notes: Notes): Conversion
         const body: Record<string, unknown> = {};
         if (inRegion.has(n.id)) body.id = name;
         if (useBounds && n.bounds) {
-            // DDN's box needs room for its label and badges: a pinned box that is smaller is enlarged around the same centre.
+            // SBN's box needs room for its label and badges: a pinned box that is smaller is enlarged around the same centre.
             const b = n.bounds, width = Math.max(b.width, 150, Math.ceil(display(n).length * 9) + 60), height = Math.max(b.height, 60);
             if (width > b.width || height > b.height) enlarged = enlarged || n.line;
             Object.assign(body, { position: { x: Math.round((b.x - (width - b.width) / 2) * 100) / 100, y: Math.round((b.y - (height - b.height) / 2) * 100) / 100 }, size: { width, height }, pinned: true });
@@ -251,13 +251,13 @@ function convert(root: XNode, options: GraphMlOptions, notes: Notes): Conversion
         else if (arrowFrom) { notes.approximated(e.line, `${e.from} -> ${e.to} has its arrowhead at the source end; it is drawn from ${e.to} to ${e.from}`); write(b, a, 'depends'); }
         else write(a, b, 'assoc');
     }
-    if (enlarged) notes.approximated(enlarged, 'Boxes smaller than DDN\'s box needs for a label are enlarged around the same centre');
+    if (enlarged) notes.approximated(enlarged, 'Boxes smaller than SBN\'s box needs for a label are enlarged around the same centre');
     if (rowsCut) notes.approximated(rowsCut, `Only the first ${MAX_ROWS} data values of a node are written to its table`);
     if (shapeLine) report('approximated', 'shape', shapeLine, 'Node shapes (ellipse, diamond, …) are drawn as plain boxes; in a generic diagram a shape is only drawing');
     if (useBounds) {
         const missing = [...shown.values()].filter(n => !n.bounds);
-        if (missing.length) notes.approximated(missing[0]!.line, `${missing.length} node${missing.length === 1 ? ' has' : 's have'} no position in the file; DDN places ${missing.length === 1 ? 'it' : 'them'} itself while the others keep their pinned positions`);
+        if (missing.length) notes.approximated(missing[0]!.line, `${missing.length} node${missing.length === 1 ? ' has' : 's have'} no position in the file; SBN places ${missing.length === 1 ? 'it' : 'them'} itself while the others keep their pinned positions`);
     }
-    if ([...keys.values()].some(k => k.yfiles) || nodes.size && [...nodes.values()].some(n => n.bounds)) report('dropped', 'style', top.line, 'Colours, fonts, line styles and other drawing styles are not carried (DDN styles by diagram type and your own settings)');
-    return { ddn: out.toString(), diagram: 'graphml', profile: PROFILE, report: notes.list };
+    if ([...keys.values()].some(k => k.yfiles) || nodes.size && [...nodes.values()].some(n => n.bounds)) report('dropped', 'style', top.line, 'Colours, fonts, line styles and other drawing styles are not carried (SBN styles by diagram type and your own settings)');
+    return { sbn: out.toString(), diagram: 'graphml', profile: PROFILE, report: notes.list };
 }

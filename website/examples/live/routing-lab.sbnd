@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -20,9 +20,9 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.live.routing-lab::model.intake" as "application"
+element "sbn.live.routing-lab::model.intake" as "application"
     with
-        id "ddn.live.routing-lab::model.intake"
+        id "sbn.live.routing-lab::model.intake"
         title "Order entry"
         metadata
             x_record
@@ -37,9 +37,9 @@ element "ddn.live.routing-lab::model.intake" as "application"
                 format "plain"
 
 
-element "ddn.live.routing-lab::model.validation" as "activity"
+element "sbn.live.routing-lab::model.validation" as "activity"
     with
-        id "ddn.live.routing-lab::model.validation"
+        id "sbn.live.routing-lab::model.validation"
         title "Validate and reserve"
         metadata
             x_record
@@ -54,42 +54,42 @@ element "ddn.live.routing-lab::model.validation" as "activity"
                 format "plain"
 
 
-element "ddn.live.routing-lab::model.orders.order_id" as "field"
+element "sbn.live.routing-lab::model.orders.order_id" as "field"
     with
-        id "ddn.live.routing-lab::model.orders.order_id"
+        id "sbn.live.routing-lab::model.orders.order_id"
         title "order_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.live.routing-lab::model.orders"
+                id "sbn.live.routing-lab::model.orders"
             ordinal 0
             key "primary"
 
 
-element "ddn.live.routing-lab::model.orders.customer_id" as "field"
+element "sbn.live.routing-lab::model.orders.customer_id" as "field"
     with
-        id "ddn.live.routing-lab::model.orders.customer_id"
+        id "sbn.live.routing-lab::model.orders.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.live.routing-lab::model.orders"
+                id "sbn.live.routing-lab::model.orders"
             ordinal 1
 
 
-element "ddn.live.routing-lab::model.orders.accepted_at" as "field"
+element "sbn.live.routing-lab::model.orders.accepted_at" as "field"
     with
-        id "ddn.live.routing-lab::model.orders.accepted_at"
+        id "sbn.live.routing-lab::model.orders.accepted_at"
         title "accepted_at"
         content
             parent
-                id "ddn.live.routing-lab::model.orders"
+                id "sbn.live.routing-lab::model.orders"
             ordinal 2
 
 
-element "ddn.live.routing-lab::model.orders" as "table"
+element "sbn.live.routing-lab::model.orders" as "table"
     with
-        id "ddn.live.routing-lab::model.orders"
+        id "sbn.live.routing-lab::model.orders"
         title "Accepted orders"
         facets
             workload
@@ -99,11 +99,11 @@ element "ddn.live.routing-lab::model.orders" as "table"
                 item "oltp"
         members
             item
-                id "ddn.live.routing-lab::model.orders.order_id"
+                id "sbn.live.routing-lab::model.orders.order_id"
             item
-                id "ddn.live.routing-lab::model.orders.customer_id"
+                id "sbn.live.routing-lab::model.orders.customer_id"
             item
-                id "ddn.live.routing-lab::model.orders.accepted_at"
+                id "sbn.live.routing-lab::model.orders.accepted_at"
         data
             columns
                 item
@@ -148,9 +148,9 @@ element "ddn.live.routing-lab::model.orders" as "table"
                     item null
 
 
-element "ddn.live.routing-lab::model.publish" as "topic"
+element "sbn.live.routing-lab::model.publish" as "topic"
     with
-        id "ddn.live.routing-lab::model.publish"
+        id "sbn.live.routing-lab::model.publish"
         title "Publish order event"
         metadata
             x_record
@@ -165,65 +165,65 @@ element "ddn.live.routing-lab::model.publish" as "topic"
                 format "plain"
 
 
-relation "ddn.live.routing-lab::model.submit" as "flow"
+relation "sbn.live.routing-lab::model.submit" as "flow"
     with
-        id "ddn.live.routing-lab::model.submit"
+        id "sbn.live.routing-lab::model.submit"
         title "Submit proposed order"
         endpoints
             item
                 definition
-                    id "ddn.live.routing-lab::model.intake"
+                    id "sbn.live.routing-lab::model.intake"
             item
                 definition
-                    id "ddn.live.routing-lab::model.validation"
+                    id "sbn.live.routing-lab::model.validation"
 
 
-relation "ddn.live.routing-lab::model.accept" as "flow"
+relation "sbn.live.routing-lab::model.accept" as "flow"
     with
-        id "ddn.live.routing-lab::model.accept"
+        id "sbn.live.routing-lab::model.accept"
         title "Persist an accepted order"
         endpoints
             item
                 definition
-                    id "ddn.live.routing-lab::model.validation"
+                    id "sbn.live.routing-lab::model.validation"
             item
                 definition
-                    id "ddn.live.routing-lab::model.orders"
+                    id "sbn.live.routing-lab::model.orders"
 
 
-relation "ddn.live.routing-lab::model.event" as "flow"
+relation "sbn.live.routing-lab::model.event" as "flow"
     with
-        id "ddn.live.routing-lab::model.event"
+        id "sbn.live.routing-lab::model.event"
         title "Publish order-accepted event"
         endpoints
             item
                 definition
-                    id "ddn.live.routing-lab::model.orders"
+                    id "sbn.live.routing-lab::model.orders"
             item
                 definition
-                    id "ddn.live.routing-lab::model.publish"
+                    id "sbn.live.routing-lab::model.publish"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "Order acceptance / illustration"
         selection
             include
                 item
-                    id "ddn.live.routing-lab::model.intake"
+                    id "sbn.live.routing-lab::model.intake"
                 item
-                    id "ddn.live.routing-lab::model.validation"
+                    id "sbn.live.routing-lab::model.validation"
                 item
-                    id "ddn.live.routing-lab::model.orders"
+                    id "sbn.live.routing-lab::model.orders"
                 item
-                    id "ddn.live.routing-lab::model.publish"
+                    id "sbn.live.routing-lab::model.publish"
                 item
-                    id "ddn.live.routing-lab::model.submit"
+                    id "sbn.live.routing-lab::model.submit"
                 item
-                    id "ddn.live.routing-lab::model.accept"
+                    id "sbn.live.routing-lab::model.accept"
                 item
-                    id "ddn.live.routing-lab::model.event"
+                    id "sbn.live.routing-lab::model.event"
         layout
             algorithm "manual"
         display
@@ -240,9 +240,9 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.live.routing-lab::model.intake" named "appearance:diagram:ddn.live.routing-lab::model.intake"
+    use "sbn.live.routing-lab::model.intake" named "appearance:diagram:sbn.live.routing-lab::model.intake"
         with
-            id "appearance:diagram:ddn.live.routing-lab::model.intake"
+            id "appearance:diagram:sbn.live.routing-lab::model.intake"
             position
                 x 0
                 y 0
@@ -255,9 +255,9 @@ view "diagram" as "ddn@1"
             text
                 fit "wrap"
 
-    use "ddn.live.routing-lab::model.validation" named "appearance:diagram:ddn.live.routing-lab::model.validation"
+    use "sbn.live.routing-lab::model.validation" named "appearance:diagram:sbn.live.routing-lab::model.validation"
         with
-            id "appearance:diagram:ddn.live.routing-lab::model.validation"
+            id "appearance:diagram:sbn.live.routing-lab::model.validation"
             position
                 x 420
                 y 240
@@ -270,9 +270,9 @@ view "diagram" as "ddn@1"
             text
                 fit "wrap"
 
-    use "ddn.live.routing-lab::model.orders" named "appearance:diagram:ddn.live.routing-lab::model.orders"
+    use "sbn.live.routing-lab::model.orders" named "appearance:diagram:sbn.live.routing-lab::model.orders"
         with
-            id "appearance:diagram:ddn.live.routing-lab::model.orders"
+            id "appearance:diagram:sbn.live.routing-lab::model.orders"
             position
                 x 850
                 y 0
@@ -293,9 +293,9 @@ view "diagram" as "ddn@1"
             text
                 fit "wrap"
 
-    use "ddn.live.routing-lab::model.publish" named "appearance:diagram:ddn.live.routing-lab::model.publish"
+    use "sbn.live.routing-lab::model.publish" named "appearance:diagram:sbn.live.routing-lab::model.publish"
         with
-            id "appearance:diagram:ddn.live.routing-lab::model.publish"
+            id "appearance:diagram:sbn.live.routing-lab::model.publish"
             position
                 x 1290
                 y 240
@@ -308,14 +308,14 @@ view "diagram" as "ddn@1"
             text
                 fit "wrap"
 
-    use "ddn.live.routing-lab::model.submit" named "appearance:diagram:ddn.live.routing-lab::model.submit"
+    use "sbn.live.routing-lab::model.submit" named "appearance:diagram:sbn.live.routing-lab::model.submit"
         with
-            id "appearance:diagram:ddn.live.routing-lab::model.submit"
+            id "appearance:diagram:sbn.live.routing-lab::model.submit"
 
-    use "ddn.live.routing-lab::model.accept" named "appearance:diagram:ddn.live.routing-lab::model.accept"
+    use "sbn.live.routing-lab::model.accept" named "appearance:diagram:sbn.live.routing-lab::model.accept"
         with
-            id "appearance:diagram:ddn.live.routing-lab::model.accept"
+            id "appearance:diagram:sbn.live.routing-lab::model.accept"
 
-    use "ddn.live.routing-lab::model.event" named "appearance:diagram:ddn.live.routing-lab::model.event"
+    use "sbn.live.routing-lab::model.event" named "appearance:diagram:sbn.live.routing-lab::model.event"
         with
-            id "appearance:diagram:ddn.live.routing-lab::model.event"
+            id "appearance:diagram:sbn.live.routing-lab::model.event"

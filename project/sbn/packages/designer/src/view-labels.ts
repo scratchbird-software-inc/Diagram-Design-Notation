@@ -6,7 +6,7 @@ import {knownProfile} from '../../profiles/src/core.js';
 export const profileLabel=(id:string):string=>knownProfile(id)?.label??id;
 export function profileDisplayName(id:string):string{return `${profileLabel(id)} (${id})`;}
 export function diagramHeader(name: string, profile: string, title?: string): string {
-    const header = profile === 'ddn@1' ? 'erd ' + quoteText(name)
+    const header = profile === 'sbn@1' ? 'erd ' + quoteText(name)
         : profile === 'mindmap.basic@1' ? 'mindmap ' + quoteText(name)
         : 'view ' + quoteText(name) + ' as ' + quoteText(profile);
     return header + (title === undefined ? '' : ' : ' + quoteText(title));

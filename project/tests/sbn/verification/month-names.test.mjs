@@ -4,8 +4,8 @@ import {resolve, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 // The month names of the weekly scale are a table of the standard (rendering-grid.md, 14.6): fixed words, not the system's locale.
-const build = process.env.DDN_BUILD ?? resolve('.work/builds/ddn');
-const {monthLabel} = await import(pathToFileURL(join(build, 'ddn/packages/presentation/src/month-names.js')));
+const build = process.env.SBN_BUILD ?? resolve('.work/builds/sbn');
+const {monthLabel} = await import(pathToFileURL(join(build, 'sbn/packages/presentation/src/month-names.js')));
 
 test('the labels of the months, by language', () => {
     assert.deepEqual([monthLabel('en', 4, 2026), monthLabel('de', 2, 2026), monthLabel('fr', 7, 2026), monthLabel('es', 0, 2026), monthLabel('ru', 2, 2026)], ['May 2026', 'Mär 2026', 'août 2026', 'ene 2026', 'март 2026']);

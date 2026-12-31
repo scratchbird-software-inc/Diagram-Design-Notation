@@ -31,7 +31,7 @@ nowhere, so the sheet claims no cause and no flow.
 | `evidence` | `criterion` | what the evidence supports |
 | `scope` | `criterion` | this item is checked against this criterion |
 
-Any other pair, in any direction, is `DDN-DOD-LINK`. In particular a link from a `criterion` to evidence or to a scope item is not
+Any other pair, in any direction, is `SBN-DOD-LINK`. In particular a link from a `criterion` to evidence or to a scope item is not
 allowed: write the link from the evidence or the scope item.
 
 ## Settings
@@ -47,7 +47,7 @@ On an entry (`metadata.x_dod`), all text and all optional except `kind`:
 
 | Field | Meaning |
 |---|---|
-| `kind` | `scope`, `criterion` or `evidence`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`DDN-DOD-KIND`) |
+| `kind` | `scope`, `criterion` or `evidence`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`SBN-DOD-KIND`) |
 | `note` | A short note, drawn in small type |
 | `checked` | Read on a criterion: `yes` or `no`, the author's own claim. `yes` is drawn as a ticked box, `no` as an open box, absent as no mark |
 | `source` | Read on an evidence item: where the evidence is, as written, for example a link or a test name. Drawn as `Source: ...`. It is **never followed or checked** |
@@ -76,14 +76,14 @@ The drawing arithmetic is in `standard/presentation/rendering-dod.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-DOD-VERSION` | missing: error in a review, warning while drafting | the view has no `version` |
-| `DDN-DOD-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `scope`, `criterion` or `evidence` |
-| `DDN-DOD-CHECKED` | warning | a `checked` is written on an entry that is not a criterion, or is not `yes` or `no` |
-| `DDN-DOD-LINK` | error | a link joins a pair of kinds that is not allowed (see above) |
-| `DDN-DOD-EVIDENCE` | warning | a criterion whose written `checked` is `yes` has no evidence item linked to it: "checked without recorded evidence" |
-| `DDN-DOD-CRITERIA` | warning | the sheet has no criterion at all |
+| `SBN-DOD-VERSION` | missing: error in a review, warning while drafting | the view has no `version` |
+| `SBN-DOD-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `scope`, `criterion` or `evidence` |
+| `SBN-DOD-CHECKED` | warning | a `checked` is written on an entry that is not a criterion, or is not `yes` or `no` |
+| `SBN-DOD-LINK` | error | a link joins a pair of kinds that is not allowed (see above) |
+| `SBN-DOD-EVIDENCE` | warning | a criterion whose written `checked` is `yes` has no evidence item linked to it: "checked without recorded evidence" |
+| `SBN-DOD-CRITERIA` | warning | the sheet has no criterion at all |
 
-A scope item linked to a criterion is **not** evidence: only a link from an `evidence` item clears `DDN-DOD-EVIDENCE`. A criterion marked
+A scope item linked to a criterion is **not** evidence: only a link from an `evidence` item clears `SBN-DOD-EVIDENCE`. A criterion marked
 `no`, or with no `checked`, is not warned: the author has not claimed anything.
 
 There is **deliberately no check that decides whether the increment is done**, and none on the number of criteria, scope items or
@@ -102,4 +102,4 @@ picture is the same either way.
 - **Several increments on one page.** One view is one increment.
 - **Enforcement** of any kind.
 
-Gallery example: `website/examples/basics/168-dod.ddn`.
+Gallery example: `website/examples/basics/168-dod.sbnd`.

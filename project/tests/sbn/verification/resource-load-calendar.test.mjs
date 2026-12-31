@@ -6,12 +6,12 @@ import {pathToFileURL} from 'node:url';
 // resource.load@1, the options count and calendar and the resource fields days_off and weekdays (RESOURCE-LOAD-RULES.md, "Counting by share" and
 // "Calendars"; rendering-resource-load.md, sections 11 and 12). The model below is written from those texts, not from the code: it derives the
 // buckets, the capacity of each bucket and every load by its own arithmetic, and the drawn numbers must be the ones it computes.
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text){
@@ -19,7 +19,7 @@ async function scene(text){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('resource.load@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id:'load'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id:'load'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -32,7 +32,7 @@ const codes=report=>diagnostics(report).map(d=>d.code);
 const list=(name,items,pad)=>items===undefined?'':`${pad}${name}\n${items.map(v=>`${pad}    item ${typeof v==='string'?JSON.stringify(v):v}\n`).join('')}`;
 const assignmentText=a=>`        element "${a.title}"\n            with\n                metadata\n                    x_load\n                        from "${a.from}"\n                        to "${a.to}"\n                        amount ${a.amount}\n`;
 const resourceText=(r,i)=>`    element "Resource ${i}" as container\n        with\n            metadata\n                x_load\n                    capacity ${r.capacity}\n`+list('days_off',r.daysOff,'                    ')+list('weekdays',r.weekdays,'                    ')+r.assignments.map(assignmentText).join('');
-const file=(resources,options={})=>`version ddn-next-1\n\nview "load" as "resource.load@1"\n    with\n        id "load"\n        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}${resources.map((r,i)=>resourceText({...r,assignments:r.assignments.map((a,j)=>({title:'Job '+j,...a}))},i)).join('')}`;
+const file=(resources,options={})=>`version sbnd_v1.00\n\nview "load" as "resource.load@1"\n    with\n        id "load"\n        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}${resources.map((r,i)=>resourceText({...r,assignments:r.assignments.map((a,j)=>({title:'Job '+j,...a}))},i)).join('')}`;
 
 // ---- the model, from the rules
 const DAY=86400000, day=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t);return Math.round(Date.UTC(+m[1],+m[2]-1,+m[3])/DAY);};
@@ -104,7 +104,7 @@ test('a calendar cuts the capacity of a bucket by its working days, and a load o
  assert.deepEqual(m.caps,[3200,4000,4000,2400]);                  // 4 of 5 days, 5 of 5, 5 of 5, 3 of 5 (the range ends before the 25th)
  const report=await verify(file([r],o));
  assert.equal(report.outcome,'valid');
- assert.deepEqual(codes(report),['DDN-LOAD-OVER','DDN-LOAD-OVER']);
+ assert.deepEqual(codes(report),['SBN-LOAD-OVER','SBN-LOAD-OVER']);
  assert.match(diagnostics(report)[0].message,/booked 40 against a capacity of 32 hours? in the week bucket starting 2026-03-02|booked 40 against a capacity of 32 in the week bucket starting 2026-03-02/);
  assert.match(diagnostics(report)[1].message,/capacity of 24 /);
 });
@@ -141,13 +141,13 @@ test('an assignment with no working day counts nowhere, with a warning',async()=
  const text=file([r],o),m=check(await scene(text),r,o);
  assert.deepEqual(m.loads,[2000,2000]);
  const report=await verify(text);
- assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['DDN-LOAD-RANGE']);
+ assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['SBN-LOAD-RANGE']);
  assert.match(diagnostics(report)[0].message,/Weekend work: no working day/);
 });
 test('without calendar business, days_off and weekdays are ignored with a note and no error',async()=>{
  const r=one({daysOff:['2026-03-04'],weekdays:[1]});
  const report=await verify(file([r]));
- assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['DDN-LOAD-RANGE']);
+ assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['SBN-LOAD-RANGE']);
  assert.match(diagnostics(report)[0].message,/ignored/);
  // even a wrong entry is not checked while they are ignored
  assert.equal((await verify(file([one({daysOff:['Wednesday'],weekdays:[9]})]))).outcome,'valid');
@@ -156,7 +156,7 @@ test('without calendar business, days_off and weekdays are ignored with a note a
 test('a wrong count, calendar, days_off or weekdays is an error and the default is used',async()=>{
  for(const [options,extra] of [[{count:'half'},{}],[{calendar:'weekly'},{}],[{calendar:'business'},{daysOff:['2026-03-04','Wednesday']}],[{calendar:'business'},{daysOff:['2026-03-05/2026-03-05']}],[{calendar:'business'},{daysOff:['2026-02-30']}],[{calendar:'business'},{weekdays:[1,1]}],[{calendar:'business'},{weekdays:[0,2]}]]){
   const report=await verify(file([one(extra)],options));
-  assert.equal(report.outcome,'invalid',JSON.stringify([options,extra]));assert.ok(codes(report).includes('DDN-LOAD-DATES'),JSON.stringify([options,extra]));
+  assert.equal(report.outcome,'invalid',JSON.stringify([options,extra]));assert.ok(codes(report).includes('SBN-LOAD-DATES'),JSON.stringify([options,extra]));
  }
  // the default is used: a wrong days_off is ignored, so the capacity is whole
  const r=one({daysOff:['Wednesday']});

@@ -30,7 +30,7 @@ export interface AttributionOptions {
     readonly last?: unknown;
     readonly halfLife?: unknown;
 }
-export type AttributionCode = 'DDN-ATTRIBUTION-MODELS' | 'DDN-ATTRIBUTION-WEIGHTS' | 'DDN-ATTRIBUTION-HALFLIFE' | 'DDN-ATTRIBUTION-DAY' | 'DDN-ATTRIBUTION-VALUE' | 'DDN-ATTRIBUTION-CHANNEL' | 'DDN-ATTRIBUTION-KIND' | 'DDN-ATTRIBUTION-OUTSIDE' | 'DDN-ATTRIBUTION-DUPLICATE' | 'DDN-ATTRIBUTION-EMPTY';
+export type AttributionCode = 'SBN-ATTRIBUTION-MODELS' | 'SBN-ATTRIBUTION-WEIGHTS' | 'SBN-ATTRIBUTION-HALFLIFE' | 'SBN-ATTRIBUTION-DAY' | 'SBN-ATTRIBUTION-VALUE' | 'SBN-ATTRIBUTION-CHANNEL' | 'SBN-ATTRIBUTION-KIND' | 'SBN-ATTRIBUTION-OUTSIDE' | 'SBN-ATTRIBUTION-DUPLICATE' | 'SBN-ATTRIBUTION-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface AttributionIssue {
     readonly code: AttributionCode;

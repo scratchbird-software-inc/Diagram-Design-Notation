@@ -1,4 +1,4 @@
-# DDN runtime and commands
+# SBN runtime and commands
 
 This GPL-2.0-or-later package owns the existing local runtime and command service. It implements the adopted utility ABI; the private source publication boundary does not add a second command API or a service transaction protocol.
 
@@ -12,4 +12,4 @@ Commit rechecks the captured source context, complete source representation, rev
 
 Undo/redo runs through current preparation, authority and validation against the current source frontier. Lifecycle changes stay outside inverse history. Grouped settings retain one source-patch history entry; history stores patches rather than full snapshots for each edit. The configurable default limits remain 200 commands and 32 MiB, and exhaustion emits a `history.checkpoint` diagnostic without discarding current source. Failed transactions leave history unchanged.
 
-Maintained regressions are in `project/tests/CORE02/runtime*.test.mjs` and `project/tests/ddn/runtime`. The CORE02 vectors include paused asynchronous verification/decode races, source-byte ownership, deterministic preparation, multi-file edits, invalid-buffer retention, provisional domains, source-only revisions, cancellation, and undo/redo. Durable multi-user ordering, authoritative service grants, visual rendering and later qualification gates remain outside this local runtime packet.
+Maintained regressions are in `project/tests/CORE02/runtime*.test.mjs` and `project/tests/sbn/runtime`. The CORE02 vectors include paused asynchronous verification/decode races, source-byte ownership, deterministic preparation, multi-file edits, invalid-buffer retention, provisional domains, source-only revisions, cancellation, and undo/redo. Durable multi-user ordering, authoritative service grants, visual rendering and later qualification gates remain outside this local runtime packet.

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:empathy"
     with
@@ -54,9 +54,9 @@ publication "publication:scorecard"
             overflow "report"
 
 
-element "ddn.examples.empathy-scorecard::research.persona" as "note"
+element "sbn.examples.empathy-scorecard::research.persona" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.persona"
+        id "sbn.examples.empathy-scorecard::research.persona"
         title "Persona"
         description "Synthetic persona: a support agent on the night shift."
         content
@@ -65,9 +65,9 @@ element "ddn.examples.empathy-scorecard::research.persona" as "note"
             text "Synthetic persona: a support agent on the night shift."
 
 
-element "ddn.examples.empathy-scorecard::research.says_a" as "note"
+element "sbn.examples.empathy-scorecard::research.says_a" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.says_a"
+        id "sbn.examples.empathy-scorecard::research.says_a"
         title "Says (1)"
         description "Synthetic: ""I spend half the shift retyping ticket details into the billing tool."""
         content
@@ -76,9 +76,9 @@ element "ddn.examples.empathy-scorecard::research.says_a" as "note"
             text "Synthetic: ""I spend half the shift retyping ticket details into the billing tool."""
 
 
-element "ddn.examples.empathy-scorecard::research.says_b" as "note"
+element "sbn.examples.empathy-scorecard::research.says_b" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.says_b"
+        id "sbn.examples.empathy-scorecard::research.says_b"
         title "Says (2)"
         description "Synthetic: ""Customers forgive an outage when we call them back before they notice."""
         content
@@ -87,9 +87,9 @@ element "ddn.examples.empathy-scorecard::research.says_b" as "note"
             text "Synthetic: ""Customers forgive an outage when we call them back before they notice."""
 
 
-element "ddn.examples.empathy-scorecard::research.thinks" as "note"
+element "sbn.examples.empathy-scorecard::research.thinks" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.thinks"
+        id "sbn.examples.empathy-scorecard::research.thinks"
         title "Thinks"
         description "Synthetic: worries that automation metrics reward closing tickets fast, not solving the root cause."
         content
@@ -98,9 +98,9 @@ element "ddn.examples.empathy-scorecard::research.thinks" as "note"
             text "Synthetic: worries that automation metrics reward closing tickets fast, not solving the root cause."
 
 
-element "ddn.examples.empathy-scorecard::research.does" as "note"
+element "sbn.examples.empathy-scorecard::research.does" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.does"
+        id "sbn.examples.empathy-scorecard::research.does"
         title "Does"
         description "Synthetic: keeps a personal spreadsheet of workarounds and shares it with the next shift over chat."
         content
@@ -109,9 +109,9 @@ element "ddn.examples.empathy-scorecard::research.does" as "note"
             text "Synthetic: keeps a personal spreadsheet of workarounds and shares it with the next shift over chat."
 
 
-element "ddn.examples.empathy-scorecard::research.feels" as "note"
+element "sbn.examples.empathy-scorecard::research.feels" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.feels"
+        id "sbn.examples.empathy-scorecard::research.feels"
         title "Feels"
         description "Synthetic: proud of calm incident handling but drained by the duplicated data entry."
         content
@@ -120,9 +120,9 @@ element "ddn.examples.empathy-scorecard::research.feels" as "note"
             text "Synthetic: proud of calm incident handling but drained by the duplicated data entry."
 
 
-element "ddn.examples.empathy-scorecard::research.fin_1" as "note"
+element "sbn.examples.empathy-scorecard::research.fin_1" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.fin_1"
+        id "sbn.examples.empathy-scorecard::research.fin_1"
         title "Financial objective 1"
         description "Synthetic objective: cut cost per resolved ticket by twelve percent this year."
         content
@@ -131,9 +131,9 @@ element "ddn.examples.empathy-scorecard::research.fin_1" as "note"
             text "Synthetic objective: cut cost per resolved ticket by twelve percent this year."
 
 
-element "ddn.examples.empathy-scorecard::research.fin_2" as "note"
+element "sbn.examples.empathy-scorecard::research.fin_2" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.fin_2"
+        id "sbn.examples.empathy-scorecard::research.fin_2"
         title "Financial objective 2"
         description "Synthetic objective: grow renewal revenue from the existing customer base."
         content
@@ -142,9 +142,9 @@ element "ddn.examples.empathy-scorecard::research.fin_2" as "note"
             text "Synthetic objective: grow renewal revenue from the existing customer base."
 
 
-element "ddn.examples.empathy-scorecard::research.cus_1" as "note"
+element "sbn.examples.empathy-scorecard::research.cus_1" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.cus_1"
+        id "sbn.examples.empathy-scorecard::research.cus_1"
         title "Customer objective 1"
         description "Synthetic objective: raise first-contact resolution above seventy percent."
         content
@@ -153,9 +153,9 @@ element "ddn.examples.empathy-scorecard::research.cus_1" as "note"
             text "Synthetic objective: raise first-contact resolution above seventy percent."
 
 
-element "ddn.examples.empathy-scorecard::research.cus_2" as "note"
+element "sbn.examples.empathy-scorecard::research.cus_2" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.cus_2"
+        id "sbn.examples.empathy-scorecard::research.cus_2"
         title "Customer objective 2"
         description "Synthetic objective: answer every chat within ninety seconds during business hours."
         content
@@ -164,9 +164,9 @@ element "ddn.examples.empathy-scorecard::research.cus_2" as "note"
             text "Synthetic objective: answer every chat within ninety seconds during business hours."
 
 
-element "ddn.examples.empathy-scorecard::research.int_1" as "note"
+element "sbn.examples.empathy-scorecard::research.int_1" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.int_1"
+        id "sbn.examples.empathy-scorecard::research.int_1"
         title "Internal process objective 1"
         description "Synthetic objective: automate the ticket-to-billing rekeying step."
         content
@@ -175,9 +175,9 @@ element "ddn.examples.empathy-scorecard::research.int_1" as "note"
             text "Synthetic objective: automate the ticket-to-billing rekeying step."
 
 
-element "ddn.examples.empathy-scorecard::research.int_2" as "note"
+element "sbn.examples.empathy-scorecard::research.int_2" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.int_2"
+        id "sbn.examples.empathy-scorecard::research.int_2"
         title "Internal process objective 2"
         description "Synthetic objective: publish a weekly workaround digest from the shift handover notes."
         content
@@ -186,9 +186,9 @@ element "ddn.examples.empathy-scorecard::research.int_2" as "note"
             text "Synthetic objective: publish a weekly workaround digest from the shift handover notes."
 
 
-element "ddn.examples.empathy-scorecard::research.lrn_1" as "note"
+element "sbn.examples.empathy-scorecard::research.lrn_1" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.lrn_1"
+        id "sbn.examples.empathy-scorecard::research.lrn_1"
         title "Learning & growth objective 1"
         description "Synthetic objective: certify every agent on the new incident playbook by quarter end."
         content
@@ -197,9 +197,9 @@ element "ddn.examples.empathy-scorecard::research.lrn_1" as "note"
             text "Synthetic objective: certify every agent on the new incident playbook by quarter end."
 
 
-element "ddn.examples.empathy-scorecard::research.lrn_2" as "note"
+element "sbn.examples.empathy-scorecard::research.lrn_2" as "note"
     with
-        id "ddn.examples.empathy-scorecard::research.lrn_2"
+        id "sbn.examples.empathy-scorecard::research.lrn_2"
         title "Learning & growth objective 2"
         description "Synthetic objective: pair each night-shift agent with a day-shift mentor."
         content
@@ -221,9 +221,9 @@ element "empathy::panel::says" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.says_a"
+                        id "sbn.examples.empathy-scorecard::research.says_a"
                     item
-                        id "ddn.examples.empathy-scorecard::research.says_b"
+                        id "sbn.examples.empathy-scorecard::research.says_b"
 
 
 element "empathy::panel::thinks" as "note"
@@ -239,7 +239,7 @@ element "empathy::panel::thinks" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.thinks"
+                        id "sbn.examples.empathy-scorecard::research.thinks"
 
 
 element "empathy::panel::persona" as "note"
@@ -255,7 +255,7 @@ element "empathy::panel::persona" as "note"
                 colspan 2
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.persona"
+                        id "sbn.examples.empathy-scorecard::research.persona"
 
 
 element "empathy::panel::does" as "note"
@@ -271,7 +271,7 @@ element "empathy::panel::does" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.does"
+                        id "sbn.examples.empathy-scorecard::research.does"
 
 
 element "empathy::panel::feels" as "note"
@@ -287,7 +287,7 @@ element "empathy::panel::feels" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.feels"
+                        id "sbn.examples.empathy-scorecard::research.feels"
 
 
 element "scorecard::panel::financial" as "note"
@@ -303,9 +303,9 @@ element "scorecard::panel::financial" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.fin_1"
+                        id "sbn.examples.empathy-scorecard::research.fin_1"
                     item
-                        id "ddn.examples.empathy-scorecard::research.fin_2"
+                        id "sbn.examples.empathy-scorecard::research.fin_2"
 
 
 element "scorecard::panel::customer" as "note"
@@ -321,9 +321,9 @@ element "scorecard::panel::customer" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.cus_1"
+                        id "sbn.examples.empathy-scorecard::research.cus_1"
                     item
-                        id "ddn.examples.empathy-scorecard::research.cus_2"
+                        id "sbn.examples.empathy-scorecard::research.cus_2"
 
 
 element "scorecard::panel::internal" as "note"
@@ -339,9 +339,9 @@ element "scorecard::panel::internal" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.int_1"
+                        id "sbn.examples.empathy-scorecard::research.int_1"
                     item
-                        id "ddn.examples.empathy-scorecard::research.int_2"
+                        id "sbn.examples.empathy-scorecard::research.int_2"
 
 
 element "scorecard::panel::learning" as "note"
@@ -357,9 +357,9 @@ element "scorecard::panel::learning" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.empathy-scorecard::research.lrn_1"
+                        id "sbn.examples.empathy-scorecard::research.lrn_1"
                     item
-                        id "ddn.examples.empathy-scorecard::research.lrn_2"
+                        id "sbn.examples.empathy-scorecard::research.lrn_2"
 
 
 view "empathy" as "canvas.empathy@1"

@@ -3,12 +3,12 @@ import { existsSync, mkdirSync, writeFileSync, copyFileSync, readFileSync, rmSyn
 import { join, relative, dirname } from 'node:path';
 import { root, readJSON, environment, outputPath, files, packages, inside } from './context.mjs';
 
-import { verifyDdnGraph } from './ddn-boundary.mjs';
+import { verifySbnGraph } from './sbn-boundary.mjs';
 import { stageRuntimePackages } from './runtime-packages.mjs';
 
 const env = environment();
 const command = process.argv[2] || 'check';
-const target = join(env.DDN_BUILD_WORKAREA,'tools/toolchain');
+const target = join(env.SBN_BUILD_WORKAREA,'tools/toolchain');
 const node = join(target,'node/bin/node');
 const tsc = join(target,'typescript/bin/tsc');
 const expectedNode=readJSON(join(root,'tooling/bootstrap/library-lock.json')).node;
@@ -32,15 +32,15 @@ function copy(source,destination) {
   outputPath(destination); mkdirSync(dirname(destination),{recursive:true}); copyFileSync(source,destination);
 }
 function compile(scope='all',emit=false) {
-  run('python3',['project/ddn/packages/profiles/tools/generate.py','--check']);
+  run('python3',['project/sbn/packages/profiles/tools/generate.py','--check']);
   const selected=packages();
-  const buildRoot=scope==='ddn' ? env.DDN_BUILD_ROOT : env.DDN_BUILD_ROOT;
+  const buildRoot=scope==='sbn' ? env.SBN_BUILD_ROOT : env.SBN_BUILD_ROOT;
   const sources=selected.flatMap(p=>files(join(p.path,'src'),p=>p.endsWith('.ts')));
-  const typeTests=files(join(root,'project/tests/ddn'),p=>p.endsWith('.test.ts'));
+  const typeTests=files(join(root,'project/tests/sbn'),p=>p.endsWith('.test.ts'));
   sources.push(...typeTests);
   if (!sources.length) throw new Error(`No TypeScript packages exist for ${scope}; no build is claimed.`);
   const aliases={};
-  for(const item of scope==='ddn' ? selected : packages()) {
+  for(const item of scope==='sbn' ? selected : packages()) {
     for(const [subpath,entry] of Object.entries(item.manifest.exports || {})) {
       const declared=typeof entry==='string' ? entry : entry.types;
       if(typeof declared!=='string' || !subpath.startsWith('.')) continue;
@@ -53,11 +53,11 @@ function compile(scope='all',emit=false) {
   const config=outputPath(join(env.ARTIFACT_ROOT,`config/tsconfig-${scope}.json`));
   mkdirSync(dirname(config),{recursive:true});
   writeFileSync(config,JSON.stringify({extends:join(root,'tsconfig.base.json'),compilerOptions:{rootDir:join(root,'project'),outDir:buildRoot,noEmit:!emit,paths:aliases},files:sources},null,2)+'\n');
-  if(scope==='ddn') {
-    verifyDdnGraph({node,tsc,config,sourceRoots:selected.map(p=>join(p.path,'src')),testRoot:join(root,'project/tests/ddn'),cwd:root,env});
+  if(scope==='sbn') {
+    verifySbnGraph({node,tsc,config,sourceRoots:selected.map(p=>join(p.path,'src')),testRoot:join(root,'project/tests/sbn'),cwd:root,env});
     for(const file of files(buildRoot)) {
       const rel=relative(buildRoot,file).replaceAll('\\','/');
-      if(!rel.startsWith('ddn/') && !rel.startsWith('tests/ddn/') && !rel.startsWith('node_modules/@ddn/')) throw new Error(`Non-DDN file in standalone build output: ${rel}`);
+      if(!rel.startsWith('sbn/') && !rel.startsWith('tests/sbn/') && !rel.startsWith('node_modules/@sbn/')) throw new Error(`Non-SBN file in standalone build output: ${rel}`);
     }
   }
   if(emit) for(const item of selected) {
@@ -80,24 +80,24 @@ function compile(scope='all',emit=false) {
   if (emit) stageRuntimePackages({repository: root, buildRoot, selected});
   console.log(`${emit?'Built':'Typechecked'} ${selected.length} package(s).`);
 }
-function tests(scope,buildRoot=env.DDN_BUILD_ROOT) {
+function tests(scope,buildRoot=env.SBN_BUILD_ROOT) {
   const suites=files(join(root,'project/tests'),p=>p.endsWith('.test.mjs')).filter(p=>!scope || p.includes(`/tests/${scope}/`));
   if(!suites.length) throw new Error('No tests found; refusing a vacuous pass.');
-  run(node,['--test','--test-concurrency=2',...suites],{DDN_BUILD_ROOT:buildRoot});
+  run(node,['--test','--test-concurrency=2',...suites],{SBN_BUILD_ROOT:buildRoot});
 }
 
 switch(command) {
  case 'check':
  case 'test:contracts':
-   run(node,['project/ddn/tooling/sync-contracts.mjs','--check']); compile('ddn',false); break;
- case 'typecheck': compile('ddn',false); break;
- case 'build:open': compile('ddn',true); break;
+   run(node,['project/sbn/tooling/sync-contracts.mjs','--check']); compile('sbn',false); break;
+ case 'typecheck': compile('sbn',false); break;
+ case 'build:open': compile('sbn',true); break;
  case 'build':
- case 'build:ddn':
-   compile('ddn',true); run(node,['tooling/workspace/ddn-distribution.mjs']); break;
- case 'build:ddn:website':
-   compile('ddn',true);
-   run(node,['tooling/workspace/ddn-distribution.mjs']);
+ case 'build:sbn':
+   compile('sbn',true); run(node,['tooling/workspace/sbn-distribution.mjs']); break;
+ case 'build:sbn:website':
+   compile('sbn',true);
+   run(node,['tooling/workspace/sbn-distribution.mjs']);
    run(node,['tooling/website/build-symbols.mjs']);
    run(node,['tooling/website/build-home-diagnostic.mjs']);
    run('python3',['tooling/website/build-ai-reference.py']);
@@ -105,20 +105,20 @@ switch(command) {
    run('python3',['tooling/website/build-content.py']);
    run(node,['tooling/website/build-sources.mjs']);
    run(node,['tooling/website/build-runtime.mjs']);
-   run(node,['tooling/website/render-gallery.mjs'],{PLAYWRIGHT_BROWSERS_PATH:join(env.DDN_BUILD_WORKAREA,'browsers')});
+   run(node,['tooling/website/render-gallery.mjs'],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
    run('python3',['tooling/website/add-image-sizes.py']);
    break;
- case 'test:ddn:website':
-   run(node,['--test','--test-concurrency=2',...files(join(root,'project/tests/ddn/website'),p=>p.endsWith('.test.mjs')||p.endsWith('.browser.mjs'))],{PLAYWRIGHT_BROWSERS_PATH:join(env.DDN_BUILD_WORKAREA,'browsers')});
+ case 'test:sbn:website':
+   run(node,['--test','--test-concurrency=2',...files(join(root,'project/tests/sbn/website'),p=>p.endsWith('.test.mjs')||p.endsWith('.browser.mjs'))],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
    break;
- case 'test:ddn:browser':
-   compile('ddn',true);
-   run(node,['tooling/workspace/ddn-distribution.mjs']);
-   run(node,['--test','--test-concurrency=2',...files(join(root,'project/tests/ddn/browser'),p=>p.endsWith('.browser.mjs'))],{PLAYWRIGHT_BROWSERS_PATH:join(env.DDN_BUILD_WORKAREA,'browsers')});
+ case 'test:sbn:browser':
+   compile('sbn',true);
+   run(node,['tooling/workspace/sbn-distribution.mjs']);
+   run(node,['--test','--test-concurrency=2',...files(join(root,'project/tests/sbn/browser'),p=>p.endsWith('.browser.mjs'))],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
    break;
 
  case 'test':
  case 'test:unit':
- case 'test:ddn': compile('ddn',true); tests('ddn',env.DDN_BUILD_ROOT); break;
- default: throw new Error(`Unsupported DDN command: ${command}`);
+ case 'test:sbn': compile('sbn',true); tests('sbn',env.SBN_BUILD_ROOT); break;
+ default: throw new Error(`Unsupported SBN command: ${command}`);
 }

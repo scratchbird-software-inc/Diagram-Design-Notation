@@ -162,7 +162,7 @@ All come from the conformance cases `dd-*`, tested by `rendering-double-diamond.
 ## Open points for the owner
 
 1. **Words in other languages.** The kind words, `Round:`, `Source:`, `No phase`, the lowercase phase words in an empty column, `-` and the words of the caption (`record(s)`, `arrow(s)`, `round(s)`) are fixed English words in the drawing. A reader's language is not
-   yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
+   yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
 2. **The picture is moved right when something lies left of the margin.** The picture starts at `x = 32`, so nothing is moved, but the rule for the amount belongs to the view and is not written here.
 3. **No routing.** Straight arrows may pass behind a card or cross each other. The reasons are therefore always in the numbered list, never on the arrows.
 4. **A badge in a very crowded picture** may still touch another badge or a card when every candidate place was taken (section 8); this has not been seen in the cases.

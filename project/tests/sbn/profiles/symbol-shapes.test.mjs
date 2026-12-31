@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {sourceSet} from './fixtures.mjs';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions, verifyText} = await load('runtime');
 const {projectSnapshot} = await load('presentation');
 const {resolveProperties} = await load('defaults');
@@ -19,7 +19,7 @@ ${props.map(p => '            ' + p).join('\n')}${props.length ? '\n' : ''}     
                 y ${at[1]}
 ${size ? `            size\n                width ${size[0]}\n                height ${size[1]}\n` : ''}            pinned true
 `;
-const file = body => `version ddn-next-1\n\nview "V" as ddn@1\n    with\n        layout\n            algorithm "manual"\n${body}`;
+const file = body => `version sbnd_v1.00\n\nview "V" as sbn@1\n    with\n        layout\n            algorithm "manual"\n${body}`;
 async function project(body) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try {

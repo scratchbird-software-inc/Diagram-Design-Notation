@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/tm.js')));
-const example=readFileSync('website/examples/basics/189-threat-model.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/tm.js')));
+const example=readFileSync('website/examples/basics/189-threat-model.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='model'){
@@ -18,7 +18,7 @@ async function scene(text,id='model'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('tm.model@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*7}]))},context);
  }finally{runtime.destroy();}
@@ -35,7 +35,7 @@ const threat=(id,title,m={})=>`    element ${id} as object : ${title}\n${withBlo
 const boundary=(id,title,children,ind=4)=>`${' '.repeat(ind)}element ${id} as container : ${title}\n${withBlock(ind+4,meta({kind:'boundary'}))}${children}`;
 const flow=(a,b,m={})=>`    connect ${a} to ${b} as assoc\n${withBlock(8,meta({kind:'flow',...m}))}`;
 const OPT={tm_checklist:'STRIDE'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview model as tm.model@1\n    with\n        id "model"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview model as tm.model@1\n    with\n        id "model"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
 const BASE=[asset('A','Web shop',0,0,{type:'process'}),asset('B','Database',300,0,{type:'store'}),flow('A','B',{name:'save order'})];
 const all=async(text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 
@@ -59,61 +59,61 @@ test('the caption counts in a fixed order, leaves out zeros, uses singular forms
  const r=q.computeTm([{key:'A',title:'A'},{key:'B',title:'B'}],[{key:'Z',title:'Z',members:['A']}],[{key:'f',from:'A',to:'B',name:'n'}],'x');
  assert.equal(q.tmCaption(r),'2 assets, 1 flow, 1 boundary');
 });
-test('DDN-TM-CHECKLIST is a warning while drafting and an error in a review',async()=>{
+test('SBN-TM-CHECKLIST is a warning while drafting and an error in a review',async()=>{
  const text=view({},...BASE);
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-TM-CHECKLIST']);assert.equal(severity(d,'DDN-TM-CHECKLIST'),'warning');
- assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-TM-CHECKLIST'),'error');
- assert.deepEqual(codes(await verify(view({tm_scope:'x'},...BASE),'semantic')),['DDN-TM-CHECKLIST']);
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-TM-CHECKLIST']);assert.equal(severity(d,'SBN-TM-CHECKLIST'),'warning');
+ assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-TM-CHECKLIST'),'error');
+ assert.deepEqual(codes(await verify(view({tm_scope:'x'},...BASE),'semantic')),['SBN-TM-CHECKLIST']);
  assert.deepEqual(codes(await verify(view(OPT,...BASE),'review')),[]);
 });
-test('DDN-TM-STATUS: an unknown word (also in other capitals) is an error, a missing status a warning while drafting and an error in a review; the threat is still numbered and listed',async()=>{
+test('SBN-TM-STATUS: an unknown word (also in other capitals) is an error, a missing status a warning while drafting and an error in a review; the threat is still numbered and listed',async()=>{
  for(const word of ['closed','Open']){
   const text=view(OPT,...BASE,threat('T1','Data is read',{target:'Database',category:'Information disclosure',status:word}));
-  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',word);assert.deepEqual(codes(r),['DDN-TM-STATUS']);
+  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',word);assert.deepEqual(codes(r),['SBN-TM-STATUS']);
   const t=await all(text);assert.ok(t.includes(word));assert.ok(t.includes('Data is read'));assert.ok(t.includes('1'));
  }
  const text=view(OPT,...BASE,threat('T1','Data is read',{target:'Database'}));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-TM-STATUS']);assert.equal(severity(d,'DDN-TM-STATUS'),'warning');assert.equal(severity(r,'DDN-TM-STATUS'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-TM-STATUS']);assert.equal(severity(d,'SBN-TM-STATUS'),'warning');assert.equal(severity(r,'SBN-TM-STATUS'),'error');
 });
-test('DDN-TM-TARGET: missing and unmatched are errors, two matches a warning; the match ignores capitals and spaces at both ends only; a flow name is a target',async()=>{
+test('SBN-TM-TARGET: missing and unmatched are errors, two matches a warning; the match ignores capitals and spaces at both ends only; a flow name is a target',async()=>{
  const ok=(t)=>view(OPT,...BASE,threat('T1','Threat',{target:t,status:'open'}));
  assert.deepEqual(codes(await verify(ok('  dataBASE '),'review')),[]);
  assert.deepEqual(codes(await verify(ok('Save Order'),'review')),[]);
- for(const bad of [undefined,'Nothing','Web   shop']){const r=await verify(ok(bad),'semantic');assert.equal(r.outcome,'invalid',String(bad));assert.deepEqual(codes(r),['DDN-TM-TARGET']);}
+ for(const bad of [undefined,'Nothing','Web   shop']){const r=await verify(ok(bad),'semantic');assert.equal(r.outcome,'invalid',String(bad));assert.deepEqual(codes(r),['SBN-TM-TARGET']);}
  const two=view(OPT,...BASE,asset('C','database',600,0),threat('T1','Threat',{target:'DATABASE',status:'open'}));
- const r=await verify(two,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r).sort(),['DDN-TM-DUPLICATE','DDN-TM-TARGET']);assert.equal(severity(r,'DDN-TM-TARGET'),'warning');
+ const r=await verify(two,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r).sort(),['SBN-TM-DUPLICATE','SBN-TM-TARGET']);assert.equal(severity(r,'SBN-TM-TARGET'),'warning');
  const s=await scene(two);const badges=s.upsert.filter(i=>i.bounds.width===18&&i.bounds.height===18);assert.equal(badges.length,2,'a badge on each match');
 });
-test('DDN-TM-FLOW: a flow to a boundary or a threat and a flow from an asset to itself are errors and are not drawn or counted',async()=>{
+test('SBN-TM-FLOW: a flow to a boundary or a threat and a flow from an asset to itself are errors and are not drawn or counted',async()=>{
  const to=view(OPT,...BASE,boundary('Z','Zone',asset('C','Cache',0,200,{},8)),flow('A','Z',{name:'bad flow'}));
- const r=await verify(to,'semantic');assert.equal(r.outcome,'invalid');assert.ok(codes(r).includes('DDN-TM-FLOW'));
+ const r=await verify(to,'semantic');assert.equal(r.outcome,'invalid');assert.ok(codes(r).includes('SBN-TM-FLOW'));
  const t=await all(to);assert.ok(!t.some(x=>x==='bad flow'));assert.ok(t.join(' | ').includes('3 assets, 1 flow, 1 boundary'));
  const self=view(OPT,...BASE,flow('A','A',{name:'loop'}));
- const s=await verify(self,'semantic');assert.equal(s.outcome,'invalid');assert.deepEqual(codes(s),['DDN-TM-FLOW']);
+ const s=await verify(self,'semantic');assert.equal(s.outcome,'invalid');assert.deepEqual(codes(s),['SBN-TM-FLOW']);
  assert.ok(!(await all(self)).includes('loop'));
 });
-test('DDN-TM-MITIGATION and DDN-TM-EVIDENCE are warnings only for the statuses that name them',async()=>{
+test('SBN-TM-MITIGATION and SBN-TM-EVIDENCE are warnings only for the statuses that name them',async()=>{
  const run=async(m)=>verify(view(OPT,...BASE,threat('T1','Threat',{target:'Database',...m})),'review');
- assert.deepEqual(codes(await run({status:'mitigated',evidence:'scan'})),['DDN-TM-MITIGATION']);
- assert.deepEqual(codes(await run({status:'mitigated',mitigations:'TLS'})),['DDN-TM-EVIDENCE']);
- assert.deepEqual(codes(await run({status:'accepted'})),['DDN-TM-EVIDENCE']);
+ assert.deepEqual(codes(await run({status:'mitigated',evidence:'scan'})),['SBN-TM-MITIGATION']);
+ assert.deepEqual(codes(await run({status:'mitigated',mitigations:'TLS'})),['SBN-TM-EVIDENCE']);
+ assert.deepEqual(codes(await run({status:'accepted'})),['SBN-TM-EVIDENCE']);
  for(const s of ['open','transferred'])assert.deepEqual(codes(await run({status:s})),[],s);
- assert.deepEqual(codes(await run({status:'mitigated',mitigations:' ; ',evidence:'scan'})),['DDN-TM-MITIGATION']);
+ assert.deepEqual(codes(await run({status:'mitigated',mitigations:' ; ',evidence:'scan'})),['SBN-TM-MITIGATION']);
 });
-test('DDN-TM-NEST: a boundary may hold a boundary (two deep), a third level, a threat or a flow member and anything inside an asset are errors',async()=>{
+test('SBN-TM-NEST: a boundary may hold a boundary (two deep), a third level, a threat or a flow member and anything inside an asset are errors',async()=>{
  const deep=(n)=>{let inner=asset('C','Cache',0,0,{},4+4*(n+1));for(let i=n;i>=1;i--)inner=boundary('Z'+i,'Zone '+i,inner,4+4*i-4+0);return inner;};
  const two=view(OPT,boundary('Z1','Outer',boundary('Z2','Inner',asset('C','Cache',0,0,{},12),8)),threat('T1','Threat',{target:'Cache',status:'open'}));
  assert.deepEqual(codes(await verify(two,'review')),[]);
  const three=view(OPT,boundary('Z1','Outer',boundary('Z2','Inner',boundary('Z3','Innermost',asset('C','Cache',0,0,{},16),12),8)));
- const r=await verify(three,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-TM-NEST']);
+ const r=await verify(three,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-TM-NEST']);
  const inThreat=view(OPT,...BASE,boundary('Z','Zone',threat('T1','Threat',{target:'Web shop',status:'open'}).replace(/^    /gm,'        ')));
- const t=await verify(inThreat,'semantic');assert.ok(codes(t).includes('DDN-TM-NEST'));
+ const t=await verify(inThreat,'semantic');assert.ok(codes(t).includes('SBN-TM-NEST'));
  const flowIn=q.computeTm([{key:'A',title:'A'},{key:'B',title:'B'}],[{key:'Z',title:'Z',members:['f']}],[{key:'f',from:'A',to:'B',name:'n'}],'x');
- assert.ok(flowIn.issues.some(i=>i.code==='DDN-TM-NEST'&&i.key==='f'));
+ assert.ok(flowIn.issues.some(i=>i.code==='SBN-TM-NEST'&&i.key==='f'));
  const inAsset=q.computeTm([{key:'A',title:'A',members:['B']},{key:'B',title:'B'}],[],[],'x');
- assert.ok(inAsset.issues.some(i=>i.code==='DDN-TM-NEST'&&i.key==='A'));
+ assert.ok(inAsset.issues.some(i=>i.code==='SBN-TM-NEST'&&i.key==='A'));
 });
 test('a boundary two deep gives its asset a chain of two and a flow out of it crosses both; a flow between assets of one boundary crosses none',()=>{
  const r=q.computeTm([{key:'A',title:'A'},{key:'B',title:'B'},{key:'C',title:'C'},{key:'D',title:'D'}],[{key:'Z1',title:'Outer',members:['Z2','C']},{key:'Z2',title:'Inner',members:['A','B']}],
@@ -122,18 +122,18 @@ test('a boundary two deep gives its asset a chain of two and a flow out of it cr
  assert.deepEqual(r.flows.map(f=>f.crossings),[[],['Z2'],['Z2','Z1'],['Z1','Z2']]);
  assert.deepEqual(r.boundaries.map(b=>b.depth),[1,2]);
 });
-test('DDN-TM-DUPLICATE: two assets, two flows or two threats with the same text (ignoring capitals and extra spaces) are warnings',async()=>{
+test('SBN-TM-DUPLICATE: two assets, two flows or two threats with the same text (ignoring capitals and extra spaces) are warnings',async()=>{
  const text=view(OPT,...BASE,asset('C',' web  SHOP ',600,0),flow('A','B',{name:'SAVE order'}),threat('T1','Same threat',{target:'Database',status:'open'}),threat('T2','same  threat',{target:'Database',status:'open'}));
- const r=await verify(text,'review');assert.equal(r.outcome,'valid');assert.equal(codes(r).filter(c=>c==='DDN-TM-DUPLICATE').length,3);assert.ok(!codes(r).some(c=>c!=='DDN-TM-DUPLICATE'&&c!=='DDN-TM-TARGET'),codes(r).join());
+ const r=await verify(text,'review');assert.equal(r.outcome,'valid');assert.equal(codes(r).filter(c=>c==='SBN-TM-DUPLICATE').length,3);assert.ok(!codes(r).some(c=>c!=='SBN-TM-DUPLICATE'&&c!=='SBN-TM-TARGET'),codes(r).join());
 });
-test('DDN-TM-EMPTY: no asset is a warning; assets with no threats are not a diagnostic',async()=>{
- const r=await verify(view(OPT,'    element N as note : Nothing yet\n'),'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-TM-EMPTY']);
+test('SBN-TM-EMPTY: no asset is a warning; assets with no threats are not a diagnostic',async()=>{
+ const r=await verify(view(OPT,'    element N as note : Nothing yet\n'),'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-TM-EMPTY']);
  assert.ok((await all(view(OPT,'    element N as note : Nothing yet\n'))).includes('0 assets'));
  assert.deepEqual(codes(await verify(view(OPT,...BASE),'review')),[]);
 });
-test('DDN-TM-KIND: an unknown kind is an error and the element is not read but its title is drawn',async()=>{
+test('SBN-TM-KIND: an unknown kind is an error and the element is not read but its title is drawn',async()=>{
  const text=view(OPT,...BASE,'    element X as object : Odd thing\n        with\n            metadata.x_tm.kind actor\n');
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-TM-KIND']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-TM-KIND']);
  assert.ok((await all(text)).join(' | ').includes('Odd thing'));
 });
 test('an asset with no position stands in a row under the diagram and the page says so; an asset in a boundary with no position says which one',async()=>{

@@ -2,7 +2,7 @@
 
 **Status: diagram-family chapter, written for the owner's review.** It is checked against the reference code (`spcChart` in `graph-profiles.ts`, with the statistics and the checks in
 `profiles/src/spc.ts` and the vertical range in `presentation/src/spc-axis.ts`) and the conformance cases whose names begin `spc-` (cases 1201 to 1220). It applies to the profile
-`spc.chart@1`, whose rules are in `standard/codex/SPC-RULES.md`. The test `project/tests/ddn/verification/rendering-control-chart.test.mjs` recomputes everything below from
+`spc.chart@1`, whose rules are in `standard/codex/SPC-RULES.md`. The test `project/tests/sbn/verification/rendering-control-chart.test.mjs` recomputes everything below from
 these formulas, without the shared calculation code, and compares it with the committed scenes. A control chart here is an **individuals and moving-range chart**: the measurements in
 the order written, a mean line, two limits, a flag for each point beyond a limit, and a second chart of the moving ranges. Everything is placed by the arithmetic below. Every size is a fixed
 number or the label estimate of section 4. The chapter says nothing about whether a process is "in control": no such judgement exists in this profile.

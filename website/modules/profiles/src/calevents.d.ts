@@ -33,7 +33,7 @@ export interface CalOptions {
     readonly language?: unknown;
     readonly today?: unknown;
 }
-export type CalCode = 'DDN-CALENDAR-MONTH' | 'DDN-CALENDAR-DATE' | 'DDN-CALENDAR-ORDER' | 'DDN-CALENDAR-NAME' | 'DDN-CALENDAR-OPTION' | 'DDN-CALENDAR-DUPLICATE' | 'DDN-CALENDAR-LIMIT' | 'DDN-CALENDAR-EMPTY';
+export type CalCode = 'SBN-CALENDAR-MONTH' | 'SBN-CALENDAR-DATE' | 'SBN-CALENDAR-ORDER' | 'SBN-CALENDAR-NAME' | 'SBN-CALENDAR-OPTION' | 'SBN-CALENDAR-DUPLICATE' | 'SBN-CALENDAR-LIMIT' | 'SBN-CALENDAR-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface CalIssue {
     readonly code: CalCode;

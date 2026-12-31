@@ -82,15 +82,15 @@ The drawing arithmetic is in `standard/presentation/rendering-okr.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-OKR-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not `objective`, `result` or `initiative` (error), or is missing |
-| `DDN-OKR-PARENT` | error | a node has the wrong kind of parent (a key result under anything but an objective, an initiative under anything but a key result or an objective, an objective under anything), or has two or more different parents |
-| `DDN-OKR-CYCLE` | error | the links go round in a circle: a node can be reached again from itself |
-| `DDN-OKR-NUMBER` | error | `start`, `current` or `target` on a key result is written but is not a finite number |
-| `DDN-OKR-TARGET` | error | `target` equals `start`, so the formula would divide by zero |
-| `DDN-OKR-MEASURE` | warning | a key result has no `target`: "key result is not measurable as written" |
-| `DDN-OKR-OWNER` | warning | an objective has no `owner` |
-| `DDN-OKR-ORPHAN` | warning | a key result or an initiative has no parent |
-| `DDN-OKR-PERIOD` | warning while drafting, an error in a review | the view has no `period` |
+| `SBN-OKR-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not `objective`, `result` or `initiative` (error), or is missing |
+| `SBN-OKR-PARENT` | error | a node has the wrong kind of parent (a key result under anything but an objective, an initiative under anything but a key result or an objective, an objective under anything), or has two or more different parents |
+| `SBN-OKR-CYCLE` | error | the links go round in a circle: a node can be reached again from itself |
+| `SBN-OKR-NUMBER` | error | `start`, `current` or `target` on a key result is written but is not a finite number |
+| `SBN-OKR-TARGET` | error | `target` equals `start`, so the formula would divide by zero |
+| `SBN-OKR-MEASURE` | warning | a key result has no `target`: "key result is not measurable as written" |
+| `SBN-OKR-OWNER` | warning | an objective has no `owner` |
+| `SBN-OKR-ORPHAN` | warning | a key result or an initiative has no parent |
+| `SBN-OKR-PERIOD` | warning while drafting, an error in a review | the view has no `period` |
 
 There is **deliberately no check about quality, ambition or how many key results an objective has**.
 
@@ -107,4 +107,4 @@ it is a draft** (the convention of `flow.metrics@1`, `whys.tree@1`, `pdpc.chart@
 - **Cascading objectives between teams.** One view is one tree.
 - **Confidence ratings.**
 
-Gallery example: `website/examples/basics/170-okr.ddn`.
+Gallery example: `website/examples/basics/170-okr.sbnd`.

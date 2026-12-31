@@ -71,16 +71,16 @@ parent, a second parent, or a link that closes a circle) is drawn as a dashed re
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-EXP-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not one of the four (error), or is missing |
-| `DDN-EXP-PARENT` | error | a node has the wrong kind of parent (see the table above; a hypothesis under anything), or two or more different parents |
-| `DDN-EXP-CYCLE` | error | the links go round in a circle |
-| `DDN-EXP-DECISION` | error; warning | a `decision` word other than `accept`, `reject` or `inconclusive` on a hypothesis (error); a `decision` on a node that is not a hypothesis (warning) |
-| `DDN-EXP-STATUS` | warning | a `status` on a node that is not an experiment, or a word other than `planned`, `running` or `done` |
-| `DDN-EXP-OBSERVATION` | warning | a hypothesis with a `decision` whose experiments have no observation beneath them: "decision recorded without any observation" (it does not judge the decision) |
-| `DDN-EXP-CRITERION` | warning | an experiment with no criterion: "no success criterion written" |
-| `DDN-EXP-REASON` | warning | a `decision` with no `reason` text |
-| `DDN-EXP-EMPTY` | warning | a hypothesis with no experiment under it |
-| `DDN-EXP-ORPHAN` | warning | a node that is not a hypothesis and has no parent |
+| `SBN-EXP-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not one of the four (error), or is missing |
+| `SBN-EXP-PARENT` | error | a node has the wrong kind of parent (see the table above; a hypothesis under anything), or two or more different parents |
+| `SBN-EXP-CYCLE` | error | the links go round in a circle |
+| `SBN-EXP-DECISION` | error; warning | a `decision` word other than `accept`, `reject` or `inconclusive` on a hypothesis (error); a `decision` on a node that is not a hypothesis (warning) |
+| `SBN-EXP-STATUS` | warning | a `status` on a node that is not an experiment, or a word other than `planned`, `running` or `done` |
+| `SBN-EXP-OBSERVATION` | warning | a hypothesis with a `decision` whose experiments have no observation beneath them: "decision recorded without any observation" (it does not judge the decision) |
+| `SBN-EXP-CRITERION` | warning | an experiment with no criterion: "no success criterion written" |
+| `SBN-EXP-REASON` | warning | a `decision` with no `reason` text |
+| `SBN-EXP-EMPTY` | warning | a hypothesis with no experiment under it |
+| `SBN-EXP-ORPHAN` | warning | a node that is not a hypothesis and has no parent |
 
 There is **deliberately no check about whether the observations support the decision**, and none about how many nodes there are. `method`, `date`,
 `source` or `reason` written on a node of another kind is drawn but not checked.
@@ -96,4 +96,4 @@ convention of `ost.tree@1`, `impact.map@1` and the other process types). The pic
 - **Timelines.**
 - **Links across branches.** Each node has one parent.
 
-Gallery example: `website/examples/basics/176-experiment-record.ddn`.
+Gallery example: `website/examples/basics/176-experiment-record.sbnd`.

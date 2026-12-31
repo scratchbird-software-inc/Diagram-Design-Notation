@@ -13,7 +13,7 @@
     const listeners = [];
     const onLanguage = listener => {
         listeners.push(listener);
-        if (window.DDN_APPLY_LANGUAGE && !window.DDN_APPLY_LANGUAGE.listeners) window.DDN_APPLY_LANGUAGE.listeners = listeners;
+        if (window.SBN_APPLY_LANGUAGE && !window.SBN_APPLY_LANGUAGE.listeners) window.SBN_APPLY_LANGUAGE.listeners = listeners;
     };
 
     // ----- 1. The hero sheet --------------------------------------------------------------------------------------------------
@@ -49,7 +49,7 @@
                 script.src = root + file; script.onload = resolve; script.onerror = () => reject(Error('Unable to load ' + file));
                 document.body.append(script);
             });
-            Promise.all([load('assets/home-live-file.js'), load('assets/home-live-edit.js')]).then(() => window.DDN_HOME_LIVE_EDIT(host)).catch(error => {
+            Promise.all([load('assets/home-live-file.js'), load('assets/home-live-edit.js')]).then(() => window.SBN_HOME_LIVE_EDIT(host)).catch(error => {
                 started = false; // a later focus may try again
                 sheet.removeAttribute('aria-busy');
                 status.textContent = say('web.home.live.failed');

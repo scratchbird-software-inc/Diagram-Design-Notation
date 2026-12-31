@@ -140,7 +140,7 @@ worse than before.
 ## 7. Worked examples, recomputed by a test
 
 Boxes are 100 × 50 unless stated; a box is written (x, y). Margin 16, spacing 16. All values come from
-`project/tests/ddn/verification/rendering-planner.test.mjs`, which runs the reference code.
+`project/tests/sbn/verification/rendering-planner.test.mjs`, which runs the reference code.
 
 1. **Straight.** A (0, 0) and B (300, 0), one connector A to B, both ends free. A faces east and B faces west; the
    attachment points are the side middles (100, 25) and (300, 25). The route is the straight line `(100,25) (300,25)`.

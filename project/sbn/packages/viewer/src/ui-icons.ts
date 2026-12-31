@@ -29,7 +29,7 @@ const paths: Record<string, string> = {
 };
 export function uiIcon(document: Document, name: string): SVGSVGElement {
     const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
-    svg.classList.add('ddn-ui-icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','16');svg.setAttribute('height','16');
+    svg.classList.add('sbn-ui-icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','16');svg.setAttribute('height','16');
     svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
     path.setAttribute('d',paths[name]??paths.settings!);svg.append(path);return svg;
 }

@@ -1,8 +1,8 @@
-DDN RECIPE fault.tree@1: Fault tree
+SBN RECIPE fault.tree@1: Fault tree
 USE FOR: Work back from a failure to the combinations of causes that can produce it.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Outage as fault.tree@1 : Website outage
     element Down as tree.gate : Website down
@@ -29,4 +29,4 @@ NOTES:
 - Draw the top event as the first gate. Nest the metadata exactly as shown; a dotted metadata.x_gate.type line is not read.
 - Review mode may still warn "Gate needs an and/or type" even when it is set (same warning appears on the gallery example); semantic check is clean.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

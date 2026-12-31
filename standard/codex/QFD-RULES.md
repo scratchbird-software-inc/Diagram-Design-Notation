@@ -71,14 +71,14 @@ caption. A view with no element at all draws nothing.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-QFD-WEIGHT` | error; warning when missing | a weight that is present but is not a finite number that is not negative is an error; a need with no weight is a warning while drafting and an error in a review. The need adds nothing to the importance either way |
-| `DDN-QFD-LINKS` | error | a part that does not read as `title:number`, a number that is negative or not finite, or a title that matches no characteristic |
-| `DDN-QFD-KIND` | error; warning when missing | an unknown kind is an error; an object with no kind is a warning while drafting and an error in a review |
-| `DDN-QFD-DIRECTION` | error | a direction other than `up`, `down` or `target` |
-| `DDN-QFD-CORRELATION` | error; warning when missing | an unknown correlation word, a correlation from or to a need, or from a characteristic to itself is an error; a correlation with no word is a warning while drafting and an error in a review. None of them is drawn |
-| `DDN-QFD-DUPLICATE` | warning | two needs or two characteristics with the same title (ignoring capitals and the spaces at the ends); the same pair of characteristics correlated twice; a characteristic named twice in the links of one need |
-| `DDN-QFD-EMPTY` | warning | no need, or no characteristic |
-| `DDN-QFD-STRENGTHS` | warning while drafting, error in a review | no `qfd_strengths` text |
+| `SBN-QFD-WEIGHT` | error; warning when missing | a weight that is present but is not a finite number that is not negative is an error; a need with no weight is a warning while drafting and an error in a review. The need adds nothing to the importance either way |
+| `SBN-QFD-LINKS` | error | a part that does not read as `title:number`, a number that is negative or not finite, or a title that matches no characteristic |
+| `SBN-QFD-KIND` | error; warning when missing | an unknown kind is an error; an object with no kind is a warning while drafting and an error in a review |
+| `SBN-QFD-DIRECTION` | error | a direction other than `up`, `down` or `target` |
+| `SBN-QFD-CORRELATION` | error; warning when missing | an unknown correlation word, a correlation from or to a need, or from a characteristic to itself is an error; a correlation with no word is a warning while drafting and an error in a review. None of them is drawn |
+| `SBN-QFD-DUPLICATE` | warning | two needs or two characteristics with the same title (ignoring capitals and the spaces at the ends); the same pair of characteristics correlated twice; a characteristic named twice in the links of one need |
+| `SBN-QFD-EMPTY` | warning | no need, or no characteristic |
+| `SBN-QFD-STRENGTHS` | warning while drafting, error in a review | no `qfd_strengths` text |
 
 There is **deliberately no check on the number of needs or characteristics, on the size of a weight or an importance, or on which characteristic comes out highest.**
 
@@ -90,4 +90,4 @@ There is **deliberately no check on the number of needs or characteristics, on t
 - Automatic trade-off or conflict detection from the roof.
 - Normalising weights, ranking the characteristics, relative percentages.
 
-Gallery example: `website/examples/basics/184-qfd-house.ddn`.
+Gallery example: `website/examples/basics/184-qfd-house.sbnd`.

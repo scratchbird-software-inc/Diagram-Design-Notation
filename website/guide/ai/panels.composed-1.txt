@@ -1,8 +1,8 @@
-DDN RECIPE panels.composed@1: Dashboard of panels
+SBN RECIPE panels.composed@1: Dashboard of panels
 USE FOR: Put several finished diagrams on one screen.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 data Sales
     with
@@ -66,4 +66,4 @@ NOTES:
 - columns sets how many panels per row; layout row and column (from 0) place each panel.
 - target must name an existing view; a wrong name is an error. Do not copy the data into the panel.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -28,8 +28,8 @@ second statement per card, it cannot name a column that does not exist, and a re
 cards. The choice comes from the profile contract (`nested_children`: `container` → `object`).
 
 A card written at the top level is in no column. It is listed under the board, marked "(no column)", and
-gives the warning `DDN-KANBAN-NOCOLUMN`, as an unplaced item does in `quadrant.chart@1`. A card in two
-columns is the error `DDN-KANBAN-COLUMN`.
+gives the warning `SBN-KANBAN-NOCOLUMN`, as an unplaced item does in `quadrant.chart@1`. A card in two
+columns is the error `SBN-KANBAN-COLUMN`.
 
 ## Settings (`metadata.x_kanban`)
 
@@ -51,7 +51,7 @@ On a card:
 ## Over the limit
 
 When a column holds more cards than its `wip`, its count is drawn as `cards / limit` (for example
-`4 / 3`) in the warning colour, and the column gives the warning `DDN-KANBAN-WIP`. A column at its limit,
+`4 / 3`) in the warning colour, and the column gives the warning `SBN-KANBAN-WIP`. A column at its limit,
 or under it, shows its count without the limit as `3 / 3` or `2 / 3`: a column with a limit always shows
 the limit.
 
@@ -87,9 +87,9 @@ view "sprint" as "kanban.board@1"
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-KANBAN-WIP` | warning | a column holds more cards than its `wip` |
-| `DDN-KANBAN-NOCOLUMN` | warning | a card is in no column |
-| `DDN-KANBAN-COLUMN` | error | a card is in two columns |
+| `SBN-KANBAN-WIP` | warning | a column holds more cards than its `wip` |
+| `SBN-KANBAN-NOCOLUMN` | warning | a card is in no column |
+| `SBN-KANBAN-COLUMN` | error | a card is in two columns |
 
 ## Not included in this version
 
@@ -100,4 +100,4 @@ view "sprint" as "kanban.board@1"
 
 The drawing arithmetic is in `standard/presentation/rendering-kanban.md`.
 
-Gallery example: `website/examples/basics/150-kanban-board.ddn`.
+Gallery example: `website/examples/basics/150-kanban-board.sbnd`.

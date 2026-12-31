@@ -1,17 +1,17 @@
-// Mermaid sequenceDiagram → DDN UML sequence diagram (uml.sequence@2). Messages keep their order and kind.
+// Mermaid sequenceDiagram → SBN UML sequence diagram (uml.sequence@2). Messages keep their order and kind.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'uml.sequence@2';
-/** A lifeline: `role` is the DDN element role ("object", "uml.actor", …); `activations` run between two messages. */
+/** A lifeline: `role` is the SBN element role ("object", "uml.actor", …); `activations` run between two messages. */
 export interface Participant { id: string; title: string; role: string; line: number; activations?: { from: Message; to?: Message }[] }
 /** `gate` marks a message from/to outside the diagram, `seq` its automatic number, `reply` a `return`; `before` is comment text written just before it. */
 export interface Message { from: string; to: string; text: string; sort: string; line: number; name?: string; gate?: 'source' | 'target'; seq?: string; reply?: boolean; before?: string[] }
 export interface Operand { guard?: string; messages: Message[]; fragments: Fragment[] }
 export interface Fragment { operator: string; operands: Operand[]; line: number }
-/** What a sequence diagram says, whatever notation it came from; `writeSequence` turns it into DDN. */
+/** What a sequence diagram says, whatever notation it came from; `writeSequence` turns it into SBN. */
 export interface SequenceModel { participants: Map<string, Participant>; messages: Message[]; comments: string[]; root: Operand; trailing?: string[] }
 
-// Mermaid arrows, longest first → DDN message sort.
+// Mermaid arrows, longest first → SBN message sort.
 const ARROWS: [string, string, string?][] = [
     ['<<-->>', 'synch', 'a two-way message is drawn one way'], ['<<->>', 'synch', 'a two-way message is drawn one way'],
     ['-->>', 'reply'], ['->>', 'synch'], ['--x', 'asynch', 'a cross end is drawn as an asynchronous message'], ['-x', 'asynch', 'a cross end is drawn as an asynchronous message'],
@@ -45,7 +45,7 @@ export function sequence(lines: Line[], title: string | undefined, notes: Notes)
         if (/^autonumber\b/.test(t)) { notes.dropped(n, 'Automatic message numbering not carried'); continue; }
         if (/^(activate|deactivate)\s/.test(t)) { notes.dropped(n, 'Activation bars not carried'); continue; }
         if ((m = /^box\b(.*)$/.exec(t))) { boxes++; notes.dropped(n, 'Box grouping of participants not carried' + (m[1]!.trim() ? ': ' + m[1]!.trim() : '')); continue; }
-        if ((m = /^note\s+(left of|right of|over)\s+([^:]+):\s*(.*)$/i.exec(t))) { comments.push(`Note ${m[1]} ${m[2]!.trim()}: ${label(m[3]!)}`); notes.approximated(n, 'Note kept as a comment in the DDN text'); continue; }
+        if ((m = /^note\s+(left of|right of|over)\s+([^:]+):\s*(.*)$/i.exec(t))) { comments.push(`Note ${m[1]} ${m[2]!.trim()}: ${label(m[3]!)}`); notes.approximated(n, 'Note kept as a comment in the SBN text'); continue; }
         if ((m = /^(loop|alt|opt|par|critical|break)\b\s*(.*)$/.exec(t))) {
             const operand: Operand = { messages: [], fragments: [], ...(m[2]!.trim() ? { guard: m[2]!.trim() } : {}) };
             const fragment: Fragment = { operator: OPERATORS[m[1]!]!, operands: [operand], line: n };
@@ -83,14 +83,14 @@ export function sequence(lines: Line[], title: string | undefined, notes: Notes)
     return writeSequence({ participants, messages, comments, root }, title, notes, PROFILE, 'sequenceDiagram');
 }
 
-/** Write a sequence model as DDN (uml.sequence@2): lifelines, messages in order, combined fragments on their first message. */
+/** Write a sequence model as SBN (uml.sequence@2): lifelines, messages in order, combined fragments on their first message. */
 export function writeSequence(model: SequenceModel, title: string | undefined, notes: Notes, profile: string, diagram: string): ConversionResult {
     const { participants, messages, comments, root } = model;
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'Sequence');
     const ids = new Map([...participants.keys()].map(id => [id, names.name(id)]));
     messages.forEach((message, index) => { message.name = names.fresh(`message ${index + 1}`); });
-    // A fragment is recorded on its first message (DDN's x_fragment), listing the messages of each operand.
+    // A fragment is recorded on its first message (SBN's x_fragment), listing the messages of each operand.
     const holder = new Map<Message, Fragment[]>();
     const first = (operand: Operand): Message | undefined => operand.messages[0] ?? operand.fragments.map(f => f.operands.map(first).find(Boolean)).find(Boolean);
     const toRecord = (fragment: Fragment): Record<string, unknown> | undefined => {
@@ -123,5 +123,5 @@ export function writeSequence(model: SequenceModel, title: string | undefined, n
         out.line(2, 'with').block(3, { id: message.name!, metadata: { x_message: { sort: message.sort, ...(message.gate ? { gate: message.gate } : {}), ...(message.seq ? { seq: message.seq } : {}) }, ...(message.reply ? { x_return: true } : {}), ...(fragments[0] ? { x_fragment: fragments[0] } : {}) } });
     }
     for (const comment of model.trailing ?? []) out.comment(1, comment);
-    return { ddn: out.toString(), diagram, profile, report: notes.list };
+    return { sbn: out.toString(), diagram, profile, report: notes.list };
 }

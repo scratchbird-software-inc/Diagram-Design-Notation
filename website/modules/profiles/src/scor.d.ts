@@ -29,7 +29,7 @@ export interface ScorObjectInput {
     readonly note?: unknown;
     readonly members?: readonly string[];
 }
-export type ScorCode = 'DDN-SCOR-CATEGORY' | 'DDN-SCOR-PROCESS' | 'DDN-SCOR-MEASURE' | 'DDN-SCOR-KIND' | 'DDN-SCOR-OUTSIDE' | 'DDN-SCOR-DUPLICATE' | 'DDN-SCOR-EMPTY';
+export type ScorCode = 'SBN-SCOR-CATEGORY' | 'SBN-SCOR-PROCESS' | 'SBN-SCOR-MEASURE' | 'SBN-SCOR-KIND' | 'SBN-SCOR-OUTSIDE' | 'SBN-SCOR-DUPLICATE' | 'SBN-SCOR-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface ScorIssue {
     readonly code: ScorCode;

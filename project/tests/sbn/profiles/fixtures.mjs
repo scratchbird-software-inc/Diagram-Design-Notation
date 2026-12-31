@@ -1,7 +1,7 @@
 import { createGraphFixture, graphFixtureProfiles } from '../browser/graph-profiles.fixtures.mjs';
 import { dataProfileFixture, fixtureProfiles } from '../browser/data-profile-fixtures.mjs';
 export const nativeSources = {
-    'ddn@1': 'erd Sales\n    Customer\n    Order\n    connect Customer to Order\n',
+    'sbn@1': 'erd Sales\n    Customer\n    Order\n    connect Customer to Order\n',
     'mindmap.basic@1': 'mindmap Product\n    Research\n        Interviews\n    Delivery\n',
     'concept.map@1': 'view Knowledge as concept.map@1\n    element Concept as object\n    element Evidence as object\n    connect Concept to Evidence as assoc : supports\n',
     'table.records@1': 'data Tasks\n    task.owner\n    Design.Alex\n    Build.Sam\nview Records as table.records@1\n    with\n        projection.options\n            records Tasks\n            columns 2\n            missing gap\n',
@@ -26,4 +26,4 @@ export function documentSource(document, { quoteText, serializeProperties }) {
     for (const record of document.views ?? []) emit(`view ${quoteText(record.name ?? record.id)} as ${quoteText(record.profile)}`, record, ['name', 'profile']);
     return lines.join('\n');
 }
-export const sourceSet = text => ({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true }] });
+export const sourceSet = text => ({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true }] });

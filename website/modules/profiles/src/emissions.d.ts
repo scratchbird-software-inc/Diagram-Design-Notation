@@ -36,7 +36,7 @@ export interface EmissionsOptions {
     readonly period_end?: unknown;
     readonly approach?: unknown;
 }
-export type EmissionsCode = 'DDN-EMISSIONS-KIND' | 'DDN-EMISSIONS-NAME' | 'DDN-EMISSIONS-SCOPE' | 'DDN-EMISSIONS-AMOUNT' | 'DDN-EMISSIONS-UNIT' | 'DDN-EMISSIONS-EVIDENCE' | 'DDN-EMISSIONS-FACTOR' | 'DDN-EMISSIONS-NOFACTOR' | 'DDN-EMISSIONS-MISMATCH' | 'DDN-EMISSIONS-LINK' | 'DDN-EMISSIONS-BOUNDARY' | 'DDN-EMISSIONS-PERIOD' | 'DDN-EMISSIONS-DUPLICATE' | 'DDN-EMISSIONS-LIMIT' | 'DDN-EMISSIONS-OUTSIDE' | 'DDN-EMISSIONS-EMPTY';
+export type EmissionsCode = 'SBN-EMISSIONS-KIND' | 'SBN-EMISSIONS-NAME' | 'SBN-EMISSIONS-SCOPE' | 'SBN-EMISSIONS-AMOUNT' | 'SBN-EMISSIONS-UNIT' | 'SBN-EMISSIONS-EVIDENCE' | 'SBN-EMISSIONS-FACTOR' | 'SBN-EMISSIONS-NOFACTOR' | 'SBN-EMISSIONS-MISMATCH' | 'SBN-EMISSIONS-LINK' | 'SBN-EMISSIONS-BOUNDARY' | 'SBN-EMISSIONS-PERIOD' | 'SBN-EMISSIONS-DUPLICATE' | 'SBN-EMISSIONS-LIMIT' | 'SBN-EMISSIONS-OUTSIDE' | 'SBN-EMISSIONS-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface EmissionsIssue {
     readonly code: EmissionsCode;

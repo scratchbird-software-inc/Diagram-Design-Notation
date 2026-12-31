@@ -70,11 +70,11 @@ The drawing arithmetic is in `standard/presentation/rendering-incident.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-INCIDENT-TIME` | error; for a time that is only missing, an error in a review and a warning while drafting | an entry has no time (missing), or its time cannot be read (always an error) |
-| `DDN-INCIDENT-ORDER` | warning | a `mitigated` or `resolved` entry is earlier than the first `detected` entry |
-| `DDN-INCIDENT-KIND` | error in a review, warning while drafting | an entry has no kind, or a kind that is not one of the six |
-| `DDN-INCIDENT-STATE` | warning | a hypothesis or an action has no state, or a state its kind does not have |
-| `DDN-INCIDENT-NOBEGIN` | warning | the view has entries and none of them is `detected` (an empty view has no warning) |
+| `SBN-INCIDENT-TIME` | error; for a time that is only missing, an error in a review and a warning while drafting | an entry has no time (missing), or its time cannot be read (always an error) |
+| `SBN-INCIDENT-ORDER` | warning | a `mitigated` or `resolved` entry is earlier than the first `detected` entry |
+| `SBN-INCIDENT-KIND` | error in a review, warning while drafting | an entry has no kind, or a kind that is not one of the six |
+| `SBN-INCIDENT-STATE` | warning | a hypothesis or an action has no state, or a state its kind does not have |
+| `SBN-INCIDENT-NOBEGIN` | warning | the view has entries and none of them is `detected` (an empty view has no warning) |
 
 **Drafts.** A time or a kind that is missing, and a kind that is unknown, is an **error when the file is checked as finished** (review
 level) and a **warning while it is a draft**, so that a new entry, not yet filled in, can still be edited (the convention of
@@ -90,4 +90,4 @@ is the same either way: an entry with no kind or an unknown kind has a dashed gr
 - **Links that are followed.** A runbook is text.
 - **Time-zone conversion**, and any **service-level judgement** (no entry or span is called late or within target).
 
-Gallery example: `website/examples/basics/154-incident-timeline.ddn`.
+Gallery example: `website/examples/basics/154-incident-timeline.sbnd`.

@@ -1,4 +1,4 @@
-import type { Bounds } from '@ddn/types';
+import type { Bounds } from '@sbn/types';
 import { type DataRecord, type LocatedRecord } from './model.js';
 import type { ProjectedRecord } from './project-core.js';
 /** The sentence under the caption: every level and every gap in the picture is the author's. */

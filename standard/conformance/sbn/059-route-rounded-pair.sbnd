@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 element "conf::a" as "state.state"
     with
@@ -32,7 +32,7 @@ relation "conf::r2" as "state.transition"
                 definition
                     id "conf::a"
 
-view "view" as "ddn@1"
+view "view" as "sbn@1"
     with
         id "view"
         title "A pair between rounded boxes"

@@ -1,8 +1,8 @@
-DDN RECIPE csf.profile@1: Cybersecurity profile
+SBN RECIPE csf.profile@1: Cybersecurity profile
 USE FOR: Which security outcomes are we at now, where do we want to be, what is the proof, and what will we do about the gap?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Payments as csf.profile@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - The Gap word (below target, at target, above target) and the caption counts are drawn for you. There is no score and no maturity rating.
 - Warnings: a state above the lowest with no `evidence`, below target with no `action`, a missing profile name or levels, a repeated outcome identifier.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

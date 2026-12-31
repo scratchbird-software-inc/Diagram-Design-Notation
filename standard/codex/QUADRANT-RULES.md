@@ -20,7 +20,7 @@ scores. It is display only: scores are written by the author, never computed.
 | `y` | 0 to 1, bottom to top |
 
 An item without both scores is listed under the plot, marked "(no position)", and gives the warning
-`DDN-QUADRANT-POSITION`. A score outside 0–1 is an error.
+`SBN-QUADRANT-POSITION`. A score outside 0–1 is an error.
 
 ## Labels (projection options)
 
@@ -52,4 +52,4 @@ view "priorities" as "quadrant.chart@1"
 
 Computing scores from data, and charts with more than two axes.
 
-Gallery example: `website/examples/basics/119-quadrant-chart.ddn`.
+Gallery example: `website/examples/basics/119-quadrant-chart.sbnd`.

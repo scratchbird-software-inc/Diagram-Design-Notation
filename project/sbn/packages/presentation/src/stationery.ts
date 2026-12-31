@@ -1,10 +1,10 @@
-import type { Bounds, Json, Matrix, Primitive } from '@ddn/types';
+import type { Bounds, Json, Matrix, Primitive } from '@sbn/types';
 import type { ProjectedRecord } from './project.js';
 import { array, object, pathValue, str } from './model.js';
 
 type Paint = Record<string, Json>;
 type Point = readonly [number, number];
-const marker = 'ddn-decoration';
+const marker = 'sbn-decoration';
 const finite = (value: unknown, fallback: number, min: number, max: number): number => typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
 const color = (value: unknown, fallback: string): string => typeof value === 'string' && /^(?:transparent|#[\da-f]{3}|#[\da-f]{6}|#[\da-f]{8})$/i.test(value) ? value : fallback;
 const defaults: Record<string, string> = { 'push-pin': '#df4545', 'round-pin': '#45a3da', 'paper-clip': '#5b83b4', 'binder-clip': '#3b414b', tape: '#e4c788' };
@@ -145,7 +145,7 @@ function shadow(bounds: Bounds, input: unknown): { primitives: Primitive[]; boun
  * not individual data marks or cells. */
 export function decoratePaper(entry: ProjectedRecord): ProjectedRecord {
     const item = entry.item;
-    if (entry.definition.record.category === 'relation' || item.layer === 'relations' || item.primitives.some(primitive => 'paint' in primitive && (primitive.paint[marker] || primitive.paint['ddn-texture'])) || entry.definition.owner === 'view' && item.layer !== 'views') return entry;
+    if (entry.definition.record.category === 'relation' || item.layer === 'relations' || item.primitives.some(primitive => 'paint' in primitive && (primitive.paint[marker] || primitive.paint['sbn-texture'])) || entry.definition.owner === 'view' && item.layer !== 'views') return entry;
     const paper = str(pathValue(entry.effective, 'style.paper'), 'plain'), settings = entry.effective.shadow;
     const textureValue = pathValue(entry.effective, 'background.texture');
     const texture = textureValue && typeof textureValue === 'object' && !Array.isArray(textureValue) ? textureValue as Record<string, Json> : undefined;
@@ -171,7 +171,7 @@ export function decoratePaper(entry: ProjectedRecord): ProjectedRecord {
                 extent = union(extent, { ...sheet, width: w + 1, height: h + 1 });
             }
         }
-        const sheet: Primitive[] = [p(outer.kind === 'path' ? outer.d : rectangle(surface), { ...outer.paint, fill, ...(texture ? { 'ddn-texture': texture } : {}) })];
+        const sheet: Primitive[] = [p(outer.kind === 'path' ? outer.d : rectangle(surface), { ...outer.paint, fill, ...(texture ? { 'sbn-texture': texture } : {}) })];
         const band = Math.min(h * .13, 24);
         sheet.push(p(rectangle({ x: x + 1, y: y + 1, width: Math.max(0, w - 2), height: band }), { fill: shade(fill, .28), opacity: .48 }));
         if (paper === 'pad') {
@@ -185,7 +185,7 @@ export function decoratePaper(entry: ProjectedRecord): ProjectedRecord {
         // polygon/path symbols. It never replaces their semantic geometry.
         const index = outerIndex >= 0 ? outerIndex : primitives.findIndex(primitive => primitive.kind === 'path' && /z\s*$/i.test(primitive.d) && primitive.paint.fill !== 'none' || primitive.kind === 'ellipse' && primitive.bounds.width >= local.width * .75 && primitive.bounds.height >= local.height * .75);
         const target = primitives[index];
-        if (target && 'paint' in target) { primitives[index] = { ...target, paint: { ...target.paint, 'ddn-texture': texture } }; outerIndex = index; }
+        if (target && 'paint' in target) { primitives[index] = { ...target, paint: { ...target.paint, 'sbn-texture': texture } }; outerIndex = index; }
     }
     for (const decoration of decorations) {
         const size = finite(decoration.size, 32, 8, 128), rotation = finite(decoration.rotation, 0, -180, 180) * Math.PI / 180, opacity = finite(decoration.opacity, 1, 0, 1);

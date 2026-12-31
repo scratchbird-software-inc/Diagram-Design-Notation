@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {sourceSet,profileSource} from '../profiles/fixtures.mjs';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=(name,file='index.js')=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/${file}`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=(name,file='index.js')=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/${file}`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {resolveProperties}=await load('defaults');
 const {projectSnapshot,records,refKey}=await load('presentation');
 const language=await load('language');
 const measure=(value,size)=>value.length*size*.58;
 const presets=[[1280,720],[1920,1080],[2048,1080],[2560,1440],[3840,2160],[7680,4320]];
-async function fixture(profile='ddn@1',text) {
+async function fixture(profile='sbn@1',text) {
  const runtime=createRuntime(createCompleteRuntimeOptions()); const opened=await runtime.open(sourceSet(text??profileSource(profile,language)));
  const snapshot=runtime.snapshot(); runtime.destroy(); assert.ok(snapshot,JSON.stringify(opened.diagnostics)); return snapshot;
 }
@@ -29,7 +29,7 @@ const frame=result=>result.entries.find(entry=>entry.definition.owner==='view');
 const inside=(a,b)=>a.x>=b.x-.001&&a.y>=b.y-.001&&a.x+a.width<=b.x+b.width+.001&&a.y+a.height<=b.y+b.height+.001;
 
 test('every TV size has exact fixed bounds for graph, table, chart and fishbone profiles',async()=>{
- for(const profile of ['ddn@1','mindmap.basic@1','table.records@1','org.tree@1','chart.basic@1','fishbone.basic@1']){
+ for(const profile of ['sbn@1','mindmap.basic@1','table.records@1','org.tree@1','chart.basic@1','fishbone.basic@1']){
   const snapshot=await fixture(profile);
   for(const [width,height] of presets){
    const result=render(snapshot,{width,height,scale:height/1080,padding:32,fit:'contain'}), outer=frame(result).item.bounds;
@@ -41,7 +41,7 @@ test('every TV size has exact fixed bounds for graph, table, chart and fishbone 
 });
 
 test('TV content uses consistent relative sizes across HD, Full HD, 4K and 8K',async()=>{
- const snapshot=await fixture('ddn@1');
+ const snapshot=await fixture('sbn@1');
  const results=presets.filter(([width])=>[1280,1920,3840,7680].includes(width)).map(([width,height])=>render(snapshot,{width,height,scale:height/1080,padding:32,fit:'contain'}));
  const normalized=result=>result.entries.filter(entry=>entry.definition.owner!=='view').map(entry=>({id:entry.item.occurrence,bounds:Object.fromEntries(Object.entries(entry.item.bounds).map(([key,value])=>[key,Math.round(value/(result.bounds.height/1080)*1000)/1000]))}));
  for(const result of results.slice(1)) assert.deepEqual(normalized(result),normalized(results[0]));
@@ -49,7 +49,7 @@ test('TV content uses consistent relative sizes across HD, Full HD, 4K and 8K',a
 
 test('contain fits remote pinned geometry and relations; none clips without expanding the surface',async()=>{
  const text='element First as entity\nelement Second as entity\nconnect First to Second as assoc named Link\nerd Sales\n    with\n        layout.algorithm manual\n    use First\n        with\n            position.x -400\n            position.y -200\n            pinned true\n    use Second\n        with\n            position.x 4000\n            position.y 2400\n            pinned true\n    use Link\n';
- const snapshot=await fixture('ddn@1',text), base={width:1920,height:1080,scale:1,padding:32};
+ const snapshot=await fixture('sbn@1',text), base={width:1920,height:1080,scale:1,padding:32};
  const contain=render(snapshot,{...base,fit:'contain'});
  assert.equal(contain.bounds.width,1920);assert.equal(contain.bounds.height,1080);
  for(const entry of contain.entries) assert.ok(inside(entry.item.bounds,contain.bounds));
@@ -64,7 +64,7 @@ test('contain fits remote pinned geometry and relations; none clips without expa
 });
 
 test('fixed-view transform is composable and invertible for source coordinates, images and hit bounds',async()=>{
- const snapshot=await fixture('ddn@1','element Customer as entity\nerd Sales\n    with\n        layout.algorithm manual\n    use Customer\n        with\n            position.x 300\n            position.y 180\n            pinned true\n');
+ const snapshot=await fixture('sbn@1','element Customer as entity\nerd Sales\n    with\n        layout.algorithm manual\n    use Customer\n        with\n            position.x 300\n            position.y 180\n            pinned true\n');
  const dynamic=render(snapshot), fixed=render(snapshot,{width:3840,height:2160,scale:2,padding:32,fit:'contain'});
  const a=dynamic.entries.find(entry=>entry.definition.record.name==='Customer'),b=fixed.entries.find(entry=>entry.definition.record.name==='Customer'),m=b.surfaceTransform;
  assert.equal(m[0],2);assert.equal(m[3],2);
@@ -75,7 +75,7 @@ test('fixed-view transform is composable and invertible for source coordinates, 
 });
 
 test('dynamic layouts are unchanged and multiple fixed views reserve their physical extents',async()=>{
- const snapshot=await fixture('ddn@1','erd First\n    Customer\nerd Second\n    Order\n');
+ const snapshot=await fixture('sbn@1','erd First\n    Customer\nerd Second\n    Order\n');
  const normal=render(snapshot),dynamic=render(snapshot,{preset:'dynamic',width:null,height:null,scale:1});
  assert.deepEqual(normal.items,dynamic.items);
  const nullSurface=render(snapshot,{width:null,height:null,scale:1,padding:32,fit:'contain'});
@@ -90,7 +90,7 @@ test('dynamic layouts are unchanged and multiple fixed views reserve their physi
 
 test('fixed surfaces contain frame decoration, legend text and standalone image transforms',async()=>{
  const text='asset Image as resource from computer.svg\n    with\n        media_type "image/svg+xml"\nelement Computer as object\n    with\n        symbol.mode image\n        symbol.image Image\n        symbol.label none\nelement Note as note\n    with\n        style.paper note\nconnect Computer to Note as assoc named Connection\nerd Dashboard\n    with\n        legend.mode numbers\n        shadow.kind offset\n        shadow.lift 50\n        style.paper pad\n    use Computer\n    use Note\n    use Connection\n';
- const snapshot=await fixture('ddn@1',text), surface={width:3840,height:2160,scale:2,padding:32,fit:'contain'};
+ const snapshot=await fixture('sbn@1',text), surface={width:3840,height:2160,scale:2,padding:32,fit:'contain'};
  const result=render(snapshot,surface),outer=frame(result);
  assert.deepEqual(result.bounds,{x:0,y:0,width:3840,height:2160});
  assert.deepEqual(outer.item.clip,outer.item.bounds);

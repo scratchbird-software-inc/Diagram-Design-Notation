@@ -7,7 +7,7 @@ certifies anything, never runs or schedules inspection, and never says that a cr
 ## What this version covers, and what it does not
 
 The catalogue entry says "Quality/control plans linking steps, characteristics, methods, acceptance criteria, responsibilities and evidence" and excludes "certification or the execution of
-inspection equipment". DDN is a notation, so **this profile writes down a plan; it does not run one**. A plan that is drawn here is not a certified plan, and nothing here says that a step
+inspection equipment". SBN is a notation, so **this profile writes down a plan; it does not run one**. A plan that is drawn here is not a certified plan, and nothing here says that a step
 was carried out or a criterion met.
 
 **Not in version 1:** certification, inspection scheduling or frequency calculation, sampling plans, statistical rules, reaction plans as structured data (a reaction plan can be written in
@@ -74,14 +74,14 @@ automatic step numbers and the link numbers. There is no coverage score, no comp
 
 | Code | Severity | Condition |
 |---|---|---|
-| `DDN-QPLAN-PLAN` | warning while drafting, error in a review | No `plan` text is written |
-| `DDN-QPLAN-KIND` | error | An `x_qplan.kind` other than `step` |
-| `DDN-QPLAN-LISTS` | error | `methods`, `criteria` or `evidence` has more items than `characteristics` |
-| `DDN-QPLAN-CRITERION` | warning | A characteristic with no acceptance criterion at the same position ("characteristic without an acceptance criterion") |
-| `DDN-QPLAN-METHOD` | warning | A characteristic with no method at the same position |
-| `DDN-QPLAN-OWNER` | warning | A step with controls and no `owner` |
-| `DDN-QPLAN-LINK` | error | A link to or from something that is not a step, from a step to itself, or to an earlier step in the order written |
-| `DDN-QPLAN-DUPLICATE` | warning | Two steps with the same number text, or the same link written twice |
-| `DDN-QPLAN-EMPTY` | warning | No step at all |
+| `SBN-QPLAN-PLAN` | warning while drafting, error in a review | No `plan` text is written |
+| `SBN-QPLAN-KIND` | error | An `x_qplan.kind` other than `step` |
+| `SBN-QPLAN-LISTS` | error | `methods`, `criteria` or `evidence` has more items than `characteristics` |
+| `SBN-QPLAN-CRITERION` | warning | A characteristic with no acceptance criterion at the same position ("characteristic without an acceptance criterion") |
+| `SBN-QPLAN-METHOD` | warning | A characteristic with no method at the same position |
+| `SBN-QPLAN-OWNER` | warning | A step with controls and no `owner` |
+| `SBN-QPLAN-LINK` | error | A link to or from something that is not a step, from a step to itself, or to an earlier step in the order written |
+| `SBN-QPLAN-DUPLICATE` | warning | Two steps with the same number text, or the same link written twice |
+| `SBN-QPLAN-EMPTY` | warning | No step at all |
 
 There is **no diagnostic** about the number of steps or controls, or about an empty evidence cell.

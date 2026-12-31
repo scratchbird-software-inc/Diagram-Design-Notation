@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/stockflow.js')));
-const example=readFileSync('website/examples/basics/211-stock-flow.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/stockflow.js')));
+const example=readFileSync('website/examples/basics/211-stock-flow.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -16,7 +16,7 @@ const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=(x,pad)=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`${' '.repeat(pad)}metadata.x_stock.${k} ${val(v)}`).join('\n');
 const el=(id,title,x={})=>`    element ${id} as object${title?' : '+title:''}\n`+(Object.keys(x).length?`        with\n${meta(x,12)}\n`:'');
 const flow=(a,b,x={})=>`    connect ${a} to ${b} as assoc\n`+(Object.keys(x).length?`        with\n${meta(x,12)}\n`:'');
-const view=(opts,...parts)=>`version ddn-next-1\n\nview V as stock.flow@1\n    with\n        id "v"\n`+(opts?`        projection\n            options\n${Object.entries(opts).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n`:'')+parts.join('');
+const view=(opts,...parts)=>`version sbnd_v1.00\n\nview V as stock.flow@1\n    with\n        id "v"\n`+(opts?`        projection\n            options\n${Object.entries(opts).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n`:'')+parts.join('');
 const run=(opts,...parts)=>verify(view(opts,...parts),'review'),draft=(opts,...parts)=>verify(view(opts,...parts),'semantic');
 const OPT={step:1,horizon:4};
 const base=(extra='')=>el('S','Pop',{kind:'stock',initial:10})+el('C','',{kind:'cloud'})+flow('C','S',{rate:'1'})+extra;
@@ -79,7 +79,7 @@ test('the auxiliaries are computed in the order of what they read, whatever the 
 test('the step limit: 10,000 steps run, 10,001 are an error and nothing is cut short; the horizon must be a whole number of steps',()=>{
  const m=[node('s','S','stock',{initial:1}),node('c','','cloud')],f=[link('f','c','s','1')];
  const big=sim(m,f,{step:.001,horizon:10});assert.equal(big.simulation.n,10000);assert.equal(big.simulation.rows.length,11);assert.equal(series(big).length,198);
- const over=sim(m,f,{step:.001,horizon:10.001});assert.equal(over.simulation,undefined);assert.deepEqual(over.issues.map(i=>i.code),['DDN-STOCKFLOW-OPTION']);assert.match(over.issues[0].message,/10001 steps/);
+ const over=sim(m,f,{step:.001,horizon:10.001});assert.equal(over.simulation,undefined);assert.deepEqual(over.issues.map(i=>i.code),['SBN-STOCKFLOW-OPTION']);assert.match(over.issues[0].message,/10001 steps/);
  const frac=sim(m,f,{step:3,horizon:10});assert.equal(frac.simulation,undefined);assert.match(frac.issues[0].message,/whole number of steps/);
  const tiny=sim(m,f,{step:3,horizon:1});assert.equal(tiny.simulation,undefined);
  // a step that is not exact in binary still divides: 0.1 into 1
@@ -103,18 +103,18 @@ test('the table: at most 200 rows (an explicit report_every that gives more is a
  assert.equal(sim(m,f,{step:1,horizon:199,reportEvery:1}).simulation.rows.length,200);
  const bad=sim(m,f,{step:1,horizon:200,reportEvery:1});assert.equal(bad.simulation,undefined);assert.match(bad.issues[0].message,/201 rows/);
  const ok=sim(m,f,{step:1,horizon:200,reportEvery:2});assert.equal(ok.simulation.rows.length,101);
- for(const v of ['0','1.5','abc','-2'])assert.ok(sim(m,f,{step:1,horizon:4,reportEvery:v}).issues.some(i=>i.code==='DDN-STOCKFLOW-OPTION'),v);
+ for(const v of ['0','1.5','abc','-2'])assert.ok(sim(m,f,{step:1,horizon:4,reportEvery:v}).issues.some(i=>i.code==='SBN-STOCKFLOW-OPTION'),v);
 });
 test('a failed computation is an error and no table and no plot is made, never a number',()=>{
  const m=(rate,s0=1)=>[sim([node('s','S','stock',{initial:s0}),node('c','','cloud')],[link('f','c','s',rate)],{step:1,horizon:5}),];
  const cases={'1 / (3 - time)':/divide|zero/i,'ln(2 - time)':/ln|logarithm|above zero|positive/i,'sqrt(2 - time)':/sqrt|square root|negative/i};
  for(const [rate,why] of Object.entries(cases)){
-  const [r]=m(rate);assert.equal(r.simulation,undefined);const i=r.issues.find(x=>x.code==='DDN-STOCKFLOW-SIMULATION');assert.ok(i,rate);assert.ok(i.error);assert.match(i.message,why);assert.match(i.message,/step \d+ of 5 at time/);
+  const [r]=m(rate);assert.equal(r.simulation,undefined);const i=r.issues.find(x=>x.code==='SBN-STOCKFLOW-SIMULATION');assert.ok(i,rate);assert.ok(i.error);assert.match(i.message,why);assert.match(i.message,/step \d+ of 5 at time/);
   assert.ok(r.notSimulated.length>0);
  }
- const [boom]=m('S * S',1e100);assert.equal(boom.simulation,undefined);assert.ok(boom.issues.some(i=>i.code==='DDN-STOCKFLOW-SIMULATION'));
+ const [boom]=m('S * S',1e100);assert.equal(boom.simulation,undefined);assert.ok(boom.issues.some(i=>i.code==='SBN-STOCKFLOW-SIMULATION'));
  // the time of the failure is the time of the stage: 1 / (3 - time) fails at the stage time 3, in step 3
- const [r3]=m('1 / (3 - time)');assert.match(r3.issues.find(x=>x.code==='DDN-STOCKFLOW-SIMULATION').message,/step 3 of 5 at time 3/);
+ const [r3]=m('1 / (3 - time)');assert.match(r3.issues.find(x=>x.code==='SBN-STOCKFLOW-SIMULATION').message,/step 3 of 5 at time 3/);
 });
 test('numbers are shown to 6 significant digits',()=>{
  const r=sim([node('s','S','stock',{initial:1}),node('c','','cloud')],[link('f','c','s','1 / 3')],{step:1,horizon:1});
@@ -125,41 +125,41 @@ test('static checks: each rule has its code, and a missing value is a warning wh
  // [name, options, parts, code, review severity, draft severity]
  const E=(c)=>[c,'error','error'],M=(c)=>[c,'error','warning'],W=(c)=>[c,'warning','warning'];
  const cases=[
-  ['unknown kind',OPT,el('S','Pop',{kind:'tank',initial:1})+el('T','Pop2',{kind:'stock',initial:1}),E('DDN-STOCKFLOW-KIND')],
-  ['kind missing',OPT,el('S','Pop',{initial:1})+el('T','Pop2',{kind:'stock',initial:1}),M('DDN-STOCKFLOW-KIND')],
-  ['unused field',OPT,base(el('T','Other',{kind:'stock',initial:1,formula:'2'})),W('DDN-STOCKFLOW-KIND')],
-  ['symbol not a name',OPT,base(el('T','Other',{kind:'constant',value:1,symbol:'1x'})),E('DDN-STOCKFLOW-SYMBOL')],
-  ['symbol reserved',OPT,base(el('T','time',{kind:'constant',value:1})),E('DDN-STOCKFLOW-SYMBOL')],
-  ['symbol function name',OPT,base(el('T','Other',{kind:'constant',value:1,symbol:'max'})),E('DDN-STOCKFLOW-SYMBOL')],
-  ['symbol twice',OPT,base(el('T','Pop',{kind:'constant',value:1})),E('DDN-STOCKFLOW-SYMBOL')],
-  ['no title',OPT,base(el('T','',{kind:'constant',value:1})),M('DDN-STOCKFLOW-SYMBOL')],
-  ['initial missing',OPT,el('S','Pop',{kind:'stock'}),M('DDN-STOCKFLOW-VALUE')],
-  ['initial not a number',OPT,el('S','Pop',{kind:'stock',initial:'lots'}),E('DDN-STOCKFLOW-VALUE')],
-  ['value missing',OPT,base(el('T','Other',{kind:'constant'})),M('DDN-STOCKFLOW-VALUE')],
-  ['value not a number',OPT,base(el('T','Other',{kind:'constant',value:'1,5'})),E('DDN-STOCKFLOW-VALUE')],
-  ['formula missing',OPT,base(el('T','Other',{kind:'auxiliary'})),M('DDN-STOCKFLOW-EXPRESSION')],
-  ['formula does not read',OPT,base(el('T','Other',{kind:'auxiliary',formula:'1 +'})),E('DDN-STOCKFLOW-EXPRESSION')],
-  ['rate missing',OPT,el('S','Pop',{kind:'stock',initial:1})+el('C','',{kind:'cloud'})+flow('C','S'),M('DDN-STOCKFLOW-EXPRESSION')],
-  ['rate unknown symbol',OPT,el('S','Pop',{kind:'stock',initial:1})+el('C','',{kind:'cloud'})+flow('C','S',{rate:'nothing * 2'}),E('DDN-STOCKFLOW-EXPRESSION')],
-  ['auxiliaries loop',OPT,base(el('A1','a1',{kind:'auxiliary',formula:'a2'})+el('A2','a2',{kind:'auxiliary',formula:'a1'})),E('DDN-STOCKFLOW-CYCLE')],
-  ['auxiliary reads itself',OPT,base(el('A1','a1',{kind:'auxiliary',formula:'a1 + 1'})),E('DDN-STOCKFLOW-CYCLE')],
-  ['flow end is a constant',OPT,base(el('K','k',{kind:'constant',value:1})+flow('K','S',{rate:'1'})),E('DDN-STOCKFLOW-FLOW')],
-  ['flow to itself',OPT,base(flow('S','S',{rate:'1'})),E('DDN-STOCKFLOW-FLOW')],
-  ['flow between clouds',OPT,base(el('D','',{kind:'cloud'})+flow('C','D',{rate:'1'})),E('DDN-STOCKFLOW-FLOW')],
-  ['units differ',OPT,el('A','A',{kind:'stock',initial:1,unit:'kg'})+el('B','B',{kind:'stock',initial:1,unit:'litres'})+flow('A','B',{rate:'1'}),W('DDN-STOCKFLOW-UNIT')],
-  ['step missing',{horizon:4},base(),M('DDN-STOCKFLOW-OPTION')],
-  ['horizon missing',{step:1},base(),M('DDN-STOCKFLOW-OPTION')],
-  ['step zero',{step:0,horizon:4},base(),E('DDN-STOCKFLOW-OPTION')],
-  ['step text',{step:'fine',horizon:4},base(),E('DDN-STOCKFLOW-OPTION')],
-  ['horizon not whole',{step:3,horizon:10},base(),E('DDN-STOCKFLOW-OPTION')],
-  ['too many steps',{step:1,horizon:10001},base(),E('DDN-STOCKFLOW-OPTION')],
-  ['report_every wrong',{step:1,horizon:4,report_every:'often'},base(),E('DDN-STOCKFLOW-OPTION')],
-  ['report_every too many rows',{step:1,horizon:300,report_every:1},base(),E('DDN-STOCKFLOW-OPTION')],
-  ['simulation stops',{step:1,horizon:4},el('S','Pop',{kind:'stock',initial:1})+el('C','',{kind:'cloud'})+flow('C','S',{rate:'1 / (Pop - Pop)'}),E('DDN-STOCKFLOW-SIMULATION')],
-  ['flow kind of an element',OPT,base(flow('C','S',{kind:'stock',rate:'1'})),E('DDN-STOCKFLOW-OUTSIDE')],
-  ['flow as an element',OPT,base(el('F','Births',{kind:'flow'})),E('DDN-STOCKFLOW-OUTSIDE')],
-  ['unknown flow kind',OPT,base(flow('C','S',{kind:'pipe',rate:'1'})),E('DDN-STOCKFLOW-KIND')],
-  ['no stock',OPT,el('C','',{kind:'cloud'}),W('DDN-STOCKFLOW-EMPTY')],
+  ['unknown kind',OPT,el('S','Pop',{kind:'tank',initial:1})+el('T','Pop2',{kind:'stock',initial:1}),E('SBN-STOCKFLOW-KIND')],
+  ['kind missing',OPT,el('S','Pop',{initial:1})+el('T','Pop2',{kind:'stock',initial:1}),M('SBN-STOCKFLOW-KIND')],
+  ['unused field',OPT,base(el('T','Other',{kind:'stock',initial:1,formula:'2'})),W('SBN-STOCKFLOW-KIND')],
+  ['symbol not a name',OPT,base(el('T','Other',{kind:'constant',value:1,symbol:'1x'})),E('SBN-STOCKFLOW-SYMBOL')],
+  ['symbol reserved',OPT,base(el('T','time',{kind:'constant',value:1})),E('SBN-STOCKFLOW-SYMBOL')],
+  ['symbol function name',OPT,base(el('T','Other',{kind:'constant',value:1,symbol:'max'})),E('SBN-STOCKFLOW-SYMBOL')],
+  ['symbol twice',OPT,base(el('T','Pop',{kind:'constant',value:1})),E('SBN-STOCKFLOW-SYMBOL')],
+  ['no title',OPT,base(el('T','',{kind:'constant',value:1})),M('SBN-STOCKFLOW-SYMBOL')],
+  ['initial missing',OPT,el('S','Pop',{kind:'stock'}),M('SBN-STOCKFLOW-VALUE')],
+  ['initial not a number',OPT,el('S','Pop',{kind:'stock',initial:'lots'}),E('SBN-STOCKFLOW-VALUE')],
+  ['value missing',OPT,base(el('T','Other',{kind:'constant'})),M('SBN-STOCKFLOW-VALUE')],
+  ['value not a number',OPT,base(el('T','Other',{kind:'constant',value:'1,5'})),E('SBN-STOCKFLOW-VALUE')],
+  ['formula missing',OPT,base(el('T','Other',{kind:'auxiliary'})),M('SBN-STOCKFLOW-EXPRESSION')],
+  ['formula does not read',OPT,base(el('T','Other',{kind:'auxiliary',formula:'1 +'})),E('SBN-STOCKFLOW-EXPRESSION')],
+  ['rate missing',OPT,el('S','Pop',{kind:'stock',initial:1})+el('C','',{kind:'cloud'})+flow('C','S'),M('SBN-STOCKFLOW-EXPRESSION')],
+  ['rate unknown symbol',OPT,el('S','Pop',{kind:'stock',initial:1})+el('C','',{kind:'cloud'})+flow('C','S',{rate:'nothing * 2'}),E('SBN-STOCKFLOW-EXPRESSION')],
+  ['auxiliaries loop',OPT,base(el('A1','a1',{kind:'auxiliary',formula:'a2'})+el('A2','a2',{kind:'auxiliary',formula:'a1'})),E('SBN-STOCKFLOW-CYCLE')],
+  ['auxiliary reads itself',OPT,base(el('A1','a1',{kind:'auxiliary',formula:'a1 + 1'})),E('SBN-STOCKFLOW-CYCLE')],
+  ['flow end is a constant',OPT,base(el('K','k',{kind:'constant',value:1})+flow('K','S',{rate:'1'})),E('SBN-STOCKFLOW-FLOW')],
+  ['flow to itself',OPT,base(flow('S','S',{rate:'1'})),E('SBN-STOCKFLOW-FLOW')],
+  ['flow between clouds',OPT,base(el('D','',{kind:'cloud'})+flow('C','D',{rate:'1'})),E('SBN-STOCKFLOW-FLOW')],
+  ['units differ',OPT,el('A','A',{kind:'stock',initial:1,unit:'kg'})+el('B','B',{kind:'stock',initial:1,unit:'litres'})+flow('A','B',{rate:'1'}),W('SBN-STOCKFLOW-UNIT')],
+  ['step missing',{horizon:4},base(),M('SBN-STOCKFLOW-OPTION')],
+  ['horizon missing',{step:1},base(),M('SBN-STOCKFLOW-OPTION')],
+  ['step zero',{step:0,horizon:4},base(),E('SBN-STOCKFLOW-OPTION')],
+  ['step text',{step:'fine',horizon:4},base(),E('SBN-STOCKFLOW-OPTION')],
+  ['horizon not whole',{step:3,horizon:10},base(),E('SBN-STOCKFLOW-OPTION')],
+  ['too many steps',{step:1,horizon:10001},base(),E('SBN-STOCKFLOW-OPTION')],
+  ['report_every wrong',{step:1,horizon:4,report_every:'often'},base(),E('SBN-STOCKFLOW-OPTION')],
+  ['report_every too many rows',{step:1,horizon:300,report_every:1},base(),E('SBN-STOCKFLOW-OPTION')],
+  ['simulation stops',{step:1,horizon:4},el('S','Pop',{kind:'stock',initial:1})+el('C','',{kind:'cloud'})+flow('C','S',{rate:'1 / (Pop - Pop)'}),E('SBN-STOCKFLOW-SIMULATION')],
+  ['flow kind of an element',OPT,base(flow('C','S',{kind:'stock',rate:'1'})),E('SBN-STOCKFLOW-OUTSIDE')],
+  ['flow as an element',OPT,base(el('F','Births',{kind:'flow'})),E('SBN-STOCKFLOW-OUTSIDE')],
+  ['unknown flow kind',OPT,base(flow('C','S',{kind:'pipe',rate:'1'})),E('SBN-STOCKFLOW-KIND')],
+  ['no stock',OPT,el('C','',{kind:'cloud'}),W('SBN-STOCKFLOW-EMPTY')],
  ];
  for(const [name,opts,parts,[code,review,drafting]] of cases){
   const r=await run(opts,parts),d=await draft(opts,parts);
@@ -177,9 +177,9 @@ test('no diagnostic judges a model: a stock that goes negative, an element nothi
  assert.deepEqual(codes(r),[]);
 });
 test('every check of the module has a code in the list of the profile and every code is exercised',async()=>{
- const listed=['KIND','SYMBOL','VALUE','EXPRESSION','CYCLE','FLOW','UNIT','OPTION','SIMULATION','OUTSIDE','EMPTY'].map(c=>'DDN-STOCKFLOW-'+c);
- const src=readFileSync('project/ddn/packages/profiles/src/stockflow.ts','utf8');
- const used=new Set([...src.matchAll(/'(DDN-STOCKFLOW-[A-Z]+)'/g)].map(m=>m[1]));
+ const listed=['KIND','SYMBOL','VALUE','EXPRESSION','CYCLE','FLOW','UNIT','OPTION','SIMULATION','OUTSIDE','EMPTY'].map(c=>'SBN-STOCKFLOW-'+c);
+ const src=readFileSync('project/sbn/packages/profiles/src/stockflow.ts','utf8');
+ const used=new Set([...src.matchAll(/'(SBN-STOCKFLOW-[A-Z]+)'/g)].map(m=>m[1]));
  assert.deepEqual([...used].sort(),[...listed].sort());
  const rules=readFileSync('standard/codex/STOCK-FLOW-RULES.md','utf8');for(const c of listed)assert.ok(rules.includes('`'+c+'`'),c);
 });

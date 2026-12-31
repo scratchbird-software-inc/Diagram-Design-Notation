@@ -1,4 +1,4 @@
-import type { Json, Ref, Runtime, SourcePatch } from '@ddn/types';
+import type { Json, Ref, Runtime, SourcePatch } from '@sbn/types';
 import { applySourcePatches, decodeSources, patchProperty } from '../../language/src/index.js';
 import { asRecord, asString, getPath, listRecords, resolveReference } from '../../model/src/index.js';
 import { resolve, resolveProperties } from '../../defaults/src/index.js';

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:classic_default"
     with
@@ -288,53 +288,53 @@ publication "publication:neo_base"
             minimum_text 10.666666666666666
 
 
-element "ddn.gallery.looks::model.customer" as "uml.actor"
+element "sbn.gallery.looks::model.customer" as "uml.actor"
     with
-        id "ddn.gallery.looks::model.customer"
+        id "sbn.gallery.looks::model.customer"
         title "Customer"
 
 
-element "ddn.gallery.looks::model.storefront" as "application"
+element "sbn.gallery.looks::model.storefront" as "application"
     with
-        id "ddn.gallery.looks::model.storefront"
+        id "sbn.gallery.looks::model.storefront"
         title "Online storefront"
 
 
-element "ddn.gallery.looks::model.orders" as "application"
+element "sbn.gallery.looks::model.orders" as "application"
     with
-        id "ddn.gallery.looks::model.orders"
+        id "sbn.gallery.looks::model.orders"
         title "Order service"
 
 
-element "ddn.gallery.looks::model.ledger.order_id" as "field"
+element "sbn.gallery.looks::model.ledger.order_id" as "field"
     with
-        id "ddn.gallery.looks::model.ledger.order_id"
+        id "sbn.gallery.looks::model.ledger.order_id"
         title "order_id"
         content
             parent
-                id "ddn.gallery.looks::model.ledger"
+                id "sbn.gallery.looks::model.ledger"
             ordinal 0
 
 
-element "ddn.gallery.looks::model.ledger.amount" as "field"
+element "sbn.gallery.looks::model.ledger.amount" as "field"
     with
-        id "ddn.gallery.looks::model.ledger.amount"
+        id "sbn.gallery.looks::model.ledger.amount"
         title "amount"
         content
             parent
-                id "ddn.gallery.looks::model.ledger"
+                id "sbn.gallery.looks::model.ledger"
             ordinal 1
 
 
-element "ddn.gallery.looks::model.ledger" as "table"
+element "sbn.gallery.looks::model.ledger" as "table"
     with
-        id "ddn.gallery.looks::model.ledger"
+        id "sbn.gallery.looks::model.ledger"
         title "Sales ledger"
         members
             item
-                id "ddn.gallery.looks::model.ledger.order_id"
+                id "sbn.gallery.looks::model.ledger.order_id"
             item
-                id "ddn.gallery.looks::model.ledger.amount"
+                id "sbn.gallery.looks::model.ledger.amount"
         data
             columns
                 item
@@ -372,88 +372,88 @@ element "ddn.gallery.looks::model.ledger" as "table"
                     item null
 
 
-element "ddn.gallery.looks::model.warehouse" as "flow.process"
+element "sbn.gallery.looks::model.warehouse" as "flow.process"
     with
-        id "ddn.gallery.looks::model.warehouse"
+        id "sbn.gallery.looks::model.warehouse"
         title "Warehouse dispatch"
 
 
-relation "ddn.gallery.looks::model.places" as "assoc"
+relation "sbn.gallery.looks::model.places" as "assoc"
     with
-        id "ddn.gallery.looks::model.places"
+        id "sbn.gallery.looks::model.places"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
             item
                 definition
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
 
 
-relation "ddn.gallery.looks::model.confirms" as "assoc"
+relation "sbn.gallery.looks::model.confirms" as "assoc"
     with
-        id "ddn.gallery.looks::model.confirms"
+        id "sbn.gallery.looks::model.confirms"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
             item
                 definition
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
 
 
-relation "ddn.gallery.looks::model.posts" as "assoc"
+relation "sbn.gallery.looks::model.posts" as "assoc"
     with
-        id "ddn.gallery.looks::model.posts"
+        id "sbn.gallery.looks::model.posts"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
             item
                 definition
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
 
 
-relation "ddn.gallery.looks::model.ships" as "assoc"
+relation "sbn.gallery.looks::model.ships" as "assoc"
     with
-        id "ddn.gallery.looks::model.ships"
+        id "sbn.gallery.looks::model.ships"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
             item
                 definition
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
 
 
-view "classic_default" as "ddn@1"
+view "classic_default" as "sbn@1"
     with
         id "classic_default"
         title "Looks / classic × default"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         layout
             algorithm "layered"
             gap 120
@@ -468,21 +468,21 @@ view "classic_default" as "ddn@1"
         publication
             id "publication:classic_default"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:classic_default:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:classic_default:sbn.gallery.looks::model.customer"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.customer"
+            id "appearance:classic_default:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:classic_default:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:classic_default:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.storefront"
+            id "appearance:classic_default:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:classic_default:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:classic_default:sbn.gallery.looks::model.orders"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.orders"
+            id "appearance:classic_default:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:classic_default:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:classic_default:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.ledger"
+            id "appearance:classic_default:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -494,51 +494,51 @@ view "classic_default" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:classic_default:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:classic_default:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.warehouse"
+            id "appearance:classic_default:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:classic_default:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:classic_default:sbn.gallery.looks::model.places"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.places"
+            id "appearance:classic_default:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:classic_default:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:classic_default:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.confirms"
+            id "appearance:classic_default:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:classic_default:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:classic_default:sbn.gallery.looks::model.posts"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.posts"
+            id "appearance:classic_default:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:classic_default:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:classic_default:sbn.gallery.looks::model.ships"
         with
-            id "appearance:classic_default:ddn.gallery.looks::model.ships"
+            id "appearance:classic_default:sbn.gallery.looks::model.ships"
 
 
-view "classic_neutral" as "ddn@1"
+view "classic_neutral" as "sbn@1"
     with
         id "classic_neutral"
         title "Looks / classic × neutral"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             theme "neutral"
         layout
@@ -553,21 +553,21 @@ view "classic_neutral" as "ddn@1"
         publication
             id "publication:classic_neutral"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:classic_neutral:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:classic_neutral:sbn.gallery.looks::model.customer"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.customer"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:classic_neutral:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:classic_neutral:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.storefront"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:classic_neutral:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:classic_neutral:sbn.gallery.looks::model.orders"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.orders"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:classic_neutral:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:classic_neutral:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.ledger"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -579,51 +579,51 @@ view "classic_neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:classic_neutral:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:classic_neutral:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.warehouse"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:classic_neutral:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:classic_neutral:sbn.gallery.looks::model.places"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.places"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:classic_neutral:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:classic_neutral:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.confirms"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:classic_neutral:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:classic_neutral:sbn.gallery.looks::model.posts"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.posts"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:classic_neutral:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:classic_neutral:sbn.gallery.looks::model.ships"
         with
-            id "appearance:classic_neutral:ddn.gallery.looks::model.ships"
+            id "appearance:classic_neutral:sbn.gallery.looks::model.ships"
 
 
-view "classic_dark" as "ddn@1"
+view "classic_dark" as "sbn@1"
     with
         id "classic_dark"
         title "Looks / classic × dark"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             theme "dark"
         layout
@@ -638,21 +638,21 @@ view "classic_dark" as "ddn@1"
         publication
             id "publication:classic_dark"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:classic_dark:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:classic_dark:sbn.gallery.looks::model.customer"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.customer"
+            id "appearance:classic_dark:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:classic_dark:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:classic_dark:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.storefront"
+            id "appearance:classic_dark:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:classic_dark:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:classic_dark:sbn.gallery.looks::model.orders"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.orders"
+            id "appearance:classic_dark:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:classic_dark:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:classic_dark:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.ledger"
+            id "appearance:classic_dark:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -664,51 +664,51 @@ view "classic_dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:classic_dark:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:classic_dark:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.warehouse"
+            id "appearance:classic_dark:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:classic_dark:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:classic_dark:sbn.gallery.looks::model.places"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.places"
+            id "appearance:classic_dark:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:classic_dark:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:classic_dark:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.confirms"
+            id "appearance:classic_dark:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:classic_dark:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:classic_dark:sbn.gallery.looks::model.posts"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.posts"
+            id "appearance:classic_dark:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:classic_dark:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:classic_dark:sbn.gallery.looks::model.ships"
         with
-            id "appearance:classic_dark:ddn.gallery.looks::model.ships"
+            id "appearance:classic_dark:sbn.gallery.looks::model.ships"
 
 
-view "classic_night" as "ddn@1"
+view "classic_night" as "sbn@1"
     with
         id "classic_night"
         title "Looks / classic × night"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             theme "night"
         layout
@@ -723,21 +723,21 @@ view "classic_night" as "ddn@1"
         publication
             id "publication:classic_night"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:classic_night:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:classic_night:sbn.gallery.looks::model.customer"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.customer"
+            id "appearance:classic_night:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:classic_night:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:classic_night:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.storefront"
+            id "appearance:classic_night:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:classic_night:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:classic_night:sbn.gallery.looks::model.orders"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.orders"
+            id "appearance:classic_night:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:classic_night:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:classic_night:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.ledger"
+            id "appearance:classic_night:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -749,51 +749,51 @@ view "classic_night" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:classic_night:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:classic_night:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.warehouse"
+            id "appearance:classic_night:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:classic_night:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:classic_night:sbn.gallery.looks::model.places"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.places"
+            id "appearance:classic_night:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:classic_night:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:classic_night:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.confirms"
+            id "appearance:classic_night:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:classic_night:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:classic_night:sbn.gallery.looks::model.posts"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.posts"
+            id "appearance:classic_night:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:classic_night:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:classic_night:sbn.gallery.looks::model.ships"
         with
-            id "appearance:classic_night:ddn.gallery.looks::model.ships"
+            id "appearance:classic_night:sbn.gallery.looks::model.ships"
 
 
-view "classic_forest" as "ddn@1"
+view "classic_forest" as "sbn@1"
     with
         id "classic_forest"
         title "Looks / classic × forest"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             theme "forest"
         layout
@@ -808,21 +808,21 @@ view "classic_forest" as "ddn@1"
         publication
             id "publication:classic_forest"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:classic_forest:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:classic_forest:sbn.gallery.looks::model.customer"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.customer"
+            id "appearance:classic_forest:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:classic_forest:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:classic_forest:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.storefront"
+            id "appearance:classic_forest:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:classic_forest:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:classic_forest:sbn.gallery.looks::model.orders"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.orders"
+            id "appearance:classic_forest:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:classic_forest:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:classic_forest:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.ledger"
+            id "appearance:classic_forest:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -834,51 +834,51 @@ view "classic_forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:classic_forest:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:classic_forest:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.warehouse"
+            id "appearance:classic_forest:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:classic_forest:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:classic_forest:sbn.gallery.looks::model.places"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.places"
+            id "appearance:classic_forest:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:classic_forest:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:classic_forest:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.confirms"
+            id "appearance:classic_forest:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:classic_forest:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:classic_forest:sbn.gallery.looks::model.posts"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.posts"
+            id "appearance:classic_forest:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:classic_forest:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:classic_forest:sbn.gallery.looks::model.ships"
         with
-            id "appearance:classic_forest:ddn.gallery.looks::model.ships"
+            id "appearance:classic_forest:sbn.gallery.looks::model.ships"
 
 
-view "classic_base" as "ddn@1"
+view "classic_base" as "sbn@1"
     with
         id "classic_base"
         title "Looks / classic × base"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             theme "base"
         layout
@@ -893,21 +893,21 @@ view "classic_base" as "ddn@1"
         publication
             id "publication:classic_base"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:classic_base:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:classic_base:sbn.gallery.looks::model.customer"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.customer"
+            id "appearance:classic_base:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:classic_base:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:classic_base:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.storefront"
+            id "appearance:classic_base:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:classic_base:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:classic_base:sbn.gallery.looks::model.orders"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.orders"
+            id "appearance:classic_base:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:classic_base:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:classic_base:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.ledger"
+            id "appearance:classic_base:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -919,51 +919,51 @@ view "classic_base" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:classic_base:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:classic_base:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.warehouse"
+            id "appearance:classic_base:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:classic_base:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:classic_base:sbn.gallery.looks::model.places"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.places"
+            id "appearance:classic_base:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:classic_base:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:classic_base:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.confirms"
+            id "appearance:classic_base:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:classic_base:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:classic_base:sbn.gallery.looks::model.posts"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.posts"
+            id "appearance:classic_base:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:classic_base:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:classic_base:sbn.gallery.looks::model.ships"
         with
-            id "appearance:classic_base:ddn.gallery.looks::model.ships"
+            id "appearance:classic_base:sbn.gallery.looks::model.ships"
 
 
-view "handdrawn_default" as "ddn@1"
+view "handdrawn_default" as "sbn@1"
     with
         id "handdrawn_default"
         title "Looks / handDrawn × default"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "handdrawn"
         layout
@@ -980,21 +980,21 @@ view "handdrawn_default" as "ddn@1"
         publication
             id "publication:handdrawn_default"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:handdrawn_default:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:handdrawn_default:sbn.gallery.looks::model.customer"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.customer"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:handdrawn_default:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:handdrawn_default:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.storefront"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:handdrawn_default:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:handdrawn_default:sbn.gallery.looks::model.orders"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.orders"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:handdrawn_default:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:handdrawn_default:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.ledger"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1006,51 +1006,51 @@ view "handdrawn_default" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:handdrawn_default:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:handdrawn_default:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.warehouse"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:handdrawn_default:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:handdrawn_default:sbn.gallery.looks::model.places"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.places"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:handdrawn_default:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:handdrawn_default:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.confirms"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:handdrawn_default:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:handdrawn_default:sbn.gallery.looks::model.posts"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.posts"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:handdrawn_default:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:handdrawn_default:sbn.gallery.looks::model.ships"
         with
-            id "appearance:handdrawn_default:ddn.gallery.looks::model.ships"
+            id "appearance:handdrawn_default:sbn.gallery.looks::model.ships"
 
 
-view "handdrawn_neutral" as "ddn@1"
+view "handdrawn_neutral" as "sbn@1"
     with
         id "handdrawn_neutral"
         title "Looks / handDrawn × neutral"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "handdrawn"
             theme "neutral"
@@ -1066,21 +1066,21 @@ view "handdrawn_neutral" as "ddn@1"
         publication
             id "publication:handdrawn_neutral"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.customer"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.customer"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.storefront"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.orders"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.orders"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.ledger"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1092,51 +1092,51 @@ view "handdrawn_neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.warehouse"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.places"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.places"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.confirms"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.posts"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.posts"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:handdrawn_neutral:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:handdrawn_neutral:sbn.gallery.looks::model.ships"
         with
-            id "appearance:handdrawn_neutral:ddn.gallery.looks::model.ships"
+            id "appearance:handdrawn_neutral:sbn.gallery.looks::model.ships"
 
 
-view "handdrawn_dark" as "ddn@1"
+view "handdrawn_dark" as "sbn@1"
     with
         id "handdrawn_dark"
         title "Looks / handDrawn × dark"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "handdrawn"
             theme "dark"
@@ -1152,21 +1152,21 @@ view "handdrawn_dark" as "ddn@1"
         publication
             id "publication:handdrawn_dark"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:handdrawn_dark:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:handdrawn_dark:sbn.gallery.looks::model.customer"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.customer"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:handdrawn_dark:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:handdrawn_dark:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.storefront"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:handdrawn_dark:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:handdrawn_dark:sbn.gallery.looks::model.orders"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.orders"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:handdrawn_dark:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:handdrawn_dark:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.ledger"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1178,51 +1178,51 @@ view "handdrawn_dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:handdrawn_dark:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:handdrawn_dark:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.warehouse"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:handdrawn_dark:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:handdrawn_dark:sbn.gallery.looks::model.places"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.places"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:handdrawn_dark:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:handdrawn_dark:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.confirms"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:handdrawn_dark:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:handdrawn_dark:sbn.gallery.looks::model.posts"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.posts"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:handdrawn_dark:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:handdrawn_dark:sbn.gallery.looks::model.ships"
         with
-            id "appearance:handdrawn_dark:ddn.gallery.looks::model.ships"
+            id "appearance:handdrawn_dark:sbn.gallery.looks::model.ships"
 
 
-view "handdrawn_night" as "ddn@1"
+view "handdrawn_night" as "sbn@1"
     with
         id "handdrawn_night"
         title "Looks / handDrawn × night"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "handdrawn"
             theme "night"
@@ -1238,21 +1238,21 @@ view "handdrawn_night" as "ddn@1"
         publication
             id "publication:handdrawn_night"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:handdrawn_night:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:handdrawn_night:sbn.gallery.looks::model.customer"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.customer"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:handdrawn_night:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:handdrawn_night:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.storefront"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:handdrawn_night:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:handdrawn_night:sbn.gallery.looks::model.orders"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.orders"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:handdrawn_night:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:handdrawn_night:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.ledger"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1264,51 +1264,51 @@ view "handdrawn_night" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:handdrawn_night:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:handdrawn_night:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.warehouse"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:handdrawn_night:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:handdrawn_night:sbn.gallery.looks::model.places"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.places"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:handdrawn_night:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:handdrawn_night:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.confirms"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:handdrawn_night:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:handdrawn_night:sbn.gallery.looks::model.posts"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.posts"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:handdrawn_night:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:handdrawn_night:sbn.gallery.looks::model.ships"
         with
-            id "appearance:handdrawn_night:ddn.gallery.looks::model.ships"
+            id "appearance:handdrawn_night:sbn.gallery.looks::model.ships"
 
 
-view "handdrawn_forest" as "ddn@1"
+view "handdrawn_forest" as "sbn@1"
     with
         id "handdrawn_forest"
         title "Looks / handDrawn × forest"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "handdrawn"
             theme "forest"
@@ -1324,21 +1324,21 @@ view "handdrawn_forest" as "ddn@1"
         publication
             id "publication:handdrawn_forest"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:handdrawn_forest:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:handdrawn_forest:sbn.gallery.looks::model.customer"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.customer"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:handdrawn_forest:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:handdrawn_forest:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.storefront"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:handdrawn_forest:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:handdrawn_forest:sbn.gallery.looks::model.orders"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.orders"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:handdrawn_forest:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:handdrawn_forest:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.ledger"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1350,51 +1350,51 @@ view "handdrawn_forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:handdrawn_forest:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:handdrawn_forest:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.warehouse"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:handdrawn_forest:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:handdrawn_forest:sbn.gallery.looks::model.places"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.places"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:handdrawn_forest:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:handdrawn_forest:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.confirms"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:handdrawn_forest:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:handdrawn_forest:sbn.gallery.looks::model.posts"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.posts"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:handdrawn_forest:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:handdrawn_forest:sbn.gallery.looks::model.ships"
         with
-            id "appearance:handdrawn_forest:ddn.gallery.looks::model.ships"
+            id "appearance:handdrawn_forest:sbn.gallery.looks::model.ships"
 
 
-view "handdrawn_base" as "ddn@1"
+view "handdrawn_base" as "sbn@1"
     with
         id "handdrawn_base"
         title "Looks / handDrawn × base"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "handdrawn"
             theme "base"
@@ -1410,21 +1410,21 @@ view "handdrawn_base" as "ddn@1"
         publication
             id "publication:handdrawn_base"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:handdrawn_base:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:handdrawn_base:sbn.gallery.looks::model.customer"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.customer"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:handdrawn_base:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:handdrawn_base:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.storefront"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:handdrawn_base:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:handdrawn_base:sbn.gallery.looks::model.orders"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.orders"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:handdrawn_base:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:handdrawn_base:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.ledger"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1436,51 +1436,51 @@ view "handdrawn_base" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:handdrawn_base:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:handdrawn_base:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.warehouse"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:handdrawn_base:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:handdrawn_base:sbn.gallery.looks::model.places"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.places"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:handdrawn_base:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:handdrawn_base:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.confirms"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:handdrawn_base:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:handdrawn_base:sbn.gallery.looks::model.posts"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.posts"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:handdrawn_base:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:handdrawn_base:sbn.gallery.looks::model.ships"
         with
-            id "appearance:handdrawn_base:ddn.gallery.looks::model.ships"
+            id "appearance:handdrawn_base:sbn.gallery.looks::model.ships"
 
 
-view "neo_default" as "ddn@1"
+view "neo_default" as "sbn@1"
     with
         id "neo_default"
         title "Looks / neo × default"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "neo"
         layout
@@ -1497,21 +1497,21 @@ view "neo_default" as "ddn@1"
         publication
             id "publication:neo_default"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:neo_default:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:neo_default:sbn.gallery.looks::model.customer"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.customer"
+            id "appearance:neo_default:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:neo_default:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:neo_default:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.storefront"
+            id "appearance:neo_default:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:neo_default:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:neo_default:sbn.gallery.looks::model.orders"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.orders"
+            id "appearance:neo_default:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:neo_default:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:neo_default:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.ledger"
+            id "appearance:neo_default:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1523,51 +1523,51 @@ view "neo_default" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:neo_default:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:neo_default:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.warehouse"
+            id "appearance:neo_default:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:neo_default:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:neo_default:sbn.gallery.looks::model.places"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.places"
+            id "appearance:neo_default:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:neo_default:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:neo_default:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.confirms"
+            id "appearance:neo_default:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:neo_default:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:neo_default:sbn.gallery.looks::model.posts"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.posts"
+            id "appearance:neo_default:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:neo_default:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:neo_default:sbn.gallery.looks::model.ships"
         with
-            id "appearance:neo_default:ddn.gallery.looks::model.ships"
+            id "appearance:neo_default:sbn.gallery.looks::model.ships"
 
 
-view "neo_neutral" as "ddn@1"
+view "neo_neutral" as "sbn@1"
     with
         id "neo_neutral"
         title "Looks / neo × neutral"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "neo"
             theme "neutral"
@@ -1583,21 +1583,21 @@ view "neo_neutral" as "ddn@1"
         publication
             id "publication:neo_neutral"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:neo_neutral:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:neo_neutral:sbn.gallery.looks::model.customer"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.customer"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:neo_neutral:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:neo_neutral:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.storefront"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:neo_neutral:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:neo_neutral:sbn.gallery.looks::model.orders"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.orders"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:neo_neutral:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:neo_neutral:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.ledger"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1609,51 +1609,51 @@ view "neo_neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:neo_neutral:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:neo_neutral:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.warehouse"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:neo_neutral:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:neo_neutral:sbn.gallery.looks::model.places"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.places"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:neo_neutral:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:neo_neutral:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.confirms"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:neo_neutral:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:neo_neutral:sbn.gallery.looks::model.posts"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.posts"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:neo_neutral:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:neo_neutral:sbn.gallery.looks::model.ships"
         with
-            id "appearance:neo_neutral:ddn.gallery.looks::model.ships"
+            id "appearance:neo_neutral:sbn.gallery.looks::model.ships"
 
 
-view "neo_dark" as "ddn@1"
+view "neo_dark" as "sbn@1"
     with
         id "neo_dark"
         title "Looks / neo × dark"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "neo"
             theme "dark"
@@ -1669,21 +1669,21 @@ view "neo_dark" as "ddn@1"
         publication
             id "publication:neo_dark"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:neo_dark:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:neo_dark:sbn.gallery.looks::model.customer"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.customer"
+            id "appearance:neo_dark:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:neo_dark:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:neo_dark:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.storefront"
+            id "appearance:neo_dark:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:neo_dark:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:neo_dark:sbn.gallery.looks::model.orders"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.orders"
+            id "appearance:neo_dark:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:neo_dark:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:neo_dark:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.ledger"
+            id "appearance:neo_dark:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1695,51 +1695,51 @@ view "neo_dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:neo_dark:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:neo_dark:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.warehouse"
+            id "appearance:neo_dark:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:neo_dark:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:neo_dark:sbn.gallery.looks::model.places"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.places"
+            id "appearance:neo_dark:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:neo_dark:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:neo_dark:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.confirms"
+            id "appearance:neo_dark:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:neo_dark:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:neo_dark:sbn.gallery.looks::model.posts"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.posts"
+            id "appearance:neo_dark:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:neo_dark:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:neo_dark:sbn.gallery.looks::model.ships"
         with
-            id "appearance:neo_dark:ddn.gallery.looks::model.ships"
+            id "appearance:neo_dark:sbn.gallery.looks::model.ships"
 
 
-view "neo_night" as "ddn@1"
+view "neo_night" as "sbn@1"
     with
         id "neo_night"
         title "Looks / neo × night"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "neo"
             theme "night"
@@ -1755,21 +1755,21 @@ view "neo_night" as "ddn@1"
         publication
             id "publication:neo_night"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:neo_night:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:neo_night:sbn.gallery.looks::model.customer"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.customer"
+            id "appearance:neo_night:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:neo_night:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:neo_night:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.storefront"
+            id "appearance:neo_night:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:neo_night:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:neo_night:sbn.gallery.looks::model.orders"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.orders"
+            id "appearance:neo_night:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:neo_night:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:neo_night:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.ledger"
+            id "appearance:neo_night:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1781,51 +1781,51 @@ view "neo_night" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:neo_night:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:neo_night:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.warehouse"
+            id "appearance:neo_night:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:neo_night:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:neo_night:sbn.gallery.looks::model.places"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.places"
+            id "appearance:neo_night:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:neo_night:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:neo_night:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.confirms"
+            id "appearance:neo_night:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:neo_night:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:neo_night:sbn.gallery.looks::model.posts"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.posts"
+            id "appearance:neo_night:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:neo_night:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:neo_night:sbn.gallery.looks::model.ships"
         with
-            id "appearance:neo_night:ddn.gallery.looks::model.ships"
+            id "appearance:neo_night:sbn.gallery.looks::model.ships"
 
 
-view "neo_forest" as "ddn@1"
+view "neo_forest" as "sbn@1"
     with
         id "neo_forest"
         title "Looks / neo × forest"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "neo"
             theme "forest"
@@ -1841,21 +1841,21 @@ view "neo_forest" as "ddn@1"
         publication
             id "publication:neo_forest"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:neo_forest:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:neo_forest:sbn.gallery.looks::model.customer"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.customer"
+            id "appearance:neo_forest:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:neo_forest:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:neo_forest:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.storefront"
+            id "appearance:neo_forest:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:neo_forest:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:neo_forest:sbn.gallery.looks::model.orders"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.orders"
+            id "appearance:neo_forest:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:neo_forest:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:neo_forest:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.ledger"
+            id "appearance:neo_forest:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1867,51 +1867,51 @@ view "neo_forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:neo_forest:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:neo_forest:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.warehouse"
+            id "appearance:neo_forest:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:neo_forest:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:neo_forest:sbn.gallery.looks::model.places"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.places"
+            id "appearance:neo_forest:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:neo_forest:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:neo_forest:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.confirms"
+            id "appearance:neo_forest:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:neo_forest:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:neo_forest:sbn.gallery.looks::model.posts"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.posts"
+            id "appearance:neo_forest:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:neo_forest:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:neo_forest:sbn.gallery.looks::model.ships"
         with
-            id "appearance:neo_forest:ddn.gallery.looks::model.ships"
+            id "appearance:neo_forest:sbn.gallery.looks::model.ships"
 
 
-view "neo_base" as "ddn@1"
+view "neo_base" as "sbn@1"
     with
         id "neo_base"
         title "Looks / neo × base"
         selection
             include
                 item
-                    id "ddn.gallery.looks::model.customer"
+                    id "sbn.gallery.looks::model.customer"
                 item
-                    id "ddn.gallery.looks::model.storefront"
+                    id "sbn.gallery.looks::model.storefront"
                 item
-                    id "ddn.gallery.looks::model.orders"
+                    id "sbn.gallery.looks::model.orders"
                 item
-                    id "ddn.gallery.looks::model.ledger"
+                    id "sbn.gallery.looks::model.ledger"
                 item
-                    id "ddn.gallery.looks::model.warehouse"
+                    id "sbn.gallery.looks::model.warehouse"
                 item
-                    id "ddn.gallery.looks::model.places"
+                    id "sbn.gallery.looks::model.places"
                 item
-                    id "ddn.gallery.looks::model.confirms"
+                    id "sbn.gallery.looks::model.confirms"
                 item
-                    id "ddn.gallery.looks::model.posts"
+                    id "sbn.gallery.looks::model.posts"
                 item
-                    id "ddn.gallery.looks::model.ships"
+                    id "sbn.gallery.looks::model.ships"
         style
             look "neo"
             theme "base"
@@ -1927,21 +1927,21 @@ view "neo_base" as "ddn@1"
         publication
             id "publication:neo_base"
 
-    use "ddn.gallery.looks::model.customer" named "appearance:neo_base:ddn.gallery.looks::model.customer"
+    use "sbn.gallery.looks::model.customer" named "appearance:neo_base:sbn.gallery.looks::model.customer"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.customer"
+            id "appearance:neo_base:sbn.gallery.looks::model.customer"
 
-    use "ddn.gallery.looks::model.storefront" named "appearance:neo_base:ddn.gallery.looks::model.storefront"
+    use "sbn.gallery.looks::model.storefront" named "appearance:neo_base:sbn.gallery.looks::model.storefront"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.storefront"
+            id "appearance:neo_base:sbn.gallery.looks::model.storefront"
 
-    use "ddn.gallery.looks::model.orders" named "appearance:neo_base:ddn.gallery.looks::model.orders"
+    use "sbn.gallery.looks::model.orders" named "appearance:neo_base:sbn.gallery.looks::model.orders"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.orders"
+            id "appearance:neo_base:sbn.gallery.looks::model.orders"
 
-    use "ddn.gallery.looks::model.ledger" named "appearance:neo_base:ddn.gallery.looks::model.ledger"
+    use "sbn.gallery.looks::model.ledger" named "appearance:neo_base:sbn.gallery.looks::model.ledger"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.ledger"
+            id "appearance:neo_base:sbn.gallery.looks::model.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -1953,22 +1953,22 @@ view "neo_base" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.looks::model.warehouse" named "appearance:neo_base:ddn.gallery.looks::model.warehouse"
+    use "sbn.gallery.looks::model.warehouse" named "appearance:neo_base:sbn.gallery.looks::model.warehouse"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.warehouse"
+            id "appearance:neo_base:sbn.gallery.looks::model.warehouse"
 
-    use "ddn.gallery.looks::model.places" named "appearance:neo_base:ddn.gallery.looks::model.places"
+    use "sbn.gallery.looks::model.places" named "appearance:neo_base:sbn.gallery.looks::model.places"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.places"
+            id "appearance:neo_base:sbn.gallery.looks::model.places"
 
-    use "ddn.gallery.looks::model.confirms" named "appearance:neo_base:ddn.gallery.looks::model.confirms"
+    use "sbn.gallery.looks::model.confirms" named "appearance:neo_base:sbn.gallery.looks::model.confirms"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.confirms"
+            id "appearance:neo_base:sbn.gallery.looks::model.confirms"
 
-    use "ddn.gallery.looks::model.posts" named "appearance:neo_base:ddn.gallery.looks::model.posts"
+    use "sbn.gallery.looks::model.posts" named "appearance:neo_base:sbn.gallery.looks::model.posts"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.posts"
+            id "appearance:neo_base:sbn.gallery.looks::model.posts"
 
-    use "ddn.gallery.looks::model.ships" named "appearance:neo_base:ddn.gallery.looks::model.ships"
+    use "sbn.gallery.looks::model.ships" named "appearance:neo_base:sbn.gallery.looks::model.ships"
         with
-            id "appearance:neo_base:ddn.gallery.looks::model.ships"
+            id "appearance:neo_base:sbn.gallery.looks::model.ships"

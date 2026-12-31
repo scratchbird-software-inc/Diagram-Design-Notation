@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:lifecycle"
     with
@@ -27,100 +27,100 @@ publication "publication:lifecycle"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.hierarchicalstate::order.start" as "state.initial"
+element "sbn.examples.hierarchicalstate::order.start" as "state.initial"
     with
-        id "ddn.examples.hierarchicalstate::order.start"
+        id "sbn.examples.hierarchicalstate::order.start"
         title "Start"
 
 
-element "ddn.examples.hierarchicalstate::order.draft" as "state.state"
+element "sbn.examples.hierarchicalstate::order.draft" as "state.state"
     with
-        id "ddn.examples.hierarchicalstate::order.draft"
+        id "sbn.examples.hierarchicalstate::order.draft"
         title "Draft"
 
 
-element "ddn.examples.hierarchicalstate::order.fulfillment" as "state.state"
+element "sbn.examples.hierarchicalstate::order.fulfillment" as "state.state"
     with
-        id "ddn.examples.hierarchicalstate::order.fulfillment"
+        id "sbn.examples.hierarchicalstate::order.fulfillment"
         title "Fulfillment"
 
 
-element "ddn.examples.hierarchicalstate::order.closed" as "state.state"
+element "sbn.examples.hierarchicalstate::order.closed" as "state.state"
     with
-        id "ddn.examples.hierarchicalstate::order.closed"
+        id "sbn.examples.hierarchicalstate::order.closed"
         title "Closed"
 
 
-element "ddn.examples.hierarchicalstate::order.done" as "state.final"
+element "sbn.examples.hierarchicalstate::order.done" as "state.final"
     with
-        id "ddn.examples.hierarchicalstate::order.done"
+        id "sbn.examples.hierarchicalstate::order.done"
         title "Done"
 
 
-element "ddn.examples.hierarchicalstate::order.payment_initial" as "state.initial"
+element "sbn.examples.hierarchicalstate::order.payment_initial" as "state.initial"
     with
-        id "ddn.examples.hierarchicalstate::order.payment_initial"
+        id "sbn.examples.hierarchicalstate::order.payment_initial"
         title "Payment start"
 
 
-element "ddn.examples.hierarchicalstate::order.awaiting" as "state.state"
+element "sbn.examples.hierarchicalstate::order.awaiting" as "state.state"
     with
-        id "ddn.examples.hierarchicalstate::order.awaiting"
+        id "sbn.examples.hierarchicalstate::order.awaiting"
         title "Awaiting payment"
 
 
-element "ddn.examples.hierarchicalstate::order.paid" as "state.state"
+element "sbn.examples.hierarchicalstate::order.paid" as "state.state"
     with
-        id "ddn.examples.hierarchicalstate::order.paid"
+        id "sbn.examples.hierarchicalstate::order.paid"
         title "Paid"
 
 
-element "ddn.examples.hierarchicalstate::order.payment_final" as "state.final"
+element "sbn.examples.hierarchicalstate::order.payment_final" as "state.final"
     with
-        id "ddn.examples.hierarchicalstate::order.payment_final"
+        id "sbn.examples.hierarchicalstate::order.payment_final"
         title "Payment done"
 
 
-element "ddn.examples.hierarchicalstate::order.packing_initial" as "state.initial"
+element "sbn.examples.hierarchicalstate::order.packing_initial" as "state.initial"
     with
-        id "ddn.examples.hierarchicalstate::order.packing_initial"
+        id "sbn.examples.hierarchicalstate::order.packing_initial"
         title "Packing start"
 
 
-element "ddn.examples.hierarchicalstate::order.open" as "state.state"
+element "sbn.examples.hierarchicalstate::order.open" as "state.state"
     with
-        id "ddn.examples.hierarchicalstate::order.open"
+        id "sbn.examples.hierarchicalstate::order.open"
         title "Open box"
 
 
-element "ddn.examples.hierarchicalstate::order.packed" as "state.state"
+element "sbn.examples.hierarchicalstate::order.packed" as "state.state"
     with
-        id "ddn.examples.hierarchicalstate::order.packed"
+        id "sbn.examples.hierarchicalstate::order.packed"
         title "Packed"
 
 
-element "ddn.examples.hierarchicalstate::order.packing_final" as "state.final"
+element "sbn.examples.hierarchicalstate::order.packing_final" as "state.final"
     with
-        id "ddn.examples.hierarchicalstate::order.packing_final"
+        id "sbn.examples.hierarchicalstate::order.packing_final"
         title "Packing done"
 
 
-relation "ddn.examples.hierarchicalstate::order.begin" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.begin" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.begin"
+        id "sbn.examples.hierarchicalstate::order.begin"
         title "begin"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.start"
+                    id "sbn.examples.hierarchicalstate::order.start"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.draft"
+                    id "sbn.examples.hierarchicalstate::order.draft"
 
 
-relation "ddn.examples.hierarchicalstate::order.submit" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.submit" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.submit"
+        id "sbn.examples.hierarchicalstate::order.submit"
         title "submit"
         metadata
             x_transition
@@ -128,28 +128,28 @@ relation "ddn.examples.hierarchicalstate::order.submit" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.draft"
+                    id "sbn.examples.hierarchicalstate::order.draft"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.fulfillment"
+                    id "sbn.examples.hierarchicalstate::order.fulfillment"
 
 
-relation "ddn.examples.hierarchicalstate::order.pay" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.pay" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.pay"
+        id "sbn.examples.hierarchicalstate::order.pay"
         title "pay"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.payment_initial"
+                    id "sbn.examples.hierarchicalstate::order.payment_initial"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.awaiting"
+                    id "sbn.examples.hierarchicalstate::order.awaiting"
 
 
-relation "ddn.examples.hierarchicalstate::order.paid_ev" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.paid_ev" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.paid_ev"
+        id "sbn.examples.hierarchicalstate::order.paid_ev"
         title "paid"
         metadata
             x_transition
@@ -157,15 +157,15 @@ relation "ddn.examples.hierarchicalstate::order.paid_ev" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.awaiting"
+                    id "sbn.examples.hierarchicalstate::order.awaiting"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.paid"
+                    id "sbn.examples.hierarchicalstate::order.paid"
 
 
-relation "ddn.examples.hierarchicalstate::order.payment_end" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.payment_end" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.payment_end"
+        id "sbn.examples.hierarchicalstate::order.payment_end"
         title "payment end"
         metadata
             x_transition
@@ -173,28 +173,28 @@ relation "ddn.examples.hierarchicalstate::order.payment_end" as "state.transitio
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.paid"
+                    id "sbn.examples.hierarchicalstate::order.paid"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.payment_final"
+                    id "sbn.examples.hierarchicalstate::order.payment_final"
 
 
-relation "ddn.examples.hierarchicalstate::order.pack_start" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.pack_start" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.pack_start"
+        id "sbn.examples.hierarchicalstate::order.pack_start"
         title "pack start"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.packing_initial"
+                    id "sbn.examples.hierarchicalstate::order.packing_initial"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.open"
+                    id "sbn.examples.hierarchicalstate::order.open"
 
 
-relation "ddn.examples.hierarchicalstate::order.packed_ev" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.packed_ev" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.packed_ev"
+        id "sbn.examples.hierarchicalstate::order.packed_ev"
         title "packed"
         metadata
             x_transition
@@ -202,15 +202,15 @@ relation "ddn.examples.hierarchicalstate::order.packed_ev" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.open"
+                    id "sbn.examples.hierarchicalstate::order.open"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.packed"
+                    id "sbn.examples.hierarchicalstate::order.packed"
 
 
-relation "ddn.examples.hierarchicalstate::order.packing_end" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.packing_end" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.packing_end"
+        id "sbn.examples.hierarchicalstate::order.packing_end"
         title "packing end"
         metadata
             x_transition
@@ -218,15 +218,15 @@ relation "ddn.examples.hierarchicalstate::order.packing_end" as "state.transitio
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.packed"
+                    id "sbn.examples.hierarchicalstate::order.packed"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.packing_final"
+                    id "sbn.examples.hierarchicalstate::order.packing_final"
 
 
-relation "ddn.examples.hierarchicalstate::order.ship" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.ship" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.ship"
+        id "sbn.examples.hierarchicalstate::order.ship"
         title "ship"
         metadata
             x_transition
@@ -234,15 +234,15 @@ relation "ddn.examples.hierarchicalstate::order.ship" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.paid"
+                    id "sbn.examples.hierarchicalstate::order.paid"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.closed"
+                    id "sbn.examples.hierarchicalstate::order.closed"
 
 
-relation "ddn.examples.hierarchicalstate::order.finish" as "state.transition"
+relation "sbn.examples.hierarchicalstate::order.finish" as "state.transition"
     with
-        id "ddn.examples.hierarchicalstate::order.finish"
+        id "sbn.examples.hierarchicalstate::order.finish"
         title "finish"
         metadata
             x_transition
@@ -250,10 +250,10 @@ relation "ddn.examples.hierarchicalstate::order.finish" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.closed"
+                    id "sbn.examples.hierarchicalstate::order.closed"
             item
                 definition
-                    id "ddn.examples.hierarchicalstate::order.done"
+                    id "sbn.examples.hierarchicalstate::order.done"
 
 
 view "lifecycle" as "state.composite@1"
@@ -263,51 +263,51 @@ view "lifecycle" as "state.composite@1"
         selection
             include
                 item
-                    id "ddn.examples.hierarchicalstate::order.start"
+                    id "sbn.examples.hierarchicalstate::order.start"
                 item
-                    id "ddn.examples.hierarchicalstate::order.draft"
+                    id "sbn.examples.hierarchicalstate::order.draft"
                 item
-                    id "ddn.examples.hierarchicalstate::order.fulfillment"
+                    id "sbn.examples.hierarchicalstate::order.fulfillment"
                 item
-                    id "ddn.examples.hierarchicalstate::order.closed"
+                    id "sbn.examples.hierarchicalstate::order.closed"
                 item
-                    id "ddn.examples.hierarchicalstate::order.done"
+                    id "sbn.examples.hierarchicalstate::order.done"
                 item
-                    id "ddn.examples.hierarchicalstate::order.payment_initial"
+                    id "sbn.examples.hierarchicalstate::order.payment_initial"
                 item
-                    id "ddn.examples.hierarchicalstate::order.awaiting"
+                    id "sbn.examples.hierarchicalstate::order.awaiting"
                 item
-                    id "ddn.examples.hierarchicalstate::order.paid"
+                    id "sbn.examples.hierarchicalstate::order.paid"
                 item
-                    id "ddn.examples.hierarchicalstate::order.payment_final"
+                    id "sbn.examples.hierarchicalstate::order.payment_final"
                 item
-                    id "ddn.examples.hierarchicalstate::order.packing_initial"
+                    id "sbn.examples.hierarchicalstate::order.packing_initial"
                 item
-                    id "ddn.examples.hierarchicalstate::order.open"
+                    id "sbn.examples.hierarchicalstate::order.open"
                 item
-                    id "ddn.examples.hierarchicalstate::order.packed"
+                    id "sbn.examples.hierarchicalstate::order.packed"
                 item
-                    id "ddn.examples.hierarchicalstate::order.packing_final"
+                    id "sbn.examples.hierarchicalstate::order.packing_final"
                 item
-                    id "ddn.examples.hierarchicalstate::order.begin"
+                    id "sbn.examples.hierarchicalstate::order.begin"
                 item
-                    id "ddn.examples.hierarchicalstate::order.submit"
+                    id "sbn.examples.hierarchicalstate::order.submit"
                 item
-                    id "ddn.examples.hierarchicalstate::order.pay"
+                    id "sbn.examples.hierarchicalstate::order.pay"
                 item
-                    id "ddn.examples.hierarchicalstate::order.paid_ev"
+                    id "sbn.examples.hierarchicalstate::order.paid_ev"
                 item
-                    id "ddn.examples.hierarchicalstate::order.payment_end"
+                    id "sbn.examples.hierarchicalstate::order.payment_end"
                 item
-                    id "ddn.examples.hierarchicalstate::order.pack_start"
+                    id "sbn.examples.hierarchicalstate::order.pack_start"
                 item
-                    id "ddn.examples.hierarchicalstate::order.packed_ev"
+                    id "sbn.examples.hierarchicalstate::order.packed_ev"
                 item
-                    id "ddn.examples.hierarchicalstate::order.packing_end"
+                    id "sbn.examples.hierarchicalstate::order.packing_end"
                 item
-                    id "ddn.examples.hierarchicalstate::order.ship"
+                    id "sbn.examples.hierarchicalstate::order.ship"
                 item
-                    id "ddn.examples.hierarchicalstate::order.finish"
+                    id "sbn.examples.hierarchicalstate::order.finish"
         layout
             algorithm "layered"
             gap 112
@@ -318,136 +318,136 @@ view "lifecycle" as "state.composite@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.hierarchicalstate::lifecycle.fulfillment"
+                id "sbn.examples.hierarchicalstate::lifecycle.fulfillment"
                 name "FULFILLMENT"
                 scope
-                    id "ddn.examples.hierarchicalstate::order.fulfillment"
+                    id "sbn.examples.hierarchicalstate::order.fulfillment"
                 members
                     item
-                        id "ddn.examples.hierarchicalstate::order.fulfillment"
+                        id "sbn.examples.hierarchicalstate::order.fulfillment"
                     item
-                        id "ddn.examples.hierarchicalstate::order.awaiting"
+                        id "sbn.examples.hierarchicalstate::order.awaiting"
                     item
-                        id "ddn.examples.hierarchicalstate::order.paid"
+                        id "sbn.examples.hierarchicalstate::order.paid"
                     item
-                        id "ddn.examples.hierarchicalstate::order.open"
+                        id "sbn.examples.hierarchicalstate::order.open"
                     item
-                        id "ddn.examples.hierarchicalstate::order.packed"
+                        id "sbn.examples.hierarchicalstate::order.packed"
             item
-                id "ddn.examples.hierarchicalstate::lifecycle.payment"
+                id "sbn.examples.hierarchicalstate::lifecycle.payment"
                 name "PAYMENT"
                 members
                     item
-                        id "ddn.examples.hierarchicalstate::order.payment_initial"
+                        id "sbn.examples.hierarchicalstate::order.payment_initial"
                     item
-                        id "ddn.examples.hierarchicalstate::order.awaiting"
+                        id "sbn.examples.hierarchicalstate::order.awaiting"
                     item
-                        id "ddn.examples.hierarchicalstate::order.paid"
+                        id "sbn.examples.hierarchicalstate::order.paid"
                     item
-                        id "ddn.examples.hierarchicalstate::order.payment_final"
+                        id "sbn.examples.hierarchicalstate::order.payment_final"
             item
-                id "ddn.examples.hierarchicalstate::lifecycle.packing"
+                id "sbn.examples.hierarchicalstate::lifecycle.packing"
                 name "PACKING"
                 members
                     item
-                        id "ddn.examples.hierarchicalstate::order.packing_initial"
+                        id "sbn.examples.hierarchicalstate::order.packing_initial"
                     item
-                        id "ddn.examples.hierarchicalstate::order.open"
+                        id "sbn.examples.hierarchicalstate::order.open"
                     item
-                        id "ddn.examples.hierarchicalstate::order.packed"
+                        id "sbn.examples.hierarchicalstate::order.packed"
                     item
-                        id "ddn.examples.hierarchicalstate::order.packing_final"
+                        id "sbn.examples.hierarchicalstate::order.packing_final"
         publication
             id "publication:lifecycle"
 
-    use "ddn.examples.hierarchicalstate::order.start" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.start"
+    use "sbn.examples.hierarchicalstate::order.start" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.start"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.start"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.start"
 
-    use "ddn.examples.hierarchicalstate::order.draft" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.draft"
+    use "sbn.examples.hierarchicalstate::order.draft" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.draft"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.draft"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.draft"
 
-    use "ddn.examples.hierarchicalstate::order.fulfillment" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.fulfillment"
+    use "sbn.examples.hierarchicalstate::order.fulfillment" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.fulfillment"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.fulfillment"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.fulfillment"
 
-    use "ddn.examples.hierarchicalstate::order.closed" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.closed"
+    use "sbn.examples.hierarchicalstate::order.closed" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.closed"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.closed"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.closed"
 
-    use "ddn.examples.hierarchicalstate::order.done" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.done"
+    use "sbn.examples.hierarchicalstate::order.done" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.done"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.done"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.done"
 
-    use "ddn.examples.hierarchicalstate::order.payment_initial" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.payment_initial"
+    use "sbn.examples.hierarchicalstate::order.payment_initial" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.payment_initial"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.payment_initial"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.payment_initial"
 
-    use "ddn.examples.hierarchicalstate::order.awaiting" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.awaiting"
+    use "sbn.examples.hierarchicalstate::order.awaiting" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.awaiting"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.awaiting"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.awaiting"
 
-    use "ddn.examples.hierarchicalstate::order.paid" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.paid"
+    use "sbn.examples.hierarchicalstate::order.paid" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.paid"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.paid"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.paid"
 
-    use "ddn.examples.hierarchicalstate::order.payment_final" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.payment_final"
+    use "sbn.examples.hierarchicalstate::order.payment_final" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.payment_final"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.payment_final"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.payment_final"
 
-    use "ddn.examples.hierarchicalstate::order.packing_initial" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packing_initial"
+    use "sbn.examples.hierarchicalstate::order.packing_initial" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packing_initial"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packing_initial"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packing_initial"
 
-    use "ddn.examples.hierarchicalstate::order.open" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.open"
+    use "sbn.examples.hierarchicalstate::order.open" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.open"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.open"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.open"
 
-    use "ddn.examples.hierarchicalstate::order.packed" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packed"
+    use "sbn.examples.hierarchicalstate::order.packed" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packed"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packed"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packed"
 
-    use "ddn.examples.hierarchicalstate::order.packing_final" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packing_final"
+    use "sbn.examples.hierarchicalstate::order.packing_final" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packing_final"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packing_final"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packing_final"
 
-    use "ddn.examples.hierarchicalstate::order.begin" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.begin"
+    use "sbn.examples.hierarchicalstate::order.begin" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.begin"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.begin"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.begin"
 
-    use "ddn.examples.hierarchicalstate::order.submit" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.submit"
+    use "sbn.examples.hierarchicalstate::order.submit" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.submit"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.submit"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.submit"
 
-    use "ddn.examples.hierarchicalstate::order.pay" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.pay"
+    use "sbn.examples.hierarchicalstate::order.pay" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.pay"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.pay"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.pay"
 
-    use "ddn.examples.hierarchicalstate::order.paid_ev" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.paid_ev"
+    use "sbn.examples.hierarchicalstate::order.paid_ev" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.paid_ev"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.paid_ev"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.paid_ev"
 
-    use "ddn.examples.hierarchicalstate::order.payment_end" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.payment_end"
+    use "sbn.examples.hierarchicalstate::order.payment_end" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.payment_end"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.payment_end"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.payment_end"
 
-    use "ddn.examples.hierarchicalstate::order.pack_start" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.pack_start"
+    use "sbn.examples.hierarchicalstate::order.pack_start" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.pack_start"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.pack_start"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.pack_start"
 
-    use "ddn.examples.hierarchicalstate::order.packed_ev" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packed_ev"
+    use "sbn.examples.hierarchicalstate::order.packed_ev" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packed_ev"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packed_ev"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packed_ev"
 
-    use "ddn.examples.hierarchicalstate::order.packing_end" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packing_end"
+    use "sbn.examples.hierarchicalstate::order.packing_end" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packing_end"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.packing_end"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.packing_end"
 
-    use "ddn.examples.hierarchicalstate::order.ship" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.ship"
+    use "sbn.examples.hierarchicalstate::order.ship" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.ship"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.ship"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.ship"
 
-    use "ddn.examples.hierarchicalstate::order.finish" named "appearance:lifecycle:ddn.examples.hierarchicalstate::order.finish"
+    use "sbn.examples.hierarchicalstate::order.finish" named "appearance:lifecycle:sbn.examples.hierarchicalstate::order.finish"
         with
-            id "appearance:lifecycle:ddn.examples.hierarchicalstate::order.finish"
+            id "appearance:lifecycle:sbn.examples.hierarchicalstate::order.finish"

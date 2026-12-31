@@ -5,7 +5,7 @@ import { resolve, dirname, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createGraphFixture } from './graph-profiles.fixtures.mjs';
 import { dataProfileFixture } from './data-profile-fixtures.mjs';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn'),base=resolve(output,'ddn/packages');
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn'),base=resolve(output,'sbn/packages');
 const load=name=>import(pathToFileURL(resolve(base,name)));
 function closure(entry){
  const seen=new Set();
@@ -25,7 +25,7 @@ test('data families import only their own drawing engines',()=>{
 });
 test('missing presentation families remain unavailable until explicitly installed',async()=>{
  const native=await load('presentation/src/native.js');
- assert.deepEqual([...native.availableProjectionProfiles].sort(),['concept.map@1','ddn@1','mindmap.basic@1','table.records@1']);
+ assert.deepEqual([...native.availableProjectionProfiles].sort(),['concept.map@1','sbn@1','mindmap.basic@1','table.records@1']);
  const {resolveProperties}=await load('defaults/src/index.js');
  const fixture=dataProfileFixture('chart.arc@1'),snapshot=fixture.snapshot,options={resolve:(target,context)=>resolveProperties(snapshot,target,context)};
  const missing=native.projectSnapshot(snapshot,options);

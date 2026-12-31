@@ -1,7 +1,7 @@
 # Scenario calculations (`scenario.calc@1`)
 
 Catalogue entry C150, "Scenario calculations" (an existing entry: only its `profiles` list is set; nothing is added or renumbered). Its included wording is "Deterministic what-if scenarios, parameter sweeps and comparison of results from accepted calculators/engines"; its excluded wording is "A universal optimiser, Monte Carlo uncertainty without a selected distribution model or AI-invented calculations". Where this file had to interpret, it took the **narrower** reading and says so under "Readings that were narrowed" below.
-`scenario.calc@1` draws **a small, fully authored calculation**: its **inputs**, its **calculations** (formulas over the inputs), **named scenarios** that each set some inputs to other values, **parameter sweeps** (one input from a number to a number in at most 200 points) and **observed values** (a result a person got from another tool, written with the name of that tool). It **computes with the built-in expression language only** (`project/ddn/packages/profiles/src/expression.ts`: numbers, names, `+ - * / ^`, unary minus, parentheses and the functions `min max abs sqrt exp ln floor ceil round pow`; no assignment, no loops, no strings, no host access) and **states the values it used**. An observed value is **never trusted and never fed back**: it is drawn next to the computed value with the difference, and nothing else is done with it. The profile does not call any other calculator.
+`scenario.calc@1` draws **a small, fully authored calculation**: its **inputs**, its **calculations** (formulas over the inputs), **named scenarios** that each set some inputs to other values, **parameter sweeps** (one input from a number to a number in at most 200 points) and **observed values** (a result a person got from another tool, written with the name of that tool). It **computes with the built-in expression language only** (`project/sbn/packages/profiles/src/expression.ts`: numbers, names, `+ - * / ^`, unary minus, parentheses and the functions `min max abs sqrt exp ln floor ceil round pow`; no assignment, no loops, no strings, no host access) and **states the values it used**. An observed value is **never trusted and never fed back**: it is drawn next to the computed value with the difference, and nothing else is done with it. The profile does not call any other calculator.
 
 ## The elements
 
@@ -78,24 +78,24 @@ Further numbers: `round(2.5)` is 3 and `round(-2.5)` is -3 (a half away from zer
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-SCENARIO-KIND` | error | a kind on a container other than `scenario`; a kind on an object that is not `input`, `calc`, `sweep`, `override` or `observed` |
-| `DDN-SCENARIO-KIND` | draft warning, review error | an object with no kind (it is not read and is listed) |
-| `DDN-SCENARIO-INPUT` | error | a name that is not a valid name; a name used twice (the second element is left out); a `value` that is not a number |
-| `DDN-SCENARIO-INPUT` | draft warning, review error | an input with no name or no value |
-| `DDN-SCENARIO-CALC` | error | a name that is not valid or is used twice; a formula that does not read (the message gives the character); a formula that reads a name that is neither an input nor a calculation; a cycle |
-| `DDN-SCENARIO-CALC` | draft warning, review error | a calculation with no name or no formula |
-| `DDN-SCENARIO-EVAL` | error | a calculation that cannot be computed in the base or in a scenario (division by zero, the logarithm of a number that is not positive, the square root of a negative number, a result that is not finite). Only the first failure of a chain is named: a calculation that reads it says so in the lines under the picture |
-| `DDN-SCENARIO-EVAL` | warning | a calculation that cannot be computed at some points of a sweep (the cell reads `n/a`; a sweep may pass through zero on purpose) |
-| `DDN-SCENARIO-SCENARIO` | warning | two scenarios with the same title ignoring capital letters; a scenario that sets no input (it repeats the base) |
-| `DDN-SCENARIO-SCENARIO` | draft warning, review error | a scenario with no title (it is left out and listed) |
-| `DDN-SCENARIO-OVERRIDE` | error | an input that is not an input (unknown, or a calculation); a value that is not a number; the same input set twice in one scenario (the second is left out) |
-| `DDN-SCENARIO-OVERRIDE` | draft warning, review error | an override with no input or no value |
-| `DDN-SCENARIO-SWEEP` | error | an input that is not an input; `from` or `to` or `step` that is not a number; `from` equal to `to`; `step` that is zero or does not move from toward `to`; `points` that is not a whole number from 2; both `step` and `points`; more than 200 points; a `plot` that is not a calculation. The sweep is left out and listed |
-| `DDN-SCENARIO-SWEEP` | draft warning, review error | a sweep with no input, no `from`, no `to`, or neither `step` nor `points` |
-| `DDN-SCENARIO-OBSERVED` | error | a `calc` that is not a calculation; a `value` that is not a number; a second observed value of one calculation in one column (the second is left out) |
-| `DDN-SCENARIO-OBSERVED` | draft warning, review error | an observed value with no `calc`, no `value` or no `tool` |
-| `DDN-SCENARIO-OUTSIDE` | error | an input, a calculation or a sweep inside a scenario; an override outside every scenario; a scenario inside a scenario; an object inside an object |
-| `DDN-SCENARIO-EMPTY` | warning | no input; no calculation |
+| `SBN-SCENARIO-KIND` | error | a kind on a container other than `scenario`; a kind on an object that is not `input`, `calc`, `sweep`, `override` or `observed` |
+| `SBN-SCENARIO-KIND` | draft warning, review error | an object with no kind (it is not read and is listed) |
+| `SBN-SCENARIO-INPUT` | error | a name that is not a valid name; a name used twice (the second element is left out); a `value` that is not a number |
+| `SBN-SCENARIO-INPUT` | draft warning, review error | an input with no name or no value |
+| `SBN-SCENARIO-CALC` | error | a name that is not valid or is used twice; a formula that does not read (the message gives the character); a formula that reads a name that is neither an input nor a calculation; a cycle |
+| `SBN-SCENARIO-CALC` | draft warning, review error | a calculation with no name or no formula |
+| `SBN-SCENARIO-EVAL` | error | a calculation that cannot be computed in the base or in a scenario (division by zero, the logarithm of a number that is not positive, the square root of a negative number, a result that is not finite). Only the first failure of a chain is named: a calculation that reads it says so in the lines under the picture |
+| `SBN-SCENARIO-EVAL` | warning | a calculation that cannot be computed at some points of a sweep (the cell reads `n/a`; a sweep may pass through zero on purpose) |
+| `SBN-SCENARIO-SCENARIO` | warning | two scenarios with the same title ignoring capital letters; a scenario that sets no input (it repeats the base) |
+| `SBN-SCENARIO-SCENARIO` | draft warning, review error | a scenario with no title (it is left out and listed) |
+| `SBN-SCENARIO-OVERRIDE` | error | an input that is not an input (unknown, or a calculation); a value that is not a number; the same input set twice in one scenario (the second is left out) |
+| `SBN-SCENARIO-OVERRIDE` | draft warning, review error | an override with no input or no value |
+| `SBN-SCENARIO-SWEEP` | error | an input that is not an input; `from` or `to` or `step` that is not a number; `from` equal to `to`; `step` that is zero or does not move from toward `to`; `points` that is not a whole number from 2; both `step` and `points`; more than 200 points; a `plot` that is not a calculation. The sweep is left out and listed |
+| `SBN-SCENARIO-SWEEP` | draft warning, review error | a sweep with no input, no `from`, no `to`, or neither `step` nor `points` |
+| `SBN-SCENARIO-OBSERVED` | error | a `calc` that is not a calculation; a `value` that is not a number; a second observed value of one calculation in one column (the second is left out) |
+| `SBN-SCENARIO-OBSERVED` | draft warning, review error | an observed value with no `calc`, no `value` or no `tool` |
+| `SBN-SCENARIO-OUTSIDE` | error | an input, a calculation or a sweep inside a scenario; an override outside every scenario; a scenario inside a scenario; an object inside an object |
+| `SBN-SCENARIO-EMPTY` | warning | no input; no calculation |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** An input that is left out because its value is missing (or wrong) is already reported once: the calculations that read it simply have no value, and an override or a sweep of it is left out and listed without a second diagnostic. **There is no diagnostic about whether a result is good, bad, likely or close to an observed value**, and none about the number of scenarios or sweeps.
 

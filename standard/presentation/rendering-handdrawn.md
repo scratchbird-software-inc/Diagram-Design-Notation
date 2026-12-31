@@ -2,7 +2,7 @@
 
 **Status: look chapter, written for the owner's review.** It is checked against the reference code (`handdrawn.ts` in the
 presentation package) and the conformance cases whose names begin `hand-` (each beside its twin `handplain-`, drawn from the same
-content without the look). The test `project/tests/ddn/verification/rendering-handdrawn.test.mjs` is written from this chapter only:
+content without the look). The test `project/tests/sbn/verification/rendering-handdrawn.test.mjs` is written from this chapter only:
 it takes the scene of each `handplain-` case, applies the rules below, and the result must be the scene of the `hand-` case.
 
 The look changes **how shapes are drawn and nothing else**. Every position, size, text, route and port is the same as in the plain
@@ -30,7 +30,7 @@ Left exactly as it is:
 
 - text, and images;
 - everything on the layer `views` (the paper of the view, its title, its banner and its footer line);
-- a primitive with the paint key `ddn-decoration` (paper, shadows, attachments);
+- a primitive with the paint key `sbn-decoration` (paper, shadows, attachments);
 - a primitive with neither fill nor stroke, and every primitive when the roughness is 0;
 - a path that holds a command this chapter does not list (section 5): it stays as drawn.
 

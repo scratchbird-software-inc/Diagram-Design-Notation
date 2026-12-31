@@ -1,6 +1,6 @@
 # Complete-profile implementation decisions
 
-The implementation applies the adopted `ddn-next-1` reconciled schemas and property codex. Most decisions apply the later normalized contract where historical prose differs. Missing carriers—retained quality transforms, business-calendar holidays, explicit matrix encodings, Equal Earth and configurable link targets—were added to the single adopted schema and property codex to fulfill the owner’s full 151-profile implementation request. Existing default values and the pre-1.0 language identity remain unchanged; no compatibility grammar is introduced.
+The implementation applies the adopted `sbnd_v1.00` reconciled schemas and property codex. Most decisions apply the later normalized contract where historical prose differs. Missing carriers—retained quality transforms, business-calendar holidays, explicit matrix encodings, Equal Earth and configurable link targets—were added to the single adopted schema and property codex to fulfill the owner’s full 151-profile implementation request. Existing default values and the pre-1.0 language identity remain unchanged; no compatibility grammar is introduced.
 
 | Area | Implemented representation |
 | --- | --- |
@@ -30,7 +30,7 @@ The [owner's mind-map rules](../../standard/codex/MINDMAP-RULES.md)
 make horizontal attachment and a single incoming relationship profile
 constraints, with top/bottom permitted only for an incoming external link to
 the centre. Internal branches are unlabelled curves; mixed-view legends describe
-external links only. Topic membership is local to the view. Existing DDN
+external links only. Topic membership is local to the view. Existing SBN
 contracts govern external context, referenced from the mind-map catalogue entry
 without duplicating their schemas or adding source syntax.
 
@@ -94,7 +94,7 @@ The [adopted presentation extension](../../standard/codex/PAPER-AND-STATIONERY.m
 adds `style.paper`, typed `decorations`, a definition paper colour and new
 silhouette members on the existing nullable `shadow` record. `paper note` and
 `shadow centre` are short source spellings of those canonical properties.
-This extends the unreleased `ddn-next-1` candidate, without changing public ABI
+This extends the unreleased `sbnd_v1.00` candidate, without changing public ABI
 declarations or adding semantic element/relation types.
 
 Paper is applied after layout, before isometric composition. It expands painted
@@ -119,7 +119,7 @@ validate a staged source patch and commit one undoable edit through the existing
 authority service. Unchanged controls preserve inheritance. Colour pickers
 retain alpha; text fields also accept transparent and standard hex forms.
 
-Five new views in `website/examples/appearance/paper.ddn` compare shadows,
+Five new views in `website/examples/appearance/paper.sbnd` compare shadows,
 surfaces, attachments, colours and connected notes. They extend the original
 163 converted files/466 views to 164 files/471 views and eight comparison sheets;
 the original conversion manifest remains unchanged.
@@ -160,7 +160,7 @@ The website migration preserves unsupported legacy facts in readable source
 notes. Those notes are evidence, not a claim that a discarded setting is active.
 ### Native graph variation rendering
 
-Native DDN, mind-map and concept-map views use the shared connection, region and
+Native SBN, mind-map and concept-map views use the shared connection, region and
 inline-view pipeline while retaining their measured table, notes and draft-body
 primitives. The native placement adapter implements deterministic grid, manual,
 layered, tree, spanning-tree, mind-map, grouped, ladder, fit-grid, circular,
@@ -261,7 +261,7 @@ their mandatory unlabelled, non-legend presentation.
 ## Element palette previews — 26 October 2026
 
 Palette tiles draw from the same role/profile glyphs and default proportions as
-the canvas. Native DDN retains its own contours and semantic icons. The chosen
+the canvas. Native SBN retains its own contours and semantic icons. The chosen
 method distinguishes shared roles such as flowchart terminators versus BPMN
 events and Yourdon versus Gane–Sarson processes. Small previews preserve circle
 proportions, intrinsic symbol marks and relative outline weights. Text-only
@@ -270,7 +270,7 @@ profile families or alter the model.
 
 ### Native distribution compression — 28 October 2026
 
-Generated schema data uses repeated-string and object-shape dictionaries around the existing wire representation. Decoding first restores that original representation, including numeric references and insertion order; the established decoder then rebuilds the catalogue. Generator checks and a full decoded-catalogue comparison guard the transformation. The DDN language and public utility ABI are unchanged.
+Generated schema data uses repeated-string and object-shape dictionaries around the existing wire representation. Decoding first restores that original representation, including numeric references and insertion order; the established decoder then rebuilds the catalogue. Generator checks and a full decoded-catalogue comparison guard the transformation. The SBN language and public utility ABI are unchanged.
 
 Single-file builds add pinned Terser 5.51.2 after esbuild and registry packaging, using three passes with property mangling disabled and no pure-getter assumptions. Worker factory serialization and cooperative fallback remain part of browser qualification. Static shell factory objects are checked before unavailable factory fields are specialized; new capabilities fail the build instead of being silently removed. The shared brand source reconstructs byte-identical light and dark SVG data URLs.
 

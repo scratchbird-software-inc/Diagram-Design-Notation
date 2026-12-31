@@ -8,7 +8,7 @@ import { createModularVerifier as createVerifier } from './modular-verifier.js';
 import { withBrowserExecutor } from './browser-options.js';
 import { installModularWorkerFactory } from './modular-loading.js';
 installModularWorkerFactory();
-// API stability (see docs/DDN/MODULAR-DISTRIBUTION.md): createViewer, createRuntime, createBrowserRuntimeOptions, createSourceSet and verifyText are @stable;
+// API stability (see docs/SBN/MODULAR-DISTRIBUTION.md): createViewer, createRuntime, createBrowserRuntimeOptions, createSourceSet and verifyText are @stable;
 // the designer, the command service and the converters are @experimental; getViewerHandle is @internal.
 export const createBrowserRuntimeOptions = () => { const options = createModularRuntimeOptions(); return withBrowserExecutor({ ...options, packs: [...options.packs, createModularCommandPack()] }); };
 export const createDesigner = (viewer: Viewer, options: DesignerOptions) => {
@@ -25,5 +25,5 @@ import { createModularVerifier as createTextVerifier } from './modular-verifier.
 import type { TextInput, VerifyTextOptions } from '../../verifier/src/text.js';
 // A fresh modular verifier each call, so profiles loaded since the last call are used.
 export const verifyText = (input: TextInput, options?: VerifyTextOptions) => verifyTextWith(() => createTextVerifier())(input, options);
-// Converters into DDN: an optional pack, loaded on first use.
+// Converters into SBN: an optional pack, loaded on first use.
 export { fromMermaid, fromDot, fromPlantUml, fromStructurizr, fromBpmn, fromGraphMl, fromDrawio } from './converter-pack.js';

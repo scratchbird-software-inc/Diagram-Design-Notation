@@ -11,8 +11,8 @@ const offline = process.argv.includes('--offline');
 if (`${process.platform}-${process.arch}` !== lock.nodePlatform) {
   throw new Error(`Bootstrap currently admits ${lock.nodePlatform}; this host needs a reviewed Node artifact pin.`);
 }
-const target = outputPath(join(env.DDN_BUILD_WORKAREA, 'tools/toolchain'));
-const cache = outputPath(join(env.DDN_BUILD_WORKAREA, 'cache/toolchain'));
+const target = outputPath(join(env.SBN_BUILD_WORKAREA, 'tools/toolchain'));
+const cache = outputPath(join(env.SBN_BUILD_WORKAREA, 'cache/toolchain'));
 mkdirSync(target, {recursive:true}); mkdirSync(cache, {recursive:true});
 for (const item of lock.packages) {
   const spec = selected.libraries.find(x=>x.package===item.package);
@@ -37,7 +37,7 @@ for (const item of lock.packages) {
   if (actual !== item.integrity) throw new Error(`Cached archive integrity mismatch: ${item.package}`);
   const name = item.package.startsWith('node-') ? 'node' : item.package;
   const destination = outputPath(join(target, name));
-  const receipt = join(destination, '.ddn-integrity');
+  const receipt = join(destination, '.sbn-integrity');
   if (existsSync(receipt) && readFileSync(receipt,'utf8').trim()===item.integrity) continue;
   const staging = outputPath(join(target, `${name}.pending`));
   rmSync(staging,{recursive:true,force:true}); mkdirSync(staging,{recursive:true});
@@ -48,7 +48,7 @@ for (const item of lock.packages) {
   }
   const result=spawnSync('tar',['-xzf',archive,'--strip-components=1','-C',staging],{stdio:'inherit',env});
   if(result.status!==0) throw new Error(`Cannot unpack ${item.package}`);
-  writeFileSync(join(staging,'.ddn-integrity'),`${item.integrity}\n`);
+  writeFileSync(join(staging,'.sbn-integrity'),`${item.integrity}\n`);
   rmSync(destination,{recursive:true,force:true}); renameSync(staging,destination);
 }
 const node=join(target,'node/bin/node');

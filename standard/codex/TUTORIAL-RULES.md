@@ -28,7 +28,7 @@ A step has a title (a short heading) and these optional parts, all written on th
 | `order` | the number of the step: a **whole number from 1 to 999**, written as a number or as a text of digits with no sign and no leading zero (`3`, `"3"`) |
 | `action` | what the learner does: text (drawn under `Do`) |
 | `state` | the example state: text such as `After step 2 the board has three cards` (drawn under `Example state`). It is only text: **nothing is run** to produce or check it |
-| `diagram` | a diagram reference: text on one line of **1 to 120 characters**, a view id or a file name (`board-three-cards`, `diagrams/board.ddn`). Drawn as a chip under `Diagram`. **It is never opened, resolved or checked** |
+| `diagram` | a diagram reference: text on one line of **1 to 120 characters**, a view id or a file name (`board-three-cards`, `diagrams/board.sbnd`). Drawn as a chip under `Diagram`. **It is never opened, resolved or checked** |
 | `outcome` | the expected outcome: text (drawn under `You should see`) |
 | `note` | a note about the step: text (drawn under `Note`) |
 
@@ -50,7 +50,7 @@ Only these. Nothing else is computed from what was written.
 
 **The caption** reads `n steps, d with a diagram, m with no outcome` (`1 step`). **The order check** lists `Orders written: 1, 2, 3` (or `none`), each repeat, each gap, or `No order repeated, no gap` when there is none.
 
-**Worked numbers** (case `tutorial-worked`). Five steps: 1 Open a blank board (diagram `board-empty`), 2 Add your first card, 3 Add two more cards (diagram `board-three-cards.ddn`), 4 Move a card to Doing (diagram `board-in-progress`, **no outcome**), 5 Finish a card. n = **5**, d = **3**, m = **1**: `5 steps, 3 with a diagram, 1 with no outcome`; orders written `1, 2, 3, 4, 5`, no repeat and no gap.
+**Worked numbers** (case `tutorial-worked`). Five steps: 1 Open a blank board (diagram `board-empty`), 2 Add your first card, 3 Add two more cards (diagram `board-three-cards.sbnd`), 4 Move a card to Doing (diagram `board-in-progress`, **no outcome**), 5 Finish a card. n = **5**, d = **3**, m = **1**: `5 steps, 3 with a diagram, 1 with no outcome`; orders written `1, 2, 3, 4, 5`, no repeat and no gap.
 Order check (case `tutorial-order-gap`): orders 1, 2, 5, 6, 9 give `gap after 2` and `gap after 6` (5 - 2 = 3 > 1 and 9 - 6 = 3 > 1; 6 - 5 = 1 is no gap). Repeats (case `tutorial-order-twice`): 1, 2, 2, 3 give `order 2 twice` and an error on each of the two steps.
 
 ## The lists
@@ -61,20 +61,20 @@ Order check (case `tutorial-order-gap`): orders 1, 2, 5, 6, 9 give `gap after 2`
 
 ## The diagnostics
 
-Prefix `DDN-TUTORIAL-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges whether a tutorial is good, complete or teaches anything.
+Prefix `SBN-TUTORIAL-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges whether a tutorial is good, complete or teaches anything.
 
 | Code | Error (wrong value) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-TUTORIAL-KIND` | a tutorial with a kind other than `tutorial`; a step with a kind other than `step` (not counted) | | |
-| `DDN-TUTORIAL-TUTORIAL` | | | a tutorial with no title; a tutorial with no audience line |
-| `DDN-TUTORIAL-STEP` | | | a step with no title; a step with no action text |
-| `DDN-TUTORIAL-ORDER` | an order that is not a whole number from 1 to 999; a number written by two or more steps (one error for each step with it) | a gap between two written numbers | a step with no order |
-| `DDN-TUTORIAL-OUTCOME` | | | a step with no outcome text |
-| `DDN-TUTORIAL-DIAGRAM` | a diagram reference longer than 120 characters or with a line break | | |
-| `DDN-TUTORIAL-DUPLICATE` | | two steps with one title (both are drawn and counted) | |
-| `DDN-TUTORIAL-LIMIT` | more than 40 steps; an audience, note, action, state or outcome text of more than 600 characters (drawn in full) | | |
-| `DDN-TUTORIAL-OUTSIDE` | a step outside the tutorial; a tutorial inside a tutorial; a second tutorial in the view (not drawn); an object inside a step | | |
-| `DDN-TUTORIAL-EMPTY` | | no tutorial at all; a tutorial with no step | |
+| `SBN-TUTORIAL-KIND` | a tutorial with a kind other than `tutorial`; a step with a kind other than `step` (not counted) | | |
+| `SBN-TUTORIAL-TUTORIAL` | | | a tutorial with no title; a tutorial with no audience line |
+| `SBN-TUTORIAL-STEP` | | | a step with no title; a step with no action text |
+| `SBN-TUTORIAL-ORDER` | an order that is not a whole number from 1 to 999; a number written by two or more steps (one error for each step with it) | a gap between two written numbers | a step with no order |
+| `SBN-TUTORIAL-OUTCOME` | | | a step with no outcome text |
+| `SBN-TUTORIAL-DIAGRAM` | a diagram reference longer than 120 characters or with a line break | | |
+| `SBN-TUTORIAL-DUPLICATE` | | two steps with one title (both are drawn and counted) | |
+| `SBN-TUTORIAL-LIMIT` | more than 40 steps; an audience, note, action, state or outcome text of more than 600 characters (drawn in full) | | |
+| `SBN-TUTORIAL-OUTSIDE` | a step outside the tutorial; a tutorial inside a tutorial; a second tutorial in the view (not drawn); an object inside a step | | |
+| `SBN-TUTORIAL-EMPTY` | | no tutorial at all; a tutorial with no step | |
 
 There is **no diagnostic** about a diagram reference that names nothing (it is only text), the length or number of steps within the limits, the wording of an action or an outcome, or the example states.
 

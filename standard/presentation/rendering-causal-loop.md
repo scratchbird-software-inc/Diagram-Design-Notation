@@ -146,7 +146,7 @@ The marker (section 10): the centre of the loop is the mean of the three centres
 The table (section 11): the lowest thing drawn is the bottom of the two lower boxes, y = 450, so the heading Loops stands 40 below it, at y = 490 (its baseline at 504); the table's head row starts at y = 516 (28 high) and its one row at 544. The table is the larger of 520 and (630.53 - 32) = 598.53 wide; the Path column is
 598.53 - 64 - 112 - 116 = 306.53 wide. The row reads `R1`, `Customers to Word of mouth to New customers to Customers` (wrapped in two lines at the column width less 12), `reinforcing`, `0`. The caption strip is 24 below the table.
 
-The verification test `project/tests/ddn/verification/rendering-causal-loop.test.mjs` recomputes these numbers from this chapter and looks for them in the committed scene.
+The verification test `project/tests/sbn/verification/rendering-causal-loop.test.mjs` recomputes these numbers from this chapter and looks for them in the committed scene.
 
 ## 14. Not drawn
 

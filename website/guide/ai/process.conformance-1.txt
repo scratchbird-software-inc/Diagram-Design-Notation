@@ -1,8 +1,8 @@
-DDN RECIPE process.conformance@1: Process conformance
+SBN RECIPE process.conformance@1: Process conformance
 USE FOR: Does each case in an event log follow a process model of states and steps that I wrote, and where does it first go wrong?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Orders as process.conformance@1
     with
@@ -37,4 +37,4 @@ NOTES:
 - An event has a `case`, an `activity` and a finish time `at` (YYYY-MM-DD, with optional THH:MM and :SS, read as UTC). The title of an event is not used.
 - Each case is replayed from the initial state. The result is conforms, first invalid event (its position and the state it was in) or incomplete (it ended in a state that is not final). Nothing is aligned, repaired or scored.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

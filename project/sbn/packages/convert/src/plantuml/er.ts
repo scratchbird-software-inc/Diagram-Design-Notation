@@ -1,4 +1,4 @@
-// PlantUML entity (information-engineering) diagram → DDN crow's-foot ERD (erd.crowfoot@1), through the writer the Mermaid ER
+// PlantUML entity (information-engineering) diagram → SBN crow's-foot ERD (erd.crowfoot@1), through the writer the Mermaid ER
 // converter also uses. Carried: entities (name, alias, title), attributes with type, mandatory marker, <<PK>>/<<FK>> keys and
 // other stereotypes (as the comment), every IE cardinality mark, solid/dashed links, labels, and notes on entities.
 import type { ConversionResult, Line } from '../common.js';
@@ -45,7 +45,7 @@ export function fromPlantUmlEr(lines: Line[], context: Context): ConversionResul
     };
     const addNote = (target: Entity | undefined, text: string, n: number): void => {
         if (target) { (target.notes ??= []).push(text); return; }
-        comments.push('Note: ' + text); notes.approximated(n, 'A note that is not attached to anything is kept as a comment in the DDN text');
+        comments.push('Note: ' + text); notes.approximated(n, 'A note that is not attached to anything is kept as a comment in the SBN text');
     };
     const closeNote = (): void => {
         if (!noteBlock) return;
@@ -63,7 +63,7 @@ export function fromPlantUmlEr(lines: Line[], context: Context): ConversionResul
             if (attribute === 'separator') { notes.dropped(n, `${open.id}: separator "${t}" not carried (attributes keep their order)`); continue; }
             if (!attribute) continue;
             const { extraKeys, mandatory, ...plainAttribute } = attribute;
-            if (extraKeys.length) notes.approximated(n, `${open.id}.${attribute.name}: a column has one key in DDN; ${extraKeys.join(', ')} is kept in its comment`);
+            if (extraKeys.length) notes.approximated(n, `${open.id}.${attribute.name}: a column has one key in SBN; ${extraKeys.join(', ')} is kept in its comment`);
             if (mandatory) mandatoryMarks.push(n);
             open.attributes.push(plainAttribute); continue;
         }
@@ -109,7 +109,7 @@ export function fromPlantUmlEr(lines: Line[], context: Context): ConversionResul
             const a = resolve(m[1]!), b = resolve(m[2]!);
             const noteA = floating.get(a), noteB = floating.get(b);
             if (noteA || noteB) { const note = (noteA ?? noteB)!; note.used = true; const target = entities.get(noteA ? b : a); if (target && !(noteA && noteB)) addNote(target, note.text, n); else notes.unsupported(n, 'A note link that does not end at an entity is not carried'); continue; }
-            notes.unsupported(n, `${a} to ${b}: a link without crow's-foot marks cannot be drawn (DDN's ERD needs a cardinality at each end): ${t}`);
+            notes.unsupported(n, `${a} to ${b}: a link without crow's-foot marks cannot be drawn (SBN's ERD needs a cardinality at each end): ${t}`);
             continue;
         }
         notes.unsupported(n, 'Statement not understood: ' + t);
@@ -117,8 +117,8 @@ export function fromPlantUmlEr(lines: Line[], context: Context): ConversionResul
     closeNote();
     void last;
     if (mandatoryMarks.length) notes.approximated(mandatoryMarks[0]!, `${mandatoryMarks.length} mandatory markers (*) on attributes (first here) are kept as the word "mandatory" in the comment column`);
-    for (const [id, note] of floating) if (!note.used) { comments.push(`Note ${id}: ${note.text}`); notes.approximated(note.line, `Note ${id} is not attached to anything; kept as a comment in the DDN text`); }
-    if (!entities.size) return { ddn: '', diagram: 'er', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The entity diagram has no entities: nothing to convert' }] };
+    for (const [id, note] of floating) if (!note.used) { comments.push(`Note ${id}: ${note.text}`); notes.approximated(note.line, `Note ${id} is not attached to anything; kept as a comment in the SBN text`); }
+    if (!entities.size) return { sbn: '', diagram: 'er', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The entity diagram has no entities: nothing to convert' }] };
     if (context.header) notes.dropped(lines[0]?.n ?? 0, 'Header text not carried');
     if (context.footer) notes.dropped(lines[0]?.n ?? 0, 'Footer text not carried');
     return writeEr(entities, relationships, context.title, notes, 'er', context.direction);

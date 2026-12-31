@@ -1,4 +1,4 @@
-# Complete DDN profile coverage
+# Complete SBN profile coverage
 
 The complete distribution contains all 249 adopted profile contracts. The table links each profile to its exact bounded scope and exclusions. It is an implementation index, not certification against the full external standards.
 
@@ -6,16 +6,16 @@ Every row is exercised by maintained tests for new-dialect source decoding, stru
 
 | Evidence | Maintained source |
 | --- | --- |
-| All-profile source and projection | [Integration tests](../../project/tests/ddn/profiles/integration.test.mjs) |
-| All-profile progressive authoring | [Editing tests](../../project/tests/ddn/profiles/editing.test.mjs) |
-| Browser, worker and SVG capture | [Complete browser tests](../../project/tests/ddn/browser/complete.browser.mjs) |
-| Graph notation and layouts | [Graph tests](../../project/tests/ddn/browser/graph-profiles.test.mjs) |
-| Data projections | [Data tests](../../project/tests/ddn/browser/data-profiles.test.mjs) |
-| Semantic rules and bounded analysis | [Verification tests](../../project/tests/ddn/verification/) |
+| All-profile source and projection | [Integration tests](../../project/tests/sbn/profiles/integration.test.mjs) |
+| All-profile progressive authoring | [Editing tests](../../project/tests/sbn/profiles/editing.test.mjs) |
+| Browser, worker and SVG capture | [Complete browser tests](../../project/tests/sbn/browser/complete.browser.mjs) |
+| Graph notation and layouts | [Graph tests](../../project/tests/sbn/browser/graph-profiles.test.mjs) |
+| Data projections | [Data tests](../../project/tests/sbn/browser/data-profiles.test.mjs) |
+| Semantic rules and bounded analysis | [Verification tests](../../project/tests/sbn/verification/) |
 
 | Profile | Projection | Primary roles | Relation roles | Bounded contract |
 | --- | --- | ---: | ---: | --- |
-| `ddn@1` | graph | 153 | 189 | [Scope and exclusions](../../website/reference/profiles/ddn-1.html) |
+| `sbn@1` | graph | 153 | 189 | [Scope and exclusions](../../website/reference/profiles/sbn-1.html) |
 | `flow.basic@1` | graph | 7 | 1 | [Scope and exclusions](../../website/reference/profiles/flow-basic-1.html) |
 | `dfd.gane_sarson@1` | graph | 3 | 1 | [Scope and exclusions](../../website/reference/profiles/dfd-gane-sarson-1.html) |
 | `dfd.yourdon@1` | graph | 3 | 1 | [Scope and exclusions](../../website/reference/profiles/dfd-yourdon-1.html) |

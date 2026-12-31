@@ -1,8 +1,8 @@
-DDN RECIPE resource.load@1: Resource load
+SBN RECIPE resource.load@1: Resource load
 USE FOR: Who is booked when, and where is anyone booked for more than they can take?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Team workload as resource.load@1
     with
@@ -29,4 +29,4 @@ NOTES:
 - Never write an assignment at the top level, a to before the from, or a missing capacity: those are errors.
 - Left out on purpose: levelling, staffing advice, skills, public holidays, costs.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const review=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/review.js')));
-const example=readFileSync('website/examples/basics/166-review.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const review=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/review.js')));
+const example=readFileSync('website/examples/basics/166-review.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='review'){
@@ -18,7 +18,7 @@ async function scene(text,id='review'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('review.sheet@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -29,7 +29,7 @@ const codes=report=>diagnostics(report).map(d=>d.code);
 const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severity;
 const item=(id,title,x={})=>`    element ${id} as object : ${title}\n${Object.keys(x).length?`        with\n${Object.entries(x).map(([k,v])=>`            metadata.x_review.${k} ${/^[a-z0-9]+$/.test(String(v))?v:JSON.stringify(String(v))}\n`).join('')}`:''}`;
 const link=(a,b)=>`    connect ${a} to ${b} as assoc\n`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview review as review.sheet@1\n    with\n        id "review"\n${options===null?'':`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview review as review.sheet@1\n    with\n        id "review"\n${options===null?'':`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`}${parts.join('')}`;
 const GOAL={sprint_goal:'Customers can pay with a saved card'};
 const find=(items,word)=>items.find(i=>texts(i).includes(word));
 
@@ -71,38 +71,38 @@ test('an empty column is drawn and is not a diagnostic: there is no check for mi
 test('no sprint goal is a warning in a draft and an error in a review',async()=>{
  const text=view(null,item('A','Demo',{kind:'evidence'}));
  const draft=await verify(text,'semantic'),rev=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'DDN-REVIEW-GOAL'),'warning');
- assert.equal(rev.outcome,'invalid');assert.equal(severity(rev,'DDN-REVIEW-GOAL'),'error');
+ assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'SBN-REVIEW-GOAL'),'warning');
+ assert.equal(rev.outcome,'invalid');assert.equal(severity(rev,'SBN-REVIEW-GOAL'),'error');
  assert.ok((await scene(text)).upsert.flatMap(texts).includes('No sprint goal written'));
 });
 test('a missing kind is a warning in a draft and an error in a review; an unknown kind is always an error; both are drawn in the column Unsorted',async()=>{
  const missing=view(GOAL,item('A','No kind'));
  const draft=await verify(missing,'semantic'),rev=await verify(missing,'review');
- assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'DDN-REVIEW-KIND'),'warning');assert.equal(rev.outcome,'invalid');assert.equal(severity(rev,'DDN-REVIEW-KIND'),'error');
+ assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'SBN-REVIEW-KIND'),'warning');assert.equal(rev.outcome,'invalid');assert.equal(severity(rev,'SBN-REVIEW-KIND'),'error');
  const unknown=view(GOAL,item('A','Odd kind',{kind:'demo'}));
- for(const level of ['semantic','review']){const r=await verify(unknown,level);assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-REVIEW-KIND'),'error');}
+ for(const level of ['semantic','review']){const r=await verify(unknown,level);assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-REVIEW-KIND'),'error');}
  const items=(await scene(unknown)).upsert;
  assert.ok(items.flatMap(texts).includes('Unsorted'));
  assert.ok(find(items,'Odd kind').bounds.x>find(items,'Proposed backlog changes').bounds.x,'the fifth column stands after the four');
 });
-test('a status on something that is not a change, or a status that is not proposed, accepted or declined, is the warning DDN-REVIEW-STATUS',async()=>{
+test('a status on something that is not a change, or a status that is not proposed, accepted or declined, is the warning SBN-REVIEW-STATUS',async()=>{
  for(const parts of [[item('A','Demo',{kind:'evidence',status:'accepted'})],[item('A','Fix',{kind:'change',status:'maybe'})]]){
-  const r=await verify(view(GOAL,...parts));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-REVIEW-STATUS']);assert.equal(severity(r,'DDN-REVIEW-STATUS'),'warning');
+  const r=await verify(view(GOAL,...parts));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-REVIEW-STATUS']);assert.equal(severity(r,'SBN-REVIEW-STATUS'),'warning');
  }
 });
-test('a link between any other pair of kinds is the error DDN-REVIEW-LINK and is drawn dashed and red',async()=>{
+test('a link between any other pair of kinds is the error SBN-REVIEW-LINK and is drawn dashed and red',async()=>{
  for(const [a,b] of [['B','A'],['A','C'],['B','D'],['D','C'],['A','D'],['B','C']]){
   const text=view(GOAL,item('A','Demo',{kind:'evidence'}),item('B','Pays',{kind:'outcome'}),item('C','Said so',{kind:'feedback'}),item('D','Fix it',{kind:'change'}),link('A','B'),link(a,b));
-  const r=await verify(text);assert.equal(r.outcome,'invalid',a+b);assert.ok(codes(r).includes('DDN-REVIEW-LINK'));assert.equal(severity(r,'DDN-REVIEW-LINK'),'error');
+  const r=await verify(text);assert.equal(r.outcome,'invalid',a+b);assert.ok(codes(r).includes('SBN-REVIEW-LINK'));assert.equal(severity(r,'SBN-REVIEW-LINK'),'error');
   assert.ok((await scene(text)).upsert.some(x=>x.primitives?.some(p=>p.kind==='path'&&p.paint['stroke-dasharray']==='4 3'&&p.paint.stroke==='#b91c1c'&&x.bounds.height<600)));
  }
 });
-test('an outcome with no evidence linked to it is the warning DDN-REVIEW-EVIDENCE; evidence linked to it clears it; feedback does not',async()=>{
+test('an outcome with no evidence linked to it is the warning SBN-REVIEW-EVIDENCE; evidence linked to it clears it; feedback does not',async()=>{
  const bare=await verify(view(GOAL,item('A','Pays',{kind:'outcome'})));
- assert.equal(bare.outcome,'valid');assert.deepEqual(codes(bare),['DDN-REVIEW-EVIDENCE']);assert.equal(severity(bare,'DDN-REVIEW-EVIDENCE'),'warning');
- assert.match(bare.diagnostics.find(d=>d.code==='DDN-REVIEW-EVIDENCE').message,/without linked evidence/);
+ assert.equal(bare.outcome,'valid');assert.deepEqual(codes(bare),['SBN-REVIEW-EVIDENCE']);assert.equal(severity(bare,'SBN-REVIEW-EVIDENCE'),'warning');
+ assert.match(bare.diagnostics.find(d=>d.code==='SBN-REVIEW-EVIDENCE').message,/without linked evidence/);
  assert.deepEqual(codes(await verify(view(GOAL,item('A','Pays',{kind:'outcome'}),item('B','Demo',{kind:'evidence'}),link('B','A')))),[]);
- assert.deepEqual(codes(await verify(view(GOAL,item('A','Pays',{kind:'outcome'}),item('B','Said',{kind:'feedback'}),link('B','A')))).sort(),['DDN-REVIEW-EVIDENCE','DDN-REVIEW-LINK']);
+ assert.deepEqual(codes(await verify(view(GOAL,item('A','Pays',{kind:'outcome'}),item('B','Said',{kind:'feedback'}),link('B','A')))).sort(),['SBN-REVIEW-EVIDENCE','SBN-REVIEW-LINK']);
 });
 test('source and note are drawn as written; long titles wrap and the card grows; many entries stack',async()=>{
  const text=view(GOAL,item('A','A title that is long enough that it has to wrap onto several lines of the card',{kind:'feedback',source:'Shop owner',note:'Said it twice'}),item('B','Short',{kind:'feedback'}),item('C','Third',{kind:'feedback'}));
@@ -129,7 +129,7 @@ test('the calculation: columns, counts, trimming and the checks',()=>{
  assert.deepEqual(r.entries.map(e=>[e.kind,e.source,e.status,e.note]),[['evidence','Team','','n'],['outcome','','',''],['feedback','Owner','',''],['change','','accepted',''],['','','',''],['','','',''],['outcome','','','']]);
  assert.deepEqual(r.columns.map(c=>[c.heading,c.entries.map(e=>e.key)]),[['Evidence',['a']],['Outcomes',['b','g']],['Feedback',['c']],['Proposed backlog changes',['d']],['Unsorted',['e','f']]]);
  assert.deepEqual([r.evidence,r.outcomes,r.feedback,r.changes],[1,2,1,1]);
- assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.incomplete,!!i.error]),[['DDN-REVIEW-KIND','e',false,true],['DDN-REVIEW-KIND','f',true,false],['DDN-REVIEW-LINK','d',false,true],['DDN-REVIEW-LINK','a',false,true],['DDN-REVIEW-EVIDENCE','g',false,false]]);
- assert.deepEqual(computeReview([],[],'',undefined).issues.map(i=>[i.code,!!i.incomplete]),[['DDN-REVIEW-GOAL',true]]);
+ assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.incomplete,!!i.error]),[['SBN-REVIEW-KIND','e',false,true],['SBN-REVIEW-KIND','f',true,false],['SBN-REVIEW-LINK','d',false,true],['SBN-REVIEW-LINK','a',false,true],['SBN-REVIEW-EVIDENCE','g',false,false]]);
+ assert.deepEqual(computeReview([],[],'',undefined).issues.map(i=>[i.code,!!i.incomplete]),[['SBN-REVIEW-GOAL',true]]);
  assert.equal(computeReview([],[],'g',undefined).columns.length,4,'the four columns stand even when empty');
 });

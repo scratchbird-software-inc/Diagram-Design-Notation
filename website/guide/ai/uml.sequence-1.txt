@@ -1,8 +1,8 @@
-DDN RECIPE uml.sequence@1: UML sequence diagram
+SBN RECIPE uml.sequence@1: UML sequence diagram
 USE FOR: Who sends what to whom, in what order, during one scenario.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view OrderFlow as uml.sequence@1 : Placing an order
     element Customer as uml.actor
@@ -21,4 +21,4 @@ NOTES:
 - For a dashed reply add `with` / `metadata.x_return true` under the connect. A message to itself is allowed.
 - Do not add other relation roles; leave out fragments and layout settings.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

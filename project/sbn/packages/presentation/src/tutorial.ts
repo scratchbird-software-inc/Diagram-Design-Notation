@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { computeTutorial, tutorialCaption } from '../../profiles/src/tutorial.js';
 import { changed, graphLabelBounds, mark, memberRecords } from './graph-common.js';
 import { box, label, line, metadata, rounded } from './graph-glyphs.js';

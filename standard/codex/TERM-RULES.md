@@ -1,6 +1,6 @@
 # Linked glossary (`term.glossary@1`)
 
-Catalogue entry C094, "Linked terminology and definitions". C094 already existed; this profile is the first to draw it, and no catalogue entry was added or renumbered. `term.glossary@1` draws **one linked glossary**: the **terms** an author lists, each with its **preferred label**, **aliases**, **definition**, **scope** and **status**, and the **links** between terms (broader, narrower, related, replaced by) as the author wrote them. It records **what the author wrote**. Nothing in DDN decides what a word means, nothing judges a definition, nothing merges or equates two terms, nothing translates a label, and the glossary is not a multilingual terminology authority.
+Catalogue entry C094, "Linked terminology and definitions". C094 already existed; this profile is the first to draw it, and no catalogue entry was added or renumbered. `term.glossary@1` draws **one linked glossary**: the **terms** an author lists, each with its **preferred label**, **aliases**, **definition**, **scope** and **status**, and the **links** between terms (broader, narrower, related, replaced by) as the author wrote them. It records **what the author wrote**. Nothing in SBN decides what a word means, nothing judges a definition, nothing merges or equates two terms, nothing translates a label, and the glossary is not a multilingual terminology authority.
 
 The existing role `term` ("Glossary term", used by the data-modelling profiles for a business word that stands in a model) is **not** used here: a term of this profile is an `object` with `x_term.kind term`, so that the glossary stands by itself and no other profile changes. The neighbouring profile `uaf.dictionary@1` lists the dictionary entries of an architecture and is not changed either.
 
@@ -23,7 +23,7 @@ No role was added and the profile has no relation role: the links are written on
 
 ## Settings
 
-The view options, written under `projection.options` of the view. **Option names:** `term_record`, `term_scope` and `term_note` are prefixed; no existing option has any of these names, and neither the metadata family `x_term` nor the diagnostic prefix `DDN-TERM-` nor the profile prefix `term.` was in use. `x_term` was not in the list of removed metadata families either.
+The view options, written under `projection.options` of the view. **Option names:** `term_record`, `term_scope` and `term_note` are prefixed; no existing option has any of these names, and neither the metadata family `x_term` nor the diagnostic prefix `SBN-TERM-` nor the profile prefix `term.` was in use. `x_term` was not in the list of removed metadata families either.
 
 | Option | Type | Meaning |
 |---|---|---|
@@ -64,17 +64,17 @@ The **matches**, the **numbers** T1, T2, T3, the **outline** and the **caption**
 
 | Code | When |
 |---|---|
-| `DDN-TERM-RECORD` | No `term_record`: a warning while drafting, an error in a review |
-| `DDN-TERM-KIND` | A kind that is not `term`: an error. A missing kind: a warning while drafting, an error in a review |
-| `DDN-TERM-STATUS` | A status that is not `draft`, `approved` or `deprecated` (also `Approved` with a capital): an error |
-| `DDN-TERM-LINK` | A link that matches no term: a warning (for each link) |
-| `DDN-TERM-SELF` | A link from a term to itself: a warning |
-| `DDN-TERM-BROADER` | The broader and narrower links form a cycle: a warning, reported once for the glossary. A term that is both broader and narrower of the same other term: a warning (that case also closes a cycle, so both warnings are given) |
-| `DDN-TERM-DEPRECATED` | A deprecated term with no `replaced_by`: a warning. `replaced_by` on a term that is not deprecated: a warning |
-| `DDN-TERM-DEFINITION` | A term with no definition: a warning |
-| `DDN-TERM-DUPLICATE` | Two terms with the same preferred label (ignoring capital letters and spaces at both ends), or a preferred label equal to an alias of another term: a warning |
-| `DDN-TERM-ALIAS` | An alias repeated within a term (ignoring capital letters): a warning |
-| `DDN-TERM-EMPTY` | No term: a warning |
+| `SBN-TERM-RECORD` | No `term_record`: a warning while drafting, an error in a review |
+| `SBN-TERM-KIND` | A kind that is not `term`: an error. A missing kind: a warning while drafting, an error in a review |
+| `SBN-TERM-STATUS` | A status that is not `draft`, `approved` or `deprecated` (also `Approved` with a capital): an error |
+| `SBN-TERM-LINK` | A link that matches no term: a warning (for each link) |
+| `SBN-TERM-SELF` | A link from a term to itself: a warning |
+| `SBN-TERM-BROADER` | The broader and narrower links form a cycle: a warning, reported once for the glossary. A term that is both broader and narrower of the same other term: a warning (that case also closes a cycle, so both warnings are given) |
+| `SBN-TERM-DEPRECATED` | A deprecated term with no `replaced_by`: a warning. `replaced_by` on a term that is not deprecated: a warning |
+| `SBN-TERM-DEFINITION` | A term with no definition: a warning |
+| `SBN-TERM-DUPLICATE` | Two terms with the same preferred label (ignoring capital letters and spaces at both ends), or a preferred label equal to an alias of another term: a warning |
+| `SBN-TERM-ALIAS` | An alias repeated within a term (ignoring capital letters): a warning |
+| `SBN-TERM-EMPTY` | No term: a warning |
 
 There is deliberately **no diagnostic about the wording or the length of a definition**. The warnings are never errors, also in a review.
 
@@ -82,4 +82,4 @@ There is deliberately **no diagnostic about the wording or the length of a defin
 
 The headings `Terms` and `Broader and narrower`, `none written`, the column headings, the group words `broader`, `narrower`, `related` and `replaced by`, `not in this glossary`, `Scope:`, `Source:`, `Note:`, `(repeats)`, `Kind missing or unknown` and the caption words are drawn in English and cannot yet be translated (the same open point as the earlier types).
 
-Gallery example: `website/examples/basics/206-linked-glossary.ddn`.
+Gallery example: `website/examples/basics/206-linked-glossary.sbnd`.

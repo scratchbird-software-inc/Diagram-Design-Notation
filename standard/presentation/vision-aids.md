@@ -3,9 +3,9 @@
 This chapter describes what a conforming renderer does so that a diagram stays readable for people with low vision
 or colour-vision differences. The reference implementation is:
 - themes, the reader override and contrast repair: `themeInfo`, `contrastRatio` and the theme steps of
-  `resolveProperties` in `project/ddn/packages/defaults/src/index.ts`;
-- the high-contrast drawing step: `highContrast` in `project/ddn/packages/presentation/src/vision-aids.ts`;
-- the SVG title and summary: `sceneSummary` in `project/ddn/packages/viewer/src/core.ts`.
+  `resolveProperties` in `project/sbn/packages/defaults/src/index.ts`;
+- the high-contrast drawing step: `highContrast` in `project/sbn/packages/presentation/src/vision-aids.ts`;
+- the SVG title and summary: `sceneSummary` in `project/sbn/packages/viewer/src/core.ts`.
 
 ## High-contrast themes
 
@@ -66,7 +66,7 @@ every theme, and whenever both colours are `#rgb` or `#rrggbb`.
 - **Repair.** If the text falls short, it is drawn in whichever of the theme's ink, black or white contrasts most
   with the fill. The fill is not changed.
 - **Warning.** If the file set either colour itself (in the file or a stylesheet), the verifier warns with
-  `DDN-CONTRAST-LOW`. The warning names both colours, the ratio and the colour used instead.
+  `SBN-CONTRAST-LOW`. The warning names both colours, the ratio and the colour used instead.
 
 Because the repair is part of the drawing rules, every renderer gives the same result for the same file.
 

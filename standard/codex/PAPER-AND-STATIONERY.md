@@ -1,6 +1,6 @@
 # Paper surfaces, shadows and stationery
 
-The owner requested these presentation additions while `ddn-next-1` remains an
+The owner requested these presentation additions while `sbnd_v1.00` remains an
 unreleased candidate. They change how an existing item or view is drawn. They do
 not introduce a new semantic element, connector, vote, lifecycle state or grant.
 Omitting them preserves the existing appearance.
@@ -26,7 +26,7 @@ element Idea as note
                 kind push-pin
                 color "#d04b86"
                 position rt
-view Workshop as ddn@1
+view Workshop as sbn@1
     use Idea
 ```
 
@@ -43,7 +43,7 @@ separate style-shadow property or a second cascade.
 | `style.paper` | `plain`, `note`, `pad` | `plain`; existing surface |
 | `shadow` | typed object or `null` | `null`; no shadow |
 | `shadow.kind` | `none`, `offset`, `centre`, `corners`, `corner` | `offset` when a shadow object is supplied |
-| `shadow.color` | standard DDN colour | `#000000` |
+| `shadow.color` | standard SBN colour | `#000000` |
 | `shadow.opacity` | 0–1 | 0.24 |
 | `shadow.x`, `shadow.y` | finite logical-pixel offsets | 6 and 8 for `offset`; 0 and 0 otherwise |
 | `shadow.blur` | 0–128 logical pixels | 4 |
@@ -66,7 +66,7 @@ Each decoration requires a `kind`; other settings are optional:
 | Setting | Values | Default |
 | --- | --- | --- |
 | `kind` | `push-pin`, `round-pin`, `paper-clip`, `binder-clip`, `tape` | required |
-| `color` | standard DDN colour | kind-specific below |
+| `color` | standard SBN colour | kind-specific below |
 | `position` | `lt`, `ct`, `rt`, `lm`, `cm`, `rm`, `lb`, `cb`, `rb` | `ct` |
 | `size` | 8–128 logical pixels | 32 |
 | `rotation` | −180–180 degrees | 0 |
@@ -77,7 +77,7 @@ Position combines left/centre/right with top/middle/bottom. The anchor belongs
 to the existing surface; offsets and rotation move only the decorative artwork.
 Source order controls attachment paint order. Default colours are `#df4545` for
 push-pins, `#45a3da` for round pins, `#5b83b4` for paper clips, `#3b414b` for
-binder clips and `#e4c788` for tape. Colours use the existing DDN contract:
+binder clips and `#e4c788` for tape. Colours use the existing SBN contract:
 `transparent`, `#RGB`, `#RRGGBB` or `#RRGGBBAA`.
 
 ## Defaults and CSS
@@ -89,14 +89,14 @@ members merge through the existing cascade, so a colour override need not
 repeat the selected silhouette.
 
 ```css
-.method-ddn.subtype-discussion.role-note {
-    --ddn-style-paper: note;
-    --ddn-shadow: {"kind":"corners","color":"#243448","opacity":0.2};
-    --ddn-decorations: [{"kind":"push-pin","color":"#d04b86"}];
+.method-sbn.subtype-discussion.role-note {
+    --sbn-style-paper: note;
+    --sbn-shadow: {"kind":"corners","color":"#243448","opacity":0.2};
+    --sbn-decorations: [{"kind":"push-pin","color":"#d04b86"}];
 }
 ```
 
-The exact constraints live in `ddn.schema.json`, the indexed property bindings
+The exact constraints live in `sbn.schema.json`, the indexed property bindings
 in `property-codex.json`, and the CSS hooks in `css-map.json`. Optional record
 member defaults are presentation defaults; readers need not write them into
 authored source. Standard defaults outside this extension are unchanged.

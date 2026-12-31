@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 element Customer as entity
 element Order as entity
@@ -8,7 +8,7 @@ connect Customer to Order as assoc
         id "places"
         title "places"
 
-view "Customer view" as "ddn@1"
+view "Customer view" as "sbn@1"
     with
         selection
             continuations show
@@ -18,10 +18,10 @@ view "Customer view" as "ddn@1"
             route
                 continue "Elsewhere"
 
-view "Elsewhere" as "ddn@1"
+view "Elsewhere" as "sbn@1"
     use Note
 
-view "Not a view" as "ddn@1"
+view "Not a view" as "sbn@1"
     with
         selection
             continuations show

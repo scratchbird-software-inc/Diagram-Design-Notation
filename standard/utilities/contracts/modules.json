@@ -1,6 +1,6 @@
 {
   "api": "1.0",
-  "language": "ddn-next-1",
+  "language": "sbnd_v1.00",
   "semantics": "Logical dependency boundaries, not one-file-per-module packaging; profiles loaded explicitly.",
   "modules": [
     {
@@ -45,7 +45,7 @@
       "headless": true
     },
     {
-      "id": "ddn-verifier",
+      "id": "sbn-verifier",
       "dependencies": [
         "language",
         "rules-common",
@@ -61,7 +61,7 @@
         "language",
         "defaults",
         "execution",
-        "ddn-verifier"
+        "sbn-verifier"
       ],
       "headless": true
     },
@@ -89,10 +89,10 @@
       "headless": false
     },
     {
-      "id": "ddn-viewer",
+      "id": "sbn-viewer",
       "dependencies": [
         "runtime",
-        "ddn-verifier",
+        "sbn-verifier",
         "presentation",
         "svg-renderer",
         "browser-io"
@@ -105,7 +105,7 @@
       "dependencies": [
         "runtime",
         "language",
-        "ddn-verifier"
+        "sbn-verifier"
       ],
       "headless": true
     },
@@ -117,9 +117,9 @@
       "headless": false
     },
     {
-      "id": "ddn-visual-designer",
+      "id": "sbn-visual-designer",
       "dependencies": [
-        "ddn-viewer",
+        "sbn-viewer",
         "commands",
         "editors"
       ],
@@ -129,7 +129,7 @@
     {
       "id": "verifier-shell",
       "dependencies": [
-        "ddn-verifier",
+        "sbn-verifier",
         "browser-io"
       ],
       "headless": false
@@ -384,12 +384,12 @@
       "optional": true
     },
     {
-      "id": "profile/ddn@1",
+      "id": "profile/sbn@1",
       "dependencies": [
         "rules-common"
       ],
       "headless": true,
-      "profile": "ddn@1",
+      "profile": "sbn@1",
       "method": "MT01",
       "component": "exact descriptor, validators, semantic rules; no rendering/editor"
     },
@@ -2956,13 +2956,13 @@
     }
   ],
   "native_profiles": [
-    "ddn@1",
+    "sbn@1",
     "mindmap.basic@1",
     "concept.map@1",
     "table.records@1"
   ],
   "complete_profiles": [
-    "ddn@1",
+    "sbn@1",
     "flow.basic@1",
     "dfd.gane_sarson@1",
     "dfd.yourdon@1",
@@ -3214,12 +3214,12 @@
   ],
   "worker_roots": [
     "language",
-    "ddn-verifier",
+    "sbn-verifier",
     "presentation"
   ],
   "public_entries": [
-    "ddn-viewer",
-    "ddn-visual-designer",
-    "ddn-verifier"
+    "sbn-viewer",
+    "sbn-visual-designer",
+    "sbn-verifier"
   ]
 }

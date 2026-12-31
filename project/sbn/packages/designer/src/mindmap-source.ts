@@ -1,4 +1,4 @@
-import type { Json, Ref, Runtime, SourcePatch, SourceSet } from '@ddn/types';
+import type { Json, Ref, Runtime, SourcePatch, SourceSet } from '@sbn/types';
 import { allNodes, appendDeclaration, applySourcePatches, decodeSources, encodeDefinition, findNode, patchProperty, quoteText, serializeProperties, type DecodeResult } from '../../language/src/index.js';
 import { listRecords, resolveReference, asString, type RecordValue } from '../../model/src/index.js';
 import { runtimeState } from '../../runtime/src/runtime.js';

@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import {execFileSync} from 'node:child_process';
-import { buildModularDistribution } from '../../../../tooling/workspace/ddn-modular.mjs';
-import { collectModules, moduleClosure } from '../../../../tooling/workspace/ddn-bundle.mjs';
+import { buildModularDistribution } from '../../../../tooling/workspace/sbn-modular.mjs';
+import { collectModules, moduleClosure } from '../../../../tooling/workspace/sbn-bundle.mjs';
 import { modularFixture } from './modular-fixture.mjs';
 const root = fileURLToPath(new URL('../../../..', import.meta.url));
-const work = process.env.DDN_BUILD_WORKAREA ?? resolve(root, '.work');
-const ts = createRequire(import.meta.url)(process.env.DDN_TYPESCRIPT_PATH ?? join(work, 'tools/toolchain/typescript/lib/typescript.js'));
+const work = process.env.SBN_BUILD_WORKAREA ?? resolve(root, '.work');
+const ts = createRequire(import.meta.url)(process.env.SBN_TYPESCRIPT_PATH ?? join(work, 'tools/toolchain/typescript/lib/typescript.js'));
 
 test('modular distribution emits every module once and records exact entry dependency sizes', () => {
     const f = modularFixture(work), manifest = buildModularDistribution({ ...f, ts });
@@ -72,22 +72,22 @@ test('loader deadlines are bounded and generated pages select only trusted utili
 test('portable modular downloads retain GPL and resource notices independently of Weaver', () => {
     const f = modularFixture(work);
     buildModularDistribution({...f, ts});
-    const license = readFileSync(join(root, 'project/ddn/LICENSE'), 'utf8');
-    const notice = readFileSync(join(root, 'project/ddn/NOTICE.md'), 'utf8');
+    const license = readFileSync(join(root, 'project/sbn/LICENSE'), 'utf8');
+    const notice = readFileSync(join(root, 'project/sbn/NOTICE.md'), 'utf8');
     assert.equal(readFileSync(join(f.destination, 'LICENSE'), 'utf8'), license);
     assert.equal(readFileSync(join(f.destination, 'NOTICE.md'), 'utf8'), notice);
     for (const mode of ['viewer', 'designer', 'verifier']) {
         const html = readFileSync(join(f.destination, mode + '.html'), 'utf8');
         assert.ok(html.includes(license), 'A single HTML download retains the full licence');
-        assert.match(html, /<script type="text\/plain" id="ddn-license">/);
+        assert.match(html, /<script type="text\/plain" id="sbn-license">/);
         assert.doesNotMatch(html, /Private — authorized use only|Private License/);
     }
-    for (const [name, contents] of [['ddn-fonts.js', '// optional font fixture'], ['ddn-fonts-manifest.json', '{}'], ['ddn-fonts-LICENSES.txt', 'SIL OPEN FONT LICENSE Version 1.1']])
+    for (const [name, contents] of [['sbn-fonts.js', '// optional font fixture'], ['sbn-fonts-manifest.json', '{}'], ['sbn-fonts-LICENSES.txt', 'SIL OPEN FONT LICENSE Version 1.1']])
         writeFileSync(join(f.destination, name), contents);
-    const archive = join(f.root, 'ddn-modular.zip');
+    const archive = join(f.root, 'sbn-modular.zip');
     execFileSync('python3', [join(root, 'tooling/website/package-modular.py'), f.destination, archive], {env: {...process.env, PYTHONDONTWRITEBYTECODE: '1'}});
     const packed = JSON.parse(execFileSync('python3', ['-c', 'import json,sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); print(json.dumps({n:z.read(n).decode() for n in z.namelist() if n.endswith(("LICENSE","NOTICE.md","LICENSES.txt"))}))', archive], {encoding: 'utf8', env: {...process.env, PYTHONDONTWRITEBYTECODE: '1'}}));
-    assert.equal(packed['ddn-modular/LICENSE'], license);
-    assert.equal(packed['ddn-modular/NOTICE.md'], notice);
-    assert.equal(packed['ddn-modular/ddn-fonts-LICENSES.txt'], 'SIL OPEN FONT LICENSE Version 1.1');
+    assert.equal(packed['sbn-modular/LICENSE'], license);
+    assert.equal(packed['sbn-modular/NOTICE.md'], notice);
+    assert.equal(packed['sbn-modular/sbn-fonts-LICENSES.txt'], 'SIL OPEN FONT LICENSE Version 1.1');
 });

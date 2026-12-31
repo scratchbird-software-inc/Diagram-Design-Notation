@@ -7,7 +7,7 @@ is secure or that a checklist is covered, and never scores or ranks risk.
 ## What this version covers, and what it does not
 
 The catalogue entry says "Threat-modelling assets, data flows, trust boundaries, threats, mitigations and review evidence using a selected checklist" and excludes "Automated penetration testing or
-complete vulnerability coverage". DDN is a notation: the author names the checklist (for example STRIDE) and writes down the threats; the profile never supplies, expands or checks a checklist, and the word
+complete vulnerability coverage". SBN is a notation: the author names the checklist (for example STRIDE) and writes down the threats; the profile never supplies, expands or checks a checklist, and the word
 in the category of a threat is the author's, shown as written and never validated against any list.
 
 **Not in version 1:** threat discovery or enumeration, risk scoring or ranking, attack trees (the fault tree profile covers a related need), automated penetration testing, vulnerability databases, a
@@ -85,18 +85,18 @@ threat count only, and with nothing at all the caption is `0 assets`. There is *
 
 | Code | Severity | Condition |
 |---|---|---|
-| `DDN-TM-CHECKLIST` | warning while drafting, error in a review | No `tm_checklist` text is written |
-| `DDN-TM-KIND` | error | An `x_tm.kind` that is not `asset` or `threat` (object), `boundary` (container) or `flow` (connect); the element is not read |
-| `DDN-TM-STATUS` | error | A status that is not one of the four words (also in other capitals) |
-| `DDN-TM-STATUS` | warning while drafting, error in a review | A threat with no status |
-| `DDN-TM-TARGET` | error | A threat with no target, or a target that matches no asset, boundary or flow name |
-| `DDN-TM-TARGET` | warning | A target that matches more than one thing |
-| `DDN-TM-FLOW` | error | A flow whose end is not an asset, or a flow from an asset to itself |
-| `DDN-TM-MITIGATION` | warning | A `mitigated` threat with no mitigations |
-| `DDN-TM-EVIDENCE` | warning | A `mitigated` or `accepted` threat with no evidence |
-| `DDN-TM-NEST` | error | A boundary inside a boundary inside a boundary (it is still drawn, nested as written); a threat or a flow inside a container; anything inside an asset or a threat |
-| `DDN-TM-DUPLICATE` | warning | Two assets with the same title, two flows with the same name, or the same threat statement twice (ignoring capitals and extra spaces) |
-| `DDN-TM-EMPTY` | warning | No asset |
+| `SBN-TM-CHECKLIST` | warning while drafting, error in a review | No `tm_checklist` text is written |
+| `SBN-TM-KIND` | error | An `x_tm.kind` that is not `asset` or `threat` (object), `boundary` (container) or `flow` (connect); the element is not read |
+| `SBN-TM-STATUS` | error | A status that is not one of the four words (also in other capitals) |
+| `SBN-TM-STATUS` | warning while drafting, error in a review | A threat with no status |
+| `SBN-TM-TARGET` | error | A threat with no target, or a target that matches no asset, boundary or flow name |
+| `SBN-TM-TARGET` | warning | A target that matches more than one thing |
+| `SBN-TM-FLOW` | error | A flow whose end is not an asset, or a flow from an asset to itself |
+| `SBN-TM-MITIGATION` | warning | A `mitigated` threat with no mitigations |
+| `SBN-TM-EVIDENCE` | warning | A `mitigated` or `accepted` threat with no evidence |
+| `SBN-TM-NEST` | error | A boundary inside a boundary inside a boundary (it is still drawn, nested as written); a threat or a flow inside a container; anything inside an asset or a threat |
+| `SBN-TM-DUPLICATE` | warning | Two assets with the same title, two flows with the same name, or the same threat statement twice (ignoring capitals and extra spaces) |
+| `SBN-TM-EMPTY` | warning | No asset |
 
 Assets with no threats are **not** a diagnostic, because the model may be in progress. There is **no diagnostic** about the number of threats or about coverage. (A flow can only be written at file or view
 scope in the notation, so "a flow inside a container" can arise only from a program that builds the model in memory.)

@@ -36,7 +36,7 @@ word that is too wide stays alone on its line). No words give one empty line.
 
 **Reading a time.** A time is `YYYY-MM-DD`, then `T` or one space, then `HH:MM`, optionally `:SS` and a fraction of a second, and
 optionally `Z` or an offset `+HH:MM` or `-HH:MM`. The date must be a real calendar day, the hour 00 to 23, the minutes and the
-seconds 00 to 59, and the offset hours 00 to 23. Anything else cannot be read (`DDN-INCIDENT-TIME`). A time with an offset names
+seconds 00 to 59, and the offset hours 00 to 23. Anything else cannot be read (`SBN-INCIDENT-TIME`). A time with an offset names
 the instant that offset gives; a time with none is read as if it were UTC. Only the order and the minute counts use this; the
 text is always drawn as written. The machine's own time zone is never used.
 

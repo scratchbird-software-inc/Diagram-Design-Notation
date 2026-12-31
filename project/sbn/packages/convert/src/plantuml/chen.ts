@@ -1,4 +1,4 @@
-// PlantUML Chen ER diagram (@startchen) → DDN Chen ERD. Entities are entities, attributes are field members (key, partial key, derived,
+// PlantUML Chen ER diagram (@startchen) → SBN Chen ERD. Entities are entities, attributes are field members (key, partial key, derived,
 // multivalued, composite), and a relationship becomes one association between its two entities, titled with the relationship's name.
 // A relationship with three or more entities needs chen.nary@3; cardinalities, weak entities, derived, multivalued and composite
 // attributes need chen.binary@2; otherwise chen.basic@1 is used.
@@ -33,7 +33,7 @@ export function fromPlantUmlChen(lines: Line[], context: Context): ConversionRes
         const marks = stereo(m[3] ?? ''), known = ['key', 'derived', 'multi', 'multivalued', 'partial', 'partialkey', 'partial key', 'discriminator'];
         for (const s of marks) if (!known.includes(s)) notes.dropped(n, `Attribute mark <<${s}>> not carried`);
         const attr: Attr = { name: plain(m[1]!), key: marks.includes('key'), partial: marks.some(s => /^partial|^discriminator/.test(s)), derived: marks.includes('derived'), multi: marks.includes('multi') || marks.includes('multivalued'), children: [], line: n, ...(m[2] ? { type: plain(m[2]) } : {}) };
-        if ((attr.key || attr.partial) && (attr.derived || attr.multi)) { notes.approximated(n, `Attribute "${attr.name}" is a key and also derived or multivalued; DDN does not allow that, so the derived/multivalued mark is not carried`); attr.derived = attr.multi = false; }
+        if ((attr.key || attr.partial) && (attr.derived || attr.multi)) { notes.approximated(n, `Attribute "${attr.name}" is a key and also derived or multivalued; SBN does not allow that, so the derived/multivalued mark is not carried`); attr.derived = attr.multi = false; }
         return attr;
     };
     const expanded: Line[] = [];
@@ -106,16 +106,16 @@ export function fromPlantUmlChen(lines: Line[], context: Context): ConversionRes
     }
     for (const e of real) if (!ents.has(e.element)) { ents.set(e.element, { id: e.element, title: e.element, weak: false, attrs: [], line: e.line }); notes.approximated(e.line, `"${e.element}" is used but never declared; it is added as an entity`); }
     for (const d of direct) for (const id of [d.a, d.b]) if (!ents.has(id)) ents.set(id, { id, title: id, weak: false, attrs: [], line: d.line });
-    if (!ents.size) return { ddn: '', diagram: 'chen', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The Chen diagram has no entities, so there is nothing to draw' }] };
+    if (!ents.size) return { sbn: '', diagram: 'chen', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The Chen diagram has no entities, so there is nothing to draw' }] };
 
     // Relationships: one association each, from its first two entity ends; more ends make it n-ary.
     interface Assoc { title?: string; relation?: Rel; ends: End[]; extra: End[]; line: number }
     const assocs: Assoc[] = [];
     for (const rel of rels.values()) {
         const mine = real.filter(e => e.relation === rel.id);
-        if (mine.length < 2) { notes.unsupported(rel.line, `Relationship "${rel.title}" connects ${mine.length} entit${mine.length === 1 ? 'y' : 'ies'}; DDN needs at least two, so it is not carried`); continue; }
+        if (mine.length < 2) { notes.unsupported(rel.line, `Relationship "${rel.title}" connects ${mine.length} entit${mine.length === 1 ? 'y' : 'ies'}; SBN needs at least two, so it is not carried`); continue; }
         assocs.push({ title: rel.title, relation: rel, ends: mine.slice(0, 2), extra: mine.slice(2), line: rel.line });
-        if (rel.attrs.length) notes.dropped(rel.line, `Attributes of relationship "${rel.title}" (${rel.attrs.map(a => a.name).join(', ')}) are not carried: DDN Chen attributes belong to entities`);
+        if (rel.attrs.length) notes.dropped(rel.line, `Attributes of relationship "${rel.title}" (${rel.attrs.map(a => a.name).join(', ')}) are not carried: SBN Chen attributes belong to entities`);
     }
     for (const d of direct) assocs.push({ ends: [{ element: d.a, relation: '', total: d.total, line: d.line, ...(d.label ? { label: d.label } : {}) }, { element: d.b, relation: '', total: d.total, line: d.line }], extra: [], line: d.line });
     for (const d of direct) notes.approximated(d.line, `${d.a} and ${d.b} are linked directly, with no relationship between them; drawn as an untitled association`);
@@ -163,7 +163,7 @@ export function fromPlantUmlChen(lines: Line[], context: Context): ConversionRes
         out.line(2, 'with').block(3, { id: ids.get(e.id)!, ...(e.weak && owner ? { metadata: { x_chen: { weak: true, owner: { id: ids.get(owner)! } } } } : {}), ...(members.length ? { members: members.map(id => ({ id })) } : {}) });
     }
     const end = (e: End): { min?: number; max?: number | 'many' } => {
-        if (!e.label) { notes.approximated(e.line, `No cardinality is given for "${e.element}"; DDN needs bounds on every end, so the minimum is read from the line (${e.total ? 'double: 1' : 'single: 0'}) and the maximum is recorded as "many" (no limit stated)`); return { min: e.total ? 1 : 0, max: 'many' }; }
+        if (!e.label) { notes.approximated(e.line, `No cardinality is given for "${e.element}"; SBN needs bounds on every end, so the minimum is read from the line (${e.total ? 'double: 1' : 'single: 0'}) and the maximum is recorded as "many" (no limit stated)`); return { min: e.total ? 1 : 0, max: 'many' }; }
         const b = bounds(e.label);
         if (b.max === undefined && b.min === undefined) { notes.dropped(e.line, `Cardinality "${e.label}" not understood and not carried`); return {}; }
         // A single line is partial participation (minimum 0); a double line is total participation (minimum 1), when the label gives no minimum.
@@ -192,5 +192,5 @@ export function fromPlantUmlChen(lines: Line[], context: Context): ConversionRes
         out.line(1, `connect ${q(ids.get(first.element)!)} to ${q(ids.get(second.element)!)} as assoc` + (a.title ? ' : ' + q(a.title) : ''));
         if (Object.keys(meta).length) out.line(2, 'with').block(3, { metadata: meta });
     }
-    return { ddn: (fieldOut.toString() + '\n' + out.toString()).replace(/^\n+/, ''), diagram: 'chen', profile, report: notes.list };
+    return { sbn: (fieldOut.toString() + '\n' + out.toString()).replace(/^\n+/, ''), diagram: 'chen', profile, report: notes.list };
 }

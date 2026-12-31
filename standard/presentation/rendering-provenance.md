@@ -104,4 +104,4 @@ The record `Demo` with the note `A short note`; the entities `Data` (id `d`) and
 
 **Caption.** `2 entities, 1 activity, 1 agent, 3 relations: used 1, generated 1, associated 1`, the rectangle at (32, 679), `607.05` wide and 28 high, the text at (40, 698).
 
-`standard/conformance/cases.json` holds every case of this chapter (`prov-` and the numbers 1748 to 1775); `project/tests/ddn/verification/rendering-provenance.test.mjs` recomputes this example and the other cases from the text above.
+`standard/conformance/cases.json` holds every case of this chapter (`prov-` and the numbers 1748 to 1775); `project/tests/sbn/verification/rendering-provenance.test.mjs` recomputes this example and the other cases from the text above.

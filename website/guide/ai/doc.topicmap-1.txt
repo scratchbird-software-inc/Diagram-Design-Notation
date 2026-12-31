@@ -1,8 +1,8 @@
-DDN RECIPE doc.topicmap@1: Topic map
+SBN RECIPE doc.topicmap@1: Topic map
 USE FOR: Which topics a document is made of, which maps include them in which order, where a topic is reused and what refers to what?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Guide as doc.topicmap@1
     with
@@ -44,4 +44,4 @@ NOTES:
 - Option `root`: the id word of the map to draw; default the first map that no other map includes. A map that includes itself through others is an error (cycle).
 - Left out: DITA, publishing or export, filters, opening a link. Shown as an outline numbered 1, 1.1; a topic reached again is a reuse line.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

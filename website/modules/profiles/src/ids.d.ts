@@ -30,7 +30,7 @@ export interface IdsObjectInput {
     readonly x: Readonly<Record<string, unknown>>;
     readonly members?: readonly string[];
 }
-export type IdsCode = 'DDN-IDS-KIND' | 'DDN-IDS-SPEC' | 'DDN-IDS-FACET' | 'DDN-IDS-CARDINALITY' | 'DDN-IDS-RESULT' | 'DDN-IDS-OUTSIDE' | 'DDN-IDS-LIMIT' | 'DDN-IDS-EMPTY';
+export type IdsCode = 'SBN-IDS-KIND' | 'SBN-IDS-SPEC' | 'SBN-IDS-FACET' | 'SBN-IDS-CARDINALITY' | 'SBN-IDS-RESULT' | 'SBN-IDS-OUTSIDE' | 'SBN-IDS-LIMIT' | 'SBN-IDS-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface IdsIssue {
     readonly code: IdsCode;

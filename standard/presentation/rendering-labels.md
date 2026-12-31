@@ -19,7 +19,7 @@ connector is a wire that carries no label of its own or the profile is `fishbone
 | --- | --- |
 | `text` | `route.callout` when set, otherwise the connector's text (below) |
 | `numbers` | the connector's legend number (assigned in order of the view, or by `legend.keys`) |
-| `tokens` | the connector's role (only the native `ddn@1`, `mindmap.basic@1` and `concept.map@1` views) |
+| `tokens` | the connector's role (only the native `sbn@1`, `mindmap.basic@1` and `concept.map@1` views) |
 
 **The connector's text** starts from its `title`, or its `name`, and is then changed by its role, in this order:
 
@@ -118,7 +118,7 @@ it is added to the bounds of the connector's item.
 
 ## 6. Worked examples, recomputed by a test
 
-All values come from `project/tests/ddn/verification/rendering-labels.test.mjs`, which runs the reference code. A route is
+All values come from `project/tests/sbn/verification/rendering-labels.test.mjs`, which runs the reference code. A route is
 written by its points; the view's title band is far away unless stated.
 
 1. **Width.** At size 12, `Order` is 5 × 0.65 × 12 + 8 = 47 wide: left −4, top −15, height 20. `日本` is 2 × 12 + 8 = 32. For

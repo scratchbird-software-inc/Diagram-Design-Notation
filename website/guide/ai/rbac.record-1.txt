@@ -1,8 +1,8 @@
-DDN RECIPE rbac.record@1: Role-based access record
+SBN RECIPE rbac.record@1: Role-based access record
 USE FOR: Which roles exist, who holds them, and what each role is recorded as allowed or denied on each resource?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Access as rbac.record@1
     with
@@ -42,4 +42,4 @@ NOTES:
 - `actions` are only `read`, `write`, `delete`, `admin`, `approve`, `none`; `effect` is `allow` (default) or `deny`.
 - It records only what was written: inheritance is shown, never worked out. Optional: `rbac_note`, `id`, `note`.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

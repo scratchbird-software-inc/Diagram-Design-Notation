@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:defaults"
     with
@@ -27,15 +27,15 @@ publication "publication:defaults"
             overflow "report"
 
 
-element "ddn.examples.element-defaults::model.bare" as "cache"
+element "sbn.examples.element-defaults::model.bare" as "cache"
     with
-        id "ddn.examples.element-defaults::model.bare"
+        id "sbn.examples.element-defaults::model.bare"
         title "Bare cache (registry default role)"
 
 
-element "ddn.examples.element-defaults::model.explicit" as "cache"
+element "sbn.examples.element-defaults::model.explicit" as "cache"
     with
-        id "ddn.examples.element-defaults::model.explicit"
+        id "sbn.examples.element-defaults::model.explicit"
         title "Explicit override wins"
         description "role is stated in source, overriding the registry default role: cache."
         facets
@@ -48,16 +48,16 @@ element "ddn.examples.element-defaults::model.explicit" as "cache"
                 layout_group "primary"
 
 
-view "defaults" as "ddn@1"
+view "defaults" as "sbn@1"
     with
         id "defaults"
         title "Element defaults / bare versus explicit"
         selection
             include
                 item
-                    id "ddn.examples.element-defaults::model.bare"
+                    id "sbn.examples.element-defaults::model.bare"
                 item
-                    id "ddn.examples.element-defaults::model.explicit"
+                    id "sbn.examples.element-defaults::model.explicit"
         layout
             algorithm "grid"
             gap 80
@@ -68,11 +68,11 @@ view "defaults" as "ddn@1"
         publication
             id "publication:defaults"
 
-    use "ddn.examples.element-defaults::model.bare" named "appearance:defaults:ddn.examples.element-defaults::model.bare"
+    use "sbn.examples.element-defaults::model.bare" named "appearance:defaults:sbn.examples.element-defaults::model.bare"
         with
-            id "appearance:defaults:ddn.examples.element-defaults::model.bare"
+            id "appearance:defaults:sbn.examples.element-defaults::model.bare"
 
-    use "ddn.examples.element-defaults::model.explicit" named "appearance:defaults:ddn.examples.element-defaults::model.explicit"
+    use "sbn.examples.element-defaults::model.explicit" named "appearance:defaults:sbn.examples.element-defaults::model.explicit"
         with
-            id "appearance:defaults:ddn.examples.element-defaults::model.explicit"
+            id "appearance:defaults:sbn.examples.element-defaults::model.explicit"
             body "notes"

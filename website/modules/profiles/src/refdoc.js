@@ -20,12 +20,12 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
     for (const s of sectionsIn) {
         const kind = text(s.kind);
         if (kind && kind !== 'section')
-            add('DDN-REFDOC-SECTION', 'A section kind must be section', s.key, true);
+            add('SBN-REFDOC-SECTION', 'A section kind must be section', s.key, true);
     }
     // The nesting: a section inside a section, an entry inside an entry (errors, flagged once). The first section that lists an entry holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-REFDOC-OUTSIDE', message, k, true);
+        add('SBN-REFDOC-OUTSIDE', message, k, true);
     } };
     for (const s of sectionsIn)
         for (const m of s.members)
@@ -48,11 +48,11 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
             if (kind === 'entry')
                 read.add(o.key);
             else if (kind === '') {
-                add('DDN-REFDOC-KIND', 'This element needs a kind (entry); it is read as an entry', o.key, false, true);
+                add('SBN-REFDOC-KIND', 'This element needs a kind (entry); it is read as an entry', o.key, false, true);
                 read.add(o.key);
             }
             else {
-                add('DDN-REFDOC-KIND', 'An element kind inside a section must be entry', o.key, true);
+                add('SBN-REFDOC-KIND', 'An element kind inside a section must be entry', o.key, true);
                 notDrawn.push(`${name} (kind written: ${kind})`);
             }
         }
@@ -61,11 +61,11 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
             notDrawn.push(`Outside every section, not read as an entry: ${name}`);
         }
         else if (kind === '') {
-            add('DDN-REFDOC-KIND', 'This element needs a kind (entry) and a section to stand in', o.key, false, true);
+            add('SBN-REFDOC-KIND', 'This element needs a kind (entry) and a section to stand in', o.key, false, true);
             notDrawn.push(`No kind written and outside every section: ${name}`);
         }
         else {
-            add('DDN-REFDOC-KIND', 'An element kind outside every section must be entry, and an entry must stand inside a section', o.key, true);
+            add('SBN-REFDOC-KIND', 'An element kind outside every section must be entry, and an entry must stand inside a section', o.key, true);
             notDrawn.push(`${name} (kind written: ${kind})`);
         }
     }
@@ -75,7 +75,7 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
     for (const s of sectionsIn) {
         const title = text(s.title);
         if (!title)
-            add('DDN-REFDOC-SECTION', 'This section has no title', s.key, false, true);
+            add('SBN-REFDOC-SECTION', 'This section has no title', s.key, false, true);
         const label = title || 'a section with no title', entries = [], names = new Set();
         for (const m of s.members) {
             const o = byKey.get(m);
@@ -89,16 +89,16 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
             }
             readCount++;
             if (!name)
-                add('DDN-REFDOC-ENTRY', `An entry of ${label} needs a name (the title)`, m, false, true);
+                add('SBN-REFDOC-ENTRY', `An entry of ${label} needs a name (the title)`, m, false, true);
             if (!type)
-                add('DDN-REFDOC-ENTRY', `${id} needs a type word`, m, false, true);
+                add('SBN-REFDOC-ENTRY', `${id} needs a type word`, m, false, true);
             if (!definition)
-                add('DDN-REFDOC-DEFINITION', `${id} has no definition`, m, false, true);
+                add('SBN-REFDOC-DEFINITION', `${id} has no definition`, m, false, true);
             let duplicate = false;
             if (name) {
                 if (names.has(refdocFold(name))) {
                     duplicate = true;
-                    add('DDN-REFDOC-DUPLICATE', `Two entries of ${label} are named ${name}`, m, true);
+                    add('SBN-REFDOC-DUPLICATE', `Two entries of ${label} are named ${name}`, m, true);
                 }
                 else
                     names.add(refdocFold(name));
@@ -106,21 +106,21 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
             entries.push({ key: m, name, type, definition, default: text(o.default), constraint: text(o.constraint), since: text(o.since), note: text(o.note), duplicate });
         }
         if (!entries.length && !s.members.some(m => byKey.has(m) && holder.get(m) === s.key && read.has(m)))
-            add('DDN-REFDOC-EMPTY', `The section ${label} has no entry`, s.key);
+            add('SBN-REFDOC-EMPTY', `The section ${label} has no entry`, s.key);
         drafts.push({ key: s.key, title, note: text(s.note), entries });
         if (text(s.note))
             sectionNotes.push(`${label}: ${text(s.note)}`);
     }
     if (!sectionsIn.length)
-        add('DDN-REFDOC-EMPTY', 'No section is written');
+        add('SBN-REFDOC-EMPTY', 'No section is written');
     if (over)
-        add('DDN-REFDOC-LIMIT', `${readCount + over} entries are written, more than the limit of ${REFDOC_LIMIT}: ${over} are not drawn and are listed under the picture`, undefined, true);
+        add('SBN-REFDOC-LIMIT', `${readCount + over} entries are written, more than the limit of ${REFDOC_LIMIT}: ${over} are not drawn and are listed under the picture`, undefined, true);
     // The options: include (names separated by ;) and order (authored or alphabetical). A wrong value is an error and the option is then not used.
     let include;
     const inc = options.include;
     if (inc !== undefined && inc !== null) {
         if (typeof inc !== 'string')
-            add('DDN-REFDOC-OPTION', 'The include option must be text: names of entries separated by ;', undefined, true);
+            add('SBN-REFDOC-OPTION', 'The include option must be text: names of entries separated by ;', undefined, true);
         else {
             const wanted = inc.split(';').map(refdocFold).filter(Boolean);
             if (wanted.length) {
@@ -129,7 +129,7 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
                 for (const w of new Set(wanted))
                     if (!known.has(w)) {
                         const shown = inc.split(';').map(t => t.trim()).find(t => refdocFold(t) === w) ?? w;
-                        add('DDN-REFDOC-OPTION', `include names no entry: ${shown}`, undefined, true);
+                        add('SBN-REFDOC-OPTION', `include names no entry: ${shown}`, undefined, true);
                         notDrawn.push(`include names no entry: ${shown}`);
                     }
             }
@@ -142,7 +142,7 @@ export function computeRefdoc(sectionsIn, entriesIn, options = {}) {
         if (w === 'authored' || w === 'alphabetical')
             order = w;
         else
-            add('DDN-REFDOC-OPTION', `The order option must be authored or alphabetical: ${typeof ord === 'string' ? ord : 'not text'}`, undefined, true);
+            add('SBN-REFDOC-OPTION', `The order option must be authored or alphabetical: ${typeof ord === 'string' ? ord : 'not text'}`, undefined, true);
     }
     const sections = drafts.map(d => {
         let shown = include ? d.entries.filter(e => include.has(refdocFold(e.name))) : [...d.entries];

@@ -1,8 +1,8 @@
-DDN RECIPE chart.treemap@1: Treemap
+SBN RECIPE chart.treemap@1: Treemap
 USE FOR: Show how a total splits into parts, as boxes sized by amount.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 data Storage
     with
@@ -41,4 +41,4 @@ NOTES:
 - A path cannot also be the parent of another path. Do not pre-add totals; group sizes are summed.
 - Do not add a series or aggregate setting; treemap uses x and y only.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

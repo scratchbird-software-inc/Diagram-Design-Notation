@@ -134,7 +134,7 @@ centred at `(404, 287)`. No text is on any arrow: the seven hypotheses are in th
 ## Open points for the owner
 
 1. **Words in other languages.** The note under the title, `perspective(s)`, `objective(s)` and `hypothesis(es)` in the caption, `No perspective` and `Owner:` are fixed English words in the drawing. A reader's language is not
-   yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
+   yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
 2. **The picture is moved right when something lies left of the margin.** The picture starts at `x = 32`, so nothing is moved, but the rule for the amount belongs to the view and is not written here.
 3. **No routing.** Straight arrows may pass behind a box or cross each other. The texts are therefore always in the numbered list, never on the arrows; a reader follows a badge to its line in the list. A badge in a very crowded map may still touch another badge or a box when every candidate place was taken (section 7).
 4. **Not in this version:** testing or measuring a hypothesis, weights, automatic perspective names, critical paths, rollups, time, several maps on one page.

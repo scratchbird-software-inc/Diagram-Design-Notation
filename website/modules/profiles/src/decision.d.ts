@@ -46,7 +46,7 @@ export interface DecisionLinkInput {
     readonly kind?: unknown;
     readonly note?: unknown;
 }
-export type DecisionCode = 'DDN-DECISION-DECISION' | 'DDN-DECISION-KIND' | 'DDN-DECISION-ALTERNATIVE' | 'DDN-DECISION-APPROVAL' | 'DDN-DECISION-TEXT' | 'DDN-DECISION-SUPERSEDES' | 'DDN-DECISION-STATUS' | 'DDN-DECISION-GAP' | 'DDN-DECISION-OUTSIDE' | 'DDN-DECISION-LIMIT' | 'DDN-DECISION-EMPTY';
+export type DecisionCode = 'SBN-DECISION-DECISION' | 'SBN-DECISION-KIND' | 'SBN-DECISION-ALTERNATIVE' | 'SBN-DECISION-APPROVAL' | 'SBN-DECISION-TEXT' | 'SBN-DECISION-SUPERSEDES' | 'SBN-DECISION-STATUS' | 'SBN-DECISION-GAP' | 'SBN-DECISION-OUTSIDE' | 'SBN-DECISION-LIMIT' | 'SBN-DECISION-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface DecisionIssue {
     readonly code: DecisionCode;

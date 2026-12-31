@@ -79,7 +79,7 @@ avoidance only.` The caption is `Each dot is one observation; horizontal displac
 The same dot, `r` and `separation`, in the same order, but its offset is found by **trying places in turn**: 0, then `+separation`,
 `−separation`, `+2 × separation`, `−2 × separation`, …, taking the first at which the centre is **at least `separation` away** (the Euclidean distance) from every
 dot already placed in the group. If an offset would be more than `0.45 × band` from the centre, a **warning** (`Swarm extends beyond its category lane; enlarge the
-view.`, code `DDN-PJW04`) is reported and the dot is **put at that offset** (so several dots can lie on one another). The caption is that of the dot plot.
+view.`, code `SBN-PJW04`) is reported and the dot is **put at that offset** (so several dots can lie on one another). The caption is that of the dot plot.
 
 ## 6. Worked examples
 

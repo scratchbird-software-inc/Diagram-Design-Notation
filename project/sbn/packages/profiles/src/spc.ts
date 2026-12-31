@@ -5,7 +5,7 @@
  */
 export interface SpcInput { readonly key: string; readonly title: string; readonly label?: unknown; readonly value?: unknown; readonly note?: unknown }
 /** `incomplete` marks something only missing (a value, a baseline): a warning while the file is a draft, an error in a review. `error` marks a wrong value. */
-export interface SpcIssue { readonly code: 'DDN-SPC-VALUE' | 'DDN-SPC-BASELINE' | 'DDN-SPC-EMPTY' | 'DDN-SPC-DUPLICATE'; readonly message: string; readonly key?: string; readonly incomplete?: boolean; readonly error?: boolean }
+export interface SpcIssue { readonly code: 'SBN-SPC-VALUE' | 'SBN-SPC-BASELINE' | 'SBN-SPC-EMPTY' | 'SBN-SPC-DUPLICATE'; readonly message: string; readonly key?: string; readonly incomplete?: boolean; readonly error?: boolean }
 export interface SpcPoint {
     readonly key: string; readonly label: string; readonly note: string;
     /** The written value; undefined when absent or not a finite number (the point is not plotted). */
@@ -37,20 +37,20 @@ export function computeSpc(inputs: readonly SpcInput[], unit: unknown, baselineO
     const issues: SpcIssue[] = [], seen = new Set<string>();
     const rows = inputs.map(n => {
         const label = spcLabel(n.label) || clean(n.title), v = n.value;
-        if (label) { const k = label.toLowerCase(); if (seen.has(k)) issues.push({ code: 'DDN-SPC-DUPLICATE', message: `Two points are labelled "${label}"`, key: n.key }); else seen.add(k); }
+        if (label) { const k = label.toLowerCase(); if (seen.has(k)) issues.push({ code: 'SBN-SPC-DUPLICATE', message: `Two points are labelled "${label}"`, key: n.key }); else seen.add(k); }
         let value: number | undefined, written = '';
-        if (v === undefined || v === null) issues.push({ code: 'DDN-SPC-VALUE', message: 'This point has no value: set x_spc.value (it is not plotted)', key: n.key });
+        if (v === undefined || v === null) issues.push({ code: 'SBN-SPC-VALUE', message: 'This point has no value: set x_spc.value (it is not plotted)', key: n.key });
         else if (typeof v === 'number' && Number.isFinite(v)) value = v;
-        else { written = typeof v === 'string' ? v : String(v); issues.push({ code: 'DDN-SPC-VALUE', message: `value must be a finite number, and ${typeof v === 'number' ? String(v) : '"' + String(v) + '"'} is not one (the point is not plotted)`, key: n.key, error: true }); }
+        else { written = typeof v === 'string' ? v : String(v); issues.push({ code: 'SBN-SPC-VALUE', message: `value must be a finite number, and ${typeof v === 'number' ? String(v) : '"' + String(v) + '"'} is not one (the point is not plotted)`, key: n.key, error: true }); }
         return { key: n.key, label, note: clean(n.note), value, written };
     });
-    if (!inputs.length) issues.push({ code: 'DDN-SPC-EMPTY', message: 'This chart has no points: add one element for each measurement with x_spc.value' });
+    if (!inputs.length) issues.push({ code: 'SBN-SPC-EMPTY', message: 'This chart has no points: add one element for each measurement with x_spc.value' });
     const valid = rows.filter(r => r.value !== undefined).length;
     let size = valid, usable = true, badBaseline = '';
     if (baselineOption !== undefined && baselineOption !== null) {
         if (typeof baselineOption === 'number' && Number.isInteger(baselineOption) && baselineOption >= 2 && baselineOption <= valid) size = baselineOption;
-        else { usable = false; badBaseline = String(baselineOption); issues.push({ code: 'DDN-SPC-BASELINE', message: `spc_baseline must be a whole number from 2 to the number of valid points (${valid}), and ${typeof baselineOption === 'number' ? String(baselineOption) : '"' + String(baselineOption) + '"'} is not one: no limits are computed`, error: true }); }
-    } else if (valid < 2) { usable = false; if (inputs.length) issues.push({ code: 'DDN-SPC-BASELINE', message: `The baseline has ${valid} valid point${valid === 1 ? '' : 's'}; at least 2 are needed to compute the limits`, incomplete: true }); }
+        else { usable = false; badBaseline = String(baselineOption); issues.push({ code: 'SBN-SPC-BASELINE', message: `spc_baseline must be a whole number from 2 to the number of valid points (${valid}), and ${typeof baselineOption === 'number' ? String(baselineOption) : '"' + String(baselineOption) + '"'} is not one: no limits are computed`, error: true }); }
+    } else if (valid < 2) { usable = false; if (inputs.length) issues.push({ code: 'SBN-SPC-BASELINE', message: `The baseline has ${valid} valid point${valid === 1 ? '' : 's'}; at least 2 are needed to compute the limits`, incomplete: true }); }
     // The moving ranges join consecutive VALID points (a missing point between them does not stop them being consecutive).
     let previous: number | undefined, count = 0;
     const withMr = rows.map(r => {

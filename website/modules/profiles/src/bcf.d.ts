@@ -37,7 +37,7 @@ export interface BcfObjectInput {
     readonly reason?: unknown;
     readonly members?: readonly string[];
 }
-export type BcfCode = 'DDN-BCF-KIND' | 'DDN-BCF-TOPIC' | 'DDN-BCF-TIME' | 'DDN-BCF-COMMENT' | 'DDN-BCF-COMPONENT' | 'DDN-BCF-VIEWPOINT' | 'DDN-BCF-ATTACHMENT' | 'DDN-BCF-DUPLICATE' | 'DDN-BCF-OUTSIDE' | 'DDN-BCF-LIMIT' | 'DDN-BCF-EMPTY';
+export type BcfCode = 'SBN-BCF-KIND' | 'SBN-BCF-TOPIC' | 'SBN-BCF-TIME' | 'SBN-BCF-COMMENT' | 'SBN-BCF-COMPONENT' | 'SBN-BCF-VIEWPOINT' | 'SBN-BCF-ATTACHMENT' | 'SBN-BCF-DUPLICATE' | 'SBN-BCF-OUTSIDE' | 'SBN-BCF-LIMIT' | 'SBN-BCF-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface BcfIssue {
     readonly code: BcfCode;

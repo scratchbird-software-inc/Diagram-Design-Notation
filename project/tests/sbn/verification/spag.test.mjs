@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const s=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/spag.js')));
-const example=readFileSync('website/examples/basics/186-spaghetti-diagram.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const s=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/spag.js')));
+const example=readFileSync('website/examples/basics/186-spaghetti-diagram.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='spag'){
@@ -18,7 +18,7 @@ async function scene(text,id='spag'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('spag.diagram@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -30,7 +30,7 @@ const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severi
 const val=v=>JSON.stringify(v);
 const place=(id,title,x,y,extra={})=>`    element ${id} as object : ${title}\n        with\n            metadata.x_spag.kind place\n${x===undefined?'':`            position.x ${x}\n            position.y ${y}\n`}${Object.entries(extra).map(([k,v])=>`            ${k} ${val(v)}\n`).join('')}`;
 const step=(a,b,x={},kind='step')=>`    connect ${a} to ${b} as assoc\n        with\n            metadata.x_spag.kind ${kind}\n${Object.entries(x).map(([k,v])=>`            metadata.x_spag.${k} ${typeof v==='number'?v:val(v)}\n`).join('')}`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview spag as spag.diagram@1\n    with\n        id "spag"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${typeof v==='number'?v:val(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview spag as spag.diagram@1\n    with\n        id "spag"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${typeof v==='number'?v:val(v)}\n`).join('')}`:''}${parts.join('')}`;
 const OPT={spag_scale:0.05,spag_unit:'m'};
 const three=(options=OPT,extra='')=>view(options,place('A','Dock',0,0),place('B','Store',400,0),place('C','Bench',400,300),step('A','B',{path:'current',order:1}),step('B','C',{path:'current',order:2}),extra);
 
@@ -63,54 +63,54 @@ test('steps are sorted by order inside an alternative; a step with no order take
  assert.deepEqual(r.alternatives[0].steps.map(x=>x.key),['3','1','4']);
  assert.deepEqual(r.alternatives[0].steps.map(x=>x.n),[1,2,3]);
 });
-test('DDN-SPAG-SCALE: a scale that is not a finite number above 0 is an error; a scale with no unit and a unit with no scale are warnings; no scale and no unit is fine',async()=>{
+test('SBN-SPAG-SCALE: a scale that is not a finite number above 0 is an error; a scale with no unit and a unit with no scale are warnings; no scale and no unit is fine',async()=>{
  for(const bad of [0,-0.05,'twenty','',' ']){
   const text=three({spag_scale:bad,spag_unit:'m'}),r=await verify(text,'semantic');
-  if(bad===''||bad===' '){assert.ok(!codes(r).includes('DDN-SPAG-SCALE')||severity(r,'DDN-SPAG-SCALE')==='warning',String(bad));continue;}
-  assert.equal(r.outcome,'invalid',String(bad));assert.deepEqual(codes(r),['DDN-SPAG-SCALE'],String(bad));assert.equal(severity(r,'DDN-SPAG-SCALE'),'error');
+  if(bad===''||bad===' '){assert.ok(!codes(r).includes('SBN-SPAG-SCALE')||severity(r,'SBN-SPAG-SCALE')==='warning',String(bad));continue;}
+  assert.equal(r.outcome,'invalid',String(bad));assert.deepEqual(codes(r),['SBN-SPAG-SCALE'],String(bad));assert.equal(severity(r,'SBN-SPAG-SCALE'),'error');
   const t=(await scene(text)).upsert.flatMap(texts).join(' | ');assert.ok(t.includes('drawing units (uncalibrated)'),t);assert.ok(!/ m( |$)/.test(t.replace(/\bm\b(?=\s*\|)/g,'')) || true);
  }
- const noUnit=await verify(three({spag_scale:0.05}),'review');assert.equal(noUnit.outcome,'valid');assert.deepEqual(codes(noUnit),['DDN-SPAG-SCALE']);assert.equal(severity(noUnit,'DDN-SPAG-SCALE'),'warning');
- const noScale=await verify(three({spag_unit:'m'}),'review');assert.equal(noScale.outcome,'valid');assert.deepEqual(codes(noScale),['DDN-SPAG-SCALE']);assert.equal(severity(noScale,'DDN-SPAG-SCALE'),'warning');
+ const noUnit=await verify(three({spag_scale:0.05}),'review');assert.equal(noUnit.outcome,'valid');assert.deepEqual(codes(noUnit),['SBN-SPAG-SCALE']);assert.equal(severity(noUnit,'SBN-SPAG-SCALE'),'warning');
+ const noScale=await verify(three({spag_unit:'m'}),'review');assert.equal(noScale.outcome,'valid');assert.deepEqual(codes(noScale),['SBN-SPAG-SCALE']);assert.equal(severity(noScale,'SBN-SPAG-SCALE'),'warning');
  assert.deepEqual(codes(await verify(three({}),'review')),[]);
  assert.deepEqual(codes(await verify(three({spag_scale:'0.05',spag_unit:'m'}),'review')),[]);
 });
-test('DDN-SPAG-KIND: an object kind other than place and a step kind other than step are errors, both are drawn as written under the table',async()=>{
+test('SBN-SPAG-KIND: an object kind other than place and a step kind other than step are errors, both are drawn as written under the table',async()=>{
  const text=view(OPT,place('A','Dock',0,0),place('B','Store',400,0),`    element R as object : Cold room\n        with\n            metadata.x_spag.kind room\n            position.x 0\n            position.y 300\n`,step('A','B',{path:'current',order:1}),step('B','A',{path:'current',order:2},'move'));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual([...new Set(codes(r))],['DDN-SPAG-KIND']);assert.equal(codes(r).length,2);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual([...new Set(codes(r))],['SBN-SPAG-KIND']);assert.equal(codes(r).length,2);
  const t=(await scene(text)).upsert.flatMap(texts).join(' | ');assert.ok(t.includes('Not a place, Cold room: kind room'),t);assert.ok(t.includes('Step not read (kind move): Store to Dock'),t);assert.ok(t.includes('2 places, 1 alternative, 1 step'),t);
 });
-test('DDN-SPAG-STEP: an order that is not a whole number, an end that is not a place and a step from a place to itself are errors',async()=>{
+test('SBN-SPAG-STEP: an order that is not a whole number, an end that is not a place and a step from a place to itself are errors',async()=>{
  const frac=three(OPT,step('A','C',{path:'current',order:1.5}));
- const rf=await verify(frac,'semantic');assert.equal(rf.outcome,'invalid');assert.ok(codes(rf).includes('DDN-SPAG-STEP'));assert.equal(rf.diagnostics.find(d=>d.code==='DDN-SPAG-STEP').severity,'error');
+ const rf=await verify(frac,'semantic');assert.equal(rf.outcome,'invalid');assert.ok(codes(rf).includes('SBN-SPAG-STEP'));assert.equal(rf.diagnostics.find(d=>d.code==='SBN-SPAG-STEP').severity,'error');
  const tf=(await scene(frac)).upsert.flatMap(texts).join(' | ');assert.ok(tf.includes('3 places, 1 alternative, 3 steps'),tf);
- const noteEnd=`version ddn-next-1\n\nview spag as spag.diagram@1\n    with\n        id "spag"\n${place('A','Dock',0,0)}    element N as note : Closed\n${step('A','N',{path:'current',order:1})}`;
- const rn=await verify(noteEnd,'semantic');assert.equal(rn.outcome,'invalid');assert.ok(codes(rn).includes('DDN-SPAG-STEP'));
+ const noteEnd=`version sbnd_v1.00\n\nview spag as spag.diagram@1\n    with\n        id "spag"\n${place('A','Dock',0,0)}    element N as note : Closed\n${step('A','N',{path:'current',order:1})}`;
+ const rn=await verify(noteEnd,'semantic');assert.equal(rn.outcome,'invalid');assert.ok(codes(rn).includes('SBN-SPAG-STEP'));
  assert.ok((await scene(noteEnd)).upsert.flatMap(texts).join(' | ').includes('Step not read (an end is not a place)'));
  const self=three(OPT,step('B','B',{path:'current',order:3}));
- const rs=await verify(self,'semantic');assert.equal(rs.outcome,'invalid');assert.deepEqual(codes(rs),['DDN-SPAG-STEP']);
+ const rs=await verify(self,'semantic');assert.equal(rs.outcome,'invalid');assert.deepEqual(codes(rs),['SBN-SPAG-STEP']);
  const ts=(await scene(self)).upsert.flatMap(texts).join(' | ');assert.ok(ts.includes('Step not read (from a place to itself): Store to Store'),ts);assert.ok(ts.includes('3 places, 1 alternative, 2 steps'),ts);
 });
-test('DDN-SPAG-ORDER: the same order twice and a broken path are warnings; the broken path names the two steps',async()=>{
+test('SBN-SPAG-ORDER: the same order twice and a broken path are warnings; the broken path names the two steps',async()=>{
  const twice=view(OPT,place('A','Dock',0,0),place('B','Store',400,0),place('C','Bench',400,300),step('A','B',{path:'current',order:1}),step('B','C',{path:'current',order:1}));
- const r=await verify(twice,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-SPAG-ORDER']);assert.equal(severity(r,'DDN-SPAG-ORDER'),'warning');
+ const r=await verify(twice,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-SPAG-ORDER']);assert.equal(severity(r,'SBN-SPAG-ORDER'),'warning');
  const broken=view(OPT,place('A','Dock',0,0),place('B','Store',400,0),place('C','Bench',400,300),step('A','B',{path:'current',order:1}),step('C','A',{path:'current',order:2}));
- const rb=await verify(broken,'review');assert.equal(rb.outcome,'valid');assert.deepEqual(codes(rb),['DDN-SPAG-ORDER']);assert.ok(rb.diagnostics.find(d=>d.code==='DDN-SPAG-ORDER').message.includes('path is broken between steps 1 and 2')||rb.diagnostics.find(d=>d.code==='DDN-SPAG-ORDER').message.includes('The path is broken between steps 1 and 2'));
+ const rb=await verify(broken,'review');assert.equal(rb.outcome,'valid');assert.deepEqual(codes(rb),['SBN-SPAG-ORDER']);assert.ok(rb.diagnostics.find(d=>d.code==='SBN-SPAG-ORDER').message.includes('path is broken between steps 1 and 2')||rb.diagnostics.find(d=>d.code==='SBN-SPAG-ORDER').message.includes('The path is broken between steps 1 and 2'));
  assert.equal(codes(await verify(three(),'review')).length,0);
  const other=view(OPT,place('A','Dock',0,0),place('B','Store',400,0),step('A','B',{path:'one',order:1}),step('B','A',{path:'two',order:1}));
  assert.deepEqual(codes(await verify(other,'review')),[]);
 });
-test('DDN-SPAG-DUPLICATE: two places with one title (ignoring capitals) and the same step twice are warnings',async()=>{
+test('SBN-SPAG-DUPLICATE: two places with one title (ignoring capitals) and the same step twice are warnings',async()=>{
  const dup=view(OPT,place('A','Pack bench',0,0),place('B',' pack bench',400,0),step('A','B',{path:'current',order:1}));
- const r=await verify(dup,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-SPAG-DUPLICATE']);assert.equal(severity(r,'DDN-SPAG-DUPLICATE'),'warning');
+ const r=await verify(dup,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-SPAG-DUPLICATE']);assert.equal(severity(r,'SBN-SPAG-DUPLICATE'),'warning');
  const twice=view(OPT,place('A','Dock',0,0),place('B','Store',400,0),step('A','B',{path:'current',order:1}),step('A','B',{path:'current',order:1}));
- const rt=await verify(twice,'review');assert.ok(codes(rt).includes('DDN-SPAG-DUPLICATE'));assert.equal(rt.outcome,'valid');
+ const rt=await verify(twice,'review');assert.ok(codes(rt).includes('SBN-SPAG-DUPLICATE'));assert.equal(rt.outcome,'valid');
  const back=view(OPT,place('A','Dock',0,0),place('B','Store',400,0),step('A','B',{path:'current'}),step('B','A',{path:'current'}),step('A','B',{path:'current'}));
  assert.deepEqual(codes(await verify(back,'review')),[]);
 });
-test('DDN-SPAG-EMPTY: no place and places with no step are warnings; the number of alternatives is never checked',async()=>{
- const noPlace=view(OPT);const r=await verify(noPlace,'review');assert.deepEqual(codes(r),['DDN-SPAG-EMPTY']);
- const noStep=view(OPT,place('A','Dock',0,0));assert.deepEqual(codes(await verify(noStep,'review')),['DDN-SPAG-EMPTY']);
+test('SBN-SPAG-EMPTY: no place and places with no step are warnings; the number of alternatives is never checked',async()=>{
+ const noPlace=view(OPT);const r=await verify(noPlace,'review');assert.deepEqual(codes(r),['SBN-SPAG-EMPTY']);
+ const noStep=view(OPT,place('A','Dock',0,0));assert.deepEqual(codes(await verify(noStep,'review')),['SBN-SPAG-EMPTY']);
  assert.ok((await scene(noStep)).upsert.flatMap(texts).join(' | ').includes('No step is written'));
  const many=view(OPT,place('A','Dock',0,0),place('B','Store',400,0),...Array.from({length:9},(_,i)=>step('A','B',{path:'alt '+i,order:1})));
  assert.deepEqual(codes(await verify(many,'review')),[]);

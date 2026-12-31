@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { ROLE_ICON_FAMILIES } from './role-icons.js';
 
 /** The part of a role before its first dot is its family; a role without a dot belongs to `native`. The icons of a family are a module of their own. */

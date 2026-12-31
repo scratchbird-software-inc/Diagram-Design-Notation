@@ -13,7 +13,7 @@ In a view of `burndown.chart@1`:
 
 - The view options `projection.options.unit` and `projection.options.sprint` are text. A text is trimmed; empty after trimming counts as absent. There is no other option.
 - An element with the role `object` is a **day**. Its `x_burndown` fields are `day` (text, or a number shown as written), `remaining` and `ideal` (numbers). A number counts only
-  when it is finite and not negative; any other value is **not valid**: the value is not drawn, and the rules file reports it (`DDN-BURNDOWN-NUMBER`). An absent `remaining` or `ideal` is also not drawn
+  when it is finite and not negative; any other value is **not valid**: the value is not drawn, and the rules file reports it (`SBN-BURNDOWN-NUMBER`). An absent `remaining` or `ideal` is also not drawn
   and is not reported. A day with no `remaining` that is valid is **not plotted**; a day with no `ideal` that is valid has no ideal value. The `day` label is drawn as written and is never read as a date or a number.
 - An element with the role `note` is a **note** (section 9). There is no relation.
 
@@ -124,7 +124,7 @@ All come from the conformance cases `burndown-*`, tested by `rendering-burndown.
 
 ## Open points for the owner
 
-1. **Words in other languages.** `Remaining`, `Ideal`, `No days written` and the caption words (`n days`) are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has no general way to translate words drawn
+1. **Words in other languages.** `Remaining`, `Ideal`, `No days written` and the caption words (`n days`) are fixed English words in the drawing. A reader's language is not yet applied to them; SBN has no general way to translate words drawn
    inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Definition of Done words and the earlier boards).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
 3. **Numbers may touch the line or each other.** A number is drawn above its point; it keeps clear of the unit and of the tick labels (section 6) but is not moved away from the lines or from a neighbour, so with very close days or values, numbers can overlap each other.

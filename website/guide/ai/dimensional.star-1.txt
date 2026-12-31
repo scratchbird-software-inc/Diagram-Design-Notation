@@ -1,8 +1,8 @@
-DDN RECIPE dimensional.star@1: Star schema diagram
+SBN RECIPE dimensional.star@1: Star schema diagram
 USE FOR: Which measured facts exist and which dimensions they can be sliced by.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Retail as dimensional.star@1 : Retail sales
     element Sales as fact
@@ -19,4 +19,4 @@ NOTES:
 - Layout is a star by default; do not set one.
 - Leave out measures, keys and hierarchy levels unless the user gave them.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

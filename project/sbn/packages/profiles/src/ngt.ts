@@ -11,7 +11,7 @@ export const NGT_PRIVATE_KIND = 'private';
 
 export interface NgtPrivateInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly members: readonly string[] }
 export interface NgtIdeaInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly by?: unknown; readonly clarification?: unknown; readonly ranks?: unknown; readonly members?: readonly string[] }
-export type NgtCode = 'DDN-NGT-QUESTION' | 'DDN-NGT-SCALE' | 'DDN-NGT-KIND' | 'DDN-NGT-RANKS' | 'DDN-NGT-PARTICIPANT' | 'DDN-NGT-PRIVATE' | 'DDN-NGT-NEST' | 'DDN-NGT-EMPTY';
+export type NgtCode = 'SBN-NGT-QUESTION' | 'SBN-NGT-SCALE' | 'SBN-NGT-KIND' | 'SBN-NGT-RANKS' | 'SBN-NGT-PARTICIPANT' | 'SBN-NGT-PRIVATE' | 'SBN-NGT-NEST' | 'SBN-NGT-EMPTY';
 /** `incomplete` marks something that is only missing (the question, the scale): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface NgtIssue { readonly code: NgtCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 
@@ -65,10 +65,10 @@ export function computeNgt(privatesIn: readonly NgtPrivateInput[], ideasIn: read
     const question = clean(questionIn), scale = clean(scaleIn);
     const lists = new Set(privatesIn.map(p => p.key)), ideaKeys = new Set(ideasIn.map(i => i.key)), byKey = new Map(ideasIn.map(i => [i.key, i] as const));
     const add = (code: NgtCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
-    for (const p of privatesIn) { const kind = clean(p.kind); if (kind && kind !== NGT_PRIVATE_KIND) add('DDN-NGT-KIND', 'The kind of a list must be private', p.key, true); }
-    for (const i of ideasIn) { const kind = clean(i.kind); if (kind && kind !== NGT_IDEA_KIND) add('DDN-NGT-KIND', 'The kind of an idea must be idea', i.key, true); }
+    for (const p of privatesIn) { const kind = clean(p.kind); if (kind && kind !== NGT_PRIVATE_KIND) add('SBN-NGT-KIND', 'The kind of a list must be private', p.key, true); }
+    for (const i of ideasIn) { const kind = clean(i.kind); if (kind && kind !== NGT_IDEA_KIND) add('SBN-NGT-KIND', 'The kind of an idea must be idea', i.key, true); }
     // The nesting: a list inside a list, a list or an idea inside an idea. The inner one is drawn as if it stood beside the outer one.
-    const nested = new Set<string>(), flag = (m: string, message: string) => { if (!nested.has(m)) { nested.add(m); add('DDN-NGT-NEST', message, m, true); } };
+    const nested = new Set<string>(), flag = (m: string, message: string) => { if (!nested.has(m)) { nested.add(m); add('SBN-NGT-NEST', message, m, true); } };
     for (const p of privatesIn) for (const m of p.members) if (lists.has(m)) flag(m, 'A list cannot be inside a list');
     for (const i of ideasIn) for (const m of i.members ?? []) if (lists.has(m) || ideaKeys.has(m)) flag(m, 'Nothing can be inside an idea');
     // The first list that lists an idea holds it; the ideas no list holds are the combined list, in the order written.
@@ -78,10 +78,10 @@ export function computeNgt(privatesIn: readonly NgtPrivateInput[], ideasIn: read
     const participants: string[] = [], seenNames = new Set<string>();
     const ideas: NgtIdea[] = ideasIn.filter(i => !holder.has(i.key)).map((i, n) => {
         const { ranks, bad } = ngtParseRanks(i.ranks), names = new Set<string>();
-        if (bad) add('DDN-NGT-RANKS', 'Ranks must read Name:number with a finite number', i.key, true);
+        if (bad) add('SBN-NGT-RANKS', 'Ranks must read Name:number with a finite number', i.key, true);
         for (const r of ranks) {
             const k = same(r.name);
-            if (names.has(k)) add('DDN-NGT-RANKS', `${r.name} is named twice: both numbers are drawn and added`, i.key);
+            if (names.has(k)) add('SBN-NGT-RANKS', `${r.name} is named twice: both numbers are drawn and added`, i.key);
             names.add(k);
             if (!seenNames.has(k)) { seenNames.add(k); participants.push(r.name); }
         }
@@ -89,12 +89,12 @@ export function computeNgt(privatesIn: readonly NgtPrivateInput[], ideasIn: read
     });
     for (const name of participants) {
         const k = same(name), ranked = ideas.filter(i => i.ranks.some(r => same(r.name) === k)).length;
-        if (ranked < ideas.length) add('DDN-NGT-PARTICIPANT', `${name} ranked only ${ranked} of ${ideas.length} ideas`);
+        if (ranked < ideas.length) add('SBN-NGT-PARTICIPANT', `${name} ranked only ${ranked} of ${ideas.length} ideas`);
     }
-    if (privatesIn.length) { const written = new Set(privates.flatMap(p => p.ideas.map(i => same(i.text)))); for (const i of ideas) if (!written.has(same(i.text))) add('DDN-NGT-PRIVATE', 'This idea is in no private list', i.key); }
-    if (!ideas.length) add('DDN-NGT-EMPTY', 'No idea in the combined list');
-    if (!question) add('DDN-NGT-QUESTION', 'No question is written', undefined, false, true);
-    if (!scale && ideas.some(i => clean(byKey.get(i.key)?.ranks))) add('DDN-NGT-SCALE', 'Ranks are written but no ranking_scale', undefined, false, true);
+    if (privatesIn.length) { const written = new Set(privates.flatMap(p => p.ideas.map(i => same(i.text)))); for (const i of ideas) if (!written.has(same(i.text))) add('SBN-NGT-PRIVATE', 'This idea is in no private list', i.key); }
+    if (!ideas.length) add('SBN-NGT-EMPTY', 'No idea in the combined list');
+    if (!question) add('SBN-NGT-QUESTION', 'No question is written', undefined, false, true);
+    if (!scale && ideas.some(i => clean(byKey.get(i.key)?.ranks))) add('SBN-NGT-SCALE', 'Ranks are written but no ranking_scale', undefined, false, true);
     return { privates, ideas, participants, issues };
 }
 

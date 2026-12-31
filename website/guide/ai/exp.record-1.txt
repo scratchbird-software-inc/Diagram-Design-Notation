@@ -1,8 +1,8 @@
-DDN RECIPE exp.record@1: Experiment record
+SBN RECIPE exp.record@1: Experiment record
 USE FOR: Which assumptions are being tested, how each is tested, what was seen, and what the author decided.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Record as exp.record@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - On a hypothesis, `decision` is `accept`, `reject` or `inconclusive` (your own) and `reason` is text. On an experiment, `status` is `planned`, `running` or `done`, and `method` is text. On an observation, `date` and `source` are text.
 - Give each experiment a criterion, and each decision a reason and an observation. Left out: any claim a criterion was met or a hypothesis is proved.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

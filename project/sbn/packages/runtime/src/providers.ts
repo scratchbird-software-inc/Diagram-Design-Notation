@@ -1,4 +1,4 @@
-import type { DataChange, Json, Ref } from '@ddn/types';
+import type { DataChange, Json, Ref } from '@sbn/types';
 import { asArray, asRecord, asString, isRecord, listRecords, resolveReference } from '../../model/src/index.js';
 import type { RecordEntry, RecordValue } from '../../model/src/index.js';
 import type { AccountingContext } from '../../execution/src/index.js';

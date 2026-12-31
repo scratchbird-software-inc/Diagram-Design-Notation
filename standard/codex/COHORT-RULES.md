@@ -39,15 +39,15 @@ A number may be written as a number. A value that is not a number is a schema er
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-COHORT-SIZE` | error | a size that is not a whole number or is negative; a cohort with no size is a warning while the file is a draft and an error in a review |
-| `DDN-COHORT-SIZE` | warning | a size of 0 (the percent is `n/a`) |
-| `DDN-COHORT-PERIOD` | error | a period with a non-integer or negative `period` or `count`; a period with no `period` or no `count` written is a warning while the file is a draft and an error in a review; it is written under the matrix |
-| `DDN-COHORT-OVER` | warning | a count greater than the size (cohorts may count returners) |
-| `DDN-COHORT-DUPLICATE-PERIOD` | error | two periods with the same number in one cohort; the first is drawn, the second is written under the matrix |
-| `DDN-COHORT-DUPLICATE` | warning | two cohorts with the same title ignoring capital letters |
-| `DDN-COHORT-KIND` | error | a kind other than `cohort` on a container or other than `period` on an object |
-| `DDN-COHORT-OUTSIDE` | error | a period outside every cohort, a cohort inside a cohort, or an object inside an object |
-| `DDN-COHORT-EMPTY` | warning | no cohort, or a cohort with no period |
+| `SBN-COHORT-SIZE` | error | a size that is not a whole number or is negative; a cohort with no size is a warning while the file is a draft and an error in a review |
+| `SBN-COHORT-SIZE` | warning | a size of 0 (the percent is `n/a`) |
+| `SBN-COHORT-PERIOD` | error | a period with a non-integer or negative `period` or `count`; a period with no `period` or no `count` written is a warning while the file is a draft and an error in a review; it is written under the matrix |
+| `SBN-COHORT-OVER` | warning | a count greater than the size (cohorts may count returners) |
+| `SBN-COHORT-DUPLICATE-PERIOD` | error | two periods with the same number in one cohort; the first is drawn, the second is written under the matrix |
+| `SBN-COHORT-DUPLICATE` | warning | two cohorts with the same title ignoring capital letters |
+| `SBN-COHORT-KIND` | error | a kind other than `cohort` on a container or other than `period` on an object |
+| `SBN-COHORT-OUTSIDE` | error | a period outside every cohort, a cohort inside a cohort, or an object inside an object |
+| `SBN-COHORT-EMPTY` | warning | no cohort, or a cohort with no period |
 
 There is no diagnostic about a sample size, a trend or a drop.
 

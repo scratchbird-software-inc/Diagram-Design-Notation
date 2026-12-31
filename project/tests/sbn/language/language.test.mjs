@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/language');
-const language=await import(pathToFileURL(path.join(build,'ddn/packages/language/src/index.js')));
-const model=await import(pathToFileURL(path.join(build,'ddn/packages/model/src/index.js')));
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/language');
+const language=await import(pathToFileURL(path.join(build,'sbn/packages/language/src/index.js')));
+const model=await import(pathToFileURL(path.join(build,'sbn/packages/model/src/index.js')));
 const {decodeSources,applySourcePatches,patchProperty,renameDeclaration,replaceDataBody,replaceDraftBody,encodeDefinition,parseTableHeader,parseTableRow}=language;
-const source=(text,id='main.ddn',writable=true)=>({id,text,revision:'r1',encoding:'utf-8',writable});
-const set=(text,files=[])=>({entry:'main.ddn',files:[source(text),...files]});
+const source=(text,id='main.sbnd',writable=true)=>({id,text,revision:'r1',encoding:'utf-8',writable});
+const set=(text,files=[])=>({entry:'main.sbnd',files:[source(text),...files]});
 const record=(result,name)=>model.listRecords(result.normalized).find(r=>r.record.name===name);
 function valid(result,allowed=[]){assert.equal(result.syntaxValid,true,JSON.stringify(result.diagnostics));assert.deepEqual(result.diagnostics.filter(d=>d.severity==='error'||!allowed.includes(d.code)),[]);return result;}
 function edited(input,result,patches){const next=applySourcePatches(input,patches);return [next,valid(decodeSources(next,{previous:result}))];}
@@ -73,14 +73,14 @@ test('raw blocks retain markdown, paragraph breaks, comment-looking text and com
  assert.equal(table.notes[0].text,'first\nsecond\n\n// third');
 });
 test('include closure supports cycles and file-qualified duplicate names without parsing CSS',()=>{
- const input=set('include "sub/other.ddn"\nstyle "theme.css"\nerd Main\n    Customer\n    connect Customer to "sub/other.ddn"::Customer\n',[
- source('include "../main.ddn"\nelement Customer as entity\n','sub/other.ddn'),source('body { color: red; }','theme.css')]);
- const result=valid(decodeSources(input));assert.equal(result.normalized.files.length,2);assert.equal(result.references[1].target.file,'sub/other.ddn');
- assert.equal(model.normalizeLocation('../shared.ddn','https://example.com/team/main.ddn'),'https://example.com/shared.ddn');
- assert.equal(model.normalizeLocation('other.ddn','/team/main.ddn'),'/team/other.ddn');
+ const input=set('include "sub/other.sbnd"\nstyle "theme.css"\nerd Main\n    Customer\n    connect Customer to "sub/other.sbnd"::Customer\n',[
+ source('include "../main.sbnd"\nelement Customer as entity\n','sub/other.sbnd'),source('body { color: red; }','theme.css')]);
+ const result=valid(decodeSources(input));assert.equal(result.normalized.files.length,2);assert.equal(result.references[1].target.file,'sub/other.sbnd');
+ assert.equal(model.normalizeLocation('../shared.sbnd','https://example.com/team/main.sbnd'),'https://example.com/shared.sbnd');
+ assert.equal(model.normalizeLocation('other.sbnd','/team/main.sbnd'),'/team/other.sbnd');
 });
 test('unresolved dependencies are semantic partial coverage, malformed syntax is explicit',()=>{
- const unresolved=decodeSources(set('include "missing.ddn"\nerd Main\n    use Missing\n'));
+ const unresolved=decodeSources(set('include "missing.sbnd"\nerd Main\n    use Missing\n'));
  assert.equal(unresolved.syntaxValid,true);assert.equal(unresolved.coverage.complete,false);assert.ok(unresolved.diagnostics.some(d=>d.code==='reference.unresolved'));
  for(const text of ['erd "unterminated\n','erd Main\n\tTable\n','erd Main\n    Table\n   Other\n','erd Main\n    Table\n        data\n            a.b\n            x.y.z\n'])assert.equal(decodeSources(set(text)).syntaxValid,false,text);
 });
@@ -113,8 +113,8 @@ for (const declaration of [
  assert.deepEqual(patchProperty(decoded,occurrence.ref,'position',undefined),[]);
 });
 test('atomic rename follows file ownership and quoted references',()=>{
- let input=set('include "shared.ddn"\nerd Main\n    use "shared.ddn"::Customer\n',[source('element Customer as entity\n','shared.ddn')]);let result=valid(decodeSources(input));const ref=record(result,'Customer').ref;
- [input,result]=edited(input,result,renameDeclaration(result,ref,'Renamed customer'));assert.match(input.files[1].text,/element "Renamed customer" as entity/);assert.match(input.files[0].text,/"shared.ddn"::"Renamed customer"/);assert.equal(record(result,'Renamed customer').ref.id,ref.id);
+ let input=set('include "shared.sbnd"\nerd Main\n    use "shared.sbnd"::Customer\n',[source('element Customer as entity\n','shared.sbnd')]);let result=valid(decodeSources(input));const ref=record(result,'Customer').ref;
+ [input,result]=edited(input,result,renameDeclaration(result,ref,'Renamed customer'));assert.match(input.files[1].text,/element "Renamed customer" as entity/);assert.match(input.files[0].text,/"shared.sbnd"::"Renamed customer"/);assert.equal(record(result,'Renamed customer').ref.id,ref.id);
  assert.throws(()=>applySourcePatches(input,[{file:'absent',base:'r1',start:0,end:0,text:'x'}]),/unavailable/);
  assert.throws(()=>applySourcePatches({...input,files:input.files.map(f=>({...f,writable:false}))},renameDeclaration(result,ref,'Next')),/read-only/);
 });
@@ -134,12 +134,12 @@ test('mindmap recipe supplies one unnamed root with hierarchical association edg
 });
 test('all adopted consolidated examples decode without unsupported syntax',async()=>{
  const dir=path.resolve('standard/language/examples/consolidated');
- const names=(await readdir(dir)).filter(n=>n.endsWith('.ddn'));const files=await Promise.all(names.map(async n=>source(await readFile(path.join(dir,n),'utf8'),n)));
+ const names=(await readdir(dir)).filter(n=>n.endsWith('.sbnd'));const files=await Promise.all(names.map(async n=>source(await readFile(path.join(dir,n),'utf8'),n)));
  for(const entry of names)valid(decodeSources({entry,files}),['field.key']);
 });
 test('bar recipe normalizes a typed dataset and explicit chart mapping',()=>{
  const result=valid(decodeSources(set('bar Sales\n    Monday 10\n    "Friday night" 12.5\n')));const view=record(result,'Sales').record;
- const data=model.resolveReference(result.normalized,'main.ddn',view.projection.options.records).record;
+ const data=model.resolveReference(result.normalized,'main.sbnd',view.projection.options.records).record;
  assert.deepEqual(data.rows,[['Monday',10],['Friday night',12.5]]);assert.equal(view.projection.options.mark,'bar');assert.equal(view.projection.options.x,'label');assert.equal(view.projection.options.y,'value');
 });
 test('template parameters expand with explicit instance precedence and scoped generated children',()=>{
@@ -178,18 +178,18 @@ test('forward references to deterministic template children resolve after expans
  const result=valid(decodeSources(set('template Base as entity\n    element Child as entity\nerd Main\n    use "First::Child"\n    element First as entity using Base\n')));const child=record(result,'First::Child');assert.ok(child);assert.ok(result.references.some(site=>site.reference.name==='First::Child'&&site.target?.id===child.ref.id));
 });
 test('template views and occurrences expand with isolated identities, names and local references',()=>{
- const text='template Package as object\n    with\n        fragment\n            definitions\n                item\n                    id local-node\n                    name Node\n                    role object\n            views\n                item\n                    id local-view\n                    name Diagram\n                    profile ddn@1\n                    selection\n                        include\n                            item Node\n            appearances\n                item\n                    id local-appearance\n                    name Spot\n                    target Node\n                    parent Diagram\n                    position\n                        x 10\n                        y 20\nelement First as object using Package\nelement Second as object using Package\n';
+ const text='template Package as object\n    with\n        fragment\n            definitions\n                item\n                    id local-node\n                    name Node\n                    role object\n            views\n                item\n                    id local-view\n                    name Diagram\n                    profile sbn@1\n                    selection\n                        include\n                            item Node\n            appearances\n                item\n                    id local-appearance\n                    name Spot\n                    target Node\n                    parent Diagram\n                    position\n                        x 10\n                        y 20\nelement First as object using Package\nelement Second as object using Package\n';
  const parsed=valid(decodeSources(set(text)));
  for(const prefix of ['First','Second']){const node=record(parsed,prefix+'::Node'),view=record(parsed,prefix+'::Diagram'),spot=record(parsed,prefix+'::Spot');assert.ok(node&&view&&spot);assert.equal(spot.record.target.id,node.ref.id);assert.equal(spot.record.parent.id,view.ref.id);assert.equal(view.record.selection.include[0].id,node.ref.id);assert.deepEqual(spot.record.position,{x:10,y:20});assert.ok(model.listRecords(parsed.normalized).some(r=>r.kind==='placement'&&r.record.target.id===view.ref.id));}
  assert.notEqual(record(parsed,'First::Node').ref.id,record(parsed,'Second::Node').ref.id);assert.equal(record(parsed,'Node'),undefined);
 });
 test('explicit template identities preserve scoped references and nested note identities across instances',()=>{
- const text='template Package as object\n    with\n        id explicit-template\n        fragment\n            definitions\n                item\n                    name Node\n                    role object\n                    notes\n                        item\n                            name Detail\n                            text explanatory\n            views\n                item\n                    name Diagram\n                    profile ddn@1\n                    selection\n                        include\n                            item Node\nelement First as object using Package\nelement Second as object using Package\n';
+ const text='template Package as object\n    with\n        id explicit-template\n        fragment\n            definitions\n                item\n                    name Node\n                    role object\n                    notes\n                        item\n                            name Detail\n                            text explanatory\n            views\n                item\n                    name Diagram\n                    profile sbn@1\n                    selection\n                        include\n                            item Node\nelement First as object using Package\nelement Second as object using Package\n';
  const parsed=valid(decodeSources(set(text)));const a=record(parsed,'First::Detail'),b=record(parsed,'Second::Detail');assert.ok(a&&b);assert.notEqual(a.ref.id,b.ref.id);assert.equal(record(parsed,'Package').ref.id,'explicit-template');assert.equal(record(parsed,'First::Diagram').record.selection.include[0].id,record(parsed,'First::Node').ref.id);
 });
 test('unnamed explicit identities are referenceable after fresh reload and stay identity references on rename',()=>{
  let input=set('element as entity\n    with\n        id stable-entity\nerd Main\n    use "stable-entity"\n    Other\n    connect "stable-entity" to Other\n');let result=valid(decodeSources(input));
- const target={file:'main.ddn',id:'stable-entity'};for(const site of result.references.filter(s=>s.target?.id===target.id)){assert.equal(site.reference.name,undefined);assert.equal(site.spelling,'id');}
+ const target={file:'main.sbnd',id:'stable-entity'};for(const site of result.references.filter(s=>s.target?.id===target.id)){assert.equal(site.reference.name,undefined);assert.equal(site.spelling,'id');}
  [input,result]=edited(input,result,renameDeclaration(result,target,'Named now'));
  assert.match(input.files[0].text,/use "stable-entity"/);assert.match(input.files[0].text,/connect "stable-entity" to Other/);
  const fresh=valid(decodeSources(input));assert.equal(record(fresh,'Named now').ref.id,target.id);
@@ -202,11 +202,11 @@ test('declared names take precedence over identity fallback and stored IDs keep 
 test('named local endpoint occurrences retain definition and occurrence identities across source roundtrip',()=>{
  const input=set('erd Main\n    Customer\n    Order\n    use Customer named CustomerAgain\n    connect CustomerAgain to Order\n');const parsed=valid(decodeSources(input)),fresh=valid(decodeSources(input));
  for(const result of [parsed,fresh]){const relation=model.listRecords(result.normalized).find(r=>r.record.category==='relation');assert.equal(relation.record.endpoints[0].definition.id,record(result,'Customer').ref.id);const occurrence=model.listRecords(result.normalized).find(r=>r.kind==='appearance'&&r.record.target.id===relation.ref.id);assert.equal(occurrence.record.route.from.id,record(result,'CustomerAgain').ref.id);assert.equal(relation.record.endpoints[0].appearance,undefined);}
- const foreign=decodeSources(set('include "shared.ddn"\nerd Main\n    Order\n    connect "shared.ddn"::Spot to Order\n',[source('erd Other\n    Customer\n    use Customer named Spot\n','shared.ddn')]));assert.ok(foreign.diagnostics.some(d=>d.code==='reference.appearance-scope'));
+ const foreign=decodeSources(set('include "shared.sbnd"\nerd Main\n    Order\n    connect "shared.sbnd"::Spot to Order\n',[source('erd Other\n    Customer\n    use Customer named Spot\n','shared.sbnd')]));assert.ok(foreign.diagnostics.some(d=>d.code==='reference.appearance-scope'));
 });
 test('ERD field columns bind exact semantic facts while preserving all raw data',()=>{
  const text='erd Sales\n    Customer\n        data\n            field.type.domain.key.comment.constraint\n            Key.varchar(25).Identifier.primary."A **key**".Required\n            Future.text..primary key\nelement Identifier as domain\nelement Required as constraint\n';
- for(const parsed of [decodeSources(set(text)),decodeSources(set(text))]){valid(parsed,['field.key']);const customer=record(parsed,'Customer'),fields=customer.record.members.map(ref=>model.resolveReference(parsed.normalized,'main.ddn',ref).record);const key=fields[0].content;
+ for(const parsed of [decodeSources(set(text)),decodeSources(set(text))]){valid(parsed,['field.key']);const customer=record(parsed,'Customer'),fields=customer.record.members.map(ref=>model.resolveReference(parsed.normalized,'main.sbnd',ref).record);const key=fields[0].content;
   assert.equal(key.datatype,'varchar(25)');assert.equal(key.domain.id,record(parsed,'Identifier').ref.id);assert.equal(key.key,'primary');assert.equal(key.comment,'A **key**');assert.equal(key.constraints[0].id,record(parsed,'Required').ref.id);
   assert.equal(fields[1].content.key,undefined);assert.equal(fields[1].content.domain,undefined);assert.ok(fields[1].incomplete.some(p=>p.path==='content.key'));assert.equal(customer.record.data.rows[1][3],'primary key');
  }
@@ -218,13 +218,13 @@ test('raw note editing preserves named headers, sibling notes and unrelated sour
  assert.throws(()=>patchProperty(parsed,record(parsed,'Customer').ref,'notes',[]),/individual note/);
 });
 test('rename preserves file qualifier spelling relative to nested source files',()=>{
- let input={entry:'folder/main.ddn',files:[source('include "other.ddn"\nerd Main\n    use "other.ddn"::Customer\n','folder/main.ddn'),source('element Customer as entity\n','folder/other.ddn')]};let parsed=valid(decodeSources(input));
- [input,parsed]=edited(input,parsed,renameDeclaration(parsed,record(parsed,'Customer').ref,'New Customer'));assert.match(input.files[0].text,/"other.ddn"::"New Customer"/);valid(decodeSources(input));
+ let input={entry:'folder/main.sbnd',files:[source('include "other.sbnd"\nerd Main\n    use "other.sbnd"::Customer\n','folder/main.sbnd'),source('element Customer as entity\n','folder/other.sbnd')]};let parsed=valid(decodeSources(input));
+ [input,parsed]=edited(input,parsed,renameDeclaration(parsed,record(parsed,'Customer').ref,'New Customer'));assert.match(input.files[0].text,/"other.sbnd"::"New Customer"/);valid(decodeSources(input));
 });
 test('domain rename patches only its bound compact and typed data cells',()=>{
  let input=set('erd Main\n    Compact\n        data\n            field.domain.comment\n            Key.Identifier."keep punctuation, exactly"\n    element Typed as entity\n        with\n            data\n                columns\n                    item\n                        id field\n                    item\n                        id domain\n                rows\n                    item\n                        item Other\n                        item Identifier\nelement Identifier as domain\n');let parsed=valid(decodeSources(input));
  [input,parsed]=edited(input,parsed,renameDeclaration(parsed,record(parsed,'Identifier').ref,'CustomerIdentifier'));assert.match(input.files[0].text,/Key."CustomerIdentifier"."keep punctuation, exactly"/);assert.match(input.files[0].text,/item "CustomerIdentifier"/);
- const fresh=valid(decodeSources(input));for(const name of ['Compact','Typed']){const entity=record(fresh,name).record;const member=model.resolveReference(fresh.normalized,'main.ddn',entity.members[0]).record;assert.equal(member.content.domain.id,record(fresh,'CustomerIdentifier').ref.id);}
+ const fresh=valid(decodeSources(input));for(const name of ['Compact','Typed']){const entity=record(fresh,name).record;const member=model.resolveReference(fresh.normalized,'main.sbnd',entity.members[0]).record;assert.equal(member.content.domain.id,record(fresh,'CustomerIdentifier').ref.id);}
 });
 test('repeated uses retain occurrences but select their resolved target only once',()=>{
  const parsed=valid(decodeSources(set('element as entity\n    with\n        id stable\nerd Main\n    use stable named First\n    use stable named Second\n')));const view=record(parsed,'Main').record;assert.equal(view.selection.include.length,1);assert.equal(view.selection.include[0].id,'stable');assert.equal(model.listRecords(parsed.normalized).filter(r=>r.kind==='appearance').length,2);
@@ -232,7 +232,7 @@ test('repeated uses retain occurrences but select their resolved target only onc
 
 
 test('nullable references distinguish explicit reset from a quoted null asset name',()=>{
- const text='asset "null" as resource from "icon.svg"\n    with\n        media_type "image/svg+xml"\nelement Device as object\n    with\n        symbol.image null\nview Board as ddn@1\n    use Device named Here\n        with\n            symbol.image "null"\n            background.image null\n';
+ const text='asset "null" as resource from "icon.svg"\n    with\n        media_type "image/svg+xml"\nelement Device as object\n    with\n        symbol.image null\nview Board as sbn@1\n    use Device named Here\n        with\n            symbol.image "null"\n            background.image null\n';
  const input=set(text),result=valid(decodeSources(input)),device=record(result,'Device'),appearance=record(result,'Here'),asset=record(result,'null');
  assert.equal(device.record.symbol.image,null);assert.equal(appearance.record.symbol.image.id,asset.ref.id);assert.equal(appearance.record.background.image,null);
  const [resetInput,reset]=edited(input,result,patchProperty(result,appearance.ref,'symbol.image',null));assert.equal(record(reset,'Here').record.symbol.image,null);

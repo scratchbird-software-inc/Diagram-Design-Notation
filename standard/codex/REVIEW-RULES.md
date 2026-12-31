@@ -9,7 +9,7 @@ result. It **records**; it never decides that a review took place, that the incr
 C043 covers "review of increment evidence, outcomes, stakeholder feedback and proposed backlog changes" and excludes "a demo
 automatically counting as a completed Sprint Review or accepted increment". This version keeps to the exclusion: no entry, count or
 colour says that a review is done or that anything is accepted. A demo is only a card of evidence; an outcome that has no evidence linked
-to it is flagged (`DDN-REVIEW-EVIDENCE`) because a demo does not by itself make an outcome.
+to it is flagged (`SBN-REVIEW-EVIDENCE`) because a demo does not by itself make an outcome.
 
 ## The items
 
@@ -30,7 +30,7 @@ nowhere, so the sheet claims no cause and no flow.
 | `evidence` | `outcome` | the evidence shown for the outcome |
 | `feedback` | `change` | the feedback that prompted the change |
 
-Any other pair, in any direction, is `DDN-REVIEW-LINK`.
+Any other pair, in any direction, is `SBN-REVIEW-LINK`.
 
 ## Settings
 
@@ -38,14 +38,14 @@ On the view (`projection.options`), both text:
 
 | Option | Meaning |
 |---|---|
-| `sprint_goal` | The goal of the sprint, as written. Drawn in the header band. Missing is `DDN-REVIEW-GOAL` |
+| `sprint_goal` | The goal of the sprint, as written. Drawn in the header band. Missing is `SBN-REVIEW-GOAL` |
 | `sprint` | Optional. A label for the sprint, as written, for example `Sprint 7`. Drawn at the right of the header band. **Never computed** |
 
 On an entry (`metadata.x_review`), all text and all optional except `kind`:
 
 | Field | Meaning |
 |---|---|
-| `kind` | `evidence`, `outcome`, `feedback` or `change`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`DDN-REVIEW-KIND`) |
+| `kind` | `evidence`, `outcome`, `feedback` or `change`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`SBN-REVIEW-KIND`) |
 | `note` | A short note, drawn in small type |
 | `source` | Who or what the entry came from, as written, for example `Shop owner`. Read on evidence and feedback only |
 | `status` | Read on a change: `proposed`, `accepted` or `declined`, the author's own words about the change, drawn as `Status: ...`. Never computed |
@@ -75,11 +75,11 @@ The drawing arithmetic is in `standard/presentation/rendering-review.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-REVIEW-GOAL` | error in a review, warning while drafting | no `sprint_goal` is written |
-| `DDN-REVIEW-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `evidence`, `outcome`, `feedback` or `change` |
-| `DDN-REVIEW-STATUS` | warning | a `status` is written on an entry that is not a change, or is not `proposed`, `accepted` or `declined` |
-| `DDN-REVIEW-LINK` | error | a link joins a pair of kinds that is not allowed (see above) |
-| `DDN-REVIEW-EVIDENCE` | warning | an outcome has no evidence linked to it: "outcome claimed without linked evidence" |
+| `SBN-REVIEW-GOAL` | error in a review, warning while drafting | no `sprint_goal` is written |
+| `SBN-REVIEW-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `evidence`, `outcome`, `feedback` or `change` |
+| `SBN-REVIEW-STATUS` | warning | a `status` is written on an entry that is not a change, or is not `proposed`, `accepted` or `declined` |
+| `SBN-REVIEW-LINK` | error | a link joins a pair of kinds that is not allowed (see above) |
+| `SBN-REVIEW-EVIDENCE` | warning | an outcome has no evidence linked to it: "outcome claimed without linked evidence" |
 
 There is **deliberately no check for missing feedback, and no check that the review happened**: a column with nothing in it is an honest
 sheet. Only an allowed link from evidence counts as evidence for an outcome.
@@ -98,4 +98,4 @@ same either way.
 - **Several sprints on one page.** One view is one sprint.
 - **Automatic updates to the backlog profile.** A change card is text; it does not edit a `backlog.list@1` view.
 
-Gallery example: `website/examples/basics/166-review.ddn`.
+Gallery example: `website/examples/basics/166-review.sbnd`.

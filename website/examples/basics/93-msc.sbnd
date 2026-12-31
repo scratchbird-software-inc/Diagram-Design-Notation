@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:chart"
     with
@@ -32,34 +32,34 @@ publication "publication:billing"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.msc::m.cli" as "uml.class"
+element "sbn.examples.msc::m.cli" as "uml.class"
     with
-        id "ddn.examples.msc::m.cli"
+        id "sbn.examples.msc::m.cli"
         title "Client"
 
 
-element "ddn.examples.msc::m.srv" as "uml.class"
+element "sbn.examples.msc::m.srv" as "uml.class"
     with
-        id "ddn.examples.msc::m.srv"
+        id "sbn.examples.msc::m.srv"
         title "Server"
         metadata
             x_invariant
                 item
                     label "authenticated"
                     after
-                        id "ddn.examples.msc::m.m1"
+                        id "sbn.examples.msc::m.m1"
                     role "guarding"
 
 
-element "ddn.examples.msc::m.worker" as "uml.class"
+element "sbn.examples.msc::m.worker" as "uml.class"
     with
-        id "ddn.examples.msc::m.worker"
+        id "sbn.examples.msc::m.worker"
         title "Worker"
 
 
-element "ddn.examples.msc::m.billing" as "msc.hmscref"
+element "sbn.examples.msc::m.billing" as "msc.hmscref"
     with
-        id "ddn.examples.msc::m.billing"
+        id "sbn.examples.msc::m.billing"
         title "Billing HMSC"
         metadata
             x_subdiagram
@@ -70,9 +70,9 @@ element "ddn.examples.msc::m.billing" as "msc.hmscref"
                     item "amount"
 
 
-relation "ddn.examples.msc::m.c1" as "uml.message"
+relation "sbn.examples.msc::m.c1" as "uml.message"
     with
-        id "ddn.examples.msc::m.c1"
+        id "sbn.examples.msc::m.c1"
         title "start"
         metadata
             x_message
@@ -80,15 +80,15 @@ relation "ddn.examples.msc::m.c1" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.msc::m.cli"
+                    id "sbn.examples.msc::m.cli"
             item
                 definition
-                    id "ddn.examples.msc::m.worker"
+                    id "sbn.examples.msc::m.worker"
 
 
-relation "ddn.examples.msc::m.m1" as "uml.message"
+relation "sbn.examples.msc::m.m1" as "uml.message"
     with
-        id "ddn.examples.msc::m.m1"
+        id "sbn.examples.msc::m.m1"
         title "request"
         metadata
             x_fragment
@@ -97,34 +97,34 @@ relation "ddn.examples.msc::m.m1" as "uml.message"
                     item
                         messages
                             item
-                                id "ddn.examples.msc::m.m1"
+                                id "sbn.examples.msc::m.m1"
                             item
-                                id "ddn.examples.msc::m.m2"
+                                id "sbn.examples.msc::m.m2"
         endpoints
             item
                 definition
-                    id "ddn.examples.msc::m.cli"
+                    id "sbn.examples.msc::m.cli"
             item
                 definition
-                    id "ddn.examples.msc::m.srv"
+                    id "sbn.examples.msc::m.srv"
 
 
-relation "ddn.examples.msc::m.m2" as "uml.message"
+relation "sbn.examples.msc::m.m2" as "uml.message"
     with
-        id "ddn.examples.msc::m.m2"
+        id "sbn.examples.msc::m.m2"
         title "query"
         endpoints
             item
                 definition
-                    id "ddn.examples.msc::m.worker"
+                    id "sbn.examples.msc::m.worker"
             item
                 definition
-                    id "ddn.examples.msc::m.srv"
+                    id "sbn.examples.msc::m.srv"
 
 
-relation "ddn.examples.msc::m.m3" as "uml.message"
+relation "sbn.examples.msc::m.m3" as "uml.message"
     with
-        id "ddn.examples.msc::m.m3"
+        id "sbn.examples.msc::m.m3"
         title "lost packet"
         metadata
             x_message
@@ -133,15 +133,15 @@ relation "ddn.examples.msc::m.m3" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.msc::m.srv"
+                    id "sbn.examples.msc::m.srv"
             item
                 definition
-                    id "ddn.examples.msc::m.srv"
+                    id "sbn.examples.msc::m.srv"
 
 
-relation "ddn.examples.msc::m.m4" as "uml.message"
+relation "sbn.examples.msc::m.m4" as "uml.message"
     with
-        id "ddn.examples.msc::m.m4"
+        id "sbn.examples.msc::m.m4"
         title "reply"
         metadata
             x_message
@@ -149,15 +149,15 @@ relation "ddn.examples.msc::m.m4" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.msc::m.srv"
+                    id "sbn.examples.msc::m.srv"
             item
                 definition
-                    id "ddn.examples.msc::m.cli"
+                    id "sbn.examples.msc::m.cli"
 
 
-relation "ddn.examples.msc::m.m5" as "uml.message"
+relation "sbn.examples.msc::m.m5" as "uml.message"
     with
-        id "ddn.examples.msc::m.m5"
+        id "sbn.examples.msc::m.m5"
         title "stop"
         metadata
             x_message
@@ -165,35 +165,35 @@ relation "ddn.examples.msc::m.m5" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.msc::m.worker"
+                    id "sbn.examples.msc::m.worker"
             item
                 definition
-                    id "ddn.examples.msc::m.worker"
+                    id "sbn.examples.msc::m.worker"
 
 
-element "ddn.examples.msc::b.a" as "uml.class"
+element "sbn.examples.msc::b.a" as "uml.class"
     with
-        id "ddn.examples.msc::b.a"
+        id "sbn.examples.msc::b.a"
         title "A"
 
 
-element "ddn.examples.msc::b.bb" as "uml.class"
+element "sbn.examples.msc::b.bb" as "uml.class"
     with
-        id "ddn.examples.msc::b.bb"
+        id "sbn.examples.msc::b.bb"
         title "B"
 
 
-relation "ddn.examples.msc::b.q1" as "uml.message"
+relation "sbn.examples.msc::b.q1" as "uml.message"
     with
-        id "ddn.examples.msc::b.q1"
+        id "sbn.examples.msc::b.q1"
         title "charge"
         endpoints
             item
                 definition
-                    id "ddn.examples.msc::b.a"
+                    id "sbn.examples.msc::b.a"
             item
                 definition
-                    id "ddn.examples.msc::b.bb"
+                    id "sbn.examples.msc::b.bb"
 
 
 view "chart" as "msc.basic@1"
@@ -203,28 +203,28 @@ view "chart" as "msc.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.msc::m.cli"
+                    id "sbn.examples.msc::m.cli"
                 item
-                    id "ddn.examples.msc::m.srv"
+                    id "sbn.examples.msc::m.srv"
                 item
-                    id "ddn.examples.msc::m.worker"
+                    id "sbn.examples.msc::m.worker"
                 item
-                    id "ddn.examples.msc::m.billing"
+                    id "sbn.examples.msc::m.billing"
                 item
-                    id "ddn.examples.msc::m.c1"
+                    id "sbn.examples.msc::m.c1"
                 item
-                    id "ddn.examples.msc::m.m1"
+                    id "sbn.examples.msc::m.m1"
                 item
-                    id "ddn.examples.msc::m.m2"
+                    id "sbn.examples.msc::m.m2"
                 item
-                    id "ddn.examples.msc::m.m3"
+                    id "sbn.examples.msc::m.m3"
                 item
-                    id "ddn.examples.msc::m.m4"
+                    id "sbn.examples.msc::m.m4"
                 item
-                    id "ddn.examples.msc::m.m5"
+                    id "sbn.examples.msc::m.m5"
             exclude
                 item
-                    id "ddn.examples.msc::b.q1"
+                    id "sbn.examples.msc::b.q1"
         layout
             center "pins"
             algorithm "auto"
@@ -233,45 +233,45 @@ view "chart" as "msc.basic@1"
         publication
             id "publication:chart"
 
-    use "ddn.examples.msc::m.cli" named "appearance:chart:ddn.examples.msc::m.cli"
+    use "sbn.examples.msc::m.cli" named "appearance:chart:sbn.examples.msc::m.cli"
         with
-            id "appearance:chart:ddn.examples.msc::m.cli"
+            id "appearance:chart:sbn.examples.msc::m.cli"
 
-    use "ddn.examples.msc::m.srv" named "appearance:chart:ddn.examples.msc::m.srv"
+    use "sbn.examples.msc::m.srv" named "appearance:chart:sbn.examples.msc::m.srv"
         with
-            id "appearance:chart:ddn.examples.msc::m.srv"
+            id "appearance:chart:sbn.examples.msc::m.srv"
 
-    use "ddn.examples.msc::m.worker" named "appearance:chart:ddn.examples.msc::m.worker"
+    use "sbn.examples.msc::m.worker" named "appearance:chart:sbn.examples.msc::m.worker"
         with
-            id "appearance:chart:ddn.examples.msc::m.worker"
+            id "appearance:chart:sbn.examples.msc::m.worker"
 
-    use "ddn.examples.msc::m.billing" named "appearance:chart:ddn.examples.msc::m.billing"
+    use "sbn.examples.msc::m.billing" named "appearance:chart:sbn.examples.msc::m.billing"
         with
-            id "appearance:chart:ddn.examples.msc::m.billing"
+            id "appearance:chart:sbn.examples.msc::m.billing"
 
-    use "ddn.examples.msc::m.c1" named "appearance:chart:ddn.examples.msc::m.c1"
+    use "sbn.examples.msc::m.c1" named "appearance:chart:sbn.examples.msc::m.c1"
         with
-            id "appearance:chart:ddn.examples.msc::m.c1"
+            id "appearance:chart:sbn.examples.msc::m.c1"
 
-    use "ddn.examples.msc::m.m1" named "appearance:chart:ddn.examples.msc::m.m1"
+    use "sbn.examples.msc::m.m1" named "appearance:chart:sbn.examples.msc::m.m1"
         with
-            id "appearance:chart:ddn.examples.msc::m.m1"
+            id "appearance:chart:sbn.examples.msc::m.m1"
 
-    use "ddn.examples.msc::m.m2" named "appearance:chart:ddn.examples.msc::m.m2"
+    use "sbn.examples.msc::m.m2" named "appearance:chart:sbn.examples.msc::m.m2"
         with
-            id "appearance:chart:ddn.examples.msc::m.m2"
+            id "appearance:chart:sbn.examples.msc::m.m2"
 
-    use "ddn.examples.msc::m.m3" named "appearance:chart:ddn.examples.msc::m.m3"
+    use "sbn.examples.msc::m.m3" named "appearance:chart:sbn.examples.msc::m.m3"
         with
-            id "appearance:chart:ddn.examples.msc::m.m3"
+            id "appearance:chart:sbn.examples.msc::m.m3"
 
-    use "ddn.examples.msc::m.m4" named "appearance:chart:ddn.examples.msc::m.m4"
+    use "sbn.examples.msc::m.m4" named "appearance:chart:sbn.examples.msc::m.m4"
         with
-            id "appearance:chart:ddn.examples.msc::m.m4"
+            id "appearance:chart:sbn.examples.msc::m.m4"
 
-    use "ddn.examples.msc::m.m5" named "appearance:chart:ddn.examples.msc::m.m5"
+    use "sbn.examples.msc::m.m5" named "appearance:chart:sbn.examples.msc::m.m5"
         with
-            id "appearance:chart:ddn.examples.msc::m.m5"
+            id "appearance:chart:sbn.examples.msc::m.m5"
 
 
 view "billing" as "msc.basic@1"
@@ -281,24 +281,24 @@ view "billing" as "msc.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.msc::b.a"
+                    id "sbn.examples.msc::b.a"
                 item
-                    id "ddn.examples.msc::b.bb"
+                    id "sbn.examples.msc::b.bb"
                 item
-                    id "ddn.examples.msc::b.q1"
+                    id "sbn.examples.msc::b.q1"
             exclude
                 item
-                    id "ddn.examples.msc::m.c1"
+                    id "sbn.examples.msc::m.c1"
                 item
-                    id "ddn.examples.msc::m.m1"
+                    id "sbn.examples.msc::m.m1"
                 item
-                    id "ddn.examples.msc::m.m2"
+                    id "sbn.examples.msc::m.m2"
                 item
-                    id "ddn.examples.msc::m.m3"
+                    id "sbn.examples.msc::m.m3"
                 item
-                    id "ddn.examples.msc::m.m4"
+                    id "sbn.examples.msc::m.m4"
                 item
-                    id "ddn.examples.msc::m.m5"
+                    id "sbn.examples.msc::m.m5"
         layout
             center "pins"
             algorithm "auto"
@@ -307,14 +307,14 @@ view "billing" as "msc.basic@1"
         publication
             id "publication:billing"
 
-    use "ddn.examples.msc::b.a" named "appearance:billing:ddn.examples.msc::b.a"
+    use "sbn.examples.msc::b.a" named "appearance:billing:sbn.examples.msc::b.a"
         with
-            id "appearance:billing:ddn.examples.msc::b.a"
+            id "appearance:billing:sbn.examples.msc::b.a"
 
-    use "ddn.examples.msc::b.bb" named "appearance:billing:ddn.examples.msc::b.bb"
+    use "sbn.examples.msc::b.bb" named "appearance:billing:sbn.examples.msc::b.bb"
         with
-            id "appearance:billing:ddn.examples.msc::b.bb"
+            id "appearance:billing:sbn.examples.msc::b.bb"
 
-    use "ddn.examples.msc::b.q1" named "appearance:billing:ddn.examples.msc::b.q1"
+    use "sbn.examples.msc::b.q1" named "appearance:billing:sbn.examples.msc::b.q1"
         with
-            id "appearance:billing:ddn.examples.msc::b.q1"
+            id "appearance:billing:sbn.examples.msc::b.q1"

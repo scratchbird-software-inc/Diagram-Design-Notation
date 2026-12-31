@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const impact=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/impact.js')));
-const example=readFileSync('website/examples/basics/175-impact-map.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const impact=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/impact.js')));
+const example=readFileSync('website/examples/basics/175-impact-map.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='map'){
@@ -18,7 +18,7 @@ async function scene(text,id='map'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('impact.map@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -30,7 +30,7 @@ const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severi
 const val=v=>typeof v==='string'&&!/^[a-z]+$/.test(v)?JSON.stringify(v):v;
 const node=(id,title,x={})=>`    element ${id} as object : ${title}\n${Object.keys(x).length?`        with\n${Object.entries(x).map(([k,v])=>`            metadata.x_impact.${k} ${val(v)}\n`).join('')}`:''}`;
 const link=(a,b)=>`    connect ${a} to ${b} as assoc\n`;
-const view=(...parts)=>`version ddn-next-1\n\nview map as impact.map@1\n    with\n        id "map"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview map as impact.map@1\n    with\n        id "map"\n${parts.join('')}`;
 const G=node('G','Fewer missed visits',{kind:'goal',measure:'Missed visits each month'}),A=node('A','Patients',{kind:'actor'}),I=node('I','Remember the visit',{kind:'impact'}),D=node('D','Reminder text',{kind:'deliverable',status:'shipped',evidence:'Pilot: 40 fell to 31'});
 const clean=(...more)=>view(G,A,I,D,link('G','A'),link('A','I'),link('I','D'),...more);
 const find=(items,word)=>items.find(i=>texts(i).includes(word));
@@ -65,41 +65,41 @@ test('a deliverable shows its status and evidence as written; evidence is never 
 });
 test('a shipped deliverable with no evidence is a warning that does not claim the impact was or was not realised',async()=>{
  const r=await verify(view(G,A,I,node('D1','One',{kind:'deliverable',status:'shipped'}),link('G','A'),link('A','I'),link('I','D1')));
- assert.deepEqual(codes(r),['DDN-IMPACT-EVIDENCE']);assert.equal(severity(r,'DDN-IMPACT-EVIDENCE'),'warning');
+ assert.deepEqual(codes(r),['SBN-IMPACT-EVIDENCE']);assert.equal(severity(r,'SBN-IMPACT-EVIDENCE'),'warning');
  const message=diagnostics(r)[0].message;assert.match(message,/does not claim/);assert.match(message,/no recorded evidence/);
 });
 test('status words: an unknown word and a status on a non-deliverable are warnings; both are drawn',async()=>{
  const text=view(G,node('A','Patients',{kind:'actor',status:'idea'}),I,node('D1','One',{kind:'deliverable',status:'finished'}),link('G','A'),link('A','I'),link('I','D1'));
- const r=await verify(text);assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-IMPACT-STATUS','DDN-IMPACT-STATUS']);
+ const r=await verify(text);assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-IMPACT-STATUS','SBN-IMPACT-STATUS']);
  const t=(await scene(text)).upsert.flatMap(texts);assert.ok(t.includes('Status: idea')&&t.includes('Status: finished'));
  assert.ok(t.includes('1 actor, 1 impact, 1 deliverable (0 shipped)'));
 });
 test('a goal with no measure is a warning; an actor with no impact and an impact with no deliverable are warnings; an orphan is a warning',async()=>{
- const a=await verify(view(node('G','Goal',{kind:'goal'})));assert.deepEqual(codes(a),['DDN-IMPACT-MEASURE']);assert.equal(severity(a,'DDN-IMPACT-MEASURE'),'warning');
- const b=await verify(view(G,A,link('G','A')));assert.deepEqual(codes(b),['DDN-IMPACT-EMPTY']);
- const c=await verify(view(G,A,I,link('G','A'),link('A','I')));assert.deepEqual(codes(c),['DDN-IMPACT-EMPTY']);
- const d=await verify(clean(node('L','Lost',{kind:'impact'}),node('M','Lost too',{kind:'deliverable'}),link('L','M')));assert.deepEqual(codes(d),['DDN-IMPACT-ORPHAN']);assert.equal(severity(d,'DDN-IMPACT-ORPHAN'),'warning');
+ const a=await verify(view(node('G','Goal',{kind:'goal'})));assert.deepEqual(codes(a),['SBN-IMPACT-MEASURE']);assert.equal(severity(a,'SBN-IMPACT-MEASURE'),'warning');
+ const b=await verify(view(G,A,link('G','A')));assert.deepEqual(codes(b),['SBN-IMPACT-EMPTY']);
+ const c=await verify(view(G,A,I,link('G','A'),link('A','I')));assert.deepEqual(codes(c),['SBN-IMPACT-EMPTY']);
+ const d=await verify(clean(node('L','Lost',{kind:'impact'}),node('M','Lost too',{kind:'deliverable'}),link('L','M')));assert.deepEqual(codes(d),['SBN-IMPACT-ORPHAN']);assert.equal(severity(d,'SBN-IMPACT-ORPHAN'),'warning');
 });
 test('no goal or two goals: a warning in a draft and an error in a review',async()=>{
  for(const text of [view(A),view(G,node('G2','Other',{kind:'goal',measure:'x'}))]){
   const d=await verify(text,'semantic'),r=await verify(text,'review');
-  assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-IMPACT-GOAL'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-IMPACT-GOAL'),'error');
+  assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-IMPACT-GOAL'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-IMPACT-GOAL'),'error');
  }
 });
 test('a wrong parent kind, two parents and a cycle are errors and the node is still drawn',async()=>{
- const wrong=await verify(clean(link('G','I')),'semantic');assert.equal(wrong.outcome,'invalid');assert.ok(codes(wrong).includes('DDN-IMPACT-PARENT'));
- const two=await verify(clean(node('A2','Other',{kind:'actor'}),link('G','A2'),link('A2','I')),'semantic');assert.equal(two.outcome,'invalid');assert.ok(codes(two).includes('DDN-IMPACT-PARENT'));
- const up=await verify(clean(link('A','G')),'semantic');assert.ok(codes(up).includes('DDN-IMPACT-PARENT'));
+ const wrong=await verify(clean(link('G','I')),'semantic');assert.equal(wrong.outcome,'invalid');assert.ok(codes(wrong).includes('SBN-IMPACT-PARENT'));
+ const two=await verify(clean(node('A2','Other',{kind:'actor'}),link('G','A2'),link('A2','I')),'semantic');assert.equal(two.outcome,'invalid');assert.ok(codes(two).includes('SBN-IMPACT-PARENT'));
+ const up=await verify(clean(link('A','G')),'semantic');assert.ok(codes(up).includes('SBN-IMPACT-PARENT'));
  const cyc=clean(node('I2','Second',{kind:'impact'}),link('A','I2'),link('I2','A'));
- const c=await verify(cyc,'semantic');assert.equal(c.outcome,'invalid');assert.ok(codes(c).includes('DDN-IMPACT-CYCLE'));
+ const c=await verify(cyc,'semantic');assert.equal(c.outcome,'invalid');assert.ok(codes(c).includes('SBN-IMPACT-CYCLE'));
  assert.ok(find((await scene(cyc)).upsert,'Second'));
 });
 test('an unknown kind is always an error; a missing kind is a warning in a draft and an error in a review; both are drawn plain',async()=>{
  const unknown=view(G,node('R','Odd',{kind:'idea'}),link('G','R'));
- for(const level of ['semantic','review']){const r=await verify(unknown,level);assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-IMPACT-KIND'),'error');}
+ for(const level of ['semantic','review']){const r=await verify(unknown,level);assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-IMPACT-KIND'),'error');}
  const missing=view(G,node('R','Plain',{note:'x'}),link('G','R'));
  const d=await verify(missing,'semantic'),r=await verify(missing,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-IMPACT-KIND'),'warning');assert.equal(r.outcome,'invalid');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-IMPACT-KIND'),'warning');assert.equal(r.outcome,'invalid');
  assert.ok(!texts(find((await scene(missing)).upsert,'Plain')).includes('Actor'));
 });
 test('every authored text is drawn, and a card widens for a long word',async()=>{
@@ -122,5 +122,5 @@ test('the calculation: kinds, counts, tree parent, cycle-closing link',()=>{
  const r=computeImpact([{key:'g',title:'G',kind:' goal ',measure:'m'},{key:'a',title:'A',kind:'actor'},{key:'i',title:'I',kind:'impact'},{key:'d',title:'D',kind:'deliverable',status:' shipped '}],[{from:'g',to:'a'},{from:'a',to:'i'},{from:'i',to:'a'},{from:'g',to:'i'},{from:'g',to:'missing'}]);
  assert.deepEqual(r.nodes.map(n=>[n.parent,n.depth]),[[undefined,0],['g',1],['a',2],[undefined,0]]);
  assert.deepEqual([r.actors,r.impacts,r.deliverables,r.shipped],[1,1,1,1]);
- assert.ok(r.issues.some(i=>i.code==='DDN-IMPACT-CYCLE'));assert.ok(r.issues.some(i=>i.code==='DDN-IMPACT-PARENT'));assert.ok(r.issues.some(i=>i.code==='DDN-IMPACT-EVIDENCE'));
+ assert.ok(r.issues.some(i=>i.code==='SBN-IMPACT-CYCLE'));assert.ok(r.issues.some(i=>i.code==='SBN-IMPACT-PARENT'));assert.ok(r.issues.some(i=>i.code==='SBN-IMPACT-EVIDENCE'));
 });

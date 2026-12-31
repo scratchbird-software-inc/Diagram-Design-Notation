@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:fragments"
     with
@@ -32,40 +32,40 @@ publication "publication:states"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.umlseq::ordering.customer" as "application"
+element "sbn.examples.umlseq::ordering.customer" as "application"
     with
-        id "ddn.examples.umlseq::ordering.customer"
+        id "sbn.examples.umlseq::ordering.customer"
         title "Customer"
 
 
-element "ddn.examples.umlseq::ordering.checkout" as "service"
+element "sbn.examples.umlseq::ordering.checkout" as "service"
     with
-        id "ddn.examples.umlseq::ordering.checkout"
+        id "sbn.examples.umlseq::ordering.checkout"
         title "Checkout"
 
 
-element "ddn.examples.umlseq::ordering.payments" as "service"
+element "sbn.examples.umlseq::ordering.payments" as "service"
     with
-        id "ddn.examples.umlseq::ordering.payments"
+        id "sbn.examples.umlseq::ordering.payments"
         title "Payments"
 
 
-relation "ddn.examples.umlseq::ordering.submit" as "uml.message"
+relation "sbn.examples.umlseq::ordering.submit" as "uml.message"
     with
-        id "ddn.examples.umlseq::ordering.submit"
+        id "sbn.examples.umlseq::ordering.submit"
         title "Submit order"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.customer"
+                    id "sbn.examples.umlseq::ordering.customer"
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.checkout"
+                    id "sbn.examples.umlseq::ordering.checkout"
 
 
-relation "ddn.examples.umlseq::ordering.charge" as "uml.message"
+relation "sbn.examples.umlseq::ordering.charge" as "uml.message"
     with
-        id "ddn.examples.umlseq::ordering.charge"
+        id "sbn.examples.umlseq::ordering.charge"
         title "Charge card"
         metadata
             x_message
@@ -78,39 +78,39 @@ relation "ddn.examples.umlseq::ordering.charge" as "uml.message"
                         guard "card valid"
                         messages
                             item
-                                id "ddn.examples.umlseq::ordering.charge"
+                                id "sbn.examples.umlseq::ordering.charge"
                             item
-                                id "ddn.examples.umlseq::ordering.capture"
+                                id "sbn.examples.umlseq::ordering.capture"
                     item
                         guard "else"
                         messages
                             item
-                                id "ddn.examples.umlseq::ordering.declined"
+                                id "sbn.examples.umlseq::ordering.declined"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.checkout"
+                    id "sbn.examples.umlseq::ordering.checkout"
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.payments"
+                    id "sbn.examples.umlseq::ordering.payments"
 
 
-relation "ddn.examples.umlseq::ordering.capture" as "uml.message"
+relation "sbn.examples.umlseq::ordering.capture" as "uml.message"
     with
-        id "ddn.examples.umlseq::ordering.capture"
+        id "sbn.examples.umlseq::ordering.capture"
         title "Capture"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.payments"
+                    id "sbn.examples.umlseq::ordering.payments"
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.payments"
+                    id "sbn.examples.umlseq::ordering.payments"
 
 
-relation "ddn.examples.umlseq::ordering.declined" as "uml.message"
+relation "sbn.examples.umlseq::ordering.declined" as "uml.message"
     with
-        id "ddn.examples.umlseq::ordering.declined"
+        id "sbn.examples.umlseq::ordering.declined"
         title "Declined"
         metadata
             x_message
@@ -118,30 +118,30 @@ relation "ddn.examples.umlseq::ordering.declined" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.checkout"
+                    id "sbn.examples.umlseq::ordering.checkout"
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.customer"
+                    id "sbn.examples.umlseq::ordering.customer"
 
 
-relation "ddn.examples.umlseq::ordering.confirm" as "uml.message"
+relation "sbn.examples.umlseq::ordering.confirm" as "uml.message"
     with
-        id "ddn.examples.umlseq::ordering.confirm"
+        id "sbn.examples.umlseq::ordering.confirm"
         title "Confirmation"
         metadata
             x_return true
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.checkout"
+                    id "sbn.examples.umlseq::ordering.checkout"
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.customer"
+                    id "sbn.examples.umlseq::ordering.customer"
 
 
-relation "ddn.examples.umlseq::ordering.notify" as "uml.message"
+relation "sbn.examples.umlseq::ordering.notify" as "uml.message"
     with
-        id "ddn.examples.umlseq::ordering.notify"
+        id "sbn.examples.umlseq::ordering.notify"
         title "Notify warehouse"
         metadata
             x_message
@@ -154,9 +154,9 @@ relation "ddn.examples.umlseq::ordering.notify" as "uml.message"
                         guard "per batch"
                         messages
                             item
-                                id "ddn.examples.umlseq::ordering.notify"
+                                id "sbn.examples.umlseq::ordering.notify"
                             item
-                                id "ddn.examples.umlseq::ordering.ack"
+                                id "sbn.examples.umlseq::ordering.ack"
                         fragments
                             item
                                 operator "opt"
@@ -165,62 +165,62 @@ relation "ddn.examples.umlseq::ordering.notify" as "uml.message"
                                         guard "stock low"
                                         messages
                                             item
-                                                id "ddn.examples.umlseq::ordering.ack"
+                                                id "sbn.examples.umlseq::ordering.ack"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.checkout"
+                    id "sbn.examples.umlseq::ordering.checkout"
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.payments"
+                    id "sbn.examples.umlseq::ordering.payments"
 
 
-relation "ddn.examples.umlseq::ordering.ack" as "uml.message"
+relation "sbn.examples.umlseq::ordering.ack" as "uml.message"
     with
-        id "ddn.examples.umlseq::ordering.ack"
+        id "sbn.examples.umlseq::ordering.ack"
         title "Ack"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.payments"
+                    id "sbn.examples.umlseq::ordering.payments"
             item
                 definition
-                    id "ddn.examples.umlseq::ordering.checkout"
+                    id "sbn.examples.umlseq::ordering.checkout"
 
 
-element "ddn.examples.umlseq::lifeline.scheduler" as "application"
+element "sbn.examples.umlseq::lifeline.scheduler" as "application"
     with
-        id "ddn.examples.umlseq::lifeline.scheduler"
+        id "sbn.examples.umlseq::lifeline.scheduler"
         title "Scheduler"
 
 
-element "ddn.examples.umlseq::lifeline.agent" as "service"
+element "sbn.examples.umlseq::lifeline.agent" as "service"
     with
-        id "ddn.examples.umlseq::lifeline.agent"
+        id "sbn.examples.umlseq::lifeline.agent"
         title "Agent"
         metadata
             x_invariant
                 item
                     after
-                        id "ddn.examples.umlseq::lifeline.poll"
+                        id "sbn.examples.umlseq::lifeline.poll"
                     label "idle"
             x_activation
                 item
                     from
-                        id "ddn.examples.umlseq::lifeline.spawn"
+                        id "sbn.examples.umlseq::lifeline.spawn"
                     to
-                        id "ddn.examples.umlseq::lifeline.stop"
+                        id "sbn.examples.umlseq::lifeline.stop"
 
 
-element "ddn.examples.umlseq::lifeline.audit" as "service"
+element "sbn.examples.umlseq::lifeline.audit" as "service"
     with
-        id "ddn.examples.umlseq::lifeline.audit"
+        id "sbn.examples.umlseq::lifeline.audit"
         title "Audit sink"
 
 
-relation "ddn.examples.umlseq::lifeline.spawn" as "uml.message"
+relation "sbn.examples.umlseq::lifeline.spawn" as "uml.message"
     with
-        id "ddn.examples.umlseq::lifeline.spawn"
+        id "sbn.examples.umlseq::lifeline.spawn"
         title "Spawn"
         metadata
             x_message
@@ -228,15 +228,15 @@ relation "ddn.examples.umlseq::lifeline.spawn" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.scheduler"
+                    id "sbn.examples.umlseq::lifeline.scheduler"
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
 
 
-relation "ddn.examples.umlseq::lifeline.poll" as "uml.message"
+relation "sbn.examples.umlseq::lifeline.poll" as "uml.message"
     with
-        id "ddn.examples.umlseq::lifeline.poll"
+        id "sbn.examples.umlseq::lifeline.poll"
         title "Poll"
         metadata
             x_message
@@ -245,15 +245,15 @@ relation "ddn.examples.umlseq::lifeline.poll" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
 
 
-relation "ddn.examples.umlseq::lifeline.report" as "uml.message"
+relation "sbn.examples.umlseq::lifeline.report" as "uml.message"
     with
-        id "ddn.examples.umlseq::lifeline.report"
+        id "sbn.examples.umlseq::lifeline.report"
         title "Report"
         metadata
             x_message
@@ -262,15 +262,15 @@ relation "ddn.examples.umlseq::lifeline.report" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.scheduler"
+                    id "sbn.examples.umlseq::lifeline.scheduler"
 
 
-relation "ddn.examples.umlseq::lifeline.lostm" as "uml.message"
+relation "sbn.examples.umlseq::lifeline.lostm" as "uml.message"
     with
-        id "ddn.examples.umlseq::lifeline.lostm"
+        id "sbn.examples.umlseq::lifeline.lostm"
         title "Metric"
         metadata
             x_message
@@ -279,15 +279,15 @@ relation "ddn.examples.umlseq::lifeline.lostm" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.audit"
+                    id "sbn.examples.umlseq::lifeline.audit"
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.audit"
+                    id "sbn.examples.umlseq::lifeline.audit"
 
 
-relation "ddn.examples.umlseq::lifeline.foundm" as "uml.message"
+relation "sbn.examples.umlseq::lifeline.foundm" as "uml.message"
     with
-        id "ddn.examples.umlseq::lifeline.foundm"
+        id "sbn.examples.umlseq::lifeline.foundm"
         title "Late event"
         metadata
             x_message
@@ -296,15 +296,15 @@ relation "ddn.examples.umlseq::lifeline.foundm" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
 
 
-relation "ddn.examples.umlseq::lifeline.stop" as "uml.message"
+relation "sbn.examples.umlseq::lifeline.stop" as "uml.message"
     with
-        id "ddn.examples.umlseq::lifeline.stop"
+        id "sbn.examples.umlseq::lifeline.stop"
         title "Stop"
         metadata
             x_message
@@ -312,10 +312,10 @@ relation "ddn.examples.umlseq::lifeline.stop" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.scheduler"
+                    id "sbn.examples.umlseq::lifeline.scheduler"
             item
                 definition
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
 
 
 view "fragments" as "uml.sequence@2"
@@ -325,38 +325,38 @@ view "fragments" as "uml.sequence@2"
         selection
             include
                 item
-                    id "ddn.examples.umlseq::ordering.customer"
+                    id "sbn.examples.umlseq::ordering.customer"
                 item
-                    id "ddn.examples.umlseq::ordering.checkout"
+                    id "sbn.examples.umlseq::ordering.checkout"
                 item
-                    id "ddn.examples.umlseq::ordering.payments"
+                    id "sbn.examples.umlseq::ordering.payments"
                 item
-                    id "ddn.examples.umlseq::ordering.submit"
+                    id "sbn.examples.umlseq::ordering.submit"
                 item
-                    id "ddn.examples.umlseq::ordering.charge"
+                    id "sbn.examples.umlseq::ordering.charge"
                 item
-                    id "ddn.examples.umlseq::ordering.capture"
+                    id "sbn.examples.umlseq::ordering.capture"
                 item
-                    id "ddn.examples.umlseq::ordering.declined"
+                    id "sbn.examples.umlseq::ordering.declined"
                 item
-                    id "ddn.examples.umlseq::ordering.confirm"
+                    id "sbn.examples.umlseq::ordering.confirm"
                 item
-                    id "ddn.examples.umlseq::ordering.notify"
+                    id "sbn.examples.umlseq::ordering.notify"
                 item
-                    id "ddn.examples.umlseq::ordering.ack"
+                    id "sbn.examples.umlseq::ordering.ack"
             exclude
                 item
-                    id "ddn.examples.umlseq::lifeline.spawn"
+                    id "sbn.examples.umlseq::lifeline.spawn"
                 item
-                    id "ddn.examples.umlseq::lifeline.poll"
+                    id "sbn.examples.umlseq::lifeline.poll"
                 item
-                    id "ddn.examples.umlseq::lifeline.report"
+                    id "sbn.examples.umlseq::lifeline.report"
                 item
-                    id "ddn.examples.umlseq::lifeline.lostm"
+                    id "sbn.examples.umlseq::lifeline.lostm"
                 item
-                    id "ddn.examples.umlseq::lifeline.foundm"
+                    id "sbn.examples.umlseq::lifeline.foundm"
                 item
-                    id "ddn.examples.umlseq::lifeline.stop"
+                    id "sbn.examples.umlseq::lifeline.stop"
         layout
             center "pins"
             algorithm "auto"
@@ -365,45 +365,45 @@ view "fragments" as "uml.sequence@2"
         publication
             id "publication:fragments"
 
-    use "ddn.examples.umlseq::ordering.customer" named "appearance:fragments:ddn.examples.umlseq::ordering.customer"
+    use "sbn.examples.umlseq::ordering.customer" named "appearance:fragments:sbn.examples.umlseq::ordering.customer"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.customer"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.customer"
 
-    use "ddn.examples.umlseq::ordering.checkout" named "appearance:fragments:ddn.examples.umlseq::ordering.checkout"
+    use "sbn.examples.umlseq::ordering.checkout" named "appearance:fragments:sbn.examples.umlseq::ordering.checkout"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.checkout"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.checkout"
 
-    use "ddn.examples.umlseq::ordering.payments" named "appearance:fragments:ddn.examples.umlseq::ordering.payments"
+    use "sbn.examples.umlseq::ordering.payments" named "appearance:fragments:sbn.examples.umlseq::ordering.payments"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.payments"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.payments"
 
-    use "ddn.examples.umlseq::ordering.submit" named "appearance:fragments:ddn.examples.umlseq::ordering.submit"
+    use "sbn.examples.umlseq::ordering.submit" named "appearance:fragments:sbn.examples.umlseq::ordering.submit"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.submit"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.submit"
 
-    use "ddn.examples.umlseq::ordering.charge" named "appearance:fragments:ddn.examples.umlseq::ordering.charge"
+    use "sbn.examples.umlseq::ordering.charge" named "appearance:fragments:sbn.examples.umlseq::ordering.charge"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.charge"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.charge"
 
-    use "ddn.examples.umlseq::ordering.capture" named "appearance:fragments:ddn.examples.umlseq::ordering.capture"
+    use "sbn.examples.umlseq::ordering.capture" named "appearance:fragments:sbn.examples.umlseq::ordering.capture"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.capture"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.capture"
 
-    use "ddn.examples.umlseq::ordering.declined" named "appearance:fragments:ddn.examples.umlseq::ordering.declined"
+    use "sbn.examples.umlseq::ordering.declined" named "appearance:fragments:sbn.examples.umlseq::ordering.declined"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.declined"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.declined"
 
-    use "ddn.examples.umlseq::ordering.confirm" named "appearance:fragments:ddn.examples.umlseq::ordering.confirm"
+    use "sbn.examples.umlseq::ordering.confirm" named "appearance:fragments:sbn.examples.umlseq::ordering.confirm"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.confirm"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.confirm"
 
-    use "ddn.examples.umlseq::ordering.notify" named "appearance:fragments:ddn.examples.umlseq::ordering.notify"
+    use "sbn.examples.umlseq::ordering.notify" named "appearance:fragments:sbn.examples.umlseq::ordering.notify"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.notify"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.notify"
 
-    use "ddn.examples.umlseq::ordering.ack" named "appearance:fragments:ddn.examples.umlseq::ordering.ack"
+    use "sbn.examples.umlseq::ordering.ack" named "appearance:fragments:sbn.examples.umlseq::ordering.ack"
         with
-            id "appearance:fragments:ddn.examples.umlseq::ordering.ack"
+            id "appearance:fragments:sbn.examples.umlseq::ordering.ack"
 
 
 view "states" as "uml.sequence@2"
@@ -413,38 +413,38 @@ view "states" as "uml.sequence@2"
         selection
             include
                 item
-                    id "ddn.examples.umlseq::lifeline.scheduler"
+                    id "sbn.examples.umlseq::lifeline.scheduler"
                 item
-                    id "ddn.examples.umlseq::lifeline.agent"
+                    id "sbn.examples.umlseq::lifeline.agent"
                 item
-                    id "ddn.examples.umlseq::lifeline.audit"
+                    id "sbn.examples.umlseq::lifeline.audit"
                 item
-                    id "ddn.examples.umlseq::lifeline.spawn"
+                    id "sbn.examples.umlseq::lifeline.spawn"
                 item
-                    id "ddn.examples.umlseq::lifeline.poll"
+                    id "sbn.examples.umlseq::lifeline.poll"
                 item
-                    id "ddn.examples.umlseq::lifeline.report"
+                    id "sbn.examples.umlseq::lifeline.report"
                 item
-                    id "ddn.examples.umlseq::lifeline.lostm"
+                    id "sbn.examples.umlseq::lifeline.lostm"
                 item
-                    id "ddn.examples.umlseq::lifeline.foundm"
+                    id "sbn.examples.umlseq::lifeline.foundm"
                 item
-                    id "ddn.examples.umlseq::lifeline.stop"
+                    id "sbn.examples.umlseq::lifeline.stop"
             exclude
                 item
-                    id "ddn.examples.umlseq::ordering.submit"
+                    id "sbn.examples.umlseq::ordering.submit"
                 item
-                    id "ddn.examples.umlseq::ordering.charge"
+                    id "sbn.examples.umlseq::ordering.charge"
                 item
-                    id "ddn.examples.umlseq::ordering.capture"
+                    id "sbn.examples.umlseq::ordering.capture"
                 item
-                    id "ddn.examples.umlseq::ordering.declined"
+                    id "sbn.examples.umlseq::ordering.declined"
                 item
-                    id "ddn.examples.umlseq::ordering.confirm"
+                    id "sbn.examples.umlseq::ordering.confirm"
                 item
-                    id "ddn.examples.umlseq::ordering.notify"
+                    id "sbn.examples.umlseq::ordering.notify"
                 item
-                    id "ddn.examples.umlseq::ordering.ack"
+                    id "sbn.examples.umlseq::ordering.ack"
         layout
             center "pins"
             algorithm "auto"
@@ -453,38 +453,38 @@ view "states" as "uml.sequence@2"
         publication
             id "publication:states"
 
-    use "ddn.examples.umlseq::lifeline.scheduler" named "appearance:states:ddn.examples.umlseq::lifeline.scheduler"
+    use "sbn.examples.umlseq::lifeline.scheduler" named "appearance:states:sbn.examples.umlseq::lifeline.scheduler"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.scheduler"
+            id "appearance:states:sbn.examples.umlseq::lifeline.scheduler"
 
-    use "ddn.examples.umlseq::lifeline.agent" named "appearance:states:ddn.examples.umlseq::lifeline.agent"
+    use "sbn.examples.umlseq::lifeline.agent" named "appearance:states:sbn.examples.umlseq::lifeline.agent"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.agent"
+            id "appearance:states:sbn.examples.umlseq::lifeline.agent"
 
-    use "ddn.examples.umlseq::lifeline.audit" named "appearance:states:ddn.examples.umlseq::lifeline.audit"
+    use "sbn.examples.umlseq::lifeline.audit" named "appearance:states:sbn.examples.umlseq::lifeline.audit"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.audit"
+            id "appearance:states:sbn.examples.umlseq::lifeline.audit"
 
-    use "ddn.examples.umlseq::lifeline.spawn" named "appearance:states:ddn.examples.umlseq::lifeline.spawn"
+    use "sbn.examples.umlseq::lifeline.spawn" named "appearance:states:sbn.examples.umlseq::lifeline.spawn"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.spawn"
+            id "appearance:states:sbn.examples.umlseq::lifeline.spawn"
 
-    use "ddn.examples.umlseq::lifeline.poll" named "appearance:states:ddn.examples.umlseq::lifeline.poll"
+    use "sbn.examples.umlseq::lifeline.poll" named "appearance:states:sbn.examples.umlseq::lifeline.poll"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.poll"
+            id "appearance:states:sbn.examples.umlseq::lifeline.poll"
 
-    use "ddn.examples.umlseq::lifeline.report" named "appearance:states:ddn.examples.umlseq::lifeline.report"
+    use "sbn.examples.umlseq::lifeline.report" named "appearance:states:sbn.examples.umlseq::lifeline.report"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.report"
+            id "appearance:states:sbn.examples.umlseq::lifeline.report"
 
-    use "ddn.examples.umlseq::lifeline.lostm" named "appearance:states:ddn.examples.umlseq::lifeline.lostm"
+    use "sbn.examples.umlseq::lifeline.lostm" named "appearance:states:sbn.examples.umlseq::lifeline.lostm"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.lostm"
+            id "appearance:states:sbn.examples.umlseq::lifeline.lostm"
 
-    use "ddn.examples.umlseq::lifeline.foundm" named "appearance:states:ddn.examples.umlseq::lifeline.foundm"
+    use "sbn.examples.umlseq::lifeline.foundm" named "appearance:states:sbn.examples.umlseq::lifeline.foundm"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.foundm"
+            id "appearance:states:sbn.examples.umlseq::lifeline.foundm"
 
-    use "ddn.examples.umlseq::lifeline.stop" named "appearance:states:ddn.examples.umlseq::lifeline.stop"
+    use "sbn.examples.umlseq::lifeline.stop" named "appearance:states:sbn.examples.umlseq::lifeline.stop"
         with
-            id "appearance:states:ddn.examples.umlseq::lifeline.stop"
+            id "appearance:states:sbn.examples.umlseq::lifeline.stop"

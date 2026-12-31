@@ -1,6 +1,6 @@
 // The home page's two live parts are generated from real files, so these checks read the built page and compare it with those files:
 //   - the hero sheet quotes real lines of the kanban example (each line with its true number) and the lazy payload is that whole file;
-//   - the "One model, many pictures" tabs are the views of views.ddn, grouped by perspective, and every tab's picture is the build's drawing of that view;
+//   - the "One model, many pictures" tabs are the views of views.sbnd, grouped by perspective, and every tab's picture is the build's drawing of that view;
 //   - every string the new parts use exists in every interface language.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ const home = readFileSync(join(site, 'index.html'), 'utf8');
 const decode = text => text.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#x27;/g, "'");
 
 test('the hero sheet quotes real lines of the kanban file, each with its true line number', () => {
-    const file = readFileSync(join(site, 'examples/basics/150-kanban-board.ddn'), 'utf8').split('\n');
+    const file = readFileSync(join(site, 'examples/basics/150-kanban-board.sbnd'), 'utf8').split('\n');
     const rows = [...home.matchAll(/<span class="ln(?: hot)?" data-line="(\d+)">(?:<b class="pin"[^>]*>\d<\/b>)?([^<]*)<\/span>/g)];
     assert.ok(rows.length >= 10, 'the hero shows real lines');
     for (const [, number, text] of rows) assert.equal(decode(text), file[Number(number) - 1], 'line ' + number);
@@ -23,7 +23,7 @@ test('the hero sheet quotes real lines of the kanban file, each with its true li
 
 test('the lazy payload is the whole real file and the page script files exist', () => {
     const js = readFileSync(join(site, 'assets/home-live-file.js'), 'utf8');
-    const payload = JSON.parse(js.slice(js.indexOf('window.DDN_HOME_LIVE_FILE=') + 'window.DDN_HOME_LIVE_FILE='.length).replace(/;\s*$/, ''));
+    const payload = JSON.parse(js.slice(js.indexOf('window.SBN_HOME_LIVE_FILE=') + 'window.SBN_HOME_LIVE_FILE='.length).replace(/;\s*$/, ''));
     assert.equal(payload.text, readFileSync(join(site, payload.entry), 'utf8'));
     assert.equal(payload.view, 'board');
     for (const name of ['home-live.js', 'home-live-edit.js', 'home-live-file.js']) assert.ok(existsSync(join(site, 'assets', name)), name);
@@ -32,8 +32,8 @@ test('the lazy payload is the whole real file and the page script files exist', 
     assert.doesNotMatch(home, /home-live-edit|home-live-file/);
 });
 
-test('the view tabs are exactly the views of views.ddn, grouped by perspective, each with the build\'s own picture of that view', () => {
-    const source = readFileSync(join(site, 'examples/projections/views.ddn'), 'utf8').split('\n');
+test('the view tabs are exactly the views of views.sbnd, grouped by perspective, each with the build\'s own picture of that view', () => {
+    const source = readFileSync(join(site, 'examples/projections/views.sbnd'), 'utf8').split('\n');
     const views = [];
     for (const line of source) {
         const declared = /^view "([^"]+)" as "([^"]+)"$/.exec(line);
@@ -45,7 +45,7 @@ test('the view tabs are exactly the views of views.ddn, grouped by perspective, 
     assert.equal(tabs.length, views.length, 'one tab for every view of the file');
     // The tabs are grouped in six perspectives, so their order is the groups' order, not the file's: every view of the file is there exactly once.
     assert.deepEqual(tabs.map(tab => tab.get('data-view')).sort(), views.map(view => view.id).sort(), 'every view of the file, once');
-    const groups = [...home.matchAll(/<div class="view-group"[^>]*><span class="view-group-name"[^>]*data-ddn-i18n="web\.home\.views\.group\.([a-z]+)"[^>]*>[^<]*<\/span>((?:<button[^>]*role="tab"[^>]*>[^<]*<\/button>)+)/g)];
+    const groups = [...home.matchAll(/<div class="view-group"[^>]*><span class="view-group-name"[^>]*data-sbn-i18n="web\.home\.views\.group\.([a-z]+)"[^>]*>[^<]*<\/span>((?:<button[^>]*role="tab"[^>]*>[^<]*<\/button>)+)/g)];
     assert.deepEqual(groups.map(group => group[1]), ['process', 'responsibility', 'data', 'architecture', 'analytics', 'planning'], 'the six groups, in order');
     assert.equal(groups.reduce((sum, group) => sum + (group[2].match(/role="tab"/g) ?? []).length, 0), views.length, 'every tab is inside a group');
     tabs.forEach(tab => {
@@ -56,25 +56,25 @@ test('the view tabs are exactly the views of views.ddn, grouped by perspective, 
         // The page script works out the line shown under the picture and the picture's path from these attributes; the browser test checks the result.
         assert.equal(`view "${tab.get('data-view')}" as "${tab.get('data-profile')}"`, view.line, 'the line shown under the picture is the real line of the file');
         const svgPath = home.match(/data-picture="([^"]+)"/)[1].replace('{id}', tab.get('data-view'));
-        assert.equal(svgPath, `gallery/views/examples-projections-views.ddn--${view.id}.svg`);
+        assert.equal(svgPath, `gallery/views/examples-projections-views.sbn--${view.id}.svg`);
         const svg = readFileSync(join(site, svgPath), 'utf8');
         // The drawing marks the view it shows with its own occurrence group and title: the view's id, title and profile, so it is the picture of this view.
         const escaped = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&/g, '&amp;');
-        assert.match(svg, new RegExp('data-occurrence="view:\\[&quot;examples/projections/views\\.ddn&quot;,&quot;' + view.id + '&quot;\\]"><title>' + escaped(view.title + ', ' + view.profile) + '</title>'), svgPath);
+        assert.match(svg, new RegExp('data-occurrence="view:\\[&quot;examples/projections/views\\.sbnd&quot;,&quot;' + view.id + '&quot;\\]"><title>' + escaped(view.title + ', ' + view.profile) + '</title>'), svgPath);
         assert.ok(tab.label.trim().length > 0, 'a label');
     });
     // The number 27 on the page is the file's count, not typed.
     assert.match(home, new RegExp('data-count="' + views.length + '"'));
-    assert.match(home, new RegExp('data-ddn-params="\\{&quot;count&quot;: ' + views.length + '\\}"', 'g'));
+    assert.match(home, new RegExp('data-sbn-params="\\{&quot;count&quot;: ' + views.length + '\\}"', 'g'));
     // Exactly one tab starts selected, and the three still pictures stay in the page for visitors without script.
     assert.equal((home.match(/aria-selected="true"/g) ?? []).length, 1);
     assert.equal((home.match(/<figure class="gallery-card"/g) ?? []).length >= 3, true);
 });
 
 test('every string the live parts use is in the English source and in all 16 other languages', () => {
-    const languages = join(root, 'project/ddn/assets/languages'), english = JSON.parse(readFileSync(join(languages, 'en/website.json'), 'utf8'));
+    const languages = join(root, 'project/sbn/assets/languages'), english = JSON.parse(readFileSync(join(languages, 'en/website.json'), 'utf8'));
     const used = new Set([...home.matchAll(/data-home-say="([^"]+)"/g)].map(match => match[1]));
-    for (const attribute of ['data-ddn-i18n', 'data-ddn-i18n-aria-label']) for (const match of home.matchAll(new RegExp(attribute + '="(web\\.home\\.(?:live|views)[^"]*)"', 'g'))) used.add(match[1]);
+    for (const attribute of ['data-sbn-i18n', 'data-sbn-i18n-aria-label']) for (const match of home.matchAll(new RegExp(attribute + '="(web\\.home\\.(?:live|views)[^"]*)"', 'g'))) used.add(match[1]);
     for (const script of ['home-live.js', 'home-live-edit.js']) for (const match of readFileSync(join(site, 'assets', script), 'utf8').matchAll(/say\('([^']+)'/g)) used.add(match[1]);
     assert.ok(used.size >= 20 + 27, 'the page and its scripts use the new strings');
     const locales = readdirSync(languages).filter(name => name !== 'en' && existsSync(join(languages, name, 'website.json')));

@@ -1,4 +1,4 @@
-import type { Bounds } from '@ddn/types';
+import type { Bounds } from '@sbn/types';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { array, object, str, type DataRecord } from './model.js';
 import { metadata } from './graph-glyphs.js';

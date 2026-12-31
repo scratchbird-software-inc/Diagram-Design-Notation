@@ -1,8 +1,8 @@
-DDN RECIPE emissions.inventory@1: Emissions inventory
+SBN RECIPE emissions.inventory@1: Emissions inventory
 USE FOR: Documenting the arithmetic of an emissions inventory: activities, the factors they use with sources, and totals per scope.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Inventory as emissions.inventory@1
     with
@@ -38,4 +38,4 @@ NOTES:
 - Limits: amount 12 digits and 3 decimals, factor value 6 and 6, 40 activities, 20 factors, scope 1, 2 or 3.
 - No factors are supplied and nothing is reported or certified. A missing value is a warning while drafting and an error in review; a wrong value is an error.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

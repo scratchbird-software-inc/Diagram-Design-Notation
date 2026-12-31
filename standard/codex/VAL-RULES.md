@@ -1,10 +1,10 @@
 # Validation planning (`val.plan@1`)
 
-Catalogue entry C098, "Validation planning". `val.plan@1` draws **one validation plan record**: what a thing is **intended to be used for**, who the **stakeholders** are, the **scenarios** chosen to test whether it fits that use, the **acceptance criteria** of each scenario, what was **observed** and the **result the author records**. It records **what the author wrote**. A result is **only the author's recorded word**: nothing in DDN decides that a scenario passed, nothing certifies fitness for use, and nothing judges how well the scenarios cover the intended use.
+Catalogue entry C098, "Validation planning". `val.plan@1` draws **one validation plan record**: what a thing is **intended to be used for**, who the **stakeholders** are, the **scenarios** chosen to test whether it fits that use, the **acceptance criteria** of each scenario, what was **observed** and the **result the author records**. It records **what the author wrote**. A result is **only the author's recorded word**: nothing in SBN decides that a scenario passed, nothing certifies fitness for use, and nothing judges how well the scenarios cover the intended use.
 
 ## What this version covers, and what it does not
 
-The catalogue entry includes "Validation plans linking intended use, stakeholders, scenarios, criteria and observed outcomes" and excludes "Automatic fitness-for-use certification". DDN is a notation, so **this profile writes a plan down; it runs and certifies nothing**. All names, texts and words are **text the author writes, drawn as written**.
+The catalogue entry includes "Validation plans linking intended use, stakeholders, scenarios, criteria and observed outcomes" and excludes "Automatic fitness-for-use certification". SBN is a notation, so **this profile writes a plan down; it runs and certifies nothing**. All names, texts and words are **text the author writes, drawn as written**.
 
 **Not in version 1:** certification or sign-off, test automation or execution, traceability matrices to requirements (other profiles cover requirements), sampling or statistics, and schedules. There is no percentage, no pass rate, no coverage figure and no overall verdict.
 
@@ -48,16 +48,16 @@ The **row numbers**, the **tally** of each scenario, the matched stakeholder tit
 
 | Code | When |
 |---|---|
-| `DDN-VAL-PLAN` | No `val_plan`, or no `val_use`: a warning while drafting, an error in a review |
-| `DDN-VAL-KIND` | A kind that is not `stakeholder` or `scenario`: an error. A missing kind: a warning while drafting, an error in a review |
-| `DDN-VAL-RESULT` | A result that is not one of the four words: an error |
-| `DDN-VAL-STAKEHOLDER` | A scenario that names a stakeholder that no element has: an error. A scenario with no stakeholders: a warning |
-| `DDN-VAL-MET` | A `met` item that matches no `criteria` item: a warning |
-| `DDN-VAL-PASSED` | Result `passed` with a criterion not recorded as met ("passed with criteria outstanding"), or with no `observed`: a warning |
-| `DDN-VAL-CRITERIA` | A scenario with no criteria: a warning |
-| `DDN-VAL-UNUSED` | A stakeholder named by no scenario: a warning |
-| `DDN-VAL-DUPLICATE` | Two scenarios with the same `id` text, or two stakeholders with the same title (ignoring capital letters and spaces at both ends): a warning |
-| `DDN-VAL-EMPTY` | No scenario: a warning |
+| `SBN-VAL-PLAN` | No `val_plan`, or no `val_use`: a warning while drafting, an error in a review |
+| `SBN-VAL-KIND` | A kind that is not `stakeholder` or `scenario`: an error. A missing kind: a warning while drafting, an error in a review |
+| `SBN-VAL-RESULT` | A result that is not one of the four words: an error |
+| `SBN-VAL-STAKEHOLDER` | A scenario that names a stakeholder that no element has: an error. A scenario with no stakeholders: a warning |
+| `SBN-VAL-MET` | A `met` item that matches no `criteria` item: a warning |
+| `SBN-VAL-PASSED` | Result `passed` with a criterion not recorded as met ("passed with criteria outstanding"), or with no `observed`: a warning |
+| `SBN-VAL-CRITERIA` | A scenario with no criteria: a warning |
+| `SBN-VAL-UNUSED` | A stakeholder named by no scenario: a warning |
+| `SBN-VAL-DUPLICATE` | Two scenarios with the same `id` text, or two stakeholders with the same title (ignoring capital letters and spaces at both ends): a warning |
+| `SBN-VAL-EMPTY` | No scenario: a warning |
 
 There is deliberately **no diagnostic about how many scenarios there are or about how well they cover the intended use**.
 

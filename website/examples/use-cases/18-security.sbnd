@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,37 +26,37 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.security::model.source.customer_id" as "field"
+element "sbn.usecases.security::model.source.customer_id" as "field"
     with
-        id "ddn.usecases.security::model.source.customer_id"
+        id "sbn.usecases.security::model.source.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.usecases.security::model.source"
+                id "sbn.usecases.security::model.source"
             ordinal 0
 
 
-element "ddn.usecases.security::model.source.email" as "field"
+element "sbn.usecases.security::model.source.email" as "field"
     with
-        id "ddn.usecases.security::model.source.email"
+        id "sbn.usecases.security::model.source.email"
         title "email"
         content
             parent
-                id "ddn.usecases.security::model.source"
+                id "sbn.usecases.security::model.source"
             ordinal 1
 
 
-element "ddn.usecases.security::model.source" as "dataset"
+element "sbn.usecases.security::model.source" as "dataset"
     with
-        id "ddn.usecases.security::model.source"
+        id "sbn.usecases.security::model.source"
         title "Contact records"
         properties
             level "instance"
         members
             item
-                id "ddn.usecases.security::model.source.customer_id"
+                id "sbn.usecases.security::model.source.customer_id"
             item
-                id "ddn.usecases.security::model.source.email"
+                id "sbn.usecases.security::model.source.email"
         data
             columns
                 item
@@ -94,43 +94,43 @@ element "ddn.usecases.security::model.source" as "dataset"
                     item null
 
 
-element "ddn.usecases.security::model.mask" as "activity"
+element "sbn.usecases.security::model.mask" as "activity"
     with
-        id "ddn.usecases.security::model.mask"
+        id "sbn.usecases.security::model.mask"
         title "Aggregate + remove IDs"
 
 
-element "ddn.usecases.security::model.export.cohort_id" as "field"
+element "sbn.usecases.security::model.export.cohort_id" as "field"
     with
-        id "ddn.usecases.security::model.export.cohort_id"
+        id "sbn.usecases.security::model.export.cohort_id"
         title "cohort_id"
         content
             parent
-                id "ddn.usecases.security::model.export"
+                id "sbn.usecases.security::model.export"
             ordinal 0
 
 
-element "ddn.usecases.security::model.export.count" as "field"
+element "sbn.usecases.security::model.export.count" as "field"
     with
-        id "ddn.usecases.security::model.export.count"
+        id "sbn.usecases.security::model.export.count"
         title "count"
         content
             parent
-                id "ddn.usecases.security::model.export"
+                id "sbn.usecases.security::model.export"
             ordinal 1
 
 
-element "ddn.usecases.security::model.export" as "dataset"
+element "sbn.usecases.security::model.export" as "dataset"
     with
-        id "ddn.usecases.security::model.export"
+        id "sbn.usecases.security::model.export"
         title "Proposed cohort export"
         properties
             level "instance"
         members
             item
-                id "ddn.usecases.security::model.export.cohort_id"
+                id "sbn.usecases.security::model.export.cohort_id"
             item
-                id "ddn.usecases.security::model.export.count"
+                id "sbn.usecases.security::model.export.count"
         data
             columns
                 item
@@ -168,60 +168,60 @@ element "ddn.usecases.security::model.export" as "dataset"
                     item null
 
 
-element "ddn.usecases.security::model.restricted" as "security_zone"
+element "sbn.usecases.security::model.restricted" as "security_zone"
     with
-        id "ddn.usecases.security::model.restricted"
+        id "sbn.usecases.security::model.restricted"
         title "Restricted processing"
 
 
-element "ddn.usecases.security::model.egress" as "security_zone"
+element "sbn.usecases.security::model.egress" as "security_zone"
     with
-        id "ddn.usecases.security::model.egress"
+        id "sbn.usecases.security::model.egress"
         title "Review before release"
 
 
-relation "ddn.usecases.security::model.r_input" as "read"
+relation "sbn.usecases.security::model.r_input" as "read"
     with
-        id "ddn.usecases.security::model.r_input"
+        id "sbn.usecases.security::model.r_input"
         title "read produces input for"
         endpoints
             item
                 definition
-                    id "ddn.usecases.security::model.source"
+                    id "sbn.usecases.security::model.source"
             item
                 definition
-                    id "ddn.usecases.security::model.mask"
+                    id "sbn.usecases.security::model.mask"
 
 
-relation "ddn.usecases.security::model.r_output" as "write"
+relation "sbn.usecases.security::model.r_output" as "write"
     with
-        id "ddn.usecases.security::model.r_output"
+        id "sbn.usecases.security::model.r_output"
         title "writes output to"
         endpoints
             item
                 definition
-                    id "ddn.usecases.security::model.mask"
+                    id "sbn.usecases.security::model.mask"
             item
                 definition
-                    id "ddn.usecases.security::model.export"
+                    id "sbn.usecases.security::model.export"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "18 / Data handling boundaries"
         selection
             include
                 item
-                    id "ddn.usecases.security::model.source"
+                    id "sbn.usecases.security::model.source"
                 item
-                    id "ddn.usecases.security::model.mask"
+                    id "sbn.usecases.security::model.mask"
                 item
-                    id "ddn.usecases.security::model.export"
+                    id "sbn.usecases.security::model.export"
                 item
-                    id "ddn.usecases.security::model.r_input"
+                    id "sbn.usecases.security::model.r_input"
                 item
-                    id "ddn.usecases.security::model.r_output"
+                    id "sbn.usecases.security::model.r_output"
         layout
             algorithm "grid"
             gap 120
@@ -235,27 +235,27 @@ view "diagram" as "ddn@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.usecases.views.security::diagram.restricted"
+                id "sbn.usecases.views.security::diagram.restricted"
                 name "RESTRICTED / view scope"
                 scope
-                    id "ddn.usecases.security::model.restricted"
+                    id "sbn.usecases.security::model.restricted"
                 members
                     item
-                        id "ddn.usecases.security::model.source"
+                        id "sbn.usecases.security::model.source"
             item
-                id "ddn.usecases.views.security::diagram.review"
+                id "sbn.usecases.views.security::diagram.review"
                 name "REVIEW BEFORE RELEASE / view scope"
                 scope
-                    id "ddn.usecases.security::model.egress"
+                    id "sbn.usecases.security::model.egress"
                 members
                     item
-                        id "ddn.usecases.security::model.export"
+                        id "sbn.usecases.security::model.export"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.security::model.source" named "appearance:diagram:ddn.usecases.security::model.source"
+    use "sbn.usecases.security::model.source" named "appearance:diagram:sbn.usecases.security::model.source"
         with
-            id "appearance:diagram:ddn.usecases.security::model.source"
+            id "appearance:diagram:sbn.usecases.security::model.source"
             body "columns"
             column_visibility
                 field "shown"
@@ -267,13 +267,13 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.security::model.mask" named "appearance:diagram:ddn.usecases.security::model.mask"
+    use "sbn.usecases.security::model.mask" named "appearance:diagram:sbn.usecases.security::model.mask"
         with
-            id "appearance:diagram:ddn.usecases.security::model.mask"
+            id "appearance:diagram:sbn.usecases.security::model.mask"
 
-    use "ddn.usecases.security::model.export" named "appearance:diagram:ddn.usecases.security::model.export"
+    use "sbn.usecases.security::model.export" named "appearance:diagram:sbn.usecases.security::model.export"
         with
-            id "appearance:diagram:ddn.usecases.security::model.export"
+            id "appearance:diagram:sbn.usecases.security::model.export"
             body "columns"
             column_visibility
                 field "shown"
@@ -285,10 +285,10 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.security::model.r_input" named "appearance:diagram:ddn.usecases.security::model.r_input"
+    use "sbn.usecases.security::model.r_input" named "appearance:diagram:sbn.usecases.security::model.r_input"
         with
-            id "appearance:diagram:ddn.usecases.security::model.r_input"
+            id "appearance:diagram:sbn.usecases.security::model.r_input"
 
-    use "ddn.usecases.security::model.r_output" named "appearance:diagram:ddn.usecases.security::model.r_output"
+    use "sbn.usecases.security::model.r_output" named "appearance:diagram:sbn.usecases.security::model.r_output"
         with
-            id "appearance:diagram:ddn.usecases.security::model.r_output"
+            id "appearance:diagram:sbn.usecases.security::model.r_output"

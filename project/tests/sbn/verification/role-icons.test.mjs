@@ -5,8 +5,8 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const load = async name => import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src', name)));
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const load = async name => import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src', name)));
 const numbers = d => (d.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g) ?? []).map(Number);
 
 test('every element role has an icon, and every icon has artwork', async () => {

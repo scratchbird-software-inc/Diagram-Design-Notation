@@ -1,6 +1,6 @@
 /** Compile-time capability boundaries only; this file is never executed. */
-import type { Runtime, RuntimeOptions, AuthorityProvider, CommandService } from '@ddn/types/core';
-import type { Viewer, Designer, ViewerOptions, DesignerOptions, CaptureRequest } from '@ddn/types/browser';
+import type { Runtime, RuntimeOptions, AuthorityProvider, CommandService } from '@sbn/types/core';
+import type { Viewer, Designer, ViewerOptions, DesignerOptions, CaptureRequest } from '@sbn/types/browser';
 
 declare const runtime: Runtime;
 declare const runtimeOptions: RuntimeOptions;

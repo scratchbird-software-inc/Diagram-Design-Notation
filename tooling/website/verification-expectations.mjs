@@ -6,7 +6,7 @@ export function matchesGalleryVerification(entry, report) {
     if(!expected.length)return report?.outcome==='valid';
     if(report?.outcome!=='invalid')return false;
     const errors=report.diagnostics.filter(d=>d.severity==='error');
-    if(errors.some(d=>d.target?.file!==entry||d.rule!=='ddn.profile.bpmn.process@1'))return false;
+    if(errors.some(d=>d.target?.file!==entry||d.rule!=='sbn.profile.bpmn.process@1'))return false;
     const signature=value=>JSON.stringify(value.map(d=>[d.code,typeof d.target==='string'?d.target:d.target?.id]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
     return signature(errors)===signature(expected);
 }

@@ -1,5 +1,5 @@
-// Mermaid gantt → DDN timeline (timeline.basic@1). The profile's family is "Gantt supplied dates": every task is a record with a start and
-// an end date, and "after" links become analysis.precedes dependencies. DDN does no scheduling, so the converter works out the dates
+// Mermaid gantt → SBN timeline (timeline.basic@1). The profile's family is "Gantt supplied dates": every task is a record with a start and
+// an end date, and "after" links become analysis.precedes dependencies. SBN does no scheduling, so the converter works out the dates
 // (from durations, "after" and "until") the way Mermaid does, and writes the results.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
@@ -74,7 +74,7 @@ export function gantt(lines: Line[], title: string | undefined, notes: Notes): C
         }
         if ((m = /^weekend\s+(friday|saturday)$/i.exec(t))) { weekend = m[1]!.toLowerCase() === 'friday' ? [5, 6] : [6, 0]; continue; }
         if (/^inclusiveEndDates$/i.test(t)) { inclusive = true; continue; }
-        if (/^(axisFormat|tickInterval|todayMarker|topAxis|weekday|displayMode|click|accTitle|accDescr|accessibility)\b/i.test(t)) { notes.dropped(n, `"${t.split(/\s/)[0]}" not carried (DDN draws its own time axis)`); continue; }
+        if (/^(axisFormat|tickInterval|todayMarker|topAxis|weekday|displayMode|click|accTitle|accDescr|accessibility)\b/i.test(t)) { notes.dropped(n, `"${t.split(/\s/)[0]}" not carried (SBN draws its own time axis)`); continue; }
         const colon = t.indexOf(':');
         if (colon < 1) { notes.unsupported(n, 'Statement not understood: ' + t); continue; }
         const tokens = t.slice(colon + 1).split(',').map(s => s.trim()).filter(s => s !== '');
@@ -86,7 +86,7 @@ export function gantt(lines: Line[], title: string | undefined, notes: Notes): C
         tasks.push({ text: label(t.slice(0, colon)), ...(id ? { id } : {}), ...(section ? { section } : {}), flags, tokens, line: n, state: 0, deps: [] });
     }
     const read = dateReader(format);
-    if (!read) return { ddn: '', diagram: 'gantt', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: `dateFormat "${format}" uses tokens this converter does not read, so no dates could be worked out` }] };
+    if (!read) return { sbn: '', diagram: 'gantt', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: `dateFormat "${format}" uses tokens this converter does not read, so no dates could be worked out` }] };
     const known = new Map<string, Task>(tasks.filter(t => t.id).map(t => [t.id!, t]));
     const excluded = (day: number): boolean => { const key = iso(day, false); return includedDates.has(key) ? false : excludedDates.has(key) ? true : excludedDays.has(new Date(day).getUTCDay()); };
     const fail = (task: Task, message: string): false => { task.failed = true; notes.unsupported(task.line, `${task.text}: ${message}; the task was left out`); return false; };
@@ -144,27 +144,27 @@ export function gantt(lines: Line[], title: string | undefined, notes: Notes): C
     };
     for (const task of tasks) resolve(task);
     const done = tasks.filter(t => t.state === 2);
-    if (!done.length) return { ddn: '', diagram: 'gantt', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The gantt chart has no tasks with dates, so there is nothing to draw' }] };
-    // Excluded days: DDN's timeline has a business calendar (working ISO weekdays and holidays) that the axis skips, which is the real equivalent.
+    if (!done.length) return { sbn: '', diagram: 'gantt', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The gantt chart has no tasks with dates, so there is nothing to draw' }] };
+    // Excluded days: SBN's timeline has a business calendar (working ISO weekdays and holidays) that the axis skips, which is the real equivalent.
     const working = [1, 2, 3, 4, 5, 6, 7].filter(iso7 => !excludedDays.has(iso7 % 7));
     const holidays = [...excludedDates].filter(d => !includedDates.has(d)).sort();
     const calendar = (excludedDays.size || excludedDates.size) && working.length > 0;
     if (excludedDays.size || excludedDates.size) {
-        if (calendar) notes.approximated(excludeLine, `Excluded days are declared as a DDN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; holidays ' + holidays.join(', ') : ''}) and the axis skips them; end dates worked out from durations skip them as Mermaid does`);
+        if (calendar) notes.approximated(excludeLine, `Excluded days are declared as a SBN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; holidays ' + holidays.join(', ') : ''}) and the axis skips them; end dates worked out from durations skip them as Mermaid does`);
         else notes.unsupported(excludeLine, 'Every weekday is excluded, so no business calendar was declared; end dates still skip the excluded days');
     }
-    if (includedDates.size) notes.dropped(includeLine, `"includes" dates (${[...includedDates].sort().join(', ')}) only change the end dates; they are not part of the DDN calendar`);
-    if (!/YY/.test(format) && !/[Xx]/.test(format)) notes.approximated(done[0]!.line, `dateFormat "${format}" has no year; Mermaid would use today's date, so DDN dates are placed on 1970-01-01 (a date is required)`);
-    if (done.some(t => t.duration || t.until || t.deps.length || t.tokens.length < 2)) notes.approximated(done[0]!.line, 'DDN does no scheduling, so end dates (and starts given by "after" or implied) were worked out from durations, "after" and "until" and written as dates; the source duration is kept as a "duration" field');
+    if (includedDates.size) notes.dropped(includeLine, `"includes" dates (${[...includedDates].sort().join(', ')}) only change the end dates; they are not part of the SBN calendar`);
+    if (!/YY/.test(format) && !/[Xx]/.test(format)) notes.approximated(done[0]!.line, `dateFormat "${format}" has no year; Mermaid would use today's date, so SBN dates are placed on 1970-01-01 (a date is required)`);
+    if (done.some(t => t.duration || t.until || t.deps.length || t.tokens.length < 2)) notes.approximated(done[0]!.line, 'SBN does no scheduling, so end dates (and starts given by "after" or implied) were worked out from durations, "after" and "until" and written as dates; the source duration is kept as a "duration" field');
     if (tasks.some(t => t.section)) notes.approximated(done[0]!.line, 'Sections are kept as a "section" field on each task, not drawn as bands');
-    if (done.some(t => ['done', 'active', 'crit', 'milestone'].some(f => t.flags.has(f)))) notes.approximated(done.find(t => t.flags.size)!.line, 'Status flags (done, active, crit, milestone) are kept as fields on the task record; DDN does not colour or shape the bars by them');
+    if (done.some(t => ['done', 'active', 'crit', 'milestone'].some(f => t.flags.has(f)))) notes.approximated(done.find(t => t.flags.size)!.line, 'Status flags (done, active, crit, milestone) are kept as fields on the task record; SBN does not colour or shape the bars by them');
     for (const t of done) if (t.flags.has('vert')) notes.dropped(t.line, `${t.text}: the vertical-marker flag (vert) is not carried`);
     const withTime = done.some(t => t.start! % DAY !== 0 || t.end! % DAY !== 0);
-    if (withTime) notes.approximated(done[0]!.line, 'Times of day are written as UTC timestamps (DDN does not accept times without a zone)');
-    return { ddn: writeSchedule(heading, done as unknown as ScheduledTask[], known as unknown as Map<string, ScheduledTask>, calendar ? { working, holidays } : undefined, withTime), diagram: 'gantt', profile: PROFILE, report: notes.list };
+    if (withTime) notes.approximated(done[0]!.line, 'Times of day are written as UTC timestamps (SBN does not accept times without a zone)');
+    return { sbn: writeSchedule(heading, done as unknown as ScheduledTask[], known as unknown as Map<string, ScheduledTask>, calendar ? { working, holidays } : undefined, withTime), diagram: 'gantt', profile: PROFILE, report: notes.list };
 }
 
-/** One task with its dates worked out, ready to be written as a DDN timeline record. */
+/** One task with its dates worked out, ready to be written as a SBN timeline record. */
 export interface ScheduledTask {
     text: string; id?: string; section?: string; flags: Set<string>; start: number; end: number; duration?: string; until?: string;
     /** ids (keys of `known`) of the tasks this one starts after: written as analysis.precedes relations. */
@@ -174,7 +174,7 @@ export interface ScheduledTask {
 }
 
 /**
- * Write scheduled tasks as DDN text (timeline.basic@1). Shared with the PlantUML gantt converter. `calendar` is the business
+ * Write scheduled tasks as SBN text (timeline.basic@1). Shared with the PlantUML gantt converter. `calendar` is the business
  * calendar the axis skips (ISO weekdays that work, and holiday dates); `withTime` writes UTC timestamps instead of dates.
  */
 export function writeSchedule(heading: string | undefined, done: ScheduledTask[], known: Map<string, ScheduledTask>, calendar: { working: number[]; holidays: string[] } | undefined, withTime: boolean): string {

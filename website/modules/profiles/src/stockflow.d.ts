@@ -35,7 +35,7 @@ export interface StockFlowOptions {
     readonly horizon?: unknown;
     readonly reportEvery?: unknown;
 }
-export type StockFlowCode = 'DDN-STOCKFLOW-KIND' | 'DDN-STOCKFLOW-SYMBOL' | 'DDN-STOCKFLOW-VALUE' | 'DDN-STOCKFLOW-EXPRESSION' | 'DDN-STOCKFLOW-CYCLE' | 'DDN-STOCKFLOW-FLOW' | 'DDN-STOCKFLOW-UNIT' | 'DDN-STOCKFLOW-OPTION' | 'DDN-STOCKFLOW-SIMULATION' | 'DDN-STOCKFLOW-OUTSIDE' | 'DDN-STOCKFLOW-EMPTY';
+export type StockFlowCode = 'SBN-STOCKFLOW-KIND' | 'SBN-STOCKFLOW-SYMBOL' | 'SBN-STOCKFLOW-VALUE' | 'SBN-STOCKFLOW-EXPRESSION' | 'SBN-STOCKFLOW-CYCLE' | 'SBN-STOCKFLOW-FLOW' | 'SBN-STOCKFLOW-UNIT' | 'SBN-STOCKFLOW-OPTION' | 'SBN-STOCKFLOW-SIMULATION' | 'SBN-STOCKFLOW-OUTSIDE' | 'SBN-STOCKFLOW-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface StockFlowIssue {
     readonly code: StockFlowCode;

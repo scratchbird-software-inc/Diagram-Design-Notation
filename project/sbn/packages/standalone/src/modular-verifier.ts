@@ -50,7 +50,7 @@ export function createModularVerifier(options: RuntimeOptions = createModularRun
         async checkTransition(input, transition, task) {
             const started = Date.now(), budget = effective(task);
             try { if (destroyed) throw new HostStopped('disposed', 'Verifier is disposed.'); await ensureProfileInput(input, false, budget); return current().checkTransition(input, transition, remainingTask(budget, started, scanUnits(input))); }
-            catch (error) { return { allowed: false, diagnostics: [loadingDiagnostic(error, 'DDN-PROFILE-LOAD')] }; }
+            catch (error) { return { allowed: false, diagnostics: [loadingDiagnostic(error, 'SBN-PROFILE-LOAD')] }; }
         },
         destroy() { if (destroyed) return; destroyed = true; for (const verifier of verifiers.values()) verifier.destroy(); verifiers.clear(); if (!providedUsed) options.executor?.destroy(); },
     };

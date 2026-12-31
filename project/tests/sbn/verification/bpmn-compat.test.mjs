@@ -5,9 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const {verifyText} = await import(pathToFileURL(path.join(build, 'ddn/packages/runtime/src/index.js')));
-const errors = async (ddn, level = 'review') => (await verifyText(ddn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const {verifyText} = await import(pathToFileURL(path.join(build, 'sbn/packages/runtime/src/index.js')));
+const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const POOLS = `    with
         regions
             item
@@ -30,7 +30,7 @@ const POOLS = `    with
 
 for (const profile of ['bpmn.process@1', 'bpmn.choreography@1']) {
     test(`${profile}: a message flow may end at an intermediate catch event and start at an intermediate throw event`, async () => {
-        const ddn = `version ddn-next-1
+        const sbn = `version sbnd_v1.00
 
 view "Collaboration" as ${profile}
 ${POOLS}    element "task" as flow.process
@@ -55,17 +55,17 @@ ${POOLS}    element "task" as flow.process
     connect "other" to "wait" as bpmn.messageflow
     connect "catch" to "wait" as bpmn.messageflow
 `;
-        assert.deepEqual((await errors(ddn)).filter(e => /ENDPOINT/.test(e)), []);
+        assert.deepEqual((await errors(sbn)).filter(e => /ENDPOINT/.test(e)), []);
     });
 
     test(`${profile}: an association may reach a text annotation, and a group still cannot be associated`, async () => {
-        const base = role => `version ddn-next-1\n\nview "V" as ${profile}\n    element "t" as flow.process\n    element "n" as ${role}\n    connect "t" to "n" as bpmn.association\n`;
+        const base = role => `version sbnd_v1.00\n\nview "V" as ${profile}\n    element "t" as flow.process\n    element "n" as ${role}\n    connect "t" to "n" as bpmn.association\n`;
         assert.deepEqual((await errors(base('flow.annotation'))).filter(e => /ENDPOINT/.test(e)), []);
         assert.ok((await errors(base('flow.group'))).some(e => /ENDPOINT/.test(e)));
     });
 }
 
-const SUBPROCESS = (scoped, trigger) => `version ddn-next-1
+const SUBPROCESS = (scoped, trigger) => `version sbnd_v1.00
 
 view "V" as bpmn.process@1
     with
@@ -105,13 +105,13 @@ test('an error or compensation start event is legal inside an event subprocess (
     for (const trigger of ['error', 'compensation']) assert.deepEqual((await errors(SUBPROCESS(true, trigger))).filter(e => /TRIGGER/.test(e)), [], trigger);
 });
 test('the same start events stay illegal outside an event subprocess, and terminate and cancel starts stay illegal everywhere', async () => {
-    for (const trigger of ['error', 'compensation']) assert.ok((await errors(SUBPROCESS(false, trigger))).some(e => /DDN-BPMN-TRIGGER/.test(e)), trigger);
-    for (const trigger of ['terminate', 'cancel']) assert.ok((await errors(SUBPROCESS(true, trigger))).some(e => /DDN-BPMN-TRIGGER/.test(e)), trigger);
+    for (const trigger of ['error', 'compensation']) assert.ok((await errors(SUBPROCESS(false, trigger))).some(e => /SBN-BPMN-TRIGGER/.test(e)), trigger);
+    for (const trigger of ['terminate', 'cancel']) assert.ok((await errors(SUBPROCESS(true, trigger))).some(e => /SBN-BPMN-TRIGGER/.test(e)), trigger);
     for (const trigger of ['message', 'timer', 'escalation', 'signal']) assert.deepEqual((await errors(SUBPROCESS(false, trigger))).filter(e => /TRIGGER/.test(e)), [], trigger);
 });
 
 test('the rules that stay: a message flow must cross pools, a sequence flow must not', async () => {
-    const one = `version ddn-next-1
+    const one = `version sbnd_v1.00
 
 view "V" as bpmn.process@1
     with
@@ -132,5 +132,5 @@ view "V" as bpmn.process@1
             id "b"
     connect "a" to "b" as bpmn.messageflow
 `;
-    assert.ok((await errors(one)).some(e => /DDN-BPMN-MESSAGE-POOL/.test(e)));
+    assert.ok((await errors(one)).some(e => /SBN-BPMN-MESSAGE-POOL/.test(e)));
 });

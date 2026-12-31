@@ -16,7 +16,7 @@ export const A3_KINDS: readonly A3Kind[] = ['fact', 'measure', 'action', 'eviden
 export interface A3ContainerInput { readonly key: string; readonly title: string; readonly section?: unknown; readonly members: readonly string[] }
 export interface A3EntryInput { readonly key: string; readonly title: string; readonly note?: unknown; readonly kind?: unknown; readonly owner?: unknown; readonly due?: unknown; readonly baseline?: unknown; readonly target?: unknown; readonly unit?: unknown }
 /** `incomplete` marks something that is only missing (a section name or a placing): a warning while the file is a draft, an error in a review. */
-export interface A3Issue { readonly code: 'DDN-A3-SECTION' | 'DDN-A3-EMPTY' | 'DDN-A3-TARGET' | 'DDN-A3-ANALYSIS' | 'DDN-A3-OWNER' | 'DDN-A3-DATE' | 'DDN-A3-NUMBER'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
+export interface A3Issue { readonly code: 'SBN-A3-SECTION' | 'SBN-A3-EMPTY' | 'SBN-A3-TARGET' | 'SBN-A3-ANALYSIS' | 'SBN-A3-OWNER' | 'SBN-A3-DATE' | 'SBN-A3-NUMBER'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
 export interface A3Entry {
     readonly key: string; readonly title: string;
     /** The note as written (trimmed), or '' when none. */
@@ -79,14 +79,14 @@ export function computeA3(containers: readonly A3ContainerInput[], entries: read
     for (const container of containers) {
         const written = clean(container.section);
         let section: A3Section | undefined;
-        if (!written) issues.push({ code: 'DDN-A3-SECTION', message: 'A section needs x_a3.section: background, current, target, analysis, countermeasures, plan or followup', key: container.key, incomplete: true });
-        else if (!known(written)) issues.push({ code: 'DDN-A3-SECTION', message: `"${written}" is not an A3 section: use background, current, target, analysis, countermeasures, plan or followup`, key: container.key });
-        else if (claimed.has(written)) { issues.push({ code: 'DDN-A3-SECTION', message: `Two containers are the ${written} section; their entries are drawn together in it`, key: container.key }); section = written; }
+        if (!written) issues.push({ code: 'SBN-A3-SECTION', message: 'A section needs x_a3.section: background, current, target, analysis, countermeasures, plan or followup', key: container.key, incomplete: true });
+        else if (!known(written)) issues.push({ code: 'SBN-A3-SECTION', message: `"${written}" is not an A3 section: use background, current, target, analysis, countermeasures, plan or followup`, key: container.key });
+        else if (claimed.has(written)) { issues.push({ code: 'SBN-A3-SECTION', message: `Two containers are the ${written} section; their entries are drawn together in it`, key: container.key }); section = written; }
         else { claimed.set(written, container); section = written; }
         for (const member of container.members) {
             const input = entries.find(e => e.key === member);
             if (!input) continue;
-            if (inContainer.has(member)) { issues.push({ code: 'DDN-A3-SECTION', message: 'An entry can be in only one section', key: container.key }); continue; }
+            if (inContainer.has(member)) { issues.push({ code: 'SBN-A3-SECTION', message: 'An entry can be in only one section', key: container.key }); continue; }
             inContainer.add(member);
             const entry = buildEntry(input, issues);
             built.set(member, entry);
@@ -99,18 +99,18 @@ export function computeA3(containers: readonly A3ContainerInput[], entries: read
         const entry = built.get(input.key) ?? buildEntry(input, issues);
         unplaced.push(entry);
         // An entry inside a container that could not be placed is already reported through that container.
-        if (!inContainer.has(input.key)) issues.push({ code: 'DDN-A3-SECTION', message: 'This entry is in no section; it is listed under the sheet', key: input.key, incomplete: true });
+        if (!inContainer.has(input.key)) issues.push({ code: 'SBN-A3-SECTION', message: 'This entry is in no section; it is listed under the sheet', key: input.key, incomplete: true });
     }
     const sections: A3SectionResult[] = A3_SECTIONS.map(section => {
         const list = held.get(section)!, actions = list.filter(e => e.kind === 'action');
         return { section, entries: list, claimed: claimed.has(section), actions: actions.length, owned: actions.filter(e => e.owner).length };
     });
     const at = (s: A3Section) => sections[A3_SECTIONS.indexOf(s)]!;
-    for (const { section, entries: list } of sections) if (!list.length) issues.push({ code: 'DDN-A3-EMPTY', message: `The ${a3Name(section)} section has no entries`, ...(claimed.has(section) ? { key: claimed.get(section)!.key } : {}) });
-    if (at('target').claimed && !at('target').entries.some(e => e.kind === 'measure' && e.target !== undefined)) issues.push({ code: 'DDN-A3-TARGET', message: 'The Target section has no measure entry with a numeric target', key: claimed.get('target')!.key });
-    if (at('countermeasures').entries.length && !at('analysis').entries.length) issues.push({ code: 'DDN-A3-ANALYSIS', message: 'Countermeasures are written but the Analysis section has no entries: countermeasures need some analysis behind them', key: claimed.get('countermeasures')!.key });
-    for (const { entries: list } of sections) for (const e of list) if (e.kind === 'action' && !e.owner) issues.push({ code: 'DDN-A3-OWNER', message: `The action "${e.title}" has no owner`, key: e.key });
-    for (const e of unplaced) if (e.kind === 'action' && !e.owner) issues.push({ code: 'DDN-A3-OWNER', message: `The action "${e.title}" has no owner`, key: e.key });
+    for (const { section, entries: list } of sections) if (!list.length) issues.push({ code: 'SBN-A3-EMPTY', message: `The ${a3Name(section)} section has no entries`, ...(claimed.has(section) ? { key: claimed.get(section)!.key } : {}) });
+    if (at('target').claimed && !at('target').entries.some(e => e.kind === 'measure' && e.target !== undefined)) issues.push({ code: 'SBN-A3-TARGET', message: 'The Target section has no measure entry with a numeric target', key: claimed.get('target')!.key });
+    if (at('countermeasures').entries.length && !at('analysis').entries.length) issues.push({ code: 'SBN-A3-ANALYSIS', message: 'Countermeasures are written but the Analysis section has no entries: countermeasures need some analysis behind them', key: claimed.get('countermeasures')!.key });
+    for (const { entries: list } of sections) for (const e of list) if (e.kind === 'action' && !e.owner) issues.push({ code: 'SBN-A3-OWNER', message: `The action "${e.title}" has no owner`, key: e.key });
+    for (const e of unplaced) if (e.kind === 'action' && !e.owner) issues.push({ code: 'SBN-A3-OWNER', message: `The action "${e.title}" has no owner`, key: e.key });
     return { sections, unplaced, issues };
 }
 
@@ -119,12 +119,12 @@ function buildEntry(input: A3EntryInput, issues: A3Issue[]): A3Entry {
     const base = { key: input.key, title: input.title, note: clean(input.note), owner: clean(input.owner), kind } as const;
     if (kind === 'action') {
         const due = clean(input.due);
-        if (due && parseDay(due) === undefined) issues.push({ code: 'DDN-A3-DATE', message: `${input.title}: the due date "${due}" is not a date (use YYYY-MM-DD)`, key: input.key });
+        if (due && parseDay(due) === undefined) issues.push({ code: 'SBN-A3-DATE', message: `${input.title}: the due date "${due}" is not a date (use YYYY-MM-DD)`, key: input.key });
         return { ...base, due, unit: '' };
     }
     if (kind !== 'measure') return { ...base, due: '', unit: '' };
     const baseline = a3Number(input.baseline), target = a3Number(input.target);
     for (const [name, raw, value] of [['baseline', input.baseline, baseline], ['target', input.target, target]] as const)
-        if (given(raw) && value === undefined) issues.push({ code: 'DDN-A3-NUMBER', message: `${input.title}: the ${name} must be a number`, key: input.key });
+        if (given(raw) && value === undefined) issues.push({ code: 'SBN-A3-NUMBER', message: `${input.title}: the ${name} must be a number`, key: input.key });
     return { ...base, due: '', ...(baseline !== undefined ? { baseline } : {}), ...(target !== undefined ? { target } : {}), unit: clean(input.unit) };
 }

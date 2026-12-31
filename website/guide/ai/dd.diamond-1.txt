@@ -1,8 +1,8 @@
-DDN RECIPE dd.diamond@1: Double Diamond record
+SBN RECIPE dd.diamond@1: Double Diamond record
 USE FOR: Which research, problems, ideas and evidence belong to each of the four design phases, and what led to what?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Diamond as dd.diamond@1
     with
@@ -34,4 +34,4 @@ NOTES:
 - Errors: unknown or repeated phase word, record outside a phase, arrow to itself, unknown kind. Warnings: no `why`, repeated arrow, no evidence in deliver, record with no arrow.
 - Left out: forced order, readiness or gates, dates, owners.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

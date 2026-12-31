@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:pseudostates"
     with
@@ -32,21 +32,21 @@ publication "publication:composite"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.umlsm::player.start" as "state.initial"
+element "sbn.examples.umlsm::player.start" as "state.initial"
     with
-        id "ddn.examples.umlsm::player.start"
+        id "sbn.examples.umlsm::player.start"
         title "start"
 
 
-element "ddn.examples.umlsm::player.stopped" as "state.state"
+element "sbn.examples.umlsm::player.stopped" as "state.state"
     with
-        id "ddn.examples.umlsm::player.stopped"
+        id "sbn.examples.umlsm::player.stopped"
         title "Stopped"
 
 
-element "ddn.examples.umlsm::player.playing" as "state.state"
+element "sbn.examples.umlsm::player.playing" as "state.state"
     with
-        id "ddn.examples.umlsm::player.playing"
+        id "sbn.examples.umlsm::player.playing"
         title "Playing"
         metadata
             x_state
@@ -57,52 +57,52 @@ element "ddn.examples.umlsm::player.playing" as "state.state"
                     item "log [verbose] / writeMetric()"
 
 
-element "ddn.examples.umlsm::player.choose_next" as "state.choice"
+element "sbn.examples.umlsm::player.choose_next" as "state.choice"
     with
-        id "ddn.examples.umlsm::player.choose_next"
+        id "sbn.examples.umlsm::player.choose_next"
         title "choose_next"
 
 
-element "ddn.examples.umlsm::player.wait_join" as "state.junction"
+element "sbn.examples.umlsm::player.wait_join" as "state.junction"
     with
-        id "ddn.examples.umlsm::player.wait_join"
+        id "sbn.examples.umlsm::player.wait_join"
         title "wait_join"
 
 
-element "ddn.examples.umlsm::player.sync" as "state.forkjoin"
+element "sbn.examples.umlsm::player.sync" as "state.forkjoin"
     with
-        id "ddn.examples.umlsm::player.sync"
+        id "sbn.examples.umlsm::player.sync"
         title "sync"
 
 
-element "ddn.examples.umlsm::player.crashed" as "state.terminate"
+element "sbn.examples.umlsm::player.crashed" as "state.terminate"
     with
-        id "ddn.examples.umlsm::player.crashed"
+        id "sbn.examples.umlsm::player.crashed"
         title "crashed"
 
 
-element "ddn.examples.umlsm::player.done" as "state.final"
+element "sbn.examples.umlsm::player.done" as "state.final"
     with
-        id "ddn.examples.umlsm::player.done"
+        id "sbn.examples.umlsm::player.done"
         title "done"
 
 
-relation "ddn.examples.umlsm::player.e1" as "state.transition"
+relation "sbn.examples.umlsm::player.e1" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e1"
+        id "sbn.examples.umlsm::player.e1"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.start"
+                    id "sbn.examples.umlsm::player.start"
             item
                 definition
-                    id "ddn.examples.umlsm::player.stopped"
+                    id "sbn.examples.umlsm::player.stopped"
 
 
-relation "ddn.examples.umlsm::player.e2" as "state.transition"
+relation "sbn.examples.umlsm::player.e2" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e2"
+        id "sbn.examples.umlsm::player.e2"
         title "play"
         metadata
             x_transition
@@ -112,15 +112,15 @@ relation "ddn.examples.umlsm::player.e2" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.stopped"
+                    id "sbn.examples.umlsm::player.stopped"
             item
                 definition
-                    id "ddn.examples.umlsm::player.playing"
+                    id "sbn.examples.umlsm::player.playing"
 
 
-relation "ddn.examples.umlsm::player.e3" as "state.transition"
+relation "sbn.examples.umlsm::player.e3" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e3"
+        id "sbn.examples.umlsm::player.e3"
         title "buffer"
         metadata
             x_transition
@@ -128,15 +128,15 @@ relation "ddn.examples.umlsm::player.e3" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.playing"
+                    id "sbn.examples.umlsm::player.playing"
             item
                 definition
-                    id "ddn.examples.umlsm::player.wait_join"
+                    id "sbn.examples.umlsm::player.wait_join"
 
 
-relation "ddn.examples.umlsm::player.e4" as "state.transition"
+relation "sbn.examples.umlsm::player.e4" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e4"
+        id "sbn.examples.umlsm::player.e4"
         title "Event transition"
         metadata
             x_transition
@@ -144,15 +144,15 @@ relation "ddn.examples.umlsm::player.e4" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.wait_join"
+                    id "sbn.examples.umlsm::player.wait_join"
             item
                 definition
-                    id "ddn.examples.umlsm::player.choose_next"
+                    id "sbn.examples.umlsm::player.choose_next"
 
 
-relation "ddn.examples.umlsm::player.e5" as "state.transition"
+relation "sbn.examples.umlsm::player.e5" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e5"
+        id "sbn.examples.umlsm::player.e5"
         title "next"
         metadata
             x_transition
@@ -161,15 +161,15 @@ relation "ddn.examples.umlsm::player.e5" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.choose_next"
+                    id "sbn.examples.umlsm::player.choose_next"
             item
                 definition
-                    id "ddn.examples.umlsm::player.playing"
+                    id "sbn.examples.umlsm::player.playing"
 
 
-relation "ddn.examples.umlsm::player.e6" as "state.transition"
+relation "sbn.examples.umlsm::player.e6" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e6"
+        id "sbn.examples.umlsm::player.e6"
         title "eject"
         metadata
             x_transition
@@ -178,15 +178,15 @@ relation "ddn.examples.umlsm::player.e6" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.choose_next"
+                    id "sbn.examples.umlsm::player.choose_next"
             item
                 definition
-                    id "ddn.examples.umlsm::player.sync"
+                    id "sbn.examples.umlsm::player.sync"
 
 
-relation "ddn.examples.umlsm::player.e7" as "state.transition"
+relation "sbn.examples.umlsm::player.e7" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e7"
+        id "sbn.examples.umlsm::player.e7"
         title "Event transition"
         metadata
             x_transition
@@ -194,15 +194,15 @@ relation "ddn.examples.umlsm::player.e7" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.sync"
+                    id "sbn.examples.umlsm::player.sync"
             item
                 definition
-                    id "ddn.examples.umlsm::player.stopped"
+                    id "sbn.examples.umlsm::player.stopped"
 
 
-relation "ddn.examples.umlsm::player.e8" as "state.transition"
+relation "sbn.examples.umlsm::player.e8" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e8"
+        id "sbn.examples.umlsm::player.e8"
         title "crash"
         metadata
             x_transition
@@ -210,15 +210,15 @@ relation "ddn.examples.umlsm::player.e8" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.playing"
+                    id "sbn.examples.umlsm::player.playing"
             item
                 definition
-                    id "ddn.examples.umlsm::player.crashed"
+                    id "sbn.examples.umlsm::player.crashed"
 
 
-relation "ddn.examples.umlsm::player.e9" as "state.transition"
+relation "sbn.examples.umlsm::player.e9" as "state.transition"
     with
-        id "ddn.examples.umlsm::player.e9"
+        id "sbn.examples.umlsm::player.e9"
         title "stop"
         metadata
             x_transition
@@ -226,116 +226,116 @@ relation "ddn.examples.umlsm::player.e9" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::player.playing"
+                    id "sbn.examples.umlsm::player.playing"
             item
                 definition
-                    id "ddn.examples.umlsm::player.done"
+                    id "sbn.examples.umlsm::player.done"
 
 
-element "ddn.examples.umlsm::machine.mstart" as "state.initial"
+element "sbn.examples.umlsm::machine.mstart" as "state.initial"
     with
-        id "ddn.examples.umlsm::machine.mstart"
+        id "sbn.examples.umlsm::machine.mstart"
         title "mstart"
 
 
-element "ddn.examples.umlsm::machine.offline" as "state.state"
+element "sbn.examples.umlsm::machine.offline" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.offline"
+        id "sbn.examples.umlsm::machine.offline"
         title "Offline"
 
 
-element "ddn.examples.umlsm::machine.session" as "state.state"
+element "sbn.examples.umlsm::machine.session" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.session"
+        id "sbn.examples.umlsm::machine.session"
         title "Session"
         metadata
             x_state
                 submachine
-                    id "ddn.examples.umlsm::machine.auth"
+                    id "sbn.examples.umlsm::machine.auth"
 
 
-element "ddn.examples.umlsm::machine.auth" as "state.state"
+element "sbn.examples.umlsm::machine.auth" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.auth"
+        id "sbn.examples.umlsm::machine.auth"
         title "Auth top"
 
 
-element "ddn.examples.umlsm::machine.mstop" as "state.final"
+element "sbn.examples.umlsm::machine.mstop" as "state.final"
     with
-        id "ddn.examples.umlsm::machine.mstop"
+        id "sbn.examples.umlsm::machine.mstop"
         title "mstop"
 
 
-element "ddn.examples.umlsm::machine.active" as "state.state"
+element "sbn.examples.umlsm::machine.active" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.active"
+        id "sbn.examples.umlsm::machine.active"
         title "Active"
 
 
-element "ddn.examples.umlsm::machine.hist" as "state.history_shallow"
+element "sbn.examples.umlsm::machine.hist" as "state.history_shallow"
     with
-        id "ddn.examples.umlsm::machine.hist"
+        id "sbn.examples.umlsm::machine.hist"
         title "hist"
 
 
-element "ddn.examples.umlsm::machine.deep_hist" as "state.history_deep"
+element "sbn.examples.umlsm::machine.deep_hist" as "state.history_deep"
     with
-        id "ddn.examples.umlsm::machine.deep_hist"
+        id "sbn.examples.umlsm::machine.deep_hist"
         title "deep_hist"
 
 
-element "ddn.examples.umlsm::machine.ep_in" as "state.entrypoint"
+element "sbn.examples.umlsm::machine.ep_in" as "state.entrypoint"
     with
-        id "ddn.examples.umlsm::machine.ep_in"
+        id "sbn.examples.umlsm::machine.ep_in"
         title "ep_in"
 
 
-element "ddn.examples.umlsm::machine.ep_out" as "state.exitpoint"
+element "sbn.examples.umlsm::machine.ep_out" as "state.exitpoint"
     with
-        id "ddn.examples.umlsm::machine.ep_out"
+        id "sbn.examples.umlsm::machine.ep_out"
         title "ep_out"
 
 
-element "ddn.examples.umlsm::machine.ui_idle" as "state.state"
+element "sbn.examples.umlsm::machine.ui_idle" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.ui_idle"
+        id "sbn.examples.umlsm::machine.ui_idle"
         title "UI idle"
 
 
-element "ddn.examples.umlsm::machine.ui_busy" as "state.state"
+element "sbn.examples.umlsm::machine.ui_busy" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.ui_busy"
+        id "sbn.examples.umlsm::machine.ui_busy"
         title "UI busy"
 
 
-element "ddn.examples.umlsm::machine.net_idle" as "state.state"
+element "sbn.examples.umlsm::machine.net_idle" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.net_idle"
+        id "sbn.examples.umlsm::machine.net_idle"
         title "Net idle"
 
 
-element "ddn.examples.umlsm::machine.net_sync" as "state.state"
+element "sbn.examples.umlsm::machine.net_sync" as "state.state"
     with
-        id "ddn.examples.umlsm::machine.net_sync"
+        id "sbn.examples.umlsm::machine.net_sync"
         title "Net sync"
 
 
-relation "ddn.examples.umlsm::machine.m1" as "state.transition"
+relation "sbn.examples.umlsm::machine.m1" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m1"
+        id "sbn.examples.umlsm::machine.m1"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.mstart"
+                    id "sbn.examples.umlsm::machine.mstart"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.offline"
+                    id "sbn.examples.umlsm::machine.offline"
 
 
-relation "ddn.examples.umlsm::machine.m2" as "state.transition"
+relation "sbn.examples.umlsm::machine.m2" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m2"
+        id "sbn.examples.umlsm::machine.m2"
         title "connect"
         metadata
             x_transition
@@ -344,41 +344,41 @@ relation "ddn.examples.umlsm::machine.m2" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.offline"
+                    id "sbn.examples.umlsm::machine.offline"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ep_in"
+                    id "sbn.examples.umlsm::machine.ep_in"
 
 
-relation "ddn.examples.umlsm::machine.m3" as "state.transition"
+relation "sbn.examples.umlsm::machine.m3" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m3"
+        id "sbn.examples.umlsm::machine.m3"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ep_in"
+                    id "sbn.examples.umlsm::machine.ep_in"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ui_idle"
+                    id "sbn.examples.umlsm::machine.ui_idle"
 
 
-relation "ddn.examples.umlsm::machine.m4" as "state.transition"
+relation "sbn.examples.umlsm::machine.m4" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m4"
+        id "sbn.examples.umlsm::machine.m4"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ep_in"
+                    id "sbn.examples.umlsm::machine.ep_in"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.net_idle"
+                    id "sbn.examples.umlsm::machine.net_idle"
 
 
-relation "ddn.examples.umlsm::machine.m5" as "state.transition"
+relation "sbn.examples.umlsm::machine.m5" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m5"
+        id "sbn.examples.umlsm::machine.m5"
         title "work"
         metadata
             x_transition
@@ -386,15 +386,15 @@ relation "ddn.examples.umlsm::machine.m5" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ui_idle"
+                    id "sbn.examples.umlsm::machine.ui_idle"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ui_busy"
+                    id "sbn.examples.umlsm::machine.ui_busy"
 
 
-relation "ddn.examples.umlsm::machine.m6" as "state.transition"
+relation "sbn.examples.umlsm::machine.m6" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m6"
+        id "sbn.examples.umlsm::machine.m6"
         title "Event transition"
         metadata
             x_transition
@@ -402,15 +402,15 @@ relation "ddn.examples.umlsm::machine.m6" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ui_busy"
+                    id "sbn.examples.umlsm::machine.ui_busy"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.hist"
+                    id "sbn.examples.umlsm::machine.hist"
 
 
-relation "ddn.examples.umlsm::machine.m7" as "state.transition"
+relation "sbn.examples.umlsm::machine.m7" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m7"
+        id "sbn.examples.umlsm::machine.m7"
         title "Event transition"
         metadata
             x_transition
@@ -418,15 +418,15 @@ relation "ddn.examples.umlsm::machine.m7" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.hist"
+                    id "sbn.examples.umlsm::machine.hist"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ui_idle"
+                    id "sbn.examples.umlsm::machine.ui_idle"
 
 
-relation "ddn.examples.umlsm::machine.m8" as "state.transition"
+relation "sbn.examples.umlsm::machine.m8" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m8"
+        id "sbn.examples.umlsm::machine.m8"
         title "Event transition"
         metadata
             x_transition
@@ -434,15 +434,15 @@ relation "ddn.examples.umlsm::machine.m8" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.net_idle"
+                    id "sbn.examples.umlsm::machine.net_idle"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.net_sync"
+                    id "sbn.examples.umlsm::machine.net_sync"
 
 
-relation "ddn.examples.umlsm::machine.m9" as "state.transition"
+relation "sbn.examples.umlsm::machine.m9" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m9"
+        id "sbn.examples.umlsm::machine.m9"
         title "Event transition"
         metadata
             x_transition
@@ -450,15 +450,15 @@ relation "ddn.examples.umlsm::machine.m9" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.net_sync"
+                    id "sbn.examples.umlsm::machine.net_sync"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.deep_hist"
+                    id "sbn.examples.umlsm::machine.deep_hist"
 
 
-relation "ddn.examples.umlsm::machine.m10" as "state.transition"
+relation "sbn.examples.umlsm::machine.m10" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m10"
+        id "sbn.examples.umlsm::machine.m10"
         title "Event transition"
         metadata
             x_transition
@@ -466,28 +466,28 @@ relation "ddn.examples.umlsm::machine.m10" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ui_busy"
+                    id "sbn.examples.umlsm::machine.ui_busy"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ep_out"
+                    id "sbn.examples.umlsm::machine.ep_out"
 
 
-relation "ddn.examples.umlsm::machine.m11" as "state.transition"
+relation "sbn.examples.umlsm::machine.m11" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m11"
+        id "sbn.examples.umlsm::machine.m11"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.ep_out"
+                    id "sbn.examples.umlsm::machine.ep_out"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.session"
+                    id "sbn.examples.umlsm::machine.session"
 
 
-relation "ddn.examples.umlsm::machine.m12" as "state.transition"
+relation "sbn.examples.umlsm::machine.m12" as "state.transition"
     with
-        id "ddn.examples.umlsm::machine.m12"
+        id "sbn.examples.umlsm::machine.m12"
         title "logout"
         metadata
             x_transition
@@ -495,10 +495,10 @@ relation "ddn.examples.umlsm::machine.m12" as "state.transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlsm::machine.session"
+                    id "sbn.examples.umlsm::machine.session"
             item
                 definition
-                    id "ddn.examples.umlsm::machine.mstop"
+                    id "sbn.examples.umlsm::machine.mstop"
 
 
 view "pseudostates" as "uml.statemachine@1"
@@ -508,64 +508,64 @@ view "pseudostates" as "uml.statemachine@1"
         selection
             include
                 item
-                    id "ddn.examples.umlsm::player.start"
+                    id "sbn.examples.umlsm::player.start"
                 item
-                    id "ddn.examples.umlsm::player.stopped"
+                    id "sbn.examples.umlsm::player.stopped"
                 item
-                    id "ddn.examples.umlsm::player.playing"
+                    id "sbn.examples.umlsm::player.playing"
                 item
-                    id "ddn.examples.umlsm::player.choose_next"
+                    id "sbn.examples.umlsm::player.choose_next"
                 item
-                    id "ddn.examples.umlsm::player.wait_join"
+                    id "sbn.examples.umlsm::player.wait_join"
                 item
-                    id "ddn.examples.umlsm::player.sync"
+                    id "sbn.examples.umlsm::player.sync"
                 item
-                    id "ddn.examples.umlsm::player.crashed"
+                    id "sbn.examples.umlsm::player.crashed"
                 item
-                    id "ddn.examples.umlsm::player.done"
+                    id "sbn.examples.umlsm::player.done"
                 item
-                    id "ddn.examples.umlsm::player.e1"
+                    id "sbn.examples.umlsm::player.e1"
                 item
-                    id "ddn.examples.umlsm::player.e2"
+                    id "sbn.examples.umlsm::player.e2"
                 item
-                    id "ddn.examples.umlsm::player.e3"
+                    id "sbn.examples.umlsm::player.e3"
                 item
-                    id "ddn.examples.umlsm::player.e4"
+                    id "sbn.examples.umlsm::player.e4"
                 item
-                    id "ddn.examples.umlsm::player.e5"
+                    id "sbn.examples.umlsm::player.e5"
                 item
-                    id "ddn.examples.umlsm::player.e6"
+                    id "sbn.examples.umlsm::player.e6"
                 item
-                    id "ddn.examples.umlsm::player.e7"
+                    id "sbn.examples.umlsm::player.e7"
                 item
-                    id "ddn.examples.umlsm::player.e8"
+                    id "sbn.examples.umlsm::player.e8"
                 item
-                    id "ddn.examples.umlsm::player.e9"
+                    id "sbn.examples.umlsm::player.e9"
             exclude
                 item
-                    id "ddn.examples.umlsm::machine.m1"
+                    id "sbn.examples.umlsm::machine.m1"
                 item
-                    id "ddn.examples.umlsm::machine.m2"
+                    id "sbn.examples.umlsm::machine.m2"
                 item
-                    id "ddn.examples.umlsm::machine.m3"
+                    id "sbn.examples.umlsm::machine.m3"
                 item
-                    id "ddn.examples.umlsm::machine.m4"
+                    id "sbn.examples.umlsm::machine.m4"
                 item
-                    id "ddn.examples.umlsm::machine.m5"
+                    id "sbn.examples.umlsm::machine.m5"
                 item
-                    id "ddn.examples.umlsm::machine.m6"
+                    id "sbn.examples.umlsm::machine.m6"
                 item
-                    id "ddn.examples.umlsm::machine.m7"
+                    id "sbn.examples.umlsm::machine.m7"
                 item
-                    id "ddn.examples.umlsm::machine.m8"
+                    id "sbn.examples.umlsm::machine.m8"
                 item
-                    id "ddn.examples.umlsm::machine.m9"
+                    id "sbn.examples.umlsm::machine.m9"
                 item
-                    id "ddn.examples.umlsm::machine.m10"
+                    id "sbn.examples.umlsm::machine.m10"
                 item
-                    id "ddn.examples.umlsm::machine.m11"
+                    id "sbn.examples.umlsm::machine.m11"
                 item
-                    id "ddn.examples.umlsm::machine.m12"
+                    id "sbn.examples.umlsm::machine.m12"
         layout
             center "pins"
             algorithm "auto"
@@ -574,73 +574,73 @@ view "pseudostates" as "uml.statemachine@1"
         publication
             id "publication:pseudostates"
 
-    use "ddn.examples.umlsm::player.start" named "appearance:pseudostates:ddn.examples.umlsm::player.start"
+    use "sbn.examples.umlsm::player.start" named "appearance:pseudostates:sbn.examples.umlsm::player.start"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.start"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.start"
 
-    use "ddn.examples.umlsm::player.stopped" named "appearance:pseudostates:ddn.examples.umlsm::player.stopped"
+    use "sbn.examples.umlsm::player.stopped" named "appearance:pseudostates:sbn.examples.umlsm::player.stopped"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.stopped"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.stopped"
 
-    use "ddn.examples.umlsm::player.playing" named "appearance:pseudostates:ddn.examples.umlsm::player.playing"
+    use "sbn.examples.umlsm::player.playing" named "appearance:pseudostates:sbn.examples.umlsm::player.playing"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.playing"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.playing"
 
-    use "ddn.examples.umlsm::player.choose_next" named "appearance:pseudostates:ddn.examples.umlsm::player.choose_next"
+    use "sbn.examples.umlsm::player.choose_next" named "appearance:pseudostates:sbn.examples.umlsm::player.choose_next"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.choose_next"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.choose_next"
 
-    use "ddn.examples.umlsm::player.wait_join" named "appearance:pseudostates:ddn.examples.umlsm::player.wait_join"
+    use "sbn.examples.umlsm::player.wait_join" named "appearance:pseudostates:sbn.examples.umlsm::player.wait_join"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.wait_join"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.wait_join"
 
-    use "ddn.examples.umlsm::player.sync" named "appearance:pseudostates:ddn.examples.umlsm::player.sync"
+    use "sbn.examples.umlsm::player.sync" named "appearance:pseudostates:sbn.examples.umlsm::player.sync"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.sync"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.sync"
 
-    use "ddn.examples.umlsm::player.crashed" named "appearance:pseudostates:ddn.examples.umlsm::player.crashed"
+    use "sbn.examples.umlsm::player.crashed" named "appearance:pseudostates:sbn.examples.umlsm::player.crashed"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.crashed"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.crashed"
 
-    use "ddn.examples.umlsm::player.done" named "appearance:pseudostates:ddn.examples.umlsm::player.done"
+    use "sbn.examples.umlsm::player.done" named "appearance:pseudostates:sbn.examples.umlsm::player.done"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.done"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.done"
 
-    use "ddn.examples.umlsm::player.e1" named "appearance:pseudostates:ddn.examples.umlsm::player.e1"
+    use "sbn.examples.umlsm::player.e1" named "appearance:pseudostates:sbn.examples.umlsm::player.e1"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e1"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e1"
 
-    use "ddn.examples.umlsm::player.e2" named "appearance:pseudostates:ddn.examples.umlsm::player.e2"
+    use "sbn.examples.umlsm::player.e2" named "appearance:pseudostates:sbn.examples.umlsm::player.e2"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e2"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e2"
 
-    use "ddn.examples.umlsm::player.e3" named "appearance:pseudostates:ddn.examples.umlsm::player.e3"
+    use "sbn.examples.umlsm::player.e3" named "appearance:pseudostates:sbn.examples.umlsm::player.e3"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e3"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e3"
 
-    use "ddn.examples.umlsm::player.e4" named "appearance:pseudostates:ddn.examples.umlsm::player.e4"
+    use "sbn.examples.umlsm::player.e4" named "appearance:pseudostates:sbn.examples.umlsm::player.e4"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e4"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e4"
 
-    use "ddn.examples.umlsm::player.e5" named "appearance:pseudostates:ddn.examples.umlsm::player.e5"
+    use "sbn.examples.umlsm::player.e5" named "appearance:pseudostates:sbn.examples.umlsm::player.e5"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e5"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e5"
 
-    use "ddn.examples.umlsm::player.e6" named "appearance:pseudostates:ddn.examples.umlsm::player.e6"
+    use "sbn.examples.umlsm::player.e6" named "appearance:pseudostates:sbn.examples.umlsm::player.e6"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e6"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e6"
 
-    use "ddn.examples.umlsm::player.e7" named "appearance:pseudostates:ddn.examples.umlsm::player.e7"
+    use "sbn.examples.umlsm::player.e7" named "appearance:pseudostates:sbn.examples.umlsm::player.e7"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e7"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e7"
 
-    use "ddn.examples.umlsm::player.e8" named "appearance:pseudostates:ddn.examples.umlsm::player.e8"
+    use "sbn.examples.umlsm::player.e8" named "appearance:pseudostates:sbn.examples.umlsm::player.e8"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e8"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e8"
 
-    use "ddn.examples.umlsm::player.e9" named "appearance:pseudostates:ddn.examples.umlsm::player.e9"
+    use "sbn.examples.umlsm::player.e9" named "appearance:pseudostates:sbn.examples.umlsm::player.e9"
         with
-            id "appearance:pseudostates:ddn.examples.umlsm::player.e9"
+            id "appearance:pseudostates:sbn.examples.umlsm::player.e9"
 
 
 view "composite" as "uml.statemachine@1"
@@ -650,76 +650,76 @@ view "composite" as "uml.statemachine@1"
         selection
             include
                 item
-                    id "ddn.examples.umlsm::machine.mstart"
+                    id "sbn.examples.umlsm::machine.mstart"
                 item
-                    id "ddn.examples.umlsm::machine.offline"
+                    id "sbn.examples.umlsm::machine.offline"
                 item
-                    id "ddn.examples.umlsm::machine.session"
+                    id "sbn.examples.umlsm::machine.session"
                 item
-                    id "ddn.examples.umlsm::machine.auth"
+                    id "sbn.examples.umlsm::machine.auth"
                 item
-                    id "ddn.examples.umlsm::machine.mstop"
+                    id "sbn.examples.umlsm::machine.mstop"
                 item
-                    id "ddn.examples.umlsm::machine.active"
+                    id "sbn.examples.umlsm::machine.active"
                 item
-                    id "ddn.examples.umlsm::machine.hist"
+                    id "sbn.examples.umlsm::machine.hist"
                 item
-                    id "ddn.examples.umlsm::machine.deep_hist"
+                    id "sbn.examples.umlsm::machine.deep_hist"
                 item
-                    id "ddn.examples.umlsm::machine.ep_in"
+                    id "sbn.examples.umlsm::machine.ep_in"
                 item
-                    id "ddn.examples.umlsm::machine.ep_out"
+                    id "sbn.examples.umlsm::machine.ep_out"
                 item
-                    id "ddn.examples.umlsm::machine.ui_idle"
+                    id "sbn.examples.umlsm::machine.ui_idle"
                 item
-                    id "ddn.examples.umlsm::machine.ui_busy"
+                    id "sbn.examples.umlsm::machine.ui_busy"
                 item
-                    id "ddn.examples.umlsm::machine.net_idle"
+                    id "sbn.examples.umlsm::machine.net_idle"
                 item
-                    id "ddn.examples.umlsm::machine.net_sync"
+                    id "sbn.examples.umlsm::machine.net_sync"
                 item
-                    id "ddn.examples.umlsm::machine.m1"
+                    id "sbn.examples.umlsm::machine.m1"
                 item
-                    id "ddn.examples.umlsm::machine.m2"
+                    id "sbn.examples.umlsm::machine.m2"
                 item
-                    id "ddn.examples.umlsm::machine.m3"
+                    id "sbn.examples.umlsm::machine.m3"
                 item
-                    id "ddn.examples.umlsm::machine.m4"
+                    id "sbn.examples.umlsm::machine.m4"
                 item
-                    id "ddn.examples.umlsm::machine.m5"
+                    id "sbn.examples.umlsm::machine.m5"
                 item
-                    id "ddn.examples.umlsm::machine.m6"
+                    id "sbn.examples.umlsm::machine.m6"
                 item
-                    id "ddn.examples.umlsm::machine.m7"
+                    id "sbn.examples.umlsm::machine.m7"
                 item
-                    id "ddn.examples.umlsm::machine.m8"
+                    id "sbn.examples.umlsm::machine.m8"
                 item
-                    id "ddn.examples.umlsm::machine.m9"
+                    id "sbn.examples.umlsm::machine.m9"
                 item
-                    id "ddn.examples.umlsm::machine.m10"
+                    id "sbn.examples.umlsm::machine.m10"
                 item
-                    id "ddn.examples.umlsm::machine.m11"
+                    id "sbn.examples.umlsm::machine.m11"
                 item
-                    id "ddn.examples.umlsm::machine.m12"
+                    id "sbn.examples.umlsm::machine.m12"
             exclude
                 item
-                    id "ddn.examples.umlsm::player.e1"
+                    id "sbn.examples.umlsm::player.e1"
                 item
-                    id "ddn.examples.umlsm::player.e2"
+                    id "sbn.examples.umlsm::player.e2"
                 item
-                    id "ddn.examples.umlsm::player.e3"
+                    id "sbn.examples.umlsm::player.e3"
                 item
-                    id "ddn.examples.umlsm::player.e4"
+                    id "sbn.examples.umlsm::player.e4"
                 item
-                    id "ddn.examples.umlsm::player.e5"
+                    id "sbn.examples.umlsm::player.e5"
                 item
-                    id "ddn.examples.umlsm::player.e6"
+                    id "sbn.examples.umlsm::player.e6"
                 item
-                    id "ddn.examples.umlsm::player.e7"
+                    id "sbn.examples.umlsm::player.e7"
                 item
-                    id "ddn.examples.umlsm::player.e8"
+                    id "sbn.examples.umlsm::player.e8"
                 item
-                    id "ddn.examples.umlsm::player.e9"
+                    id "sbn.examples.umlsm::player.e9"
         layout
             center "pins"
             algorithm "auto"
@@ -727,130 +727,130 @@ view "composite" as "uml.statemachine@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.umlsm::composite.boundary"
+                id "sbn.examples.umlsm::composite.boundary"
                 name "Active"
                 scope
-                    id "ddn.examples.umlsm::machine.active"
+                    id "sbn.examples.umlsm::machine.active"
                 members
                     item
-                        id "ddn.examples.umlsm::machine.hist"
+                        id "sbn.examples.umlsm::machine.hist"
                     item
-                        id "ddn.examples.umlsm::machine.deep_hist"
+                        id "sbn.examples.umlsm::machine.deep_hist"
                     item
-                        id "ddn.examples.umlsm::machine.ep_in"
+                        id "sbn.examples.umlsm::machine.ep_in"
                     item
-                        id "ddn.examples.umlsm::machine.ep_out"
+                        id "sbn.examples.umlsm::machine.ep_out"
                     item
-                        id "ddn.examples.umlsm::machine.ui_idle"
+                        id "sbn.examples.umlsm::machine.ui_idle"
                     item
-                        id "ddn.examples.umlsm::machine.ui_busy"
+                        id "sbn.examples.umlsm::machine.ui_busy"
                     item
-                        id "ddn.examples.umlsm::machine.net_idle"
+                        id "sbn.examples.umlsm::machine.net_idle"
                     item
-                        id "ddn.examples.umlsm::machine.net_sync"
+                        id "sbn.examples.umlsm::machine.net_sync"
         publication
             id "publication:composite"
 
-    use "ddn.examples.umlsm::machine.mstart" named "appearance:composite:ddn.examples.umlsm::machine.mstart"
+    use "sbn.examples.umlsm::machine.mstart" named "appearance:composite:sbn.examples.umlsm::machine.mstart"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.mstart"
+            id "appearance:composite:sbn.examples.umlsm::machine.mstart"
 
-    use "ddn.examples.umlsm::machine.offline" named "appearance:composite:ddn.examples.umlsm::machine.offline"
+    use "sbn.examples.umlsm::machine.offline" named "appearance:composite:sbn.examples.umlsm::machine.offline"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.offline"
+            id "appearance:composite:sbn.examples.umlsm::machine.offline"
 
-    use "ddn.examples.umlsm::machine.session" named "appearance:composite:ddn.examples.umlsm::machine.session"
+    use "sbn.examples.umlsm::machine.session" named "appearance:composite:sbn.examples.umlsm::machine.session"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.session"
+            id "appearance:composite:sbn.examples.umlsm::machine.session"
 
-    use "ddn.examples.umlsm::machine.auth" named "appearance:composite:ddn.examples.umlsm::machine.auth"
+    use "sbn.examples.umlsm::machine.auth" named "appearance:composite:sbn.examples.umlsm::machine.auth"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.auth"
+            id "appearance:composite:sbn.examples.umlsm::machine.auth"
 
-    use "ddn.examples.umlsm::machine.mstop" named "appearance:composite:ddn.examples.umlsm::machine.mstop"
+    use "sbn.examples.umlsm::machine.mstop" named "appearance:composite:sbn.examples.umlsm::machine.mstop"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.mstop"
+            id "appearance:composite:sbn.examples.umlsm::machine.mstop"
 
-    use "ddn.examples.umlsm::machine.active" named "appearance:composite:ddn.examples.umlsm::machine.active"
+    use "sbn.examples.umlsm::machine.active" named "appearance:composite:sbn.examples.umlsm::machine.active"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.active"
+            id "appearance:composite:sbn.examples.umlsm::machine.active"
 
-    use "ddn.examples.umlsm::machine.hist" named "appearance:composite:ddn.examples.umlsm::machine.hist"
+    use "sbn.examples.umlsm::machine.hist" named "appearance:composite:sbn.examples.umlsm::machine.hist"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.hist"
+            id "appearance:composite:sbn.examples.umlsm::machine.hist"
 
-    use "ddn.examples.umlsm::machine.deep_hist" named "appearance:composite:ddn.examples.umlsm::machine.deep_hist"
+    use "sbn.examples.umlsm::machine.deep_hist" named "appearance:composite:sbn.examples.umlsm::machine.deep_hist"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.deep_hist"
+            id "appearance:composite:sbn.examples.umlsm::machine.deep_hist"
 
-    use "ddn.examples.umlsm::machine.ep_in" named "appearance:composite:ddn.examples.umlsm::machine.ep_in"
+    use "sbn.examples.umlsm::machine.ep_in" named "appearance:composite:sbn.examples.umlsm::machine.ep_in"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.ep_in"
+            id "appearance:composite:sbn.examples.umlsm::machine.ep_in"
 
-    use "ddn.examples.umlsm::machine.ep_out" named "appearance:composite:ddn.examples.umlsm::machine.ep_out"
+    use "sbn.examples.umlsm::machine.ep_out" named "appearance:composite:sbn.examples.umlsm::machine.ep_out"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.ep_out"
+            id "appearance:composite:sbn.examples.umlsm::machine.ep_out"
 
-    use "ddn.examples.umlsm::machine.ui_idle" named "appearance:composite:ddn.examples.umlsm::machine.ui_idle"
+    use "sbn.examples.umlsm::machine.ui_idle" named "appearance:composite:sbn.examples.umlsm::machine.ui_idle"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.ui_idle"
+            id "appearance:composite:sbn.examples.umlsm::machine.ui_idle"
 
-    use "ddn.examples.umlsm::machine.ui_busy" named "appearance:composite:ddn.examples.umlsm::machine.ui_busy"
+    use "sbn.examples.umlsm::machine.ui_busy" named "appearance:composite:sbn.examples.umlsm::machine.ui_busy"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.ui_busy"
+            id "appearance:composite:sbn.examples.umlsm::machine.ui_busy"
 
-    use "ddn.examples.umlsm::machine.net_idle" named "appearance:composite:ddn.examples.umlsm::machine.net_idle"
+    use "sbn.examples.umlsm::machine.net_idle" named "appearance:composite:sbn.examples.umlsm::machine.net_idle"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.net_idle"
+            id "appearance:composite:sbn.examples.umlsm::machine.net_idle"
 
-    use "ddn.examples.umlsm::machine.net_sync" named "appearance:composite:ddn.examples.umlsm::machine.net_sync"
+    use "sbn.examples.umlsm::machine.net_sync" named "appearance:composite:sbn.examples.umlsm::machine.net_sync"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.net_sync"
+            id "appearance:composite:sbn.examples.umlsm::machine.net_sync"
 
-    use "ddn.examples.umlsm::machine.m1" named "appearance:composite:ddn.examples.umlsm::machine.m1"
+    use "sbn.examples.umlsm::machine.m1" named "appearance:composite:sbn.examples.umlsm::machine.m1"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m1"
+            id "appearance:composite:sbn.examples.umlsm::machine.m1"
 
-    use "ddn.examples.umlsm::machine.m2" named "appearance:composite:ddn.examples.umlsm::machine.m2"
+    use "sbn.examples.umlsm::machine.m2" named "appearance:composite:sbn.examples.umlsm::machine.m2"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m2"
+            id "appearance:composite:sbn.examples.umlsm::machine.m2"
 
-    use "ddn.examples.umlsm::machine.m3" named "appearance:composite:ddn.examples.umlsm::machine.m3"
+    use "sbn.examples.umlsm::machine.m3" named "appearance:composite:sbn.examples.umlsm::machine.m3"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m3"
+            id "appearance:composite:sbn.examples.umlsm::machine.m3"
 
-    use "ddn.examples.umlsm::machine.m4" named "appearance:composite:ddn.examples.umlsm::machine.m4"
+    use "sbn.examples.umlsm::machine.m4" named "appearance:composite:sbn.examples.umlsm::machine.m4"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m4"
+            id "appearance:composite:sbn.examples.umlsm::machine.m4"
 
-    use "ddn.examples.umlsm::machine.m5" named "appearance:composite:ddn.examples.umlsm::machine.m5"
+    use "sbn.examples.umlsm::machine.m5" named "appearance:composite:sbn.examples.umlsm::machine.m5"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m5"
+            id "appearance:composite:sbn.examples.umlsm::machine.m5"
 
-    use "ddn.examples.umlsm::machine.m6" named "appearance:composite:ddn.examples.umlsm::machine.m6"
+    use "sbn.examples.umlsm::machine.m6" named "appearance:composite:sbn.examples.umlsm::machine.m6"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m6"
+            id "appearance:composite:sbn.examples.umlsm::machine.m6"
 
-    use "ddn.examples.umlsm::machine.m7" named "appearance:composite:ddn.examples.umlsm::machine.m7"
+    use "sbn.examples.umlsm::machine.m7" named "appearance:composite:sbn.examples.umlsm::machine.m7"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m7"
+            id "appearance:composite:sbn.examples.umlsm::machine.m7"
 
-    use "ddn.examples.umlsm::machine.m8" named "appearance:composite:ddn.examples.umlsm::machine.m8"
+    use "sbn.examples.umlsm::machine.m8" named "appearance:composite:sbn.examples.umlsm::machine.m8"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m8"
+            id "appearance:composite:sbn.examples.umlsm::machine.m8"
 
-    use "ddn.examples.umlsm::machine.m9" named "appearance:composite:ddn.examples.umlsm::machine.m9"
+    use "sbn.examples.umlsm::machine.m9" named "appearance:composite:sbn.examples.umlsm::machine.m9"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m9"
+            id "appearance:composite:sbn.examples.umlsm::machine.m9"
 
-    use "ddn.examples.umlsm::machine.m10" named "appearance:composite:ddn.examples.umlsm::machine.m10"
+    use "sbn.examples.umlsm::machine.m10" named "appearance:composite:sbn.examples.umlsm::machine.m10"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m10"
+            id "appearance:composite:sbn.examples.umlsm::machine.m10"
 
-    use "ddn.examples.umlsm::machine.m11" named "appearance:composite:ddn.examples.umlsm::machine.m11"
+    use "sbn.examples.umlsm::machine.m11" named "appearance:composite:sbn.examples.umlsm::machine.m11"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m11"
+            id "appearance:composite:sbn.examples.umlsm::machine.m11"
 
-    use "ddn.examples.umlsm::machine.m12" named "appearance:composite:ddn.examples.umlsm::machine.m12"
+    use "sbn.examples.umlsm::machine.m12" named "appearance:composite:sbn.examples.umlsm::machine.m12"
         with
-            id "appearance:composite:ddn.examples.umlsm::machine.m12"
+            id "appearance:composite:sbn.examples.umlsm::machine.m12"

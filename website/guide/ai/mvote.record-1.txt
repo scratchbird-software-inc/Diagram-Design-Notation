@@ -1,8 +1,8 @@
-DDN RECIPE mvote.record@1: Multivoting record
+SBN RECIPE mvote.record@1: Multivoting record
 USE FOR: The result of a multivote: the question, the allowance, the eligible items, each voter's ballot, plain totals, and runoff rounds.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Session as mvote.record@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - View options: `question` and `allowance` (text as written, for example `5 votes each`; the first whole number in it is used only to warn when a voter used more).
 - Totals and votes used are plain sums; nothing is ordered and no winner is named. Errors: a votes part that is not `Title:number`, a negative number, a title that is not an item of the round, a wrong `kind`, a round in a round.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

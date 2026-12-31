@@ -47,23 +47,23 @@ The **height** of a component with no written visibility (above) and the **capti
 
 ## Limits and what is drawn
 
-At most **12 needs** and **60 components** are read (`DDN-WARDLEY-LIMIT`); the others are written under the picture. A need or component with no readable evolution is **not drawn** and is written under the picture and in the table; so is every dependency or movement that ends at it.
+At most **12 needs** and **60 components** are read (`SBN-WARDLEY-LIMIT`); the others are written under the picture. A need or component with no readable evolution is **not drawn** and is written under the picture and in the table; so is every dependency or movement that ends at it.
 
 ## The checks
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-WARDLEY-KIND` | error (wrong); warning while drafting, error in a review (missing) | An object kind that is not `need` or `component`; a connector kind that is not `dependency` or `movement`; no kind (the element is not read) |
-| `DDN-WARDLEY-OUTSIDE` | error | An object written inside an object |
-| `DDN-WARDLEY-TITLE` | warning while drafting, error in a review (none); warning (repeated) | No title; two elements with the same title ignoring capital letters |
-| `DDN-WARDLEY-VALUE` | error (wrong); warning while drafting, error in a review (missing); warning (not used) | An evolution, visibility or target that does not read; no evolution; no target on a movement; a visibility on a need or a target on a dependency |
-| `DDN-WARDLEY-LINK` | error; warning (repeat) | A dependency whose end is not a need or a component, that ends at a need or joins a component to itself; a movement that is not from a component to itself; the same dependency written twice (the repeat is not drawn) |
-| `DDN-WARDLEY-CYCLE` | error | A dependency that closes a loop |
-| `DDN-WARDLEY-MOVEMENT` | warning | A second movement of one component (not drawn); a target equal to the evolution the component already has (no arrow) |
-| `DDN-WARDLEY-ALONE` | warning | A need or component no dependency joins |
-| `DDN-WARDLEY-SAME-PLACE` | warning | Two components with the same evolution and the same height; two needs with the same evolution |
-| `DDN-WARDLEY-LIMIT` | warning | More than 12 needs or 60 components |
-| `DDN-WARDLEY-EMPTY` | warning | No need and no component |
+| `SBN-WARDLEY-KIND` | error (wrong); warning while drafting, error in a review (missing) | An object kind that is not `need` or `component`; a connector kind that is not `dependency` or `movement`; no kind (the element is not read) |
+| `SBN-WARDLEY-OUTSIDE` | error | An object written inside an object |
+| `SBN-WARDLEY-TITLE` | warning while drafting, error in a review (none); warning (repeated) | No title; two elements with the same title ignoring capital letters |
+| `SBN-WARDLEY-VALUE` | error (wrong); warning while drafting, error in a review (missing); warning (not used) | An evolution, visibility or target that does not read; no evolution; no target on a movement; a visibility on a need or a target on a dependency |
+| `SBN-WARDLEY-LINK` | error; warning (repeat) | A dependency whose end is not a need or a component, that ends at a need or joins a component to itself; a movement that is not from a component to itself; the same dependency written twice (the repeat is not drawn) |
+| `SBN-WARDLEY-CYCLE` | error | A dependency that closes a loop |
+| `SBN-WARDLEY-MOVEMENT` | warning | A second movement of one component (not drawn); a target equal to the evolution the component already has (no arrow) |
+| `SBN-WARDLEY-ALONE` | warning | A need or component no dependency joins |
+| `SBN-WARDLEY-SAME-PLACE` | warning | Two components with the same evolution and the same height; two needs with the same evolution |
+| `SBN-WARDLEY-LIMIT` | warning | More than 12 needs or 60 components |
+| `SBN-WARDLEY-EMPTY` | warning | No need and no component |
 
 A **missing** value is a warning while a view is being drafted and an error in a review (the same `incomplete` mechanism as the other profiles); a **wrong** value is an error everywhere. There is **no diagnostic about a position, a stage, a gap or a recommendation**.
 
@@ -72,7 +72,7 @@ A **missing** value is a warning while a view is being drafted and an error in a
 - Any recommendation, and any inference that a position proves maturity: no stage is worked out and no band is named in the table.
 - Doctrine, climatic patterns, inertia, pipelines, the evolution of a user need as a path, and any built-in list of components or needs.
 - Any scoring of a position, and any comparison of two maps.
-- Label placement that avoids other labels: **positions are the author's**, so two elements the author puts close together overlap (the warning `DDN-WARDLEY-SAME-PLACE` covers the case of exactly the same place).
+- Label placement that avoids other labels: **positions are the author's**, so two elements the author puts close together overlap (the warning `SBN-WARDLEY-SAME-PLACE` covers the case of exactly the same place).
 
 ## Layout
 

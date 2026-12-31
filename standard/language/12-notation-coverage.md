@@ -20,4 +20,4 @@ The property routes are access to the existing baseline catalogue, not a fully r
 
 The inferred notation decisions are complete for this draft's declaration, reference, property, text, table, data, output and lifecycle forms. Remaining work is expansion/reconciliation of semantic property/default records, the machine schemas, icon artwork and software implementation. No backward-compatibility or migration syntax is required.
 
-Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/Diagram-Design-Notation).
+Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/ScratchBird-Notation).

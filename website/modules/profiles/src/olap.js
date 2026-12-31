@@ -41,12 +41,12 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
     for (const d of dimsIn) {
         const kind = text(d.kind);
         if (kind && kind !== 'dimension')
-            add('DDN-OLAP-DIMENSION', 'A dimension kind must be dimension', d.key, true);
+            add('SBN-OLAP-DIMENSION', 'A dimension kind must be dimension', d.key, true);
     }
     // The nesting: a dimension inside a dimension, an object inside an object (errors, flagged once). The first dimension that lists an object holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-OLAP-OUTSIDE', message, k, true);
+        add('SBN-OLAP-OUTSIDE', message, k, true);
     } };
     for (const d of dimsIn)
         for (const m of d.members)
@@ -73,23 +73,23 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
                 notDrawn.push(`Inside a dimension, not read as a ${kind}: ${name}`);
             }
             else {
-                add('DDN-OLAP-MEMBER', 'A member kind must be member', o.key, true);
+                add('SBN-OLAP-MEMBER', 'A member kind must be member', o.key, true);
                 notDrawn.push(`${name} (kind written: ${kind})`);
             }
         }
         else if (kind === 'member') {
-            add('DDN-OLAP-MEMBER', 'A member must stand inside a dimension', o.key, true);
+            add('SBN-OLAP-MEMBER', 'A member must stand inside a dimension', o.key, true);
             flag(o.key, 'A member must stand inside a dimension');
             notDrawn.push(`Outside every dimension: ${name}`);
         }
         else if (kind === 'measure' || kind === 'fact')
             kinds.set(o.key, kind);
         else if (kind === '') {
-            add('DDN-OLAP-MEASURE', 'This element needs a kind (member, measure or fact)', o.key, false, true);
+            add('SBN-OLAP-MEASURE', 'This element needs a kind (member, measure or fact)', o.key, false, true);
             notDrawn.push(`No kind written: ${name}`);
         }
         else {
-            add('DDN-OLAP-MEASURE', 'An element kind must be member, measure or fact', o.key, true);
+            add('SBN-OLAP-MEASURE', 'An element kind must be member, measure or fact', o.key, true);
             notDrawn.push(`${name} (kind written: ${kind})`);
         }
     });
@@ -98,12 +98,12 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
     for (const d of dimsIn) {
         const title = text(d.title);
         if (!title) {
-            add('DDN-OLAP-DIMENSION', 'This dimension has no title', d.key, false, true);
+            add('SBN-OLAP-DIMENSION', 'This dimension has no title', d.key, false, true);
             notDrawn.push('A dimension with no title');
             continue;
         }
         if (dimNames.has(fold(title))) {
-            add('DDN-OLAP-DIMENSION', `Two dimensions have the same title: ${title}`, d.key);
+            add('SBN-OLAP-DIMENSION', `Two dimensions have the same title: ${title}`, d.key);
             notDrawn.push(`Dimension left out (same title as another): ${title}`);
             continue;
         }
@@ -115,12 +115,12 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
                 continue;
             const name = text(o.title);
             if (!name) {
-                add('DDN-OLAP-MEMBER', 'This member has no title', m, false, true);
+                add('SBN-OLAP-MEMBER', 'This member has no title', m, false, true);
                 notDrawn.push(`A member of ${title} with no title`);
                 continue;
             }
             if (seen.has(fold(name))) {
-                add('DDN-OLAP-MEMBER', `Two members of ${title} have the same title: ${name}`, m, true);
+                add('SBN-OLAP-MEMBER', `Two members of ${title} have the same title: ${name}`, m, true);
                 notDrawn.push(`Member left out (same title in ${title}): ${name}`);
                 continue;
             }
@@ -130,7 +130,7 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         const index = new Map(raw.map((r, i) => [fold(r.name), i]));
         const parent = raw.map((r, i) => { if (!r.parent)
             return -1; const p = index.get(fold(r.parent)); if (p === undefined) {
-            add('DDN-OLAP-MEMBER', `The parent of ${r.name} is not a member of ${title}: ${r.parent}`, r.key, true);
+            add('SBN-OLAP-MEMBER', `The parent of ${r.name} is not a member of ${title}: ${r.parent}`, r.key, true);
             notDrawn.push(`Parent not read: ${r.parent} (parent of ${r.name} in ${title}); it is drawn as a top member`);
             return -1;
         } return p; });
@@ -138,7 +138,7 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         const onCycle = raw.map((_, i) => { let k = parent[i], n = 0; while (k >= 0 && k !== i && n++ <= raw.length)
             k = parent[k]; return k === i; });
         raw.forEach((r, i) => { if (onCycle[i]) {
-            add('DDN-OLAP-MEMBER', `${r.name} is its own ancestor (a parent cycle) in ${title}`, r.key, true);
+            add('SBN-OLAP-MEMBER', `${r.name} is its own ancestor (a parent cycle) in ${title}`, r.key, true);
         } });
         const eff = parent.map((p, i) => onCycle[i] ? -1 : p), kids = raw.map((_, i) => raw.map((__, j) => j).filter(j => eff[j] === i));
         const order = [], depthOf = raw.map(() => 0), walk = (i, depth) => { order.push(i); depthOf[i] = depth; kids[i].forEach(c => walk(c, depth + 1)); };
@@ -147,12 +147,12 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         const sets = (i) => [i, ...kids[i].flatMap(sets)], pos = new Map(order.map((o, k) => [o, k]));
         const members = order.map(i => ({ key: raw[i].key, name: raw[i].name, depth: depthOf[i], leaf: !kids[i].length, note: raw[i].note, set: sets(i).map(j => pos.get(j)) }));
         if (!members.length)
-            add('DDN-OLAP-DIMENSION', `The dimension ${title} has no member`, d.key);
+            add('SBN-OLAP-DIMENSION', `The dimension ${title} has no member`, d.key);
         dimNames.set(fold(title), dimensions.length);
         dimensions.push({ key: d.key, title, note: text(d.note), members });
     }
     if (!dimsIn.length)
-        add('DDN-OLAP-EMPTY', 'No dimension is written');
+        add('SBN-OLAP-EMPTY', 'No dimension is written');
     // The measures.
     const measures = [], measureNames = new Map(), factsIn = [];
     for (const o of objectsIn) {
@@ -162,19 +162,19 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
             continue;
         const name = text(o.title), aggregation = text(o.aggregation);
         if (!name) {
-            add('DDN-OLAP-MEASURE', 'This measure has no title', o.key, false, true);
+            add('SBN-OLAP-MEASURE', 'This measure has no title', o.key, false, true);
             notDrawn.push('A measure with no title');
             continue;
         }
         if (measureNames.has(fold(name))) {
-            add('DDN-OLAP-MEASURE', `Two measures have the same title: ${name}`, o.key);
+            add('SBN-OLAP-MEASURE', `Two measures have the same title: ${name}`, o.key);
             notDrawn.push(`Measure left out (same title as another): ${name}`);
             continue;
         }
         if (!aggregation)
-            add('DDN-OLAP-MEASURE', `The measure ${name} needs an aggregation (sum, count, min, max or none)`, o.key, false, true);
+            add('SBN-OLAP-MEASURE', `The measure ${name} needs an aggregation (sum, count, min, max or none)`, o.key, false, true);
         else if (!OLAP_AGGREGATIONS.includes(aggregation))
-            add('DDN-OLAP-MEASURE', `Unknown aggregation word: ${aggregation}`, o.key, true);
+            add('SBN-OLAP-MEASURE', `Unknown aggregation word: ${aggregation}`, o.key, true);
         const usable = OLAP_AGGREGATIONS.includes(aggregation);
         if (!usable)
             notDrawn.push(`Measure not drawn: ${name} (aggregation ${aggregation ? 'not read: ' + aggregation : 'not written'})`);
@@ -182,45 +182,45 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         measures.push({ key: o.key, name, aggregation: usable ? aggregation : '', unit: text(o.unit), note: text(o.note) });
     }
     if (!measures.length)
-        add('DDN-OLAP-MEASURE', 'No measure is written');
+        add('SBN-OLAP-MEASURE', 'No measure is written');
     if (!factsIn.length)
-        add('DDN-OLAP-EMPTY', 'No fact is written');
+        add('SBN-OLAP-EMPTY', 'No fact is written');
     // The view: rows, columns, measures, slice, totals.
     const axis = (v, name) => {
         if (missing(v)) {
-            add('DDN-OLAP-VIEW', `${name} needs a dimension`, undefined, false, true);
+            add('SBN-OLAP-VIEW', `${name} needs a dimension`, undefined, false, true);
             return undefined;
         }
         const i = dimNames.get(fold(text(v)));
         if (i === undefined)
-            add('DDN-OLAP-VIEW', `${name} is not a dimension: ${text(v)}`, undefined, true);
+            add('SBN-OLAP-VIEW', `${name} is not a dimension: ${text(v)}`, undefined, true);
         return i;
     };
     const rowDim = axis(options.rows, 'rows');
     let colDim = axis(options.columns, 'columns');
     if (rowDim !== undefined && rowDim === colDim) {
-        add('DDN-OLAP-VIEW', 'rows and columns must be two different dimensions', undefined, true);
+        add('SBN-OLAP-VIEW', 'rows and columns must be two different dimensions', undefined, true);
         colDim = undefined;
     }
     const sliceAt = new Map(), sliceText = [];
     {
         const { ok, bad } = pairs(options.slice);
         for (const part of bad) {
-            add('DDN-OLAP-VIEW', `slice does not read: ${part}`, undefined, true);
+            add('SBN-OLAP-VIEW', `slice does not read: ${part}`, undefined, true);
             notDrawn.push(`Slice part not read: ${part}`);
         }
         for (const [dn, mn] of ok) {
             const di = dimNames.get(fold(dn)), mi = di === undefined ? undefined : dimensions[di].members.findIndex(m => fold(m.name) === fold(mn));
             if (di === undefined) {
-                add('DDN-OLAP-VIEW', `slice names an unknown dimension: ${dn}`, undefined, true);
+                add('SBN-OLAP-VIEW', `slice names an unknown dimension: ${dn}`, undefined, true);
                 notDrawn.push(`Slice part not read: ${dn} = ${mn}`);
             }
             else if (mi === undefined || mi < 0) {
-                add('DDN-OLAP-VIEW', `slice names an unknown member of ${dimensions[di].title}: ${mn}`, undefined, true);
+                add('SBN-OLAP-VIEW', `slice names an unknown member of ${dimensions[di].title}: ${mn}`, undefined, true);
                 notDrawn.push(`Slice part not read: ${dn} = ${mn}`);
             }
             else if (di === rowDim || di === colDim || sliceAt.has(di)) {
-                add('DDN-OLAP-VIEW', `slice names ${dimensions[di].title}, which is already in the rows, the columns or the slice`, undefined, true);
+                add('SBN-OLAP-VIEW', `slice names ${dimensions[di].title}, which is already in the rows, the columns or the slice`, undefined, true);
                 notDrawn.push(`Slice part not read: ${dn} = ${mn}`);
             }
             else {
@@ -237,7 +237,7 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         else if (t === 'false')
             totals = false;
         else
-            add('DDN-OLAP-VIEW', `show_totals must be true or false, not ${text(options.totals)}`, undefined, true);
+            add('SBN-OLAP-VIEW', `show_totals must be true or false, not ${text(options.totals)}`, undefined, true);
     }
     let shown = measures.map((m, i) => m.aggregation ? i : -1).filter(i => i >= 0);
     if (!missing(options.measures)) {
@@ -245,11 +245,11 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         for (const name of text(options.measures).split(',').map(p => p.trim()).filter(Boolean)) {
             const i = measureNames.get(fold(name));
             if (i === undefined) {
-                add('DDN-OLAP-VIEW', `measures names an unknown measure: ${name}`, undefined, true);
+                add('SBN-OLAP-VIEW', `measures names an unknown measure: ${name}`, undefined, true);
                 notDrawn.push(`Measure not read in measures: ${name}`);
             }
             else if (shown.includes(i)) {
-                add('DDN-OLAP-VIEW', `measures lists ${name} twice`, undefined, true);
+                add('SBN-OLAP-VIEW', `measures lists ${name} twice`, undefined, true);
                 notDrawn.push(`Measure listed twice in measures: ${name}`);
             }
             else if (!measures[i].aggregation)
@@ -264,13 +264,13 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         if (text(f.title) || text(f.note))
             factNotes.push(label + (text(f.note) ? ': ' + text(f.note) : ''));
         if (missing(f.at) || missing(f.values)) {
-            add('DDN-OLAP-FACT', `${label} needs ${missing(f.at) ? 'at' : 'values'}`, f.key, false, true);
+            add('SBN-OLAP-FACT', `${label} needs ${missing(f.at) ? 'at' : 'values'}`, f.key, false, true);
             left(missing(f.at) ? 'at is not written' : 'values is not written');
             return;
         }
         const a = pairs(f.at), v = pairs(f.values);
         let bad = false;
-        const fail = (message, why) => { add('DDN-OLAP-FACT', message, f.key, true); if (!bad)
+        const fail = (message, why) => { add('SBN-OLAP-FACT', message, f.key, true); if (!bad)
             left(why); bad = true; };
         for (const part of a.bad)
             fail(`${label}: at does not read: ${part}`, 'at does not read');
@@ -289,7 +289,7 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
             else {
                 at.set(di, mi);
                 if (!dimensions[di].members[mi].leaf)
-                    add('DDN-OLAP-FACT', `${label} names ${dimensions[di].members[mi].name}, which has children in ${dimensions[di].title}; name leaf members`, f.key);
+                    add('SBN-OLAP-FACT', `${label} names ${dimensions[di].members[mi].name}, which has children in ${dimensions[di].title}; name leaf members`, f.key);
             }
         }
         for (const [mn, vn] of v.ok) {
@@ -316,7 +316,7 @@ export function computeOlap(dimsIn, objectsIn, options = {}) {
         taken.set(sig, used);
         const lacking = [...needed].filter(d => !at.has(d)).map(d => dimensions[d].title);
         if (lacking.length) {
-            add('DDN-OLAP-FACT', `${label} does not name ${lacking.join(', ')}, so it is left out of the pivot`, f.key);
+            add('SBN-OLAP-FACT', `${label} does not name ${lacking.join(', ')}, so it is left out of the pivot`, f.key);
             left(`it does not name ${lacking.join(', ')}`);
             return;
         }

@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const { decoratePaper } = await import(pathToFileURL(join(root, '.work/builds/ddn/ddn/packages/presentation/src/stationery.js')));
-const ref = id => ({ file: 'paper.ddn', id });
+const { decoratePaper } = await import(pathToFileURL(join(root, '.work/builds/sbn/sbn/packages/presentation/src/stationery.js')));
+const ref = id => ({ file: 'paper.sbnd', id });
 function fixture(effective = {}, matrix = [1, 0, 0, 1, 0, 0]) {
     const bounds = { x: matrix[4], y: matrix[5], width: 240 * matrix[0], height: 160 * matrix[3] };
-    const definition = { ref: ref('Note'), file: 'paper.ddn', owner: 'definition', record: { id: 'Note', category: 'element', role: 'note', design: { state: 'accepted' } } };
+    const definition = { ref: ref('Note'), file: 'paper.sbnd', owner: 'definition', record: { id: 'Note', category: 'element', role: 'note', design: { state: 'accepted' } } };
     const text = { kind: 'text', runs: [{ text: 'The content remains editable', x: 12, y: 48, fontKey: 'sans', style: { fill: '#172230', 'font-size': 16 } }] };
     return { definition, view: { ref: ref('Board') }, effective, item: { occurrence: 'note:one', target: definition.ref, view: ref('Board'), layer: 'content', bounds, transform: matrix, primitives: [{ kind: 'rect', bounds: { x: 0, y: 0, width: 240, height: 160 }, paint: { fill: '#fff4a8', stroke: '#34444b', 'stroke-width': 1.5 } }, text], hitTargets: [{ id: 'note:one', target: definition.ref, bounds }], accessible: { role: 'graphics-symbol', label: 'Note', description: 'Accepted note' }, status: 'accepted', evidence: 'current' } };
 }
-const generated = entry => entry.item.primitives.filter(primitive => primitive.paint?.['ddn-decoration']);
+const generated = entry => entry.item.primitives.filter(primitive => primitive.paint?.['sbn-decoration']);
 const contains = (outer, inner) => inner.x >= outer.x - 1e-8 && inner.y >= outer.y - 1e-8 && inner.x + inner.width <= outer.x + outer.width + 1e-8 && inner.y + inner.height <= outer.y + outer.height + 1e-8;
 
 test('omitted effects preserve the exact scene and existing status', () => {
@@ -26,7 +26,7 @@ test('paper shadows have distinct silhouettes and preserve semantic outlines and
     const paths = [];
     for (const kind of ['offset', 'centre', 'corners', 'corner']) {
         const entry = fixture({ shadow: { kind, color: '#572140', opacity: .37, blur: 8, spread: 3, lift: 16 } }), original = structuredClone(entry);
-        const result = decoratePaper(entry), shadow = generated(result).find(primitive => primitive.paint['ddn-decoration'] === 'shadow');
+        const result = decoratePaper(entry), shadow = generated(result).find(primitive => primitive.paint['sbn-decoration'] === 'shadow');
         paths.push(shadow.d);
         assert.deepEqual(entry, original);
         assert.equal(result.item.hitTargets, entry.item.hitTargets);
@@ -42,7 +42,7 @@ test('paper shadows have distinct silhouettes and preserve semantic outlines and
 test('raised centre and corners use bottom silhouettes rather than a uniform halo', () => {
     for (const kind of ['centre', 'corners']) {
         const result = decoratePaper(fixture({ shadow: { kind, lift: 24, blur: 3.5 } }));
-        const shapes = generated(result).filter(primitive => primitive.paint['ddn-decoration'] === 'shadow');
+        const shapes = generated(result).filter(primitive => primitive.paint['sbn-decoration'] === 'shadow');
         assert.equal(shapes.length, 2, 'each silhouette has separate grounded contact strokes');
         const firstPoint = shapes[0].d.match(/^M([^,]+),([^H]+)/);
         assert.ok(Number(firstPoint[2]) > 120, 'the shadow silhouette begins near the lower edge');
@@ -87,7 +87,7 @@ test('handdrawn paper keeps its authored sketch outline and editable text', () =
     const entry = fixture({ style: { paper: 'pad', look: 'handdrawn' }, background: { color: '#e1c5f1' }, shadow: { kind: 'corners' } });
     const outline = { kind: 'path', d: 'M0 0 L240 1 L239 160 L1 159 Z', paint: { fill: '#fff', stroke: '#34444b', 'stroke-width': 1.5 } };
     entry.item.primitives[0] = outline;
-    const result = decoratePaper(entry), papers = generated(result).filter(primitive => primitive.paint['ddn-decoration'] === 'paper');
+    const result = decoratePaper(entry), papers = generated(result).filter(primitive => primitive.paint['sbn-decoration'] === 'paper');
     assert.ok(papers.some(primitive => primitive.d === outline.d && primitive.paint.fill === '#e1c5f1'));
     assert.ok(papers.some(primitive => primitive.d === outline.d && primitive.paint.fill === 'none' && primitive.paint.stroke === '#34444b'));
     assert.ok(result.item.primitives.includes(entry.item.primitives[1]));
@@ -102,7 +102,7 @@ test('all five attachment kinds use configurable vector colours without external
         const entry = fixture({ decorations: [{ kind, color: '#a844c2', opacity: .7 }] }), result = decoratePaper(entry);
         const parts = generated(result);
         assert.ok(parts.length > 2);
-        assert.ok(parts.every(primitive => primitive.kind === 'path' && primitive.paint['ddn-decoration'] === 'attachment'));
+        assert.ok(parts.every(primitive => primitive.kind === 'path' && primitive.paint['sbn-decoration'] === 'attachment'));
         assert.ok(parts.some(primitive => primitive.paint.fill === '#a844c2' || primitive.paint.stroke === '#a844c2'));
         assert.ok(parts.every(primitive => primitive.paint.opacity <= .7));
         assert.doesNotMatch(JSON.stringify(parts), /url\(|data:|https?:|NaN|Infinity/);

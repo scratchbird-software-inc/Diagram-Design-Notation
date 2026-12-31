@@ -1,8 +1,8 @@
-DDN RECIPE lineage.dataset@1: Dataset lineage
+SBN RECIPE lineage.dataset@1: Dataset lineage
 USE FOR: Where did this data come from, and how sure are we about each step?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Orders lineage as lineage.dataset@1
     element Orders as dataset : Orders export
@@ -31,4 +31,4 @@ NOTES:
 - Errors: a dataset derived from itself, directly or through others; an unreal extracted day. A dataset with no links is a warning.
 - Left out on purpose: columns, jobs and runs, importing from SQL or tools.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

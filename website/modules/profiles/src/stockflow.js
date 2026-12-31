@@ -66,7 +66,7 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
         for (const m of n.members ?? [])
             if (keys.has(m) && !flagged.has(m)) {
                 flagged.add(m);
-                add('DDN-STOCKFLOW-OUTSIDE', 'No element inside an element', m, true);
+                add('SBN-STOCKFLOW-OUTSIDE', 'No element inside an element', m, true);
             }
     // What each element is.
     const USED = { stock: ['symbol', 'initial', 'unit'], cloud: [], auxiliary: ['symbol', 'formula', 'unit'], constant: ['symbol', 'value', 'unit'] };
@@ -75,17 +75,17 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
         const kind = text(n.kind), title = text(n.title), label = title || 'Untitled';
         const all = fieldsText([['symbol', n.symbol], ['initial', n.initial], ['value', n.value], ['formula', n.formula], ['unit', n.unit], ['note', n.note]]), rest = all ? ` (${all})` : '';
         if (!kind) {
-            add('DDN-STOCKFLOW-KIND', 'This element needs a kind (stock, cloud, auxiliary or constant)', n.key, false, true);
+            add('SBN-STOCKFLOW-KIND', 'This element needs a kind (stock, cloud, auxiliary or constant)', n.key, false, true);
             notDrawn.push(`No kind written: ${label}${rest}`);
             continue;
         }
         if (kind === 'flow') {
-            add('DDN-STOCKFLOW-OUTSIDE', 'A flow is a connector, not an element', n.key, true);
+            add('SBN-STOCKFLOW-OUTSIDE', 'A flow is a connector, not an element', n.key, true);
             notDrawn.push(`Written as an element, not read as a flow: ${label}${rest}`);
             continue;
         }
         if (!STOCKFLOW_KINDS.includes(kind)) {
-            add('DDN-STOCKFLOW-KIND', `Unknown kind: ${kind}`, n.key, true);
+            add('SBN-STOCKFLOW-KIND', `Unknown kind: ${kind}`, n.key, true);
             notDrawn.push(`${label} (kind written: ${kind}${all ? ', ' + all : ''})`);
             continue;
         }
@@ -93,60 +93,60 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
         const written = [['symbol', n.symbol], ['initial', n.initial], ['value', n.value], ['formula', n.formula], ['unit', n.unit]];
         for (const [name, v] of written)
             if (!missing(v) && !USED[k].includes(name)) {
-                add('DDN-STOCKFLOW-KIND', `${name} is not used by ${/^[aeiou]/.test(k) ? 'an' : 'a'} ${k} and is not drawn in the picture`, n.key);
+                add('SBN-STOCKFLOW-KIND', `${name} is not used by ${/^[aeiou]/.test(k) ? 'an' : 'a'} ${k} and is not drawn in the picture`, n.key);
                 extras.push(`${name} ${text(v)}`);
                 notDrawn.push(`${label}: ${name} ${text(v)} (not used by ${/^[aeiou]/.test(k) ? 'an' : 'a'} ${k})`);
             }
         if (k !== 'cloud' && !title) {
-            add('DDN-STOCKFLOW-SYMBOL', `This ${k} has no title`, n.key, false, true);
+            add('SBN-STOCKFLOW-SYMBOL', `This ${k} has no title`, n.key, false, true);
         }
         let symbol = '';
         if (k !== 'cloud') {
             symbol = text(n.symbol);
             if (symbol && !IDENTIFIER.test(symbol)) {
-                add('DDN-STOCKFLOW-SYMBOL', `The symbol ${symbol} must be letters, digits and _, not starting with a digit`, n.key, true);
+                add('SBN-STOCKFLOW-SYMBOL', `The symbol ${symbol} must be letters, digits and _, not starting with a digit`, n.key, true);
                 symbol = '';
             }
             else if (!symbol && IDENTIFIER.test(title))
                 symbol = title;
             if (symbol && RESERVED.has(symbol)) {
-                add('DDN-STOCKFLOW-SYMBOL', `${symbol} is reserved (time and the function names cannot be symbols)`, n.key, true);
+                add('SBN-STOCKFLOW-SYMBOL', `${symbol} is reserved (time and the function names cannot be symbols)`, n.key, true);
                 symbol = '';
             }
             else if (symbol && symbols.has(symbol)) {
-                add('DDN-STOCKFLOW-SYMBOL', `Two elements have the symbol ${symbol}`, n.key, true);
+                add('SBN-STOCKFLOW-SYMBOL', `Two elements have the symbol ${symbol}`, n.key, true);
                 symbol = '';
             }
         }
         let initial, value;
         if (k === 'stock') {
             if (missing(n.initial))
-                add('DDN-STOCKFLOW-VALUE', `${label} needs an initial value`, n.key, false, true);
+                add('SBN-STOCKFLOW-VALUE', `${label} needs an initial value`, n.key, false, true);
             else {
                 initial = stockFlowRead(n.initial);
                 if (initial === undefined)
-                    add('DDN-STOCKFLOW-VALUE', `The initial value of ${label} is not a number: ${text(n.initial)}`, n.key, true);
+                    add('SBN-STOCKFLOW-VALUE', `The initial value of ${label} is not a number: ${text(n.initial)}`, n.key, true);
             }
         }
         if (k === 'constant') {
             if (missing(n.value))
-                add('DDN-STOCKFLOW-VALUE', `${label} needs a value`, n.key, false, true);
+                add('SBN-STOCKFLOW-VALUE', `${label} needs a value`, n.key, false, true);
             else {
                 value = stockFlowRead(n.value);
                 if (value === undefined)
-                    add('DDN-STOCKFLOW-VALUE', `The value of ${label} is not a number: ${text(n.value)}`, n.key, true);
+                    add('SBN-STOCKFLOW-VALUE', `The value of ${label} is not a number: ${text(n.value)}`, n.key, true);
             }
         }
         const at = nodes.length;
         if (k === 'auxiliary') {
             if (missing(n.formula))
-                add('DDN-STOCKFLOW-EXPRESSION', `${label} needs a formula`, n.key, false, true);
+                add('SBN-STOCKFLOW-EXPRESSION', `${label} needs a formula`, n.key, false, true);
             else {
                 const p = parseExpression(text(n.formula));
                 if (p.ok)
                     exprs.set(at, { ast: p.ast, what: `the formula of ${label}` });
                 else
-                    add('DDN-STOCKFLOW-EXPRESSION', `The formula of ${label} does not read: ${p.error.message} (position ${p.error.position})`, n.key, true);
+                    add('SBN-STOCKFLOW-EXPRESSION', `The formula of ${label} does not read: ${p.error.message} (position ${p.error.position})`, n.key, true);
             }
         }
         if (symbol)
@@ -158,46 +158,46 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
     }
     const stocks = nodes.map((n, i) => n.kind === 'stock' ? i : -1).filter(i => i >= 0);
     if (!stocks.length)
-        add('DDN-STOCKFLOW-EMPTY', 'No stock is written');
+        add('SBN-STOCKFLOW-EMPTY', 'No stock is written');
     // The flows.
     const flows = [], flowExpr = new Map();
     flowsIn.forEach((f, i) => {
         const kind = text(f.kind), name = text(f.name), label = name || `Flow ${i + 1}`;
         if (kind && kind !== 'flow') {
             if (STOCKFLOW_KINDS.includes(kind))
-                add('DDN-STOCKFLOW-OUTSIDE', `A connector must not have the kind ${kind}`, f.key, true);
+                add('SBN-STOCKFLOW-OUTSIDE', `A connector must not have the kind ${kind}`, f.key, true);
             else
-                add('DDN-STOCKFLOW-KIND', `A flow kind must be flow, not ${kind}`, f.key, true);
+                add('SBN-STOCKFLOW-KIND', `A flow kind must be flow, not ${kind}`, f.key, true);
         }
         const a = index.get(f.from), z = index.get(f.to), ends = [a, z].map(e => e === undefined ? undefined : nodes[e]);
         const bad = ends.some(e => !e || (e.kind !== 'stock' && e.kind !== 'cloud'));
         const rest = fieldsText([['rate', f.rate], ['unit', f.unit], ['note', f.note]]), tail = rest ? ` (${rest})` : '';
         if (bad) {
-            add('DDN-STOCKFLOW-FLOW', `${label}: both ends of a flow must be a stock or a cloud`, f.key, true);
+            add('SBN-STOCKFLOW-FLOW', `${label}: both ends of a flow must be a stock or a cloud`, f.key, true);
             notDrawn.push(`Flow not drawn (an end is not a stock or a cloud): ${label}${tail}`);
             return;
         }
         if (a === z) {
-            add('DDN-STOCKFLOW-FLOW', `${label}: a flow must join two different elements`, f.key, true);
+            add('SBN-STOCKFLOW-FLOW', `${label}: a flow must join two different elements`, f.key, true);
             notDrawn.push(`Flow not drawn (it starts and ends at the same element): ${label}${tail}`);
             return;
         }
         if (ends[0].kind === 'cloud' && ends[1].kind === 'cloud') {
-            add('DDN-STOCKFLOW-FLOW', `${label}: a flow between two clouds changes nothing`, f.key, true);
+            add('SBN-STOCKFLOW-FLOW', `${label}: a flow between two clouds changes nothing`, f.key, true);
             notDrawn.push(`Flow not drawn (cloud to cloud): ${label}${tail}`);
             return;
         }
         const u0 = ends[0].kind === 'stock' ? fold(ends[0].unit) : '', u1 = ends[1].kind === 'stock' ? fold(ends[1].unit) : '';
         if (u0 && u1 && u0 !== u1)
-            add('DDN-STOCKFLOW-UNIT', `${label} joins stocks written in different units: ${ends[0].unit} and ${ends[1].unit}`, f.key);
+            add('SBN-STOCKFLOW-UNIT', `${label} joins stocks written in different units: ${ends[0].unit} and ${ends[1].unit}`, f.key);
         if (missing(f.rate))
-            add('DDN-STOCKFLOW-EXPRESSION', `${label} needs a rate`, f.key, false, true);
+            add('SBN-STOCKFLOW-EXPRESSION', `${label} needs a rate`, f.key, false, true);
         else {
             const p = parseExpression(text(f.rate));
             if (p.ok)
                 flowExpr.set(flows.length, { ast: p.ast, what: `the rate of ${label}` });
             else
-                add('DDN-STOCKFLOW-EXPRESSION', `The rate of ${label} does not read: ${p.error.message} (position ${p.error.position})`, f.key, true);
+                add('SBN-STOCKFLOW-EXPRESSION', `The rate of ${label} does not read: ${p.error.message} (position ${p.error.position})`, f.key, true);
         }
         flows.push({ key: f.key, from: a, to: z, name, unit: text(f.unit), rate: text(f.rate), note: text(f.note) });
         if (text(f.note))
@@ -206,7 +206,7 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
     // The symbols an expression reads must be written: stocks, auxiliaries, constants and time.
     const checkSymbols = (e, key) => { for (const s of freeSymbols(e.ast))
         if (s !== 'time' && !symbols.has(s))
-            add('DDN-STOCKFLOW-EXPRESSION', `${e.what} reads ${s}, which is not a stock, an auxiliary or a constant`, key, true); };
+            add('SBN-STOCKFLOW-EXPRESSION', `${e.what} reads ${s}, which is not a stock, an auxiliary or a constant`, key, true); };
     for (const [i, e] of exprs)
         checkSymbols(e, nodes[i].key);
     for (const [i, e] of flowExpr)
@@ -217,40 +217,40 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
         auxNames.set(i, n.symbol || `\0aux${i}`); });
     const order = dependencyOrder([...auxNames].map(([i, name]) => [name, exprs.get(i).ast]));
     if (!order.ok)
-        add('DDN-STOCKFLOW-CYCLE', `The auxiliaries read each other in a loop: ${order.cycle.join(' to ')}`, undefined, true);
+        add('SBN-STOCKFLOW-CYCLE', `The auxiliaries read each other in a loop: ${order.cycle.join(' to ')}`, undefined, true);
     // The view options.
     let step, horizon, n, every;
     if (missing(options.step))
-        add('DDN-STOCKFLOW-OPTION', 'step needs a number', undefined, false, true);
+        add('SBN-STOCKFLOW-OPTION', 'step needs a number', undefined, false, true);
     else {
         step = stockFlowRead(options.step);
         if (step === undefined || step <= 0) {
-            add('DDN-STOCKFLOW-OPTION', `step must be a number above zero, not ${text(options.step)}`, undefined, true);
+            add('SBN-STOCKFLOW-OPTION', `step must be a number above zero, not ${text(options.step)}`, undefined, true);
             step = undefined;
         }
     }
     if (missing(options.horizon))
-        add('DDN-STOCKFLOW-OPTION', 'horizon needs a number', undefined, false, true);
+        add('SBN-STOCKFLOW-OPTION', 'horizon needs a number', undefined, false, true);
     else {
         horizon = stockFlowRead(options.horizon);
         if (horizon === undefined || horizon <= 0) {
-            add('DDN-STOCKFLOW-OPTION', `horizon must be a number above zero, not ${text(options.horizon)}`, undefined, true);
+            add('SBN-STOCKFLOW-OPTION', `horizon must be a number above zero, not ${text(options.horizon)}`, undefined, true);
             horizon = undefined;
         }
     }
     if (step !== undefined && horizon !== undefined) {
         const ratio = horizon / step, whole = Math.round(ratio);
         if (whole < 1 || Math.abs(ratio - whole) > 1e-9 * Math.max(1, ratio))
-            add('DDN-STOCKFLOW-OPTION', `horizon must be a whole number of steps: ${formatNumber(horizon)} divided by ${formatNumber(step)} is ${formatNumber(ratio)}`, undefined, true);
+            add('SBN-STOCKFLOW-OPTION', `horizon must be a whole number of steps: ${formatNumber(horizon)} divided by ${formatNumber(step)} is ${formatNumber(ratio)}`, undefined, true);
         else if (whole > STOCKFLOW_MAX_STEPS)
-            add('DDN-STOCKFLOW-OPTION', `${whole} steps are more than the limit of ${STOCKFLOW_MAX_STEPS}; nothing is cut short`, undefined, true);
+            add('SBN-STOCKFLOW-OPTION', `${whole} steps are more than the limit of ${STOCKFLOW_MAX_STEPS}; nothing is cut short`, undefined, true);
         else
             n = whole;
     }
     if (!missing(options.reportEvery)) {
         const t = text(options.reportEvery);
         if (!/^\d+$/.test(t) || Number(t) < 1)
-            add('DDN-STOCKFLOW-OPTION', `report_every must be a whole number of steps of at least 1, not ${t}`, undefined, true);
+            add('SBN-STOCKFLOW-OPTION', `report_every must be a whole number of steps of at least 1, not ${t}`, undefined, true);
         else
             every = Number(t);
     }
@@ -258,7 +258,7 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
         every ??= stockFlowDefaultEvery(n);
         const rows = stockFlowReportSteps(n, every).length;
         if (rows > STOCKFLOW_MAX_ROWS) {
-            add('DDN-STOCKFLOW-OPTION', `report_every ${every} gives ${rows} rows, more than the limit of ${STOCKFLOW_MAX_ROWS}`, undefined, true);
+            add('SBN-STOCKFLOW-OPTION', `report_every ${every} gives ${rows} rows, more than the limit of ${STOCKFLOW_MAX_ROWS}`, undefined, true);
             every = undefined;
         }
     }
@@ -305,9 +305,9 @@ export function computeStockFlow(nodesIn, flowsIn, options = {}) {
         catch (e) {
             if (!(e instanceof Stop))
                 throw e;
-            add('DDN-STOCKFLOW-SIMULATION', `The simulation stopped in step ${e.step} of ${n} at time ${formatNumber(e.time)}: ${e.message}`, undefined, true);
+            add('SBN-STOCKFLOW-SIMULATION', `The simulation stopped in step ${e.step} of ${n} at time ${formatNumber(e.time)}: ${e.message}`, undefined, true);
         }
     }
-    return { nodes, flows, stocks, simulation, notSimulated: simulation ? [] : [...new Set(blockers.length ? blockers : issues.filter(x => x.code === 'DDN-STOCKFLOW-EMPTY').map(x => x.message))], notes, notDrawn, issues };
+    return { nodes, flows, stocks, simulation, notSimulated: simulation ? [] : [...new Set(blockers.length ? blockers : issues.filter(x => x.code === 'SBN-STOCKFLOW-EMPTY').map(x => x.message))], notes, notDrawn, issues };
 }
 //# sourceMappingURL=stockflow.js.map

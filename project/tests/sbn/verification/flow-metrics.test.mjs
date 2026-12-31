@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {listRecords}=await load('model');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const example=readFileSync('website/examples/basics/151-flow-metrics.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/151-flow-metrics.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text){
@@ -18,7 +18,7 @@ async function scene(text){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('flow.metrics@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id:'flow'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id:'flow'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -26,7 +26,7 @@ async function scene(text){
 const texts=item=>(item.primitives??[]).filter(p=>p.kind==='text').flatMap(p=>p.runs.map(r=>r.text));
 const codes=report=>report.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const item=(t,x)=>`    element "${t}" as object\n        with\n            metadata\n                x_flow\n${x}`;
-const view=(options,...items)=>`version ddn-next-1\n\nview "flow" as "flow.metrics@1"\n    with\n        id "flow"\n${options}${items.join('')}`;
+const view=(options,...items)=>`version sbnd_v1.00\n\nview "flow" as "flow.metrics@1"\n    with\n        id "flow"\n${options}${items.join('')}`;
 const OPTIONS='        projection\n            options\n                cutoff "2026-03-31"\n';
 const dates=(a,s,f)=>[a&&`                    arrived "${a}"\n`,s&&`                    started "${s}"\n`,f&&`                    finished "${f}"\n`].filter(Boolean).join('');
 
@@ -42,30 +42,30 @@ test('the example shows the figures worked out from its dates',async()=>{
 });
 test('a view with no cutoff is an error',async()=>{
  const report=await verify(view('',item('A',dates('2026-03-01','2026-03-02'))));
- assert.equal(report.outcome,'invalid');assert.ok(codes(report).includes('DDN-FLOW-CUTOFF'));
+ assert.equal(report.outcome,'invalid');assert.ok(codes(report).includes('SBN-FLOW-CUTOFF'));
 });
 test('while drafting, a missing cutoff is a warning, so an empty view can be edited',async()=>{
  const report=await verify(view('',item('A',dates('2026-03-01','2026-03-02'))),'semantic');
- assert.equal(report.outcome,'valid');assert.deepEqual(report.diagnostics.filter(d=>d.code==='DDN-FLOW-CUTOFF').map(d=>d.severity),['warning']);
+ assert.equal(report.outcome,'valid');assert.deepEqual(report.diagnostics.filter(d=>d.code==='SBN-FLOW-CUTOFF').map(d=>d.severity),['warning']);
 });
 test('a date that is not a real day, and a cutoff that is not, are errors',async()=>{
- assert.ok(codes(await verify(view(OPTIONS,item('A',dates('2026-02-30'))))).includes('DDN-FLOW-DATES'));
- assert.ok(codes(await verify(view(OPTIONS.replace('2026-03-31','soon'),item('A',dates('2026-03-01'))))).includes('DDN-FLOW-DATES'));
+ assert.ok(codes(await verify(view(OPTIONS,item('A',dates('2026-02-30'))))).includes('SBN-FLOW-DATES'));
+ assert.ok(codes(await verify(view(OPTIONS.replace('2026-03-31','soon'),item('A',dates('2026-03-01'))))).includes('SBN-FLOW-DATES'));
 });
 test('a finish with no start, and a finish before the start, are errors; the start is not guessed',async()=>{
  const none=await verify(view(OPTIONS,item('A',dates('2026-03-01',undefined,'2026-03-05'))));
- assert.equal(none.outcome,'invalid');assert.deepEqual(codes(none),['DDN-FLOW-DATES']);
- assert.deepEqual(codes(await verify(view(OPTIONS,item('A',dates(undefined,'2026-03-05','2026-03-04'))))),['DDN-FLOW-DATES']);
+ assert.equal(none.outcome,'invalid');assert.deepEqual(codes(none),['SBN-FLOW-DATES']);
+ assert.deepEqual(codes(await verify(view(OPTIONS,item('A',dates(undefined,'2026-03-05','2026-03-04'))))),['SBN-FLOW-DATES']);
 });
 test('two finish dates are an error: reopened items are not supported',async()=>{
  const text=view(OPTIONS,item('A',dates(undefined,'2026-03-01')+'                    finished\n                        item "2026-03-05"\n                        item "2026-03-09"\n'));
  const report=await verify(text);
- assert.equal(report.outcome,'invalid');assert.deepEqual(codes(report),['DDN-FLOW-DATES']);
+ assert.equal(report.outcome,'invalid');assert.deepEqual(codes(report),['SBN-FLOW-DATES']);
 });
 test('a date after the cutoff is a warning; the item is ignored and not drawn',async()=>{
  const text=view(OPTIONS,item('Past',dates('2026-03-01','2026-03-02','2026-03-05')),item('Future',dates(undefined,'2026-04-02')));
  const report=await verify(text);
- assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['DDN-FLOW-AFTERCUTOFF']);
+ assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['SBN-FLOW-AFTERCUTOFF']);
  const t=(await scene(text)).upsert.flatMap(texts);
  assert.ok(t.includes('Past'));assert.ok(!t.includes('Future'));
 });

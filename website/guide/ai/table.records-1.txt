@@ -1,8 +1,8 @@
-DDN RECIPE table.records@1: Record table
+SBN RECIPE table.records@1: Record table
 USE FOR: What the values are for each record, as a plain table.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 element North as object : North region
     with
@@ -49,4 +49,4 @@ NOTES:
 - Missing values are an error by default; give every row every value.
 - The view has no elements of its own: the rows are declared at file level.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -1,8 +1,8 @@
-DDN RECIPE retro.board@1: Retrospective board
+SBN RECIPE retro.board@1: Retrospective board
 USE FOR: What the team wrote in a retrospective: the prompts, what people said, the themes grouped from it and the actions agreed, with owners and follow-up.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Retro as retro.board@1
     with
@@ -36,4 +36,4 @@ NOTES:
 - Errors: an unknown kind, a link between another pair. Warnings: a bad status word, an open action with no owner, a done action with no followup, a theme with no contributions.
 - Left out: anonymity guarantees, mood or safety scores, voting, dates worked out from due.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

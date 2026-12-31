@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:v1"
     with
@@ -44,184 +44,184 @@ publication "publication:main"
             minimum_text 10.666666666666666
 
 
-element "ddn.fieldguide.diff::before.store" as "cache"
+element "sbn.fieldguide.diff::before.store" as "cache"
     with
-        id "ddn.fieldguide.diff::before.store"
+        id "sbn.fieldguide.diff::before.store"
         title "Shared store"
 
 
-element "ddn.fieldguide.diff::before.legacy" as "queue"
+element "sbn.fieldguide.diff::before.legacy" as "queue"
     with
-        id "ddn.fieldguide.diff::before.legacy"
+        id "sbn.fieldguide.diff::before.legacy"
         title "Legacy queue"
 
 
-element "ddn.fieldguide.diff::before.worker" as "service"
+element "sbn.fieldguide.diff::before.worker" as "service"
     with
-        id "ddn.fieldguide.diff::before.worker"
+        id "sbn.fieldguide.diff::before.worker"
         title "Worker v1"
 
 
-relation "ddn.fieldguide.diff::before.r1" as "flow"
+relation "sbn.fieldguide.diff::before.r1" as "flow"
     with
-        id "ddn.fieldguide.diff::before.r1"
+        id "sbn.fieldguide.diff::before.r1"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.diff::before.store"
+                    id "sbn.fieldguide.diff::before.store"
             item
                 definition
-                    id "ddn.fieldguide.diff::before.legacy"
+                    id "sbn.fieldguide.diff::before.legacy"
 
 
-relation "ddn.fieldguide.diff::before.r2" as "flow"
+relation "sbn.fieldguide.diff::before.r2" as "flow"
     with
-        id "ddn.fieldguide.diff::before.r2"
+        id "sbn.fieldguide.diff::before.r2"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.diff::before.store"
+                    id "sbn.fieldguide.diff::before.store"
             item
                 definition
-                    id "ddn.fieldguide.diff::before.worker"
+                    id "sbn.fieldguide.diff::before.worker"
 
 
-element "ddn.fieldguide.diff::after.store" as "cache"
+element "sbn.fieldguide.diff::after.store" as "cache"
     with
-        id "ddn.fieldguide.diff::after.store"
+        id "sbn.fieldguide.diff::after.store"
         title "Shared store"
 
 
-element "ddn.fieldguide.diff::after.worker" as "service"
+element "sbn.fieldguide.diff::after.worker" as "service"
     with
-        id "ddn.fieldguide.diff::after.worker"
+        id "sbn.fieldguide.diff::after.worker"
         title "Worker v2"
 
 
-element "ddn.fieldguide.diff::after.ingest" as "service"
+element "sbn.fieldguide.diff::after.ingest" as "service"
     with
-        id "ddn.fieldguide.diff::after.ingest"
+        id "sbn.fieldguide.diff::after.ingest"
         title "New ingest"
 
 
-relation "ddn.fieldguide.diff::after.r2" as "flow"
+relation "sbn.fieldguide.diff::after.r2" as "flow"
     with
-        id "ddn.fieldguide.diff::after.r2"
+        id "sbn.fieldguide.diff::after.r2"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.diff::after.store"
+                    id "sbn.fieldguide.diff::after.store"
             item
                 definition
-                    id "ddn.fieldguide.diff::after.worker"
+                    id "sbn.fieldguide.diff::after.worker"
 
 
-relation "ddn.fieldguide.diff::after.r3" as "flow"
+relation "sbn.fieldguide.diff::after.r3" as "flow"
     with
-        id "ddn.fieldguide.diff::after.r3"
+        id "sbn.fieldguide.diff::after.r3"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.diff::after.worker"
+                    id "sbn.fieldguide.diff::after.worker"
             item
                 definition
-                    id "ddn.fieldguide.diff::after.ingest"
+                    id "sbn.fieldguide.diff::after.ingest"
 
 
-element "ddn.fieldguide.diff::main::unchanged::store" as "cache"
+element "sbn.fieldguide.diff::main::unchanged::store" as "cache"
     with
-        id "ddn.fieldguide.diff::main::unchanged::store"
+        id "sbn.fieldguide.diff::main::unchanged::store"
         title "Shared store"
 
 
-element "ddn.fieldguide.diff::main::removed::legacy" as "queue"
+element "sbn.fieldguide.diff::main::removed::legacy" as "queue"
     with
-        id "ddn.fieldguide.diff::main::removed::legacy"
+        id "sbn.fieldguide.diff::main::removed::legacy"
         title "Legacy queue"
 
 
-element "ddn.fieldguide.diff::main::changed::worker" as "service"
+element "sbn.fieldguide.diff::main::changed::worker" as "service"
     with
-        id "ddn.fieldguide.diff::main::changed::worker"
+        id "sbn.fieldguide.diff::main::changed::worker"
         title "Worker v1"
 
 
-element "ddn.fieldguide.diff::main::added::ingest" as "service"
+element "sbn.fieldguide.diff::main::added::ingest" as "service"
     with
-        id "ddn.fieldguide.diff::main::added::ingest"
+        id "sbn.fieldguide.diff::main::added::ingest"
         title "New ingest"
 
 
-relation "ddn.fieldguide.diff::main::removed::r1" as "flow"
+relation "sbn.fieldguide.diff::main::removed::r1" as "flow"
     with
-        id "ddn.fieldguide.diff::main::removed::r1"
+        id "sbn.fieldguide.diff::main::removed::r1"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.diff::main::unchanged::store"
+                    id "sbn.fieldguide.diff::main::unchanged::store"
             item
                 definition
-                    id "ddn.fieldguide.diff::main::removed::legacy"
+                    id "sbn.fieldguide.diff::main::removed::legacy"
 
 
-relation "ddn.fieldguide.diff::main::unchanged::r2" as "flow"
+relation "sbn.fieldguide.diff::main::unchanged::r2" as "flow"
     with
-        id "ddn.fieldguide.diff::main::unchanged::r2"
+        id "sbn.fieldguide.diff::main::unchanged::r2"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.diff::main::unchanged::store"
+                    id "sbn.fieldguide.diff::main::unchanged::store"
             item
                 definition
-                    id "ddn.fieldguide.diff::main::changed::worker"
+                    id "sbn.fieldguide.diff::main::changed::worker"
 
 
-relation "ddn.fieldguide.diff::main::added::r3" as "flow"
+relation "sbn.fieldguide.diff::main::added::r3" as "flow"
     with
-        id "ddn.fieldguide.diff::main::added::r3"
+        id "sbn.fieldguide.diff::main::added::r3"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.diff::main::changed::worker"
+                    id "sbn.fieldguide.diff::main::changed::worker"
             item
                 definition
-                    id "ddn.fieldguide.diff::main::added::ingest"
+                    id "sbn.fieldguide.diff::main::added::ingest"
 
 
-view "v1" as "ddn@1"
+view "v1" as "sbn@1"
     with
         id "v1"
         title "Before"
         selection
             include
                 item
-                    id "ddn.fieldguide.diff::before.store"
+                    id "sbn.fieldguide.diff::before.store"
                 item
-                    id "ddn.fieldguide.diff::before.legacy"
+                    id "sbn.fieldguide.diff::before.legacy"
                 item
-                    id "ddn.fieldguide.diff::before.worker"
+                    id "sbn.fieldguide.diff::before.worker"
                 item
-                    id "ddn.fieldguide.diff::before.r1"
+                    id "sbn.fieldguide.diff::before.r1"
                 item
-                    id "ddn.fieldguide.diff::before.r2"
+                    id "sbn.fieldguide.diff::before.r2"
             exclude
                 item
-                    id "ddn.fieldguide.diff::after.r2"
+                    id "sbn.fieldguide.diff::after.r2"
                 item
-                    id "ddn.fieldguide.diff::after.r3"
+                    id "sbn.fieldguide.diff::after.r3"
                 item
-                    id "ddn.fieldguide.diff::main::removed::r1"
+                    id "sbn.fieldguide.diff::main::removed::r1"
                 item
-                    id "ddn.fieldguide.diff::main::unchanged::r2"
+                    id "sbn.fieldguide.diff::main::unchanged::r2"
                 item
-                    id "ddn.fieldguide.diff::main::added::r3"
+                    id "sbn.fieldguide.diff::main::added::r3"
         layout
             center "pins"
             algorithm "auto"
@@ -230,54 +230,54 @@ view "v1" as "ddn@1"
         publication
             id "publication:v1"
 
-    use "ddn.fieldguide.diff::before.store" named "appearance:v1:ddn.fieldguide.diff::before.store"
+    use "sbn.fieldguide.diff::before.store" named "appearance:v1:sbn.fieldguide.diff::before.store"
         with
-            id "appearance:v1:ddn.fieldguide.diff::before.store"
+            id "appearance:v1:sbn.fieldguide.diff::before.store"
 
-    use "ddn.fieldguide.diff::before.legacy" named "appearance:v1:ddn.fieldguide.diff::before.legacy"
+    use "sbn.fieldguide.diff::before.legacy" named "appearance:v1:sbn.fieldguide.diff::before.legacy"
         with
-            id "appearance:v1:ddn.fieldguide.diff::before.legacy"
+            id "appearance:v1:sbn.fieldguide.diff::before.legacy"
 
-    use "ddn.fieldguide.diff::before.worker" named "appearance:v1:ddn.fieldguide.diff::before.worker"
+    use "sbn.fieldguide.diff::before.worker" named "appearance:v1:sbn.fieldguide.diff::before.worker"
         with
-            id "appearance:v1:ddn.fieldguide.diff::before.worker"
+            id "appearance:v1:sbn.fieldguide.diff::before.worker"
 
-    use "ddn.fieldguide.diff::before.r1" named "appearance:v1:ddn.fieldguide.diff::before.r1"
+    use "sbn.fieldguide.diff::before.r1" named "appearance:v1:sbn.fieldguide.diff::before.r1"
         with
-            id "appearance:v1:ddn.fieldguide.diff::before.r1"
+            id "appearance:v1:sbn.fieldguide.diff::before.r1"
 
-    use "ddn.fieldguide.diff::before.r2" named "appearance:v1:ddn.fieldguide.diff::before.r2"
+    use "sbn.fieldguide.diff::before.r2" named "appearance:v1:sbn.fieldguide.diff::before.r2"
         with
-            id "appearance:v1:ddn.fieldguide.diff::before.r2"
+            id "appearance:v1:sbn.fieldguide.diff::before.r2"
 
 
-view "v2" as "ddn@1"
+view "v2" as "sbn@1"
     with
         id "v2"
         title "After"
         selection
             include
                 item
-                    id "ddn.fieldguide.diff::after.store"
+                    id "sbn.fieldguide.diff::after.store"
                 item
-                    id "ddn.fieldguide.diff::after.worker"
+                    id "sbn.fieldguide.diff::after.worker"
                 item
-                    id "ddn.fieldguide.diff::after.ingest"
+                    id "sbn.fieldguide.diff::after.ingest"
                 item
-                    id "ddn.fieldguide.diff::after.r2"
+                    id "sbn.fieldguide.diff::after.r2"
                 item
-                    id "ddn.fieldguide.diff::after.r3"
+                    id "sbn.fieldguide.diff::after.r3"
             exclude
                 item
-                    id "ddn.fieldguide.diff::before.r1"
+                    id "sbn.fieldguide.diff::before.r1"
                 item
-                    id "ddn.fieldguide.diff::before.r2"
+                    id "sbn.fieldguide.diff::before.r2"
                 item
-                    id "ddn.fieldguide.diff::main::removed::r1"
+                    id "sbn.fieldguide.diff::main::removed::r1"
                 item
-                    id "ddn.fieldguide.diff::main::unchanged::r2"
+                    id "sbn.fieldguide.diff::main::unchanged::r2"
                 item
-                    id "ddn.fieldguide.diff::main::added::r3"
+                    id "sbn.fieldguide.diff::main::added::r3"
         layout
             center "pins"
             algorithm "auto"
@@ -286,56 +286,56 @@ view "v2" as "ddn@1"
         publication
             id "publication:v2"
 
-    use "ddn.fieldguide.diff::after.store" named "appearance:v2:ddn.fieldguide.diff::after.store"
+    use "sbn.fieldguide.diff::after.store" named "appearance:v2:sbn.fieldguide.diff::after.store"
         with
-            id "appearance:v2:ddn.fieldguide.diff::after.store"
+            id "appearance:v2:sbn.fieldguide.diff::after.store"
 
-    use "ddn.fieldguide.diff::after.worker" named "appearance:v2:ddn.fieldguide.diff::after.worker"
+    use "sbn.fieldguide.diff::after.worker" named "appearance:v2:sbn.fieldguide.diff::after.worker"
         with
-            id "appearance:v2:ddn.fieldguide.diff::after.worker"
+            id "appearance:v2:sbn.fieldguide.diff::after.worker"
 
-    use "ddn.fieldguide.diff::after.ingest" named "appearance:v2:ddn.fieldguide.diff::after.ingest"
+    use "sbn.fieldguide.diff::after.ingest" named "appearance:v2:sbn.fieldguide.diff::after.ingest"
         with
-            id "appearance:v2:ddn.fieldguide.diff::after.ingest"
+            id "appearance:v2:sbn.fieldguide.diff::after.ingest"
 
-    use "ddn.fieldguide.diff::after.r2" named "appearance:v2:ddn.fieldguide.diff::after.r2"
+    use "sbn.fieldguide.diff::after.r2" named "appearance:v2:sbn.fieldguide.diff::after.r2"
         with
-            id "appearance:v2:ddn.fieldguide.diff::after.r2"
+            id "appearance:v2:sbn.fieldguide.diff::after.r2"
 
-    use "ddn.fieldguide.diff::after.r3" named "appearance:v2:ddn.fieldguide.diff::after.r3"
+    use "sbn.fieldguide.diff::after.r3" named "appearance:v2:sbn.fieldguide.diff::after.r3"
         with
-            id "appearance:v2:ddn.fieldguide.diff::after.r3"
+            id "appearance:v2:sbn.fieldguide.diff::after.r3"
 
 
-view "main" as "ddn@1"
+view "main" as "sbn@1"
     with
         id "main"
         title "Before → after"
         selection
             include
                 item
-                    id "ddn.fieldguide.diff::main::unchanged::store"
+                    id "sbn.fieldguide.diff::main::unchanged::store"
                 item
-                    id "ddn.fieldguide.diff::main::removed::legacy"
+                    id "sbn.fieldguide.diff::main::removed::legacy"
                 item
-                    id "ddn.fieldguide.diff::main::changed::worker"
+                    id "sbn.fieldguide.diff::main::changed::worker"
                 item
-                    id "ddn.fieldguide.diff::main::added::ingest"
+                    id "sbn.fieldguide.diff::main::added::ingest"
                 item
-                    id "ddn.fieldguide.diff::main::removed::r1"
+                    id "sbn.fieldguide.diff::main::removed::r1"
                 item
-                    id "ddn.fieldguide.diff::main::unchanged::r2"
+                    id "sbn.fieldguide.diff::main::unchanged::r2"
                 item
-                    id "ddn.fieldguide.diff::main::added::r3"
+                    id "sbn.fieldguide.diff::main::added::r3"
             exclude
                 item
-                    id "ddn.fieldguide.diff::before.r1"
+                    id "sbn.fieldguide.diff::before.r1"
                 item
-                    id "ddn.fieldguide.diff::before.r2"
+                    id "sbn.fieldguide.diff::before.r2"
                 item
-                    id "ddn.fieldguide.diff::after.r2"
+                    id "sbn.fieldguide.diff::after.r2"
                 item
-                    id "ddn.fieldguide.diff::after.r3"
+                    id "sbn.fieldguide.diff::after.r3"
         layout
             center "pins"
             algorithm "auto"
@@ -346,13 +346,13 @@ view "main" as "ddn@1"
         publication
             id "publication:main"
 
-    use "ddn.fieldguide.diff::main::unchanged::store" named "appearance:main:ddn.fieldguide.diff::main::unchanged::store"
+    use "sbn.fieldguide.diff::main::unchanged::store" named "appearance:main:sbn.fieldguide.diff::main::unchanged::store"
         with
-            id "appearance:main:ddn.fieldguide.diff::main::unchanged::store"
+            id "appearance:main:sbn.fieldguide.diff::main::unchanged::store"
 
-    use "ddn.fieldguide.diff::main::removed::legacy" named "appearance:main:ddn.fieldguide.diff::main::removed::legacy"
+    use "sbn.fieldguide.diff::main::removed::legacy" named "appearance:main:sbn.fieldguide.diff::main::removed::legacy"
         with
-            id "appearance:main:ddn.fieldguide.diff::main::removed::legacy"
+            id "appearance:main:sbn.fieldguide.diff::main::removed::legacy"
             border
                 color "#bf3434"
                 width 2
@@ -364,9 +364,9 @@ view "main" as "ddn@1"
             marks
                 item "REMOVED"
 
-    use "ddn.fieldguide.diff::main::changed::worker" named "appearance:main:ddn.fieldguide.diff::main::changed::worker"
+    use "sbn.fieldguide.diff::main::changed::worker" named "appearance:main:sbn.fieldguide.diff::main::changed::worker"
         with
-            id "appearance:main:ddn.fieldguide.diff::main::changed::worker"
+            id "appearance:main:sbn.fieldguide.diff::main::changed::worker"
             border
                 color "#a76812"
                 width 2
@@ -378,9 +378,9 @@ view "main" as "ddn@1"
             marks
                 item "CHANGED"
 
-    use "ddn.fieldguide.diff::main::added::ingest" named "appearance:main:ddn.fieldguide.diff::main::added::ingest"
+    use "sbn.fieldguide.diff::main::added::ingest" named "appearance:main:sbn.fieldguide.diff::main::added::ingest"
         with
-            id "appearance:main:ddn.fieldguide.diff::main::added::ingest"
+            id "appearance:main:sbn.fieldguide.diff::main::added::ingest"
             border
                 color "#168044"
                 width 2
@@ -392,9 +392,9 @@ view "main" as "ddn@1"
             marks
                 item "ADDED"
 
-    use "ddn.fieldguide.diff::main::removed::r1" named "appearance:main:ddn.fieldguide.diff::main::removed::r1"
+    use "sbn.fieldguide.diff::main::removed::r1" named "appearance:main:sbn.fieldguide.diff::main::removed::r1"
         with
-            id "appearance:main:ddn.fieldguide.diff::main::removed::r1"
+            id "appearance:main:sbn.fieldguide.diff::main::removed::r1"
             border
                 color "#bf3434"
                 width 2
@@ -404,13 +404,13 @@ view "main" as "ddn@1"
                 weight 2
                 dash "dashed"
 
-    use "ddn.fieldguide.diff::main::unchanged::r2" named "appearance:main:ddn.fieldguide.diff::main::unchanged::r2"
+    use "sbn.fieldguide.diff::main::unchanged::r2" named "appearance:main:sbn.fieldguide.diff::main::unchanged::r2"
         with
-            id "appearance:main:ddn.fieldguide.diff::main::unchanged::r2"
+            id "appearance:main:sbn.fieldguide.diff::main::unchanged::r2"
 
-    use "ddn.fieldguide.diff::main::added::r3" named "appearance:main:ddn.fieldguide.diff::main::added::r3"
+    use "sbn.fieldguide.diff::main::added::r3" named "appearance:main:sbn.fieldguide.diff::main::added::r3"
         with
-            id "appearance:main:ddn.fieldguide.diff::main::added::r3"
+            id "appearance:main:sbn.fieldguide.diff::main::added::r3"
             border
                 color "#168044"
                 width 2

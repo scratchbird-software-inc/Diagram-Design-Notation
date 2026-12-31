@@ -1,8 +1,8 @@
-DDN RECIPE incident.timeline@1: Incident timeline
+SBN RECIPE incident.timeline@1: Incident timeline
 USE FOR: What happened during this incident, when, what was tried and what is still open?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Card payments incident as incident.timeline@1
     with
@@ -36,4 +36,4 @@ NOTES:
 - Errors: an unreadable time; in a review, a missing or unknown kind. Warnings: no detected entry, mitigated before detected, no state.
 - Left out: causes, blame, paging, fixes, links, zones.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

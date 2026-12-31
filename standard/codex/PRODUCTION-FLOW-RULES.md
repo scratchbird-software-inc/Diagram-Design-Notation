@@ -36,19 +36,19 @@ On a handoff: `kind` (`handoff`), `from` and `to` (the titles of two **different
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-PRODUCTION-STEP` | error | a kind other than `step` on a container |
-| `DDN-PRODUCTION-STEP` | warning | two steps with the same title ignoring capital letters (the second is left out) |
-| `DDN-PRODUCTION-STEP` | draft warning, review error | a step with no title and no name (it is left out; in source an element's name is its id when no title is written, so this is reachable only for a model built another way) |
-| `DDN-PRODUCTION-KIND` | error | an element inside a step with a kind that is not `work` or `constraint`; an element outside every step with a kind that is not `handoff` |
-| `DDN-PRODUCTION-KIND` | draft warning, review error | an element with no kind |
-| `DDN-PRODUCTION-CONSTRAINT` | error | a `type` that is not one of the four words |
-| `DDN-PRODUCTION-CONSTRAINT` | draft warning, review error | a constraint with no type or no text |
-| `DDN-PRODUCTION-WORK` | error | a `quantity` that is not a number that is not negative; a `status` that is not one of the four words; an `as_of` that is not a real date written `YYYY-MM-DD`; a second work record with the same id |
-| `DDN-PRODUCTION-WORK` | draft warning, review error | a work record with no `id`, no item (title), no `quantity`, no `status` or no `as_of` |
-| `DDN-PRODUCTION-HANDOFF` | error | a `from` or `to` that is not a step; the same step in both; a `count` that is not a whole number that is not negative; a second handoff for the same ordered pair (each such handoff is left out and written under the picture) |
-| `DDN-PRODUCTION-HANDOFF` | draft warning, review error | a handoff with no `from`, no `to` or no `count` (it is left out) |
-| `DDN-PRODUCTION-OUTSIDE` | error | a step inside a step; an object inside an object; a constraint or a work record outside every step; a handoff inside a step |
-| `DDN-PRODUCTION-EMPTY` | warning | no step |
+| `SBN-PRODUCTION-STEP` | error | a kind other than `step` on a container |
+| `SBN-PRODUCTION-STEP` | warning | two steps with the same title ignoring capital letters (the second is left out) |
+| `SBN-PRODUCTION-STEP` | draft warning, review error | a step with no title and no name (it is left out; in source an element's name is its id when no title is written, so this is reachable only for a model built another way) |
+| `SBN-PRODUCTION-KIND` | error | an element inside a step with a kind that is not `work` or `constraint`; an element outside every step with a kind that is not `handoff` |
+| `SBN-PRODUCTION-KIND` | draft warning, review error | an element with no kind |
+| `SBN-PRODUCTION-CONSTRAINT` | error | a `type` that is not one of the four words |
+| `SBN-PRODUCTION-CONSTRAINT` | draft warning, review error | a constraint with no type or no text |
+| `SBN-PRODUCTION-WORK` | error | a `quantity` that is not a number that is not negative; a `status` that is not one of the four words; an `as_of` that is not a real date written `YYYY-MM-DD`; a second work record with the same id |
+| `SBN-PRODUCTION-WORK` | draft warning, review error | a work record with no `id`, no item (title), no `quantity`, no `status` or no `as_of` |
+| `SBN-PRODUCTION-HANDOFF` | error | a `from` or `to` that is not a step; the same step in both; a `count` that is not a whole number that is not negative; a second handoff for the same ordered pair (each such handoff is left out and written under the picture) |
+| `SBN-PRODUCTION-HANDOFF` | draft warning, review error | a handoff with no `from`, no `to` or no `count` (it is left out) |
+| `SBN-PRODUCTION-OUTSIDE` | error | a step inside a step; an object inside an object; a constraint or a work record outside every step; a handoff inside a step |
+| `SBN-PRODUCTION-EMPTY` | warning | no step |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about how good, full, late or balanced a plan is, about the sizes of the counts or about capacity: a constraint is text and is not calculated with.
 

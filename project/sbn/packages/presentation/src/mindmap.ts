@@ -1,4 +1,4 @@
-import type { Bounds, Diagnostic, Primitive } from '@ddn/types';
+import type { Bounds, Diagnostic, Primitive } from '@sbn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { isMindmapTopic, mindmapKey, mindmapRelationKind } from '../../profiles/src/mindmap.js';
 import { roleDescriptor } from '../../profiles/src/core.js';

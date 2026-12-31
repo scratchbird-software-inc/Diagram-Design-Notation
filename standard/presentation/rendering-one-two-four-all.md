@@ -149,7 +149,7 @@ All come from the conformance cases `ooo-*`, tested by `rendering-one-two-four-a
 ## Open points for the owner
 
 1. **Words in other languages.** The words drawn inside the picture (`Prompt`, `Minutes:`, `Solo`, `Pairs`, `Fours`, `All`, `No stage`, `-`, `to` in the list and the words of the caption) are fixed English words in the drawing. A reader's language is not
-   yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
+   yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
 2. **The picture is moved right when something lies left of the margin.** The picture starts at `x = 32`, so nothing is moved, but the rule for the amount belongs to the view and is not written here.
 3. **No routing.** Straight links may pass behind a card or an empty column and cross each other. The numbered list therefore always names every link.
 4. **A badge in a very crowded picture** may still touch another badge or a card when every candidate place was taken (section 8).

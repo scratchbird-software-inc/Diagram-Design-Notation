@@ -1,4 +1,4 @@
-# DDN execution
+# SBN execution
 
 GPL-2.0-or-later. The cooperative and worker executors use the adopted compute ABI. JSON capture owns request values before asynchronous work, rejects nonfinite numbers, sparse arrays, functions, accessors and cycles, and does not call getters or `toJSON`. Optional undefined object fields retain omission semantics; canonical ordering and fingerprints of valid JSON are unchanged. Deep freezing traverses already frozen parents. Source byte buffers remain the runtime's separately copied responsibility.
 

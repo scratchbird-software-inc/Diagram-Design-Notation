@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { themeInfo } from '../../defaults/src/index.js';
 import { computeWardley, wardleyCaption, type WardleyItem } from '../../profiles/src/wardley.js';
 import { changed, mark, memberRecords, endEntry, graphLabelBounds } from './graph-common.js';

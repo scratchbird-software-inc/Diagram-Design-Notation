@@ -182,7 +182,7 @@ this chapter, not from the code.
 ## Open points for the owner
 
 1. **Words in other languages.** The discipline names and descriptions, the kind words, `verified`, `not verified`, `Owner:`, `None written` and the two counts are fixed
-   English words in the drawing. A reader's language is not yet applied to them. DDN has no general way to translate words drawn inside a picture (only the gantt chart's month
+   English words in the drawing. A reader's language is not yet applied to them. SBN has no general way to translate words drawn inside a picture (only the gantt chart's month
    names follow a `language` option, from a table of the standard); this is the same open point as for the SIPOC headings, the PDCA stage titles and the DMAIC phase names.
 2. **D6 name.** The sixth discipline is called `Fix and validate` (the catalogue says implementation and validation); a shorter name fits the panel header. Say if another is wanted.
 3. **What the warnings do not claim.** A done D6 with a validation entry is still only what the team wrote: nothing here shows that the fix works.

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:overview"
     with
@@ -81,142 +81,142 @@ publication "publication:stock_flow"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.interactionoverview::checkout.start" as "flow.start"
+element "sbn.examples.interactionoverview::checkout.start" as "flow.start"
     with
-        id "ddn.examples.interactionoverview::checkout.start"
+        id "sbn.examples.interactionoverview::checkout.start"
         title "Start"
 
 
-element "ddn.examples.interactionoverview::checkout.browse" as "flow.process"
+element "sbn.examples.interactionoverview::checkout.browse" as "flow.process"
     with
-        id "ddn.examples.interactionoverview::checkout.browse"
+        id "sbn.examples.interactionoverview::checkout.browse"
         title "Browse catalogue"
 
 
-element "ddn.examples.interactionoverview::checkout.pay" as "flow.process"
+element "sbn.examples.interactionoverview::checkout.pay" as "flow.process"
     with
-        id "ddn.examples.interactionoverview::checkout.pay"
+        id "sbn.examples.interactionoverview::checkout.pay"
         title "Pay"
         metadata
             x_subdiagram
                 view "payment_flow"
 
 
-element "ddn.examples.interactionoverview::checkout.ship" as "flow.process"
+element "sbn.examples.interactionoverview::checkout.ship" as "flow.process"
     with
-        id "ddn.examples.interactionoverview::checkout.ship"
+        id "sbn.examples.interactionoverview::checkout.ship"
         title "Ship order"
         metadata
             x_subdiagram
                 view "stock_flow"
 
 
-element "ddn.examples.interactionoverview::checkout.end" as "flow.end"
+element "sbn.examples.interactionoverview::checkout.end" as "flow.end"
     with
-        id "ddn.examples.interactionoverview::checkout.end"
+        id "sbn.examples.interactionoverview::checkout.end"
         title "End"
 
 
-relation "ddn.examples.interactionoverview::checkout.to_browse" as "flow.next"
+relation "sbn.examples.interactionoverview::checkout.to_browse" as "flow.next"
     with
-        id "ddn.examples.interactionoverview::checkout.to_browse"
+        id "sbn.examples.interactionoverview::checkout.to_browse"
         title "to browse"
         endpoints
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.start"
+                    id "sbn.examples.interactionoverview::checkout.start"
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.browse"
+                    id "sbn.examples.interactionoverview::checkout.browse"
 
 
-relation "ddn.examples.interactionoverview::checkout.to_pay" as "flow.next"
+relation "sbn.examples.interactionoverview::checkout.to_pay" as "flow.next"
     with
-        id "ddn.examples.interactionoverview::checkout.to_pay"
+        id "sbn.examples.interactionoverview::checkout.to_pay"
         title "to pay"
         endpoints
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.browse"
+                    id "sbn.examples.interactionoverview::checkout.browse"
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.pay"
+                    id "sbn.examples.interactionoverview::checkout.pay"
 
 
-relation "ddn.examples.interactionoverview::checkout.to_ship" as "flow.next"
+relation "sbn.examples.interactionoverview::checkout.to_ship" as "flow.next"
     with
-        id "ddn.examples.interactionoverview::checkout.to_ship"
+        id "sbn.examples.interactionoverview::checkout.to_ship"
         title "to ship"
         endpoints
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.pay"
+                    id "sbn.examples.interactionoverview::checkout.pay"
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.ship"
+                    id "sbn.examples.interactionoverview::checkout.ship"
 
 
-relation "ddn.examples.interactionoverview::checkout.to_end" as "flow.next"
+relation "sbn.examples.interactionoverview::checkout.to_end" as "flow.next"
     with
-        id "ddn.examples.interactionoverview::checkout.to_end"
+        id "sbn.examples.interactionoverview::checkout.to_end"
         title "to end"
         endpoints
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.ship"
+                    id "sbn.examples.interactionoverview::checkout.ship"
             item
                 definition
-                    id "ddn.examples.interactionoverview::checkout.end"
+                    id "sbn.examples.interactionoverview::checkout.end"
 
 
-element "ddn.examples.interactionoverview::payment.authorize" as "flow.process"
+element "sbn.examples.interactionoverview::payment.authorize" as "flow.process"
     with
-        id "ddn.examples.interactionoverview::payment.authorize"
+        id "sbn.examples.interactionoverview::payment.authorize"
         title "Authorize card"
 
 
-element "ddn.examples.interactionoverview::payment.capture" as "flow.process"
+element "sbn.examples.interactionoverview::payment.capture" as "flow.process"
     with
-        id "ddn.examples.interactionoverview::payment.capture"
+        id "sbn.examples.interactionoverview::payment.capture"
         title "Capture funds"
 
 
-relation "ddn.examples.interactionoverview::payment.authorized" as "flow.next"
+relation "sbn.examples.interactionoverview::payment.authorized" as "flow.next"
     with
-        id "ddn.examples.interactionoverview::payment.authorized"
+        id "sbn.examples.interactionoverview::payment.authorized"
         title "authorized"
         endpoints
             item
                 definition
-                    id "ddn.examples.interactionoverview::payment.authorize"
+                    id "sbn.examples.interactionoverview::payment.authorize"
             item
                 definition
-                    id "ddn.examples.interactionoverview::payment.capture"
+                    id "sbn.examples.interactionoverview::payment.capture"
 
 
-element "ddn.examples.interactionoverview::stock.reserve" as "flow.process"
+element "sbn.examples.interactionoverview::stock.reserve" as "flow.process"
     with
-        id "ddn.examples.interactionoverview::stock.reserve"
+        id "sbn.examples.interactionoverview::stock.reserve"
         title "Reserve stock"
 
 
-element "ddn.examples.interactionoverview::stock.dispatch" as "flow.process"
+element "sbn.examples.interactionoverview::stock.dispatch" as "flow.process"
     with
-        id "ddn.examples.interactionoverview::stock.dispatch"
+        id "sbn.examples.interactionoverview::stock.dispatch"
         title "Dispatch parcel"
 
 
-relation "ddn.examples.interactionoverview::stock.reserved" as "flow.next"
+relation "sbn.examples.interactionoverview::stock.reserved" as "flow.next"
     with
-        id "ddn.examples.interactionoverview::stock.reserved"
+        id "sbn.examples.interactionoverview::stock.reserved"
         title "reserved"
         endpoints
             item
                 definition
-                    id "ddn.examples.interactionoverview::stock.reserve"
+                    id "sbn.examples.interactionoverview::stock.reserve"
             item
                 definition
-                    id "ddn.examples.interactionoverview::stock.dispatch"
+                    id "sbn.examples.interactionoverview::stock.dispatch"
 
 
 view "overview" as "uml.interaction_overview@1"
@@ -226,28 +226,28 @@ view "overview" as "uml.interaction_overview@1"
         selection
             include
                 item
-                    id "ddn.examples.interactionoverview::checkout.start"
+                    id "sbn.examples.interactionoverview::checkout.start"
                 item
-                    id "ddn.examples.interactionoverview::checkout.browse"
+                    id "sbn.examples.interactionoverview::checkout.browse"
                 item
-                    id "ddn.examples.interactionoverview::checkout.pay"
+                    id "sbn.examples.interactionoverview::checkout.pay"
                 item
-                    id "ddn.examples.interactionoverview::checkout.ship"
+                    id "sbn.examples.interactionoverview::checkout.ship"
                 item
-                    id "ddn.examples.interactionoverview::checkout.end"
+                    id "sbn.examples.interactionoverview::checkout.end"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_browse"
+                    id "sbn.examples.interactionoverview::checkout.to_browse"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_pay"
+                    id "sbn.examples.interactionoverview::checkout.to_pay"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_ship"
+                    id "sbn.examples.interactionoverview::checkout.to_ship"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_end"
+                    id "sbn.examples.interactionoverview::checkout.to_end"
             exclude
                 item
-                    id "ddn.examples.interactionoverview::payment.authorized"
+                    id "sbn.examples.interactionoverview::payment.authorized"
                 item
-                    id "ddn.examples.interactionoverview::stock.reserved"
+                    id "sbn.examples.interactionoverview::stock.reserved"
         layout
             algorithm "layered"
             gap 80
@@ -258,66 +258,66 @@ view "overview" as "uml.interaction_overview@1"
         publication
             id "publication:overview"
 
-    use "ddn.examples.interactionoverview::checkout.start" named "appearance:overview:ddn.examples.interactionoverview::checkout.start"
+    use "sbn.examples.interactionoverview::checkout.start" named "appearance:overview:sbn.examples.interactionoverview::checkout.start"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.start"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.start"
 
-    use "ddn.examples.interactionoverview::checkout.browse" named "appearance:overview:ddn.examples.interactionoverview::checkout.browse"
+    use "sbn.examples.interactionoverview::checkout.browse" named "appearance:overview:sbn.examples.interactionoverview::checkout.browse"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.browse"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.browse"
 
-    use "ddn.examples.interactionoverview::checkout.pay" named "appearance:overview:ddn.examples.interactionoverview::checkout.pay"
+    use "sbn.examples.interactionoverview::checkout.pay" named "appearance:overview:sbn.examples.interactionoverview::checkout.pay"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.pay"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.pay"
 
-    use "ddn.examples.interactionoverview::checkout.ship" named "appearance:overview:ddn.examples.interactionoverview::checkout.ship"
+    use "sbn.examples.interactionoverview::checkout.ship" named "appearance:overview:sbn.examples.interactionoverview::checkout.ship"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.ship"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.ship"
 
-    use "ddn.examples.interactionoverview::checkout.end" named "appearance:overview:ddn.examples.interactionoverview::checkout.end"
+    use "sbn.examples.interactionoverview::checkout.end" named "appearance:overview:sbn.examples.interactionoverview::checkout.end"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.end"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.end"
 
-    use "ddn.examples.interactionoverview::checkout.to_browse" named "appearance:overview:ddn.examples.interactionoverview::checkout.to_browse"
+    use "sbn.examples.interactionoverview::checkout.to_browse" named "appearance:overview:sbn.examples.interactionoverview::checkout.to_browse"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.to_browse"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.to_browse"
 
-    use "ddn.examples.interactionoverview::checkout.to_pay" named "appearance:overview:ddn.examples.interactionoverview::checkout.to_pay"
+    use "sbn.examples.interactionoverview::checkout.to_pay" named "appearance:overview:sbn.examples.interactionoverview::checkout.to_pay"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.to_pay"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.to_pay"
 
-    use "ddn.examples.interactionoverview::checkout.to_ship" named "appearance:overview:ddn.examples.interactionoverview::checkout.to_ship"
+    use "sbn.examples.interactionoverview::checkout.to_ship" named "appearance:overview:sbn.examples.interactionoverview::checkout.to_ship"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.to_ship"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.to_ship"
 
-    use "ddn.examples.interactionoverview::checkout.to_end" named "appearance:overview:ddn.examples.interactionoverview::checkout.to_end"
+    use "sbn.examples.interactionoverview::checkout.to_end" named "appearance:overview:sbn.examples.interactionoverview::checkout.to_end"
         with
-            id "appearance:overview:ddn.examples.interactionoverview::checkout.to_end"
+            id "appearance:overview:sbn.examples.interactionoverview::checkout.to_end"
 
 
-view "payment_flow" as "ddn@1"
+view "payment_flow" as "sbn@1"
     with
         id "payment_flow"
         title "Payment flow detail"
         selection
             include
                 item
-                    id "ddn.examples.interactionoverview::payment.authorize"
+                    id "sbn.examples.interactionoverview::payment.authorize"
                 item
-                    id "ddn.examples.interactionoverview::payment.capture"
+                    id "sbn.examples.interactionoverview::payment.capture"
                 item
-                    id "ddn.examples.interactionoverview::payment.authorized"
+                    id "sbn.examples.interactionoverview::payment.authorized"
             exclude
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_browse"
+                    id "sbn.examples.interactionoverview::checkout.to_browse"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_pay"
+                    id "sbn.examples.interactionoverview::checkout.to_pay"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_ship"
+                    id "sbn.examples.interactionoverview::checkout.to_ship"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_end"
+                    id "sbn.examples.interactionoverview::checkout.to_end"
                 item
-                    id "ddn.examples.interactionoverview::stock.reserved"
+                    id "sbn.examples.interactionoverview::stock.reserved"
         layout
             algorithm "layered"
             gap 80
@@ -328,42 +328,42 @@ view "payment_flow" as "ddn@1"
         publication
             id "publication:payment_flow"
 
-    use "ddn.examples.interactionoverview::payment.authorize" named "appearance:payment_flow:ddn.examples.interactionoverview::payment.authorize"
+    use "sbn.examples.interactionoverview::payment.authorize" named "appearance:payment_flow:sbn.examples.interactionoverview::payment.authorize"
         with
-            id "appearance:payment_flow:ddn.examples.interactionoverview::payment.authorize"
+            id "appearance:payment_flow:sbn.examples.interactionoverview::payment.authorize"
 
-    use "ddn.examples.interactionoverview::payment.capture" named "appearance:payment_flow:ddn.examples.interactionoverview::payment.capture"
+    use "sbn.examples.interactionoverview::payment.capture" named "appearance:payment_flow:sbn.examples.interactionoverview::payment.capture"
         with
-            id "appearance:payment_flow:ddn.examples.interactionoverview::payment.capture"
+            id "appearance:payment_flow:sbn.examples.interactionoverview::payment.capture"
 
-    use "ddn.examples.interactionoverview::payment.authorized" named "appearance:payment_flow:ddn.examples.interactionoverview::payment.authorized"
+    use "sbn.examples.interactionoverview::payment.authorized" named "appearance:payment_flow:sbn.examples.interactionoverview::payment.authorized"
         with
-            id "appearance:payment_flow:ddn.examples.interactionoverview::payment.authorized"
+            id "appearance:payment_flow:sbn.examples.interactionoverview::payment.authorized"
 
 
-view "stock_flow" as "ddn@1"
+view "stock_flow" as "sbn@1"
     with
         id "stock_flow"
         title "Stock flow detail"
         selection
             include
                 item
-                    id "ddn.examples.interactionoverview::stock.reserve"
+                    id "sbn.examples.interactionoverview::stock.reserve"
                 item
-                    id "ddn.examples.interactionoverview::stock.dispatch"
+                    id "sbn.examples.interactionoverview::stock.dispatch"
                 item
-                    id "ddn.examples.interactionoverview::stock.reserved"
+                    id "sbn.examples.interactionoverview::stock.reserved"
             exclude
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_browse"
+                    id "sbn.examples.interactionoverview::checkout.to_browse"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_pay"
+                    id "sbn.examples.interactionoverview::checkout.to_pay"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_ship"
+                    id "sbn.examples.interactionoverview::checkout.to_ship"
                 item
-                    id "ddn.examples.interactionoverview::checkout.to_end"
+                    id "sbn.examples.interactionoverview::checkout.to_end"
                 item
-                    id "ddn.examples.interactionoverview::payment.authorized"
+                    id "sbn.examples.interactionoverview::payment.authorized"
         layout
             algorithm "layered"
             gap 80
@@ -374,14 +374,14 @@ view "stock_flow" as "ddn@1"
         publication
             id "publication:stock_flow"
 
-    use "ddn.examples.interactionoverview::stock.reserve" named "appearance:stock_flow:ddn.examples.interactionoverview::stock.reserve"
+    use "sbn.examples.interactionoverview::stock.reserve" named "appearance:stock_flow:sbn.examples.interactionoverview::stock.reserve"
         with
-            id "appearance:stock_flow:ddn.examples.interactionoverview::stock.reserve"
+            id "appearance:stock_flow:sbn.examples.interactionoverview::stock.reserve"
 
-    use "ddn.examples.interactionoverview::stock.dispatch" named "appearance:stock_flow:ddn.examples.interactionoverview::stock.dispatch"
+    use "sbn.examples.interactionoverview::stock.dispatch" named "appearance:stock_flow:sbn.examples.interactionoverview::stock.dispatch"
         with
-            id "appearance:stock_flow:ddn.examples.interactionoverview::stock.dispatch"
+            id "appearance:stock_flow:sbn.examples.interactionoverview::stock.dispatch"
 
-    use "ddn.examples.interactionoverview::stock.reserved" named "appearance:stock_flow:ddn.examples.interactionoverview::stock.reserved"
+    use "sbn.examples.interactionoverview::stock.reserved" named "appearance:stock_flow:sbn.examples.interactionoverview::stock.reserved"
         with
-            id "appearance:stock_flow:ddn.examples.interactionoverview::stock.reserved"
+            id "appearance:stock_flow:sbn.examples.interactionoverview::stock.reserved"

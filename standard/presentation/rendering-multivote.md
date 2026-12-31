@@ -116,7 +116,7 @@ All come from the conformance cases `mvote-*`, tested by `rendering-multivote.te
 ## Open points for the owner
 
 1. **Words in other languages.** The words `Question`, `Allowance:`, `Item`, `Total`, `Votes used`, `not in this round`, `Not read,` and the caption words are fixed English words in the drawing. A reader's language is not yet applied to
-   them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier process types). The question, the allowance, the headings, the items and the voters are the author's and are drawn as written.
+   them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier process types). The question, the allowance, the headings, the items and the voters are the author's and are drawn as written.
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
 3. **A view with no element draws nothing.** The caption needs at least one element (a round, an object or a note of the drawing) to be drawn.
 4. **The text of a note of the drawing** can land away from the note's own bounds in the conformance scenes (a known fault of the generic note code, not of this profile); no case of this chapter uses one.

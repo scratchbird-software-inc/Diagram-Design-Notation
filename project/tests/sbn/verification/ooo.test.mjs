@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const oo=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/ooo.js')));
-const example=readFileSync('website/examples/basics/181-ooo-record.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const oo=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/ooo.js')));
+const example=readFileSync('website/examples/basics/181-ooo-record.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='session'){
@@ -18,7 +18,7 @@ async function scene(text,id='session'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('mvote.record@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -36,7 +36,7 @@ const stage=(id,title,x,...kids)=>`    element ${id} as container : ${title}\n${
 const S=(word,...kids)=>stage('S_'+word,word[0].toUpperCase()+word.slice(1),{kind:'stage',stage:word},...kids);
 const link=(a,b)=>`    connect ${a} to ${b} as sysml.trace\n`;
 const OPT={prompt:'What should we try first?'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview session as ooo.record@1\n    with\n        id "session"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview session as ooo.record@1\n    with\n        id "session"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
 const find=(items,word)=>items.find(i=>texts(i).includes(word));
 const two=(...extra)=>[S('solo',entry('A','Text them')),S('pairs',entry('B','Card on the desk',{who:'Ana and Ben'})),link('A','B'),...extra];
 const base=(options=OPT)=>view(options,...two());
@@ -85,71 +85,71 @@ test('who and note are drawn as written on the card; the prompt and the minutes 
  assert.ok(t.join(' ').includes('twenty-two'));
  assert.ok(!t.some(s=>/winner|best|rank|equal|participat|complete|finished/i.test(s)));
 });
-test('DDN-OOO-PROMPT is a warning while drafting and an error in a review',async()=>{
+test('SBN-OOO-PROMPT is a warning while drafting and an error in a review',async()=>{
  const text=base({});
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-OOO-PROMPT']);assert.equal(severity(d,'DDN-OOO-PROMPT'),'warning');
- assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-OOO-PROMPT'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-OOO-PROMPT']);assert.equal(severity(d,'SBN-OOO-PROMPT'),'warning');
+ assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-OOO-PROMPT'),'error');
 });
-test('DDN-OOO-STAGE: an unknown word and a stage written twice are errors; a stage with no word is a warning while drafting and an error in a review; each is drawn after the four',async()=>{
+test('SBN-OOO-STAGE: an unknown word and a stage written twice are errors; a stage with no word is a warning while drafting and an error in a review; each is drawn after the four',async()=>{
  const unknown=view(OPT,stage('X','Quartets',{kind:'stage',stage:'quartets'},entry('A','Idea')),S('solo',entry('B','Other')));
- const a=await verify(unknown,'semantic');assert.equal(a.outcome,'invalid');assert.ok(codes(a).includes('DDN-OOO-STAGE'));assert.equal(severity(a,'DDN-OOO-STAGE'),'error');
+ const a=await verify(unknown,'semantic');assert.equal(a.outcome,'invalid');assert.ok(codes(a).includes('SBN-OOO-STAGE'));assert.equal(severity(a,'SBN-OOO-STAGE'),'error');
  const t=(await scene(unknown)).upsert.flatMap(texts);for(const s of ['Quartets','Idea','Other'])assert.ok(t.includes(s),s);
  const twice=view(OPT,S('solo',entry('A','Idea')),stage('S2','Solo again',{kind:'stage',stage:'solo'},entry('B','Second')));
- const b=await verify(twice,'semantic');assert.equal(b.outcome,'invalid');assert.deepEqual(codes(b).filter(c=>c==='DDN-OOO-STAGE'),['DDN-OOO-STAGE']);
+ const b=await verify(twice,'semantic');assert.equal(b.outcome,'invalid');assert.deepEqual(codes(b).filter(c=>c==='SBN-OOO-STAGE'),['SBN-OOO-STAGE']);
  const u=(await scene(twice)).upsert,solo=find(u,'Idea'),again=find(u,'Second');assert.ok(solo&&again&&again.bounds.x>solo.bounds.x);
  const none=view(OPT,stage('X','No word',{kind:'stage'},entry('A','Idea')));
  const d=await verify(none,'semantic'),r=await verify(none,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-OOO-STAGE'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-OOO-STAGE'),'error');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-OOO-STAGE'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-OOO-STAGE'),'error');
 });
-test('DDN-OOO-STAGE: an entry outside any stage is an error and is drawn in a column marked No stage',async()=>{
+test('SBN-OOO-STAGE: an entry outside any stage is an error and is drawn in a column marked No stage',async()=>{
  const text=view(OPT,S('solo',entry('A','Idea')),entry('L','Loose entry'));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-OOO-STAGE']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-OOO-STAGE']);
  const t=(await scene(text)).upsert.flatMap(texts);assert.ok(t.includes('No stage')&&t.includes('Loose entry'));
  assert.ok(t.includes('1 solo notes, 0 pairs, 0 fours, 0 shared (0 links)'),'an entry in no stage is not counted in a stage');
 });
-test('DDN-OOO-KIND: a container kind other than stage is an error; it is still drawn; a missing kind is accepted',async()=>{
+test('SBN-OOO-KIND: a container kind other than stage is an error; it is still drawn; a missing kind is accepted',async()=>{
  const text=view(OPT,stage('S','Solo',{kind:'group',stage:'solo'},entry('A','Idea')));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-OOO-KIND']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-OOO-KIND']);
  assert.ok((await scene(text)).upsert.flatMap(texts).includes('Idea'));
  const none=view(OPT,stage('S','Solo',{stage:'solo'},entry('A','Idea')));assert.deepEqual(codes(await verify(none,'review')),[]);
 });
-test('DDN-OOO-LINK: a link from a later stage to an earlier one or to the same stage is an error; it is still drawn and numbered',async()=>{
+test('SBN-OOO-LINK: a link from a later stage to an earlier one or to the same stage is an error; it is still drawn and numbered',async()=>{
  for(const [from,to] of [['B','A'],['A','A2']]){
   const text=view(OPT,S('solo',entry('A','Text them'),entry('A2','Second')),S('pairs',entry('B','Card on the desk')),link('A','B'),link(from,to));
-  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',from+to);assert.ok(codes(r).includes('DDN-OOO-LINK'));assert.equal(severity(r,'DDN-OOO-LINK'),'error');
+  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',from+to);assert.ok(codes(r).includes('SBN-OOO-LINK'));assert.equal(severity(r,'SBN-OOO-LINK'),'error');
   const t=(await scene(text)).upsert.flatMap(texts);assert.ok(t.includes('2'));
  }
 });
-test('DDN-OOO-LINK: a link to something that is not an entry is an error',async()=>{
+test('SBN-OOO-LINK: a link to something that is not an entry is an error',async()=>{
  const text=view(OPT,S('solo',entry('A','Idea')),S('pairs',entry('B','Pair')),link('A','B'),link('A','S_pairs'));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.ok(codes(r).includes('DDN-OOO-LINK'),JSON.stringify(r.diagnostics));
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.ok(codes(r).includes('SBN-OOO-LINK'),JSON.stringify(r.diagnostics));
 });
-test('DDN-OOO-SELF: a link from an entry to itself is an error; it is not drawn and not counted',async()=>{
+test('SBN-OOO-SELF: a link from an entry to itself is an error; it is not drawn and not counted',async()=>{
  const text=view(OPT,S('solo',entry('A','Idea')),link('A','A'));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-OOO-SELF']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-OOO-SELF']);
  assert.ok((await scene(text)).upsert.flatMap(texts).includes('1 solo notes, 0 pairs, 0 fours, 0 shared (0 links)'));
 });
-test('DDN-OOO-DUPLICATE: the same link twice is a warning; it is drawn and counted once',async()=>{
+test('SBN-OOO-DUPLICATE: the same link twice is a warning; it is drawn and counted once',async()=>{
  const text=view(OPT,...two(link('A','B')));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-OOO-DUPLICATE']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-OOO-DUPLICATE']);
  assert.ok((await scene(text)).upsert.flatMap(texts).includes('1 solo notes, 1 pairs, 0 fours, 0 shared (1 link)'));
 });
-test('DDN-OOO-ORPHAN: an entry in pairs, fours or all with no incoming link is a warning; solo entries are exempt',async()=>{
+test('SBN-OOO-ORPHAN: an entry in pairs, fours or all with no incoming link is a warning; solo entries are exempt',async()=>{
  const text=view(OPT,S('solo',entry('A','Idea')),S('pairs',entry('B','Pair')),S('all',entry('Z','Shared')),link('A','B'));
- const r=await verify(text,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-OOO-ORPHAN']);assert.equal(severity(r,'DDN-OOO-ORPHAN'),'warning');assert.ok(diagnostics(r)[0].message.includes('Output with no recorded input'));
+ const r=await verify(text,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-OOO-ORPHAN']);assert.equal(severity(r,'SBN-OOO-ORPHAN'),'warning');assert.ok(diagnostics(r)[0].message.includes('Output with no recorded input'));
  assert.deepEqual(codes(await verify(view(OPT,S('solo',entry('A','Idea'))),'review')),[]);
 });
-test('DDN-OOO-EMPTY: no entry at all is a warning; the stage names and the prompt are still drawn',async()=>{
+test('SBN-OOO-EMPTY: no entry at all is a warning; the stage names and the prompt are still drawn',async()=>{
  const text=view(OPT,S('solo'));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-OOO-EMPTY']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-OOO-EMPTY']);
  const t=(await scene(text)).upsert.flatMap(texts);for(const s of ['What should we try first?','Solo','Pairs','Fours','All','0 solo notes, 0 pairs, 0 fours, 0 shared (0 links)'])assert.ok(t.includes(s),s);
 });
 test('nothing is ranked, measured or said to be complete: no diagnostic about missing stages or the number of entries',()=>{
  const found=oo.computeOoo([{key:'s',title:'S',kind:'x',stage:'q',members:['a']}],[{key:'a',title:'A'}],[],' ').issues;
  const messages=found.map(i=>i.message).join(' ');
  assert.ok(!(/winner|best|rank|equal|participat|complete|finished|consensus/i.test(messages)),messages);
- assert.equal(oo.computeOoo([],[],[],'x').issues.map(i=>i.code).join(),'DDN-OOO-EMPTY');
+ assert.equal(oo.computeOoo([],[],[],'x').issues.map(i=>i.code).join(),'SBN-OOO-EMPTY');
 });
 test('the calculation: stage order, ranks, counts and the caption',()=>{
  const {computeOoo,oooCaption,OOO_STAGES}=oo;
@@ -159,5 +159,5 @@ test('the calculation: stage order, ranks, counts and the caption',()=>{
  assert.deepEqual(r.columns.map(c=>[c.stage,c.written,c.entries.length]),[['solo',true,2],['pairs',true,1],['fours',false,0],['all',true,1]]);
  assert.deepEqual(r.entries.map(e=>e.rank),[0,0,1,3]);assert.deepEqual(r.links.map(l=>l.number),[1,2,3,4]);
  assert.equal(oooCaption(r),'2 solo notes, 1 pairs, 0 fours, 1 shared (4 links)');
- assert.deepEqual(r.issues.map(i=>i.code),['DDN-OOO-DUPLICATE']);
+ assert.deepEqual(r.issues.map(i=>i.code),['SBN-OOO-DUPLICATE']);
 });

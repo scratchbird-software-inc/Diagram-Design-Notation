@@ -22,7 +22,7 @@ export interface WardleyLinkInput {
     readonly target?: unknown;
     readonly note?: unknown;
 }
-export type WardleyCode = 'DDN-WARDLEY-KIND' | 'DDN-WARDLEY-TITLE' | 'DDN-WARDLEY-VALUE' | 'DDN-WARDLEY-LINK' | 'DDN-WARDLEY-CYCLE' | 'DDN-WARDLEY-MOVEMENT' | 'DDN-WARDLEY-OUTSIDE' | 'DDN-WARDLEY-ALONE' | 'DDN-WARDLEY-SAME-PLACE' | 'DDN-WARDLEY-LIMIT' | 'DDN-WARDLEY-EMPTY';
+export type WardleyCode = 'SBN-WARDLEY-KIND' | 'SBN-WARDLEY-TITLE' | 'SBN-WARDLEY-VALUE' | 'SBN-WARDLEY-LINK' | 'SBN-WARDLEY-CYCLE' | 'SBN-WARDLEY-MOVEMENT' | 'SBN-WARDLEY-OUTSIDE' | 'SBN-WARDLEY-ALONE' | 'SBN-WARDLEY-SAME-PLACE' | 'SBN-WARDLEY-LIMIT' | 'SBN-WARDLEY-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface WardleyIssue {
     readonly code: WardleyCode;

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions,createCommandService}=await load('runtime');
 const {listRecords}=await load('model');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const example=readFileSync('website/examples/basics/123-git-history.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/123-git-history.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}finally{r.destroy();}}
 async function scene(text){
@@ -18,7 +18,7 @@ async function scene(text){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('git.history@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id:'release'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id:'release'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -28,7 +28,7 @@ const find=(all,t)=>all.find(i=>i.layer!=='relations'&&texts(i).includes(t));
 const codes=report=>report.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const dot=item=>{const e=item.primitives.find(p=>p.kind==='ellipse').bounds,[,,,,dx,dy]=item.transform??[1,0,0,1,0,0];return [e.x+e.width/2+dx,e.y+e.height/2+dy];};
 const points=d=>[...d.matchAll(/([ML])([-\d.]+),([-\d.]+)/g)].reduce((runs,[,c,x,y])=>{if(c==='M')runs.push([]);runs.at(-1).push([+x,+y]);return runs;},[]);
-const view=body=>`version ddn-next-1\n\nview "release" as "git.history@1"\n    with\n        id "release"\n${body}`;
+const view=body=>`version sbnd_v1.00\n\nview "release" as "git.history@1"\n    with\n        id "release"\n${body}`;
 
 test('the example verifies without warnings',async()=>{
  const report=await verify(example);
@@ -61,6 +61,6 @@ test('a commit without a branch is on the main branch, named by main_branch',asy
  assert.ok(all.some(i=>texts(i).includes('trunk')));assert.equal(dot(find(all,'A'))[1],dot(find(all,'B'))[1]);
 });
 test('a connector back in time warns; a first commit alone is clean',async()=>{
- assert.deepEqual(codes(await verify(view('    element "A"\n    element "B"\n        with\n            metadata\n                x_git\n                    branch "f"\n    connect "B" to "A"\n'))),['DDN-GIT-ORDER']);
+ assert.deepEqual(codes(await verify(view('    element "A"\n    element "B"\n        with\n            metadata\n                x_git\n                    branch "f"\n    connect "B" to "A"\n'))),['SBN-GIT-ORDER']);
  assert.deepEqual(codes(await verify(view('    element "First"\n'))),[]);
 });

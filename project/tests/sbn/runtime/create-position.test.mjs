@@ -3,25 +3,25 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const moduleAt = name => import(pathToFileURL(resolve(output, 'ddn/packages/' + name)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const moduleAt = name => import(pathToFileURL(resolve(output, 'sbn/packages/' + name)));
 const {createRuntime, createNativeRuntimeOptions, createCommandService} = await moduleAt('runtime/src/index.js');
 const {sourcesForSave} = await moduleAt('runtime/src/save.js');
 const {listRecords} = await moduleAt('model/src/index.js');
 
 for (const [text, role] of [
     ['erd Sales\n    Customer\n    Order\n    connect Customer to Order\n', 'entity'],
-    ['view Services as "ddn@1"\n', 'service'],
+    ['view Services as "sbn@1"\n', 'service'],
 ]) test(`named ${role} creation with a position commits atomically and survives save/reopen`, async () => {
     const runtime = createRuntime(createNativeRuntimeOptions());
     const reopened = createRuntime(createNativeRuntimeOptions());
     try {
-        const opened = await runtime.open({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
+        const opened = await runtime.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
         assert.ok(opened.snapshot, JSON.stringify(opened.diagnostics));
         const commands = createCommandService(runtime, {authorize: async () => ({allowed: true, principal: 'tester', grants: ['model.edit']})});
         const view = listRecords(runtime.snapshot().normalized).find(entry => entry.kind === 'view').ref;
         const position = {x: 149, y: 190};
-        const prepared = await commands.prepare({kind: 'profile-command', profile: 'ddn@1', command: 'ddn.create-element', target: view, arguments: {view, role, name: 'PlacedItem', position}});
+        const prepared = await commands.prepare({kind: 'profile-command', profile: 'sbn@1', command: 'sbn.create-element', target: view, arguments: {view, role, name: 'PlacedItem', position}});
         assert.equal(prepared.ok, true, JSON.stringify(prepared));
         assert.equal(runtime.sources().files[0].text, text, 'preparation must not change the source');
         const committed = await commands.commit(prepared.command.id);

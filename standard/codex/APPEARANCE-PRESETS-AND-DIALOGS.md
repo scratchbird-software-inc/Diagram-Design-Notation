@@ -2,7 +2,7 @@
 
 This reviewed extension follows the owner's request for compact standard dialogs,
 custom textures/fonts and reusable user/company appearance. It extends the
-unreleased `ddn-next-1` implementation. Background textures are specified in
+unreleased `sbnd_v1.00` implementation. Background textures are specified in
 [BACKGROUND-TEXTURES.md](BACKGROUND-TEXTURES.md); paper and stationery retain
 their separate properties. No semantic role, acceptance state or authorization
 grant changes.
@@ -13,10 +13,10 @@ The tools use shared interface themes: Light, Dark, Midnight, Warm, Forest, Grap
 control surfaces, input backgrounds, text, borders, accents, focus indication,
 radius and density. Host overrides are validated values, never executable CSS.
 *Note 2026-12-04:* the theme is chosen by the host page (`theme` URL parameter); the tools no longer offer a user setting or UI colours.
-An interface preference does not alter DDN source or diagram capture. The
+An interface preference does not alter SBN source or diagram capture. The
 standalone pages and review website start in Dark only when there is no saved
 preference; an explicit theme query overrides that initial choice. Generic
-embedded viewers inherit their host theme. Existing DDN logo variants identify
+embedded viewers inherit their host theme. Existing SBN logo variants identify
 the tools, with no network resource dependency. The source pane can be hidden
 and restored without discarding its contents. On narrow standalone viewer and
 designer screens it starts collapsed; document controls open on demand and
@@ -52,14 +52,14 @@ pixel base size. Unsupported variable axes are not presented as active controls.
 
 ```json
 {
-  "format": "ddn-appearance-presets",
+  "format": "sbn-appearance-presets",
   "version": 1,
   "presets": [{
     "id": "company-note",
     "name": "Company note",
     "scope": "company",
     "target": "element",
-    "profile": "ddn@1",
+    "profile": "sbn@1",
     "properties": {
       "background.color": "#f5e9d4",
       "background.texture": {"kind": "paper", "seed": 42},
@@ -114,7 +114,7 @@ client utilities do not claim that central administration has been implemented.
 
 Font resources remain separate from appearance settings. The optional standard
 pack supplies locally pinned OFL fonts with notices and provenance. Host/local
-fonts are loaded explicitly. A portable `ddn-font-resources-1` JSON envelope
+fonts are loaded explicitly. A portable `sbn-font-resources-1` JSON envelope
 contains a `resources` array of validated font records; file import is limited
 to 32 MiB. Resources carry their family, bytes as a local data URL, weight,
 style and optional licence notice. No implicit font service is contacted.

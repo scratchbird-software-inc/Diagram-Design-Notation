@@ -1,8 +1,8 @@
-DDN RECIPE production.flow@1: Production and fulfilment flow
+SBN RECIPE production.flow@1: Production and fulfilment flow
 USE FOR: Where is each piece of work in our steps, what limits each step, and how many moved between steps?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Workshop as production.flow@1
     element S1 as container : Cutting
@@ -35,4 +35,4 @@ NOTES:
 - The table counts work by status for each step; work in progress = in-progress + blocked. Nothing is scheduled or optimised.
 - Missing id, quantity, status or date: warning in a draft, error in a review.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

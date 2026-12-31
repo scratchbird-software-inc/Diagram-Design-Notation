@@ -1,4 +1,4 @@
-// Item 1.18 step 2: a DDN file with a DDNN companion in the tools.
+// Item 1.18 step 2: a SBN file with a SBNN companion in the tools.
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -19,20 +19,20 @@ async function session(mode = 'design') {
     await page.goto(tools + '?mode=' + mode); await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     return {page, async close() {await context.close(); assert.deepEqual(errors, []); assert.deepEqual(network, []);}};
 }
-const main = 'version ddn-next-1\ninclude "words.ddnn"\n\nerd Sales\n    Customer : text @customer\n    Order\n';
-const words = 'version ddnn-next-1\n\ntext customer : Customer\\naccount\n';
-const source = page => page.getByRole('textbox', {name: 'DDN source', exact: true});
-const node = (page, name) => page.locator(`.ddn-viewer-stage [data-ref][aria-label="${name}"]`);
+const main = 'version sbnd_v1.00\ninclude "words.sbnn"\n\nerd Sales\n    Customer : text @customer\n    Order\n';
+const words = 'version sbnn_v1.00\n\ntext customer : Customer\\naccount\n';
+const source = page => page.getByRole('textbox', {name: 'SBN source', exact: true});
+const node = (page, name) => page.locator(`.sbn-viewer-stage [data-ref][aria-label="${name}"]`);
 async function open(page, text = words) {
     await page.locator('input[type=file]').setInputFiles([
-        {name: 'words.ddnn', mimeType: 'text/plain', buffer: Buffer.from(text)},
-        {name: 'main.ddn', mimeType: 'text/plain', buffer: Buffer.from(main)},
+        {name: 'words.sbnn', mimeType: 'text/plain', buffer: Buffer.from(text)},
+        {name: 'main.sbnd', mimeType: 'text/plain', buffer: Buffer.from(main)},
     ]);
-    await page.locator('.app-toasts').getByText('Opened main.ddn', {exact: true}).waitFor();
+    await page.locator('.app-toasts').getByText('Opened main.sbnd', {exact: true}).waitFor();
 }
 const lines = (page, name) => node(page, name).first().evaluate(element => [...element.querySelectorAll('text')].map(t => t.textContent).filter(Boolean));
 
-test('a DDNN title with the newline symbol is drawn on two lines, and the node is taller', async () => {
+test('a SBNN title with the newline symbol is drawn on two lines, and the node is taller', async () => {
     const s = await session('view'); const {page} = s;
     try {
         await open(page);
@@ -50,29 +50,29 @@ test('a DDNN title with the newline symbol is drawn on two lines, and the node i
     } finally {await s.close();}
 });
 
-test('editing the DDNN file redraws the diagram and leaves the DDN file as it was', async () => {
+test('editing the SBNN file redraws the diagram and leaves the SBN file as it was', async () => {
     const s = await session(); const {page} = s;
     try {
         await open(page);
         await node(page, 'Customer\u2028account').waitFor();
-        await page.getByRole('combobox', {name: 'Source file'}).selectOption('words.ddnn');
+        await page.getByRole('combobox', {name: 'Source file'}).selectOption('words.sbnn');
         await source(page).fill(words.replace('Customer\\naccount', 'Buyer'));
         await node(page, 'Buyer').waitFor();
-        const files = await page.evaluate(() => DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.sources().files.map(f => [f.id, f.text]));
-        assert.deepEqual(Object.fromEntries(files)['main.ddn'], main);
+        const files = await page.evaluate(() => SBN.getViewerHandle(SBN_SITE_STATE.viewer).runtime.sources().files.map(f => [f.id, f.text]));
+        assert.deepEqual(Object.fromEntries(files)['main.sbnd'], main);
     } finally {await s.close();}
 });
 
-test('renaming a DDNN-titled node in the designer writes the new title into the DDN file', async () => {
+test('renaming a SBNN-titled node in the designer writes the new title into the SBN file', async () => {
     const s = await session(); const {page} = s;
     try {
         await open(page);
         await node(page, 'Customer account').first().dblclick();
-        await page.locator('.ddn-inline-rename').fill('Client');
-        await page.locator('.ddn-inline-rename').press('Enter');
+        await page.locator('.sbn-inline-rename').fill('Client');
+        await page.locator('.sbn-inline-rename').press('Enter');
         await node(page, 'Client').waitFor();
-        const files = Object.fromEntries(await page.evaluate(() => DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.sources().files.map(f => [f.id, f.text])));
-        assert.equal(files['main.ddn'], main.replace('text @customer', '"Client"'));
-        assert.equal(files['words.ddnn'], words, 'the DDNN file is unchanged');
+        const files = Object.fromEntries(await page.evaluate(() => SBN.getViewerHandle(SBN_SITE_STATE.viewer).runtime.sources().files.map(f => [f.id, f.text])));
+        assert.equal(files['main.sbnd'], main.replace('text @customer', '"Client"'));
+        assert.equal(files['words.sbnn'], words, 'the SBNN file is unchanged');
     } finally {await s.close();}
 });

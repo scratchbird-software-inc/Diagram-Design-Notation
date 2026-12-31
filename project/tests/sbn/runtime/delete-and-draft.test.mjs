@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const { createRuntime, createNativeRuntimeOptions, createCompleteRuntimeOptions, createCommandService } = await import(pathToFileURL(resolve(output, 'ddn/packages/runtime/src/index.js')));
-const { listRecords } = await import(pathToFileURL(resolve(output, 'ddn/packages/model/src/index.js')));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const { createRuntime, createNativeRuntimeOptions, createCompleteRuntimeOptions, createCommandService } = await import(pathToFileURL(resolve(output, 'sbn/packages/runtime/src/index.js')));
+const { listRecords } = await import(pathToFileURL(resolve(output, 'sbn/packages/model/src/index.js')));
 const allGrants = ['model.edit', 'lifecycle.review', 'lifecycle.accept', 'lifecycle.reopen'];
-const source = text => ({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: 'initial', encoding: 'utf-8', writable: true }] });
+const source = text => ({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: 'initial', encoding: 'utf-8', writable: true }] });
 async function setup(text) {
     const runtime = createRuntime(createNativeRuntimeOptions());
     const opened = await runtime.open(source(text));
@@ -51,10 +51,10 @@ test('remove from this view deletes only an explicit use; delete everywhere remo
 test('converting a draft again keeps each existing field\'s other cells, matched by name', async () => {
     const { runtime, commands, named } = await setup('erd Sales\n    Customer\n');
     const target = named('Customer').ref;
-    await apply(commands, { kind: 'profile-command', command: 'ddn.set-draft', profile: 'ddn@1', target, arguments: { text: 'id\nname' } });
+    await apply(commands, { kind: 'profile-command', command: 'sbn.set-draft', profile: 'sbn@1', target, arguments: { text: 'id\nname' } });
     await apply(commands, { kind: 'convert-body', target, interpretation: 'field-list' });
-    await apply(commands, { kind: 'profile-command', command: 'ddn.set-cell', profile: 'ddn@1', target, arguments: { row: 0, column: 'domain', value: 'Identifier' } });
-    await apply(commands, { kind: 'profile-command', command: 'ddn.set-draft', profile: 'ddn@1', target, arguments: { text: 'id\nemail\nname' } });
+    await apply(commands, { kind: 'profile-command', command: 'sbn.set-cell', profile: 'sbn@1', target, arguments: { row: 0, column: 'domain', value: 'Identifier' } });
+    await apply(commands, { kind: 'profile-command', command: 'sbn.set-draft', profile: 'sbn@1', target, arguments: { text: 'id\nemail\nname' } });
     await apply(commands, { kind: 'convert-body', target, interpretation: 'field-list' });
     const data = named('Customer').record.data, at = data.columns.findIndex(c => c.id === 'field'), domain = data.columns.findIndex(c => c.id === 'domain');
     assert.deepEqual(data.rows.map(r => r[at]), ['id', 'email', 'name']);
@@ -69,7 +69,7 @@ test('renaming a domain rewrites the cells that name it; duplicate field names w
     const complete = createRuntime(createCompleteRuntimeOptions());
     try {
         const report = await complete.verifier.verifySources(source(text()), { scope: { kind: 'workarea' }, purpose: 'design', level: 'review' });
-        assert.ok(report.diagnostics.some(d => d.code === 'DDN-FIELD-DUPLICATE'), JSON.stringify(report.diagnostics));
+        assert.ok(report.diagnostics.some(d => d.code === 'SBN-FIELD-DUPLICATE'), JSON.stringify(report.diagnostics));
         assert.ok(!report.diagnostics.some(d => d.code === 'field.domain'), JSON.stringify(report.diagnostics));
     } finally { complete.destroy(); }
     runtime.destroy();

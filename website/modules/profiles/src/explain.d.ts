@@ -26,7 +26,7 @@ export interface ExplainLinkInput {
     readonly kind?: unknown;
     readonly note?: unknown;
 }
-export type ExplainCode = 'DDN-EXPLAIN-KIND' | 'DDN-EXPLAIN-QUESTION' | 'DDN-EXPLAIN-SECTION' | 'DDN-EXPLAIN-EVIDENCE' | 'DDN-EXPLAIN-LINK' | 'DDN-EXPLAIN-LIMIT' | 'DDN-EXPLAIN-OUTSIDE' | 'DDN-EXPLAIN-EMPTY';
+export type ExplainCode = 'SBN-EXPLAIN-KIND' | 'SBN-EXPLAIN-QUESTION' | 'SBN-EXPLAIN-SECTION' | 'SBN-EXPLAIN-EVIDENCE' | 'SBN-EXPLAIN-LINK' | 'SBN-EXPLAIN-LIMIT' | 'SBN-EXPLAIN-OUTSIDE' | 'SBN-EXPLAIN-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface ExplainIssue {
     readonly code: ExplainCode;

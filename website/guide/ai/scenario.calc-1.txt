@@ -1,8 +1,8 @@
-DDN RECIPE scenario.calc@1: Scenario calculations
+SBN RECIPE scenario.calc@1: Scenario calculations
 USE FOR: What does each result become when I change an input, in named scenarios and over a range of values?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Shop as scenario.calc@1
     element P as object : Price
@@ -41,4 +41,4 @@ NOTES:
 - A sweep needs `input`, `from`, `to` and one of `step` or `points`, at most 200 points. `plot` picks the calc to draw. `observed` objects (`calc`, `value`, `tool`) show another tool's number and the difference.
 - Leave out: optimisers, Monte Carlo, other calculators.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

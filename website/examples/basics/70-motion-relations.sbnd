@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:animated"
     with
@@ -27,35 +27,35 @@ publication "publication:animated"
             overflow "report"
 
 
-element "ddn.examples.motion::pipeline.orders.order_id" as "field"
+element "sbn.examples.motion::pipeline.orders.order_id" as "field"
     with
-        id "ddn.examples.motion::pipeline.orders.order_id"
+        id "sbn.examples.motion::pipeline.orders.order_id"
         title "order_id"
         content
             parent
-                id "ddn.examples.motion::pipeline.orders"
+                id "sbn.examples.motion::pipeline.orders"
             ordinal 0
 
 
-element "ddn.examples.motion::pipeline.orders.placed_at" as "field"
+element "sbn.examples.motion::pipeline.orders.placed_at" as "field"
     with
-        id "ddn.examples.motion::pipeline.orders.placed_at"
+        id "sbn.examples.motion::pipeline.orders.placed_at"
         title "placed_at"
         content
             parent
-                id "ddn.examples.motion::pipeline.orders"
+                id "sbn.examples.motion::pipeline.orders"
             ordinal 1
 
 
-element "ddn.examples.motion::pipeline.orders" as "topic"
+element "sbn.examples.motion::pipeline.orders" as "topic"
     with
-        id "ddn.examples.motion::pipeline.orders"
+        id "sbn.examples.motion::pipeline.orders"
         title "Order intake"
         members
             item
-                id "ddn.examples.motion::pipeline.orders.order_id"
+                id "sbn.examples.motion::pipeline.orders.order_id"
             item
-                id "ddn.examples.motion::pipeline.orders.placed_at"
+                id "sbn.examples.motion::pipeline.orders.placed_at"
         data
             columns
                 item
@@ -93,35 +93,35 @@ element "ddn.examples.motion::pipeline.orders" as "topic"
                     item null
 
 
-element "ddn.examples.motion::pipeline.queue.order_id" as "field"
+element "sbn.examples.motion::pipeline.queue.order_id" as "field"
     with
-        id "ddn.examples.motion::pipeline.queue.order_id"
+        id "sbn.examples.motion::pipeline.queue.order_id"
         title "order_id"
         content
             parent
-                id "ddn.examples.motion::pipeline.queue"
+                id "sbn.examples.motion::pipeline.queue"
             ordinal 0
 
 
-element "ddn.examples.motion::pipeline.queue.priority" as "field"
+element "sbn.examples.motion::pipeline.queue.priority" as "field"
     with
-        id "ddn.examples.motion::pipeline.queue.priority"
+        id "sbn.examples.motion::pipeline.queue.priority"
         title "priority"
         content
             parent
-                id "ddn.examples.motion::pipeline.queue"
+                id "sbn.examples.motion::pipeline.queue"
             ordinal 1
 
 
-element "ddn.examples.motion::pipeline.queue" as "queue"
+element "sbn.examples.motion::pipeline.queue" as "queue"
     with
-        id "ddn.examples.motion::pipeline.queue"
+        id "sbn.examples.motion::pipeline.queue"
         title "Dispatch queue"
         members
             item
-                id "ddn.examples.motion::pipeline.queue.order_id"
+                id "sbn.examples.motion::pipeline.queue.order_id"
             item
-                id "ddn.examples.motion::pipeline.queue.priority"
+                id "sbn.examples.motion::pipeline.queue.priority"
         data
             columns
                 item
@@ -159,41 +159,41 @@ element "ddn.examples.motion::pipeline.queue" as "queue"
                     item null
 
 
-element "ddn.examples.motion::pipeline.worker" as "activity"
+element "sbn.examples.motion::pipeline.worker" as "activity"
     with
-        id "ddn.examples.motion::pipeline.worker"
+        id "sbn.examples.motion::pipeline.worker"
         title "Fulfilment worker"
 
 
-element "ddn.examples.motion::pipeline.ledger.order_id" as "field"
+element "sbn.examples.motion::pipeline.ledger.order_id" as "field"
     with
-        id "ddn.examples.motion::pipeline.ledger.order_id"
+        id "sbn.examples.motion::pipeline.ledger.order_id"
         title "order_id"
         content
             parent
-                id "ddn.examples.motion::pipeline.ledger"
+                id "sbn.examples.motion::pipeline.ledger"
             ordinal 0
 
 
-element "ddn.examples.motion::pipeline.ledger.fulfilled_at" as "field"
+element "sbn.examples.motion::pipeline.ledger.fulfilled_at" as "field"
     with
-        id "ddn.examples.motion::pipeline.ledger.fulfilled_at"
+        id "sbn.examples.motion::pipeline.ledger.fulfilled_at"
         title "fulfilled_at"
         content
             parent
-                id "ddn.examples.motion::pipeline.ledger"
+                id "sbn.examples.motion::pipeline.ledger"
             ordinal 1
 
 
-element "ddn.examples.motion::pipeline.ledger" as "table"
+element "sbn.examples.motion::pipeline.ledger" as "table"
     with
-        id "ddn.examples.motion::pipeline.ledger"
+        id "sbn.examples.motion::pipeline.ledger"
         title "Fulfilled orders"
         members
             item
-                id "ddn.examples.motion::pipeline.ledger.order_id"
+                id "sbn.examples.motion::pipeline.ledger.order_id"
             item
-                id "ddn.examples.motion::pipeline.ledger.fulfilled_at"
+                id "sbn.examples.motion::pipeline.ledger.fulfilled_at"
         data
             columns
                 item
@@ -231,24 +231,24 @@ element "ddn.examples.motion::pipeline.ledger" as "table"
                     item null
 
 
-relation "ddn.examples.motion::pipeline.submit" as "flow"
+relation "sbn.examples.motion::pipeline.submit" as "flow"
     with
-        id "ddn.examples.motion::pipeline.submit"
+        id "sbn.examples.motion::pipeline.submit"
         title "Orders submitted"
         properties
             motion "flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.motion::pipeline.orders"
+                    id "sbn.examples.motion::pipeline.orders"
             item
                 definition
-                    id "ddn.examples.motion::pipeline.queue"
+                    id "sbn.examples.motion::pipeline.queue"
 
 
-relation "ddn.examples.motion::pipeline.dispatch" as "flow"
+relation "sbn.examples.motion::pipeline.dispatch" as "flow"
     with
-        id "ddn.examples.motion::pipeline.dispatch"
+        id "sbn.examples.motion::pipeline.dispatch"
         title "Dispatch stream"
         properties
             motion "flow"
@@ -260,15 +260,15 @@ relation "ddn.examples.motion::pipeline.dispatch" as "flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.motion::pipeline.queue"
+                    id "sbn.examples.motion::pipeline.queue"
             item
                 definition
-                    id "ddn.examples.motion::pipeline.worker"
+                    id "sbn.examples.motion::pipeline.worker"
 
 
-relation "ddn.examples.motion::pipeline.record" as "flow"
+relation "sbn.examples.motion::pipeline.record" as "flow"
     with
-        id "ddn.examples.motion::pipeline.record"
+        id "sbn.examples.motion::pipeline.record"
         title "Record fulfilment"
         properties
             motion "pulse"
@@ -276,32 +276,32 @@ relation "ddn.examples.motion::pipeline.record" as "flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.motion::pipeline.worker"
+                    id "sbn.examples.motion::pipeline.worker"
             item
                 definition
-                    id "ddn.examples.motion::pipeline.ledger"
+                    id "sbn.examples.motion::pipeline.ledger"
 
 
-view "animated" as "ddn@1"
+view "animated" as "sbn@1"
     with
         id "animated"
         title "Order pipeline / motion showcase"
         selection
             include
                 item
-                    id "ddn.examples.motion::pipeline.orders"
+                    id "sbn.examples.motion::pipeline.orders"
                 item
-                    id "ddn.examples.motion::pipeline.queue"
+                    id "sbn.examples.motion::pipeline.queue"
                 item
-                    id "ddn.examples.motion::pipeline.worker"
+                    id "sbn.examples.motion::pipeline.worker"
                 item
-                    id "ddn.examples.motion::pipeline.ledger"
+                    id "sbn.examples.motion::pipeline.ledger"
                 item
-                    id "ddn.examples.motion::pipeline.submit"
+                    id "sbn.examples.motion::pipeline.submit"
                 item
-                    id "ddn.examples.motion::pipeline.dispatch"
+                    id "sbn.examples.motion::pipeline.dispatch"
                 item
-                    id "ddn.examples.motion::pipeline.record"
+                    id "sbn.examples.motion::pipeline.record"
         layout
             algorithm "grid"
             gap 80
@@ -313,9 +313,9 @@ view "animated" as "ddn@1"
         publication
             id "publication:animated"
 
-    use "ddn.examples.motion::pipeline.orders" named "appearance:animated:ddn.examples.motion::pipeline.orders"
+    use "sbn.examples.motion::pipeline.orders" named "appearance:animated:sbn.examples.motion::pipeline.orders"
         with
-            id "appearance:animated:ddn.examples.motion::pipeline.orders"
+            id "appearance:animated:sbn.examples.motion::pipeline.orders"
             body "columns"
             column_visibility
                 field "shown"
@@ -327,9 +327,9 @@ view "animated" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.motion::pipeline.queue" named "appearance:animated:ddn.examples.motion::pipeline.queue"
+    use "sbn.examples.motion::pipeline.queue" named "appearance:animated:sbn.examples.motion::pipeline.queue"
         with
-            id "appearance:animated:ddn.examples.motion::pipeline.queue"
+            id "appearance:animated:sbn.examples.motion::pipeline.queue"
             body "columns"
             column_visibility
                 field "shown"
@@ -341,13 +341,13 @@ view "animated" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.motion::pipeline.worker" named "appearance:animated:ddn.examples.motion::pipeline.worker"
+    use "sbn.examples.motion::pipeline.worker" named "appearance:animated:sbn.examples.motion::pipeline.worker"
         with
-            id "appearance:animated:ddn.examples.motion::pipeline.worker"
+            id "appearance:animated:sbn.examples.motion::pipeline.worker"
 
-    use "ddn.examples.motion::pipeline.ledger" named "appearance:animated:ddn.examples.motion::pipeline.ledger"
+    use "sbn.examples.motion::pipeline.ledger" named "appearance:animated:sbn.examples.motion::pipeline.ledger"
         with
-            id "appearance:animated:ddn.examples.motion::pipeline.ledger"
+            id "appearance:animated:sbn.examples.motion::pipeline.ledger"
             body "columns"
             column_visibility
                 field "shown"
@@ -359,14 +359,14 @@ view "animated" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.motion::pipeline.submit" named "appearance:animated:ddn.examples.motion::pipeline.submit"
+    use "sbn.examples.motion::pipeline.submit" named "appearance:animated:sbn.examples.motion::pipeline.submit"
         with
-            id "appearance:animated:ddn.examples.motion::pipeline.submit"
+            id "appearance:animated:sbn.examples.motion::pipeline.submit"
 
-    use "ddn.examples.motion::pipeline.dispatch" named "appearance:animated:ddn.examples.motion::pipeline.dispatch"
+    use "sbn.examples.motion::pipeline.dispatch" named "appearance:animated:sbn.examples.motion::pipeline.dispatch"
         with
-            id "appearance:animated:ddn.examples.motion::pipeline.dispatch"
+            id "appearance:animated:sbn.examples.motion::pipeline.dispatch"
 
-    use "ddn.examples.motion::pipeline.record" named "appearance:animated:ddn.examples.motion::pipeline.record"
+    use "sbn.examples.motion::pipeline.record" named "appearance:animated:sbn.examples.motion::pipeline.record"
         with
-            id "appearance:animated:ddn.examples.motion::pipeline.record"
+            id "appearance:animated:sbn.examples.motion::pipeline.record"

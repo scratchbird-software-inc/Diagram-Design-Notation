@@ -1,8 +1,8 @@
-DDN RECIPE uml.structure@1: UML class diagram
+SBN RECIPE uml.structure@1: UML class diagram
 USE FOR: Which classes and interfaces exist, and how they inherit from or depend on each other.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Orders as uml.structure@1 : Order classes
     element Order as uml.class
@@ -25,4 +25,4 @@ NOTES:
 - Attribute and operation lines are rows in the element's `data` block, written as text such as "total: Money".
 - Leave out visibility marks and layout settings.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

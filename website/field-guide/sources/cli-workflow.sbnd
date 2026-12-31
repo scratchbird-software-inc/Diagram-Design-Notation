@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:main"
     with
@@ -29,66 +29,66 @@ publication "publication:main"
             visible true
 
 
-element "ddn.fieldguide.clitools::model.api" as "service"
+element "sbn.fieldguide.clitools::model.api" as "service"
     with
-        id "ddn.fieldguide.clitools::model.api"
+        id "sbn.fieldguide.clitools::model.api"
         title "Order API"
 
 
-element "ddn.fieldguide.clitools::model.store" as "database"
+element "sbn.fieldguide.clitools::model.store" as "database"
     with
-        id "ddn.fieldguide.clitools::model.store"
+        id "sbn.fieldguide.clitools::model.store"
         title "Order store"
 
 
-element "ddn.fieldguide.clitools::model.events" as "queue"
+element "sbn.fieldguide.clitools::model.events" as "queue"
     with
-        id "ddn.fieldguide.clitools::model.events"
+        id "sbn.fieldguide.clitools::model.events"
         title "Order events"
 
 
-relation "ddn.fieldguide.clitools::model.persist" as "flow"
+relation "sbn.fieldguide.clitools::model.persist" as "flow"
     with
-        id "ddn.fieldguide.clitools::model.persist"
+        id "sbn.fieldguide.clitools::model.persist"
         title "persists"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.clitools::model.api"
+                    id "sbn.fieldguide.clitools::model.api"
             item
                 definition
-                    id "ddn.fieldguide.clitools::model.store"
+                    id "sbn.fieldguide.clitools::model.store"
 
 
-relation "ddn.fieldguide.clitools::model.publish" as "flow"
+relation "sbn.fieldguide.clitools::model.publish" as "flow"
     with
-        id "ddn.fieldguide.clitools::model.publish"
+        id "sbn.fieldguide.clitools::model.publish"
         title "publishes"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.clitools::model.api"
+                    id "sbn.fieldguide.clitools::model.api"
             item
                 definition
-                    id "ddn.fieldguide.clitools::model.events"
+                    id "sbn.fieldguide.clitools::model.events"
 
 
-view "main" as "ddn@1"
+view "main" as "sbn@1"
     with
         id "main"
         title "Order service — print target"
         selection
             include
                 item
-                    id "ddn.fieldguide.clitools::model.api"
+                    id "sbn.fieldguide.clitools::model.api"
                 item
-                    id "ddn.fieldguide.clitools::model.store"
+                    id "sbn.fieldguide.clitools::model.store"
                 item
-                    id "ddn.fieldguide.clitools::model.events"
+                    id "sbn.fieldguide.clitools::model.events"
                 item
-                    id "ddn.fieldguide.clitools::model.persist"
+                    id "sbn.fieldguide.clitools::model.persist"
                 item
-                    id "ddn.fieldguide.clitools::model.publish"
+                    id "sbn.fieldguide.clitools::model.publish"
         layout
             center "pins"
             algorithm "auto"
@@ -97,22 +97,22 @@ view "main" as "ddn@1"
         publication
             id "publication:main"
 
-    use "ddn.fieldguide.clitools::model.api" named "appearance:main:ddn.fieldguide.clitools::model.api"
+    use "sbn.fieldguide.clitools::model.api" named "appearance:main:sbn.fieldguide.clitools::model.api"
         with
-            id "appearance:main:ddn.fieldguide.clitools::model.api"
+            id "appearance:main:sbn.fieldguide.clitools::model.api"
 
-    use "ddn.fieldguide.clitools::model.store" named "appearance:main:ddn.fieldguide.clitools::model.store"
+    use "sbn.fieldguide.clitools::model.store" named "appearance:main:sbn.fieldguide.clitools::model.store"
         with
-            id "appearance:main:ddn.fieldguide.clitools::model.store"
+            id "appearance:main:sbn.fieldguide.clitools::model.store"
 
-    use "ddn.fieldguide.clitools::model.events" named "appearance:main:ddn.fieldguide.clitools::model.events"
+    use "sbn.fieldguide.clitools::model.events" named "appearance:main:sbn.fieldguide.clitools::model.events"
         with
-            id "appearance:main:ddn.fieldguide.clitools::model.events"
+            id "appearance:main:sbn.fieldguide.clitools::model.events"
 
-    use "ddn.fieldguide.clitools::model.persist" named "appearance:main:ddn.fieldguide.clitools::model.persist"
+    use "sbn.fieldguide.clitools::model.persist" named "appearance:main:sbn.fieldguide.clitools::model.persist"
         with
-            id "appearance:main:ddn.fieldguide.clitools::model.persist"
+            id "appearance:main:sbn.fieldguide.clitools::model.persist"
 
-    use "ddn.fieldguide.clitools::model.publish" named "appearance:main:ddn.fieldguide.clitools::model.publish"
+    use "sbn.fieldguide.clitools::model.publish" named "appearance:main:sbn.fieldguide.clitools::model.publish"
         with
-            id "appearance:main:ddn.fieldguide.clitools::model.publish"
+            id "appearance:main:sbn.fieldguide.clitools::model.publish"

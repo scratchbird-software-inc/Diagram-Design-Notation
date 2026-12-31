@@ -167,19 +167,19 @@ function selectOwned(props, own, outside) {
     return [...(own.length ? own : outside)];
 }
 /**
- * Read the first view of one of the given diagram types from DDN text. Problems with the text, and any other views, are written to
+ * Read the first view of one of the given diagram types from SBN text. Problems with the text, and any other views, are written to
  * `notes`; undefined when the text has no such view.
  */
-export function readDdnView(text, profiles, notes) {
+export function readSbnView(text, profiles, notes) {
     const source = String(text ?? '');
     if (!source.trim()) {
-        notes.problem(0, 'There is no DDN text');
+        notes.problem(0, 'There is no SBN text');
         return undefined;
     }
     const rows = rowsOf(source);
     const views = rows.filter(r => /^view\s/.test(r.text));
     if (!views.length) {
-        notes.problem(0, 'The DDN text has no view');
+        notes.problem(0, 'The SBN text has no view');
         return undefined;
     }
     let chosen, header;
@@ -193,7 +193,7 @@ export function readDdnView(text, profiles, notes) {
             notes.problem(v.n, `The view "${h.name}" (${h.profile || 'no diagram type'}) is not exported: one view is exported at a time (the first of the right type is used)`);
     }
     if (!chosen || !header) {
-        notes.problem(0, `The DDN text has no ${profiles.join(' or ')} view`);
+        notes.problem(0, `The SBN text has no ${profiles.join(' or ')} view`);
         return undefined;
     }
     const props = {};
@@ -225,8 +225,8 @@ export function readDdnView(text, profiles, notes) {
     }
     return { profile: header.profile, name: header.name, ...(typeof props.title === 'string' ? { title: props.title } : header.title !== undefined ? { title: header.title } : {}), items, relations: count.relations };
 }
-/** Every view of the DDN text, with the elements of each (a long-form view lists them in `selection.include`), for the exporters that choose among views. */
-export function readDdn(text) {
+/** Every view of the SBN text, with the elements of each (a long-form view lists them in `selection.include`), for the exporters that choose among views. */
+export function readSbn(text) {
     const problems = [];
     const problem = (line, message) => { problems.push({ line, message }); };
     const count = { relations: 0 };
@@ -265,4 +265,4 @@ export function field(item, bagName, key) {
     const v = b[key];
     return typeof v === 'string' ? v : typeof v === 'number' || typeof v === 'boolean' ? String(v) : undefined;
 }
-//# sourceMappingURL=ddn-read.js.map
+//# sourceMappingURL=sbn-read.js.map

@@ -14,7 +14,7 @@ export const WHYS_STATUSES: readonly WhysStatus[] = ['proposed', 'supported', 'r
 export interface WhysNodeInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly status?: unknown; readonly owner?: unknown; readonly note?: unknown }
 export interface WhysLinkInput { readonly from: string; readonly to: string }
 /** `incomplete` marks something that is only missing (a problem, a parent): a warning while the file is a draft, an error in a review. */
-export interface WhysIssue { readonly code: 'DDN-WHYS-PROBLEM' | 'DDN-WHYS-CYCLE' | 'DDN-WHYS-PARENT' | 'DDN-WHYS-EVIDENCE' | 'DDN-WHYS-ACTION' | 'DDN-WHYS-STATUS'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
+export interface WhysIssue { readonly code: 'SBN-WHYS-PROBLEM' | 'SBN-WHYS-CYCLE' | 'SBN-WHYS-PARENT' | 'SBN-WHYS-EVIDENCE' | 'SBN-WHYS-ACTION' | 'SBN-WHYS-STATUS'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
 export interface WhysNode {
     readonly key: string;
     readonly title: string;
@@ -74,25 +74,25 @@ export function computeWhys(inputs: readonly WhysNodeInput[], links: readonly Wh
     });
     const byKey = new Map(nodes.map(n => [n.key, n] as const));
     // One problem.
-    if (problems.length > 1) issues.push({ code: 'DDN-WHYS-PROBLEM', message: `A why-tree has exactly one problem, and ${problems.length} nodes are kind problem`, key: problems[1]!.key });
-    else if (!problems.length && inputs.length) issues.push({ code: 'DDN-WHYS-PROBLEM', message: 'A why-tree needs one node with x_whys.kind problem', key: inputs[0]!.key, incomplete: true });
+    if (problems.length > 1) issues.push({ code: 'SBN-WHYS-PROBLEM', message: `A why-tree has exactly one problem, and ${problems.length} nodes are kind problem`, key: problems[1]!.key });
+    else if (!problems.length && inputs.length) issues.push({ code: 'SBN-WHYS-PROBLEM', message: 'A why-tree needs one node with x_whys.kind problem', key: inputs[0]!.key, incomplete: true });
     // A cycle: a node that can be reached again from itself.
     const reaches = (from: string, target: string): boolean => { const seen = new Set<string>(), stack = [...children.get(from)!]; while (stack.length) { const at = stack.pop()!; if (at === target) return true; if (seen.has(at)) continue; seen.add(at); stack.push(...children.get(at)!); } return false; };
     const inCycle = inputs.filter(n => reaches(n.key, n.key));
-    if (inCycle.length) issues.push({ code: 'DDN-WHYS-CYCLE', message: `The links go round in a circle through ${inCycle.length === 1 ? 'one node' : inCycle.length + ' nodes'}: an answer cannot explain itself`, key: inCycle[0]!.key });
+    if (inCycle.length) issues.push({ code: 'SBN-WHYS-CYCLE', message: `The links go round in a circle through ${inCycle.length === 1 ? 'one node' : inCycle.length + ' nodes'}: an answer cannot explain itself`, key: inCycle[0]!.key });
     // Parents: every node but the problem has exactly one.
     for (const n of nodes) {
         const count = n.parents.length;
-        if (n.kind === 'problem') { if (count) issues.push({ code: 'DDN-WHYS-PARENT', message: 'The problem is the start of the tree and cannot have a parent', key: n.key }); }
-        else if (count > 1) issues.push({ code: 'DDN-WHYS-PARENT', message: `This node has ${count} parents; a node answers exactly one question`, key: n.key });
-        else if (!count) issues.push({ code: 'DDN-WHYS-PARENT', message: 'This node has no parent: connect it to the node it answers', key: n.key, incomplete: true });
+        if (n.kind === 'problem') { if (count) issues.push({ code: 'SBN-WHYS-PARENT', message: 'The problem is the start of the tree and cannot have a parent', key: n.key }); }
+        else if (count > 1) issues.push({ code: 'SBN-WHYS-PARENT', message: `This node has ${count} parents; a node answers exactly one question`, key: n.key });
+        else if (!count) issues.push({ code: 'SBN-WHYS-PARENT', message: 'This node has no parent: connect it to the node it answers', key: n.key, incomplete: true });
     }
     // Evidence, actions and status.
     for (const n of nodes) {
-        if (n.kind === 'why' && n.status === 'supported' && !children.get(n.key)!.some(c => byKey.get(c)!.kind === 'evidence')) issues.push({ code: 'DDN-WHYS-EVIDENCE', message: 'This why is marked supported but has no evidence under it', key: n.key });
-        if (n.kind === 'action' && n.parents.length) { const parent = byKey.get(n.parents[0]!)!; if (!(parent.kind === 'why' && parent.status === 'supported')) issues.push({ code: 'DDN-WHYS-ACTION', message: 'This action is not under a supported why', key: n.key }); }
+        if (n.kind === 'why' && n.status === 'supported' && !children.get(n.key)!.some(c => byKey.get(c)!.kind === 'evidence')) issues.push({ code: 'SBN-WHYS-EVIDENCE', message: 'This why is marked supported but has no evidence under it', key: n.key });
+        if (n.kind === 'action' && n.parents.length) { const parent = byKey.get(n.parents[0]!)!; if (!(parent.kind === 'why' && parent.status === 'supported')) issues.push({ code: 'SBN-WHYS-ACTION', message: 'This action is not under a supported why', key: n.key }); }
     }
-    for (const input of inputs) if (clean(input.status) && kinds.get(input.key) !== 'why') issues.push({ code: 'DDN-WHYS-STATUS', message: 'A status is read on a why only', key: input.key });
+    for (const input of inputs) if (clean(input.status) && kinds.get(input.key) !== 'why') issues.push({ code: 'SBN-WHYS-STATUS', message: 'A status is read on a why only', key: input.key });
     const whys = nodes.filter(n => n.kind === 'why');
     return { nodes, deepest: Math.max(0, ...whys.map(n => n.level)), supported: whys.filter(n => n.status === 'supported').length, rejected: whys.filter(n => n.status === 'rejected').length, issues };
 }

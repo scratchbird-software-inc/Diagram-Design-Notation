@@ -30,7 +30,7 @@ export interface OrgChangeLinkInput {
     readonly kind?: unknown;
     readonly note?: unknown;
 }
-export type OrgChangeCode = 'DDN-ORGCHANGE-CHANGE' | 'DDN-ORGCHANGE-KIND' | 'DDN-ORGCHANGE-GROUP' | 'DDN-ORGCHANGE-IMPACT' | 'DDN-ORGCHANGE-CONCERN' | 'DDN-ORGCHANGE-INTERVENTION' | 'DDN-ORGCHANGE-OUTCOME' | 'DDN-ORGCHANGE-LINK' | 'DDN-ORGCHANGE-OUTSIDE' | 'DDN-ORGCHANGE-EMPTY';
+export type OrgChangeCode = 'SBN-ORGCHANGE-CHANGE' | 'SBN-ORGCHANGE-KIND' | 'SBN-ORGCHANGE-GROUP' | 'SBN-ORGCHANGE-IMPACT' | 'SBN-ORGCHANGE-CONCERN' | 'SBN-ORGCHANGE-INTERVENTION' | 'SBN-ORGCHANGE-OUTCOME' | 'SBN-ORGCHANGE-LINK' | 'SBN-ORGCHANGE-OUTSIDE' | 'SBN-ORGCHANGE-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface OrgChangeIssue {
     readonly code: OrgChangeCode;

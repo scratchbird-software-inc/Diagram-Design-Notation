@@ -1,4 +1,4 @@
-// Builds the DDN text of a panel view for tests and for the examples of website/examples/basics/140 to 143.
+// Builds the SBN text of a panel view for tests and for the examples of website/examples/basics/140 to 143.
 const quote = value => JSON.stringify(value);
 const pad = n => '    '.repeat(n);
 function emit(key, value, indent, lines) {
@@ -12,7 +12,7 @@ function emit(key, value, indent, lines) {
  * child: {profile, title, projection} is a second view that a panel with `view: true` embeds; more: [{id, title, record}] extra record elements.
  */
 export function panelSource({ profile = 'panels.basic@1', title = 'Panels', list = [], options = {}, child, more = [], role = 'note' }) {
-    const lines = ['version ddn-next-1', ''], inclusion = [], seen = new Set();
+    const lines = ['version sbnd_v1.00', ''], inclusion = [], seen = new Set();
     const element = (id, text, metadata, content, kind = role) => { lines.push(`element ${quote(id)} as ${quote(kind)}`, '    with', `        id ${quote(id)}`, `        title ${quote(text)}`); if (content) emit('content', content, 2, lines); if (metadata) emit('metadata', metadata, 2, lines); lines.push(''); };
     list.forEach((p, i) => {
         const items = (p.items ?? []).map((it, j) => ({ ...it, id: it.shared ? 's_' + it.shared : `c${i + 1}_${j + 1}` }));

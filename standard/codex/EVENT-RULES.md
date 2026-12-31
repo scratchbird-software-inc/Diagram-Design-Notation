@@ -16,7 +16,7 @@ is a drawn model only: nothing generates code.
 | `em.flow` | — | an arrow; the only connector type, so `as` may be omitted |
 | `note` | — | a note beside the model |
 
-The `em.*` roles are namespaced like other method roles and are also known to `ddn@1`.
+The `em.*` roles are namespaced like other method roles and are also known to `sbn@1`.
 
 ## Lanes (`metadata.x_em.lane`)
 
@@ -35,9 +35,9 @@ gaps between columns otherwise, each in its own lane.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-EM-FLOW` | error | an arrow other than screen or automation → command, command → event, event → read model, read model → screen or automation |
-| `DDN-EM-COMMAND` | warning | a command that produces no event |
-| `DDN-EM-VIEW` | warning | a read model fed by no event |
+| `SBN-EM-FLOW` | error | an arrow other than screen or automation → command, command → event, event → read model, read model → screen or automation |
+| `SBN-EM-COMMAND` | warning | a command that produces no event |
+| `SBN-EM-VIEW` | warning | a read model fed by no event |
 
 Events are core events, so a complete model states `content form "definition"` on them, as in the
 example.
@@ -46,4 +46,4 @@ example.
 
 Code or schema generation, given/when/then scenarios, and slice specifications.
 
-Gallery example: `website/examples/basics/125-event-model.ddn`.
+Gallery example: `website/examples/basics/125-event-model.sbnd`.

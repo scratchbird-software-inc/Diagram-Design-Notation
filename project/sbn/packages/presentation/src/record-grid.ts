@@ -1,4 +1,4 @@
-import type { Json, Primitive } from '@ddn/types';
+import type { Json, Primitive } from '@sbn/types';
 import { str, num, pathValue, type DataRecord } from './model.js';
 import type { TableColumn } from './table.js';
 import { readGrid, outlineColour, layoutTable, alignedLine, ganttOnly, GANTT_ONLY, type Align, type VAlign, type Size, type TableCell, type Measurer } from './grid-layout.js';

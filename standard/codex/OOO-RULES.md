@@ -7,7 +7,7 @@ later one. It records **what was written**. It never ranks an idea, never measur
 ## What this version covers, and what it does not
 
 The catalogue entry describes a live facilitation ("1-2-4-All facilitation with solo, pair, group-of-four and plenary stages plus linked outputs") and excludes "an in-house conferencing
-platform or a claim that the software ensures equal participation". DDN is a notation, so **this profile records the result of one 1-2-4-All session as a static diagram**. It is not a
+platform or a claim that the software ensures equal participation". SBN is a notation, so **this profile records the result of one 1-2-4-All session as a static diagram**. It is not a
 conferencing platform, it does not run a session, and **it never claims that the method ensured equal participation**. *Interpretation note for the owner to confirm:* the live parts of
 the entry (timing the stages, pairing people, moving the group along) are read as outside a notation; the record keeps the prompt, the entries of each stage and the links. (The brainstorm,
 affinity, nominal group and multivoting records are read in the same way.)
@@ -64,13 +64,13 @@ participation measure, no completeness measure, no ranking, no score and no word
 
 | Code | Severity | Condition |
 |---|---|---|
-| `DDN-OOO-PROMPT` | warning while drafting, error in a review | No `prompt` is written |
-| `DDN-OOO-STAGE` | error | An unknown stage word, a stage written twice, or an entry outside any stage. A stage container with **no** stage word is a warning while drafting and an error in a review |
-| `DDN-OOO-KIND` | error | A container kind other than `stage` |
-| `DDN-OOO-LINK` | error | A link from a later stage to an earlier or the same stage, or from or to something that is not an entry. The link is still drawn and numbered when both ends are entries |
-| `DDN-OOO-SELF` | error | A link from an entry to itself (not drawn, not counted) |
-| `DDN-OOO-DUPLICATE` | warning | The same link twice (drawn and counted once) |
-| `DDN-OOO-ORPHAN` | warning | An entry in the pairs, fours or all stage with no incoming link: "output with no recorded input". Solo entries are exempt |
-| `DDN-OOO-EMPTY` | warning | No entry at all |
+| `SBN-OOO-PROMPT` | warning while drafting, error in a review | No `prompt` is written |
+| `SBN-OOO-STAGE` | error | An unknown stage word, a stage written twice, or an entry outside any stage. A stage container with **no** stage word is a warning while drafting and an error in a review |
+| `SBN-OOO-KIND` | error | A container kind other than `stage` |
+| `SBN-OOO-LINK` | error | A link from a later stage to an earlier or the same stage, or from or to something that is not an entry. The link is still drawn and numbered when both ends are entries |
+| `SBN-OOO-SELF` | error | A link from an entry to itself (not drawn, not counted) |
+| `SBN-OOO-DUPLICATE` | warning | The same link twice (drawn and counted once) |
+| `SBN-OOO-ORPHAN` | warning | An entry in the pairs, fours or all stage with no incoming link: "output with no recorded input". Solo entries are exempt |
+| `SBN-OOO-EMPTY` | warning | No entry at all |
 
 There is **no diagnostic** about a missing stage, about the number of entries in a stage, or about a link that skips a stage.

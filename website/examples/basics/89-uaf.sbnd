@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:strategic"
     with
@@ -192,735 +192,735 @@ publication "publication:summary"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.uaf::st.cap" as "uaf.capability"
+element "sbn.examples.uaf::st.cap" as "uaf.capability"
     with
-        id "ddn.examples.uaf::st.cap"
+        id "sbn.examples.uaf::st.cap"
         title "Customer self-service"
 
 
-element "ddn.examples.uaf::st.cap2" as "uaf.capability"
+element "sbn.examples.uaf::st.cap2" as "uaf.capability"
     with
-        id "ddn.examples.uaf::st.cap2"
+        id "sbn.examples.uaf::st.cap2"
         title "Online retail"
 
 
-element "ddn.examples.uaf::st.goal" as "uaf.enterprisegoal"
+element "sbn.examples.uaf::st.goal" as "uaf.enterprisegoal"
     with
-        id "ddn.examples.uaf::st.goal"
+        id "sbn.examples.uaf::st.goal"
         title "Grow digital sales"
 
 
-element "ddn.examples.uaf::st.vision" as "uaf.enterprisevision"
+element "sbn.examples.uaf::st.vision" as "uaf.enterprisevision"
     with
-        id "ddn.examples.uaf::st.vision"
+        id "sbn.examples.uaf::st.vision"
         title "Vision 2030"
 
 
-element "ddn.examples.uaf::st.phase" as "uaf.strategicphase"
+element "sbn.examples.uaf::st.phase" as "uaf.strategicphase"
     with
-        id "ddn.examples.uaf::st.phase"
+        id "sbn.examples.uaf::st.phase"
         title "Phase 2"
 
 
-relation "ddn.examples.uaf::st.d1" as "uaf.capabilitydependency"
+relation "sbn.examples.uaf::st.d1" as "uaf.capabilitydependency"
     with
-        id "ddn.examples.uaf::st.d1"
+        id "sbn.examples.uaf::st.d1"
         title "«capabilityDependency»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::st.cap"
+                    id "sbn.examples.uaf::st.cap"
             item
                 definition
-                    id "ddn.examples.uaf::st.cap2"
+                    id "sbn.examples.uaf::st.cap2"
 
 
-relation "ddn.examples.uaf::st.s1" as "uaf.supports"
+relation "sbn.examples.uaf::st.s1" as "uaf.supports"
     with
-        id "ddn.examples.uaf::st.s1"
+        id "sbn.examples.uaf::st.s1"
         title "«supports»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::st.cap"
+                    id "sbn.examples.uaf::st.cap"
             item
                 definition
-                    id "ddn.examples.uaf::st.goal"
+                    id "sbn.examples.uaf::st.goal"
 
 
-relation "ddn.examples.uaf::st.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::st.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::st.m1"
+        id "sbn.examples.uaf::st.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::st.vision"
+                    id "sbn.examples.uaf::st.vision"
             item
                 definition
-                    id "ddn.examples.uaf::st.cap"
+                    id "sbn.examples.uaf::st.cap"
 
 
-element "ddn.examples.uaf::op.desk" as "uaf.opperformer"
+element "sbn.examples.uaf::op.desk" as "uaf.opperformer"
     with
-        id "ddn.examples.uaf::op.desk"
+        id "sbn.examples.uaf::op.desk"
         title "Order desk"
 
 
-element "ddn.examples.uaf::op.hub" as "uaf.opnode"
+element "sbn.examples.uaf::op.hub" as "uaf.opnode"
     with
-        id "ddn.examples.uaf::op.hub"
+        id "sbn.examples.uaf::op.hub"
         title "Fulfillment hub"
 
 
-element "ddn.examples.uaf::op.act" as "uaf.opactivity"
+element "sbn.examples.uaf::op.act" as "uaf.opactivity"
     with
-        id "ddn.examples.uaf::op.act"
+        id "sbn.examples.uaf::op.act"
         title "Take order"
 
 
-element "ddn.examples.uaf::op.act2" as "uaf.opactivity"
+element "sbn.examples.uaf::op.act2" as "uaf.opactivity"
     with
-        id "ddn.examples.uaf::op.act2"
+        id "sbn.examples.uaf::op.act2"
         title "Pick items"
 
 
-element "ddn.examples.uaf::op.ex" as "uaf.opexchange"
+element "sbn.examples.uaf::op.ex" as "uaf.opexchange"
     with
-        id "ddn.examples.uaf::op.ex"
+        id "sbn.examples.uaf::op.ex"
         title "Order details"
 
 
-relation "ddn.examples.uaf::op.p1" as "uaf.performs"
+relation "sbn.examples.uaf::op.p1" as "uaf.performs"
     with
-        id "ddn.examples.uaf::op.p1"
+        id "sbn.examples.uaf::op.p1"
         title "«performs»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::op.desk"
+                    id "sbn.examples.uaf::op.desk"
             item
                 definition
-                    id "ddn.examples.uaf::op.act"
+                    id "sbn.examples.uaf::op.act"
 
 
-relation "ddn.examples.uaf::op.p2" as "uaf.performs"
+relation "sbn.examples.uaf::op.p2" as "uaf.performs"
     with
-        id "ddn.examples.uaf::op.p2"
+        id "sbn.examples.uaf::op.p2"
         title "«performs»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::op.hub"
+                    id "sbn.examples.uaf::op.hub"
             item
                 definition
-                    id "ddn.examples.uaf::op.act2"
+                    id "sbn.examples.uaf::op.act2"
 
 
-relation "ddn.examples.uaf::op.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::op.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::op.m1"
+        id "sbn.examples.uaf::op.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::op.act"
+                    id "sbn.examples.uaf::op.act"
             item
                 definition
-                    id "ddn.examples.uaf::op.ex"
+                    id "sbn.examples.uaf::op.ex"
 
 
-relation "ddn.examples.uaf::op.n1" as "uml.flow"
+relation "sbn.examples.uaf::op.n1" as "uml.flow"
     with
-        id "ddn.examples.uaf::op.n1"
+        id "sbn.examples.uaf::op.n1"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::op.act"
+                    id "sbn.examples.uaf::op.act"
             item
                 definition
-                    id "ddn.examples.uaf::op.act2"
+                    id "sbn.examples.uaf::op.act2"
 
 
-element "ddn.examples.uaf::svc.spec" as "uaf.servicespec"
+element "sbn.examples.uaf::svc.spec" as "uaf.servicespec"
     with
-        id "ddn.examples.uaf::svc.spec"
+        id "sbn.examples.uaf::svc.spec"
         title "Billing service"
 
 
-element "ddn.examples.uaf::svc.fn" as "uaf.servicefunction"
+element "sbn.examples.uaf::svc.fn" as "uaf.servicefunction"
     with
-        id "ddn.examples.uaf::svc.fn"
+        id "sbn.examples.uaf::svc.fn"
         title "Compute charge"
 
 
-element "ddn.examples.uaf::svc.pol" as "uaf.servicepolicy"
+element "sbn.examples.uaf::svc.pol" as "uaf.servicepolicy"
     with
-        id "ddn.examples.uaf::svc.pol"
+        id "sbn.examples.uaf::svc.pol"
         title "Refund policy"
 
 
-element "ddn.examples.uaf::svc.svcCap" as "uaf.capability"
+element "sbn.examples.uaf::svc.svcCap" as "uaf.capability"
     with
-        id "ddn.examples.uaf::svc.svcCap"
+        id "sbn.examples.uaf::svc.svcCap"
         title "Billing capability"
 
 
-relation "ddn.examples.uaf::svc.e1" as "uaf.exhibits"
+relation "sbn.examples.uaf::svc.e1" as "uaf.exhibits"
     with
-        id "ddn.examples.uaf::svc.e1"
+        id "sbn.examples.uaf::svc.e1"
         title "«exhibits»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::svc.spec"
+                    id "sbn.examples.uaf::svc.spec"
             item
                 definition
-                    id "ddn.examples.uaf::svc.svcCap"
+                    id "sbn.examples.uaf::svc.svcCap"
 
 
-relation "ddn.examples.uaf::svc.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::svc.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::svc.m1"
+        id "sbn.examples.uaf::svc.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::svc.fn"
+                    id "sbn.examples.uaf::svc.fn"
             item
                 definition
-                    id "ddn.examples.uaf::svc.spec"
+                    id "sbn.examples.uaf::svc.spec"
 
 
-relation "ddn.examples.uaf::svc.c1" as "uaf.complieswith"
+relation "sbn.examples.uaf::svc.c1" as "uaf.complieswith"
     with
-        id "ddn.examples.uaf::svc.c1"
+        id "sbn.examples.uaf::svc.c1"
         title "«compliesWith»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::svc.spec"
+                    id "sbn.examples.uaf::svc.spec"
             item
                 definition
-                    id "ddn.examples.uaf::svc.pol"
+                    id "sbn.examples.uaf::svc.pol"
 
 
-element "ddn.examples.uaf::sys.shop" as "uaf.system"
+element "sbn.examples.uaf::sys.shop" as "uaf.system"
     with
-        id "ddn.examples.uaf::sys.shop"
+        id "sbn.examples.uaf::sys.shop"
         title "Shop system"
 
 
-element "ddn.examples.uaf::sys.sfn" as "uaf.systemfunction"
+element "sbn.examples.uaf::sys.sfn" as "uaf.systemfunction"
     with
-        id "ddn.examples.uaf::sys.sfn"
+        id "sbn.examples.uaf::sys.sfn"
         title "Handle checkout"
 
 
-element "ddn.examples.uaf::sys.impl" as "uaf.implementer"
+element "sbn.examples.uaf::sys.impl" as "uaf.implementer"
     with
-        id "ddn.examples.uaf::sys.impl"
+        id "sbn.examples.uaf::sys.impl"
         title "Commerce platform"
 
 
-relation "ddn.examples.uaf::sys.p1" as "uaf.performs"
+relation "sbn.examples.uaf::sys.p1" as "uaf.performs"
     with
-        id "ddn.examples.uaf::sys.p1"
+        id "sbn.examples.uaf::sys.p1"
         title "«performs»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sys.impl"
+                    id "sbn.examples.uaf::sys.impl"
             item
                 definition
-                    id "ddn.examples.uaf::sys.sfn"
+                    id "sbn.examples.uaf::sys.sfn"
 
 
-relation "ddn.examples.uaf::sys.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::sys.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::sys.m1"
+        id "sbn.examples.uaf::sys.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sys.shop"
+                    id "sbn.examples.uaf::sys.shop"
             item
                 definition
-                    id "ddn.examples.uaf::sys.sfn"
+                    id "sbn.examples.uaf::sys.sfn"
 
 
-relation "ddn.examples.uaf::sys.s1" as "uaf.mapsto"
+relation "sbn.examples.uaf::sys.s1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::sys.s1"
+        id "sbn.examples.uaf::sys.s1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sys.sfn"
+                    id "sbn.examples.uaf::sys.sfn"
             item
                 definition
-                    id "ddn.examples.uaf::sys.shop"
+                    id "sbn.examples.uaf::sys.shop"
 
 
-element "ddn.examples.uaf::per.alice" as "uaf.person"
+element "sbn.examples.uaf::per.alice" as "uaf.person"
     with
-        id "ddn.examples.uaf::per.alice"
+        id "sbn.examples.uaf::per.alice"
         title "Alice"
 
 
-element "ddn.examples.uaf::per.retail" as "uaf.organization"
+element "sbn.examples.uaf::per.retail" as "uaf.organization"
     with
-        id "ddn.examples.uaf::per.retail"
+        id "sbn.examples.uaf::per.retail"
         title "Retail org"
 
 
-element "ddn.examples.uaf::per.mgr" as "uaf.post"
+element "sbn.examples.uaf::per.mgr" as "uaf.post"
     with
-        id "ddn.examples.uaf::per.mgr"
+        id "sbn.examples.uaf::per.mgr"
         title "Store manager"
 
 
-element "ddn.examples.uaf::per.resp" as "uaf.responsibility"
+element "sbn.examples.uaf::per.resp" as "uaf.responsibility"
     with
-        id "ddn.examples.uaf::per.resp"
+        id "sbn.examples.uaf::per.resp"
         title "Daily reconciliation"
 
 
-relation "ddn.examples.uaf::per.a1" as "uaf.assignedto"
+relation "sbn.examples.uaf::per.a1" as "uaf.assignedto"
     with
-        id "ddn.examples.uaf::per.a1"
+        id "sbn.examples.uaf::per.a1"
         title "«assignedTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::per.alice"
+                    id "sbn.examples.uaf::per.alice"
             item
                 definition
-                    id "ddn.examples.uaf::per.mgr"
+                    id "sbn.examples.uaf::per.mgr"
 
 
-relation "ddn.examples.uaf::per.o1" as "uaf.owns"
+relation "sbn.examples.uaf::per.o1" as "uaf.owns"
     with
-        id "ddn.examples.uaf::per.o1"
+        id "sbn.examples.uaf::per.o1"
         title "«owns»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::per.retail"
+                    id "sbn.examples.uaf::per.retail"
             item
                 definition
-                    id "ddn.examples.uaf::per.mgr"
+                    id "sbn.examples.uaf::per.mgr"
 
 
-relation "ddn.examples.uaf::per.a2" as "uaf.assignedto"
+relation "sbn.examples.uaf::per.a2" as "uaf.assignedto"
     with
-        id "ddn.examples.uaf::per.a2"
+        id "sbn.examples.uaf::per.a2"
         title "«assignedTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::per.mgr"
+                    id "sbn.examples.uaf::per.mgr"
             item
                 definition
-                    id "ddn.examples.uaf::per.resp"
+                    id "sbn.examples.uaf::per.resp"
 
 
-element "ddn.examples.uaf::res.wh" as "uaf.resourceperformer"
+element "sbn.examples.uaf::res.wh" as "uaf.resourceperformer"
     with
-        id "ddn.examples.uaf::res.wh"
+        id "sbn.examples.uaf::res.wh"
         title "Main warehouse"
 
 
-element "ddn.examples.uaf::res.shelf" as "uaf.resource"
+element "sbn.examples.uaf::res.shelf" as "uaf.resource"
     with
-        id "ddn.examples.uaf::res.shelf"
+        id "sbn.examples.uaf::res.shelf"
         title "Shelving"
 
 
-element "ddn.examples.uaf::res.rfn" as "uaf.resourcefunction"
+element "sbn.examples.uaf::res.rfn" as "uaf.resourcefunction"
     with
-        id "ddn.examples.uaf::res.rfn"
+        id "sbn.examples.uaf::res.rfn"
         title "Store stock"
 
 
-element "ddn.examples.uaf::res.wms" as "uaf.technology"
+element "sbn.examples.uaf::res.wms" as "uaf.technology"
     with
-        id "ddn.examples.uaf::res.wms"
+        id "sbn.examples.uaf::res.wms"
         title "Warehouse software"
 
 
-relation "ddn.examples.uaf::res.p1" as "uaf.performs"
+relation "sbn.examples.uaf::res.p1" as "uaf.performs"
     with
-        id "ddn.examples.uaf::res.p1"
+        id "sbn.examples.uaf::res.p1"
         title "«performs»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::res.wh"
+                    id "sbn.examples.uaf::res.wh"
             item
                 definition
-                    id "ddn.examples.uaf::res.rfn"
+                    id "sbn.examples.uaf::res.rfn"
 
 
-relation "ddn.examples.uaf::res.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::res.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::res.m1"
+        id "sbn.examples.uaf::res.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::res.shelf"
+                    id "sbn.examples.uaf::res.shelf"
             item
                 definition
-                    id "ddn.examples.uaf::res.rfn"
+                    id "sbn.examples.uaf::res.rfn"
 
 
-relation "ddn.examples.uaf::res.f1" as "uaf.forecast"
+relation "sbn.examples.uaf::res.f1" as "uaf.forecast"
     with
-        id "ddn.examples.uaf::res.f1"
+        id "sbn.examples.uaf::res.f1"
         title "«forecast»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::res.wms"
+                    id "sbn.examples.uaf::res.wms"
             item
                 definition
-                    id "ddn.examples.uaf::res.wh"
+                    id "sbn.examples.uaf::res.wh"
 
 
-element "ddn.examples.uaf::sec.zone" as "uaf.securityelement"
+element "sbn.examples.uaf::sec.zone" as "uaf.securityelement"
     with
-        id "ddn.examples.uaf::sec.zone"
+        id "sbn.examples.uaf::sec.zone"
         title "Customer zone"
 
 
-element "ddn.examples.uaf::sec.tls" as "uaf.securitycontrol"
+element "sbn.examples.uaf::sec.tls" as "uaf.securitycontrol"
     with
-        id "ddn.examples.uaf::sec.tls"
+        id "sbn.examples.uaf::sec.tls"
         title "TLS everywhere"
 
 
-element "ddn.examples.uaf::sec.fraud" as "uaf.threat"
+element "sbn.examples.uaf::sec.fraud" as "uaf.threat"
     with
-        id "ddn.examples.uaf::sec.fraud"
+        id "sbn.examples.uaf::sec.fraud"
         title "Card fraud"
 
 
-element "ddn.examples.uaf::sec.data" as "uaf.asset"
+element "sbn.examples.uaf::sec.data" as "uaf.asset"
     with
-        id "ddn.examples.uaf::sec.data"
+        id "sbn.examples.uaf::sec.data"
         title "Customer data"
 
 
-relation "ddn.examples.uaf::sec.m1" as "uaf.mitigates"
+relation "sbn.examples.uaf::sec.m1" as "uaf.mitigates"
     with
-        id "ddn.examples.uaf::sec.m1"
+        id "sbn.examples.uaf::sec.m1"
         title "«mitigates»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sec.tls"
+                    id "sbn.examples.uaf::sec.tls"
             item
                 definition
-                    id "ddn.examples.uaf::sec.fraud"
+                    id "sbn.examples.uaf::sec.fraud"
 
 
-relation "ddn.examples.uaf::sec.m2" as "uaf.mapsto"
+relation "sbn.examples.uaf::sec.m2" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::sec.m2"
+        id "sbn.examples.uaf::sec.m2"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sec.tls"
+                    id "sbn.examples.uaf::sec.tls"
             item
                 definition
-                    id "ddn.examples.uaf::sec.data"
+                    id "sbn.examples.uaf::sec.data"
 
 
-relation "ddn.examples.uaf::sec.m3" as "uaf.mapsto"
+relation "sbn.examples.uaf::sec.m3" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::sec.m3"
+        id "sbn.examples.uaf::sec.m3"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sec.zone"
+                    id "sbn.examples.uaf::sec.zone"
             item
                 definition
-                    id "ddn.examples.uaf::sec.tls"
+                    id "sbn.examples.uaf::sec.tls"
 
 
-element "ddn.examples.uaf::prj.p1" as "uaf.project"
+element "sbn.examples.uaf::prj.p1" as "uaf.project"
     with
-        id "ddn.examples.uaf::prj.p1"
+        id "sbn.examples.uaf::prj.p1"
         title "Webshop rebuild"
 
 
-element "ddn.examples.uaf::prj.ms1" as "uaf.projectmilestone"
+element "sbn.examples.uaf::prj.ms1" as "uaf.projectmilestone"
     with
-        id "ddn.examples.uaf::prj.ms1"
+        id "sbn.examples.uaf::prj.ms1"
         title "Beta launch"
 
 
-element "ddn.examples.uaf::prj.ms2" as "uaf.projectmilestone"
+element "sbn.examples.uaf::prj.ms2" as "uaf.projectmilestone"
     with
-        id "ddn.examples.uaf::prj.ms2"
+        id "sbn.examples.uaf::prj.ms2"
         title "General availability"
 
 
-element "ddn.examples.uaf::prj.wp" as "uaf.workpackage"
+element "sbn.examples.uaf::prj.wp" as "uaf.workpackage"
     with
-        id "ddn.examples.uaf::prj.wp"
+        id "sbn.examples.uaf::prj.wp"
         title "Payments work"
 
 
-relation "ddn.examples.uaf::prj.d1" as "uaf.milestonedependency"
+relation "sbn.examples.uaf::prj.d1" as "uaf.milestonedependency"
     with
-        id "ddn.examples.uaf::prj.d1"
+        id "sbn.examples.uaf::prj.d1"
         title "«milestoneDependency»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::prj.ms1"
+                    id "sbn.examples.uaf::prj.ms1"
             item
                 definition
-                    id "ddn.examples.uaf::prj.ms2"
+                    id "sbn.examples.uaf::prj.ms2"
 
 
-relation "ddn.examples.uaf::prj.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::prj.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::prj.m1"
+        id "sbn.examples.uaf::prj.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::prj.wp"
+                    id "sbn.examples.uaf::prj.wp"
             item
                 definition
-                    id "ddn.examples.uaf::prj.ms1"
+                    id "sbn.examples.uaf::prj.ms1"
 
 
-relation "ddn.examples.uaf::prj.m2" as "uaf.mapsto"
+relation "sbn.examples.uaf::prj.m2" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::prj.m2"
+        id "sbn.examples.uaf::prj.m2"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::prj.p1"
+                    id "sbn.examples.uaf::prj.p1"
             item
                 definition
-                    id "ddn.examples.uaf::prj.ms2"
+                    id "sbn.examples.uaf::prj.ms2"
 
 
-element "ddn.examples.uaf::std.pci" as "uaf.standard"
+element "sbn.examples.uaf::std.pci" as "uaf.standard"
     with
-        id "ddn.examples.uaf::std.pci"
+        id "sbn.examples.uaf::std.pci"
         title "PCI DSS"
 
 
-element "ddn.examples.uaf::std.col" as "uaf.standardcollection"
+element "sbn.examples.uaf::std.col" as "uaf.standardcollection"
     with
-        id "ddn.examples.uaf::std.col"
+        id "sbn.examples.uaf::std.col"
         title "Retail standards"
 
 
-element "ddn.examples.uaf::std.proto" as "uaf.protocol"
+element "sbn.examples.uaf::std.proto" as "uaf.protocol"
     with
-        id "ddn.examples.uaf::std.proto"
+        id "sbn.examples.uaf::std.proto"
         title "TLS 1.3"
 
 
-element "ddn.examples.uaf::std.shop2" as "uaf.system"
+element "sbn.examples.uaf::std.shop2" as "uaf.system"
     with
-        id "ddn.examples.uaf::std.shop2"
+        id "sbn.examples.uaf::std.shop2"
         title "Shop system"
 
 
-relation "ddn.examples.uaf::std.c1" as "uaf.complieswith"
+relation "sbn.examples.uaf::std.c1" as "uaf.complieswith"
     with
-        id "ddn.examples.uaf::std.c1"
+        id "sbn.examples.uaf::std.c1"
         title "«compliesWith»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::std.shop2"
+                    id "sbn.examples.uaf::std.shop2"
             item
                 definition
-                    id "ddn.examples.uaf::std.pci"
+                    id "sbn.examples.uaf::std.pci"
 
 
-relation "ddn.examples.uaf::std.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::std.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::std.m1"
+        id "sbn.examples.uaf::std.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::std.col"
+                    id "sbn.examples.uaf::std.col"
             item
                 definition
-                    id "ddn.examples.uaf::std.pci"
+                    id "sbn.examples.uaf::std.pci"
 
 
-relation "ddn.examples.uaf::std.f1" as "uaf.forecast"
+relation "sbn.examples.uaf::std.f1" as "uaf.forecast"
     with
-        id "ddn.examples.uaf::std.f1"
+        id "sbn.examples.uaf::std.f1"
         title "«forecast»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::std.pci"
+                    id "sbn.examples.uaf::std.pci"
             item
                 definition
-                    id "ddn.examples.uaf::std.proto"
+                    id "sbn.examples.uaf::std.proto"
 
 
-element "ddn.examples.uaf::ar.w1" as "uaf.actualresource"
+element "sbn.examples.uaf::ar.w1" as "uaf.actualresource"
     with
-        id "ddn.examples.uaf::ar.w1"
+        id "sbn.examples.uaf::ar.w1"
         title "Warehouse 7"
 
 
-element "ddn.examples.uaf::ar.acme" as "uaf.actualorganization"
+element "sbn.examples.uaf::ar.acme" as "uaf.actualorganization"
     with
-        id "ddn.examples.uaf::ar.acme"
+        id "sbn.examples.uaf::ar.acme"
         title "Acme Retail SE"
 
 
-element "ddn.examples.uaf::ar.bob" as "uaf.actualperson"
+element "sbn.examples.uaf::ar.bob" as "uaf.actualperson"
     with
-        id "ddn.examples.uaf::ar.bob"
+        id "sbn.examples.uaf::ar.bob"
         title "Bob"
 
 
-relation "ddn.examples.uaf::ar.a1" as "uaf.assignedto"
+relation "sbn.examples.uaf::ar.a1" as "uaf.assignedto"
     with
-        id "ddn.examples.uaf::ar.a1"
+        id "sbn.examples.uaf::ar.a1"
         title "«assignedTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::ar.bob"
+                    id "sbn.examples.uaf::ar.bob"
             item
                 definition
-                    id "ddn.examples.uaf::ar.acme"
+                    id "sbn.examples.uaf::ar.acme"
 
 
-relation "ddn.examples.uaf::ar.o1" as "uaf.owns"
+relation "sbn.examples.uaf::ar.o1" as "uaf.owns"
     with
-        id "ddn.examples.uaf::ar.o1"
+        id "sbn.examples.uaf::ar.o1"
         title "«owns»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::ar.acme"
+                    id "sbn.examples.uaf::ar.acme"
             item
                 definition
-                    id "ddn.examples.uaf::ar.w1"
+                    id "sbn.examples.uaf::ar.w1"
 
 
-relation "ddn.examples.uaf::ar.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::ar.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::ar.m1"
+        id "sbn.examples.uaf::ar.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::ar.w1"
+                    id "sbn.examples.uaf::ar.w1"
             item
                 definition
-                    id "ddn.examples.uaf::ar.acme"
+                    id "sbn.examples.uaf::ar.acme"
 
 
-element "ddn.examples.uaf::dict.e1" as "uaf.dictionaryentry"
+element "sbn.examples.uaf::dict.e1" as "uaf.dictionaryentry"
     with
-        id "ddn.examples.uaf::dict.e1"
+        id "sbn.examples.uaf::dict.e1"
         title "Capability"
 
 
-element "ddn.examples.uaf::dict.e2" as "uaf.dictionaryentry"
+element "sbn.examples.uaf::dict.e2" as "uaf.dictionaryentry"
     with
-        id "ddn.examples.uaf::dict.e2"
+        id "sbn.examples.uaf::dict.e2"
         title "Operational activity"
 
 
-element "ddn.examples.uaf::dict.e3" as "uaf.dictionaryentry"
+element "sbn.examples.uaf::dict.e3" as "uaf.dictionaryentry"
     with
-        id "ddn.examples.uaf::dict.e3"
+        id "sbn.examples.uaf::dict.e3"
         title "Service specification"
 
 
-relation "ddn.examples.uaf::dict.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::dict.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::dict.m1"
+        id "sbn.examples.uaf::dict.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::dict.e1"
+                    id "sbn.examples.uaf::dict.e1"
             item
                 definition
-                    id "ddn.examples.uaf::dict.e2"
+                    id "sbn.examples.uaf::dict.e2"
 
 
-relation "ddn.examples.uaf::dict.m2" as "uaf.mapsto"
+relation "sbn.examples.uaf::dict.m2" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::dict.m2"
+        id "sbn.examples.uaf::dict.m2"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::dict.e2"
+                    id "sbn.examples.uaf::dict.e2"
             item
                 definition
-                    id "ddn.examples.uaf::dict.e3"
+                    id "sbn.examples.uaf::dict.e3"
 
 
-element "ddn.examples.uaf::sum.ad" as "uaf.archdesc"
+element "sbn.examples.uaf::sum.ad" as "uaf.archdesc"
     with
-        id "ddn.examples.uaf::sum.ad"
+        id "sbn.examples.uaf::sum.ad"
         title "Retail architecture"
 
 
-element "ddn.examples.uaf::sum.vp" as "uaf.viewpoint"
+element "sbn.examples.uaf::sum.vp" as "uaf.viewpoint"
     with
-        id "ddn.examples.uaf::sum.vp"
+        id "sbn.examples.uaf::sum.vp"
         title "Strategic viewpoint"
 
 
-element "ddn.examples.uaf::sum.mr" as "uaf.modelref"
+element "sbn.examples.uaf::sum.mr" as "uaf.modelref"
     with
-        id "ddn.examples.uaf::sum.mr"
+        id "sbn.examples.uaf::sum.mr"
         title "Capability model"
 
 
-relation "ddn.examples.uaf::sum.m1" as "uaf.mapsto"
+relation "sbn.examples.uaf::sum.m1" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::sum.m1"
+        id "sbn.examples.uaf::sum.m1"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sum.vp"
+                    id "sbn.examples.uaf::sum.vp"
             item
                 definition
-                    id "ddn.examples.uaf::sum.ad"
+                    id "sbn.examples.uaf::sum.ad"
 
 
-relation "ddn.examples.uaf::sum.m2" as "uaf.mapsto"
+relation "sbn.examples.uaf::sum.m2" as "uaf.mapsto"
     with
-        id "ddn.examples.uaf::sum.m2"
+        id "sbn.examples.uaf::sum.m2"
         title "«mapsTo»"
         endpoints
             item
                 definition
-                    id "ddn.examples.uaf::sum.ad"
+                    id "sbn.examples.uaf::sum.ad"
             item
                 definition
-                    id "ddn.examples.uaf::sum.mr"
+                    id "sbn.examples.uaf::sum.mr"
 
 
 view "strategic" as "uaf.strategic@1"
@@ -930,86 +930,86 @@ view "strategic" as "uaf.strategic@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::st.cap"
+                    id "sbn.examples.uaf::st.cap"
                 item
-                    id "ddn.examples.uaf::st.cap2"
+                    id "sbn.examples.uaf::st.cap2"
                 item
-                    id "ddn.examples.uaf::st.goal"
+                    id "sbn.examples.uaf::st.goal"
                 item
-                    id "ddn.examples.uaf::st.vision"
+                    id "sbn.examples.uaf::st.vision"
                 item
-                    id "ddn.examples.uaf::st.phase"
+                    id "sbn.examples.uaf::st.phase"
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
             exclude
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -1018,37 +1018,37 @@ view "strategic" as "uaf.strategic@1"
         publication
             id "publication:strategic"
 
-    use "ddn.examples.uaf::st.cap" named "appearance:strategic:ddn.examples.uaf::st.cap"
+    use "sbn.examples.uaf::st.cap" named "appearance:strategic:sbn.examples.uaf::st.cap"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.cap"
+            id "appearance:strategic:sbn.examples.uaf::st.cap"
 
-    use "ddn.examples.uaf::st.cap2" named "appearance:strategic:ddn.examples.uaf::st.cap2"
+    use "sbn.examples.uaf::st.cap2" named "appearance:strategic:sbn.examples.uaf::st.cap2"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.cap2"
+            id "appearance:strategic:sbn.examples.uaf::st.cap2"
 
-    use "ddn.examples.uaf::st.goal" named "appearance:strategic:ddn.examples.uaf::st.goal"
+    use "sbn.examples.uaf::st.goal" named "appearance:strategic:sbn.examples.uaf::st.goal"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.goal"
+            id "appearance:strategic:sbn.examples.uaf::st.goal"
 
-    use "ddn.examples.uaf::st.vision" named "appearance:strategic:ddn.examples.uaf::st.vision"
+    use "sbn.examples.uaf::st.vision" named "appearance:strategic:sbn.examples.uaf::st.vision"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.vision"
+            id "appearance:strategic:sbn.examples.uaf::st.vision"
 
-    use "ddn.examples.uaf::st.phase" named "appearance:strategic:ddn.examples.uaf::st.phase"
+    use "sbn.examples.uaf::st.phase" named "appearance:strategic:sbn.examples.uaf::st.phase"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.phase"
+            id "appearance:strategic:sbn.examples.uaf::st.phase"
 
-    use "ddn.examples.uaf::st.d1" named "appearance:strategic:ddn.examples.uaf::st.d1"
+    use "sbn.examples.uaf::st.d1" named "appearance:strategic:sbn.examples.uaf::st.d1"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.d1"
+            id "appearance:strategic:sbn.examples.uaf::st.d1"
 
-    use "ddn.examples.uaf::st.s1" named "appearance:strategic:ddn.examples.uaf::st.s1"
+    use "sbn.examples.uaf::st.s1" named "appearance:strategic:sbn.examples.uaf::st.s1"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.s1"
+            id "appearance:strategic:sbn.examples.uaf::st.s1"
 
-    use "ddn.examples.uaf::st.m1" named "appearance:strategic:ddn.examples.uaf::st.m1"
+    use "sbn.examples.uaf::st.m1" named "appearance:strategic:sbn.examples.uaf::st.m1"
         with
-            id "appearance:strategic:ddn.examples.uaf::st.m1"
+            id "appearance:strategic:sbn.examples.uaf::st.m1"
 
 
 view "operational" as "uaf.operational@1"
@@ -1058,86 +1058,86 @@ view "operational" as "uaf.operational@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::op.desk"
+                    id "sbn.examples.uaf::op.desk"
                 item
-                    id "ddn.examples.uaf::op.hub"
+                    id "sbn.examples.uaf::op.hub"
                 item
-                    id "ddn.examples.uaf::op.act"
+                    id "sbn.examples.uaf::op.act"
                 item
-                    id "ddn.examples.uaf::op.act2"
+                    id "sbn.examples.uaf::op.act2"
                 item
-                    id "ddn.examples.uaf::op.ex"
+                    id "sbn.examples.uaf::op.ex"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             gap 112
@@ -1148,41 +1148,41 @@ view "operational" as "uaf.operational@1"
         publication
             id "publication:operational"
 
-    use "ddn.examples.uaf::op.desk" named "appearance:operational:ddn.examples.uaf::op.desk"
+    use "sbn.examples.uaf::op.desk" named "appearance:operational:sbn.examples.uaf::op.desk"
         with
-            id "appearance:operational:ddn.examples.uaf::op.desk"
+            id "appearance:operational:sbn.examples.uaf::op.desk"
 
-    use "ddn.examples.uaf::op.hub" named "appearance:operational:ddn.examples.uaf::op.hub"
+    use "sbn.examples.uaf::op.hub" named "appearance:operational:sbn.examples.uaf::op.hub"
         with
-            id "appearance:operational:ddn.examples.uaf::op.hub"
+            id "appearance:operational:sbn.examples.uaf::op.hub"
 
-    use "ddn.examples.uaf::op.act" named "appearance:operational:ddn.examples.uaf::op.act"
+    use "sbn.examples.uaf::op.act" named "appearance:operational:sbn.examples.uaf::op.act"
         with
-            id "appearance:operational:ddn.examples.uaf::op.act"
+            id "appearance:operational:sbn.examples.uaf::op.act"
 
-    use "ddn.examples.uaf::op.act2" named "appearance:operational:ddn.examples.uaf::op.act2"
+    use "sbn.examples.uaf::op.act2" named "appearance:operational:sbn.examples.uaf::op.act2"
         with
-            id "appearance:operational:ddn.examples.uaf::op.act2"
+            id "appearance:operational:sbn.examples.uaf::op.act2"
 
-    use "ddn.examples.uaf::op.ex" named "appearance:operational:ddn.examples.uaf::op.ex"
+    use "sbn.examples.uaf::op.ex" named "appearance:operational:sbn.examples.uaf::op.ex"
         with
-            id "appearance:operational:ddn.examples.uaf::op.ex"
+            id "appearance:operational:sbn.examples.uaf::op.ex"
 
-    use "ddn.examples.uaf::op.p1" named "appearance:operational:ddn.examples.uaf::op.p1"
+    use "sbn.examples.uaf::op.p1" named "appearance:operational:sbn.examples.uaf::op.p1"
         with
-            id "appearance:operational:ddn.examples.uaf::op.p1"
+            id "appearance:operational:sbn.examples.uaf::op.p1"
 
-    use "ddn.examples.uaf::op.p2" named "appearance:operational:ddn.examples.uaf::op.p2"
+    use "sbn.examples.uaf::op.p2" named "appearance:operational:sbn.examples.uaf::op.p2"
         with
-            id "appearance:operational:ddn.examples.uaf::op.p2"
+            id "appearance:operational:sbn.examples.uaf::op.p2"
 
-    use "ddn.examples.uaf::op.m1" named "appearance:operational:ddn.examples.uaf::op.m1"
+    use "sbn.examples.uaf::op.m1" named "appearance:operational:sbn.examples.uaf::op.m1"
         with
-            id "appearance:operational:ddn.examples.uaf::op.m1"
+            id "appearance:operational:sbn.examples.uaf::op.m1"
 
-    use "ddn.examples.uaf::op.n1" named "appearance:operational:ddn.examples.uaf::op.n1"
+    use "sbn.examples.uaf::op.n1" named "appearance:operational:sbn.examples.uaf::op.n1"
         with
-            id "appearance:operational:ddn.examples.uaf::op.n1"
+            id "appearance:operational:sbn.examples.uaf::op.n1"
 
 
 view "services" as "uaf.services@1"
@@ -1192,84 +1192,84 @@ view "services" as "uaf.services@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::svc.spec"
+                    id "sbn.examples.uaf::svc.spec"
                 item
-                    id "ddn.examples.uaf::svc.fn"
+                    id "sbn.examples.uaf::svc.fn"
                 item
-                    id "ddn.examples.uaf::svc.pol"
+                    id "sbn.examples.uaf::svc.pol"
                 item
-                    id "ddn.examples.uaf::svc.svcCap"
+                    id "sbn.examples.uaf::svc.svcCap"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -1278,33 +1278,33 @@ view "services" as "uaf.services@1"
         publication
             id "publication:services"
 
-    use "ddn.examples.uaf::svc.spec" named "appearance:services:ddn.examples.uaf::svc.spec"
+    use "sbn.examples.uaf::svc.spec" named "appearance:services:sbn.examples.uaf::svc.spec"
         with
-            id "appearance:services:ddn.examples.uaf::svc.spec"
+            id "appearance:services:sbn.examples.uaf::svc.spec"
 
-    use "ddn.examples.uaf::svc.fn" named "appearance:services:ddn.examples.uaf::svc.fn"
+    use "sbn.examples.uaf::svc.fn" named "appearance:services:sbn.examples.uaf::svc.fn"
         with
-            id "appearance:services:ddn.examples.uaf::svc.fn"
+            id "appearance:services:sbn.examples.uaf::svc.fn"
 
-    use "ddn.examples.uaf::svc.pol" named "appearance:services:ddn.examples.uaf::svc.pol"
+    use "sbn.examples.uaf::svc.pol" named "appearance:services:sbn.examples.uaf::svc.pol"
         with
-            id "appearance:services:ddn.examples.uaf::svc.pol"
+            id "appearance:services:sbn.examples.uaf::svc.pol"
 
-    use "ddn.examples.uaf::svc.svcCap" named "appearance:services:ddn.examples.uaf::svc.svcCap"
+    use "sbn.examples.uaf::svc.svcCap" named "appearance:services:sbn.examples.uaf::svc.svcCap"
         with
-            id "appearance:services:ddn.examples.uaf::svc.svcCap"
+            id "appearance:services:sbn.examples.uaf::svc.svcCap"
 
-    use "ddn.examples.uaf::svc.e1" named "appearance:services:ddn.examples.uaf::svc.e1"
+    use "sbn.examples.uaf::svc.e1" named "appearance:services:sbn.examples.uaf::svc.e1"
         with
-            id "appearance:services:ddn.examples.uaf::svc.e1"
+            id "appearance:services:sbn.examples.uaf::svc.e1"
 
-    use "ddn.examples.uaf::svc.m1" named "appearance:services:ddn.examples.uaf::svc.m1"
+    use "sbn.examples.uaf::svc.m1" named "appearance:services:sbn.examples.uaf::svc.m1"
         with
-            id "appearance:services:ddn.examples.uaf::svc.m1"
+            id "appearance:services:sbn.examples.uaf::svc.m1"
 
-    use "ddn.examples.uaf::svc.c1" named "appearance:services:ddn.examples.uaf::svc.c1"
+    use "sbn.examples.uaf::svc.c1" named "appearance:services:sbn.examples.uaf::svc.c1"
         with
-            id "appearance:services:ddn.examples.uaf::svc.c1"
+            id "appearance:services:sbn.examples.uaf::svc.c1"
 
 
 view "systems" as "uaf.systems@1"
@@ -1314,82 +1314,82 @@ view "systems" as "uaf.systems@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::sys.shop"
+                    id "sbn.examples.uaf::sys.shop"
                 item
-                    id "ddn.examples.uaf::sys.sfn"
+                    id "sbn.examples.uaf::sys.sfn"
                 item
-                    id "ddn.examples.uaf::sys.impl"
+                    id "sbn.examples.uaf::sys.impl"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -1398,29 +1398,29 @@ view "systems" as "uaf.systems@1"
         publication
             id "publication:systems"
 
-    use "ddn.examples.uaf::sys.shop" named "appearance:systems:ddn.examples.uaf::sys.shop"
+    use "sbn.examples.uaf::sys.shop" named "appearance:systems:sbn.examples.uaf::sys.shop"
         with
-            id "appearance:systems:ddn.examples.uaf::sys.shop"
+            id "appearance:systems:sbn.examples.uaf::sys.shop"
 
-    use "ddn.examples.uaf::sys.sfn" named "appearance:systems:ddn.examples.uaf::sys.sfn"
+    use "sbn.examples.uaf::sys.sfn" named "appearance:systems:sbn.examples.uaf::sys.sfn"
         with
-            id "appearance:systems:ddn.examples.uaf::sys.sfn"
+            id "appearance:systems:sbn.examples.uaf::sys.sfn"
 
-    use "ddn.examples.uaf::sys.impl" named "appearance:systems:ddn.examples.uaf::sys.impl"
+    use "sbn.examples.uaf::sys.impl" named "appearance:systems:sbn.examples.uaf::sys.impl"
         with
-            id "appearance:systems:ddn.examples.uaf::sys.impl"
+            id "appearance:systems:sbn.examples.uaf::sys.impl"
 
-    use "ddn.examples.uaf::sys.p1" named "appearance:systems:ddn.examples.uaf::sys.p1"
+    use "sbn.examples.uaf::sys.p1" named "appearance:systems:sbn.examples.uaf::sys.p1"
         with
-            id "appearance:systems:ddn.examples.uaf::sys.p1"
+            id "appearance:systems:sbn.examples.uaf::sys.p1"
 
-    use "ddn.examples.uaf::sys.m1" named "appearance:systems:ddn.examples.uaf::sys.m1"
+    use "sbn.examples.uaf::sys.m1" named "appearance:systems:sbn.examples.uaf::sys.m1"
         with
-            id "appearance:systems:ddn.examples.uaf::sys.m1"
+            id "appearance:systems:sbn.examples.uaf::sys.m1"
 
-    use "ddn.examples.uaf::sys.s1" named "appearance:systems:ddn.examples.uaf::sys.s1"
+    use "sbn.examples.uaf::sys.s1" named "appearance:systems:sbn.examples.uaf::sys.s1"
         with
-            id "appearance:systems:ddn.examples.uaf::sys.s1"
+            id "appearance:systems:sbn.examples.uaf::sys.s1"
 
 
 view "personnel" as "uaf.personnel@1"
@@ -1430,84 +1430,84 @@ view "personnel" as "uaf.personnel@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::per.alice"
+                    id "sbn.examples.uaf::per.alice"
                 item
-                    id "ddn.examples.uaf::per.retail"
+                    id "sbn.examples.uaf::per.retail"
                 item
-                    id "ddn.examples.uaf::per.mgr"
+                    id "sbn.examples.uaf::per.mgr"
                 item
-                    id "ddn.examples.uaf::per.resp"
+                    id "sbn.examples.uaf::per.resp"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -1516,33 +1516,33 @@ view "personnel" as "uaf.personnel@1"
         publication
             id "publication:personnel"
 
-    use "ddn.examples.uaf::per.alice" named "appearance:personnel:ddn.examples.uaf::per.alice"
+    use "sbn.examples.uaf::per.alice" named "appearance:personnel:sbn.examples.uaf::per.alice"
         with
-            id "appearance:personnel:ddn.examples.uaf::per.alice"
+            id "appearance:personnel:sbn.examples.uaf::per.alice"
 
-    use "ddn.examples.uaf::per.retail" named "appearance:personnel:ddn.examples.uaf::per.retail"
+    use "sbn.examples.uaf::per.retail" named "appearance:personnel:sbn.examples.uaf::per.retail"
         with
-            id "appearance:personnel:ddn.examples.uaf::per.retail"
+            id "appearance:personnel:sbn.examples.uaf::per.retail"
 
-    use "ddn.examples.uaf::per.mgr" named "appearance:personnel:ddn.examples.uaf::per.mgr"
+    use "sbn.examples.uaf::per.mgr" named "appearance:personnel:sbn.examples.uaf::per.mgr"
         with
-            id "appearance:personnel:ddn.examples.uaf::per.mgr"
+            id "appearance:personnel:sbn.examples.uaf::per.mgr"
 
-    use "ddn.examples.uaf::per.resp" named "appearance:personnel:ddn.examples.uaf::per.resp"
+    use "sbn.examples.uaf::per.resp" named "appearance:personnel:sbn.examples.uaf::per.resp"
         with
-            id "appearance:personnel:ddn.examples.uaf::per.resp"
+            id "appearance:personnel:sbn.examples.uaf::per.resp"
 
-    use "ddn.examples.uaf::per.a1" named "appearance:personnel:ddn.examples.uaf::per.a1"
+    use "sbn.examples.uaf::per.a1" named "appearance:personnel:sbn.examples.uaf::per.a1"
         with
-            id "appearance:personnel:ddn.examples.uaf::per.a1"
+            id "appearance:personnel:sbn.examples.uaf::per.a1"
 
-    use "ddn.examples.uaf::per.o1" named "appearance:personnel:ddn.examples.uaf::per.o1"
+    use "sbn.examples.uaf::per.o1" named "appearance:personnel:sbn.examples.uaf::per.o1"
         with
-            id "appearance:personnel:ddn.examples.uaf::per.o1"
+            id "appearance:personnel:sbn.examples.uaf::per.o1"
 
-    use "ddn.examples.uaf::per.a2" named "appearance:personnel:ddn.examples.uaf::per.a2"
+    use "sbn.examples.uaf::per.a2" named "appearance:personnel:sbn.examples.uaf::per.a2"
         with
-            id "appearance:personnel:ddn.examples.uaf::per.a2"
+            id "appearance:personnel:sbn.examples.uaf::per.a2"
 
 
 view "resources" as "uaf.resources@1"
@@ -1552,84 +1552,84 @@ view "resources" as "uaf.resources@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::res.wh"
+                    id "sbn.examples.uaf::res.wh"
                 item
-                    id "ddn.examples.uaf::res.shelf"
+                    id "sbn.examples.uaf::res.shelf"
                 item
-                    id "ddn.examples.uaf::res.rfn"
+                    id "sbn.examples.uaf::res.rfn"
                 item
-                    id "ddn.examples.uaf::res.wms"
+                    id "sbn.examples.uaf::res.wms"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -1638,33 +1638,33 @@ view "resources" as "uaf.resources@1"
         publication
             id "publication:resources"
 
-    use "ddn.examples.uaf::res.wh" named "appearance:resources:ddn.examples.uaf::res.wh"
+    use "sbn.examples.uaf::res.wh" named "appearance:resources:sbn.examples.uaf::res.wh"
         with
-            id "appearance:resources:ddn.examples.uaf::res.wh"
+            id "appearance:resources:sbn.examples.uaf::res.wh"
 
-    use "ddn.examples.uaf::res.shelf" named "appearance:resources:ddn.examples.uaf::res.shelf"
+    use "sbn.examples.uaf::res.shelf" named "appearance:resources:sbn.examples.uaf::res.shelf"
         with
-            id "appearance:resources:ddn.examples.uaf::res.shelf"
+            id "appearance:resources:sbn.examples.uaf::res.shelf"
 
-    use "ddn.examples.uaf::res.rfn" named "appearance:resources:ddn.examples.uaf::res.rfn"
+    use "sbn.examples.uaf::res.rfn" named "appearance:resources:sbn.examples.uaf::res.rfn"
         with
-            id "appearance:resources:ddn.examples.uaf::res.rfn"
+            id "appearance:resources:sbn.examples.uaf::res.rfn"
 
-    use "ddn.examples.uaf::res.wms" named "appearance:resources:ddn.examples.uaf::res.wms"
+    use "sbn.examples.uaf::res.wms" named "appearance:resources:sbn.examples.uaf::res.wms"
         with
-            id "appearance:resources:ddn.examples.uaf::res.wms"
+            id "appearance:resources:sbn.examples.uaf::res.wms"
 
-    use "ddn.examples.uaf::res.p1" named "appearance:resources:ddn.examples.uaf::res.p1"
+    use "sbn.examples.uaf::res.p1" named "appearance:resources:sbn.examples.uaf::res.p1"
         with
-            id "appearance:resources:ddn.examples.uaf::res.p1"
+            id "appearance:resources:sbn.examples.uaf::res.p1"
 
-    use "ddn.examples.uaf::res.m1" named "appearance:resources:ddn.examples.uaf::res.m1"
+    use "sbn.examples.uaf::res.m1" named "appearance:resources:sbn.examples.uaf::res.m1"
         with
-            id "appearance:resources:ddn.examples.uaf::res.m1"
+            id "appearance:resources:sbn.examples.uaf::res.m1"
 
-    use "ddn.examples.uaf::res.f1" named "appearance:resources:ddn.examples.uaf::res.f1"
+    use "sbn.examples.uaf::res.f1" named "appearance:resources:sbn.examples.uaf::res.f1"
         with
-            id "appearance:resources:ddn.examples.uaf::res.f1"
+            id "appearance:resources:sbn.examples.uaf::res.f1"
 
 
 view "security" as "uaf.security@1"
@@ -1674,84 +1674,84 @@ view "security" as "uaf.security@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::sec.zone"
+                    id "sbn.examples.uaf::sec.zone"
                 item
-                    id "ddn.examples.uaf::sec.tls"
+                    id "sbn.examples.uaf::sec.tls"
                 item
-                    id "ddn.examples.uaf::sec.fraud"
+                    id "sbn.examples.uaf::sec.fraud"
                 item
-                    id "ddn.examples.uaf::sec.data"
+                    id "sbn.examples.uaf::sec.data"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -1760,33 +1760,33 @@ view "security" as "uaf.security@1"
         publication
             id "publication:security"
 
-    use "ddn.examples.uaf::sec.zone" named "appearance:security:ddn.examples.uaf::sec.zone"
+    use "sbn.examples.uaf::sec.zone" named "appearance:security:sbn.examples.uaf::sec.zone"
         with
-            id "appearance:security:ddn.examples.uaf::sec.zone"
+            id "appearance:security:sbn.examples.uaf::sec.zone"
 
-    use "ddn.examples.uaf::sec.tls" named "appearance:security:ddn.examples.uaf::sec.tls"
+    use "sbn.examples.uaf::sec.tls" named "appearance:security:sbn.examples.uaf::sec.tls"
         with
-            id "appearance:security:ddn.examples.uaf::sec.tls"
+            id "appearance:security:sbn.examples.uaf::sec.tls"
 
-    use "ddn.examples.uaf::sec.fraud" named "appearance:security:ddn.examples.uaf::sec.fraud"
+    use "sbn.examples.uaf::sec.fraud" named "appearance:security:sbn.examples.uaf::sec.fraud"
         with
-            id "appearance:security:ddn.examples.uaf::sec.fraud"
+            id "appearance:security:sbn.examples.uaf::sec.fraud"
 
-    use "ddn.examples.uaf::sec.data" named "appearance:security:ddn.examples.uaf::sec.data"
+    use "sbn.examples.uaf::sec.data" named "appearance:security:sbn.examples.uaf::sec.data"
         with
-            id "appearance:security:ddn.examples.uaf::sec.data"
+            id "appearance:security:sbn.examples.uaf::sec.data"
 
-    use "ddn.examples.uaf::sec.m1" named "appearance:security:ddn.examples.uaf::sec.m1"
+    use "sbn.examples.uaf::sec.m1" named "appearance:security:sbn.examples.uaf::sec.m1"
         with
-            id "appearance:security:ddn.examples.uaf::sec.m1"
+            id "appearance:security:sbn.examples.uaf::sec.m1"
 
-    use "ddn.examples.uaf::sec.m2" named "appearance:security:ddn.examples.uaf::sec.m2"
+    use "sbn.examples.uaf::sec.m2" named "appearance:security:sbn.examples.uaf::sec.m2"
         with
-            id "appearance:security:ddn.examples.uaf::sec.m2"
+            id "appearance:security:sbn.examples.uaf::sec.m2"
 
-    use "ddn.examples.uaf::sec.m3" named "appearance:security:ddn.examples.uaf::sec.m3"
+    use "sbn.examples.uaf::sec.m3" named "appearance:security:sbn.examples.uaf::sec.m3"
         with
-            id "appearance:security:ddn.examples.uaf::sec.m3"
+            id "appearance:security:sbn.examples.uaf::sec.m3"
 
 
 view "projects" as "uaf.projects@1"
@@ -1796,84 +1796,84 @@ view "projects" as "uaf.projects@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::prj.p1"
+                    id "sbn.examples.uaf::prj.p1"
                 item
-                    id "ddn.examples.uaf::prj.ms1"
+                    id "sbn.examples.uaf::prj.ms1"
                 item
-                    id "ddn.examples.uaf::prj.ms2"
+                    id "sbn.examples.uaf::prj.ms2"
                 item
-                    id "ddn.examples.uaf::prj.wp"
+                    id "sbn.examples.uaf::prj.wp"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -1882,33 +1882,33 @@ view "projects" as "uaf.projects@1"
         publication
             id "publication:projects"
 
-    use "ddn.examples.uaf::prj.p1" named "appearance:projects:ddn.examples.uaf::prj.p1"
+    use "sbn.examples.uaf::prj.p1" named "appearance:projects:sbn.examples.uaf::prj.p1"
         with
-            id "appearance:projects:ddn.examples.uaf::prj.p1"
+            id "appearance:projects:sbn.examples.uaf::prj.p1"
 
-    use "ddn.examples.uaf::prj.ms1" named "appearance:projects:ddn.examples.uaf::prj.ms1"
+    use "sbn.examples.uaf::prj.ms1" named "appearance:projects:sbn.examples.uaf::prj.ms1"
         with
-            id "appearance:projects:ddn.examples.uaf::prj.ms1"
+            id "appearance:projects:sbn.examples.uaf::prj.ms1"
 
-    use "ddn.examples.uaf::prj.ms2" named "appearance:projects:ddn.examples.uaf::prj.ms2"
+    use "sbn.examples.uaf::prj.ms2" named "appearance:projects:sbn.examples.uaf::prj.ms2"
         with
-            id "appearance:projects:ddn.examples.uaf::prj.ms2"
+            id "appearance:projects:sbn.examples.uaf::prj.ms2"
 
-    use "ddn.examples.uaf::prj.wp" named "appearance:projects:ddn.examples.uaf::prj.wp"
+    use "sbn.examples.uaf::prj.wp" named "appearance:projects:sbn.examples.uaf::prj.wp"
         with
-            id "appearance:projects:ddn.examples.uaf::prj.wp"
+            id "appearance:projects:sbn.examples.uaf::prj.wp"
 
-    use "ddn.examples.uaf::prj.d1" named "appearance:projects:ddn.examples.uaf::prj.d1"
+    use "sbn.examples.uaf::prj.d1" named "appearance:projects:sbn.examples.uaf::prj.d1"
         with
-            id "appearance:projects:ddn.examples.uaf::prj.d1"
+            id "appearance:projects:sbn.examples.uaf::prj.d1"
 
-    use "ddn.examples.uaf::prj.m1" named "appearance:projects:ddn.examples.uaf::prj.m1"
+    use "sbn.examples.uaf::prj.m1" named "appearance:projects:sbn.examples.uaf::prj.m1"
         with
-            id "appearance:projects:ddn.examples.uaf::prj.m1"
+            id "appearance:projects:sbn.examples.uaf::prj.m1"
 
-    use "ddn.examples.uaf::prj.m2" named "appearance:projects:ddn.examples.uaf::prj.m2"
+    use "sbn.examples.uaf::prj.m2" named "appearance:projects:sbn.examples.uaf::prj.m2"
         with
-            id "appearance:projects:ddn.examples.uaf::prj.m2"
+            id "appearance:projects:sbn.examples.uaf::prj.m2"
 
 
 view "standards" as "uaf.standards@1"
@@ -1918,84 +1918,84 @@ view "standards" as "uaf.standards@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::std.pci"
+                    id "sbn.examples.uaf::std.pci"
                 item
-                    id "ddn.examples.uaf::std.col"
+                    id "sbn.examples.uaf::std.col"
                 item
-                    id "ddn.examples.uaf::std.proto"
+                    id "sbn.examples.uaf::std.proto"
                 item
-                    id "ddn.examples.uaf::std.shop2"
+                    id "sbn.examples.uaf::std.shop2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -2004,33 +2004,33 @@ view "standards" as "uaf.standards@1"
         publication
             id "publication:standards"
 
-    use "ddn.examples.uaf::std.pci" named "appearance:standards:ddn.examples.uaf::std.pci"
+    use "sbn.examples.uaf::std.pci" named "appearance:standards:sbn.examples.uaf::std.pci"
         with
-            id "appearance:standards:ddn.examples.uaf::std.pci"
+            id "appearance:standards:sbn.examples.uaf::std.pci"
 
-    use "ddn.examples.uaf::std.col" named "appearance:standards:ddn.examples.uaf::std.col"
+    use "sbn.examples.uaf::std.col" named "appearance:standards:sbn.examples.uaf::std.col"
         with
-            id "appearance:standards:ddn.examples.uaf::std.col"
+            id "appearance:standards:sbn.examples.uaf::std.col"
 
-    use "ddn.examples.uaf::std.proto" named "appearance:standards:ddn.examples.uaf::std.proto"
+    use "sbn.examples.uaf::std.proto" named "appearance:standards:sbn.examples.uaf::std.proto"
         with
-            id "appearance:standards:ddn.examples.uaf::std.proto"
+            id "appearance:standards:sbn.examples.uaf::std.proto"
 
-    use "ddn.examples.uaf::std.shop2" named "appearance:standards:ddn.examples.uaf::std.shop2"
+    use "sbn.examples.uaf::std.shop2" named "appearance:standards:sbn.examples.uaf::std.shop2"
         with
-            id "appearance:standards:ddn.examples.uaf::std.shop2"
+            id "appearance:standards:sbn.examples.uaf::std.shop2"
 
-    use "ddn.examples.uaf::std.c1" named "appearance:standards:ddn.examples.uaf::std.c1"
+    use "sbn.examples.uaf::std.c1" named "appearance:standards:sbn.examples.uaf::std.c1"
         with
-            id "appearance:standards:ddn.examples.uaf::std.c1"
+            id "appearance:standards:sbn.examples.uaf::std.c1"
 
-    use "ddn.examples.uaf::std.m1" named "appearance:standards:ddn.examples.uaf::std.m1"
+    use "sbn.examples.uaf::std.m1" named "appearance:standards:sbn.examples.uaf::std.m1"
         with
-            id "appearance:standards:ddn.examples.uaf::std.m1"
+            id "appearance:standards:sbn.examples.uaf::std.m1"
 
-    use "ddn.examples.uaf::std.f1" named "appearance:standards:ddn.examples.uaf::std.f1"
+    use "sbn.examples.uaf::std.f1" named "appearance:standards:sbn.examples.uaf::std.f1"
         with
-            id "appearance:standards:ddn.examples.uaf::std.f1"
+            id "appearance:standards:sbn.examples.uaf::std.f1"
 
 
 view "actualresources" as "uaf.actualresources@1"
@@ -2040,82 +2040,82 @@ view "actualresources" as "uaf.actualresources@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::ar.w1"
+                    id "sbn.examples.uaf::ar.w1"
                 item
-                    id "ddn.examples.uaf::ar.acme"
+                    id "sbn.examples.uaf::ar.acme"
                 item
-                    id "ddn.examples.uaf::ar.bob"
+                    id "sbn.examples.uaf::ar.bob"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -2124,29 +2124,29 @@ view "actualresources" as "uaf.actualresources@1"
         publication
             id "publication:actualresources"
 
-    use "ddn.examples.uaf::ar.w1" named "appearance:actualresources:ddn.examples.uaf::ar.w1"
+    use "sbn.examples.uaf::ar.w1" named "appearance:actualresources:sbn.examples.uaf::ar.w1"
         with
-            id "appearance:actualresources:ddn.examples.uaf::ar.w1"
+            id "appearance:actualresources:sbn.examples.uaf::ar.w1"
 
-    use "ddn.examples.uaf::ar.acme" named "appearance:actualresources:ddn.examples.uaf::ar.acme"
+    use "sbn.examples.uaf::ar.acme" named "appearance:actualresources:sbn.examples.uaf::ar.acme"
         with
-            id "appearance:actualresources:ddn.examples.uaf::ar.acme"
+            id "appearance:actualresources:sbn.examples.uaf::ar.acme"
 
-    use "ddn.examples.uaf::ar.bob" named "appearance:actualresources:ddn.examples.uaf::ar.bob"
+    use "sbn.examples.uaf::ar.bob" named "appearance:actualresources:sbn.examples.uaf::ar.bob"
         with
-            id "appearance:actualresources:ddn.examples.uaf::ar.bob"
+            id "appearance:actualresources:sbn.examples.uaf::ar.bob"
 
-    use "ddn.examples.uaf::ar.a1" named "appearance:actualresources:ddn.examples.uaf::ar.a1"
+    use "sbn.examples.uaf::ar.a1" named "appearance:actualresources:sbn.examples.uaf::ar.a1"
         with
-            id "appearance:actualresources:ddn.examples.uaf::ar.a1"
+            id "appearance:actualresources:sbn.examples.uaf::ar.a1"
 
-    use "ddn.examples.uaf::ar.o1" named "appearance:actualresources:ddn.examples.uaf::ar.o1"
+    use "sbn.examples.uaf::ar.o1" named "appearance:actualresources:sbn.examples.uaf::ar.o1"
         with
-            id "appearance:actualresources:ddn.examples.uaf::ar.o1"
+            id "appearance:actualresources:sbn.examples.uaf::ar.o1"
 
-    use "ddn.examples.uaf::ar.m1" named "appearance:actualresources:ddn.examples.uaf::ar.m1"
+    use "sbn.examples.uaf::ar.m1" named "appearance:actualresources:sbn.examples.uaf::ar.m1"
         with
-            id "appearance:actualresources:ddn.examples.uaf::ar.m1"
+            id "appearance:actualresources:sbn.examples.uaf::ar.m1"
 
 
 view "dictionary" as "uaf.dictionary@1"
@@ -2156,82 +2156,82 @@ view "dictionary" as "uaf.dictionary@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::dict.e1"
+                    id "sbn.examples.uaf::dict.e1"
                 item
-                    id "ddn.examples.uaf::dict.e2"
+                    id "sbn.examples.uaf::dict.e2"
                 item
-                    id "ddn.examples.uaf::dict.e3"
+                    id "sbn.examples.uaf::dict.e3"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -2240,25 +2240,25 @@ view "dictionary" as "uaf.dictionary@1"
         publication
             id "publication:dictionary"
 
-    use "ddn.examples.uaf::dict.e1" named "appearance:dictionary:ddn.examples.uaf::dict.e1"
+    use "sbn.examples.uaf::dict.e1" named "appearance:dictionary:sbn.examples.uaf::dict.e1"
         with
-            id "appearance:dictionary:ddn.examples.uaf::dict.e1"
+            id "appearance:dictionary:sbn.examples.uaf::dict.e1"
 
-    use "ddn.examples.uaf::dict.e2" named "appearance:dictionary:ddn.examples.uaf::dict.e2"
+    use "sbn.examples.uaf::dict.e2" named "appearance:dictionary:sbn.examples.uaf::dict.e2"
         with
-            id "appearance:dictionary:ddn.examples.uaf::dict.e2"
+            id "appearance:dictionary:sbn.examples.uaf::dict.e2"
 
-    use "ddn.examples.uaf::dict.e3" named "appearance:dictionary:ddn.examples.uaf::dict.e3"
+    use "sbn.examples.uaf::dict.e3" named "appearance:dictionary:sbn.examples.uaf::dict.e3"
         with
-            id "appearance:dictionary:ddn.examples.uaf::dict.e3"
+            id "appearance:dictionary:sbn.examples.uaf::dict.e3"
 
-    use "ddn.examples.uaf::dict.m1" named "appearance:dictionary:ddn.examples.uaf::dict.m1"
+    use "sbn.examples.uaf::dict.m1" named "appearance:dictionary:sbn.examples.uaf::dict.m1"
         with
-            id "appearance:dictionary:ddn.examples.uaf::dict.m1"
+            id "appearance:dictionary:sbn.examples.uaf::dict.m1"
 
-    use "ddn.examples.uaf::dict.m2" named "appearance:dictionary:ddn.examples.uaf::dict.m2"
+    use "sbn.examples.uaf::dict.m2" named "appearance:dictionary:sbn.examples.uaf::dict.m2"
         with
-            id "appearance:dictionary:ddn.examples.uaf::dict.m2"
+            id "appearance:dictionary:sbn.examples.uaf::dict.m2"
 
 
 view "summary" as "uaf.summary@1"
@@ -2268,82 +2268,82 @@ view "summary" as "uaf.summary@1"
         selection
             include
                 item
-                    id "ddn.examples.uaf::sum.ad"
+                    id "sbn.examples.uaf::sum.ad"
                 item
-                    id "ddn.examples.uaf::sum.vp"
+                    id "sbn.examples.uaf::sum.vp"
                 item
-                    id "ddn.examples.uaf::sum.mr"
+                    id "sbn.examples.uaf::sum.mr"
                 item
-                    id "ddn.examples.uaf::sum.m1"
+                    id "sbn.examples.uaf::sum.m1"
                 item
-                    id "ddn.examples.uaf::sum.m2"
+                    id "sbn.examples.uaf::sum.m2"
             exclude
                 item
-                    id "ddn.examples.uaf::st.d1"
+                    id "sbn.examples.uaf::st.d1"
                 item
-                    id "ddn.examples.uaf::st.s1"
+                    id "sbn.examples.uaf::st.s1"
                 item
-                    id "ddn.examples.uaf::st.m1"
+                    id "sbn.examples.uaf::st.m1"
                 item
-                    id "ddn.examples.uaf::op.p1"
+                    id "sbn.examples.uaf::op.p1"
                 item
-                    id "ddn.examples.uaf::op.p2"
+                    id "sbn.examples.uaf::op.p2"
                 item
-                    id "ddn.examples.uaf::op.m1"
+                    id "sbn.examples.uaf::op.m1"
                 item
-                    id "ddn.examples.uaf::op.n1"
+                    id "sbn.examples.uaf::op.n1"
                 item
-                    id "ddn.examples.uaf::svc.e1"
+                    id "sbn.examples.uaf::svc.e1"
                 item
-                    id "ddn.examples.uaf::svc.m1"
+                    id "sbn.examples.uaf::svc.m1"
                 item
-                    id "ddn.examples.uaf::svc.c1"
+                    id "sbn.examples.uaf::svc.c1"
                 item
-                    id "ddn.examples.uaf::sys.p1"
+                    id "sbn.examples.uaf::sys.p1"
                 item
-                    id "ddn.examples.uaf::sys.m1"
+                    id "sbn.examples.uaf::sys.m1"
                 item
-                    id "ddn.examples.uaf::sys.s1"
+                    id "sbn.examples.uaf::sys.s1"
                 item
-                    id "ddn.examples.uaf::per.a1"
+                    id "sbn.examples.uaf::per.a1"
                 item
-                    id "ddn.examples.uaf::per.o1"
+                    id "sbn.examples.uaf::per.o1"
                 item
-                    id "ddn.examples.uaf::per.a2"
+                    id "sbn.examples.uaf::per.a2"
                 item
-                    id "ddn.examples.uaf::res.p1"
+                    id "sbn.examples.uaf::res.p1"
                 item
-                    id "ddn.examples.uaf::res.m1"
+                    id "sbn.examples.uaf::res.m1"
                 item
-                    id "ddn.examples.uaf::res.f1"
+                    id "sbn.examples.uaf::res.f1"
                 item
-                    id "ddn.examples.uaf::sec.m1"
+                    id "sbn.examples.uaf::sec.m1"
                 item
-                    id "ddn.examples.uaf::sec.m2"
+                    id "sbn.examples.uaf::sec.m2"
                 item
-                    id "ddn.examples.uaf::sec.m3"
+                    id "sbn.examples.uaf::sec.m3"
                 item
-                    id "ddn.examples.uaf::prj.d1"
+                    id "sbn.examples.uaf::prj.d1"
                 item
-                    id "ddn.examples.uaf::prj.m1"
+                    id "sbn.examples.uaf::prj.m1"
                 item
-                    id "ddn.examples.uaf::prj.m2"
+                    id "sbn.examples.uaf::prj.m2"
                 item
-                    id "ddn.examples.uaf::std.c1"
+                    id "sbn.examples.uaf::std.c1"
                 item
-                    id "ddn.examples.uaf::std.m1"
+                    id "sbn.examples.uaf::std.m1"
                 item
-                    id "ddn.examples.uaf::std.f1"
+                    id "sbn.examples.uaf::std.f1"
                 item
-                    id "ddn.examples.uaf::ar.a1"
+                    id "sbn.examples.uaf::ar.a1"
                 item
-                    id "ddn.examples.uaf::ar.o1"
+                    id "sbn.examples.uaf::ar.o1"
                 item
-                    id "ddn.examples.uaf::ar.m1"
+                    id "sbn.examples.uaf::ar.m1"
                 item
-                    id "ddn.examples.uaf::dict.m1"
+                    id "sbn.examples.uaf::dict.m1"
                 item
-                    id "ddn.examples.uaf::dict.m2"
+                    id "sbn.examples.uaf::dict.m2"
         layout
             center "pins"
             algorithm "auto"
@@ -2351,34 +2351,34 @@ view "summary" as "uaf.summary@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.uaf::summary.ov1"
+                id "sbn.examples.uaf::summary.ov1"
                 name "OV-1 style high-level pictogram frame"
                 scope
-                    id "ddn.examples.uaf::sum.ad"
+                    id "sbn.examples.uaf::sum.ad"
                 members
                     item
-                        id "ddn.examples.uaf::sum.vp"
+                        id "sbn.examples.uaf::sum.vp"
                     item
-                        id "ddn.examples.uaf::sum.mr"
+                        id "sbn.examples.uaf::sum.mr"
         publication
             id "publication:summary"
 
-    use "ddn.examples.uaf::sum.ad" named "appearance:summary:ddn.examples.uaf::sum.ad"
+    use "sbn.examples.uaf::sum.ad" named "appearance:summary:sbn.examples.uaf::sum.ad"
         with
-            id "appearance:summary:ddn.examples.uaf::sum.ad"
+            id "appearance:summary:sbn.examples.uaf::sum.ad"
 
-    use "ddn.examples.uaf::sum.vp" named "appearance:summary:ddn.examples.uaf::sum.vp"
+    use "sbn.examples.uaf::sum.vp" named "appearance:summary:sbn.examples.uaf::sum.vp"
         with
-            id "appearance:summary:ddn.examples.uaf::sum.vp"
+            id "appearance:summary:sbn.examples.uaf::sum.vp"
 
-    use "ddn.examples.uaf::sum.mr" named "appearance:summary:ddn.examples.uaf::sum.mr"
+    use "sbn.examples.uaf::sum.mr" named "appearance:summary:sbn.examples.uaf::sum.mr"
         with
-            id "appearance:summary:ddn.examples.uaf::sum.mr"
+            id "appearance:summary:sbn.examples.uaf::sum.mr"
 
-    use "ddn.examples.uaf::sum.m1" named "appearance:summary:ddn.examples.uaf::sum.m1"
+    use "sbn.examples.uaf::sum.m1" named "appearance:summary:sbn.examples.uaf::sum.m1"
         with
-            id "appearance:summary:ddn.examples.uaf::sum.m1"
+            id "appearance:summary:sbn.examples.uaf::sum.m1"
 
-    use "ddn.examples.uaf::sum.m2" named "appearance:summary:ddn.examples.uaf::sum.m2"
+    use "sbn.examples.uaf::sum.m2" named "appearance:summary:sbn.examples.uaf::sum.m2"
         with
-            id "appearance:summary:ddn.examples.uaf::sum.m2"
+            id "appearance:summary:sbn.examples.uaf::sum.m2"

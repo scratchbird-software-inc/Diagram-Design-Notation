@@ -104,7 +104,7 @@ Each record has a **key** (field `x`, default `region`, read as text) and a **va
 A feature takes the record whose key is its `id`.
 
 - the **domain** is the lowest and highest value of **all the records** (matched or not), widened as in section 3 when they are equal; a feature's fill is the colour of its value on the **blue ramp** `#E5F0FB → #225784` (`rendering-matrices.md`, section 6), `t = (value − low) / (high − low)`;
-- a feature **without a record** is drawn with a white fill, and the warning `DDN-GEO-UNMATCHED` `No record matches feature <id>.` is reported; a **record without a feature** gives the warning `Record <key> has no geographic feature.` (`geo-choropleth-gaps`);
+- a feature **without a record** is drawn with a white fill, and the warning `SBN-GEO-UNMATCHED` `No record matches feature <id>.` is reported; a **record without a feature** gives the warning `Record <key> has no geographic feature.` (`geo-choropleth-gaps`);
 - the **legend** is the item `Intensity scale` at (x₀ + 64, y₀ + 18 − 12): 20 swatches 6 wide and 10 high (swatch *i* in the colour of `interpolate(low, high, i / 19)`) from `x = x₀ + 64`, and the text `low → high` (five significant digits, then ` unit`) at `(x₀ + 64 + 130, y₀ + 18)`, size 11.
 
 ## 7. Symbols
@@ -118,8 +118,8 @@ error for **that symbol only** (`Geographic symbols require valid lon/lat and no
 
 ## 8. What the verifier checks
 
-The verifier (the `geo` rules of `projection-rules.ts`) reports `DDN-GEO-MARK`, and for the data marks the same record problems as the drawing: for symbols `DDN-GEO-COORDINATE` (not finite, or outside the range unless `cartesian`) and `DDN-GEO-SIZE`; for a choropleth `DDN-GEO-REGION` (no key or a repeated key) and
-`DDN-GEO-VALUE`. It reads the fields **as the drawing does** (section 1). A map with no `geography` is *incomplete*. The verifier does **not** read the GeoJSON (it may be supplied by the host), so the errors of section 5, the unmatched warnings and an unavailable geography are found by the drawing only.
+The verifier (the `geo` rules of `projection-rules.ts`) reports `SBN-GEO-MARK`, and for the data marks the same record problems as the drawing: for symbols `SBN-GEO-COORDINATE` (not finite, or outside the range unless `cartesian`) and `SBN-GEO-SIZE`; for a choropleth `SBN-GEO-REGION` (no key or a repeated key) and
+`SBN-GEO-VALUE`. It reads the fields **as the drawing does** (section 1). A map with no `geography` is *incomplete*. The verifier does **not** read the GeoJSON (it may be supplied by the host), so the errors of section 5, the unmatched warnings and an unavailable geography are found by the drawing only.
 
 **Examples in the gallery** (`examples/basics`): `136-map-islands` (outlines with a graticule on the Equal Earth projection), `137-map-choropleth-inline` (a choropleth with a unit, from GeoJSON written in the file), `138-map-symbols-sized` (sized symbols with the area scale) and `139-map-floor-plan` (a plan in plain coordinates with sized symbols). They
 carry their geography in the file, so the checks of the apps do not depend on a supplied file. `map-diagnostics.test.mjs` runs the verifier and the drawing on the same source and `map-diagnostics.browser.mjs` checks the three utilities.

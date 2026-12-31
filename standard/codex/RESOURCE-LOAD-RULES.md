@@ -71,7 +71,7 @@ counts fully in the buckets it touches.)
 
 ## Counting by share (`count: prorate`)
 
-*Added 2026-12-29 (ScratchRobin planning finding 2.5). Off by default: with `count: full` (or no `count`) nothing above changes.*
+*Added 2026-12-29 (SBStudio planning finding 2.5). Off by default: with `count: full` (or no `count`) nothing above changes.*
 
 With `count: prorate` an assignment no longer counts fully in every bucket it touches. Its **dated span** is the days from `from` to `to`,
 both included (after the first and last day are checked, section "Checks"); `n` is the number of days of the whole dated span. For each bucket
@@ -99,7 +99,7 @@ definition of the share changes; the drawing, the options and the rounding stay.
 ## Calendars (`calendar: business`)
 
 *Added 2026-12-29. Off by default: with `calendar: none` (or no `calendar`) every calendar day is a day, `days_off` and `weekdays` are
-**ignored** (they are not checked) and the note `days_off and weekdays are ignored: set calendar to business` (code `DDN-LOAD-RANGE`, a
+**ignored** (they are not checked) and the note `days_off and weekdays are ignored: set calendar to business` (code `SBN-LOAD-RANGE`, a
 warning) says so; this is not an error.*
 
 With `calendar: business` each resource has its own calendar. A day is a **day of its week** when its weekday is among the resource's `weekdays`
@@ -115,10 +115,10 @@ b and `W(b)` the number of its working days in b (so `W(b) ≤ D(b)`).
 - **What counts.** On a calendar an assignment counts only on its working days: it **touches** a bucket only when at least one working day of
   the resource of its kept span falls in it. With `count: full` an assignment that touches a bucket counts its whole amount there; with
   `count: prorate` the share is of working days: `n` is the working days of the whole dated span, `k` the working days of the kept span in the
-  bucket. An assignment whose dated span has no working day **counts nowhere** (the warning `DDN-LOAD-RANGE`: `<title>: no working day, so it
+  bucket. An assignment whose dated span has no working day **counts nowhere** (the warning `SBN-LOAD-RANGE`: `<title>: no working day, so it
   counts nowhere`; it is still drawn as a bar).
 - **Over capacity** is unchanged in kind: the load of the bucket greater than the capacity **of that bucket**, both as the rounded hundredths
-  that are shown. `DDN-LOAD-OVER` names the capacity of the bucket.
+  that are shown. `SBN-LOAD-OVER` names the capacity of the bucket.
 - **Nothing is moved.** An assignment of 40 in a week with a day off is simply over the reduced capacity of 32: the marking tells the owner;
   nothing is levelled, shortened or suggested.
 
@@ -127,9 +127,9 @@ b and `W(b)` the number of its working days in b (so `W(b) ≤ D(b)`).
 20 × 2/4 = 10 and 10. With `days_off 2026-03-04` (a Wednesday) the capacity of the week of 03-02 is 40 × 4/5 = 32, and of the week
 of 03-09 40; a load of 40 in the first week is over 32.
 
-**Invalid values.** A `calendar` that is not `none` or `business`, a `count` that is not `full` or `prorate`: `DDN-LOAD-DATES` (error); the
+**Invalid values.** A `calendar` that is not `none` or `business`, a `count` that is not `full` or `prorate`: `SBN-LOAD-DATES` (error); the
 default is used. With a calendar, a `days_off` that is not a list of real dates and ranges (a range must end after it starts), or `weekdays`
-that are not distinct whole numbers 1 to 7: `DDN-LOAD-DATES` (error); that resource's list is then ignored (its default is used).
+that are not distinct whole numbers 1 to 7: `SBN-LOAD-DATES` (error); that resource's list is then ignored (its default is used).
 
 Open: owner decision, **a bucket with no working day** (a Saturday as a day bucket; a week all of whose days are off) has capacity 0 and no
 load; it is drawn tinted (see the chapter), not hatched, so that every program draws it with a single fill. **Open: owner decision**, an
@@ -156,12 +156,12 @@ The drawing arithmetic is in `standard/presentation/rendering-resource-load.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-LOAD-OVER` | warning | a resource's load in a bucket is over its capacity; the message names the resource and the bucket (the first day of it) |
-| `DDN-LOAD-DATES` | error (see below) | a date (an assignment's `from` or `to`, or `range_start` or `range_end`) is not a real `YYYY-MM-DD` day; `to` is before `from`; the range ends before it starts; a resource's `capacity` or an assignment's `amount` is not a number of 0 or more; `bucket` is not `day`, `week` or `month`; more than 60 buckets are needed; an assignment is written under two resources; and, in the cases that are only missing: a resource has no `capacity`, an assignment has no `from`, `to` or `amount`, or an assignment is under no resource |
-| `DDN-LOAD-RANGE` | warning | an assignment is partly or wholly outside the stated range and is clipped, or not drawn; (2026-12-29) `days_off` or `weekdays` written without `calendar: business` (ignored); an assignment with no working day on a calendar (counts nowhere) |
+| `SBN-LOAD-OVER` | warning | a resource's load in a bucket is over its capacity; the message names the resource and the bucket (the first day of it) |
+| `SBN-LOAD-DATES` | error (see below) | a date (an assignment's `from` or `to`, or `range_start` or `range_end`) is not a real `YYYY-MM-DD` day; `to` is before `from`; the range ends before it starts; a resource's `capacity` or an assignment's `amount` is not a number of 0 or more; `bucket` is not `day`, `week` or `month`; more than 60 buckets are needed; an assignment is written under two resources; and, in the cases that are only missing: a resource has no `capacity`, an assignment has no `from`, `to` or `amount`, or an assignment is under no resource |
+| `SBN-LOAD-RANGE` | warning | an assignment is partly or wholly outside the stated range and is clipped, or not drawn; (2026-12-29) `days_off` or `weekdays` written without `calendar: business` (ignored); an assignment with no working day on a calendar (counts nowhere) |
 
 **Drafts.** What is only *missing* (the last group above) is an **error when the file is checked as finished** (review level) and a **warning while it
-is a draft**, so that a new resource or assignment, not yet filled in, can still be edited (as for `DDN-FLOW-CUTOFF` in `flow.metrics@1`). The
+is a draft**, so that a new resource or assignment, not yet filled in, can still be edited (as for `SBN-FLOW-CUTOFF` in `flow.metrics@1`). The
 picture is the same either way.
 
 An assignment with an error is listed under the picture and counts nowhere. A resource with no capacity is drawn
@@ -177,4 +177,4 @@ with the caption `capacity missing` and is never over capacity.
 - **Pro-rata of partly covered buckets.** See the rule above. *(Annotation, 2026-12-29: true by default; the option `count: prorate` is in "Counting by share".)*
 - **Costs.**
 
-Gallery example: `website/examples/basics/152-resource-load.ddn`.
+Gallery example: `website/examples/basics/152-resource-load.sbnd`.

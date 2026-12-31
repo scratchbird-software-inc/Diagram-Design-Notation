@@ -12,7 +12,7 @@ export interface TutorialStepInput {
     readonly key: string; readonly title: string; readonly kind?: unknown; readonly order?: unknown; readonly action?: unknown; readonly state?: unknown; readonly diagram?: unknown;
     readonly outcome?: unknown; readonly note?: unknown; readonly members?: readonly string[];
 }
-export type TutorialCode = 'DDN-TUTORIAL-KIND' | 'DDN-TUTORIAL-TUTORIAL' | 'DDN-TUTORIAL-STEP' | 'DDN-TUTORIAL-ORDER' | 'DDN-TUTORIAL-OUTCOME' | 'DDN-TUTORIAL-DIAGRAM' | 'DDN-TUTORIAL-DUPLICATE' | 'DDN-TUTORIAL-OUTSIDE' | 'DDN-TUTORIAL-LIMIT' | 'DDN-TUTORIAL-EMPTY';
+export type TutorialCode = 'SBN-TUTORIAL-KIND' | 'SBN-TUTORIAL-TUTORIAL' | 'SBN-TUTORIAL-STEP' | 'SBN-TUTORIAL-ORDER' | 'SBN-TUTORIAL-OUTCOME' | 'SBN-TUTORIAL-DIAGRAM' | 'SBN-TUTORIAL-DUPLICATE' | 'SBN-TUTORIAL-OUTSIDE' | 'SBN-TUTORIAL-LIMIT' | 'SBN-TUTORIAL-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface TutorialIssue { readonly code: TutorialCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface TutorialCard {
@@ -53,10 +53,10 @@ export function computeTutorial(tutorialsIn: readonly TutorialInput[], stepsIn: 
     const issues: TutorialIssue[] = [], add = (code: TutorialCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const tutorialKeys = new Set(tutorialsIn.map(c => c.key)), stepKeys = new Set(stepsIn.map(o => o.key));
     const notDrawn: string[] = [], notStep = new Set<string>();
-    for (const c of tutorialsIn) { const kind = clean(c.kind); if (kind && kind !== TUTORIAL_KIND) add('DDN-TUTORIAL-KIND', 'A tutorial kind must be tutorial', c.key, true); }
-    for (const o of stepsIn) { const kind = clean(o.kind); if (kind && kind !== TUTORIAL_STEP_KIND) { add('DDN-TUTORIAL-KIND', 'A step kind must be step', o.key, true); notStep.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a step, not counted`); } }
+    for (const c of tutorialsIn) { const kind = clean(c.kind); if (kind && kind !== TUTORIAL_KIND) add('SBN-TUTORIAL-KIND', 'A tutorial kind must be tutorial', c.key, true); }
+    for (const o of stepsIn) { const kind = clean(o.kind); if (kind && kind !== TUTORIAL_STEP_KIND) { add('SBN-TUTORIAL-KIND', 'A step kind must be step', o.key, true); notStep.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a step, not counted`); } }
     // The nesting: a tutorial inside a tutorial, an object inside a step (errors, flagged once).
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-TUTORIAL-OUTSIDE', message, k, true); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-TUTORIAL-OUTSIDE', message, k, true); } };
     for (const c of tutorialsIn) for (const m of c.members) if (tutorialKeys.has(m)) flag(m, 'No tutorial inside a tutorial');
     for (const o of stepsIn) for (const m of o.members ?? []) if (tutorialKeys.has(m) || stepKeys.has(m)) flag(m, 'No object inside a step');
     // The tutorial that is drawn: the first one that is not inside another tutorial (else the first written). Every other tutorial is not drawn.
@@ -66,14 +66,14 @@ export function computeTutorial(tutorialsIn: readonly TutorialInput[], stepsIn: 
     for (const c of tutorialsIn) for (const m of c.members) if (stepKeys.has(m) && !holder.has(m)) holder.set(m, c.key);
     const detail = (o: TutorialStepInput) => [clean(o.title) || 'Untitled', ...([['order', o.order], ['action', o.action], ['state', o.state], ['diagram', o.diagram], ['outcome', o.outcome], ['note', o.note]] as const).filter(([, v]) => !missing(v)).map(([k, v]) => `${k} ${written(v)}`)].join(', ');
     for (const c of tutorialsIn) if (c !== main) {
-        if (!inner.has(c.key)) add('DDN-TUTORIAL-OUTSIDE', 'Only one tutorial is drawn in a view: this one is not drawn', c.key, true);
+        if (!inner.has(c.key)) add('SBN-TUTORIAL-OUTSIDE', 'Only one tutorial is drawn in a view: this one is not drawn', c.key, true);
         notDrawn.push(`${clean(c.title) || 'Untitled'}${clean(c.audience) ? ', audience ' + clean(c.audience) : ''}${clean(c.note) ? ', note ' + clean(c.note) : ''}: a second tutorial, not drawn`);
     }
     const title = main ? clean(main.title) : '', audience = main ? clean(main.audience) : '', note = main ? clean(main.note) : '';
     if (main) {
-        if (!title) add('DDN-TUTORIAL-TUTORIAL', 'This tutorial has no title', main.key, false, true);
-        if (!audience) add('DDN-TUTORIAL-TUTORIAL', 'This tutorial has no audience line', main.key, false, true);
-        for (const [name, text] of [['audience', audience], ['note', note]] as const) if (text.length > TUTORIAL_MAX_TEXT) add('DDN-TUTORIAL-LIMIT', `The ${name} text of a tutorial has at most ${TUTORIAL_MAX_TEXT} characters, not ${text.length}`, main.key, true);
+        if (!title) add('SBN-TUTORIAL-TUTORIAL', 'This tutorial has no title', main.key, false, true);
+        if (!audience) add('SBN-TUTORIAL-TUTORIAL', 'This tutorial has no audience line', main.key, false, true);
+        for (const [name, text] of [['audience', audience], ['note', note]] as const) if (text.length > TUTORIAL_MAX_TEXT) add('SBN-TUTORIAL-LIMIT', `The ${name} text of a tutorial has at most ${TUTORIAL_MAX_TEXT} characters, not ${text.length}`, main.key, true);
     }
     // The steps of the drawn tutorial, in the order written; then the cards in the order of their order numbers.
     interface Counted { readonly o: TutorialStepInput; readonly title: string; readonly n: number; readonly order: number | undefined; readonly diagramRead: boolean }
@@ -84,31 +84,31 @@ export function computeTutorial(tutorialsIn: readonly TutorialInput[], stepsIn: 
         if (!o || notStep.has(m) || holder.get(m) !== main!.key) continue;
         number++;
         const raw = clean(o.title), id = same(raw);
-        if (!raw) add('DDN-TUTORIAL-STEP', 'This step has no title', o.key, false, true);
-        else if (titles.has(id)) add('DDN-TUTORIAL-DUPLICATE', `Two steps have the same title: ${raw}`, o.key); else titles.add(id);
-        if (missing(o.action)) add('DDN-TUTORIAL-STEP', 'This step has no action text', o.key, false, true);
-        if (missing(o.outcome)) add('DDN-TUTORIAL-OUTCOME', 'This step has no expected outcome', o.key, false, true);
+        if (!raw) add('SBN-TUTORIAL-STEP', 'This step has no title', o.key, false, true);
+        else if (titles.has(id)) add('SBN-TUTORIAL-DUPLICATE', `Two steps have the same title: ${raw}`, o.key); else titles.add(id);
+        if (missing(o.action)) add('SBN-TUTORIAL-STEP', 'This step has no action text', o.key, false, true);
+        if (missing(o.outcome)) add('SBN-TUTORIAL-OUTCOME', 'This step has no expected outcome', o.key, false, true);
         let order: number | undefined;
-        if (missing(o.order)) add('DDN-TUTORIAL-ORDER', 'This step has no order number', o.key, false, true);
-        else { order = tutorialOrder(o.order); if (order === undefined) add('DDN-TUTORIAL-ORDER', `The order must be a whole number from 1 to ${TUTORIAL_MAX_ORDER}, not ${written(o.order)}`, o.key, true); }
+        if (missing(o.order)) add('SBN-TUTORIAL-ORDER', 'This step has no order number', o.key, false, true);
+        else { order = tutorialOrder(o.order); if (order === undefined) add('SBN-TUTORIAL-ORDER', `The order must be a whole number from 1 to ${TUTORIAL_MAX_ORDER}, not ${written(o.order)}`, o.key, true); }
         const diagram = clean(o.diagram), diagramRead = diagram !== '' && tutorialDiagramRead(diagram);
-        if (!missing(o.diagram) && !diagramRead) add('DDN-TUTORIAL-DIAGRAM', `A diagram reference is one line of 1 to ${TUTORIAL_MAX_DIAGRAM} characters`, o.key, true);
+        if (!missing(o.diagram) && !diagramRead) add('SBN-TUTORIAL-DIAGRAM', `A diagram reference is one line of 1 to ${TUTORIAL_MAX_DIAGRAM} characters`, o.key, true);
         for (const [name, text] of [['action', clean(o.action)], ['state', clean(o.state)], ['outcome', clean(o.outcome)], ['note', clean(o.note)]] as const)
-            if (text.length > TUTORIAL_MAX_TEXT) add('DDN-TUTORIAL-LIMIT', `The ${name} text of a step has at most ${TUTORIAL_MAX_TEXT} characters, not ${text.length}`, o.key, true);
+            if (text.length > TUTORIAL_MAX_TEXT) add('SBN-TUTORIAL-LIMIT', `The ${name} text of a step has at most ${TUTORIAL_MAX_TEXT} characters, not ${text.length}`, o.key, true);
         counted.push({ o, title: raw || `Step ${number}`, n: number, order, diagramRead });
     }
     for (const o of stepsIn) if (!counted.some(c => c.o === o) && !notStep.has(o.key)) {
         if (!holder.has(o.key)) flag(o.key, 'A step must be inside the tutorial');
         notDrawn.push(`${detail(o)}: ${holder.has(o.key) ? 'in a tutorial that is not drawn' : 'not inside a tutorial'}, not counted`);
     }
-    if (!tutorialsIn.length) add('DDN-TUTORIAL-EMPTY', 'No tutorial is written');
-    else if (main && !counted.length) add('DDN-TUTORIAL-EMPTY', 'No step in this tutorial', main.key);
-    if (counted.length > TUTORIAL_MAX_STEPS) add('DDN-TUTORIAL-LIMIT', `A tutorial has at most ${TUTORIAL_MAX_STEPS} steps, not ${counted.length}`, main?.key, true);
+    if (!tutorialsIn.length) add('SBN-TUTORIAL-EMPTY', 'No tutorial is written');
+    else if (main && !counted.length) add('SBN-TUTORIAL-EMPTY', 'No step in this tutorial', main.key);
+    if (counted.length > TUTORIAL_MAX_STEPS) add('SBN-TUTORIAL-LIMIT', `A tutorial has at most ${TUTORIAL_MAX_STEPS} steps, not ${counted.length}`, main?.key, true);
     // The order check over the written order numbers: a number written twice is an error, a gap between two written numbers is a warning.
     const orders = counted.map(c => c.order).filter((n): n is number => n !== undefined).sort((a, b) => a - b);
     const distinct = [...new Set(orders)], orderLines: string[] = [`Orders written: ${orders.length ? orders.join(', ') : 'none'}`];
-    for (const d of distinct) { const n = orders.filter(v => v === d).length; if (n > 1) { orderLines.push(`order ${d} ${times(n)}`); for (const c of counted) if (c.order === d) add('DDN-TUTORIAL-ORDER', `The order ${d} is written ${times(n)}`, c.o.key, true); } }
-    for (let i = 0; i + 1 < distinct.length; i++) if (distinct[i + 1]! > distinct[i]! + 1) { orderLines.push(`gap after ${distinct[i]}`); add('DDN-TUTORIAL-ORDER', `gap after ${distinct[i]}`, main?.key); }
+    for (const d of distinct) { const n = orders.filter(v => v === d).length; if (n > 1) { orderLines.push(`order ${d} ${times(n)}`); for (const c of counted) if (c.order === d) add('SBN-TUTORIAL-ORDER', `The order ${d} is written ${times(n)}`, c.o.key, true); } }
+    for (let i = 0; i + 1 < distinct.length; i++) if (distinct[i + 1]! > distinct[i]! + 1) { orderLines.push(`gap after ${distinct[i]}`); add('SBN-TUTORIAL-ORDER', `gap after ${distinct[i]}`, main?.key); }
     if (orderLines.length === 1 && orders.length) orderLines.push('No order repeated, no gap');
     // The cards: numbered steps by their order (equal numbers in the order written), then the steps with no readable order in the order written.
     const sorted = [...counted.filter(c => c.order !== undefined).sort((a, b) => a.order! - b.order! || a.n - b.n), ...counted.filter(c => c.order === undefined)];

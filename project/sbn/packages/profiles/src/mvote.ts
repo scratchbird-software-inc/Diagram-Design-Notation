@@ -12,7 +12,7 @@ export const MVOTE_BALLOT_KIND = 'ballot';
 
 export interface MvoteRoundInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly members: readonly string[] }
 export interface MvoteObjectInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly voter?: unknown; readonly votes?: unknown; readonly members?: readonly string[] }
-export type MvoteCode = 'DDN-MVOTE-QUESTION' | 'DDN-MVOTE-ALLOWANCE' | 'DDN-MVOTE-KIND' | 'DDN-MVOTE-VOTES' | 'DDN-MVOTE-OVER' | 'DDN-MVOTE-DUPLICATE' | 'DDN-MVOTE-NEST' | 'DDN-MVOTE-EMPTY';
+export type MvoteCode = 'SBN-MVOTE-QUESTION' | 'SBN-MVOTE-ALLOWANCE' | 'SBN-MVOTE-KIND' | 'SBN-MVOTE-VOTES' | 'SBN-MVOTE-OVER' | 'SBN-MVOTE-DUPLICATE' | 'SBN-MVOTE-NEST' | 'SBN-MVOTE-EMPTY';
 /** `incomplete` marks something that is only missing (the question, the allowance): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface MvoteIssue { readonly code: MvoteCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 
@@ -78,10 +78,10 @@ export function computeMvote(roundsIn: readonly MvoteRoundInput[], objectsIn: re
     const question = clean(questionIn), allowanceText = clean(allowanceIn), allowance = mvoteAllowanceNumber(allowanceIn);
     const roundKeys = new Set(roundsIn.map(r => r.key)), objectKeys = new Set(objectsIn.map(o => o.key)), byKey = new Map(objectsIn.map(o => [o.key, o] as const));
     const add = (code: MvoteCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
-    for (const r of roundsIn) { const kind = clean(r.kind); if (kind && kind !== MVOTE_ROUND_KIND) add('DDN-MVOTE-KIND', 'The kind of a round must be round', r.key, true); }
-    for (const o of objectsIn) { const kind = clean(o.kind); if (kind && kind !== MVOTE_ITEM_KIND && kind !== MVOTE_BALLOT_KIND) add('DDN-MVOTE-KIND', 'The kind of an object must be item or ballot', o.key, true); }
+    for (const r of roundsIn) { const kind = clean(r.kind); if (kind && kind !== MVOTE_ROUND_KIND) add('SBN-MVOTE-KIND', 'The kind of a round must be round', r.key, true); }
+    for (const o of objectsIn) { const kind = clean(o.kind); if (kind && kind !== MVOTE_ITEM_KIND && kind !== MVOTE_BALLOT_KIND) add('SBN-MVOTE-KIND', 'The kind of an object must be item or ballot', o.key, true); }
     // The nesting: a round inside a round, an object inside an object. The inner one is drawn as if it stood beside the outer one.
-    const nested = new Set<string>(), flag = (m: string, message: string) => { if (!nested.has(m)) { nested.add(m); add('DDN-MVOTE-NEST', message, m, true); } };
+    const nested = new Set<string>(), flag = (m: string, message: string) => { if (!nested.has(m)) { nested.add(m); add('SBN-MVOTE-NEST', message, m, true); } };
     for (const r of roundsIn) for (const m of r.members) if (roundKeys.has(m)) flag(m, 'A round cannot be inside a round');
     for (const o of objectsIn) for (const m of o.members ?? []) if (roundKeys.has(m) || objectKeys.has(m)) flag(m, 'Nothing can be inside an object');
     // The first round that lists an object holds it; an object listed by another object stays with that object's round, right after it; the rest form the unnamed round, in the order written.
@@ -105,7 +105,7 @@ export function computeMvote(roundsIn: readonly MvoteRoundInput[], objectsIn: re
         const itemKeyByTitle = new Map<string, string>(), itemIndex = new Map<string, number>(), seenItems = new Set<string>();
         itemObjs.forEach((o, i) => {
             const t = same(o.title);
-            if (seenItems.has(t)) add('DDN-MVOTE-DUPLICATE', `Two items in this round have the same title: ${clean(o.title)}`, o.key); else { seenItems.add(t); itemKeyByTitle.set(t, o.key); }
+            if (seenItems.has(t)) add('SBN-MVOTE-DUPLICATE', `Two items in this round have the same title: ${clean(o.title)}`, o.key); else { seenItems.add(t); itemKeyByTitle.set(t, o.key); }
             itemIndex.set(o.key, i);
         });
         const itemCells: number[][][] = itemObjs.map(() => ballotObjs.map(() => []));
@@ -113,9 +113,9 @@ export function computeMvote(roundsIn: readonly MvoteRoundInput[], objectsIn: re
         const voters = new Set<string>();
         const ballots: MvoteBallot[] = ballotObjs.map((o, b) => {
             const voter = clean(o.voter), v = same(voter);
-            if (v) { if (voters.has(v)) add('DDN-MVOTE-DUPLICATE', `The voter ${voter} has two ballots in this round`, o.key); voters.add(v); }
+            if (v) { if (voters.has(v)) add('SBN-MVOTE-DUPLICATE', `The voter ${voter} has two ballots in this round`, o.key); voters.add(v); }
             const { votes, bad } = mvoteParseVotes(o.votes);
-            if (bad.length) add('DDN-MVOTE-VOTES', 'Votes must read Title:number with a finite number that is not negative', o.key, true);
+            if (bad.length) add('SBN-MVOTE-VOTES', 'Votes must read Title:number with a finite number that is not negative', o.key, true);
             const unmatched = new Set<string>();
             let sum = 0, any = false;
             for (const vote of votes) {
@@ -127,23 +127,23 @@ export function computeMvote(roundsIn: readonly MvoteRoundInput[], objectsIn: re
                     let extra = extraList.find(x => x.norm === norm);
                     if (!extra) { extra = { text: vote.title, norm, cells: ballotObjs.map(() => []) }; extraList.push(extra); }
                     extra.cells[b]!.push(vote.value);
-                    if (!unmatched.has(norm)) { unmatched.add(norm); add('DDN-MVOTE-VOTES', `Vote for an item that is not in this round: ${vote.title}`, o.key, true); }
+                    if (!unmatched.has(norm)) { unmatched.add(norm); add('SBN-MVOTE-VOTES', `Vote for an item that is not in this round: ${vote.title}`, o.key, true); }
                 }
             }
-            if (allowance !== undefined && any && sum > allowance) add('DDN-MVOTE-OVER', 'Votes used exceeds the allowance written', o.key);
+            if (allowance !== undefined && any && sum > allowance) add('SBN-MVOTE-OVER', 'Votes used exceeds the allowance written', o.key);
             return { key: o.key, voter, title: clean(o.title), used: any ? sum : undefined, notRead: bad };
         });
         const total = (cells: readonly (readonly number[])[]): number | undefined => { const all = cells.flat(); return all.length ? all.reduce((s, x) => s + x, 0) : undefined; };
         const items: MvoteItem[] = itemObjs.map((o, i) => ({ key: o.key, text: clean(o.title), cells: itemCells[i]!, total: total(itemCells[i]!) }));
         const extras: MvoteExtra[] = extraList.map(x => ({ text: x.text, cells: x.cells, total: total(x.cells) }));
         const at = g.key ?? undefined;
-        if (!itemObjs.length) add('DDN-MVOTE-EMPTY', 'This round has no item', at);
-        if (!ballotObjs.length) add('DDN-MVOTE-EMPTY', 'This round has no ballot', at);
+        if (!itemObjs.length) add('SBN-MVOTE-EMPTY', 'This round has no item', at);
+        if (!ballotObjs.length) add('SBN-MVOTE-EMPTY', 'This round has no ballot', at);
         return { key: g.key, heading: g.heading, items, extras, ballots };
     });
-    if (!rounds.length) add('DDN-MVOTE-EMPTY', 'No round, item or ballot is written');
-    if (!question) add('DDN-MVOTE-QUESTION', 'No question is written', undefined, false, true);
-    if (anyBallot && !allowanceText) add('DDN-MVOTE-ALLOWANCE', 'Ballots are written but no allowance', undefined, false, true);
+    if (!rounds.length) add('SBN-MVOTE-EMPTY', 'No round, item or ballot is written');
+    if (!question) add('SBN-MVOTE-QUESTION', 'No question is written', undefined, false, true);
+    if (anyBallot && !allowanceText) add('SBN-MVOTE-ALLOWANCE', 'Ballots are written but no allowance', undefined, false, true);
     return { rounds, issues, allowance };
 }
 

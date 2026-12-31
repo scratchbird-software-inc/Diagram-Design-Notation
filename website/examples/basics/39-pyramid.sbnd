@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:tiers"
     with
@@ -27,9 +27,9 @@ publication "publication:tiers"
             overflow "report"
 
 
-element "ddn.examples.pyramid::tier_notes.ann_community" as "note"
+element "sbn.examples.pyramid::tier_notes.ann_community" as "note"
     with
-        id "ddn.examples.pyramid::tier_notes.ann_community"
+        id "sbn.examples.pyramid::tier_notes.ann_community"
         title "Community channel"
         description "Synthetic: documentation and forum deflect most questions."
         content
@@ -38,9 +38,9 @@ element "ddn.examples.pyramid::tier_notes.ann_community" as "note"
             text "Synthetic: documentation and forum deflect most questions."
 
 
-element "ddn.examples.pyramid::tier_notes.ann_standard" as "note"
+element "sbn.examples.pyramid::tier_notes.ann_standard" as "note"
     with
-        id "ddn.examples.pyramid::tier_notes.ann_standard"
+        id "sbn.examples.pyramid::tier_notes.ann_standard"
         title "Standard channel"
         description "Synthetic: email channel with next-day target."
         content
@@ -49,9 +49,9 @@ element "ddn.examples.pyramid::tier_notes.ann_standard" as "note"
             text "Synthetic: email channel with next-day target."
 
 
-element "ddn.examples.pyramid::tier_notes.ann_priority" as "note"
+element "sbn.examples.pyramid::tier_notes.ann_priority" as "note"
     with
-        id "ddn.examples.pyramid::tier_notes.ann_priority"
+        id "sbn.examples.pyramid::tier_notes.ann_priority"
         title "Priority channel"
         description "Synthetic: named queue with four-hour target."
         content
@@ -87,7 +87,7 @@ element "tiers::panel::priority" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.pyramid::tier_notes.ann_priority"
+                        id "sbn.examples.pyramid::tier_notes.ann_priority"
 
 
 element "tiers::panel::standard" as "note"
@@ -103,7 +103,7 @@ element "tiers::panel::standard" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.pyramid::tier_notes.ann_standard"
+                        id "sbn.examples.pyramid::tier_notes.ann_standard"
 
 
 element "tiers::panel::community" as "note"
@@ -119,7 +119,7 @@ element "tiers::panel::community" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.pyramid::tier_notes.ann_community"
+                        id "sbn.examples.pyramid::tier_notes.ann_community"
 
 
 view "tiers" as "panels.pyramid@1"

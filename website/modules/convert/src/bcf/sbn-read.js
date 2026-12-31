@@ -86,7 +86,7 @@ function props(nodes) {
     }
     return out;
 }
-export function readDdn(text) {
+export function readSbn(text) {
     const problems = [];
     const top = tree(text, problems);
     const topElements = [];
@@ -133,4 +133,4 @@ export function readDdn(text) {
     };
     return { views: views.map(v => ({ ...v, elements: selected(v) })), problems };
 }
-//# sourceMappingURL=ddn-read.js.map
+//# sourceMappingURL=sbn-read.js.map

@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-const build=process.env.DDN_BUILD_ROOT||resolve('.work/builds/ddn');
-const {normalizeTexture,textureBackground}=await import(pathToFileURL(resolve(build,'ddn/packages/viewer/src/texture.js')));
-const {decoratePaper}=await import(pathToFileURL(resolve(build,'ddn/packages/presentation/src/stationery.js')));
+const build=process.env.SBN_BUILD_ROOT||resolve('.work/builds/sbn');
+const {normalizeTexture,textureBackground}=await import(pathToFileURL(resolve(build,'sbn/packages/viewer/src/texture.js')));
+const {decoratePaper}=await import(pathToFileURL(resolve(build,'sbn/packages/presentation/src/stationery.js')));
 const tile=(value,fill)=>decodeURIComponent(textureBackground(value,fill).image.slice('url("data:image/svg+xml,'.length,-2));
 const rect={kind:'rect',bounds:{x:0,y:0,width:240,height:160},paint:{fill:'#fff2ab',stroke:'#123456'}};
 function fixture(primitive=rect,paper='plain'){
@@ -31,11 +31,11 @@ test('texture marks only the original outer surface and preserves semantic geome
  for(const primitive of [rect,{kind:'ellipse',bounds:rect.bounds,paint:rect.paint},{kind:'path',d:'M0 80L120 0L240 80L120 160Z',paint:rect.paint}]){
   const input=fixture(primitive),before=structuredClone(input),output=decoratePaper(input);
   assert.deepEqual(input,before);assert.deepEqual(output.item.bounds,input.item.bounds);assert.equal(output.item.clip,input.item.clip);assert.equal(output.item.hitTargets,input.item.hitTargets);assert.equal(output.item.primitives[1],input.item.primitives[1]);
-  assert.deepEqual(output.item.primitives[0],{...primitive,paint:{...primitive.paint,'ddn-texture':{kind:'paper',seed:42}}});
+  assert.deepEqual(output.item.primitives[0],{...primitive,paint:{...primitive.paint,'sbn-texture':{kind:'paper',seed:42}}});
   assert.equal(decoratePaper(output),output);
  }
  const handdrawn=fixture({kind:'path',d:'M1 1L239 0L240 159L0 160Z',paint:rect.paint},'pad');handdrawn.effective.style.look='handdrawn';
- const output=decoratePaper(handdrawn),textured=output.item.primitives.filter(p=>p.paint?.['ddn-texture']);assert.equal(textured.length,1);assert.equal(textured[0].d,handdrawn.item.primitives[0].d);
+ const output=decoratePaper(handdrawn),textured=output.item.primitives.filter(p=>p.paint?.['sbn-texture']);assert.equal(textured.length,1);assert.equal(textured[0].d,handdrawn.item.primitives[0].d);
  const relation=fixture();relation.definition.record.category='relation';assert.equal(decoratePaper(relation),relation);
  const data=fixture();data.definition.owner='view';assert.equal(decoratePaper(data),data);
 });

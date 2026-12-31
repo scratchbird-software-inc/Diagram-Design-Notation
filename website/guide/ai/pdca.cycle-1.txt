@@ -1,8 +1,8 @@
-DDN RECIPE pdca.cycle@1: PDCA cycle
+SBN RECIPE pdca.cycle@1: PDCA cycle
 USE FOR: What did we plan, do, check and decide in one turn of an improvement cycle?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Cycle as pdca.cycle@1
     with
@@ -38,4 +38,4 @@ NOTES:
 - Only Act entries use decision: adopt, adapt or abandon.
 - Left out: several cycles, statistics, run charts, DMAIC, 8D.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

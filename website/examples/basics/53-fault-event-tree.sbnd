@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:fault"
     with
@@ -54,164 +54,164 @@ publication "publication:event"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.faulteventtree::m.outage" as "tree.gate"
+element "sbn.examples.faulteventtree::m.outage" as "tree.gate"
     with
-        id "ddn.examples.faulteventtree::m.outage"
+        id "sbn.examples.faulteventtree::m.outage"
         title "OR outage"
         metadata
             x_gate
                 type "or"
 
 
-element "ddn.examples.faulteventtree::m.power_cut" as "tree.gate"
+element "sbn.examples.faulteventtree::m.power_cut" as "tree.gate"
     with
-        id "ddn.examples.faulteventtree::m.power_cut"
+        id "sbn.examples.faulteventtree::m.power_cut"
         title "AND power_cut"
         metadata
             x_gate
                 type "and"
 
 
-element "ddn.examples.faulteventtree::m.ups_failed" as "tree.event"
+element "sbn.examples.faulteventtree::m.ups_failed" as "tree.event"
     with
-        id "ddn.examples.faulteventtree::m.ups_failed"
+        id "sbn.examples.faulteventtree::m.ups_failed"
         title "UPS failed"
 
 
-element "ddn.examples.faulteventtree::m.grid_failed" as "tree.event"
+element "sbn.examples.faulteventtree::m.grid_failed" as "tree.event"
     with
-        id "ddn.examples.faulteventtree::m.grid_failed"
+        id "sbn.examples.faulteventtree::m.grid_failed"
         title "Grid failed"
 
 
-element "ddn.examples.faulteventtree::m.switch_failed" as "tree.event"
+element "sbn.examples.faulteventtree::m.switch_failed" as "tree.event"
     with
-        id "ddn.examples.faulteventtree::m.switch_failed"
+        id "sbn.examples.faulteventtree::m.switch_failed"
         title "Switch failed"
 
 
-element "ddn.examples.faulteventtree::m.cable_cut" as "tree.event"
+element "sbn.examples.faulteventtree::m.cable_cut" as "tree.event"
     with
-        id "ddn.examples.faulteventtree::m.cable_cut"
+        id "sbn.examples.faulteventtree::m.cable_cut"
         title "Cable cut"
 
 
-element "ddn.examples.faulteventtree::m.operator_error" as "tree.event"
+element "sbn.examples.faulteventtree::m.operator_error" as "tree.event"
     with
-        id "ddn.examples.faulteventtree::m.operator_error"
+        id "sbn.examples.faulteventtree::m.operator_error"
         title "Operator error"
 
 
-element "ddn.examples.faulteventtree::m.alarm" as "tree.gate"
+element "sbn.examples.faulteventtree::m.alarm" as "tree.gate"
     with
-        id "ddn.examples.faulteventtree::m.alarm"
+        id "sbn.examples.faulteventtree::m.alarm"
         title "OR alarm"
         metadata
             x_gate
                 type "or"
 
 
-element "ddn.examples.faulteventtree::m.smoke_detected" as "tree.event"
+element "sbn.examples.faulteventtree::m.smoke_detected" as "tree.event"
     with
-        id "ddn.examples.faulteventtree::m.smoke_detected"
+        id "sbn.examples.faulteventtree::m.smoke_detected"
         title "Smoke detected"
 
 
-element "ddn.examples.faulteventtree::m.sprinkler_trip" as "tree.event"
+element "sbn.examples.faulteventtree::m.sprinkler_trip" as "tree.event"
     with
-        id "ddn.examples.faulteventtree::m.sprinkler_trip"
+        id "sbn.examples.faulteventtree::m.sprinkler_trip"
         title "Sprinkler trip"
 
 
-relation "ddn.examples.faulteventtree::m.i1" as "tree.input"
+relation "sbn.examples.faulteventtree::m.i1" as "tree.input"
     with
-        id "ddn.examples.faulteventtree::m.i1"
+        id "sbn.examples.faulteventtree::m.i1"
         title "has input"
         endpoints
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.outage"
+                    id "sbn.examples.faulteventtree::m.outage"
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.power_cut"
+                    id "sbn.examples.faulteventtree::m.power_cut"
 
 
-relation "ddn.examples.faulteventtree::m.i2" as "tree.input"
+relation "sbn.examples.faulteventtree::m.i2" as "tree.input"
     with
-        id "ddn.examples.faulteventtree::m.i2"
+        id "sbn.examples.faulteventtree::m.i2"
         title "has input"
         endpoints
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.outage"
+                    id "sbn.examples.faulteventtree::m.outage"
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.switch_failed"
+                    id "sbn.examples.faulteventtree::m.switch_failed"
 
 
-relation "ddn.examples.faulteventtree::m.i3" as "tree.input"
+relation "sbn.examples.faulteventtree::m.i3" as "tree.input"
     with
-        id "ddn.examples.faulteventtree::m.i3"
+        id "sbn.examples.faulteventtree::m.i3"
         title "has input"
         endpoints
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.outage"
+                    id "sbn.examples.faulteventtree::m.outage"
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.cable_cut"
+                    id "sbn.examples.faulteventtree::m.cable_cut"
 
 
-relation "ddn.examples.faulteventtree::m.i4" as "tree.input"
+relation "sbn.examples.faulteventtree::m.i4" as "tree.input"
     with
-        id "ddn.examples.faulteventtree::m.i4"
+        id "sbn.examples.faulteventtree::m.i4"
         title "has input"
         endpoints
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.power_cut"
+                    id "sbn.examples.faulteventtree::m.power_cut"
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.ups_failed"
+                    id "sbn.examples.faulteventtree::m.ups_failed"
 
 
-relation "ddn.examples.faulteventtree::m.i5" as "tree.input"
+relation "sbn.examples.faulteventtree::m.i5" as "tree.input"
     with
-        id "ddn.examples.faulteventtree::m.i5"
+        id "sbn.examples.faulteventtree::m.i5"
         title "has input"
         endpoints
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.power_cut"
+                    id "sbn.examples.faulteventtree::m.power_cut"
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.grid_failed"
+                    id "sbn.examples.faulteventtree::m.grid_failed"
 
 
-relation "ddn.examples.faulteventtree::m.e1" as "tree.input"
+relation "sbn.examples.faulteventtree::m.e1" as "tree.input"
     with
-        id "ddn.examples.faulteventtree::m.e1"
+        id "sbn.examples.faulteventtree::m.e1"
         title "has input"
         endpoints
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.alarm"
+                    id "sbn.examples.faulteventtree::m.alarm"
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.smoke_detected"
+                    id "sbn.examples.faulteventtree::m.smoke_detected"
 
 
-relation "ddn.examples.faulteventtree::m.e2" as "tree.input"
+relation "sbn.examples.faulteventtree::m.e2" as "tree.input"
     with
-        id "ddn.examples.faulteventtree::m.e2"
+        id "sbn.examples.faulteventtree::m.e2"
         title "has input"
         endpoints
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.alarm"
+                    id "sbn.examples.faulteventtree::m.alarm"
             item
                 definition
-                    id "ddn.examples.faulteventtree::m.sprinkler_trip"
+                    id "sbn.examples.faulteventtree::m.sprinkler_trip"
 
 
 view "fault" as "fault.tree@1"
@@ -221,34 +221,34 @@ view "fault" as "fault.tree@1"
         selection
             include
                 item
-                    id "ddn.examples.faulteventtree::m.outage"
+                    id "sbn.examples.faulteventtree::m.outage"
                 item
-                    id "ddn.examples.faulteventtree::m.power_cut"
+                    id "sbn.examples.faulteventtree::m.power_cut"
                 item
-                    id "ddn.examples.faulteventtree::m.ups_failed"
+                    id "sbn.examples.faulteventtree::m.ups_failed"
                 item
-                    id "ddn.examples.faulteventtree::m.grid_failed"
+                    id "sbn.examples.faulteventtree::m.grid_failed"
                 item
-                    id "ddn.examples.faulteventtree::m.switch_failed"
+                    id "sbn.examples.faulteventtree::m.switch_failed"
                 item
-                    id "ddn.examples.faulteventtree::m.cable_cut"
+                    id "sbn.examples.faulteventtree::m.cable_cut"
                 item
-                    id "ddn.examples.faulteventtree::m.operator_error"
+                    id "sbn.examples.faulteventtree::m.operator_error"
                 item
-                    id "ddn.examples.faulteventtree::m.i1"
+                    id "sbn.examples.faulteventtree::m.i1"
                 item
-                    id "ddn.examples.faulteventtree::m.i2"
+                    id "sbn.examples.faulteventtree::m.i2"
                 item
-                    id "ddn.examples.faulteventtree::m.i3"
+                    id "sbn.examples.faulteventtree::m.i3"
                 item
-                    id "ddn.examples.faulteventtree::m.i4"
+                    id "sbn.examples.faulteventtree::m.i4"
                 item
-                    id "ddn.examples.faulteventtree::m.i5"
+                    id "sbn.examples.faulteventtree::m.i5"
             exclude
                 item
-                    id "ddn.examples.faulteventtree::m.e1"
+                    id "sbn.examples.faulteventtree::m.e1"
                 item
-                    id "ddn.examples.faulteventtree::m.e2"
+                    id "sbn.examples.faulteventtree::m.e2"
         layout
             algorithm "tree"
             direction "down"
@@ -260,53 +260,53 @@ view "fault" as "fault.tree@1"
         publication
             id "publication:fault"
 
-    use "ddn.examples.faulteventtree::m.outage" named "appearance:fault:ddn.examples.faulteventtree::m.outage"
+    use "sbn.examples.faulteventtree::m.outage" named "appearance:fault:sbn.examples.faulteventtree::m.outage"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.outage"
+            id "appearance:fault:sbn.examples.faulteventtree::m.outage"
 
-    use "ddn.examples.faulteventtree::m.power_cut" named "appearance:fault:ddn.examples.faulteventtree::m.power_cut"
+    use "sbn.examples.faulteventtree::m.power_cut" named "appearance:fault:sbn.examples.faulteventtree::m.power_cut"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.power_cut"
+            id "appearance:fault:sbn.examples.faulteventtree::m.power_cut"
 
-    use "ddn.examples.faulteventtree::m.ups_failed" named "appearance:fault:ddn.examples.faulteventtree::m.ups_failed"
+    use "sbn.examples.faulteventtree::m.ups_failed" named "appearance:fault:sbn.examples.faulteventtree::m.ups_failed"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.ups_failed"
+            id "appearance:fault:sbn.examples.faulteventtree::m.ups_failed"
 
-    use "ddn.examples.faulteventtree::m.grid_failed" named "appearance:fault:ddn.examples.faulteventtree::m.grid_failed"
+    use "sbn.examples.faulteventtree::m.grid_failed" named "appearance:fault:sbn.examples.faulteventtree::m.grid_failed"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.grid_failed"
+            id "appearance:fault:sbn.examples.faulteventtree::m.grid_failed"
 
-    use "ddn.examples.faulteventtree::m.switch_failed" named "appearance:fault:ddn.examples.faulteventtree::m.switch_failed"
+    use "sbn.examples.faulteventtree::m.switch_failed" named "appearance:fault:sbn.examples.faulteventtree::m.switch_failed"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.switch_failed"
+            id "appearance:fault:sbn.examples.faulteventtree::m.switch_failed"
 
-    use "ddn.examples.faulteventtree::m.cable_cut" named "appearance:fault:ddn.examples.faulteventtree::m.cable_cut"
+    use "sbn.examples.faulteventtree::m.cable_cut" named "appearance:fault:sbn.examples.faulteventtree::m.cable_cut"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.cable_cut"
+            id "appearance:fault:sbn.examples.faulteventtree::m.cable_cut"
 
-    use "ddn.examples.faulteventtree::m.operator_error" named "appearance:fault:ddn.examples.faulteventtree::m.operator_error"
+    use "sbn.examples.faulteventtree::m.operator_error" named "appearance:fault:sbn.examples.faulteventtree::m.operator_error"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.operator_error"
+            id "appearance:fault:sbn.examples.faulteventtree::m.operator_error"
 
-    use "ddn.examples.faulteventtree::m.i1" named "appearance:fault:ddn.examples.faulteventtree::m.i1"
+    use "sbn.examples.faulteventtree::m.i1" named "appearance:fault:sbn.examples.faulteventtree::m.i1"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.i1"
+            id "appearance:fault:sbn.examples.faulteventtree::m.i1"
 
-    use "ddn.examples.faulteventtree::m.i2" named "appearance:fault:ddn.examples.faulteventtree::m.i2"
+    use "sbn.examples.faulteventtree::m.i2" named "appearance:fault:sbn.examples.faulteventtree::m.i2"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.i2"
+            id "appearance:fault:sbn.examples.faulteventtree::m.i2"
 
-    use "ddn.examples.faulteventtree::m.i3" named "appearance:fault:ddn.examples.faulteventtree::m.i3"
+    use "sbn.examples.faulteventtree::m.i3" named "appearance:fault:sbn.examples.faulteventtree::m.i3"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.i3"
+            id "appearance:fault:sbn.examples.faulteventtree::m.i3"
 
-    use "ddn.examples.faulteventtree::m.i4" named "appearance:fault:ddn.examples.faulteventtree::m.i4"
+    use "sbn.examples.faulteventtree::m.i4" named "appearance:fault:sbn.examples.faulteventtree::m.i4"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.i4"
+            id "appearance:fault:sbn.examples.faulteventtree::m.i4"
 
-    use "ddn.examples.faulteventtree::m.i5" named "appearance:fault:ddn.examples.faulteventtree::m.i5"
+    use "sbn.examples.faulteventtree::m.i5" named "appearance:fault:sbn.examples.faulteventtree::m.i5"
         with
-            id "appearance:fault:ddn.examples.faulteventtree::m.i5"
+            id "appearance:fault:sbn.examples.faulteventtree::m.i5"
 
 
 view "event" as "event.tree@1"
@@ -316,26 +316,26 @@ view "event" as "event.tree@1"
         selection
             include
                 item
-                    id "ddn.examples.faulteventtree::m.alarm"
+                    id "sbn.examples.faulteventtree::m.alarm"
                 item
-                    id "ddn.examples.faulteventtree::m.smoke_detected"
+                    id "sbn.examples.faulteventtree::m.smoke_detected"
                 item
-                    id "ddn.examples.faulteventtree::m.sprinkler_trip"
+                    id "sbn.examples.faulteventtree::m.sprinkler_trip"
                 item
-                    id "ddn.examples.faulteventtree::m.e1"
+                    id "sbn.examples.faulteventtree::m.e1"
                 item
-                    id "ddn.examples.faulteventtree::m.e2"
+                    id "sbn.examples.faulteventtree::m.e2"
             exclude
                 item
-                    id "ddn.examples.faulteventtree::m.i1"
+                    id "sbn.examples.faulteventtree::m.i1"
                 item
-                    id "ddn.examples.faulteventtree::m.i2"
+                    id "sbn.examples.faulteventtree::m.i2"
                 item
-                    id "ddn.examples.faulteventtree::m.i3"
+                    id "sbn.examples.faulteventtree::m.i3"
                 item
-                    id "ddn.examples.faulteventtree::m.i4"
+                    id "sbn.examples.faulteventtree::m.i4"
                 item
-                    id "ddn.examples.faulteventtree::m.i5"
+                    id "sbn.examples.faulteventtree::m.i5"
         layout
             algorithm "tree"
             direction "down"
@@ -347,22 +347,22 @@ view "event" as "event.tree@1"
         publication
             id "publication:event"
 
-    use "ddn.examples.faulteventtree::m.alarm" named "appearance:event:ddn.examples.faulteventtree::m.alarm"
+    use "sbn.examples.faulteventtree::m.alarm" named "appearance:event:sbn.examples.faulteventtree::m.alarm"
         with
-            id "appearance:event:ddn.examples.faulteventtree::m.alarm"
+            id "appearance:event:sbn.examples.faulteventtree::m.alarm"
 
-    use "ddn.examples.faulteventtree::m.smoke_detected" named "appearance:event:ddn.examples.faulteventtree::m.smoke_detected"
+    use "sbn.examples.faulteventtree::m.smoke_detected" named "appearance:event:sbn.examples.faulteventtree::m.smoke_detected"
         with
-            id "appearance:event:ddn.examples.faulteventtree::m.smoke_detected"
+            id "appearance:event:sbn.examples.faulteventtree::m.smoke_detected"
 
-    use "ddn.examples.faulteventtree::m.sprinkler_trip" named "appearance:event:ddn.examples.faulteventtree::m.sprinkler_trip"
+    use "sbn.examples.faulteventtree::m.sprinkler_trip" named "appearance:event:sbn.examples.faulteventtree::m.sprinkler_trip"
         with
-            id "appearance:event:ddn.examples.faulteventtree::m.sprinkler_trip"
+            id "appearance:event:sbn.examples.faulteventtree::m.sprinkler_trip"
 
-    use "ddn.examples.faulteventtree::m.e1" named "appearance:event:ddn.examples.faulteventtree::m.e1"
+    use "sbn.examples.faulteventtree::m.e1" named "appearance:event:sbn.examples.faulteventtree::m.e1"
         with
-            id "appearance:event:ddn.examples.faulteventtree::m.e1"
+            id "appearance:event:sbn.examples.faulteventtree::m.e1"
 
-    use "ddn.examples.faulteventtree::m.e2" named "appearance:event:ddn.examples.faulteventtree::m.e2"
+    use "sbn.examples.faulteventtree::m.e2" named "appearance:event:sbn.examples.faulteventtree::m.e2"
         with
-            id "appearance:event:ddn.examples.faulteventtree::m.e2"
+            id "appearance:event:sbn.examples.faulteventtree::m.e2"

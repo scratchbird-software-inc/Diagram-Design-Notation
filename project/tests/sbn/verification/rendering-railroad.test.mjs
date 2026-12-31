@@ -6,8 +6,8 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Recomputes the worked examples of standard/presentation/rendering-railroad.md.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const {parseRailroad} = await import(pathToFileURL(path.join(build, 'ddn/packages/profiles/src/railroad.js')));
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const {parseRailroad} = await import(pathToFileURL(path.join(build, 'sbn/packages/profiles/src/railroad.js')));
 const dir = path.join(root, 'standard/conformance/scenes');
 const load = slug => JSON.parse(readFileSync(path.join(dir, readdirSync(dir).find(f => f.endsWith(`-${slug}.scene.json`))), 'utf8'));
 const item = (scene, id) => scene.items.find(i => i.target === 'conf::' + id);

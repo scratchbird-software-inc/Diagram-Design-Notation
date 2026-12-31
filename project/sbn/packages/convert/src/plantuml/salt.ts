@@ -1,5 +1,5 @@
-// PlantUML Salt wireframe → DDN wireframe.ui@2. Widgets become controls inside one screen frame: text → label, "text" → input,
-// [button], [X]/[ ] → checkbox, (X)/( ) → radio, ^a^b^ → dropdown, {/ a | b } → tabs. DDN lays controls out itself, so the grid
+// PlantUML Salt wireframe → SBN wireframe.ui@2. Widgets become controls inside one screen frame: text → label, "text" → input,
+// [button], [X]/[ ] → checkbox, (X)/( ) → radio, ^a^b^ → dropdown, {/ a | b } → tabs. SBN lays controls out itself, so the grid
 // positions of Salt are not carried (controls keep their reading order).
 import { Names, q, Writer, type ConversionResult, type Line } from '../common.js';
 import { plain, type Context } from './common.js';
@@ -55,7 +55,7 @@ export function fromPlantUmlSalt(lines: Line[], context: Context): ConversionRes
         while (t.endsWith('}') && !/\{[^}]*$/.test(t.slice(0, -1)) !== false) { t = t.slice(0, -1).trim(); closes++; if (!t.endsWith('}')) break; }
         for (const mode of opened) {
             stack.push({ mode, line: n });
-            if (mode === '#' || mode === '!' || mode === '-') { flattened = true; if (mode === '#') notes.approximated(n, 'A table ({#) is drawn as separate controls in reading order; DDN\'s grid has column names only, no cell contents'); }
+            if (mode === '#' || mode === '!' || mode === '-') { flattened = true; if (mode === '#') notes.approximated(n, 'A table ({#) is drawn as separate controls in reading order; SBN\'s grid has column names only, no cell contents'); }
             else if (mode === 'T') notes.unsupported(n, 'A tree ({T) is not carried');
             else if (mode === '*') notes.unsupported(n, 'A menu ({*) is not carried');
             else if (mode === 'S' || mode === 'SI') notes.dropped(n, 'Scroll bars not carried');
@@ -77,8 +77,8 @@ export function fromPlantUmlSalt(lines: Line[], context: Context): ConversionRes
     if (stack.length) notes.unsupported(stack[stack.length - 1]!.line, 'A group is not closed with "}"');
     void flattened;
     if (separators) notes.dropped(lines[0]?.n ?? 0, 'Separator lines (==, .., ~~, --) not carried');
-    if (!controls.length) return { ddn: '', diagram: 'salt', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The Salt wireframe has no controls, so there is nothing to draw' }] };
-    notes.approximated(controls[0]!.line, 'Controls are placed by DDN (top to bottom in reading order); the Salt grid layout (columns and rows) is not carried');
+    if (!controls.length) return { sbn: '', diagram: 'salt', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The Salt wireframe has no controls, so there is nothing to draw' }] };
+    notes.approximated(controls[0]!.line, 'Controls are placed by SBN (top to bottom in reading order); the Salt grid layout (columns and rows) is not carried');
 
     const profile = 'wireframe.ui@2', names = new Names(), out = new Writer();
     const viewName = names.fresh(context.title ?? 'Wireframe'), frame = names.fresh('Screen');
@@ -95,5 +95,5 @@ export function fromPlantUmlSalt(lines: Line[], context: Context): ConversionRes
         out.line(1, `element ${q(id)} as ${c.role}`).line(2, 'with');
         out.block(3, { id, ...(Object.keys(x).length ? { metadata: { x_ui: x } } : {}) });
     }
-    return { ddn: out.toString(), diagram: 'salt', profile, report: notes.list };
+    return { sbn: out.toString(), diagram: 'salt', profile, report: notes.list };
 }

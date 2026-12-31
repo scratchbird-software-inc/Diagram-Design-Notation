@@ -1,4 +1,4 @@
-// Mermaid radar-beta → DDN chart.radar@1. Each (curve, axis) value becomes one record: x = axis, y = score, series = curve.
+// Mermaid radar-beta → SBN chart.radar@1. Each (curve, axis) value becomes one record: x = axis, y = score, series = curve.
 import { label, Names, Notes, Writer, type ConversionResult, type Line } from '../common.js';
 import { splitList, toNumber, writeChart, type ChartRow } from './pie.js';
 
@@ -49,7 +49,7 @@ export function radar(lines: Line[], title: string | undefined, notes: Notes): C
         }
         if ((m = /^showLegend\s+(true|false)$/i.exec(t))) { legend = m[1]!.toLowerCase() === 'true'; continue; }
         if ((m = /^(max|min|ticks|graticule)\b\s*(.*)$/.exec(t))) {
-            notes.dropped(n, `"${m[1]} ${m[2]}" not carried (DDN draws one shared scale from 0 to the largest value, with its own rings)`);
+            notes.dropped(n, `"${m[1]} ${m[2]}" not carried (SBN draws one shared scale from 0 to the largest value, with its own rings)`);
             continue;
         }
         if (/^(classDef|accTitle|accDescr)\b/.test(t)) { notes.dropped(n, `"${t.split(/[\s:{]/)[0]}" not carried`); continue; }
@@ -57,7 +57,7 @@ export function radar(lines: Line[], title: string | undefined, notes: Notes): C
     }
     if (!axes.length || !curves.length) {
         notes.unsupported(first, !axes.length ? 'The radar has no axes to draw' : 'The radar has no curves to draw');
-        return { ddn: '', diagram: 'radar-beta', report: notes.list };
+        return { sbn: '', diagram: 'radar-beta', report: notes.list };
     }
     const rows: ChartRow[] = [];
     const names = new Names();
@@ -68,26 +68,26 @@ export function radar(lines: Line[], title: string | undefined, notes: Notes): C
             const keyed = /^([\w-]+)\s*:\s*(.+)$/.exec(entry), axis = keyed ? axes.find(a => a.id === keyed[1]) : axes[i], value = toNumber(keyed ? keyed[2]! : entry);
             if (!axis) { notes.unsupported(c.line, `Curve "${c.name}": ${keyed ? `no axis "${keyed[1]}"` : `more values than the ${axes.length} axes`}`); bad = true; }
             else if (value === undefined) { notes.unsupported(c.line, `Curve "${c.name}": value "${entry}" is not a number`); bad = true; }
-            else if (value < 0) { notes.unsupported(c.line, `Curve "${c.name}": negative value ${value} cannot be drawn on DDN's zero-based radar scale`); bad = true; }
+            else if (value < 0) { notes.unsupported(c.line, `Curve "${c.name}": negative value ${value} cannot be drawn on SBN's zero-based radar scale`); bad = true; }
             else scores.set(axis.id, value);
         });
         const missing = axes.filter(a => !scores.has(a.id));
-        if (!bad && missing.length) { notes.unsupported(c.line, `Curve "${c.name}" has no value for ${missing.map(a => a.name).join(', ')}; DDN radar needs every axis for every curve`); bad = true; }
+        if (!bad && missing.length) { notes.unsupported(c.line, `Curve "${c.name}" has no value for ${missing.map(a => a.name).join(', ')}; SBN radar needs every axis for every curve`); bad = true; }
         if (bad) { notes.unsupported(c.line, `Curve "${c.name}" is left out`); continue; }
         const series = names.name(c.name);
         for (const a of axes) rows.push({ title: `${series} / ${a.name}`, fields: { axis: a.name, score: scores.get(a.id)!, curve: series } });
     }
     if (!rows.length) {
         notes.unsupported(first, 'No curve could be converted');
-        return { ddn: '', diagram: 'radar-beta', report: notes.list };
+        return { sbn: '', diagram: 'radar-beta', report: notes.list };
     }
     const dup = axes.find((a, i) => axes.findIndex(b => b.name === a.name) !== i);
-    if (dup) notes.approximated(first, `Axis name "${dup.name}" is used twice; DDN joins their values`);
+    if (dup) notes.approximated(first, `Axis name "${dup.name}" is used twice; SBN joins their values`);
     const viewNames = new Names(), out = new Writer();
-    out.line(0, 'version ddn-next-1').blank();
+    out.line(0, 'version sbnd_v1.00').blank();
     writeChart(out, viewNames, {
         profile: 'chart.radar@1', viewName: viewNames.fresh(heading ?? 'Radar'), ...(heading ? { title: heading } : {}), ...(legend ? {} : { legendNone: true }), rows,
         options: { mark: 'radar', x: 'metadata.x_record.axis', y: 'metadata.x_record.score', series: 'metadata.x_record.curve' },
     });
-    return { ddn: out.toString(), diagram: 'radar-beta', profile: 'chart.radar@1', report: notes.list };
+    return { sbn: out.toString(), diagram: 'radar-beta', profile: 'chart.radar@1', report: notes.list };
 }

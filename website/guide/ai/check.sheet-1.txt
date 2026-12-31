@@ -1,8 +1,8 @@
-DDN RECIPE check.sheet@1: Check sheet
+SBN RECIPE check.sheet@1: Check sheet
 USE FOR: How often did each kind of thing happen on each day, shift or machine?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Stops as check.sheet@1
     with
@@ -28,4 +28,4 @@ NOTES:
 - Errors: counts that do not read, a count for a column that is not on the sheet, a kind other than `category`. Warnings: no columns can be found, a repeated category or column, no category at all.
 - Left out: formulas, fractions, sorting, Pareto order, any claim that the counts are reliable.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

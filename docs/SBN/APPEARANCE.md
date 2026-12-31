@@ -40,7 +40,7 @@ every supplied property; invalid or incompatible settings commit nothing.
 separately. A Dark interface can display and export a warm paper diagram.
 Preferences are remembered locally when browser storage permits. The standalone
 tools and review website start in Dark when no saved preference exists. They
-use the existing DDN marks, local interface glyphs and bundled typography.
+use the existing SBN marks, local interface glyphs and bundled typography.
 **Hide source** gives the canvas more space without discarding source edits;
 **Show source** restores the same editor. On narrow screens, viewer/designer
 source starts collapsed and **Document tools** reveals file/export controls;
@@ -59,7 +59,7 @@ import { setUITheme } from './modules/viewer/src/ui-theme.js';
 import { createStandardDialog, colourField }
   from './modules/designer/src/dialogs.js';
 
-setUITheme(container, 'warm', { '--ddn-ui-accent': '#8b4c32' });
+setUITheme(container, 'warm', { '--sbn-ui-accent': '#8b4c32' });
 let colour;
 const dialog = createStandardDialog(container, {
   title: 'Choose a colour',

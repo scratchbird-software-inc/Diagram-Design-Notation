@@ -1,8 +1,8 @@
-DDN RECIPE stock.flow@1: Stock and flow with a simulation
+SBN RECIPE stock.flow@1: Stock and flow with a simulation
 USE FOR: How does a quantity change over time as it fills and drains, step by step, from the rates you wrote?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Tank as stock.flow@1
     with
@@ -39,4 +39,4 @@ NOTES:
 - `step` and `horizon` are required (horizon = a whole number of steps, at most 10,000 steps); `report_every` is optional. Fixed-step RK4 only.
 - Nothing is simulated when anything is missing or wrong; the reasons are written. Left out: stiff solvers, delays, events, forecasts.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

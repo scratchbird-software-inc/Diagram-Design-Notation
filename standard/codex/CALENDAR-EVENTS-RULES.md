@@ -1,9 +1,9 @@
 # Calendar of events (`calendar.events@1`)
 
 Catalogue entry C141, "Timelines and calendar views" (it already existed with `timeline.basic@1`, `timeline.gantt@1` and `chart.calendar@1`; this profile is added to its list, no new entry). Kind `process`, decision GO, bounded proposal; the view contract is VW09, the one the entry lists. The entry's own words: "Timeline/calendar views of events and intervals ... or automatic schedule optimisation" are excluded, and so are a complete calendar or groupware system.
-The request behind it (ScratchRobin planning findings, 2.1): "a calendar that names things: a day or a range, a title, a kind, a status, and a link to the element it comes from. Today only the numeric calendar heatmap (`chart.calendar@1`) exists."
+The request behind it (SBStudio planning findings, 2.1): "a calendar that names things: a day or a range, a title, a kind, a status, and a link to the element it comes from. Today only the numeric calendar heatmap (`chart.calendar@1`) exists."
 
-`calendar.events@1` draws **one month** as a grid of weeks. Each **entry** is a chip (one day) or a bar (several days, split at the end of each week row), coloured by its **kind**, with a **mark** for its **status**, a **legend**, and a **list of every entry in full**. The id and the link of an entry are **data** kept for the program that reads the file: the link is written in the list, the id is never drawn, and DDN resolves neither. Levelling, suggestions, scheduling and execution are not in DDN and are not added here.
+`calendar.events@1` draws **one month** as a grid of weeks. Each **entry** is a chip (one day) or a bar (several days, split at the end of each week row), coloured by its **kind**, with a **mark** for its **status**, a **legend**, and a **list of every entry in full**. The id and the link of an entry are **data** kept for the program that reads the file: the link is written in the list, the id is never drawn, and SBN resolves neither. Levelling, suggestions, scheduling and execution are not in SBN and are not added here.
 
 Where the catalogue entry or the request leaves a choice, the **narrower reading** is taken and written here; each such choice that the owner may want otherwise is marked **Open: owner decision** in the last section.
 
@@ -15,7 +15,7 @@ Where the catalogue entry or the request leaves a choice, the **narrower reading
 | `object` with `metadata.x_calevent` | An **entry**: a chip when it lasts one day, a bar when it lasts more |
 | `note` | A note of the drawing. It stands to the right |
 
-No role was added and there is no relation: a link of an entry is text, not a connect. **The metadata key is `x_calevent`, not `x_event`**: `x_event` already belongs to the process-diagram events (`flow.start`, `flow.end`, `flow.intermediate`; the check `DDN-METADATA-OWNER` rejects it on an `object`). See the open points.
+No role was added and there is no relation: a link of an entry is text, not a connect. **The metadata key is `x_calevent`, not `x_event`**: `x_event` already belongs to the process-diagram events (`flow.start`, `flow.end`, `flow.intermediate`; the check `SBN-METADATA-OWNER` rejects it on an `object`). See the open points.
 
 An **entry** (`metadata.x_calevent` on an `object`):
 
@@ -57,20 +57,20 @@ Only these; all of it is whole-day arithmetic on the dates written (days counted
 
 ## The diagnostics
 
-Prefix `DDN-CALENDAR-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**; a missing title and the repeated id are warnings.
+Prefix `SBN-CALENDAR-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**; a missing title and the repeated id are warnings.
 
 | Code | Error (wrong value) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-CALENDAR-MONTH` | a `month` that is not year-month with a month from 01 to 12 (the month of the earliest entry is used) | | |
-| `DDN-CALENDAR-DATE` | a `start` or an `end` that is not a real date year-month-day (the entry is not drawn) | | an entry with no `start` (not drawn) |
-| `DDN-CALENDAR-ORDER` | an `end` that is not after the `start` (the entry is not drawn) | | |
-| `DDN-CALENDAR-NAME` | | an entry with no title (drawn as `Entry n`) | |
-| `DDN-CALENDAR-OPTION` | a `today` that is not a date; a `week_start` that is not one of the seven days; a `language` that is not an interface language (the default is used; the last two are also rejected by the schema of the view) | | |
-| `DDN-CALENDAR-DUPLICATE` | | two entries with one `id` (both are drawn) | |
-| `DDN-CALENDAR-LIMIT` | more than 120 entries (the others are not drawn) | | |
-| `DDN-CALENDAR-EMPTY` | | no entry written | |
+| `SBN-CALENDAR-MONTH` | a `month` that is not year-month with a month from 01 to 12 (the month of the earliest entry is used) | | |
+| `SBN-CALENDAR-DATE` | a `start` or an `end` that is not a real date year-month-day (the entry is not drawn) | | an entry with no `start` (not drawn) |
+| `SBN-CALENDAR-ORDER` | an `end` that is not after the `start` (the entry is not drawn) | | |
+| `SBN-CALENDAR-NAME` | | an entry with no title (drawn as `Entry n`) | |
+| `SBN-CALENDAR-OPTION` | a `today` that is not a date; a `week_start` that is not one of the seven days; a `language` that is not an interface language (the default is used; the last two are also rejected by the schema of the view) | | |
+| `SBN-CALENDAR-DUPLICATE` | | two entries with one `id` (both are drawn) | |
+| `SBN-CALENDAR-LIMIT` | more than 120 entries (the others are not drawn) | | |
+| `SBN-CALENDAR-EMPTY` | | no entry written | |
 
-**An unknown option** (any option other than `month`, `week_start`, `language` and `today`, including the options of other profiles such as `critical_path` or `scale`) is an error of the core verifier, `property.unknown` ("Unknown record property: name"), not a `DDN-CALENDAR-` code; the profile allows no other option.
+**An unknown option** (any option other than `month`, `week_start`, `language` and `today`, including the options of other profiles such as `critical_path` or `scale`) is an error of the core verifier, `property.unknown` ("Unknown record property: name"), not a `SBN-CALENDAR-` code; the profile allows no other option.
 
 There is **no diagnostic** about the kind, the status or the link of an entry, about a day that is full, about an entry in another month, or about a `today` outside the month.
 

@@ -99,4 +99,4 @@ Case `orgchange-worked` (title `Moving customer support: the worked example`): t
 **The interventions table**: title at 521, heading row at 542, rows at 568 (28), 596 (28), 624 (42: `after the launch` wraps), 666 (42: `end of March` wraps); it ends at 708.
 **The outcomes table**: title at 724, heading row at 745, 40 high (`After minus before` wraps to two lines: `12 + 28`), rows at 785 (42: the measure wraps) and 827 (28); it ends at 855; the note under it starts at `855 + 8 = 863`.
 **The counts table**: the note under the outcomes is wrapped at 760 into two lines, 28 high, so it ends at `863 + 28 = 891`; the title is at `891 + 16 = 907`, the heading row at 928 (26 high; the first heading is empty), the row at 954 (28 high, ends at 982); the fact line at `982 + 8 = 990` (one line, 15 high) and the line under it at `1005 + 4 = 1009`.
-The test `project/tests/ddn/verification/rendering-orgchange.test.mjs` recomputes these numbers from the cases and finds them in the committed scenes.
+The test `project/tests/sbn/verification/rendering-orgchange.test.mjs` recomputes these numbers from the cases and finds them in the committed scenes.

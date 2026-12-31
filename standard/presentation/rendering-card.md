@@ -2,7 +2,7 @@
 
 **Status: part 2 of the rendering specification, for the owner's review.** It says exactly how the **card** is drawn: the
 frame, icon, type label, name, body, badges and status dot that most elements share. It covers the native cards of the
-profiles `ddn@1`, `mindmap.basic@1` and `concept.map@1`. Elements drawn as shapes (actors, flowchart and state symbols,
+profiles `sbn@1`, `mindmap.basic@1` and `concept.map@1`. Elements drawn as shapes (actors, flowchart and state symbols,
 and so on) are the next part, the role-by-role table (fill and stroke per role) is generated in a later part, and the
 hand-drawn look is `rendering-handdrawn.md` (the neo look has no chapter yet). Part 1 (`rendering-foundations.md`) defines coordinates, primitives and text
 measurement; `m(text, size, font)` below is that measurement. Every length is in logical pixels.
@@ -157,7 +157,7 @@ A table role named "Orders", with no declared size, at position (0, 0) in a view
    (the test uses the view origin 0 and so sees `M5,0H243Q248,0 248,5V95…`), the icon in (34, 80, 20, 20), the text `TBL` at
    (34, 112), the text `Orders` at (66, 94.8), and the status dot in (251, 73, 7, 7).
 
-The test `project/tests/ddn/verification/rendering-card.test.mjs` projects this element with the reference code and compares.
+The test `project/tests/sbn/verification/rendering-card.test.mjs` projects this element with the reference code and compares.
 
 ## Open points for the owner
 

@@ -1,4 +1,4 @@
-// PlantUML class diagram → DDN UML class diagram (uml.structure@2), through the writer the Mermaid class converter also uses.
+// PlantUML class diagram → SBN UML class diagram (uml.structure@2), through the writer the Mermaid class converter also uses.
 // Carried: classes, abstract classes, interfaces, enums, other classifier words (as a stereotype in the name), members with
 // visibility / static / abstract, generics (as template parameters), packages (as regions), every relation arrow, multiplicities,
 // labels, notes on classes and links, association classes, extends/implements clauses and lollipop interfaces.
@@ -78,7 +78,7 @@ export function fromPlantUmlClass(lines: Line[], context: Context): ConversionRe
     };
     const addNote = (target: Klass | undefined, text: string, n: number): void => {
         if (target) { (target.notes ??= []).push(text); return; }
-        comments.push('Note: ' + text); notes.approximated(n, 'A note that is not attached to anything is kept as a comment in the DDN text');
+        comments.push('Note: ' + text); notes.approximated(n, 'A note that is not attached to anything is kept as a comment in the SBN text');
     };
     const attachToLink = (text: string, n: number): void => {
         if (!lastRelation) { notes.unsupported(n, 'A note on a link with no link before it is not carried'); return; }
@@ -219,7 +219,7 @@ export function fromPlantUmlClass(lines: Line[], context: Context): ConversionRe
                     case 'o': return 'aggregation';
                     case undefined: return undefined;
                     case 'x': notes.dropped(n, `${idA} to ${idB}: the "not navigable" cross end is not carried`); return undefined;
-                    case '#': notes.dropped(n, `${idA} to ${idB}: the square end "#" has no DDN counterpart and is not carried`); return undefined;
+                    case '#': notes.dropped(n, `${idA} to ${idB}: the square end "#" has no SBN counterpart and is not carried`); return undefined;
                     case '+': notes.approximated(n, `${idA} to ${idB}: the nested ("+") end is drawn as a plain association end`); return undefined;
                     default: notes.dropped(n, `${idA} to ${idB}: the end mark "${token}" is not carried`); return undefined;
                 }
@@ -243,8 +243,8 @@ export function fromPlantUmlClass(lines: Line[], context: Context): ConversionRe
     if (frames.length) notes.unsupported(lines.at(-1)?.n ?? 0, 'A package block is not closed with }; what was read is kept');
     if (body) notes.unsupported(body.line, `${body.id}: the { block is not closed with }; what was read is kept`);
     closeNote();
-    for (const [id, note] of noteAliases) if (!note.used) { comments.push(`Note ${id}: ${note.text}`); notes.approximated(note.line, `Note ${id} is not attached to anything; kept as a comment in the DDN text`); }
-    if (!classes.size) return { ddn: '', diagram: 'class', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The class diagram has no classes: nothing to convert' }] };
+    for (const [id, note] of noteAliases) if (!note.used) { comments.push(`Note ${id}: ${note.text}`); notes.approximated(note.line, `Note ${id} is not attached to anything; kept as a comment in the SBN text`); }
+    if (!classes.size) return { sbn: '', diagram: 'class', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The class diagram has no classes: nothing to convert' }] };
     if (context.header) notes.dropped(lines[0]?.n ?? 0, 'Header text not carried');
     if (context.footer) notes.dropped(lines[0]?.n ?? 0, 'Footer text not carried');
     const result = writeClassDiagram({ classes, relations, comments, packages, exact: true, ...(context.direction ? { direction: context.direction } : {}) }, context.title, notes);

@@ -1,8 +1,8 @@
-DDN RECIPE mon.board@1: Monitoring snapshot
+SBN RECIPE mon.board@1: Monitoring snapshot
 USE FOR: What did each system report at one moment, how does it compare with its limits, and how old was each reading?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Check as mon.board@1
     with
@@ -39,4 +39,4 @@ NOTES:
 - `mon_board` and `mon_asof` are required text. `observed`, `note`, `min` and `max` are optional.
 - Warnings: no value, an unmatched event source, a repeated title. No alerts, trends or score.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

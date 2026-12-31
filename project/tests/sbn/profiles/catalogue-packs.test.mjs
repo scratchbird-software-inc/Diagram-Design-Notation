@@ -5,15 +5,15 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,'ddn/packages/profiles/src',name+'.js')));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,'sbn/packages/profiles/src',name+'.js')));
 const native=await load('generated-native');
 const {catalogueFamilies,profileCatalogueFamily}=await load('generated-families');
 const {codex,validateSchema}=await load('schema-core');
 const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8'));
 
 test('native catalogue has four descriptors and a complete recognition/schema vocabulary',()=>{
- assert.deepEqual(Object.keys(codex.profiles).sort(),['ddn@1','mindmap.basic@1','concept.map@1','table.records@1'].sort());
+ assert.deepEqual(Object.keys(codex.profiles).sort(),['sbn@1','mindmap.basic@1','concept.map@1','table.records@1'].sort());
  assert.equal(Object.keys(codex.knownProfiles).length,249);
  assert.deepEqual(native.installedCatalogueFamilies(),['native']);
  assert.equal(profileCatalogueFamily('uml.sequence@1'),'graphs');
@@ -21,7 +21,7 @@ test('native catalogue has four descriptors and a complete recognition/schema vo
  assert.equal(profileCatalogueFamily('geo.outline@1'),'geography');
  assert.equal(profileCatalogueFamily('canvas.bmc@1'),'surfaces');
  assert.equal(profileCatalogueFamily('invented@1'),undefined);
- const source=readFileSync(resolve(output,'ddn/packages/profiles/src/generated-native.js'));
+ const source=readFileSync(resolve(output,'sbn/packages/profiles/src/generated-native.js'));
  assert.ok(gzipSync(source).length<100_000,'shared vocabulary and native descriptors remain below100KB gzip');
  assert.ok(Object.isFrozen(codex));
  assert.ok(Object.isFrozen(codex.profiles));
@@ -81,7 +81,7 @@ test('deferred native schema keeps a stable frozen facade and rejects incompatib
 
 test('compact native wire preserves every decoded schema index, value and property order',async()=>{
  const {execFileSync}=await import('node:child_process');
- const script=`import runpy,sys,json,contextlib,io\nsys.argv=['generate.py','--check']\nwith contextlib.redirect_stdout(io.StringIO()): g=runpy.run_path('project/ddn/packages/profiles/tools/generate.py')\nprint(json.dumps(g['wire'](g['native_data']),ensure_ascii=False,separators=(',',':')))\n`;
+ const script=`import runpy,sys,json,contextlib,io\nsys.argv=['generate.py','--check']\nwith contextlib.redirect_stdout(io.StringIO()): g=runpy.run_path('project/sbn/packages/profiles/tools/generate.py')\nprint(json.dumps(g['wire'](g['native_data']),ensure_ascii=False,separators=(',',':')))\n`;
  const legacyWire=JSON.parse(execFileSync('python3',['-c',script],{encoding:'utf8',maxBuffer:4*1024*1024,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}}));
  const {decodeCatalogue}=await load('generated-codec'),{nativeCatalogue}=await load('generated-native-data');
  const legacy=decodeCatalogue(legacyWire);
@@ -91,7 +91,7 @@ test('compact native wire preserves every decoded schema index, value and proper
 test('compact wire retains literal negative numbers, empty containers and shared object references',async()=>{
  const {execFileSync}=await import('node:child_process');
  const wire=[{a:{$:0},b:{$:0},values:[-1,-3.5,0,true,false,null,'repeated','repeated'],empty:[[],{}]},[{same:'repeated',items:[1,2]}]];
- const script=`import runpy,sys,json,contextlib,io\nvalue=json.load(sys.stdin)\nsys.argv=['generate.py','--check']\nwith contextlib.redirect_stdout(io.StringIO()): g=runpy.run_path('project/ddn/packages/profiles/tools/generate.py')\nprint(json.dumps(g['compact_wire'](value),ensure_ascii=False,separators=(',',':')))\n`;
+ const script=`import runpy,sys,json,contextlib,io\nvalue=json.load(sys.stdin)\nsys.argv=['generate.py','--check']\nwith contextlib.redirect_stdout(io.StringIO()): g=runpy.run_path('project/sbn/packages/profiles/tools/generate.py')\nprint(json.dumps(g['compact_wire'](value),ensure_ascii=False,separators=(',',':')))\n`;
  const packed=JSON.parse(execFileSync('python3',['-c',script],{input:JSON.stringify(wire),encoding:'utf8',maxBuffer:4*1024*1024,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}}));
  const {decodeWire}=await load('generated-codec'),actual=decodeWire(packed),expected=decodeWire(wire);
  assert.deepEqual(actual,expected);assert.strictEqual(actual.a,actual.b);assert.equal(JSON.stringify(actual),JSON.stringify(expected));

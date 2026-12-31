@@ -1,8 +1,8 @@
-DDN RECIPE chart.basic@1: Bar, line and pie chart
+SBN RECIPE chart.basic@1: Bar, line and pie chart
 USE FOR: Compare numbers across groups or over time.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 data Sales
     with
@@ -38,4 +38,4 @@ NOTES:
 - One series: x is the category column, y the value column. Do not add a second view line for the same data.
 - Leave out colours, sizes and style; the defaults draw well.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

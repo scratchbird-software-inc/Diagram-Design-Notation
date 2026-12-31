@@ -1,7 +1,7 @@
 // The named shapes of `symbol.shape`: exact geometry for a box of any size, and the rectangle inside each shape where a label goes.
 // Every number here is part of the published specification (standard/codex/SYMBOL-PRESENTATION.md): a viewer that follows the
 // formulas draws the same outline as this one. A shape is drawn inside its bounds {x, y, width w, height h}; cx = x + w/2, cy = y + h/2.
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { line, oval, path, polygon, rounded } from './graph-glyphs.js';
 
 export const SHAPES = ['rectangle', 'rounded', 'ellipse', 'circle', 'diamond', 'hexagon', 'parallelogram', 'trapezoid', 'cylinder', 'document', 'triangle', 'cloud', 'actor'] as const;

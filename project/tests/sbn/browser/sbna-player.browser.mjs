@@ -1,4 +1,4 @@
-// Item 1.18 step 3: the DDNA player in the viewer, exports of the current step, and connector motion.
+// Item 1.18 step 3: the SBNA player in the viewer, exports of the current step, and connector motion.
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -26,13 +26,13 @@ async function open(page, ...names) {
     await page.locator('.app-toasts').getByText(/^Opened /).waitFor();
 }
 const group = page => page.getByRole('group', {name: 'Animation', exact: true});
-const status = page => page.locator('.ddn-play-status');
-const shown = (page, name) => page.locator(`.ddn-viewer-stage [data-ref][aria-label="${name}"]`);
+const status = page => page.locator('.sbn-play-status');
+const shown = (page, name) => page.locator(`.sbn-viewer-stage [data-ref][aria-label="${name}"]`);
 
-test('the player steps through a DDNA animation; step 0 is the drawing unchanged', async () => {
+test('the player steps through a SBNA animation; step 0 is the drawing unchanged', async () => {
     const s = await session(); const {page} = s;
     try {
-        await open(page, '128-ddna-animation.ddna', '128-ddna-animation.ddn');
+        await open(page, '128-sbna-animation.sbna', '128-sbna-animation.sbnd');
         await group(page).waitFor();
         assert.equal(await page.getByRole('combobox', {name: 'Animation'}).inputValue(), 'Place an order');
         assert.equal(await status(page).textContent(), 'Start (0 of 4)');
@@ -41,16 +41,16 @@ test('the player steps through a DDNA animation; step 0 is the drawing unchanged
         await step();
         assert.equal(await status(page).textContent(), 'Step 1 of 4: The customer browses');
         await shown(page, 'Orders').waitFor({state: 'detached'});
-        assert.equal(await page.locator('[data-occurrence^="ddna-highlight:"]').count(), 1);
+        assert.equal(await page.locator('[data-occurrence^="sbna-highlight:"]').count(), 1);
         await step();
-        assert.equal(await page.locator('[data-ddn-motion-marker]').count(), 3, 'flow sends three markers along "Add to cart"');
+        assert.equal(await page.locator('[data-sbn-motion-marker]').count(), 3, 'flow sends three markers along "Add to cart"');
         await step(); await step();
         assert.equal(await status(page).textContent(), 'Step 4 of 4: The order is recorded');
         await shown(page, 'Orders').waitFor();
         await step();
         assert.equal(await status(page).textContent(), 'Start (0 of 4)', 'Step after the last step starts again');
         await group(page).getByRole('button', {name: 'Play', exact: true}).click();
-        await page.waitForFunction(() => document.querySelector('.ddn-play-status')?.textContent === 'Step 4 of 4: The order is recorded', null, {timeout: 9000});
+        await page.waitForFunction(() => document.querySelector('.sbn-play-status')?.textContent === 'Step 4 of 4: The order is recorded', null, {timeout: 9000});
         assert.equal(await group(page).getByRole('button', {name: 'Play', exact: true}).getAttribute('aria-pressed'), 'false', 'play stops at the last step');
         await group(page).getByRole('button', {name: 'Restart', exact: true}).click();
         assert.equal(await status(page).textContent(), 'Start (0 of 4)');
@@ -60,7 +60,7 @@ test('the player steps through a DDNA animation; step 0 is the drawing unchanged
 test('an SVG export shows the step on screen', async () => {
     const s = await session('design'); const {page} = s;
     try {
-        await open(page, '128-ddna-animation.ddna', '128-ddna-animation.ddn');
+        await open(page, '128-sbna-animation.sbna', '128-sbna-animation.sbnd');
         await group(page).getByRole('button', {name: 'Step', exact: true}).click();
         const download = page.waitForEvent('download');
         await page.getByRole('menubar').getByRole('menuitem', {name: 'File', exact: true}).click();
@@ -76,11 +76,11 @@ test('connector motion animates, and stops at its first frame for reduced motion
     for (const reducedMotion of ['no-preference', 'reduce']) {
         const s = await session('view', {reducedMotion}); const {page} = s;
         try {
-            await open(page, '70-motion-relations.ddn');
-            await page.locator('[data-ddn-motion-marker]').first().waitFor({state: 'attached'});
+            await open(page, '70-motion-relations.sbnd');
+            await page.locator('[data-sbn-motion-marker]').first().waitFor({state: 'attached'});
             assert.ok(await page.locator('animate, animateMotion').count() > 0);
             await page.waitForTimeout(300);
-            const paused = await page.evaluate(() => document.querySelector('.ddn-viewer-stage>svg').animationsPaused());
+            const paused = await page.evaluate(() => document.querySelector('.sbn-viewer-stage>svg').animationsPaused());
             assert.equal(paused, reducedMotion === 'reduce');
         } finally {await s.close();}
     }

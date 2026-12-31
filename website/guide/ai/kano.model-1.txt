@@ -1,8 +1,8 @@
-DDN RECIPE kano.model@1: Kano model
+SBN RECIPE kano.model@1: Kano model
 USE FOR: Which features do people expect, want more of, or not care about, counted from their paired answers?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Survey as kano.model@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - Each feature shows a bar of the six counts and the most common category, named only when exactly one category is highest.
 - Errors: a word that is not one of the fixed words, a pair missing from your table, a response outside a feature. Left out: survey design, sample size, coefficients, recommendations.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

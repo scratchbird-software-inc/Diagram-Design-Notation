@@ -1,8 +1,8 @@
 {
-  "description": "Conformance fixtures for modelling levels and the native refines / traces / deployed_on relationships (ddn-next-1). Each case gives the expected verification outcome and diagnostic codes at review level, workarea scope, and the expected effective model.level of named items.",
+  "description": "Conformance fixtures for modelling levels and the native refines / traces / deployed_on relationships (sbnd_v1.00). Each case gives the expected verification outcome and diagnostic codes at review level, workarea scope, and the expected effective model.level of named items.",
   "cases": [
     {
-      "entry": "language-reference-example.ddn",
+      "entry": "language-reference-example.sbnd",
       "outcome": "valid",
       "codes": [],
       "levels": {
@@ -14,7 +14,7 @@
       }
     },
     {
-      "entry": "view-default-and-refines.ddn",
+      "entry": "view-default-and-refines.sbnd",
       "outcome": "valid",
       "codes": [],
       "levels": {
@@ -25,14 +25,14 @@
       }
     },
     {
-      "entry": "refines-wrong-direction.ddn",
+      "entry": "refines-wrong-direction.sbnd",
       "outcome": "valid",
       "codes": [
-        "DDN-LEVEL-DIRECTION"
+        "SBN-LEVEL-DIRECTION"
       ]
     },
     {
-      "entry": "workarea-default.ddn",
+      "entry": "workarea-default.sbnd",
       "outcome": "valid",
       "codes": [],
       "levels": {
@@ -41,19 +41,19 @@
       }
     },
     {
-      "entry": "deployed-on.ddn",
+      "entry": "deployed-on.sbnd",
       "outcome": "valid",
       "codes": []
     },
     {
-      "entry": "deployed-on-bad-target.ddn",
+      "entry": "deployed-on-bad-target.sbnd",
       "outcome": "invalid",
       "codes": [
-        "DDN-RELATION-ENDPOINT"
+        "SBN-RELATION-ENDPOINT"
       ]
     },
     {
-      "entry": "traces.ddn",
+      "entry": "traces.sbnd",
       "outcome": "valid",
       "codes": []
     }

@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = file => import(pathToFileURL(resolve(output, 'ddn/packages', file)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = file => import(pathToFileURL(resolve(output, 'sbn/packages', file)));
 const {projectSnapshot, relationPresentation} = await load('presentation/src/index.js');
 const {resolveProperties, validateProperty} = await load('defaults/src/index.js');
 const {validateSchema} = await load('profiles/src/schema-core.js');
-const ref = id => ({file: 'main.ddn', id});
-function fixture(profile = 'ddn@1', viewSettings = {}) {
+const ref = id => ({file: 'main.sbnd', id});
+function fixture(profile = 'sbn@1', viewSettings = {}) {
  const document = {
   definitions: ['a', 'b', 'c'].map((id, index) => ({id, name: ['Alpha', 'Beta', 'Gamma'][index], role: 'object'})),
   views: [{id: 'v', name: 'Map', profile, ...viewSettings}],
@@ -16,7 +16,7 @@ function fixture(profile = 'ddn@1', viewSettings = {}) {
  };
  document.definitions.push(...['r1', 'r2'].map((id, i) => ({id, name: id, title: i ? 'Second link' : 'First link', category: 'relation', role: 'assoc', endpoints: [{definition: ref('a')}, {definition: ref(i ? 'c' : 'b')}]})));
  document.appearances = document.definitions.map(d => ({id: 'show-' + d.id, target: ref(d.id), parent: ref('v')}));
- const snapshot = {contract:'ddn-next-1',rootFile:'main.ddn',revision:{model:'1',sources:{'main.ddn':'1'},data:{}},versions:{api:'1.0',language:'ddn-next-1',defaults:'ddn-next-1',packs:{}},semanticFingerprint:'test',coverage:{scope:{kind:'workarea'},complete:true,checked:[],unavailable:[]},normalized:{version:'ddn-next-1',entry:'main.ddn',files:[{location:'main.ddn',document}]}};
+ const snapshot = {contract:'sbnd_v1.00',rootFile:'main.sbnd',revision:{model:'1',sources:{'main.sbnd':'1'},data:{}},versions:{api:'1.0',language:'sbnd_v1.00',defaults:'sbnd_v1.00',packs:{}},semanticFingerprint:'test',coverage:{scope:{kind:'workarea'},complete:true,checked:[],unavailable:[]},normalized:{version:'sbnd_v1.00',entry:'main.sbnd',files:[{location:'main.sbnd',document}]}};
  return {document, snapshot, appearance: id => document.appearances.find(a => a.target.id === id), definition: id => document.definitions.find(d => d.id === id)};
 }
 const render = (f, styles) => projectSnapshot(f.snapshot, {resolve: (target, context) => resolveProperties(f.snapshot, target, {...context, ...(styles ? {styles} : {})})});
@@ -40,7 +40,7 @@ test('relation settings are optional, typed appearance properties with CSS/file 
 });
 
 test('electrical default captions stay suppressed but explicit visibility and membership work', () => {
- const f=fixture('ddn@1',{legend:{mode:'numbers'}});
+ const f=fixture('sbn@1',{legend:{mode:'numbers'}});
  f.document.assets=[{id:'image',name:'image',media_type:'image/svg+xml',path:'resistor.svg'}];
  for (const id of ['a','b','c']) {f.definition(id).metadata={x_icon:{library:'electrical-common@1',icon:'resistor'}};f.appearance(id).symbol={image:ref('image')};}
  for (const id of ['r1','r2']) f.definition(id).title='associated with';
@@ -62,7 +62,7 @@ test('visibility, numbers and legend membership are independent and do not renum
 });
 
 test('explicit text overrides numbered view and endpoint labels remain untouched', () => {
- const f=fixture('ddn@1',{legend:{mode:'numbers'}});
+ const f=fixture('sbn@1',{legend:{mode:'numbers'}});
  f.definition('r1').metadata={x_endlabels:{source:{role:'owner',multiplicity:'1'},target:{role:'items',multiplicity:'*'}}};
  f.appearance('r1').label={mode:'text'};
  let scene=render(f);assert.match(caption(scene,'r1').join(' '),/First link/);assert.ok(caption(scene,'r1').includes('owner 1'));assert.ok(caption(scene,'r1').includes('items *'));
@@ -72,26 +72,26 @@ test('explicit text overrides numbered view and endpoint labels remain untouched
 
 test('global hidden legend leaves explicit inline number and membership unchanged', () => {
  for (const settings of [{legend:{placement:'none'}},{chrome:{legend:'off'}}]) {
-  const f=fixture('ddn@1',settings);f.appearance('r1').label={mode:'numbers'};f.appearance('r1').legend={include:true};
+  const f=fixture('sbn@1',settings);f.appearance('r1').label={mode:'numbers'};f.appearance('r1').legend={include:true};
   const scene=render(f);assert.deepEqual(caption(scene,'r1'),['1']);assert.doesNotMatch(key(scene),/RELATIONSHIP KEY/);assert.equal(relationPresentation(entry(scene,'r1')).inLegend,true);
  }
 });
 
 test('per-occurrence settings do not alter another view or shared relation', () => {
- const f=fixture();f.appearance('r1').label={visible:false};f.document.views.push({id:'v2',name:'Other',profile:'ddn@1'});
+ const f=fixture();f.appearance('r1').label={visible:false};f.document.views.push({id:'v2',name:'Other',profile:'sbn@1'});
  f.document.appearances.push(...['a','b','r1'].map(id=>({id:'other-'+id,parent:ref('v2'),target:ref(id)})));
  const scene=render(f), copies=scene.entries.filter(e=>e.definition.ref.id==='r1');
  assert.deepEqual(text(copies.find(e=>e.view.ref.id==='v').item),[]);assert.equal(text(copies.find(e=>e.view.ref.id==='v2').item).join(' '),'First link');assert.equal(f.definition('r1').label,undefined);
 });
 
 test('file-qualified identities and repeated appearances retain stable distinct numbers', () => {
- const f=fixture('ddn@1',{legend:{mode:'numbers',keys:{r1:'ambiguous','other.ddn::r1':'Z'}}});
+ const f=fixture('sbn@1',{legend:{mode:'numbers',keys:{r1:'ambiguous','other.sbnd::r1':'Z'}}});
  const external={id:'r1',title:'External identity',name:'External',category:'relation',role:'assoc',endpoints:[{definition:ref('b')},{definition:ref('c')}]};
- f.snapshot.normalized.files.push({location:'other.ddn',document:{definitions:[external]}});
- f.document.appearances.push({id:'external',parent:ref('v'),target:{file:'other.ddn',id:'r1'}},{id:'duplicate',parent:ref('v'),target:ref('r2'),label:{visible:false}});
+ f.snapshot.normalized.files.push({location:'other.sbnd',document:{definitions:[external]}});
+ f.document.appearances.push({id:'external',parent:ref('v'),target:{file:'other.sbnd',id:'r1'}},{id:'duplicate',parent:ref('v'),target:ref('r2'),label:{visible:false}});
  const scene=render(f), relations=scene.entries.filter(e=>e.definition.record.category==='relation');
- assert.equal(relations.find(e=>e.definition.file==='main.ddn'&&e.definition.ref.id==='r1').relationNumber,'1');
- assert.equal(relations.find(e=>e.definition.file==='other.ddn').relationNumber,'Z');
+ assert.equal(relations.find(e=>e.definition.file==='main.sbnd'&&e.definition.ref.id==='r1').relationNumber,'1');
+ assert.equal(relations.find(e=>e.definition.file==='other.sbnd').relationNumber,'Z');
  assert.deepEqual(relations.filter(e=>e.definition.ref.id==='r2').map(e=>e.relationNumber),['2','2']);
  assert.equal(key(scene).match(/Second link/g).length,1);assert.match(key(scene),/External identity/);
 });

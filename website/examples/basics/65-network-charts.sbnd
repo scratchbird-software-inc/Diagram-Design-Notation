@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:arc"
     with
@@ -48,9 +48,9 @@ publication "publication:edgebundle"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.network-charts::calls.e1" as "record"
+element "sbn.examples.network-charts::calls.e1" as "record"
     with
-        id "ddn.examples.network-charts::calls.e1"
+        id "sbn.examples.network-charts::calls.e1"
         title "web → api"
         metadata
             x_record
@@ -60,9 +60,9 @@ element "ddn.examples.network-charts::calls.e1" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::calls.e2" as "record"
+element "sbn.examples.network-charts::calls.e2" as "record"
     with
-        id "ddn.examples.network-charts::calls.e2"
+        id "sbn.examples.network-charts::calls.e2"
         title "api → auth"
         metadata
             x_record
@@ -72,9 +72,9 @@ element "ddn.examples.network-charts::calls.e2" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::calls.e3" as "record"
+element "sbn.examples.network-charts::calls.e3" as "record"
     with
-        id "ddn.examples.network-charts::calls.e3"
+        id "sbn.examples.network-charts::calls.e3"
         title "api → store"
         metadata
             x_record
@@ -84,9 +84,9 @@ element "ddn.examples.network-charts::calls.e3" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::calls.e4" as "record"
+element "sbn.examples.network-charts::calls.e4" as "record"
     with
-        id "ddn.examples.network-charts::calls.e4"
+        id "sbn.examples.network-charts::calls.e4"
         title "web → cdn"
         metadata
             x_record
@@ -96,9 +96,9 @@ element "ddn.examples.network-charts::calls.e4" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::calls.e5" as "record"
+element "sbn.examples.network-charts::calls.e5" as "record"
     with
-        id "ddn.examples.network-charts::calls.e5"
+        id "sbn.examples.network-charts::calls.e5"
         title "worker → store"
         metadata
             x_record
@@ -108,9 +108,9 @@ element "ddn.examples.network-charts::calls.e5" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::calls.e6" as "record"
+element "sbn.examples.network-charts::calls.e6" as "record"
     with
-        id "ddn.examples.network-charts::calls.e6"
+        id "sbn.examples.network-charts::calls.e6"
         title "api → queue"
         metadata
             x_record
@@ -120,9 +120,9 @@ element "ddn.examples.network-charts::calls.e6" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::calls.e7" as "record"
+element "sbn.examples.network-charts::calls.e7" as "record"
     with
-        id "ddn.examples.network-charts::calls.e7"
+        id "sbn.examples.network-charts::calls.e7"
         title "queue → worker"
         metadata
             x_record
@@ -132,9 +132,9 @@ element "ddn.examples.network-charts::calls.e7" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::calls.e8" as "record"
+element "sbn.examples.network-charts::calls.e8" as "record"
     with
-        id "ddn.examples.network-charts::calls.e8"
+        id "sbn.examples.network-charts::calls.e8"
         title "cdn → store"
         metadata
             x_record
@@ -144,9 +144,9 @@ element "ddn.examples.network-charts::calls.e8" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r1" as "record"
+element "sbn.examples.network-charts::routes.r1" as "record"
     with
-        id "ddn.examples.network-charts::routes.r1"
+        id "sbn.examples.network-charts::routes.r1"
         title "eu.web → eu.api"
         metadata
             x_record
@@ -156,9 +156,9 @@ element "ddn.examples.network-charts::routes.r1" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r2" as "record"
+element "sbn.examples.network-charts::routes.r2" as "record"
     with
-        id "ddn.examples.network-charts::routes.r2"
+        id "sbn.examples.network-charts::routes.r2"
         title "eu.api → eu.auth"
         metadata
             x_record
@@ -168,9 +168,9 @@ element "ddn.examples.network-charts::routes.r2" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r3" as "record"
+element "sbn.examples.network-charts::routes.r3" as "record"
     with
-        id "ddn.examples.network-charts::routes.r3"
+        id "sbn.examples.network-charts::routes.r3"
         title "eu.api → us.store"
         metadata
             x_record
@@ -180,9 +180,9 @@ element "ddn.examples.network-charts::routes.r3" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r4" as "record"
+element "sbn.examples.network-charts::routes.r4" as "record"
     with
-        id "ddn.examples.network-charts::routes.r4"
+        id "sbn.examples.network-charts::routes.r4"
         title "us.web → us.api"
         metadata
             x_record
@@ -192,9 +192,9 @@ element "ddn.examples.network-charts::routes.r4" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r5" as "record"
+element "sbn.examples.network-charts::routes.r5" as "record"
     with
-        id "ddn.examples.network-charts::routes.r5"
+        id "sbn.examples.network-charts::routes.r5"
         title "us.api → us.store"
         metadata
             x_record
@@ -204,9 +204,9 @@ element "ddn.examples.network-charts::routes.r5" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r6" as "record"
+element "sbn.examples.network-charts::routes.r6" as "record"
     with
-        id "ddn.examples.network-charts::routes.r6"
+        id "sbn.examples.network-charts::routes.r6"
         title "us.worker → us.store"
         metadata
             x_record
@@ -216,9 +216,9 @@ element "ddn.examples.network-charts::routes.r6" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r7" as "record"
+element "sbn.examples.network-charts::routes.r7" as "record"
     with
-        id "ddn.examples.network-charts::routes.r7"
+        id "sbn.examples.network-charts::routes.r7"
         title "eu.api → eu.queue"
         metadata
             x_record
@@ -228,9 +228,9 @@ element "ddn.examples.network-charts::routes.r7" as "record"
                 unit "req/min"
 
 
-element "ddn.examples.network-charts::routes.r8" as "record"
+element "sbn.examples.network-charts::routes.r8" as "record"
     with
-        id "ddn.examples.network-charts::routes.r8"
+        id "sbn.examples.network-charts::routes.r8"
         title "eu.queue → us.worker"
         metadata
             x_record
@@ -255,21 +255,21 @@ view "arc" as "chart.arc@1"
             options
                 records
                     item
-                        id "ddn.examples.network-charts::calls.e1"
+                        id "sbn.examples.network-charts::calls.e1"
                     item
-                        id "ddn.examples.network-charts::calls.e2"
+                        id "sbn.examples.network-charts::calls.e2"
                     item
-                        id "ddn.examples.network-charts::calls.e3"
+                        id "sbn.examples.network-charts::calls.e3"
                     item
-                        id "ddn.examples.network-charts::calls.e4"
+                        id "sbn.examples.network-charts::calls.e4"
                     item
-                        id "ddn.examples.network-charts::calls.e5"
+                        id "sbn.examples.network-charts::calls.e5"
                     item
-                        id "ddn.examples.network-charts::calls.e6"
+                        id "sbn.examples.network-charts::calls.e6"
                     item
-                        id "ddn.examples.network-charts::calls.e7"
+                        id "sbn.examples.network-charts::calls.e7"
                     item
-                        id "ddn.examples.network-charts::calls.e8"
+                        id "sbn.examples.network-charts::calls.e8"
                 mark "arc"
                 x "metadata.x_record.from"
                 target "metadata.x_record.to"
@@ -294,21 +294,21 @@ view "force" as "chart.force@1"
             options
                 records
                     item
-                        id "ddn.examples.network-charts::calls.e1"
+                        id "sbn.examples.network-charts::calls.e1"
                     item
-                        id "ddn.examples.network-charts::calls.e2"
+                        id "sbn.examples.network-charts::calls.e2"
                     item
-                        id "ddn.examples.network-charts::calls.e3"
+                        id "sbn.examples.network-charts::calls.e3"
                     item
-                        id "ddn.examples.network-charts::calls.e4"
+                        id "sbn.examples.network-charts::calls.e4"
                     item
-                        id "ddn.examples.network-charts::calls.e5"
+                        id "sbn.examples.network-charts::calls.e5"
                     item
-                        id "ddn.examples.network-charts::calls.e6"
+                        id "sbn.examples.network-charts::calls.e6"
                     item
-                        id "ddn.examples.network-charts::calls.e7"
+                        id "sbn.examples.network-charts::calls.e7"
                     item
-                        id "ddn.examples.network-charts::calls.e8"
+                        id "sbn.examples.network-charts::calls.e8"
                 mark "force"
                 x "metadata.x_record.from"
                 target "metadata.x_record.to"
@@ -333,21 +333,21 @@ view "edgebundle" as "chart.edgebundle@1"
             options
                 records
                     item
-                        id "ddn.examples.network-charts::routes.r1"
+                        id "sbn.examples.network-charts::routes.r1"
                     item
-                        id "ddn.examples.network-charts::routes.r2"
+                        id "sbn.examples.network-charts::routes.r2"
                     item
-                        id "ddn.examples.network-charts::routes.r3"
+                        id "sbn.examples.network-charts::routes.r3"
                     item
-                        id "ddn.examples.network-charts::routes.r4"
+                        id "sbn.examples.network-charts::routes.r4"
                     item
-                        id "ddn.examples.network-charts::routes.r5"
+                        id "sbn.examples.network-charts::routes.r5"
                     item
-                        id "ddn.examples.network-charts::routes.r6"
+                        id "sbn.examples.network-charts::routes.r6"
                     item
-                        id "ddn.examples.network-charts::routes.r7"
+                        id "sbn.examples.network-charts::routes.r7"
                     item
-                        id "ddn.examples.network-charts::routes.r8"
+                        id "sbn.examples.network-charts::routes.r8"
                 mark "edgebundle"
                 x "metadata.x_record.from"
                 target "metadata.x_record.to"

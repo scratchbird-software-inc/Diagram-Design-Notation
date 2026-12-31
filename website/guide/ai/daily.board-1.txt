@@ -1,8 +1,8 @@
-DDN RECIPE daily.board@1: Daily progress board
+SBN RECIPE daily.board@1: Daily progress board
 USE FOR: One day's look at how the sprint is going: the sprint goal, the work in progress, what is in the way and the updates the team chose to record.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Daily as daily.board@1
     with
@@ -33,4 +33,4 @@ NOTES:
 - Errors: a kind that is not one of the three, a link not from an impediment to a work item. Warnings: a status that is not open or resolved, an open impediment with no raised text.
 - Left out: a yesterday, today and blockers form, attendance, velocity, burndown, assigning work.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

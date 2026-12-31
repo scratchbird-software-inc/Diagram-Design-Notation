@@ -1,5 +1,5 @@
-(* DDN notation draft ddn-next-1. Specification, not a product parser.
-   EBNF punctuation belongs to this grammar document, not to DDN source.
+(* SBN notation draft sbnd_v1.00. Specification, not a product parser.
+   EBNF punctuation belongs to this grammar document, not to SBN source.
    Lexer modes and registered-type constraints are normative in chapter 09.
    NL terminates a physical line. INDENT/DEDENT represent structural spaces.
    RAW_TEXT/ROWS/FIELDS are mode-specific blocks, not structural statements.
@@ -13,26 +13,26 @@ root_statement = version | include | stylesheet | workarea | defaults
                | binding ;
 
 version = "version" , CONTRACT , NL ;
-(* CONTRACT names the family member: ddn-next-1, ddna-next-1 or ddnn-next-1.
-   A DDNA or DDNN companion admits only version and its own root statements;
-   it is reached through a DDN file's include and cannot include files. *)
+(* CONTRACT names the family member: sbnd_v1.00, sbna_v1.00 or sbnn_v1.00.
+   A SBNA or SBNN companion admits only version and its own root statements;
+   it is reached through a SBN file's include and cannot include files. *)
 
-(* DDNN (chapter 13). A DDNN file is version followed by text entries. *)
-ddnn_file = version , { ddnn_entry } , EOF ;
-ddnn_entry = "text" , DDNN_KEY , ( ":" , TEXT , NL | NL , [ RAW_TEXT ] ) ;
-DDNN_KEY = ( letter | digit | "_" ) , { letter | digit | "_" | "-" | "/" } ;
-(* DDNA (chapter 14). A DDNA file is version followed by animations. *)
-ddna_file = version , { ddna_animation } , EOF ;
-ddna_animation = "animation" , NAME , NL , INDENT ,
-                 { "view" , REFERENCE , NL | "duration" , DURATION , NL | ddna_step } , DEDENT ;
-ddna_step = "step" , [ ":" , TEXT ] , NL ,
+(* SBNN (chapter 13). A SBNN file is version followed by text entries. *)
+sbnn_file = version , { sbnn_entry } , EOF ;
+sbnn_entry = "text" , SBNN_KEY , ( ":" , TEXT , NL | NL , [ RAW_TEXT ] ) ;
+SBNN_KEY = ( letter | digit | "_" ) , { letter | digit | "_" | "-" | "/" } ;
+(* SBNA (chapter 14). A SBNA file is version followed by animations. *)
+sbna_file = version , { sbna_animation } , EOF ;
+sbna_animation = "animation" , NAME , NL , INDENT ,
+                 { "view" , REFERENCE , NL | "duration" , DURATION , NL | sbna_step } , DEDENT ;
+sbna_step = "step" , [ ":" , TEXT ] , NL ,
             [ INDENT , { ( "show" | "hide" | "highlight" | "dim" | "flow" ) , REFERENCE , NL
                        | "duration" , DURATION , NL } , DEDENT ] ;
 DURATION = number , [ "ms" | "s" ] ;
 
-(* In DDN, "text @" DDNN_KEY replaces a whole text value: a declaration title,
+(* In SBN, "text @" SBNN_KEY replaces a whole text value: a declaration title,
    a text property, a text table cell, or a notes body
-   (notes [ NAME ] "text" "@" DDNN_KEY [ ":" TEXT ]). In DDNN text, \n is a
+   (notes [ NAME ] "text" "@" SBNN_KEY [ ":" TEXT ]). In SBNN text, \n is a
    line break and \\ a backslash. *)
 include = "include" , LOCATION , NL ;
 stylesheet = "style" , LOCATION , NL ;
@@ -88,7 +88,7 @@ data = "data" , [ NAME ] , NL , ROWS
 fields = "fields" , NL , FIELDS ;
 draft = "draft" , [ "fields" | "table" ] , NL , [ RAW_TEXT ] ;
 notes = "notes" , [ NAME ] , ( ":" , TEXT , NL , [ RAW_TEXT ]
-                           | "text" , "@" , DDNN_KEY , [ ":" , TEXT ] , NL ) ;
+                           | "text" , "@" , SBNN_KEY , [ ":" , TEXT ] , NL ) ;
 (* At file level data requires NAME. At an element, unnamed data is a body.
    ROWS begins with HEADER and has zero or more physical data rows.
    FIELDS contains one whole field-name value per nonblank physical line.

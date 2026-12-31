@@ -1,8 +1,8 @@
-DDN RECIPE cohort.retention@1: Cohort retention matrix
+SBN RECIPE cohort.retention@1: Cohort retention matrix
 USE FOR: How many people from each starting group were still around in each later period?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Signups as cohort.retention@1
     with
@@ -41,4 +41,4 @@ NOTES:
 - Options: `period_label` (default Period) and `period_unit` (for example month). Optional `note` on cohorts and periods is listed under the matrix.
 - Errors (a missing size or period number or count is only a warning while drafting): no size, a negative or fractional number, the same period twice in a cohort, a period outside a cohort. Left out: forecasts, curves, good or bad labels.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

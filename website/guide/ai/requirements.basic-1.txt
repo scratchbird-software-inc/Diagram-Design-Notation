@@ -1,8 +1,8 @@
-DDN RECIPE requirements.basic@1: Requirements trace
+SBN RECIPE requirements.basic@1: Requirements trace
 USE FOR: Shows which requirements are met by what, and which tests check them.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view trace as requirements.basic@1
     element R1 as req.requirement : Login
@@ -31,4 +31,4 @@ NOTES:
 - Each requirement needs a code and text in metadata x_diagram, and a content.statement.
 - Implementations and tests need only a title.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

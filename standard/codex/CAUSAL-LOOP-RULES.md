@@ -33,7 +33,7 @@ On a variable: `kind` (`variable`, optional) and `note`.
 - A loop is written **starting at its variable written first**. It is **reinforcing** when its number of negative links is **even** (zero included) and **balancing** when it is **odd**.
 - **The order of the loops** is fixed: by the written position of the first variable of the loop, then by the written positions of the variables that follow, compared one by one. A loop that is the beginning of a longer one (the same positions, then the end) comes first: this is why a link from a variable to itself comes before the longer loops that start at that variable.
 - The reinforcing loops are named **R1, R2...** and the balancing loops **B1, B2...**, each counted in that order.
-- **At most 64 loops are listed** (the *limit of loops*). When more exist, the list stops after the 64th, a line reads `more loops exist than are listed (limit 64)`, the warning `DDN-CAUSAL-LIMIT` is given and the caption says `loops listed`.
+- **At most 64 loops are listed** (the *limit of loops*). When more exist, the list stops after the 64th, a line reads `more loops exist than are listed (limit 64)`, the warning `SBN-CAUSAL-LIMIT` is given and the caption says `loops listed`.
 - The search is bounded: it looks one step ahead (a step is taken only to a variable from which the first variable can still be reached), uses no recursion and stops as soon as the 65th loop is found, so it ends on any input.
 
 **The caption** reads `v variables, l links, n loops (r reinforcing, b balancing)` (`1 variable`, `1 link`, `1 loop`). v counts the variables, l the links that are drawn (both ends are variables; a repeated link is not counted again), n the loops listed.
@@ -44,13 +44,13 @@ A link with **no polarity or a wrong polarity** is drawn with a `?` instead of a
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-CAUSAL-POLARITY` | warning while drafting, error in a review (missing); error (wrong) | A link has no `polarity`; the polarity is not positive, negative, `+` or `-` |
-| `DDN-CAUSAL-VARIABLE` | warning (repeated, alone); warning while drafting, error in a review (no title) | Two variables with the same title ignoring capital letters; a variable with no link; a variable with no title |
-| `DDN-CAUSAL-LINK` | error (end); warning (repeat) | A link whose end is not a variable (it is not drawn); the same link written twice in one direction (the repeat is not drawn and is written under the picture) |
-| `DDN-CAUSAL-LIMIT` | warning | More than 64 loops exist; more than 40 variables are written (the others are drawn and are in no loop) |
-| `DDN-CAUSAL-KIND` | error | A variable `kind` other than `variable`, a link `kind` other than `link` |
-| `DDN-CAUSAL-OUTSIDE` | error | A variable with the kind `link`, a link with the kind `variable`, a variable written inside a variable |
-| `DDN-CAUSAL-EMPTY` | warning | No variable |
+| `SBN-CAUSAL-POLARITY` | warning while drafting, error in a review (missing); error (wrong) | A link has no `polarity`; the polarity is not positive, negative, `+` or `-` |
+| `SBN-CAUSAL-VARIABLE` | warning (repeated, alone); warning while drafting, error in a review (no title) | Two variables with the same title ignoring capital letters; a variable with no link; a variable with no title |
+| `SBN-CAUSAL-LINK` | error (end); warning (repeat) | A link whose end is not a variable (it is not drawn); the same link written twice in one direction (the repeat is not drawn and is written under the picture) |
+| `SBN-CAUSAL-LIMIT` | warning | More than 64 loops exist; more than 40 variables are written (the others are drawn and are in no loop) |
+| `SBN-CAUSAL-KIND` | error | A variable `kind` other than `variable`, a link `kind` other than `link` |
+| `SBN-CAUSAL-OUTSIDE` | error | A variable with the kind `link`, a link with the kind `variable`, a variable written inside a variable |
+| `SBN-CAUSAL-EMPTY` | warning | No variable |
 
 A **missing** value is a warning while a view is being drafted and an error in a review (the same `incomplete` mechanism as the other profiles); a **wrong** value is an error everywhere. There is **no diagnostic about whether a loop is good, dominant or stable**, and none about a diagram that has no loop (the list says `no loops`).
 

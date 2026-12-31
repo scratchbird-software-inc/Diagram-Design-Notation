@@ -4,8 +4,8 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 // The verifier (profile rules) and the drawing must agree on what is wrong with the grid of a record table: this runs both on the same source.
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {projectSnapshot} = await load('presentation');
 const quote = value => JSON.stringify(value), pad = n => '    '.repeat(n);
@@ -17,14 +17,14 @@ function emit(key, value, indent, lines) {
 }
 const COLUMNS = [{id: 'id', label: 'Id'}, {id: 'name', label: 'Name'}, {id: 'note', label: 'Note'}], ROWS = [['1', 'Ada', 'First program'], ['2', 'Grace', 'First compiler'], ['3', 'Edsger', 'Shortest paths']];
 function tableSource(grid) {
-    const lines = ['version ddn-next-1', '', 'element "d1" as "dataset"', '    with', '        id "d1"', '        title "Data"'];
+    const lines = ['version sbnd_v1.00', '', 'element "d1" as "dataset"', '    with', '        id "d1"', '        title "Data"'];
     emit('data', {columns: COLUMNS, rows: ROWS}, 2, lines);
     lines.push('', 'view "view" as "table.records@1"', '    with', '        id "view"', '        title "Table"', '        selection', '            include empty list');
     emit('projection', {options: {records: [{id: 'd1'}], ...(grid ? {grid} : {})}}, 2, lines);
     lines.push('        background', '            color "#ffffff"', '');
     return lines.join('\n');
 }
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true}]});
 async function verify(text) { const r = createRuntime(createCompleteRuntimeOptions()); try { return await r.verifier.verifySources(source(text), {scope: {kind: 'workarea'}, purpose: 'design', level: 'semantic'}); } finally { r.destroy(); } }
 async function draw(text) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
@@ -49,11 +49,11 @@ test('a table with no grid, and one with grid settings, verify and draw without 
 
 test('the grid rules of a table: the verifier and the drawing agree', async () => {
     const cases = [
-        [{column_width: {mode: 'auto', min: 400, max: 100}}, 'DDN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
-        [{columns: [{field: 'id', width: 100}, {field: 'id', width: 120}]}, 'DDN-GRID-COLUMN', 'A grid column needs a distinct field.'],
-        [{columns: [{index: 1, width: 100}, {index: 1, width: 120}]}, 'DDN-GRID-COLUMN', 'A grid column needs a distinct index from 0.'],
-        [{cells: [{row: 0, column: 0, colspan: 2}, {row: 0, column: 1, rowspan: 2}]}, 'DDN-GRID-MERGE', 'Merged cells overlap.'],
-        [{cells: [{row: 0, column: 0}, {row: 0, column: 0, background: '#eee'}]}, 'DDN-GRID-CELL', 'A grid cell needs a distinct id.'],
+        [{column_width: {mode: 'auto', min: 400, max: 100}}, 'SBN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
+        [{columns: [{field: 'id', width: 100}, {field: 'id', width: 120}]}, 'SBN-GRID-COLUMN', 'A grid column needs a distinct field.'],
+        [{columns: [{index: 1, width: 100}, {index: 1, width: 120}]}, 'SBN-GRID-COLUMN', 'A grid column needs a distinct index from 0.'],
+        [{cells: [{row: 0, column: 0, colspan: 2}, {row: 0, column: 1, rowspan: 2}]}, 'SBN-GRID-MERGE', 'Merged cells overlap.'],
+        [{cells: [{row: 0, column: 0}, {row: 0, column: 0, background: '#eee'}]}, 'SBN-GRID-CELL', 'A grid cell needs a distinct id.'],
     ];
     for (const [grid, code, message] of cases) {
         const {report, drawn} = await both(grid);
@@ -64,9 +64,9 @@ test('the grid rules of a table: the verifier and the drawing agree', async () =
 
 test('a field that is not a column, and a merge beyond the rows, are found by both (the verifier reads the columns and the rows of the data)', async () => {
     const field = await both({columns: [{field: 'nowhere', width: 100}]});
-    assert.ok(codes(field.report.diagnostics, 'error').includes('DDN-GRID-COLUMN'), JSON.stringify(field.report.diagnostics));
+    assert.ok(codes(field.report.diagnostics, 'error').includes('SBN-GRID-COLUMN'), JSON.stringify(field.report.diagnostics));
     assert.deepEqual(field.drawn.diagnostics.map(d => d.message), ['A grid column names a field that is not a column of the table.']);
     const beyond = await both({cells: [{row: 2, column: 0, rowspan: 3}]});
-    assert.ok(codes(beyond.report.diagnostics, 'error').includes('DDN-GRID-MERGE'));
+    assert.ok(codes(beyond.report.diagnostics, 'error').includes('SBN-GRID-MERGE'));
     assert.deepEqual(beyond.drawn.diagnostics.map(d => d.message), ['A merged cell goes beyond the grid.']);
 });

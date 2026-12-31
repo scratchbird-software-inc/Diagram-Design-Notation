@@ -1,7 +1,7 @@
 import type { ComputeRequest, ComputeResult, Executor, TaskOptions } from '../../types/src/core.js';
 import { fingerprint, clone, freeze, createContext, ComputationStopped } from './index.js';
 // Keep the transport string local: importing worker-entry would pull headless verification into the UI adapter.
-const channel = 'ddn.compute.v1';
+const channel = 'sbn.compute.v1';
 export interface WorkerExecutorOptions {
     createWorker: () => Worker;
     fallback: Executor;

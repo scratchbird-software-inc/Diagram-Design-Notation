@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/ids.js')));
-const example=readFileSync('website/examples/basics/226-bim-requirements.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/ids.js')));
+const example=readFileSync('website/examples/basics/226-bim-requirements.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -19,7 +19,7 @@ const spec=(id,title,x={},children=[])=>`    element ${id} as container${title?'
 const app=(type,params,x={})=>[undefined,{kind:'facet',side:'applicability',facet_type:type,...params,...x}];
 const req=(type,cardinality,params,x={})=>[undefined,{kind:'facet',side:'requirement',facet_type:type,cardinality,...params,...x}];
 const result=(id,specTitle,checker,checked,failed,x={})=>obj(id,x.title,{kind:'result',spec:specTitle,checker,checked,failed,...x.more});
-const view=(...parts)=>`version ddn-next-1\n\nview V as bim.requirements@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as bim.requirements@1\n    with\n        id "v"\n${parts.join('')}`;
 const S1=(extra=[],x={})=>spec('S1','Walls',x,[app('entity',{name:'IFCWALL'}),req('attribute','required',{name:'Name'}),...extra]);
 const ok=S1()+result('R1','Walls','Solibri',10,2);
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
@@ -65,20 +65,20 @@ test('a result that cannot be drawn is left out and written under the picture',(
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-IDS-KIND',ok+spec('S9','Extra',{},[[undefined,{side:'applicability',facet_type:'entity',name:'IFCSLAB'}]])],
-  ['DDN-IDS-KIND',ok+obj('X1','Stray',{spec:'Walls',checker:'x',checked:1,failed:0})],
-  ['DDN-IDS-SPEC',S1([],{ifc_version:undefined})+result('R1','Walls','Solibri',10,2)],
-  ['DDN-IDS-SPEC',ok+spec('S9','Extra',{},[req('attribute','required',{name:'Name'})])],
-  ['DDN-IDS-SPEC',ok+spec('S9',undefined,{},[app('entity',{name:'IFCSLAB'}),req('attribute','required',{name:'Name'})])],
-  ['DDN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),[undefined,{kind:'facet',facet_type:'entity',name:'X'}]])],
-  ['DDN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),[undefined,{kind:'facet',side:'requirement',cardinality:'required',name:'X'}]])],
-  ['DDN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{}),req('attribute','required',{name:'Name'})])],
-  ['DDN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),req('property','required',{name:'FireRating'})])],
-  ['DDN-IDS-CARDINALITY',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),req('attribute',undefined,{name:'Name'})])],
-  ['DDN-IDS-RESULT',ok+result('R2',undefined,'Solibri',10,2)],
-  ['DDN-IDS-RESULT',ok+result('R2','Walls',undefined,10,2)],
-  ['DDN-IDS-RESULT',ok+result('R2','Walls','Solibri',undefined,2)],
-  ['DDN-IDS-RESULT',ok+result('R2','Walls','Solibri',10,undefined)],
+  ['SBN-IDS-KIND',ok+spec('S9','Extra',{},[[undefined,{side:'applicability',facet_type:'entity',name:'IFCSLAB'}]])],
+  ['SBN-IDS-KIND',ok+obj('X1','Stray',{spec:'Walls',checker:'x',checked:1,failed:0})],
+  ['SBN-IDS-SPEC',S1([],{ifc_version:undefined})+result('R1','Walls','Solibri',10,2)],
+  ['SBN-IDS-SPEC',ok+spec('S9','Extra',{},[req('attribute','required',{name:'Name'})])],
+  ['SBN-IDS-SPEC',ok+spec('S9',undefined,{},[app('entity',{name:'IFCSLAB'}),req('attribute','required',{name:'Name'})])],
+  ['SBN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),[undefined,{kind:'facet',facet_type:'entity',name:'X'}]])],
+  ['SBN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),[undefined,{kind:'facet',side:'requirement',cardinality:'required',name:'X'}]])],
+  ['SBN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{}),req('attribute','required',{name:'Name'})])],
+  ['SBN-IDS-FACET',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),req('property','required',{name:'FireRating'})])],
+  ['SBN-IDS-CARDINALITY',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),req('attribute',undefined,{name:'Name'})])],
+  ['SBN-IDS-RESULT',ok+result('R2',undefined,'Solibri',10,2)],
+  ['SBN-IDS-RESULT',ok+result('R2','Walls',undefined,10,2)],
+  ['SBN-IDS-RESULT',ok+result('R2','Walls','Solibri',undefined,2)],
+  ['SBN-IDS-RESULT',ok+result('R2','Walls','Solibri',10,undefined)],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
@@ -86,52 +86,52 @@ test('each wrong value is an error and each other rule gives its code and severi
  assert.deepEqual(codes(await run(ok)),[]);
  const withFacet=(...fs)=>ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),...fs]);
  const cases=[
-  ['DDN-IDS-KIND','error',spec('S1','Walls',{kind:'set'},[app('entity',{name:'IFCWALL'}),req('attribute','required',{name:'Name'})])],
-  ['DDN-IDS-KIND','error',withFacet([undefined,{kind:'rule',side:'requirement',facet_type:'attribute',name:'Name'}])],
-  ['DDN-IDS-KIND','error',ok+obj('X1','Stray',{kind:'report'})],
-  ['DDN-IDS-SPEC','error',S1([],{ifc_version:'IFC5'})],
-  ['DDN-IDS-SPEC','error',S1([],{ifc_version:'ifc4'})],
-  ['DDN-IDS-SPEC','error',S1([],{identifier:'A-1'})+spec('S2','Doors',{identifier:'a-1'},[app('entity',{name:'IFCDOOR'}),req('attribute','required',{name:'Name'})])],
-  ['DDN-IDS-SPEC','warning',ok+spec('S9','walls',{},[app('entity',{name:'IFCSLAB'}),req('attribute','required',{name:'Name'})])],
-  ['DDN-IDS-SPEC','warning',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'})])],
-  ['DDN-IDS-FACET','error',withFacet([undefined,{kind:'facet',side:'precondition',facet_type:'entity',name:'X'}])],
-  ['DDN-IDS-FACET','error',withFacet([undefined,{kind:'facet',side:'applicability',facet_type:'geometry',name:'X'}])],
-  ['DDN-IDS-FACET','error',withFacet(app('entity',{name:'IFCWALL',system:'Uniclass'}))],
-  ['DDN-IDS-CARDINALITY','error',withFacet(req('attribute','mandatory',{name:'Name'}))],
-  ['DDN-IDS-CARDINALITY','error',withFacet([undefined,{kind:'facet',side:'applicability',facet_type:'entity',cardinality:'required',name:'X'}])],
-  ['DDN-IDS-RESULT','error',ok+result('R2','Slabs','Solibri',10,2)],
-  ['DDN-IDS-RESULT','error',ok+result('R2','Walls','Solibri',-3,0)],
-  ['DDN-IDS-RESULT','error',ok+result('R2','Walls','Solibri',10,4.5)],
-  ['DDN-IDS-RESULT','error',ok+result('R2','Walls','Solibri','many',1)],
-  ['DDN-IDS-RESULT','error',ok+result('R2','Walls','Solibri',10,11)],
-  ['DDN-IDS-OUTSIDE','error',ok+obj('X1','Stray',{kind:'facet',side:'applicability',facet_type:'entity',name:'IFCSLAB'})],
-  ['DDN-IDS-OUTSIDE','error',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),[undefined,{kind:'result',spec:'Walls',checker:'x',checked:1,failed:0}]])],
-  ['DDN-IDS-EMPTY','warning',result('R1','Walls','Solibri',10,2)],
+  ['SBN-IDS-KIND','error',spec('S1','Walls',{kind:'set'},[app('entity',{name:'IFCWALL'}),req('attribute','required',{name:'Name'})])],
+  ['SBN-IDS-KIND','error',withFacet([undefined,{kind:'rule',side:'requirement',facet_type:'attribute',name:'Name'}])],
+  ['SBN-IDS-KIND','error',ok+obj('X1','Stray',{kind:'report'})],
+  ['SBN-IDS-SPEC','error',S1([],{ifc_version:'IFC5'})],
+  ['SBN-IDS-SPEC','error',S1([],{ifc_version:'ifc4'})],
+  ['SBN-IDS-SPEC','error',S1([],{identifier:'A-1'})+spec('S2','Doors',{identifier:'a-1'},[app('entity',{name:'IFCDOOR'}),req('attribute','required',{name:'Name'})])],
+  ['SBN-IDS-SPEC','warning',ok+spec('S9','walls',{},[app('entity',{name:'IFCSLAB'}),req('attribute','required',{name:'Name'})])],
+  ['SBN-IDS-SPEC','warning',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'})])],
+  ['SBN-IDS-FACET','error',withFacet([undefined,{kind:'facet',side:'precondition',facet_type:'entity',name:'X'}])],
+  ['SBN-IDS-FACET','error',withFacet([undefined,{kind:'facet',side:'applicability',facet_type:'geometry',name:'X'}])],
+  ['SBN-IDS-FACET','error',withFacet(app('entity',{name:'IFCWALL',system:'Uniclass'}))],
+  ['SBN-IDS-CARDINALITY','error',withFacet(req('attribute','mandatory',{name:'Name'}))],
+  ['SBN-IDS-CARDINALITY','error',withFacet([undefined,{kind:'facet',side:'applicability',facet_type:'entity',cardinality:'required',name:'X'}])],
+  ['SBN-IDS-RESULT','error',ok+result('R2','Slabs','Solibri',10,2)],
+  ['SBN-IDS-RESULT','error',ok+result('R2','Walls','Solibri',-3,0)],
+  ['SBN-IDS-RESULT','error',ok+result('R2','Walls','Solibri',10,4.5)],
+  ['SBN-IDS-RESULT','error',ok+result('R2','Walls','Solibri','many',1)],
+  ['SBN-IDS-RESULT','error',ok+result('R2','Walls','Solibri',10,11)],
+  ['SBN-IDS-OUTSIDE','error',ok+obj('X1','Stray',{kind:'facet',side:'applicability',facet_type:'entity',name:'IFCSLAB'})],
+  ['SBN-IDS-OUTSIDE','error',ok+spec('S9','Extra',{},[app('entity',{name:'IFCSLAB'}),[undefined,{kind:'result',spec:'Walls',checker:'x',checked:1,failed:0}]])],
+  ['SBN-IDS-EMPTY','warning',result('R1','Walls','Solibri',10,2)],
  ];
  for(const [code,severity,...parts] of cases){const r=await run(...parts),d=await draft(...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view(),'review');assert.ok(codes(none).includes('DDN-IDS-EMPTY'));
+ const none=await verify(view(),'review');assert.ok(codes(none).includes('SBN-IDS-EMPTY'));
 });
 test('a specification with no title is a warning while drafting and an error in a review, and is left out with what it held',()=>{
  const r=q.computeIds([mk('s','',{kind:'spec',ifc_version:'IFC4',description:'Unnamed',note:'Later'},['a'])],[mk('a','',{kind:'facet',side:'applicability',facet_type:'entity',name:'IFCWALL'})]);
- assert.equal(r.specs.length,0);assert.deepEqual(r.issues.filter(i=>i.code==='DDN-IDS-SPEC').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);
+ assert.equal(r.specs.length,0);assert.deepEqual(r.issues.filter(i=>i.code==='SBN-IDS-SPEC').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);
  assert.deepEqual(r.notDrawn,['A specification with no title: Later. Description: Unnamed','In the specification left out: kind facet, side applicability, facet type entity, name IFCWALL']);
 });
 test('a specification inside a specification and an object inside an object are reported',async()=>{
  const nested=`    element D as container : Outer\n        with\n${meta({kind:'spec',ifc_version:'IFC4'},12)}\n        element E as container : Inner\n            with\n${meta({kind:'spec',ifc_version:'IFC4'},16)}\n`;
- assert.ok(codes(await run(nested)).includes('DDN-IDS-OUTSIDE'));
+ assert.ok(codes(await run(nested)).includes('SBN-IDS-OUTSIDE'));
  const r=q.computeIds([mk('d','D',{kind:'spec'},['a'])],[mk('a','',{kind:'facet',side:'applicability',facet_type:'entity',name:'A'},['b']),mk('b','',{kind:'facet',side:'applicability',facet_type:'entity',name:'B'})]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-IDS-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-IDS-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
 });
 test('the limits: twenty specifications, twelve facets on a side and sixty results are drawn, the rest is listed and is an error',async()=>{
  const specs=Array.from({length:21},(_,i)=>mk('s'+i,'Spec '+(i+1),{ifc_version:'IFC4'},[])),a=q.computeIds(specs,[]);
- assert.equal(a.specs.length,20);assert.equal(a.issues.filter(i=>i.code==='DDN-IDS-LIMIT').length,1);assert.equal(a.notDrawn.length,1);
+ assert.equal(a.specs.length,20);assert.equal(a.issues.filter(i=>i.code==='SBN-IDS-LIMIT').length,1);assert.equal(a.notDrawn.length,1);
  const fs=Array.from({length:13},(_,i)=>mk('f'+i,'',{kind:'facet',side:'applicability',facet_type:'entity',name:'E'+i})),b=q.computeIds([mk('s','S',{ifc_version:'IFC4'},fs.map(f=>f.key))],fs);
  assert.equal(b.specs[0].applicability.length,12);assert.equal(b.facetCount,12);assert.equal(b.notDrawn.length,1);
  const rs=Array.from({length:61},(_,i)=>mk('r'+i,'Run '+i,{kind:'result',spec:'S',checker:'c',checked:5,failed:1})),c=q.computeIds([mk('s','S',{ifc_version:'IFC4'},[])],rs);
  assert.equal(c.rows.length,60);assert.equal(c.notDrawn.length,1);
  const many=Array.from({length:13},(_,i)=>`    element E${i} as object\n        with\n${meta({kind:'facet',side:'applicability',facet_type:'entity',name:'E'+i},12)}\n`);
  const text=`    element S1 as container : Big\n        with\n${meta({kind:'spec',ifc_version:'IFC4'},12)}\n`+many.map(m=>m.replace(/^(?=.)/gm,'    ')).join('');
- for(const level of ['semantic','review'])assert.equal(sev(await verify(view(text),level),'DDN-IDS-LIMIT'),'error',level);
+ for(const level of ['semantic','review'])assert.equal(sev(await verify(view(text),level),'SBN-IDS-LIMIT'),'error',level);
 });
 test('nothing is checked, scored or judged: a specification that nobody has a result for and a result with every check failed are both quiet',async()=>{
  const text=S1()+result('R1','Walls','Solibri',10,10)+spec('S2','Doors',{},[app('entity',{name:'IFCDOOR'}),req('attribute','prohibited',{name:'Name'})]);

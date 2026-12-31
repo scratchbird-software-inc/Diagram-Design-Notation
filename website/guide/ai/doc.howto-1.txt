@@ -1,8 +1,8 @@
-DDN RECIPE doc.howto@1: How-to guidance
+SBN RECIPE doc.howto@1: How-to guidance
 USE FOR: How do I do this, what do I need first, and what can I do instead if a step cannot be done?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Restore as doc.howto@1
     element G1 as object : Get back a deleted file from last night's backup
@@ -37,4 +37,4 @@ NOTES:
 - Counts only (steps with a check, a runbook, an alternative). Nothing is run or ticked.
 - Missing value: warning in a draft, error in a review. An alternative whose `step` matches no step: error.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -7,14 +7,14 @@ import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const distribution = process.env.DDN_DDN_DISTRIBUTION ?? join(root, '.work/builds/ddn-distribution');
-const cli = join(distribution, 'ddn-convert.mjs');
+const distribution = process.env.SBN_SBN_DISTRIBUTION ?? join(root, '.work/builds/sbn-distribution');
+const cli = join(distribution, 'sbn-convert.mjs');
 const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {input, encoding: 'utf8'});
 const PIE = 'pie title Pets\n    "Dogs" : 5\n    "Cats" : 3\n';
 const DOT = 'digraph g { a -> b; }';
 const withDir = body => {
     mkdirSync(join(root, '.work/tests'), {recursive: true});
-    const dir = mkdtempSync(join(root, '.work/tests', 'ddn-convert-cli-'));
+    const dir = mkdtempSync(join(root, '.work/tests', 'sbn-convert-cli-'));
     try { return body(dir); } finally { rmSync(dir, {recursive: true, force: true}); }
 };
 
@@ -22,13 +22,13 @@ test('--help and -h print the usage on standard output and exit 0', () => {
     for (const option of ['--help', '-h']) {
         const r = run([option]);
         assert.equal(r.status, 0); assert.equal(r.stderr, '');
-        assert.match(r.stdout, /^Usage: node ddn-convert\.mjs/); assert.match(r.stdout, /Node 18 or newer/); assert.match(r.stdout, /3 a file could not be read or written/);
+        assert.match(r.stdout, /^Usage: node sbn-convert\.mjs/); assert.match(r.stdout, /Node 18 or newer/); assert.match(r.stdout, /3 a file could not be read or written/);
     }
 });
 
 test('--version prints the release version', () => {
     const r = run(['--version']);
-    assert.equal(r.status, 0); assert.match(r.stdout, /^ddn-convert \d+\.\d+\.\d+\S*\n$/);
+    assert.equal(r.status, 0); assert.match(r.stdout, /^sbn-convert \d+\.\d+\.\d+\S*\n$/);
     assert.equal(r.stdout.trim().split(' ')[1], JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version);
 });
 
@@ -36,32 +36,32 @@ test('a missing or unreadable file gives one line and exit 3, never a stack trac
     const missing = join(dir, 'nothing.mmd');
     for (const args of [['mermaid', missing], [missing]]) {
         const r = run(args);
-        assert.equal(r.status, 3); assert.equal(r.stdout, ''); assert.equal(r.stderr, 'ddn-convert: cannot read ' + missing + '\n');
+        assert.equal(r.status, 3); assert.equal(r.stdout, ''); assert.equal(r.stderr, 'sbn-convert: cannot read ' + missing + '\n');
     }
     const folder = run(['mermaid', dir]);
-    assert.equal(folder.status, 3); assert.equal(folder.stderr, 'ddn-convert: cannot read ' + dir + '\n');
+    assert.equal(folder.status, 3); assert.equal(folder.stderr, 'sbn-convert: cannot read ' + dir + '\n');
 }));
 
 test('an output file that cannot be written gives one line and exit 3', () => withDir(dir => {
-    const r = run(['mermaid', '-', '--out', join(dir, 'no-such-folder/out.ddn')], PIE);
-    assert.equal(r.status, 3); assert.match(r.stderr, /ddn-convert: cannot write .*out\.ddn\n$/);
+    const r = run(['mermaid', '-', '--out', join(dir, 'no-such-folder/out.sbnd')], PIE);
+    assert.equal(r.status, 3); assert.match(r.stderr, /sbn-convert: cannot write .*out\.sbnd\n$/);
 }));
 
 test('unknown options are refused with exit 2', () => {
     for (const args of [['mermaid', '-', '--ouput', 'x'], ['mermaid', '-', '--nonsense'], ['mermaid', '-', '-x']]) {
         const r = run(args, PIE);
-        assert.equal(r.status, 2, args.join(' ')); assert.equal(r.stdout, ''); assert.match(r.stderr, /^ddn-convert: unknown option /);
+        assert.equal(r.status, 2, args.join(' ')); assert.equal(r.stdout, ''); assert.match(r.stderr, /^sbn-convert: unknown option /);
     }
 });
 
 test('an option that needs a value is a usage error when the value is missing', () => withDir(dir => {
     for (const option of ['--out', '--diagram', '--view', '--graph']) {
         const last = run(['mermaid', '-', option], PIE);
-        assert.equal(last.status, 2, option); assert.match(last.stderr, new RegExp('^ddn-convert: ' + option + ' needs a value'));
+        assert.equal(last.status, 2, option); assert.match(last.stderr, new RegExp('^sbn-convert: ' + option + ' needs a value'));
     }
     const next = run(['mermaid', '-', '--out', '--quiet'], PIE);
     assert.equal(next.status, 2); assert.match(next.stderr, /--out needs a value/);
-    const file = join(dir, 'p.ddn');
+    const file = join(dir, 'p.sbnd');
     assert.equal(run(['mermaid', '-', '--out', file], PIE).status, 0);
 }));
 

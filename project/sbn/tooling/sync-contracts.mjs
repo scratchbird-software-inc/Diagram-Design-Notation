@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const repository = realpathSync(fileURLToPath(new URL('../../../', import.meta.url)));
 const sourceDirectory = 'standard/utilities/contracts';
-const packageDirectory = 'project/ddn/packages/types';
+const packageDirectory = 'project/sbn/packages/types';
 const declarations = ['core.d.ts', 'scene.d.ts', 'browser.d.ts'];
 const index = "export type * from './core.js';\nexport type * from './scene.js';\n";
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -41,7 +41,7 @@ export function syncContracts({ root = repository, check = true } = {}) {
     api: modules.api,
     language: modules.language,
     identitySource: { source: identitySource, sha256: digest(identityBytes) },
-    scope: 'Declaration-only DDN utility ABI. No parser, renderer or factory implementation is included.',
+    scope: 'Declaration-only SBN utility ABI. No parser, renderer or factory implementation is included.',
     files,
     entry: { target: indexTarget, sha256: digest(index), scope: 'Core and scene types without DOM dependencies; browser types use the separate browser subpath.' },
   };
@@ -63,7 +63,7 @@ export function syncContracts({ root = repository, check = true } = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const mode = process.argv[2] ?? '--check';
   if (!['--check', '--write'].includes(mode) || process.argv.length > 3) {
-    console.error('Usage: node project/ddn/tooling/sync-contracts.mjs --check|--write');
+    console.error('Usage: node project/sbn/tooling/sync-contracts.mjs --check|--write');
     process.exitCode = 2;
   } else {
     try {

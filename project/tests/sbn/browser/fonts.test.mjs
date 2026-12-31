@@ -5,9 +5,9 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
-import { buildFontPack } from '../../../../tooling/workspace/ddn-fonts.mjs';
+import { buildFontPack } from '../../../../tooling/workspace/sbn-fonts.mjs';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const { fontFamily, installFontResources, ensureFontResources, listFonts, loadFontFile, getFontResources, fontCSS } = await import(pathToFileURL(join(root, '.work/builds/ddn/ddn/packages/viewer/src/fonts.js')));
+const { fontFamily, installFontResources, ensureFontResources, listFonts, loadFontFile, getFontResources, fontCSS } = await import(pathToFileURL(join(root, '.work/builds/sbn/sbn/packages/viewer/src/fonts.js')));
 const binary = Buffer.from([119,79,70,50,0,0,0,0,0,0,0,0]);
 const resource = (overrides = {}) => ({ family: 'Local Test', dataURL: 'data:font/woff2;base64,' + binary.toString('base64'), ...overrides });
 function fakeDocument({ reject = false } = {}) {
@@ -22,12 +22,12 @@ function fakeDocument({ reject = false } = {}) {
 test('loaded resources notify detached font consumers after registration; failures do not', async () => {
     const {document} = fakeDocument();
     let notifications = 0;
-    document.addEventListener('ddn:font-resources', () => {notifications++; assert.equal(getFontResources(document).length, 1);});
+    document.addEventListener('sbn:font-resources', () => {notifications++; assert.equal(getFontResources(document).length, 1);});
     await installFontResources(document, [resource()]); assert.equal(notifications, 1);
     await assert.rejects(installFontResources(document, [resource({dataURL: 'https://invalid/font.woff2'})]));
     assert.equal(notifications, 1);
     const failed = fakeDocument({reject: true}).document;
-    failed.addEventListener('ddn:font-resources', () => {notifications++;});
+    failed.addEventListener('sbn:font-resources', () => {notifications++;});
     await assert.rejects(installFontResources(failed, [resource()])); assert.equal(notifications, 1);
 });
 
@@ -64,7 +64,7 @@ test('pack installation validates everything before construction, never passes f
     ];
     for (const value of invalid) await assert.rejects(installFontResources(document, [resource(), value]));
     assert.equal(constructed.length, 0); assert.equal(added.length, 0);
-    document.defaultView.DDN_FONT_RESOURCES = [resource()]; await installFontResources(document);
+    document.defaultView.SBN_FONT_RESOURCES = [resource()]; await installFontResources(document);
     assert.equal(constructed.length, 1); assert.ok(constructed[0].buffer instanceof ArrayBuffer);
     assert.equal(constructed[0].family, 'Local Test'); assert.deepEqual(new Uint8Array(constructed[0].buffer), new Uint8Array(binary));
 });
@@ -104,32 +104,32 @@ test('SVG CSS includes only used, successfully registered local faces and escape
 });
 
 test('optional font catalogue loads only requested faces, deduplicates and retries local resources', async () => {
-    const output=join(root,'.work/reports/ddn-fonts/unit-pack');mkdirSync(output,{recursive:true});
+    const output=join(root,'.work/reports/sbn-fonts/unit-pack');mkdirSync(output,{recursive:true});
     const built=buildFontPack(output),script=readFileSync(built.script,'utf8'),requested=[];
     const sandbox={URL,setTimeout,clearTimeout};sandbox.globalThis=sandbox;
     let fail=false;
-    sandbox.document={currentScript:{src:'file:///fonts/ddn-fonts.js',nonce:'font-test'},createElement(){return {remove(){}};},head:{append(element){
+    sandbox.document={currentScript:{src:'file:///fonts/sbn-fonts.js',nonce:'font-test'},createElement(){return {remove(){}};},head:{append(element){
         requested.push(element.src);assert.equal(element.nonce,'font-test');
         queueMicrotask(()=>{if(fail){fail=false;element.onerror();return;}const file=new URL(element.src).pathname.replace('/fonts/','');vm.runInContext(readFileSync(join(output,file),'utf8'),context);element.onload();});
     }}};
     const context=vm.createContext(sandbox);vm.runInContext(script,context);
-    assert.equal(sandbox.DDN_FONT_RESOURCES.length,0);assert.equal(sandbox.DDN_FONT_CATALOGUE.length,7);assert.ok(built.bytes<12000);
+    assert.equal(sandbox.SBN_FONT_RESOURCES.length,0);assert.equal(sandbox.SBN_FONT_CATALOGUE.length,7);assert.ok(built.bytes<12000);
     assert.doesNotMatch(script,/data:font|fetch\(|eval\(/);
-    await Promise.all([sandbox.DDN_LOAD_FONTS([{family:'Inter',style:'normal'}]),sandbox.DDN_LOAD_FONTS([{family:'Inter',style:'normal'}])]);
-    assert.equal(requested.length,1);assert.equal(sandbox.DDN_FONT_RESOURCES.length,1);
-    await sandbox.DDN_LOAD_FONTS([{family:'Unknown'}]);assert.equal(requested.length,1);
-    fail=true;await assert.rejects(sandbox.DDN_LOAD_FONTS([{family:'Caveat',style:'italic'}]),/Unable to load/);
-    await sandbox.DDN_LOAD_FONTS([{family:'Caveat',style:'italic'}]);assert.equal(sandbox.DDN_FONT_RESOURCES.length,2);
-    await sandbox.DDN_LOAD_FONTS();const resources=sandbox.DDN_FONT_RESOURCES;
+    await Promise.all([sandbox.SBN_LOAD_FONTS([{family:'Inter',style:'normal'}]),sandbox.SBN_LOAD_FONTS([{family:'Inter',style:'normal'}])]);
+    assert.equal(requested.length,1);assert.equal(sandbox.SBN_FONT_RESOURCES.length,1);
+    await sandbox.SBN_LOAD_FONTS([{family:'Unknown'}]);assert.equal(requested.length,1);
+    fail=true;await assert.rejects(sandbox.SBN_LOAD_FONTS([{family:'Caveat',style:'italic'}]),/Unable to load/);
+    await sandbox.SBN_LOAD_FONTS([{family:'Caveat',style:'italic'}]);assert.equal(sandbox.SBN_FONT_RESOURCES.length,2);
+    await sandbox.SBN_LOAD_FONTS();const resources=sandbox.SBN_FONT_RESOURCES;
     assert.equal(resources.length,7);assert.equal(new Set(resources.map(font=>font.family)).size,4);
     assert.ok(Object.isFrozen(resources));assert.ok(resources.every(font=>Object.isFrozen(font)&&font.license.includes('SIL OPEN FONT LICENSE')));
     for(const face of built.faces){const bytes=readFileSync(join(output,face.file));assert.equal(createHash('sha256').update(bytes).digest('hex'),face.sha256);const resource=resources.find(font=>font.family===face.family&&font.style===face.style);assert.equal(createHash('sha256').update(Buffer.from(resource.dataURL.split(',')[1],'base64')).digest('hex'),face.fontSha256);}
-    assert.throws(()=>sandbox.DDN_REGISTER_FONT('unknown',{}),/Incompatible/);
+    assert.throws(()=>sandbox.SBN_REGISTER_FONT('unknown',{}),/Incompatible/);
     assert.throws(()=>buildFontPack(join(root,'forbidden-font-output')),/beneath .work/);
 });
 
 test('selective loading also accepts explicitly supplied page resources without a standard catalogue',async()=>{
- const {document,added}=fakeDocument();document.defaultView.DDN_FONT_RESOURCES=[resource({family:'Inter'}),resource({family:'Local Test'})];
+ const {document,added}=fakeDocument();document.defaultView.SBN_FONT_RESOURCES=[resource({family:'Inter'}),resource({family:'Local Test'})];
  assert.equal(await ensureFontResources(document,[{family:'Inter'}]),true);assert.equal(added.length,1);
  assert.equal(await ensureFontResources(document,[{family:'Local Test',style:'italic'}]),true);assert.equal(added.length,2);
  assert.equal(await ensureFontResources(document,[{family:'Inter'}]),false);

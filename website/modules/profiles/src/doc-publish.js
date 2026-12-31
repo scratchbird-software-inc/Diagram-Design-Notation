@@ -51,12 +51,12 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
     for (const c of profilesIn) {
         const kind = clean(c.kind);
         if (kind && kind !== PUBLISH_PROFILE_KIND)
-            add('DDN-PUBLISH-KIND', 'A profile kind must be profile', c.key, true);
+            add('SBN-PUBLISH-KIND', 'A profile kind must be profile', c.key, true);
     }
     for (const o of topicsIn) {
         const kind = clean(o.kind);
         if (kind && kind !== PUBLISH_TOPIC_KIND) {
-            add('DDN-PUBLISH-KIND', 'A topic kind must be topic', o.key, true);
+            add('SBN-PUBLISH-KIND', 'A topic kind must be topic', o.key, true);
             notTopic.add(o.key);
             notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a topic, not counted`);
         }
@@ -64,7 +64,7 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
     // Nothing is written inside a profile or inside a topic (errors, flagged once); what is written inside is still counted as what it is.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-PUBLISH-OUTSIDE', message, k, true);
+        add('SBN-PUBLISH-OUTSIDE', message, k, true);
     } };
     for (const c of profilesIn)
         for (const m of c.members)
@@ -80,9 +80,9 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
     const listOf = (v, owner, key, what) => {
         const r = publishWords(v);
         if (r.empty)
-            add('DDN-PUBLISH-WORDS', `${owner}: the ${what} list has an empty word`, key);
+            add('SBN-PUBLISH-WORDS', `${owner}: the ${what} list has an empty word`, key);
         for (const w of r.repeated)
-            add('DDN-PUBLISH-WORDS', `${owner}: the ${what} list repeats the word ${w}`, key);
+            add('SBN-PUBLISH-WORDS', `${owner}: the ${what} list repeats the word ${w}`, key);
         return r.words;
     };
     const drawnProfiles = [], profileTitleSeen = new Set();
@@ -91,14 +91,14 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
         profileNo++;
         const raw = clean(c.title), id = same(raw), title = raw || `Profile ${profileNo}`;
         if (!raw)
-            add('DDN-PUBLISH-PROFILE', 'This profile has no title', c.key, false, true);
+            add('SBN-PUBLISH-PROFILE', 'This profile has no title', c.key, false, true);
         else if (profileTitleSeen.has(id))
-            add('DDN-PUBLISH-DUPLICATE', `Two profiles have the same title: ${raw}`, c.key);
+            add('SBN-PUBLISH-DUPLICATE', `Two profiles have the same title: ${raw}`, c.key);
         else
             profileTitleSeen.add(id);
         const audiences = listOf(c.audiences, title, c.key, 'audiences'), variants = listOf(c.variants, title, c.key, 'variants');
         if (!audiences.length)
-            add('DDN-PUBLISH-PROFILE', `${title} lists no audience`, c.key, false, true);
+            add('SBN-PUBLISH-PROFILE', `${title} lists no audience`, c.key, false, true);
         let policy = '', policyText = 'not written';
         if (!missing(c.policy)) {
             const word = same(written(c.policy));
@@ -107,19 +107,19 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
                 policyText = word;
             }
             else {
-                add('DDN-PUBLISH-POLICY', `The reference policy must be one of ${PUBLISH_POLICIES.join(', ')}, not ${written(c.policy)}`, c.key, true);
+                add('SBN-PUBLISH-POLICY', `The reference policy must be one of ${PUBLISH_POLICIES.join(', ')}, not ${written(c.policy)}`, c.key, true);
                 policyText = `not read: ${written(c.policy)}`;
             }
         }
         else
-            add('DDN-PUBLISH-POLICY', `${title} has no reference policy`, c.key, false, true);
+            add('SBN-PUBLISH-POLICY', `${title} has no reference policy`, c.key, false, true);
         if (drawnProfiles.length < PUBLISH_MAX_PROFILES)
             drawnProfiles.push({ c, title, audiences, variants, policy, policyText, index: drawnProfiles.length });
         else
             notDrawn.push(`${title}, profile number ${profileNo}: beyond the ${PUBLISH_MAX_PROFILES} profiles drawn, not drawn`);
     }
     if (profilesIn.length > PUBLISH_MAX_PROFILES)
-        add('DDN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_PROFILES} profiles are drawn; ${profilesIn.length} are written`, undefined, true);
+        add('SBN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_PROFILES} profiles are drawn; ${profilesIn.length} are written`, undefined, true);
     const drawnTopics = [], topicTitleSeen = new Set();
     let topicNo = 0, topicsWritten = 0;
     for (const o of topicsIn) {
@@ -129,9 +129,9 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
         topicsWritten++;
         const raw = clean(o.title), id = same(raw), title = raw || `Topic ${topicNo}`;
         if (!raw)
-            add('DDN-PUBLISH-TOPIC', 'This topic has no title', o.key, false, true);
+            add('SBN-PUBLISH-TOPIC', 'This topic has no title', o.key, false, true);
         else if (topicTitleSeen.has(id))
-            add('DDN-PUBLISH-DUPLICATE', `Two topics have the same title: ${raw}`, o.key);
+            add('SBN-PUBLISH-DUPLICATE', `Two topics have the same title: ${raw}`, o.key);
         else
             topicTitleSeen.add(id);
         let required = false, requiredText = 'optional';
@@ -142,7 +142,7 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
                 requiredText = 'required';
             }
             else if (word !== 'no') {
-                add('DDN-PUBLISH-REQUIRED', `Required must be yes or no, not ${written(o.required)}`, o.key, true);
+                add('SBN-PUBLISH-REQUIRED', `Required must be yes or no, not ${written(o.required)}`, o.key, true);
                 requiredText = `not read: ${written(o.required)}`;
             }
         }
@@ -153,7 +153,7 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
             notDrawn.push(`${title}, topic number ${topicNo}: beyond the ${PUBLISH_MAX_TOPICS} topics drawn, not drawn`);
     }
     if (topicsWritten > PUBLISH_MAX_TOPICS)
-        add('DDN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_TOPICS} topics are drawn; ${topicsWritten} are written`, undefined, true);
+        add('SBN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_TOPICS} topics are drawn; ${topicsWritten} are written`, undefined, true);
     const topicAt = new Map(drawnTopics.map(t => [t.o.key, t]));
     const titleOf = (k) => { const t = topicsIn.find(o => o.key === k); return t ? clean(t.title) || 'Untitled' : profilesIn.some(c => c.key === k) ? clean(profilesIn.find(c => c.key === k).title) || 'Untitled' : 'Untitled'; };
     // The references: from a topic to another topic, counted once for a pair.
@@ -161,17 +161,17 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
     for (const l of refsIn) {
         const kind = clean(l.kind), detail = `${titleOf(l.from)} to ${titleOf(l.to)}${clean(l.note) ? ', note ' + clean(l.note) : ''}`;
         if (kind && kind !== PUBLISH_REF_KIND) {
-            add('DDN-PUBLISH-KIND', 'A reference kind must be ref', l.key, true);
+            add('SBN-PUBLISH-KIND', 'A reference kind must be ref', l.key, true);
             notDrawn.push(`${detail}: kind ${kind}, not a reference, not counted`);
             continue;
         }
         if (!topicKeys.has(l.from) || !topicKeys.has(l.to) || notTopic.has(l.from) || notTopic.has(l.to)) {
-            add('DDN-PUBLISH-LINK', 'A reference must go from a topic to another topic', l.key, true);
+            add('SBN-PUBLISH-LINK', 'A reference must go from a topic to another topic', l.key, true);
             notDrawn.push(`${detail}: not from a topic to a topic, not counted`);
             continue;
         }
         if (l.from === l.to) {
-            add('DDN-PUBLISH-LINK', 'A reference cannot go from a topic to itself', l.key, true);
+            add('SBN-PUBLISH-LINK', 'A reference cannot go from a topic to itself', l.key, true);
             notDrawn.push(`${detail}: from a topic to itself, not counted`);
             continue;
         }
@@ -182,7 +182,7 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
         }
         const pair = l.from + '\0' + l.to;
         if (pairSeen.has(pair)) {
-            add('DDN-PUBLISH-DUPLICATE', `${a.title} refers to ${b.title} twice`, l.key);
+            add('SBN-PUBLISH-DUPLICATE', `${a.title} refers to ${b.title} twice`, l.key);
             notDrawn.push(`${detail}: written twice, counted once`);
             continue;
         }
@@ -209,7 +209,7 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
     for (const p of drawnProfiles) {
         const inTopics = drawnTopics.filter(t => isIn(t, p)), lost = drawnTopics.filter(t => t.required && !isIn(t, p));
         for (const t of lost)
-            add('DDN-PUBLISH-LOSS', `${t.title} is required but ${p.title} would drop it`, t.o.key, true);
+            add('SBN-PUBLISH-LOSS', `${t.title} is required but ${p.title} would drop it`, t.o.key, true);
         const problems = refs.filter(r => isIn(r.from, p) && !isIn(r.to, p));
         const lines = [`Topics (${inTopics.length} of ${drawnTopics.length}): ${inTopics.length ? inTopics.map(t => t.title).join('; ') : 'none'}`, `Required topics lost: ${lost.length ? lost.map(t => t.title).join('; ') : 'none'}`];
         if (!problems.length)
@@ -217,21 +217,21 @@ export function computePublish(profilesIn, topicsIn, refsIn) {
         for (const r of problems) {
             const verdict = p.policy === 'fail' ? 'error' : p.policy === 'omit' ? 'the reference is dropped, a warning' : 'policy not read, a warning';
             lines.push(`Reference problem: ${r.from.title} refers to ${r.to.title}, which is out. Policy ${p.policyText}: ${verdict}.`);
-            add('DDN-PUBLISH-UNRESOLVED', `${r.from.title} refers to ${r.to.title}, which is out of ${p.title}${p.policy === 'omit' ? ': the reference is dropped' : ''}`, r.key, p.policy === 'fail');
+            add('SBN-PUBLISH-UNRESOLVED', `${r.from.title} refers to ${r.to.title}, which is out of ${p.title}${p.policy === 'omit' ? ': the reference is dropped' : ''}`, r.key, p.policy === 'fail');
         }
         if (!inTopics.length && drawnTopics.length)
-            add('DDN-PUBLISH-EMPTY', `No topic is in ${p.title}`, p.c.key);
+            add('SBN-PUBLISH-EMPTY', `No topic is in ${p.title}`, p.c.key);
         resolved.push({ title: p.title, lines });
         profileRows.push([p.title, p.audiences.length ? p.audiences.map(w => w.text).join('; ') : 'not written', p.variants.length ? p.variants.map(w => w.text).join('; ') : 'none', p.policyText, `${inTopics.length} of ${drawnTopics.length}`, String(lost.length), String(problems.length)]);
     }
     if (drawnProfiles.length)
         for (const t of drawnTopics)
             if (!t.required && !drawnProfiles.some(p => isIn(t, p)))
-                add('DDN-PUBLISH-UNUSED', `${t.title} is in no profile`, t.o.key);
+                add('SBN-PUBLISH-UNUSED', `${t.title} is in no profile`, t.o.key);
     if (!profilesIn.length)
-        add('DDN-PUBLISH-EMPTY', 'No profile is written');
+        add('SBN-PUBLISH-EMPTY', 'No profile is written');
     if (!topicsWritten)
-        add('DDN-PUBLISH-EMPTY', 'No topic is written');
+        add('SBN-PUBLISH-EMPTY', 'No topic is written');
     const matrixHeaders = ['Topic', 'Required', 'For', 'Variant', ...drawnProfiles.map(p => p.title)];
     const matrix = drawnTopics.map(t => [t.title, t.requiredText, t.forWords.length ? t.forWords.map(w => w.text).join('; ') : 'all', t.variantWords.length ? t.variantWords.map(w => w.text).join('; ') : 'all', ...drawnProfiles.map(p => cell.get(t.index + ',' + p.index).text)]);
     const references = refs.map(r => `${r.from.title} to ${r.to.title}${r.note ? ': ' + r.note : ''}`);

@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: PostgreSQL -->
 
-# DDN defaults
+# SBN defaults
 
-This package resolves the adopted `ddn-next-1` presentation contract. It retains
+This package resolves the adopted `sbnd_v1.00` presentation contract. It retains
 file settings above eligible CSS above versioned standards. File providers run
 from declaring-file defaults through active-workarea defaults, view defaults,
 shared definition and explicit occurrence. Included workarea settings do not
@@ -53,7 +53,7 @@ it does not load resources or implement general DOM CSS.
 The maintained `project/tests/CORE02/defaults*.test.mjs` vectors cover all eight
 codex owners, all 224 selected profiles, provider scope, specificity, nullable
 and collection semantics, exclusions and source isolation. Run against compiled
-DDN packages with `DDN_BUILD_ROOT` pointing at the checkout's
-`.work/builds/ddn`. Existing verification/profile-family suites retain the
+SBN packages with `SBN_BUILD_ROOT` pointing at the checkout's
+`.work/builds/sbn`. Existing verification/profile-family suites retain the
 conditional profile, paper, texture, symbol and surface regressions. These are
 local resolver conformance tests, not rendering, service or native qualification.

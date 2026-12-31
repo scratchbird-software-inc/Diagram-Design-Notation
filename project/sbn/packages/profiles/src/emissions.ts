@@ -13,8 +13,8 @@ export const EMISSIONS_AMOUNT_DIGITS = [12, 3] as const, EMISSIONS_FACTOR_DIGITS
 export interface EmissionsObjectInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly value?: unknown; readonly per?: unknown; readonly source?: unknown; readonly year?: unknown; readonly scope?: unknown; readonly amount?: unknown; readonly unit?: unknown; readonly evidence?: unknown; readonly members?: readonly string[] }
 export interface EmissionsUseInput { readonly key: string; readonly from: string; readonly to: string; readonly kind?: unknown }
 export interface EmissionsOptions { readonly organisation?: unknown; readonly period_start?: unknown; readonly period_end?: unknown; readonly approach?: unknown }
-export type EmissionsCode = 'DDN-EMISSIONS-KIND' | 'DDN-EMISSIONS-NAME' | 'DDN-EMISSIONS-SCOPE' | 'DDN-EMISSIONS-AMOUNT' | 'DDN-EMISSIONS-UNIT' | 'DDN-EMISSIONS-EVIDENCE' | 'DDN-EMISSIONS-FACTOR' | 'DDN-EMISSIONS-NOFACTOR'
-    | 'DDN-EMISSIONS-MISMATCH' | 'DDN-EMISSIONS-LINK' | 'DDN-EMISSIONS-BOUNDARY' | 'DDN-EMISSIONS-PERIOD' | 'DDN-EMISSIONS-DUPLICATE' | 'DDN-EMISSIONS-LIMIT' | 'DDN-EMISSIONS-OUTSIDE' | 'DDN-EMISSIONS-EMPTY';
+export type EmissionsCode = 'SBN-EMISSIONS-KIND' | 'SBN-EMISSIONS-NAME' | 'SBN-EMISSIONS-SCOPE' | 'SBN-EMISSIONS-AMOUNT' | 'SBN-EMISSIONS-UNIT' | 'SBN-EMISSIONS-EVIDENCE' | 'SBN-EMISSIONS-FACTOR' | 'SBN-EMISSIONS-NOFACTOR'
+    | 'SBN-EMISSIONS-MISMATCH' | 'SBN-EMISSIONS-LINK' | 'SBN-EMISSIONS-BOUNDARY' | 'SBN-EMISSIONS-PERIOD' | 'SBN-EMISSIONS-DUPLICATE' | 'SBN-EMISSIONS-LIMIT' | 'SBN-EMISSIONS-OUTSIDE' | 'SBN-EMISSIONS-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface EmissionsIssue { readonly code: EmissionsCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface EmissionsFactorRow {
@@ -86,45 +86,45 @@ export function computeEmissions(objectsIn: readonly EmissionsObjectInput[], use
     const notCounted: string[] = [], notComputed: string[] = [];
     // The boundary: the organisation, the period and the approach, drawn as written.
     const organisation = clean(options.organisation), approach = clean(options.approach);
-    if (!organisation) add('DDN-EMISSIONS-BOUNDARY', 'The organisational boundary (organisation) is not written', undefined, false, true);
-    if (!approach) add('DDN-EMISSIONS-BOUNDARY', 'The consolidation approach (approach) is not written', undefined, false, true);
+    if (!organisation) add('SBN-EMISSIONS-BOUNDARY', 'The organisational boundary (organisation) is not written', undefined, false, true);
+    if (!approach) add('SBN-EMISSIONS-BOUNDARY', 'The consolidation approach (approach) is not written', undefined, false, true);
     const startRaw = written(options.period_start), endRaw = written(options.period_end);
     let start: string | undefined, end: string | undefined, period = '';
-    if (!startRaw) add('DDN-EMISSIONS-PERIOD', 'The start of the period (period_start) is not written', undefined, false, true);
-    else if ((start = emissionsDate(options.period_start)) === undefined) add('DDN-EMISSIONS-PERIOD', `period_start must be a date as year-month-day, not ${startRaw}`, undefined, true);
-    if (!endRaw) add('DDN-EMISSIONS-PERIOD', 'The end of the period (period_end) is not written', undefined, false, true);
-    else if ((end = emissionsDate(options.period_end)) === undefined) add('DDN-EMISSIONS-PERIOD', `period_end must be a date as year-month-day, not ${endRaw}`, undefined, true);
-    if (start !== undefined && end !== undefined && end < start) add('DDN-EMISSIONS-PERIOD', `period_end ${end} is before period_start ${start}`, undefined, true);
+    if (!startRaw) add('SBN-EMISSIONS-PERIOD', 'The start of the period (period_start) is not written', undefined, false, true);
+    else if ((start = emissionsDate(options.period_start)) === undefined) add('SBN-EMISSIONS-PERIOD', `period_start must be a date as year-month-day, not ${startRaw}`, undefined, true);
+    if (!endRaw) add('SBN-EMISSIONS-PERIOD', 'The end of the period (period_end) is not written', undefined, false, true);
+    else if ((end = emissionsDate(options.period_end)) === undefined) add('SBN-EMISSIONS-PERIOD', `period_end must be a date as year-month-day, not ${endRaw}`, undefined, true);
+    if (start !== undefined && end !== undefined && end < start) add('SBN-EMISSIONS-PERIOD', `period_end ${end} is before period_start ${start}`, undefined, true);
     period = (startRaw ? (start ?? `not read: ${startRaw}`) : 'not written') + ' to ' + (endRaw ? (end ?? `not read: ${endRaw}`) : 'not written');
     // The objects: the kind, the nesting, the limits.
     const keys = new Set(objectsIn.map(o => o.key)), flagged = new Set<string>();
-    for (const o of objectsIn) for (const m of o.members ?? []) if (keys.has(m) && !flagged.has(m)) { flagged.add(m); add('DDN-EMISSIONS-OUTSIDE', 'No activity or factor inside another element', m, true); }
+    for (const o of objectsIn) for (const m of o.members ?? []) if (keys.has(m) && !flagged.has(m)) { flagged.add(m); add('SBN-EMISSIONS-OUTSIDE', 'No activity or factor inside another element', m, true); }
     const factorsIn: EmissionsObjectInput[] = [], activitiesIn: EmissionsObjectInput[] = [];
     for (const o of objectsIn) {
         const kind = clean(o.kind), name = clean(o.title) || 'Untitled';
-        if (!kind) { add('DDN-EMISSIONS-KIND', 'This element has no kind: it must be activity or factor, and it is not counted', o.key, false, true); notCounted.push(`${name}: no kind written, not counted`); }
+        if (!kind) { add('SBN-EMISSIONS-KIND', 'This element has no kind: it must be activity or factor, and it is not counted', o.key, false, true); notCounted.push(`${name}: no kind written, not counted`); }
         else if (kind === EMISSIONS_FACTOR_KIND) {
-            if (factorsIn.length >= EMISSIONS_MAX_FACTORS) { add('DDN-EMISSIONS-LIMIT', `More than ${EMISSIONS_MAX_FACTORS} factors: ${name} is not counted`, o.key, true); notCounted.push(`${name}, factor: more than ${EMISSIONS_MAX_FACTORS} factors, not counted`); } else factorsIn.push(o);
+            if (factorsIn.length >= EMISSIONS_MAX_FACTORS) { add('SBN-EMISSIONS-LIMIT', `More than ${EMISSIONS_MAX_FACTORS} factors: ${name} is not counted`, o.key, true); notCounted.push(`${name}, factor: more than ${EMISSIONS_MAX_FACTORS} factors, not counted`); } else factorsIn.push(o);
         } else if (kind === EMISSIONS_ACTIVITY_KIND) {
-            if (activitiesIn.length >= EMISSIONS_MAX_ACTIVITIES) { add('DDN-EMISSIONS-LIMIT', `More than ${EMISSIONS_MAX_ACTIVITIES} activities: ${name} is not counted`, o.key, true); notCounted.push(`${name}, activity: more than ${EMISSIONS_MAX_ACTIVITIES} activities, not counted`); } else activitiesIn.push(o);
-        } else { add('DDN-EMISSIONS-KIND', 'A kind must be activity or factor', o.key, true); notCounted.push(`${name}, kind ${kind}: not an activity or a factor, not counted`); }
+            if (activitiesIn.length >= EMISSIONS_MAX_ACTIVITIES) { add('SBN-EMISSIONS-LIMIT', `More than ${EMISSIONS_MAX_ACTIVITIES} activities: ${name} is not counted`, o.key, true); notCounted.push(`${name}, activity: more than ${EMISSIONS_MAX_ACTIVITIES} activities, not counted`); } else activitiesIn.push(o);
+        } else { add('SBN-EMISSIONS-KIND', 'A kind must be activity or factor', o.key, true); notCounted.push(`${name}, kind ${kind}: not an activity or a factor, not counted`); }
     }
     // The factors.
     const titles = new Set<string>(), factorIndex = new Map(factorsIn.map((f, i) => [f.key, i] as const));
     const factorBase = factorsIn.map((f, i) => {
         const raw = clean(f.title), title = raw || `Factor ${i + 1}`;
-        if (!raw) add('DDN-EMISSIONS-NAME', 'This factor has no title', f.key, false, true);
-        else if (titles.has('f:' + same(raw))) add('DDN-EMISSIONS-DUPLICATE', `Two factors have the same title: ${raw}`, f.key); else titles.add('f:' + same(raw));
+        if (!raw) add('SBN-EMISSIONS-NAME', 'This factor has no title', f.key, false, true);
+        else if (titles.has('f:' + same(raw))) add('SBN-EMISSIONS-DUPLICATE', `Two factors have the same title: ${raw}`, f.key); else titles.add('f:' + same(raw));
         let value: bigint | undefined, valueText: string;
-        if (written(f.value) === '') { add('DDN-EMISSIONS-FACTOR', `${title} has no value`, f.key, false, true); valueText = 'not written'; }
-        else if ((value = emissionsDecimal(f.value, EMISSIONS_FACTOR_DIGITS[0], EMISSIONS_FACTOR_DIGITS[1])) === undefined) { add('DDN-EMISSIONS-FACTOR', `The value of ${title} must be a number of at most ${EMISSIONS_FACTOR_DIGITS[0]} digits before the point and ${EMISSIONS_FACTOR_DIGITS[1]} after it, not ${written(f.value)}`, f.key, true); valueText = `not read: ${written(f.value)}`; }
+        if (written(f.value) === '') { add('SBN-EMISSIONS-FACTOR', `${title} has no value`, f.key, false, true); valueText = 'not written'; }
+        else if ((value = emissionsDecimal(f.value, EMISSIONS_FACTOR_DIGITS[0], EMISSIONS_FACTOR_DIGITS[1])) === undefined) { add('SBN-EMISSIONS-FACTOR', `The value of ${title} must be a number of at most ${EMISSIONS_FACTOR_DIGITS[0]} digits before the point and ${EMISSIONS_FACTOR_DIGITS[1]} after it, not ${written(f.value)}`, f.key, true); valueText = `not read: ${written(f.value)}`; }
         else valueText = emissionsFormat(value, EMISSIONS_FACTOR_DIGITS[1]);
         const per = clean(f.per), source = clean(f.source);
-        if (!per) add('DDN-EMISSIONS-FACTOR', `${title} has no unit (per)`, f.key, false, true);
-        if (!source) add('DDN-EMISSIONS-FACTOR', `${title} has no source`, f.key, false, true);
+        if (!per) add('SBN-EMISSIONS-FACTOR', `${title} has no unit (per)`, f.key, false, true);
+        if (!source) add('SBN-EMISSIONS-FACTOR', `${title} has no source`, f.key, false, true);
         let yearText: string;
-        if (written(f.year) === '') { add('DDN-EMISSIONS-FACTOR', `${title} has no year`, f.key, false, true); yearText = 'not written'; }
-        else if (!/^\d{4}$/.test(written(f.year))) { add('DDN-EMISSIONS-FACTOR', `The year of ${title} must be a whole number of 4 digits, not ${written(f.year)}`, f.key, true); yearText = `not read: ${written(f.year)}`; }
+        if (written(f.year) === '') { add('SBN-EMISSIONS-FACTOR', `${title} has no year`, f.key, false, true); yearText = 'not written'; }
+        else if (!/^\d{4}$/.test(written(f.year))) { add('SBN-EMISSIONS-FACTOR', `The year of ${title} must be a whole number of 4 digits, not ${written(f.year)}`, f.key, true); yearText = `not read: ${written(f.year)}`; }
         else yearText = written(f.year);
         return { f, number: i + 1, title, per, source, value, valueText, yearText };
     });
@@ -132,42 +132,42 @@ export function computeEmissions(objectsIn: readonly EmissionsObjectInput[], use
     const activityIndex = new Map(activitiesIn.map((a, i) => [a.key, i] as const)), chosen = new Map<number, number>(), name = (i: number) => clean(activitiesIn[i]!.title) || `Activity ${i + 1}`;
     for (const u of usesIn) {
         const kind = clean(u.kind);
-        if (kind && kind !== EMISSIONS_USE_KIND) { add('DDN-EMISSIONS-LINK', 'A link kind must be uses', u.key, true); notCounted.push(`Link of kind ${kind}: not a use link, not counted`); continue; }
+        if (kind && kind !== EMISSIONS_USE_KIND) { add('SBN-EMISSIONS-LINK', 'A link kind must be uses', u.key, true); notCounted.push(`Link of kind ${kind}: not a use link, not counted`); continue; }
         const a = activityIndex.get(u.from), f = factorIndex.get(u.to);
-        if (a === undefined || f === undefined) { add('DDN-EMISSIONS-LINK', 'A use link must run from an activity to a factor: it is not counted', u.key, true); notCounted.push('Use link not counted: it does not run from an activity to a factor'); continue; }
-        if (chosen.has(a)) { add('DDN-EMISSIONS-LINK', `${name(a)} uses more than one factor: only the first is used`, u.key, true); notCounted.push(`${name(a)} to ${factorBase[f]!.title}: the activity already uses ${factorBase[chosen.get(a)!]!.title}, not counted`); continue; }
+        if (a === undefined || f === undefined) { add('SBN-EMISSIONS-LINK', 'A use link must run from an activity to a factor: it is not counted', u.key, true); notCounted.push('Use link not counted: it does not run from an activity to a factor'); continue; }
+        if (chosen.has(a)) { add('SBN-EMISSIONS-LINK', `${name(a)} uses more than one factor: only the first is used`, u.key, true); notCounted.push(`${name(a)} to ${factorBase[f]!.title}: the activity already uses ${factorBase[chosen.get(a)!]!.title}, not counted`); continue; }
         chosen.set(a, f);
     }
     // The activities: the numbers and the multiplication.
     const used = new Array<number>(factorBase.length).fill(0);
     const activities: EmissionsActivityRow[] = activitiesIn.map((o, i) => {
         const raw = clean(o.title), title = raw || `Activity ${i + 1}`;
-        if (!raw) add('DDN-EMISSIONS-NAME', 'This activity has no title', o.key, false, true);
-        else if (titles.has('a:' + same(raw))) add('DDN-EMISSIONS-DUPLICATE', `Two activities have the same title: ${raw}`, o.key); else titles.add('a:' + same(raw));
+        if (!raw) add('SBN-EMISSIONS-NAME', 'This activity has no title', o.key, false, true);
+        else if (titles.has('a:' + same(raw))) add('SBN-EMISSIONS-DUPLICATE', `Two activities have the same title: ${raw}`, o.key); else titles.add('a:' + same(raw));
         let scope: 1 | 2 | 3 | undefined, scopeText: string;
         const sRaw = written(o.scope);
-        if (sRaw === '') { add('DDN-EMISSIONS-SCOPE', `${title} has no scope`, o.key, false, true); scopeText = 'not written'; }
+        if (sRaw === '') { add('SBN-EMISSIONS-SCOPE', `${title} has no scope`, o.key, false, true); scopeText = 'not written'; }
         else if (sRaw === '1' || sRaw === '2' || sRaw === '3') { scope = Number(sRaw) as 1 | 2 | 3; scopeText = sRaw; }
-        else { add('DDN-EMISSIONS-SCOPE', `The scope of ${title} must be 1, 2 or 3, not ${sRaw}`, o.key, true); scopeText = `not read: ${sRaw}`; }
+        else { add('SBN-EMISSIONS-SCOPE', `The scope of ${title} must be 1, 2 or 3, not ${sRaw}`, o.key, true); scopeText = `not read: ${sRaw}`; }
         let amount: bigint | undefined, amountText: string;
-        if (written(o.amount) === '') { add('DDN-EMISSIONS-AMOUNT', `${title} has no amount`, o.key, false, true); amountText = 'not written'; }
-        else if ((amount = emissionsDecimal(o.amount, EMISSIONS_AMOUNT_DIGITS[0], EMISSIONS_AMOUNT_DIGITS[1])) === undefined) { add('DDN-EMISSIONS-AMOUNT', `The amount of ${title} must be a number of at most ${EMISSIONS_AMOUNT_DIGITS[0]} digits before the point and ${EMISSIONS_AMOUNT_DIGITS[1]} after it, not ${written(o.amount)}`, o.key, true); amountText = `not read: ${written(o.amount)}`; }
+        if (written(o.amount) === '') { add('SBN-EMISSIONS-AMOUNT', `${title} has no amount`, o.key, false, true); amountText = 'not written'; }
+        else if ((amount = emissionsDecimal(o.amount, EMISSIONS_AMOUNT_DIGITS[0], EMISSIONS_AMOUNT_DIGITS[1])) === undefined) { add('SBN-EMISSIONS-AMOUNT', `The amount of ${title} must be a number of at most ${EMISSIONS_AMOUNT_DIGITS[0]} digits before the point and ${EMISSIONS_AMOUNT_DIGITS[1]} after it, not ${written(o.amount)}`, o.key, true); amountText = `not read: ${written(o.amount)}`; }
         else amountText = emissionsFormat(amount, EMISSIONS_AMOUNT_DIGITS[1]);
         const unit = clean(o.unit), evidence = clean(o.evidence);
-        if (!unit) add('DDN-EMISSIONS-UNIT', `${title} has no unit`, o.key, false, true);
-        if (!evidence) add('DDN-EMISSIONS-EVIDENCE', `${title} has no evidence`, o.key, false, true);
+        if (!unit) add('SBN-EMISSIONS-UNIT', `${title} has no unit`, o.key, false, true);
+        if (!evidence) add('SBN-EMISSIONS-EVIDENCE', `${title} has no evidence`, o.key, false, true);
         const f = chosen.get(i) ?? -1, fr = f >= 0 ? factorBase[f]! : undefined;
         let factorText = 'no factor', kgText = 'not computed', tText = 'not computed', computed = false, kg: bigint | undefined;
         if (fr) {
             used[f]!++;
             factorText = `F${fr.number}: ${fr.valueText} kg CO2e per ${fr.per || 'not written'}`;
-            if (fr.per && unit && same(fr.per) !== same(unit)) { add('DDN-EMISSIONS-MISMATCH', `The unit of ${title} (${unit}) differs from the unit of ${fr.title} (${fr.per}): nothing is converted and it is not computed`, o.key, true); notComputed.push(`A${i + 1} ${title}: the unit ${unit} differs from the factor's ${fr.per}, no conversion`); }
+            if (fr.per && unit && same(fr.per) !== same(unit)) { add('SBN-EMISSIONS-MISMATCH', `The unit of ${title} (${unit}) differs from the unit of ${fr.title} (${fr.per}): nothing is converted and it is not computed`, o.key, true); notComputed.push(`A${i + 1} ${title}: the unit ${unit} differs from the factor's ${fr.per}, no conversion`); }
             else if (amount === undefined || fr.value === undefined) notComputed.push(`A${i + 1} ${title}: ${amount === undefined ? 'the amount' : 'the factor value'} is not read`);
             else {
                 computed = true; kg = amount * fr.value;
                 kgText = emissionsFormat(kg, EMISSIONS_AMOUNT_DIGITS[1] + EMISSIONS_FACTOR_DIGITS[1]); tText = emissionsTonnes(kg);
             }
-        } else { add('DDN-EMISSIONS-NOFACTOR', `${title} uses no factor: it has no emissions`, o.key); notComputed.push(`A${i + 1} ${title}: no factor`); }
+        } else { add('SBN-EMISSIONS-NOFACTOR', `${title} uses no factor: it has no emissions`, o.key); notComputed.push(`A${i + 1} ${title}: no factor`); }
         return { key: o.key, number: i + 1, title, unit, evidence, scopeText, scope, amountText, amount, factor: f, factorText, kgText, tText, computed, kg };
     });
     const factors: EmissionsFactorRow[] = factorBase.map((b, i) => ({ key: b.f.key, number: b.number, title: b.title, per: b.per, source: b.source, valueText: b.valueText, yearText: b.yearText, value: b.value, usedBy: used[i]! }));
@@ -181,6 +181,6 @@ export function computeEmissions(objectsIn: readonly EmissionsObjectInput[], use
     const none = activities.filter(a => a.scope === undefined);
     if (none.some(a => a.computed)) row('No valid scope', none, false);
     row('Total', activities, true);
-    if (!objectsIn.length) add('DDN-EMISSIONS-EMPTY', 'No activity or factor is written');
+    if (!objectsIn.length) add('SBN-EMISSIONS-EMPTY', 'No activity or factor is written');
     return { organisation, period, approach, activities, factors, totals, notComputed, notCounted, issues };
 }

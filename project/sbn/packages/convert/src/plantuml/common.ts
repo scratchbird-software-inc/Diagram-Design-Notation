@@ -9,7 +9,7 @@ export interface Context {
     readonly kind: string;
     /** `title …` (single line or block), already unquoted. */
     readonly title?: string;
-    /** `left to right direction` / `top to bottom direction`, as a DDN layout direction. */
+    /** `left to right direction` / `top to bottom direction`, as a SBN layout direction. */
     readonly direction?: 'down' | 'right';
     readonly header?: string;
     readonly footer?: string;
@@ -42,7 +42,7 @@ export function splitBlocks(text: string): Block[] {
 }
 
 const unquote = (value: string): string => { const t = value.trim(); return /^"[\s\S]*"$/.test(t) ? t.slice(1, -1) : t; };
-/** Text with PlantUML's creole line breaks and markup turned into plain text for a DDN label. */
+/** Text with PlantUML's creole line breaks and markup turned into plain text for a SBN label. */
 export const plain = (value: string): string => unquote(value).replace(/\\n|<br\s*\/?>|%n\(\)/gi, ' ').replace(/<\/?(?:b|i|u|s|w|color(?::[^>]*)?|size(?::[^>]*)?|font(?::[^>]*)?|back(?::[^>]*)?|&[^>]*)>/gi, '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\/\/([^/]+)\/\//g, '$1').replace(/__([^_]+)__/g, '$1').replace(/~~([^~]+)~~/g, '$1').replace(/\s+/g, ' ').trim();
 
 export interface Prepared { readonly includes?: readonly string[]; readonly lines: Line[]; readonly title?: string; readonly direction?: 'down' | 'right'; readonly header?: string; readonly footer?: string }
@@ -99,7 +99,7 @@ export function prepare(block: Block, notes: Notes): Prepared {
         if ((m = /^(header|footer)\s+(.+)$/i.exec(t))) { if (m[1]!.toLowerCase() === 'header') header = plain(m[2]!); else footer = plain(m[2]!); continue; }
         if (/^(header|footer)\s*$/i.test(t)) { group = { word: t.toLowerCase(), end: /^end\s*(header|footer)$/i, lines: [], line: n }; continue; }
         if (/^(legend|caption)\b/i.test(t)) { if (/^legend\b/i.test(t) && !/^legend\s+\S.*\bend\s*legend$/i.test(t)) group = { word: 'legend', end: /^end\s*legend$/i, lines: [], line: n }; else if (/^caption\s+\S/i.test(t)) notes.dropped(n, 'Caption not carried'); continue; }
-        if (/^skinparam\b/i.test(t)) { const open = (t.match(/\{/g)?.length ?? 0) - (t.match(/\}/g)?.length ?? 0); if (open > 0) skin = open; notes.dropped(n, 'skinparam styling not carried (DDN styles by diagram type and your own settings)'); continue; }
+        if (/^skinparam\b/i.test(t)) { const open = (t.match(/\{/g)?.length ?? 0) - (t.match(/\}/g)?.length ?? 0); if (open > 0) skin = open; notes.dropped(n, 'skinparam styling not carried (SBN styles by diagram type and your own settings)'); continue; }
         if (/^!(theme|pragma|style|startsub|endsub|import|assert|log|dump_memory|local|unquoted|return)\b/i.test(t)) { notes.dropped(n, `"${t.split(/\s/)[0]}" not carried`); continue; }
         if (/^<style>/i.test(t)) { notes.dropped(n, 'A <style> block is not carried'); group = { word: 'style', end: /^<\/style>$/i, lines: [], line: n }; continue; }
         if ((m = /^!include(?:url)?\s+.*?\b(C4(?:_\w+)?)(?:\.puml)?\s*>?\s*$/i.exec(t))) { includes.push(m[1]!); continue; }
@@ -121,7 +121,7 @@ export function prepare(block: Block, notes: Notes): Prepared {
 /** The diagram kinds this converter reads. A converter file exists for each. */
 export const PLANTUML_KINDS = ['sequence', 'class', 'object', 'activity', 'state', 'usecase', 'component', 'deployment', 'timing', 'er', 'c4', 'chen', 'mindmap', 'wbs', 'gantt', 'json', 'yaml', 'network', 'salt', 'ebnf'] as const;
 export type Kind = typeof PLANTUML_KINDS[number];
-/** PlantUML diagram types that have no DDN counterpart; reported, never guessed. */
+/** PlantUML diagram types that have no SBN counterpart; reported, never guessed. */
 export const PLANTUML_UNSUPPORTED = ['archimate', 'ditaa', 'dot', 'jcckit', 'latex', 'math', 'regex', 'files', 'wire', 'chronology', 'board', 'git', 'hcl', 'creole', 'def', 'flow', 'cmapx', 'bpm', 'packet', 'pie', 'quadrant', 'kanban'] as const;
 
 const START_TAGS: Record<string, Kind> = { mindmap: 'mindmap', wbs: 'wbs', gantt: 'gantt', json: 'json', yaml: 'yaml', nwdiag: 'network', salt: 'salt', ebnf: 'ebnf', chen: 'chen', chronology: 'gantt' };

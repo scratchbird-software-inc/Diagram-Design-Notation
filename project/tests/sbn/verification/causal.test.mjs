@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/causal.js')));
-const example=readFileSync('website/examples/basics/210-causal-loop.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/causal.js')));
+const example=readFileSync('website/examples/basics/210-causal-loop.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -16,7 +16,7 @@ const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=(x,pad)=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`${' '.repeat(pad)}metadata.x_causal.${k} ${val(v)}`).join('\n');
 const variable=(id,title,x={})=>`    element ${id} as object${title?' : '+title:''}\n`+(Object.keys(x).length?`        with\n${meta(x,12)}\n`:'');
 const link=(a,b,x={})=>`    connect ${a} to ${b} as assoc\n`+(Object.keys(x).length?`        with\n${meta(x,12)}\n`:'');
-const view=(...parts)=>`version ddn-next-1\n\nview V as causal.loop@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as causal.loop@1\n    with\n        id "v"\n${parts.join('')}`;
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
 const ring=variable('A','Savings')+variable('B','Interest')+link('A','B',{polarity:'positive'})+link('B','A',{polarity:'positive'});
 // The independent enumerator, written from the chapter: every ordering of every subset of variables that starts at its lowest variable is a candidate; it is a loop when each step and the closing step are links;
@@ -66,7 +66,7 @@ test('a complete graph of four variables has 20 loops, of five exactly 84: the l
  const five=compute(5,complete(5)),all=brute(5,complete(5));
  assert.equal(all.length,84);assert.deepEqual([1,2,3,4,5].map(k=>all.filter(l=>l.length===k).length),[0,10,20,30,24]);
  assert.equal(five.loops.length,64);assert.equal(five.more,true);assert.deepEqual(five.loops.map(l=>l.path),all.slice(0,64));
- assert.ok(five.issues.some(i=>i.code==='DDN-CAUSAL-LIMIT'));
+ assert.ok(five.issues.some(i=>i.code==='SBN-CAUSAL-LIMIT'));
  assert.equal(q.causalCaption(5,20,five.loops,five.more).includes('loops listed'),true);
 });
 test('the search stops on a graph with very many loops and on a long ring (bounded work, no recursion)',()=>{
@@ -76,7 +76,7 @@ test('the search stops on a graph with very many loops and on a long ring (bound
 });
 test('only the first 40 variables are searched; the ring through the 41st is not found, and a warning says so',()=>{
  const edges=[...Array.from({length:41},(_,i)=>[i,(i+1)%41]),[1,0]],r=compute(41,edges);
- assert.deepEqual(r.loops.map(l=>l.path),[[0,1]]);assert.ok(r.issues.some(i=>i.code==='DDN-CAUSAL-LIMIT'&&i.key==='v40'));
+ assert.deepEqual(r.loops.map(l=>l.path),[[0,1]]);assert.ok(r.issues.some(i=>i.code==='SBN-CAUSAL-LIMIT'&&i.key==='v40'));
 });
 test('polarity words and signs; a missing or wrong polarity is in no loop',()=>{
  assert.deepEqual([' Positive ','NEGATIVE','+','-','',  'maybe',undefined].map(q.causalSign),[1,-1,1,-1,0,0,0]);
@@ -86,7 +86,7 @@ test('polarity words and signs; a missing or wrong polarity is in no loop',()=>{
 test('a repeated link is kept once (the first written); a link to a non-variable is not drawn',()=>{
  const r=q.computeCausal([{key:'a',title:'A'},{key:'b',title:'B'}],[{key:'1',from:'a',to:'b',polarity:'+'},{key:'2',from:'a',to:'b',polarity:'-',note:'second'},{key:'3',from:'b',to:'x',polarity:'+'}]);
  assert.equal(r.links.length,1);assert.equal(r.links[0].sign,1);assert.equal(r.notDrawn.length,2);assert.ok(r.notDrawn[0].includes('second'));
- assert.deepEqual(r.issues.map(i=>[i.code,!!i.error]),[['DDN-CAUSAL-LINK',false],['DDN-CAUSAL-LINK',true]]);
+ assert.deepEqual(r.issues.map(i=>[i.code,!!i.error]),[['SBN-CAUSAL-LINK',false],['SBN-CAUSAL-LINK',true]]);
 });
 test('the caption',()=>{
  assert.equal(q.causalCaption(1,1,[],false),'1 variable, 1 link, 0 loops (0 reinforcing, 0 balancing)');
@@ -97,22 +97,22 @@ test('a clean diagram has no diagnostic at either level',async()=>{
 });
 test('a missing polarity is a warning while drafting and an error in a review; a wrong one is an error in both',async()=>{
  const text=variable('A','Savings')+variable('B','Interest')+link('A','B',{polarity:'positive'})+link('B','A');
- assert.equal(sev(await draft(text),'DDN-CAUSAL-POLARITY'),'warning');assert.equal(sev(await run(text),'DDN-CAUSAL-POLARITY'),'error');
+ assert.equal(sev(await draft(text),'SBN-CAUSAL-POLARITY'),'warning');assert.equal(sev(await run(text),'SBN-CAUSAL-POLARITY'),'error');
  const wrong=variable('A','Savings')+variable('B','Interest')+link('A','B',{polarity:'maybe'});
- assert.equal(sev(await draft(wrong),'DDN-CAUSAL-POLARITY'),'error');assert.equal(sev(await run(wrong),'DDN-CAUSAL-POLARITY'),'error');
+ assert.equal(sev(await draft(wrong),'SBN-CAUSAL-POLARITY'),'error');assert.equal(sev(await run(wrong),'SBN-CAUSAL-POLARITY'),'error');
 });
 test('the draft view can be edited progressively: a variable and then a link with no polarity do not error while drafting',async()=>{
  const one=await draft(variable('A','Savings'));assert.ok(!one.diagnostics.some(d=>d.severity==='error'),JSON.stringify(one.diagnostics));
  const two=await draft(variable('A','Savings')+variable('B','Interest')+link('A','B'));assert.ok(!two.diagnostics.some(d=>d.severity==='error'),JSON.stringify(two.diagnostics));
 });
 test('titles, links and kinds',async()=>{
- const dup=await run(variable('A','Stock')+variable('B','STOCK')+link('A','B',{polarity:'+'})+link('B','A',{polarity:'+'}));assert.equal(sev(dup,'DDN-CAUSAL-VARIABLE'),'warning');
- const alone=await run(ring+variable('C','Weather'));assert.equal(sev(alone,'DDN-CAUSAL-VARIABLE'),'warning');
- const un=q.computeCausal([{key:'a',title:'A'},{key:'b',title:''}],[{key:'l',from:'a',to:'b',polarity:'+'}]);assert.deepEqual(un.issues.map(i=>[i.code,!!i.incomplete]),[['DDN-CAUSAL-VARIABLE',true]]);
- const twice=await run(ring+link('A','B',{polarity:'negative'}));assert.equal(sev(twice,'DDN-CAUSAL-LINK'),'warning');
- const kind=await run(variable('A','Savings',{kind:'stock'})+variable('B','Interest')+link('A','B',{kind:'flow',polarity:'+'}));assert.deepEqual(codes(kind).filter(c=>c==='DDN-CAUSAL-KIND').length,2);assert.equal(sev(kind,'DDN-CAUSAL-KIND'),'error');
- const wrongPlace=await run(variable('A','Savings',{kind:'link'})+variable('B','Interest')+link('A','B',{kind:'variable',polarity:'+'}));assert.equal(codes(wrongPlace).filter(c=>c==='DDN-CAUSAL-OUTSIDE').length,2);assert.equal(sev(wrongPlace,'DDN-CAUSAL-OUTSIDE'),'error');
- const empty=await run('');assert.equal(sev(empty,'DDN-CAUSAL-EMPTY'),'warning');
+ const dup=await run(variable('A','Stock')+variable('B','STOCK')+link('A','B',{polarity:'+'})+link('B','A',{polarity:'+'}));assert.equal(sev(dup,'SBN-CAUSAL-VARIABLE'),'warning');
+ const alone=await run(ring+variable('C','Weather'));assert.equal(sev(alone,'SBN-CAUSAL-VARIABLE'),'warning');
+ const un=q.computeCausal([{key:'a',title:'A'},{key:'b',title:''}],[{key:'l',from:'a',to:'b',polarity:'+'}]);assert.deepEqual(un.issues.map(i=>[i.code,!!i.incomplete]),[['SBN-CAUSAL-VARIABLE',true]]);
+ const twice=await run(ring+link('A','B',{polarity:'negative'}));assert.equal(sev(twice,'SBN-CAUSAL-LINK'),'warning');
+ const kind=await run(variable('A','Savings',{kind:'stock'})+variable('B','Interest')+link('A','B',{kind:'flow',polarity:'+'}));assert.deepEqual(codes(kind).filter(c=>c==='SBN-CAUSAL-KIND').length,2);assert.equal(sev(kind,'SBN-CAUSAL-KIND'),'error');
+ const wrongPlace=await run(variable('A','Savings',{kind:'link'})+variable('B','Interest')+link('A','B',{kind:'variable',polarity:'+'}));assert.equal(codes(wrongPlace).filter(c=>c==='SBN-CAUSAL-OUTSIDE').length,2);assert.equal(sev(wrongPlace,'SBN-CAUSAL-OUTSIDE'),'error');
+ const empty=await run('');assert.equal(sev(empty,'SBN-CAUSAL-EMPTY'),'warning');
 });
 test('no loop and no judgement: a diagram with no loop has no diagnostic about it',async()=>{
  const r=await run(variable('A','Rain')+variable('B','Yield')+link('A','B',{polarity:'+'}));assert.deepEqual(codes(r),[]);

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,52 +26,52 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.vectors::model.source" as "dataset"
+element "sbn.usecases.vectors::model.source" as "dataset"
     with
-        id "ddn.usecases.vectors::model.source"
+        id "sbn.usecases.vectors::model.source"
         title "Product descriptions"
 
 
-element "ddn.usecases.vectors::model.embedding" as "activity"
+element "sbn.usecases.vectors::model.embedding" as "activity"
     with
-        id "ddn.usecases.vectors::model.embedding"
+        id "sbn.usecases.vectors::model.embedding"
         title "Build embeddings"
         description "Record the embedding model and preprocessing version before implementation approval."
 
 
-element "ddn.usecases.vectors::model.index.product_id" as "field"
+element "sbn.usecases.vectors::model.index.product_id" as "field"
     with
-        id "ddn.usecases.vectors::model.index.product_id"
+        id "sbn.usecases.vectors::model.index.product_id"
         title "product_id"
         content
             parent
-                id "ddn.usecases.vectors::model.index"
+                id "sbn.usecases.vectors::model.index"
             ordinal 0
 
 
-element "ddn.usecases.vectors::model.index.embedding" as "field"
+element "sbn.usecases.vectors::model.index.embedding" as "field"
     with
-        id "ddn.usecases.vectors::model.index.embedding"
+        id "sbn.usecases.vectors::model.index.embedding"
         title "embedding"
         content
             parent
-                id "ddn.usecases.vectors::model.index"
+                id "sbn.usecases.vectors::model.index"
             ordinal 1
 
 
-element "ddn.usecases.vectors::model.index.model_version" as "field"
+element "sbn.usecases.vectors::model.index.model_version" as "field"
     with
-        id "ddn.usecases.vectors::model.index.model_version"
+        id "sbn.usecases.vectors::model.index.model_version"
         title "model_version"
         content
             parent
-                id "ddn.usecases.vectors::model.index"
+                id "sbn.usecases.vectors::model.index"
             ordinal 2
 
 
-element "ddn.usecases.vectors::model.index" as "vector"
+element "sbn.usecases.vectors::model.index" as "vector"
     with
-        id "ddn.usecases.vectors::model.index"
+        id "sbn.usecases.vectors::model.index"
         title "Product vectors"
         facets
             authority
@@ -83,11 +83,11 @@ element "ddn.usecases.vectors::model.index" as "vector"
                 layout_group "derived"
         members
             item
-                id "ddn.usecases.vectors::model.index.product_id"
+                id "sbn.usecases.vectors::model.index.product_id"
             item
-                id "ddn.usecases.vectors::model.index.embedding"
+                id "sbn.usecases.vectors::model.index.embedding"
             item
-                id "ddn.usecases.vectors::model.index.model_version"
+                id "sbn.usecases.vectors::model.index.model_version"
         data
             columns
                 item
@@ -132,48 +132,48 @@ element "ddn.usecases.vectors::model.index" as "vector"
                     item null
 
 
-relation "ddn.usecases.vectors::model.r_input" as "consumed"
+relation "sbn.usecases.vectors::model.r_input" as "consumed"
     with
-        id "ddn.usecases.vectors::model.r_input"
+        id "sbn.usecases.vectors::model.r_input"
         title "used as input by"
         endpoints
             item
                 definition
-                    id "ddn.usecases.vectors::model.source"
+                    id "sbn.usecases.vectors::model.source"
             item
                 definition
-                    id "ddn.usecases.vectors::model.embedding"
+                    id "sbn.usecases.vectors::model.embedding"
 
 
-relation "ddn.usecases.vectors::model.r_output" as "generates"
+relation "sbn.usecases.vectors::model.r_output" as "generates"
     with
-        id "ddn.usecases.vectors::model.r_output"
+        id "sbn.usecases.vectors::model.r_output"
         title "generates"
         endpoints
             item
                 definition
-                    id "ddn.usecases.vectors::model.embedding"
+                    id "sbn.usecases.vectors::model.embedding"
             item
                 definition
-                    id "ddn.usecases.vectors::model.index"
+                    id "sbn.usecases.vectors::model.index"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "16 / Vector and embedding lineage"
         selection
             include
                 item
-                    id "ddn.usecases.vectors::model.source"
+                    id "sbn.usecases.vectors::model.source"
                 item
-                    id "ddn.usecases.vectors::model.embedding"
+                    id "sbn.usecases.vectors::model.embedding"
                 item
-                    id "ddn.usecases.vectors::model.index"
+                    id "sbn.usecases.vectors::model.index"
                 item
-                    id "ddn.usecases.vectors::model.r_input"
+                    id "sbn.usecases.vectors::model.r_input"
                 item
-                    id "ddn.usecases.vectors::model.r_output"
+                    id "sbn.usecases.vectors::model.r_output"
         style
             look "neo"
         layout
@@ -190,18 +190,18 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.vectors::model.source" named "appearance:diagram:ddn.usecases.vectors::model.source"
+    use "sbn.usecases.vectors::model.source" named "appearance:diagram:sbn.usecases.vectors::model.source"
         with
-            id "appearance:diagram:ddn.usecases.vectors::model.source"
+            id "appearance:diagram:sbn.usecases.vectors::model.source"
 
-    use "ddn.usecases.vectors::model.embedding" named "appearance:diagram:ddn.usecases.vectors::model.embedding"
+    use "sbn.usecases.vectors::model.embedding" named "appearance:diagram:sbn.usecases.vectors::model.embedding"
         with
-            id "appearance:diagram:ddn.usecases.vectors::model.embedding"
+            id "appearance:diagram:sbn.usecases.vectors::model.embedding"
             body "notes"
 
-    use "ddn.usecases.vectors::model.index" named "appearance:diagram:ddn.usecases.vectors::model.index"
+    use "sbn.usecases.vectors::model.index" named "appearance:diagram:sbn.usecases.vectors::model.index"
         with
-            id "appearance:diagram:ddn.usecases.vectors::model.index"
+            id "appearance:diagram:sbn.usecases.vectors::model.index"
             body "columns"
             column_visibility
                 field "shown"
@@ -213,10 +213,10 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.vectors::model.r_input" named "appearance:diagram:ddn.usecases.vectors::model.r_input"
+    use "sbn.usecases.vectors::model.r_input" named "appearance:diagram:sbn.usecases.vectors::model.r_input"
         with
-            id "appearance:diagram:ddn.usecases.vectors::model.r_input"
+            id "appearance:diagram:sbn.usecases.vectors::model.r_input"
 
-    use "ddn.usecases.vectors::model.r_output" named "appearance:diagram:ddn.usecases.vectors::model.r_output"
+    use "sbn.usecases.vectors::model.r_output" named "appearance:diagram:sbn.usecases.vectors::model.r_output"
         with
-            id "appearance:diagram:ddn.usecases.vectors::model.r_output"
+            id "appearance:diagram:sbn.usecases.vectors::model.r_output"

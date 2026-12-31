@@ -3,7 +3,7 @@ import { themeInfo } from '../../defaults/src/index.js';
 import { metadata, line, label, box, polygon, rounded, type Point } from './graph-glyphs.js';
 import { object, pathValue, refKey, titleOf, type LocatedRecord, type DataRecord } from './model.js';
 import type { ProjectedRecord } from './project-core.js';
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { computeScor, scorCaption, scorCounts } from '../../profiles/src/scor.js';
 /**
  * scor.map@1 (catalogue C151): one SCOR DS high-level map. A caption strip (c categories used, s sub-processes, m measures) stands on top. Under it the seven categories in a fixed arrangement: Orchestrate as a band across the

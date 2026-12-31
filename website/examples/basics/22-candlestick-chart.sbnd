@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:candlestick"
     with
@@ -27,9 +27,9 @@ publication "publication:candlestick"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.candlestick-chart::trading.d1" as "record"
+element "sbn.examples.candlestick-chart::trading.d1" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d1"
+        id "sbn.examples.candlestick-chart::trading.d1"
         title "Session 2026-03-02"
         metadata
             x_record
@@ -41,9 +41,9 @@ element "ddn.examples.candlestick-chart::trading.d1" as "record"
                 unit "CAD"
 
 
-element "ddn.examples.candlestick-chart::trading.d2" as "record"
+element "sbn.examples.candlestick-chart::trading.d2" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d2"
+        id "sbn.examples.candlestick-chart::trading.d2"
         title "Session 2026-03-03"
         metadata
             x_record
@@ -55,9 +55,9 @@ element "ddn.examples.candlestick-chart::trading.d2" as "record"
                 unit "CAD"
 
 
-element "ddn.examples.candlestick-chart::trading.d3" as "record"
+element "sbn.examples.candlestick-chart::trading.d3" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d3"
+        id "sbn.examples.candlestick-chart::trading.d3"
         title "Session 2026-03-04"
         metadata
             x_record
@@ -69,9 +69,9 @@ element "ddn.examples.candlestick-chart::trading.d3" as "record"
                 unit "CAD"
 
 
-element "ddn.examples.candlestick-chart::trading.d4" as "record"
+element "sbn.examples.candlestick-chart::trading.d4" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d4"
+        id "sbn.examples.candlestick-chart::trading.d4"
         title "Session 2026-03-05"
         metadata
             x_record
@@ -83,9 +83,9 @@ element "ddn.examples.candlestick-chart::trading.d4" as "record"
                 unit "CAD"
 
 
-element "ddn.examples.candlestick-chart::trading.d5" as "record"
+element "sbn.examples.candlestick-chart::trading.d5" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d5"
+        id "sbn.examples.candlestick-chart::trading.d5"
         title "Session 2026-03-06"
         metadata
             x_record
@@ -97,9 +97,9 @@ element "ddn.examples.candlestick-chart::trading.d5" as "record"
                 unit "CAD"
 
 
-element "ddn.examples.candlestick-chart::trading.d6" as "record"
+element "sbn.examples.candlestick-chart::trading.d6" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d6"
+        id "sbn.examples.candlestick-chart::trading.d6"
         title "Session 2026-03-09"
         metadata
             x_record
@@ -111,9 +111,9 @@ element "ddn.examples.candlestick-chart::trading.d6" as "record"
                 unit "CAD"
 
 
-element "ddn.examples.candlestick-chart::trading.d7" as "record"
+element "sbn.examples.candlestick-chart::trading.d7" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d7"
+        id "sbn.examples.candlestick-chart::trading.d7"
         title "Session 2026-03-10"
         metadata
             x_record
@@ -125,9 +125,9 @@ element "ddn.examples.candlestick-chart::trading.d7" as "record"
                 unit "CAD"
 
 
-element "ddn.examples.candlestick-chart::trading.d8" as "record"
+element "sbn.examples.candlestick-chart::trading.d8" as "record"
     with
-        id "ddn.examples.candlestick-chart::trading.d8"
+        id "sbn.examples.candlestick-chart::trading.d8"
         title "Session 2026-03-11"
         metadata
             x_record
@@ -156,21 +156,21 @@ view "candlestick" as "chart.candlestick@1"
             options
                 records
                     item
-                        id "ddn.examples.candlestick-chart::trading.d1"
+                        id "sbn.examples.candlestick-chart::trading.d1"
                     item
-                        id "ddn.examples.candlestick-chart::trading.d2"
+                        id "sbn.examples.candlestick-chart::trading.d2"
                     item
-                        id "ddn.examples.candlestick-chart::trading.d3"
+                        id "sbn.examples.candlestick-chart::trading.d3"
                     item
-                        id "ddn.examples.candlestick-chart::trading.d4"
+                        id "sbn.examples.candlestick-chart::trading.d4"
                     item
-                        id "ddn.examples.candlestick-chart::trading.d5"
+                        id "sbn.examples.candlestick-chart::trading.d5"
                     item
-                        id "ddn.examples.candlestick-chart::trading.d6"
+                        id "sbn.examples.candlestick-chart::trading.d6"
                     item
-                        id "ddn.examples.candlestick-chart::trading.d7"
+                        id "sbn.examples.candlestick-chart::trading.d7"
                     item
-                        id "ddn.examples.candlestick-chart::trading.d8"
+                        id "sbn.examples.candlestick-chart::trading.d8"
                 mark "candlestick"
                 x "metadata.x_record.day"
                 x_type "date"

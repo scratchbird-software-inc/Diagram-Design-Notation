@@ -4,7 +4,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 ## Required outcome
 
-Selecting a DDN subtype must select a **complete, versioned default contract**, not merely a renderer and a few preferred settings. The contract must answer what every applicable omitted property means for its workarea, view, placed view, element role, relation role, field/port/detail role and publication context. This is a language/file requirement; a reader must not invent its own undocumented defaults.
+Selecting a SBN subtype must select a **complete, versioned default contract**, not merely a renderer and a few preferred settings. The contract must answer what every applicable omitted property means for its workarea, view, placed view, element role, relation role, field/port/detail role and publication context. This is a language/file requirement; a reader must not invent its own undocumented defaults.
 
 The owner has confirmed that these defaults belong in the consolidated contract. General standard defaults are hardcoded into the interpreting software by version; changing them requires a new version. The required property reference codex states the settable properties and omission results per catalogue/element. Files need not embed or remotely retrieve the general default tables. See [files and the property codex](07-files-workarea-and-property-codex.md). The resolution details and example values below remain proposed choices under file > CSS > standard.
 
@@ -12,7 +12,7 @@ The owner has confirmed that these defaults belong in the consolidated contract.
 
 A registered default profile identifies its version, method, ordered subtype lineage, selected bounded profile, applicable catalogue recipe or declared recipe combination, owner kinds and role/variant selectors. It lists its inherited default profiles, its overrides, property applicability and rule references. One declaration can select these dependencies without spelling out their values.
 
-The lookup context is `(catalogue use, method, subtype, profile version, owner, role, role variant)`. For example, an ERD catalogue entry can select native conceptual DDN, crow's-foot or Chen routes. Those routes do not share one indiscriminate ERD default table. A mind-map root and ordinary topic can have distinct text defaults even when both use the existing `object` role.
+The lookup context is `(catalogue use, method, subtype, profile version, owner, role, role variant)`. For example, an ERD catalogue entry can select native conceptual SBN, crow's-foot or Chen routes. Those routes do not share one indiscriminate ERD default table. A mind-map root and ordinary topic can have distinct text defaults even when both use the existing `object` role.
 
 Catalogue membership alone does not activate a preset. A view can be useful to several catalogue processes without its appearance changing when a documentation tag is added. The selected subtype supplies its normal default context. A process-specific variant is selected deliberately through its registered context; a multi-recipe context must declare how its defaults compose. Never choose the first catalogue tag, merge every referenced process, or infer a profile from the visible objects.
 
@@ -42,7 +42,7 @@ There must be no unexplained blank default cell. The allowed omission results ar
 - **Required when:** omission is permitted until a named declaration/purpose/stage requires a value; then the file is explicitly incomplete.
 - **Derived:** a named deterministic rule, with inputs and treatment of missing/ambiguous inputs.
 - **Generated on creation:** a rule allocates a value, such as identity, that is subsequently saved; it is not regenerated on each read.
-- **Session or host supplied:** not ordinary authored DDN file information. Its absence cannot be filled by a semantic preset.
+- **Session or host supplied:** not ordinary authored SBN file information. Its absence cannot be filled by a semantic preset.
 
 For a conditional row, enumerate its permitted branches and an explicit fallback. Examples include body mode, chart mark, selected relation role, publication mode and optional feature activation. No arbitrary program is required to resolve a default. `Auto` must name a documented algorithm/policy rather than mean “whatever this viewer chooses.”
 
@@ -81,12 +81,12 @@ Creation, persistent omission and derived presentation are distinct. The designe
 
 ## Worked mind-map and ERD comparison
 
-The table below specifies concrete proposed defaults for comparison. `ddn::mindmap` is an illustrative subtype spelling bound here to the existing bounded `mindmap.basic@1` contract. `ddn::erd` is an illustrative native conceptual context over `ddn@1`, not an alias for Chen or crow's-foot. Final grammar and registrations remain part of the consolidated language work.
+The table below specifies concrete proposed defaults for comparison. `sbn::mindmap` is an illustrative subtype spelling bound here to the existing bounded `mindmap.basic@1` contract. `sbn::erd` is an illustrative native conceptual context over `sbn@1`, not an alias for Chen or crow's-foot. Final grammar and registrations remain part of the consolidated language work.
 
 | Concern | Native mind-map example | Native conceptual ERD example |
 | --- | --- | --- |
 | Catalogue use | C093/C131; retained mind-map capability BF056 | C088; native progressive ERD |
-| Selected profile | `mindmap.basic@1` | `ddn@1` with the native ERD context |
+| Selected profile | `mindmap.basic@1` | `sbn@1` with the native ERD context |
 | View layout | `mindmap` | `grid` for unplaced objects; explicit placements remain respected |
 | Automatic placement | Enabled | Enabled for objects without explicit placement |
 | Connector routing | Curved, Bézier | Orthogonal |
@@ -109,7 +109,7 @@ The table below specifies concrete proposed defaults for comparison. `ddn::mindm
 
 Both inherit the remaining applicable shared surface values from the versioned common contract. That includes opacity, borders, padding, minimum sizes, publication margins, text fitting and explicit asset/error policies. A final expanded profile must list those inherited values with provenance; “same as common” is a compact authored profile definition, not an excuse to omit them from the reference tables.
 
-The retained `mindmap.basic@1` profile has a one-root, at-most-one-parent, acyclic completion rule and requires mind-map layout. Those are explicit restrictions of that bounded profile, not rules imposed on every future DDN brainstorming subtype. In draft, unresolved/incomplete structure remains diagnosed. The native conceptual ERD does not acquire crow's-foot cardinality requirements; explicitly selecting `erd.crowfoot@1` activates that separate contract.
+The retained `mindmap.basic@1` profile has a one-root, at-most-one-parent, acyclic completion rule and requires mind-map layout. Those are explicit restrictions of that bounded profile, not rules imposed on every future SBN brainstorming subtype. In draft, unresolved/incomplete structure remains diagnosed. The native conceptual ERD does not acquire crow's-foot cardinality requirements; explicitly selecting `erd.crowfoot@1` activates that separate contract.
 
 The ERD grid preference, root-title size and topic placeholder above are new proposed presentation choices. They do not change source labels or add a new core element type. Other existing diagram profiles retain their distinct symbols, role contracts and completion purposes.
 
@@ -118,12 +118,12 @@ The ERD grid preference, root-title size and topic placeholder above are new pro
 These are explicit author-intent sketches, not a finalized parser grammar. The subsequent [readable authoring proposal](02-readable-authoring.md) removes repeated type words and wrappers from the ordinary short form:
 
 ```text
-view Planning ddn::mindmap
+view Planning sbn::mindmap
     topic Product
         topic Customers
         topic Delivery
 
-view Data ddn::erd
+view Data sbn::erd
     entity Customer
     entity Order
 ```

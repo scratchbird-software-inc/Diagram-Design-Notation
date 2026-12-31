@@ -26,7 +26,7 @@ a Kanban column or a process phase. An objective is an `object`, the plain box. 
 the perspective that holds it, which makes it a member of that perspective (the same way a Kanban card is in its column).
 
 The hypothesis is `sysml.trace`, the same plain directed link the interrelationship diagram uses: it is an existing directed link between
-any two elements that claims nothing stronger than "is connected to", with the arrowhead at the target. DDN has no relation role called
+any two elements that claims nothing stronger than "is connected to", with the arrowhead at the target. SBN has no relation role called
 "hypothesis" or "causes", and none is added. In this profile the rule gives the direction its meaning:
 **`connect A to B as sysml.trace` says the author believes that achieving A helps achieve B.**
 
@@ -56,7 +56,7 @@ There are no view options.
   are drawn under the boxes: they may cross each other and may pass behind other boxes. Two hypotheses between the same two objectives,
   one each way, are drawn side by side.
 - A small **number badge** on each arrow (1, 2, 3 ... in the order written; the badge of the Double Diamond), and under the caption a **numbered list**, one line for each hypothesis in the order written:
-  `n. <from objective> to <to objective>: <hypothesis> (<strength>)`, wrapped, with the strength only when written. A hypothesis with no text is listed as `(no hypothesis written)` (the warning `DDN-SMAP-HYPOTHESIS` is unchanged).
+  `n. <from objective> to <to objective>: <hypothesis> (<strength>)`, wrapped, with the strength only when written. A hypothesis with no text is listed as `(no hypothesis written)` (the warning `SBN-SMAP-HYPOTHESIS` is unchanged).
   The list grows the drawing's height, so no authored text is ever hidden for lack of room. The text is never drawn on the arrows.
 - A **caption** under the last band: `p perspectives, o objectives, h hypotheses`.
 
@@ -69,13 +69,13 @@ The drawing arithmetic is in `standard/presentation/rendering-strategy-map.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-SMAP-KIND` | error, or warning while drafting | a kind that is neither `perspective` nor `objective` is always an error; a missing kind is a warning while drafting and an error in a review |
-| `DDN-SMAP-PERSPECTIVE` | error | an objective is in no perspective; or an objective says it is a perspective, or a perspective says it is an objective |
-| `DDN-SMAP-SELF` | error | a hypothesis runs from an objective to itself |
-| `DDN-SMAP-DUPLICATE` | warning | the same hypothesis (the same two objectives, the same direction) is written twice |
-| `DDN-SMAP-HYPOTHESIS` | warning while drafting, error in a review | a hypothesis has no `hypothesis` text, because a bare arrow could be read as proven |
-| `DDN-SMAP-EMPTY` | warning | a perspective holds no objective |
-| `DDN-SMAP-ORPHAN` | warning | an objective has no hypothesis in or out, in a map of two or more objectives |
+| `SBN-SMAP-KIND` | error, or warning while drafting | a kind that is neither `perspective` nor `objective` is always an error; a missing kind is a warning while drafting and an error in a review |
+| `SBN-SMAP-PERSPECTIVE` | error | an objective is in no perspective; or an objective says it is a perspective, or a perspective says it is an objective |
+| `SBN-SMAP-SELF` | error | a hypothesis runs from an objective to itself |
+| `SBN-SMAP-DUPLICATE` | warning | the same hypothesis (the same two objectives, the same direction) is written twice |
+| `SBN-SMAP-HYPOTHESIS` | warning while drafting, error in a review | a hypothesis has no `hypothesis` text, because a bare arrow could be read as proven |
+| `SBN-SMAP-EMPTY` | warning | a perspective holds no objective |
+| `SBN-SMAP-ORPHAN` | warning | an objective has no hypothesis in or out, in a map of two or more objectives |
 
 There is no check on the direction of a hypothesis between perspectives: up, down and sideways are all the author's belief. There is no
 check that a hypothesis is true. The picture is still drawn when a warning or an error is reported.
@@ -91,4 +91,4 @@ check that a hypothesis is true. The picture is still drawn when a warning or an
 - **Several maps on one page.** One view is one map.
 - **Avoiding crossings.** The arrows are straight.
 
-Gallery example: `website/examples/basics/171-strategy-map.ddn`.
+Gallery example: `website/examples/basics/171-strategy-map.sbnd`.

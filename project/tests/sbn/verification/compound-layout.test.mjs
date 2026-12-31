@@ -3,17 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
 import {readFileSync} from 'node:fs';
-const {graphLayout} = await import(pathToFileURL(resolve(output, 'ddn/packages/presentation/src/graph-layouts.js')));
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const {graphLayout} = await import(pathToFileURL(resolve(output, 'sbn/packages/presentation/src/graph-layouts.js')));
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {createCompletePresentationPack} = await load('presentation');
 const {getProfile} = await load('profiles');
 const context = {checkpoint: async () => {}};
 /** Element boxes of one gallery view, keyed by element id, projected as the website does. */
 async function viewBoxes(entry, id, profile) {
-    const initial = JSON.parse(readFileSync(`website/${entry}.js`, 'utf8').replace(/^window\.DDN_SITE_INITIAL=/, '').replace(/;\s*$/, ''));
+    const initial = JSON.parse(readFileSync(`website/${entry}.js`, 'utf8').replace(/^window\.SBN_SITE_INITIAL=/, '').replace(/;\s*$/, ''));
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try {
         await runtime.open(initial.sources);
@@ -57,8 +57,8 @@ test('without groups the layered layout is unchanged by the compound setting', (
 });
 
 test('order fulfilment activity (two swimlanes): the flow runs left to right through both lanes', async () => {
-    const boxes = await viewBoxes('examples/basics/45-activity-diagram.ddn', 'fulfilment', 'uml.activity@1');
-    const x = id => { const b = boxes.get('ddn.examples.activitydiagram::order.' + id); assert.ok(b, id + ' is drawn'); return b.x + b.width / 2; };
+    const boxes = await viewBoxes('examples/basics/45-activity-diagram.sbnd', 'fulfilment', 'uml.activity@1');
+    const x = id => { const b = boxes.get('sbn.examples.activitydiagram::order.' + id); assert.ok(b, id + ' is drawn'); return b.x + b.width / 2; };
     for (const [from, to] of [['start', 'fork'], ['fork', 'pick_items'], ['fork', 'take_payment'], ['pick_items', 'join'], ['take_payment', 'join'], ['join', 'end']])
         assert.ok(x(from) < x(to), `${from} (${x(from)}) is left of ${to} (${x(to)})`);
 });

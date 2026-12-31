@@ -1,8 +1,8 @@
-DDN RECIPE ladder.basic@1: Ladder logic rung
+SBN RECIPE ladder.basic@1: Ladder logic rung
 USE FOR: Show control logic as a rung of contacts that power a coil.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Pump as ladder.basic@1 : Pump control
     element Start as ladder.contact : START
@@ -23,4 +23,4 @@ NOTES:
 - Titles are the tag names, usually in capitals. One chain of series links is one rung.
 - Do not use form or mode values other than those listed; leave out timers (fbd.block) and jumps.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

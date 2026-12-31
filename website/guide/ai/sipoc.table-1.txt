@@ -1,8 +1,8 @@
-DDN RECIPE sipoc.table@1: SIPOC table
+SBN RECIPE sipoc.table@1: SIPOC table
 USE FOR: Where does this process start and end, and who supplies it, receives it, and what goes in and out?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Delivery as sipoc.table@1
     with
@@ -41,4 +41,4 @@ NOTES:
 - A link is `connect A to B as assoc` between neighbouring columns only (else a warning).
 - Left out: swim lanes, flows, measures.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

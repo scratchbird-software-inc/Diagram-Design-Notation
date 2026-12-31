@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 workarea Shop
     with
@@ -10,10 +10,10 @@ element Invoice as entity
     with
         style.theme night
 
-view "Uses the workarea theme" as "ddn@1"
+view "Uses the workarea theme" as "sbn@1"
     use Customer
 
-view "Own theme" as "ddn@1"
+view "Own theme" as "sbn@1"
     with
         style.theme forest
     use Customer

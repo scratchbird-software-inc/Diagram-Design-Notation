@@ -34,7 +34,7 @@ export function stageRuntimePackages({repository, buildRoot, selected}) {
     for (const [name, version] of Object.entries(dependencies)) {
       if (typeof version !== 'string' || !version.startsWith('workspace:')) continue;
       if (!packageName.test(name) || !byName.has(name)) throw Error(`Workspace dependency is absent from compilation: ${name}`);
-      if (item.manifest.name.startsWith('@ddn/') && name.startsWith('@weaver/')) throw Error('DDN runtime cannot depend on Weaver');
+      if (item.manifest.name.startsWith('@sbn/') && name.startsWith('@weaver/')) throw Error('SBN runtime cannot depend on Weaver');
       needed.add(name);
     }
   }

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:latency_chart"
     with
@@ -32,9 +32,9 @@ publication "publication:dependency_graph"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.data-refresh::metrics.m1" as "record"
+element "sbn.examples.data-refresh::metrics.m1" as "record"
     with
-        id "ddn.examples.data-refresh::metrics.m1"
+        id "sbn.examples.data-refresh::metrics.m1"
         title "Alpha"
         metadata
             x_record
@@ -43,9 +43,9 @@ element "ddn.examples.data-refresh::metrics.m1" as "record"
                 unit "ms"
 
 
-element "ddn.examples.data-refresh::metrics.m2" as "record"
+element "sbn.examples.data-refresh::metrics.m2" as "record"
     with
-        id "ddn.examples.data-refresh::metrics.m2"
+        id "sbn.examples.data-refresh::metrics.m2"
         title "Beta"
         metadata
             x_record
@@ -54,9 +54,9 @@ element "ddn.examples.data-refresh::metrics.m2" as "record"
                 unit "ms"
 
 
-element "ddn.examples.data-refresh::metrics.m3" as "record"
+element "sbn.examples.data-refresh::metrics.m3" as "record"
     with
-        id "ddn.examples.data-refresh::metrics.m3"
+        id "sbn.examples.data-refresh::metrics.m3"
         title "Gamma"
         metadata
             x_record
@@ -65,30 +65,30 @@ element "ddn.examples.data-refresh::metrics.m3" as "record"
                 unit "ms"
 
 
-relation "ddn.examples.data-refresh::metrics.trend" as "flow"
+relation "sbn.examples.data-refresh::metrics.trend" as "flow"
     with
-        id "ddn.examples.data-refresh::metrics.trend"
+        id "sbn.examples.data-refresh::metrics.trend"
         title "Alpha drives Beta"
         endpoints
             item
                 definition
-                    id "ddn.examples.data-refresh::metrics.m1"
+                    id "sbn.examples.data-refresh::metrics.m1"
             item
                 definition
-                    id "ddn.examples.data-refresh::metrics.m2"
+                    id "sbn.examples.data-refresh::metrics.m2"
 
 
-relation "ddn.examples.data-refresh::metrics.feed" as "flow"
+relation "sbn.examples.data-refresh::metrics.feed" as "flow"
     with
-        id "ddn.examples.data-refresh::metrics.feed"
+        id "sbn.examples.data-refresh::metrics.feed"
         title "Beta feeds Gamma"
         endpoints
             item
                 definition
-                    id "ddn.examples.data-refresh::metrics.m2"
+                    id "sbn.examples.data-refresh::metrics.m2"
             item
                 definition
-                    id "ddn.examples.data-refresh::metrics.m3"
+                    id "sbn.examples.data-refresh::metrics.m3"
 
 
 view "latency_chart" as "chart.basic@1"
@@ -106,11 +106,11 @@ view "latency_chart" as "chart.basic@1"
             options
                 records
                     item
-                        id "ddn.examples.data-refresh::metrics.m1"
+                        id "sbn.examples.data-refresh::metrics.m1"
                     item
-                        id "ddn.examples.data-refresh::metrics.m2"
+                        id "sbn.examples.data-refresh::metrics.m2"
                     item
-                        id "ddn.examples.data-refresh::metrics.m3"
+                        id "sbn.examples.data-refresh::metrics.m3"
                 mark "bar"
                 x "metadata.x_record.label"
                 y "metadata.x_record.value"
@@ -119,22 +119,22 @@ view "latency_chart" as "chart.basic@1"
                 height 560
 
 
-view "dependency_graph" as "ddn@1"
+view "dependency_graph" as "sbn@1"
     with
         id "dependency_graph"
         title "Latency / dependency graph"
         selection
             include
                 item
-                    id "ddn.examples.data-refresh::metrics.m1"
+                    id "sbn.examples.data-refresh::metrics.m1"
                 item
-                    id "ddn.examples.data-refresh::metrics.m2"
+                    id "sbn.examples.data-refresh::metrics.m2"
                 item
-                    id "ddn.examples.data-refresh::metrics.m3"
+                    id "sbn.examples.data-refresh::metrics.m3"
                 item
-                    id "ddn.examples.data-refresh::metrics.trend"
+                    id "sbn.examples.data-refresh::metrics.trend"
                 item
-                    id "ddn.examples.data-refresh::metrics.feed"
+                    id "sbn.examples.data-refresh::metrics.feed"
         layout
             center "pins"
             algorithm "auto"
@@ -143,22 +143,22 @@ view "dependency_graph" as "ddn@1"
         publication
             id "publication:dependency_graph"
 
-    use "ddn.examples.data-refresh::metrics.m1" named "appearance:dependency_graph:ddn.examples.data-refresh::metrics.m1"
+    use "sbn.examples.data-refresh::metrics.m1" named "appearance:dependency_graph:sbn.examples.data-refresh::metrics.m1"
         with
-            id "appearance:dependency_graph:ddn.examples.data-refresh::metrics.m1"
+            id "appearance:dependency_graph:sbn.examples.data-refresh::metrics.m1"
 
-    use "ddn.examples.data-refresh::metrics.m2" named "appearance:dependency_graph:ddn.examples.data-refresh::metrics.m2"
+    use "sbn.examples.data-refresh::metrics.m2" named "appearance:dependency_graph:sbn.examples.data-refresh::metrics.m2"
         with
-            id "appearance:dependency_graph:ddn.examples.data-refresh::metrics.m2"
+            id "appearance:dependency_graph:sbn.examples.data-refresh::metrics.m2"
 
-    use "ddn.examples.data-refresh::metrics.m3" named "appearance:dependency_graph:ddn.examples.data-refresh::metrics.m3"
+    use "sbn.examples.data-refresh::metrics.m3" named "appearance:dependency_graph:sbn.examples.data-refresh::metrics.m3"
         with
-            id "appearance:dependency_graph:ddn.examples.data-refresh::metrics.m3"
+            id "appearance:dependency_graph:sbn.examples.data-refresh::metrics.m3"
 
-    use "ddn.examples.data-refresh::metrics.trend" named "appearance:dependency_graph:ddn.examples.data-refresh::metrics.trend"
+    use "sbn.examples.data-refresh::metrics.trend" named "appearance:dependency_graph:sbn.examples.data-refresh::metrics.trend"
         with
-            id "appearance:dependency_graph:ddn.examples.data-refresh::metrics.trend"
+            id "appearance:dependency_graph:sbn.examples.data-refresh::metrics.trend"
 
-    use "ddn.examples.data-refresh::metrics.feed" named "appearance:dependency_graph:ddn.examples.data-refresh::metrics.feed"
+    use "sbn.examples.data-refresh::metrics.feed" named "appearance:dependency_graph:sbn.examples.data-refresh::metrics.feed"
         with
-            id "appearance:dependency_graph:ddn.examples.data-refresh::metrics.feed"
+            id "appearance:dependency_graph:sbn.examples.data-refresh::metrics.feed"

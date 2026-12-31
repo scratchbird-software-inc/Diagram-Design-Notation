@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const a3=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/a3.js')));
-const example=readFileSync('website/examples/basics/160-a3-sheet.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const a3=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/a3.js')));
+const example=readFileSync('website/examples/basics/160-a3-sheet.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='sheet'){
@@ -18,7 +18,7 @@ async function scene(text,id='sheet'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('a3.sheet@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -30,7 +30,7 @@ const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severi
 const WORD_KEYS=['kind'];
 const entry=(id,title,o={})=>`        element ${id} as object : ${title}\n${Object.keys(o).length?`            with\n${Object.entries(o).map(([k,v])=>`                metadata.x_a3.${k} ${typeof v==='string'&&!WORD_KEYS.includes(k)?JSON.stringify(v):v}\n`).join('')}`:''}`;
 const sect=(id,s,...entries)=>`    element ${id} as container : ${id}\n${s?`        with\n            metadata.x_a3.section ${s}\n`:''}${entries.join('')}`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview sheet as a3.sheet@1\n    with\n        id "sheet"\n${options?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview sheet as a3.sheet@1\n    with\n        id "sheet"\n${options?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
 const S=['background','current','target','analysis','countermeasures','plan','followup'];
 const NAMES=['Background','Current condition','Target','Analysis','Countermeasures','Plan','Follow-up'];
 // A sheet whose seven sections each hold one entry; `o` changes a section: {target: {entries:[...]}}.
@@ -61,47 +61,47 @@ test('the header strip is drawn only when an owner or a date is given',async()=>
 test('a section with no name is a warning while drafting and an error in a review; an unknown name is always an error',async()=>{
  const text=full({plan:{section:''}});
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'DDN-A3-SECTION'),'warning');
- assert.equal(review.outcome,'invalid');assert.equal(severity(review,'DDN-A3-SECTION'),'error');
+ assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'SBN-A3-SECTION'),'warning');
+ assert.equal(review.outcome,'invalid');assert.equal(severity(review,'SBN-A3-SECTION'),'error');
  const unknown=await verify(full({plan:{section:'results'}}),'semantic');
- assert.equal(unknown.outcome,'invalid',JSON.stringify(unknown.diagnostics));assert.ok(codes(unknown).includes('DDN-A3-SECTION'));
+ assert.equal(unknown.outcome,'invalid',JSON.stringify(unknown.diagnostics));assert.ok(codes(unknown).includes('SBN-A3-SECTION'));
 });
-test('two containers for the same section is the error DDN-A3-SECTION; both are drawn in the one section',async()=>{
+test('two containers for the same section is the error SBN-A3-SECTION; both are drawn in the one section',async()=>{
  const text=full({},[sect('Again','current',entry('X','Second current entry',{kind:'fact'}))]);
  const report=await verify(text,'semantic');
- assert.equal(report.outcome,'invalid');assert.ok(codes(report).includes('DDN-A3-SECTION'));
+ assert.equal(report.outcome,'invalid');assert.ok(codes(report).includes('SBN-A3-SECTION'));
  const items=(await scene(text)).upsert,at=word=>items.find(i=>texts(i).includes(word)).bounds;
  assert.equal(at('Entry 2').x,at('Second current entry').x);assert.ok(at('Second current entry').y>at('Entry 2').y);
 });
 test('an entry written outside any section is listed under the sheet with the same code (a draft warning, a review error)',async()=>{
  const text=full({},['    element X as object : Loose entry\n']);
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['DDN-A3-SECTION']);assert.equal(review.outcome,'invalid');
+ assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['SBN-A3-SECTION']);assert.equal(review.outcome,'invalid');
  assert.ok((await scene(text)).upsert.some(i=>texts(i).includes('Loose entry (no section)')));
 });
-test('a section with no entries, or no container, is the warning DDN-A3-EMPTY',async()=>{
+test('a section with no entries, or no container, is the warning SBN-A3-EMPTY',async()=>{
  const r=await verify(full({background:{entries:[]}}));
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-A3-EMPTY']);assert.equal(severity(r,'DDN-A3-EMPTY'),'warning');
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-A3-EMPTY']);assert.equal(severity(r,'SBN-A3-EMPTY'),'warning');
  const noContainer=view(null,...S.filter(s=>s!=='followup').map((s,i)=>sect(s,s,s==='target'?measure('T','Late orders',{target:5}):entry('E'+i,'Entry '+i,{kind:'fact'}))));
- assert.deepEqual(codes(await verify(noContainer)),['DDN-A3-EMPTY']);
+ assert.deepEqual(codes(await verify(noContainer)),['SBN-A3-EMPTY']);
  assert.ok((await scene(noContainer)).upsert.some(i=>texts(i).includes('None written')));
 });
-test('a Target section with no measure that has a numeric target is the warning DDN-A3-TARGET',async()=>{
+test('a Target section with no measure that has a numeric target is the warning SBN-A3-TARGET',async()=>{
  for(const entries of [[entry('T','Fewer late orders',{kind:'fact'})],[measure('T','Late orders',{baseline:18})],[measure('T','Late orders',{kind:'fact',target:5})].map(e=>e.replace('kind measure','kind fact'))]){
-  const r=await verify(full({target:{entries}}));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-A3-TARGET']);assert.equal(severity(r,'DDN-A3-TARGET'),'warning');
+  const r=await verify(full({target:{entries}}));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-A3-TARGET']);assert.equal(severity(r,'SBN-A3-TARGET'),'warning');
  }
- assert.deepEqual(codes(await verify(full({target:{entries:[]}}))).sort(),['DDN-A3-EMPTY','DDN-A3-TARGET']);
+ assert.deepEqual(codes(await verify(full({target:{entries:[]}}))).sort(),['SBN-A3-EMPTY','SBN-A3-TARGET']);
  assert.deepEqual(codes(await verify(full())),[]);
 });
-test('countermeasures with an empty Analysis is the warning DDN-A3-ANALYSIS',async()=>{
+test('countermeasures with an empty Analysis is the warning SBN-A3-ANALYSIS',async()=>{
  const r=await verify(full({analysis:{entries:[]}}));
- assert.ok(codes(r).includes('DDN-A3-ANALYSIS'));assert.equal(severity(r,'DDN-A3-ANALYSIS'),'warning');
- const ok=await verify(full({countermeasures:{entries:[]},analysis:{entries:[]}}));assert.ok(!codes(ok).includes('DDN-A3-ANALYSIS'));
+ assert.ok(codes(r).includes('SBN-A3-ANALYSIS'));assert.equal(severity(r,'SBN-A3-ANALYSIS'),'warning');
+ const ok=await verify(full({countermeasures:{entries:[]},analysis:{entries:[]}}));assert.ok(!codes(ok).includes('SBN-A3-ANALYSIS'));
 });
-test('an action with no owner is the warning DDN-A3-OWNER, in any section; a fact with no owner is not',async()=>{
+test('an action with no owner is the warning SBN-A3-OWNER, in any section; a fact with no owner is not',async()=>{
  const r=await verify(full({plan:{entries:[entry('A','An action',{kind:'action'})]}}));
- assert.deepEqual(codes(r),['DDN-A3-OWNER']);assert.equal(severity(r,'DDN-A3-OWNER'),'warning');
- const other=await verify(full({analysis:{entries:[entry('A','An action',{kind:'action'})]}}));assert.deepEqual(codes(other),['DDN-A3-OWNER']);
+ assert.deepEqual(codes(r),['SBN-A3-OWNER']);assert.equal(severity(r,'SBN-A3-OWNER'),'warning');
+ const other=await verify(full({analysis:{entries:[entry('A','An action',{kind:'action'})]}}));assert.deepEqual(codes(other),['SBN-A3-OWNER']);
  assert.deepEqual(codes(await verify(full({plan:{entries:[entry('A','An action',{kind:'action',owner:'Dana'})]}}))),[]);
 });
 test('the owner counts are drawn in Countermeasures and Plan only, and only when the section has an action',async()=>{
@@ -111,15 +111,15 @@ test('the owner counts are drawn in Countermeasures and Plan only, and only when
  assert.equal(t.filter(s=>/ actions? ha(s|ve) an owner/.test(s)).length,2);
  assert.ok(!(await scene(full())).upsert.flatMap(texts).some(s=>/ha(s|ve) an owner/.test(s)));
 });
-test('a due date that is not a real date is the error DDN-A3-DATE; due is read on actions only',async()=>{
- for(const due of ['next week','2026-02-30','2026-13-01','12/01/2026']){const r=await verify(full({plan:{entries:[entry('A','An action',{kind:'action',owner:'Dana',due})]}}),'semantic');assert.equal(r.outcome,'invalid',due);assert.deepEqual(codes(r),['DDN-A3-DATE']);assert.equal(severity(r,'DDN-A3-DATE'),'error');}
+test('a due date that is not a real date is the error SBN-A3-DATE; due is read on actions only',async()=>{
+ for(const due of ['next week','2026-02-30','2026-13-01','12/01/2026']){const r=await verify(full({plan:{entries:[entry('A','An action',{kind:'action',owner:'Dana',due})]}}),'semantic');assert.equal(r.outcome,'invalid',due);assert.deepEqual(codes(r),['SBN-A3-DATE']);assert.equal(severity(r,'SBN-A3-DATE'),'error');}
  assert.deepEqual(codes(await verify(full({plan:{entries:[entry('A','An action',{kind:'action',owner:'Dana',due:'2028-02-29'})]}}))),[]);
- const fact=await verify(full({plan:{entries:[entry('A','A fact',{kind:'fact',due:'soon'})]}}));assert.ok(!codes(fact).includes('DDN-A3-DATE'));
+ const fact=await verify(full({plan:{entries:[entry('A','A fact',{kind:'fact',due:'soon'})]}}));assert.ok(!codes(fact).includes('SBN-A3-DATE'));
  assert.ok(!(await scene(full({plan:{entries:[entry('A','A fact',{kind:'fact',due:'soon'})]}}))).upsert.flatMap(texts).some(s=>s.startsWith('Due:')));
 });
-test('a baseline or target that is not a number is the error DDN-A3-NUMBER; it is read on measures only',async()=>{
- for(const bad of [{baseline:'high'},{target:'low'}]){const r=await verify(full({target:{entries:[measure('T','Late orders',{baseline:18,target:5,...bad})]}}),'semantic');assert.equal(r.outcome,'invalid');assert.ok(codes(r).includes('DDN-A3-NUMBER'));assert.equal(severity(r,'DDN-A3-NUMBER'),'error');}
- const fact=await verify(full({background:{entries:[entry('F','A fact',{kind:'fact',target:'low'})]}}));assert.ok(!codes(fact).includes('DDN-A3-NUMBER'));
+test('a baseline or target that is not a number is the error SBN-A3-NUMBER; it is read on measures only',async()=>{
+ for(const bad of [{baseline:'high'},{target:'low'}]){const r=await verify(full({target:{entries:[measure('T','Late orders',{baseline:18,target:5,...bad})]}}),'semantic');assert.equal(r.outcome,'invalid');assert.ok(codes(r).includes('SBN-A3-NUMBER'));assert.equal(severity(r,'SBN-A3-NUMBER'),'error');}
+ const fact=await verify(full({background:{entries:[entry('F','A fact',{kind:'fact',target:'low'})]}}));assert.ok(!codes(fact).includes('SBN-A3-NUMBER'));
 });
 test('a kind outside the four words is an error of the schema',async()=>{
  const r=await verify(full({background:{entries:[entry('F','A thing',{kind:'idea'})]}}),'semantic');assert.equal(r.outcome,'invalid',JSON.stringify(r.diagnostics));
@@ -137,5 +137,5 @@ test('the placing is by the order written; the owner counts and the figures come
  assert.deepEqual(r.sections.map(p=>p.entries.map(e=>e.key)),[[],['c'],[],[],[],['b','a'],[]]);
  assert.equal(r.sections[5].actions,2);assert.equal(r.sections[5].owned,1);assert.equal(r.sections[1].entries[0].note,'n');
  assert.deepEqual(r.unplaced.map(e=>e.key),['d']);
- assert.deepEqual(r.issues.map(i=>i.code).sort(),['DDN-A3-EMPTY','DDN-A3-EMPTY','DDN-A3-EMPTY','DDN-A3-EMPTY','DDN-A3-EMPTY','DDN-A3-OWNER','DDN-A3-SECTION','DDN-A3-SECTION']);
+ assert.deepEqual(r.issues.map(i=>i.code).sort(),['SBN-A3-EMPTY','SBN-A3-EMPTY','SBN-A3-EMPTY','SBN-A3-EMPTY','SBN-A3-EMPTY','SBN-A3-OWNER','SBN-A3-SECTION','SBN-A3-SECTION']);
 });

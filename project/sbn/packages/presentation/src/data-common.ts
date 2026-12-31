@@ -1,4 +1,4 @@
-import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@ddn/types';
+import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive, Ref } from '@sbn/types';
 import type { ProjectedRecord, Resolve } from './project.js';
 import { array, object, pathValue, records, resolveRecord, refKey, str, num, titleOf, type DataRecord, type LocatedRecord } from './model.js';
 import { decoratePaper } from './stationery.js';
@@ -83,7 +83,7 @@ export class DataScene {
         const text = options.resolve?.(view.ref, { view: view.ref }).properties.find(property => property.path === 'text.color');
         this.allowTextOverride = !options.resolve || !!text && !text.origin.startsWith('standard:');
     }
-    issue(message: string, code = 'DDN-DATA-PROJECTION', severity: 'error' | 'warning' = 'error', target: Ref = this.view.ref) {
+    issue(message: string, code = 'SBN-DATA-PROJECTION', severity: 'error' | 'warning' = 'error', target: Ref = this.view.ref) {
         this.result.diagnostics.push({ code, severity, message, target });
         if (severity === 'error')
             this.result.unavailable.push(`${code}:${refKey(target)}`);
@@ -92,7 +92,7 @@ export class DataScene {
         const validBounds = (value: Bounds) => Object.values(value).every(finite) && value.width >= 0 && value.height >= 0;
         const invalid = !validBounds(bounds) || primitives.some(primitive => primitive.kind === 'path' ? /NaN|Infinity/.test(primitive.d) : primitive.kind === 'text' ? primitive.runs.some(run => !finite(run.x) || !finite(run.y)) : !validBounds(primitive.bounds));
         if (invalid) {
-            this.issue('Projection calculations exceeded finite geometry bounds.', 'DDN-PROJECTION-RANGE', 'error', source.ref);
+            this.issue('Projection calculations exceeded finite geometry bounds.', 'SBN-PROJECTION-RANGE', 'error', source.ref);
             return;
         }
         const occurrence = `data:${refKey(this.view.ref)}:${this.count++}`;

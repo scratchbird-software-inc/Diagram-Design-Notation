@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:model"
     with
@@ -16,15 +16,15 @@ publication "publication:model"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.orm::m.cust" as "orm.entitytype"
+element "sbn.examples.orm::m.cust" as "orm.entitytype"
     with
-        id "ddn.examples.orm::m.cust"
+        id "sbn.examples.orm::m.cust"
         title "Customer"
 
 
-element "ddn.examples.orm::m.name" as "orm.valuetype"
+element "sbn.examples.orm::m.name" as "orm.valuetype"
     with
-        id "ddn.examples.orm::m.name"
+        id "sbn.examples.orm::m.name"
         title "Name"
         metadata
             x_values
@@ -33,44 +33,44 @@ element "ddn.examples.orm::m.name" as "orm.valuetype"
                     item "full"
 
 
-element "ddn.examples.orm::m.has.who" as "field"
+element "sbn.examples.orm::m.has.who" as "field"
     with
-        id "ddn.examples.orm::m.has.who"
+        id "sbn.examples.orm::m.has.who"
         title "who"
         metadata
             x_role
                 mandatory true
         content
             parent
-                id "ddn.examples.orm::m.has"
+                id "sbn.examples.orm::m.has"
             ordinal 0
 
 
-element "ddn.examples.orm::m.has.what" as "field"
+element "sbn.examples.orm::m.has.what" as "field"
     with
-        id "ddn.examples.orm::m.has.what"
+        id "sbn.examples.orm::m.has.what"
         title "what"
         metadata
             x_role
                 uniqueness true
         content
             parent
-                id "ddn.examples.orm::m.has"
+                id "sbn.examples.orm::m.has"
             ordinal 1
 
 
-element "ddn.examples.orm::m.has" as "orm.facttype"
+element "sbn.examples.orm::m.has" as "orm.facttype"
     with
-        id "ddn.examples.orm::m.has"
+        id "sbn.examples.orm::m.has"
         title "has / is of"
         metadata
             x_derive
                 text "from CRM extract"
         members
             item
-                id "ddn.examples.orm::m.has.who"
+                id "sbn.examples.orm::m.has.who"
             item
-                id "ddn.examples.orm::m.has.what"
+                id "sbn.examples.orm::m.has.what"
         data
             columns
                 item
@@ -108,44 +108,44 @@ element "ddn.examples.orm::m.has" as "orm.facttype"
                     item null
 
 
-element "ddn.examples.orm::m.vip" as "orm.entitytype"
+element "sbn.examples.orm::m.vip" as "orm.entitytype"
     with
-        id "ddn.examples.orm::m.vip"
+        id "sbn.examples.orm::m.vip"
         title "VIP customer"
 
 
-element "ddn.examples.orm::m.viporder.v" as "field"
+element "sbn.examples.orm::m.viporder.v" as "field"
     with
-        id "ddn.examples.orm::m.viporder.v"
+        id "sbn.examples.orm::m.viporder.v"
         title "v"
         content
             parent
-                id "ddn.examples.orm::m.viporder"
+                id "sbn.examples.orm::m.viporder"
             ordinal 0
 
 
-element "ddn.examples.orm::m.viporder.o" as "field"
+element "sbn.examples.orm::m.viporder.o" as "field"
     with
-        id "ddn.examples.orm::m.viporder.o"
+        id "sbn.examples.orm::m.viporder.o"
         title "o"
         content
             parent
-                id "ddn.examples.orm::m.viporder"
+                id "sbn.examples.orm::m.viporder"
             ordinal 1
 
 
-element "ddn.examples.orm::m.viporder" as "orm.facttype"
+element "sbn.examples.orm::m.viporder" as "orm.facttype"
     with
-        id "ddn.examples.orm::m.viporder"
+        id "sbn.examples.orm::m.viporder"
         title "places priority order"
         metadata
             x_objectified
                 name "PriorityOrder"
         members
             item
-                id "ddn.examples.orm::m.viporder.v"
+                id "sbn.examples.orm::m.viporder.v"
             item
-                id "ddn.examples.orm::m.viporder.o"
+                id "sbn.examples.orm::m.viporder.o"
         data
             columns
                 item
@@ -183,60 +183,60 @@ element "ddn.examples.orm::m.viporder" as "orm.facttype"
                     item null
 
 
-relation "ddn.examples.orm::m.p1" as "orm.plays"
+relation "sbn.examples.orm::m.p1" as "orm.plays"
     with
-        id "ddn.examples.orm::m.p1"
+        id "sbn.examples.orm::m.p1"
         title "Plays"
         endpoints
             item
                 definition
-                    id "ddn.examples.orm::m.has"
+                    id "sbn.examples.orm::m.has"
                 member
-                    id "ddn.examples.orm::m.has.who"
+                    id "sbn.examples.orm::m.has.who"
             item
                 definition
-                    id "ddn.examples.orm::m.cust"
+                    id "sbn.examples.orm::m.cust"
 
 
-relation "ddn.examples.orm::m.p2" as "orm.plays"
+relation "sbn.examples.orm::m.p2" as "orm.plays"
     with
-        id "ddn.examples.orm::m.p2"
+        id "sbn.examples.orm::m.p2"
         title "Plays"
         endpoints
             item
                 definition
-                    id "ddn.examples.orm::m.has"
+                    id "sbn.examples.orm::m.has"
                 member
-                    id "ddn.examples.orm::m.has.what"
+                    id "sbn.examples.orm::m.has.what"
             item
                 definition
-                    id "ddn.examples.orm::m.name"
+                    id "sbn.examples.orm::m.name"
 
 
-relation "ddn.examples.orm::m.s1" as "orm.subset"
+relation "sbn.examples.orm::m.s1" as "orm.subset"
     with
-        id "ddn.examples.orm::m.s1"
+        id "sbn.examples.orm::m.s1"
         title "«subset»"
         endpoints
             item
                 definition
-                    id "ddn.examples.orm::m.vip"
+                    id "sbn.examples.orm::m.vip"
             item
                 definition
-                    id "ddn.examples.orm::m.cust"
+                    id "sbn.examples.orm::m.cust"
 
 
-relation "ddn.examples.orm::m.x1" as "orm.exclusion"
+relation "sbn.examples.orm::m.x1" as "orm.exclusion"
     with
-        id "ddn.examples.orm::m.x1"
+        id "sbn.examples.orm::m.x1"
         title "«exclusion»"
         endpoints
             item
                 definition
-                    id "ddn.examples.orm::m.viporder"
+                    id "sbn.examples.orm::m.viporder"
             item
                 definition
-                    id "ddn.examples.orm::m.has"
+                    id "sbn.examples.orm::m.has"
 
 
 view "model" as "orm.basic@1"
@@ -246,23 +246,23 @@ view "model" as "orm.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.orm::m.cust"
+                    id "sbn.examples.orm::m.cust"
                 item
-                    id "ddn.examples.orm::m.name"
+                    id "sbn.examples.orm::m.name"
                 item
-                    id "ddn.examples.orm::m.has"
+                    id "sbn.examples.orm::m.has"
                 item
-                    id "ddn.examples.orm::m.vip"
+                    id "sbn.examples.orm::m.vip"
                 item
-                    id "ddn.examples.orm::m.viporder"
+                    id "sbn.examples.orm::m.viporder"
                 item
-                    id "ddn.examples.orm::m.p1"
+                    id "sbn.examples.orm::m.p1"
                 item
-                    id "ddn.examples.orm::m.p2"
+                    id "sbn.examples.orm::m.p2"
                 item
-                    id "ddn.examples.orm::m.s1"
+                    id "sbn.examples.orm::m.s1"
                 item
-                    id "ddn.examples.orm::m.x1"
+                    id "sbn.examples.orm::m.x1"
         layout
             center "pins"
             gap 112
@@ -273,17 +273,17 @@ view "model" as "orm.basic@1"
         publication
             id "publication:model"
 
-    use "ddn.examples.orm::m.cust" named "appearance:model:ddn.examples.orm::m.cust"
+    use "sbn.examples.orm::m.cust" named "appearance:model:sbn.examples.orm::m.cust"
         with
-            id "appearance:model:ddn.examples.orm::m.cust"
+            id "appearance:model:sbn.examples.orm::m.cust"
 
-    use "ddn.examples.orm::m.name" named "appearance:model:ddn.examples.orm::m.name"
+    use "sbn.examples.orm::m.name" named "appearance:model:sbn.examples.orm::m.name"
         with
-            id "appearance:model:ddn.examples.orm::m.name"
+            id "appearance:model:sbn.examples.orm::m.name"
 
-    use "ddn.examples.orm::m.has" named "appearance:model:ddn.examples.orm::m.has"
+    use "sbn.examples.orm::m.has" named "appearance:model:sbn.examples.orm::m.has"
         with
-            id "appearance:model:ddn.examples.orm::m.has"
+            id "appearance:model:sbn.examples.orm::m.has"
             body "columns"
             column_visibility
                 field "shown"
@@ -295,13 +295,13 @@ view "model" as "orm.basic@1"
             table
                 header false
 
-    use "ddn.examples.orm::m.vip" named "appearance:model:ddn.examples.orm::m.vip"
+    use "sbn.examples.orm::m.vip" named "appearance:model:sbn.examples.orm::m.vip"
         with
-            id "appearance:model:ddn.examples.orm::m.vip"
+            id "appearance:model:sbn.examples.orm::m.vip"
 
-    use "ddn.examples.orm::m.viporder" named "appearance:model:ddn.examples.orm::m.viporder"
+    use "sbn.examples.orm::m.viporder" named "appearance:model:sbn.examples.orm::m.viporder"
         with
-            id "appearance:model:ddn.examples.orm::m.viporder"
+            id "appearance:model:sbn.examples.orm::m.viporder"
             body "columns"
             column_visibility
                 field "shown"
@@ -313,18 +313,18 @@ view "model" as "orm.basic@1"
             table
                 header false
 
-    use "ddn.examples.orm::m.p1" named "appearance:model:ddn.examples.orm::m.p1"
+    use "sbn.examples.orm::m.p1" named "appearance:model:sbn.examples.orm::m.p1"
         with
-            id "appearance:model:ddn.examples.orm::m.p1"
+            id "appearance:model:sbn.examples.orm::m.p1"
 
-    use "ddn.examples.orm::m.p2" named "appearance:model:ddn.examples.orm::m.p2"
+    use "sbn.examples.orm::m.p2" named "appearance:model:sbn.examples.orm::m.p2"
         with
-            id "appearance:model:ddn.examples.orm::m.p2"
+            id "appearance:model:sbn.examples.orm::m.p2"
 
-    use "ddn.examples.orm::m.s1" named "appearance:model:ddn.examples.orm::m.s1"
+    use "sbn.examples.orm::m.s1" named "appearance:model:sbn.examples.orm::m.s1"
         with
-            id "appearance:model:ddn.examples.orm::m.s1"
+            id "appearance:model:sbn.examples.orm::m.s1"
 
-    use "ddn.examples.orm::m.x1" named "appearance:model:ddn.examples.orm::m.x1"
+    use "sbn.examples.orm::m.x1" named "appearance:model:sbn.examples.orm::m.x1"
         with
-            id "appearance:model:ddn.examples.orm::m.x1"
+            id "appearance:model:sbn.examples.orm::m.x1"

@@ -73,15 +73,15 @@ A node that hangs under nothing is drawn as a tree of its own in the top row, be
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-OST-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not one of the five (error), or is missing |
-| `DDN-OST-OUTCOME` | warning while drafting, an error in a review | the tree does not have exactly one outcome |
-| `DDN-OST-PARENT` | error | a node has the wrong kind of parent (see the table above; an outcome under anything), or two or more different parents |
-| `DDN-OST-CYCLE` | error | the links go round in a circle |
-| `DDN-OST-EVIDENCE` | warning | an `evidence` word other than `customer` or `inferred`, or `evidence` on a node that is not an opportunity |
-| `DDN-OST-SOURCE` | warning | an opportunity with `evidence: customer` and no `source`: "claimed customer evidence without a recorded source" |
-| `DDN-OST-STATUS` | warning | a `status` on a node that is not a test, or a status other than `planned`, `running` or `done` |
-| `DDN-OST-UNTESTED` | warning | an assumption with no test under it |
-| `DDN-OST-ORPHAN` | warning | a node with no parent that is not the outcome |
+| `SBN-OST-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not one of the five (error), or is missing |
+| `SBN-OST-OUTCOME` | warning while drafting, an error in a review | the tree does not have exactly one outcome |
+| `SBN-OST-PARENT` | error | a node has the wrong kind of parent (see the table above; an outcome under anything), or two or more different parents |
+| `SBN-OST-CYCLE` | error | the links go round in a circle |
+| `SBN-OST-EVIDENCE` | warning | an `evidence` word other than `customer` or `inferred`, or `evidence` on a node that is not an opportunity |
+| `SBN-OST-SOURCE` | warning | an opportunity with `evidence: customer` and no `source`: "claimed customer evidence without a recorded source" |
+| `SBN-OST-STATUS` | warning | a `status` on a node that is not a test, or a status other than `planned`, `running` or `done` |
+| `SBN-OST-UNTESTED` | warning | an assumption with no test under it |
+| `SBN-OST-ORPHAN` | warning | a node with no parent that is not the outcome |
 
 There is **deliberately no check about how many opportunities or solutions there are, and no rule that results must pass**.
 
@@ -97,4 +97,4 @@ The picture is the same either way.
 - **Several outcomes on one page.** One view is one tree.
 - **Links between branches.** Each node has one parent.
 
-Gallery example: `website/examples/basics/174-opportunity-tree.ddn`.
+Gallery example: `website/examples/basics/174-opportunity-tree.sbnd`.

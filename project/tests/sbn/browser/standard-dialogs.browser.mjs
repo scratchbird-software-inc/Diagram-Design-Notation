@@ -6,8 +6,8 @@ import { resolve, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const modules = resolve(root, '.work/builds/ddn/ddn/packages');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const modules = resolve(root, '.work/builds/sbn/sbn/packages');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const { chromium } = await import(pathToFileURL(join(tool, 'index.mjs')));
 let server, browser, page, origin;
 const errors = [];
@@ -54,12 +54,12 @@ test('compact shell scrolls its body while header and actions remain visible on 
     const dialog = await setup({ fields: 35 });
     const dimensions = await dialog.evaluate(element => {
         const bounds = element.getBoundingClientRect(), input = element.querySelector('input');
-        return { width: bounds.width, font: getComputedStyle(element).fontSize, height: input.getBoundingClientRect().height, scroll: element.querySelector('.ddn-ui-dialog-body').scrollHeight };
+        return { width: bounds.width, font: getComputedStyle(element).fontSize, height: input.getBoundingClientRect().height, scroll: element.querySelector('.sbn-ui-dialog-body').scrollHeight };
     });
     assert.equal(dimensions.width, 480); assert.equal(dimensions.font, '13px'); assert.equal(dimensions.height, 32); assert.ok(dimensions.scroll > 650);
     const heading = dialog.locator('header'), footer = dialog.locator('footer');
     const headerBefore = await heading.boundingBox(), footerBefore = await footer.boundingBox();
-    await dialog.locator('.ddn-ui-dialog-body').evaluate(element => element.scrollTop = 500);
+    await dialog.locator('.sbn-ui-dialog-body').evaluate(element => element.scrollTop = 500);
     assert.deepEqual(await heading.boundingBox(), headerBefore); assert.deepEqual(await footer.boundingBox(), footerBefore);
     assert.ok(footerBefore.y + footerBefore.height <= 650);
     await page.setViewportSize({ width: 320, height: 400 });
@@ -86,23 +86,23 @@ test('focus cycles within the top dialog, Escape closes only the picker, and clo
     assert.equal(await page.locator('#open').evaluate(element => element === document.activeElement), true);
     await page.locator('#open').click(); dialog = page.getByRole('dialog', { name: 'Example editor', exact: true });
     await dialog.getByRole('button', { name: 'Paper colour palette' }).click(); await page.evaluate(() => window.dialog.close());
-    assert.equal(await page.locator('.ddn-ui-layer').count(), 0);
+    assert.equal(await page.locator('.sbn-ui-layer').count(), 0);
     assert.equal(await page.locator('#open').evaluate(element => element === document.activeElement), true);
 });
 
 test('light, dark, midnight and warm themes inherit without changing diagram paint, and reject unsafe overrides atomically', async () => {
     const dialog = await setup();
-    await page.evaluate(() => ui.setUITheme(document.body, 'dark', { '--ddn-ui-font-size': 14 }));
+    await page.evaluate(() => ui.setUITheme(document.body, 'dark', { '--sbn-ui-font-size': 14 }));
     assert.equal(await dialog.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(27, 38, 59)');
     assert.equal(await dialog.evaluate(element => getComputedStyle(element).fontSize), '14px');
-    assert.equal(await page.locator('#host').getAttribute('data-ddn-ui-theme'), null);
+    assert.equal(await page.locator('#host').getAttribute('data-sbn-ui-theme'), null);
     await page.evaluate(()=>ui.setUITheme(document.body,'midnight'));
     assert.equal(await dialog.evaluate(element=>getComputedStyle(element).backgroundColor),'rgb(17, 24, 43)');
     const result = await page.evaluate(() => {
         const original = document.getElementById('diagram').outerHTML;
-        ui.setUITheme(host, 'warm', { '--ddn-ui-accent': '#123456', '--ddn-ui-control-height': 30 });
+        ui.setUITheme(host, 'warm', { '--sbn-ui-accent': '#123456', '--sbn-ui-control-height': 30 });
         const initial = host.outerHTML;
-        const invalid = [{ '--ddn-ui-accent': 'url(https://invalid.example)' }, { '--ddn-ui-control-height': 999 }, { '--bad-token': '#fff' }];
+        const invalid = [{ '--sbn-ui-accent': 'url(https://invalid.example)' }, { '--sbn-ui-control-height': 999 }, { '--bad-token': '#fff' }];
         const rejected = invalid.map(overrides => { try { ui.setUITheme(host, 'light', overrides); return false; } catch { return host.outerHTML === initial; } });
         return { original, after: document.getElementById('diagram').outerHTML, rejected, tokens: ui.UI_THEME_TOKEN_NAMES.length };
     });
@@ -111,7 +111,7 @@ test('light, dark, midnight and warm themes inherit without changing diagram pai
     await page.evaluate(() => ui.setUITheme(host, 'light'));
     assert.equal(await dialog.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(255, 255, 255)');
     assert.equal(await dialog.getByLabel('Field 0').evaluate(element => element.getBoundingClientRect().height), 32);
-    assert.equal(await page.locator('style[data-ddn-ui-theme-styles]').count(), 1);
+    assert.equal(await page.locator('style[data-sbn-ui-theme-styles]').count(), 1);
 });
 
 test('palette sliders update the parent immediately; Reset restores and Done retains', async () => {
@@ -203,9 +203,9 @@ test('a modal palette traps focus above a floating form, and independent forms c
     assert.equal(await page.evaluate(()=>Number(dialog.element.parentElement.style.zIndex)>Number(second.element.parentElement.style.zIndex)),true);
     await page.evaluate(()=>window.dialog.close());await dialog.waitFor({state:'detached'});
     assert.equal(await page.getByRole('dialog',{name:'Independent form',exact:true}).isVisible(),true);
-    await page.evaluate(()=>second.close());assert.equal(await page.locator('.ddn-ui-layer').count(),0);
+    await page.evaluate(()=>second.close());assert.equal(await page.locator('.sbn-ui-layer').count(),0);
     await page.locator('#open').click();await page.getByRole('dialog',{name:'Example editor',exact:true}).getByRole('button',{name:'Paper colour palette',exact:true}).click();
-    await page.evaluate(()=>window.dialog.close());assert.equal(await page.locator('.ddn-ui-layer').count(),0);
+    await page.evaluate(()=>window.dialog.close());assert.equal(await page.locator('.sbn-ui-layer').count(),0);
     await page.locator('#outside').focus();assert.equal(await page.locator('#outside').evaluate(e=>e===document.activeElement),true);
 });
 

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/runlin.js')));
-const example=readFileSync('website/examples/basics/204-run-lineage.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/runlin.js')));
+const example=readFileSync('website/examples/basics/204-run-lineage.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='view'){
@@ -18,7 +18,7 @@ async function scene(text,id='view'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('runlin.record@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*7}]))},context);
  }finally{runtime.destroy();}
@@ -38,7 +38,7 @@ const jb=(id,m={})=>entry(id,id,{kind:'job',...m});
 const ds=(id,m={})=>entry(id,id,{kind:'dataset',...m});
 const rn=(id,m={})=>entry(id,id,{kind:'run',job:'Load',inputs:'Orders',outputs:'Clean',state:'completed',...m});
 const ev=(id,m={})=>entry(id,'Event '+id,{kind:'event',run:'R1',type:'start',...m});
-const view=(options,...parts)=>`version ddn-next-1\n\nview view as runlin.record@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview view as runlin.record@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const all=async(text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 const base=(...extra)=>view(OPT,jb('Load'),ds('Orders'),ds('Clean'),rn('R1'),...extra);
 const cv=(...s)=>q.computeRunlin(s.map((x,i)=>({key:'k'+i,title:'T'+i,...x})),{record:'P',namespace:'U'});
@@ -57,7 +57,7 @@ test('texts match a title or an id ignoring capital letters and spaces at both e
  assert.deepEqual(r.runs.map(x=>x.jobAt),[0,0]);
  assert.deepEqual(r.runs[0].inputs.map(u=>u.at),[0,0,-1]);
  assert.equal(r.events[0].runAt,0);
- assert.deepEqual(r.problems.map(p=>p.code).sort(),['DDN-RUNLIN-DATASET','DDN-RUNLIN-DUPLICATE','DDN-RUNLIN-NOIO']);
+ assert.deepEqual(r.problems.map(p=>p.code).sort(),['SBN-RUNLIN-DATASET','SBN-RUNLIN-DUPLICATE','SBN-RUNLIN-NOIO']);
 });
 test('the caption counts are written as specified',()=>{
  const cap=(...s)=>q.runlinCaption(cv(...s));
@@ -69,48 +69,48 @@ test('an element with an unknown or missing kind is not counted and is listed un
  const r=cv({kind:'payment'},{},{kind:'job'});
  assert.equal(r.others.length,2);assert.equal(q.runlinCaption(r),'1 job, 0 runs, 0 datasets, 0 events');
 });
-test('DDN-RUNLIN-RECORD is a warning while drafting and an error in a review',async()=>{
+test('SBN-RUNLIN-RECORD is a warning while drafting and an error in a review',async()=>{
  const text=view({},jb('Load'),ds('Orders'),ds('Clean'),rn('R1'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-RUNLIN-RECORD'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-RUNLIN-RECORD'),'error');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-RUNLIN-RECORD'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-RUNLIN-RECORD'),'error');
  assert.deepEqual(codes(await verify(base(),'review')),[]);
 });
-test('DDN-RUNLIN-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the element is listed under the last heading',async()=>{
+test('SBN-RUNLIN-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the element is listed under the last heading',async()=>{
  const miss=base(entry('X','Something',{id:'x'}));
  const d=await verify(miss,'semantic'),r=await verify(miss,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-RUNLIN-KIND'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-RUNLIN-KIND'),'error');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-RUNLIN-KIND'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-RUNLIN-KIND'),'error');
  const bad=base(entry('X','Something',{kind:'schedule'}));
- const u=await verify(bad,'semantic');assert.equal(u.outcome,'invalid');assert.equal(severity(u,'DDN-RUNLIN-KIND'),'error');
+ const u=await verify(bad,'semantic');assert.equal(u.outcome,'invalid');assert.equal(severity(u,'SBN-RUNLIN-KIND'),'error');
  for(const text of [miss,bad]){const t=await all(text);assert.ok(t.includes('Kind missing or unknown'));assert.ok(t.some(x=>x.includes('Something')));}
 });
-test('DDN-RUNLIN-STATE and DDN-RUNLIN-TYPE: an unknown word (also a capital) is an error; the five states and six types are accepted; a missing one is not a diagnostic',async()=>{
- for(const w of ['Completed','finished'])assert.equal(severity(await verify(base(rn('R2',{state:w})),'semantic'),'DDN-RUNLIN-STATE'),'error',w);
+test('SBN-RUNLIN-STATE and SBN-RUNLIN-TYPE: an unknown word (also a capital) is an error; the five states and six types are accepted; a missing one is not a diagnostic',async()=>{
+ for(const w of ['Completed','finished'])assert.equal(severity(await verify(base(rn('R2',{state:w})),'semantic'),'SBN-RUNLIN-STATE'),'error',w);
  for(const w of ['running','completed','failed','aborted','unknown',undefined])assert.deepEqual(codes(await verify(base(rn('R2',{state:w})),'review')),[],String(w));
- for(const w of ['Start','started'])assert.equal(severity(await verify(base(ev('E1',{type:w})),'semantic'),'DDN-RUNLIN-TYPE'),'error',w);
+ for(const w of ['Start','started'])assert.equal(severity(await verify(base(ev('E1',{type:w})),'semantic'),'SBN-RUNLIN-TYPE'),'error',w);
  for(const w of ['start','running','complete','fail','abort','other',undefined])assert.deepEqual(codes(await verify(base(rn('R2',{state:'running'}),ev('E1',{type:w,run:'R2'})),'review')),[],String(w));
 });
-test('DDN-RUNLIN-JOB, -DATASET and -RUN are warnings (never an error in a review)',async()=>{
- let r=await one(base(rn('R2',{job:undefined})));assert.deepEqual(codes(r),['DDN-RUNLIN-JOB']);
- r=await one(base(rn('R2',{job:'Nothing'})));assert.deepEqual(codes(r),['DDN-RUNLIN-JOB']);
- r=await one(base(rn('R2',{inputs:'Orders; Ghost',outputs:'Phantom'})));assert.deepEqual(codes(r),['DDN-RUNLIN-DATASET','DDN-RUNLIN-DATASET']);
- r=await one(base(ev('E1',{run:undefined}),ev('E2',{run:'Nope'}),ev('E3')));assert.deepEqual(codes(r),['DDN-RUNLIN-RUN','DDN-RUNLIN-RUN']);
+test('SBN-RUNLIN-JOB, -DATASET and -RUN are warnings (never an error in a review)',async()=>{
+ let r=await one(base(rn('R2',{job:undefined})));assert.deepEqual(codes(r),['SBN-RUNLIN-JOB']);
+ r=await one(base(rn('R2',{job:'Nothing'})));assert.deepEqual(codes(r),['SBN-RUNLIN-JOB']);
+ r=await one(base(rn('R2',{inputs:'Orders; Ghost',outputs:'Phantom'})));assert.deepEqual(codes(r),['SBN-RUNLIN-DATASET','SBN-RUNLIN-DATASET']);
+ r=await one(base(ev('E1',{run:undefined}),ev('E2',{run:'Nope'}),ev('E3')));assert.deepEqual(codes(r),['SBN-RUNLIN-RUN','SBN-RUNLIN-RUN']);
  const t=await all(base(rn('R2',{job:'Nothing',inputs:'Ghost'})));
  assert.ok(t.includes('Runs without a job'));assert.ok(t.includes('job: Nothing'));assert.ok(t.includes('Ghost'));
 });
-test('DDN-RUNLIN-EVENTSTATE: completed with a fail or abort event, or failed with a complete event, is one warning for each run',async()=>{
- let r=await one(base(ev('E1',{type:'fail'}),ev('E2',{type:'abort'})));assert.deepEqual(codes(r),['DDN-RUNLIN-EVENTSTATE']);
- r=await one(base(rn('R2',{state:'failed'}),ev('E1',{run:'R2',type:'complete'})));assert.deepEqual(codes(r),['DDN-RUNLIN-EVENTSTATE']);
+test('SBN-RUNLIN-EVENTSTATE: completed with a fail or abort event, or failed with a complete event, is one warning for each run',async()=>{
+ let r=await one(base(ev('E1',{type:'fail'}),ev('E2',{type:'abort'})));assert.deepEqual(codes(r),['SBN-RUNLIN-EVENTSTATE']);
+ r=await one(base(rn('R2',{state:'failed'}),ev('E1',{run:'R2',type:'complete'})));assert.deepEqual(codes(r),['SBN-RUNLIN-EVENTSTATE']);
  r=await one(base(ev('E1',{type:'complete'}),rn('R2',{state:'failed'}),ev('E2',{run:'R2',type:'fail'})));assert.deepEqual(codes(r),[]);
  r=await one(base(rn('R2',{state:'aborted'}),ev('E1',{run:'R2',type:'complete'})));assert.deepEqual(codes(r),[]);
 });
-test('DDN-RUNLIN-UNUSED, -NOIO, -DUPLICATE and -EMPTY are warnings; nothing is said about counts, failures or timing',async()=>{
- let r=await one(base(ds('Spare')));assert.deepEqual(codes(r),['DDN-RUNLIN-UNUSED']);
+test('SBN-RUNLIN-UNUSED, -NOIO, -DUPLICATE and -EMPTY are warnings; nothing is said about counts, failures or timing',async()=>{
+ let r=await one(base(ds('Spare')));assert.deepEqual(codes(r),['SBN-RUNLIN-UNUSED']);
  let t=await all(base(ds('Spare')));assert.ok(t.includes('Datasets not used'));
- r=await one(base(rn('R2',{inputs:undefined,outputs:undefined})));assert.deepEqual(codes(r),['DDN-RUNLIN-NOIO']);
- r=await one(base(jb(' load ')));assert.deepEqual(codes(r),['DDN-RUNLIN-DUPLICATE']);
- r=await one(base(ds('ORDERS')));assert.deepEqual(codes(r).sort(),['DDN-RUNLIN-DUPLICATE','DDN-RUNLIN-UNUSED']);
- r=await one(base(rn(' r1')));assert.deepEqual(codes(r),['DDN-RUNLIN-DUPLICATE']);
- r=await one(view(OPT,ds('Orders'),ds('Clean'),rn('R1')));assert.deepEqual(codes(r).sort(),['DDN-RUNLIN-EMPTY','DDN-RUNLIN-JOB']);
+ r=await one(base(rn('R2',{inputs:undefined,outputs:undefined})));assert.deepEqual(codes(r),['SBN-RUNLIN-NOIO']);
+ r=await one(base(jb(' load ')));assert.deepEqual(codes(r),['SBN-RUNLIN-DUPLICATE']);
+ r=await one(base(ds('ORDERS')));assert.deepEqual(codes(r).sort(),['SBN-RUNLIN-DUPLICATE','SBN-RUNLIN-UNUSED']);
+ r=await one(base(rn(' r1')));assert.deepEqual(codes(r),['SBN-RUNLIN-DUPLICATE']);
+ r=await one(view(OPT,ds('Orders'),ds('Clean'),rn('R1')));assert.deepEqual(codes(r).sort(),['SBN-RUNLIN-EMPTY','SBN-RUNLIN-JOB']);
  const many=[jb('Load'),ds('Orders'),ds('Clean'),...Array.from({length:40},(_,i)=>rn('R'+i,{state:'failed',started:'t'+i}))];
  const rep=await verify(view(OPT,...many),'review');
  assert.deepEqual(codes(rep),[]);assert.ok(!rep.diagnostics.some(d=>/success|rate|slow|late|duration|complete record/i.test(d.message)));

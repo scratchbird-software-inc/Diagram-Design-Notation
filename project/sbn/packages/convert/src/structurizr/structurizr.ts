@@ -1,7 +1,7 @@
-// Structurizr DSL → DDN. A workspace holds a model (people, software systems, containers, components, deployment nodes and
+// Structurizr DSL → SBN. A workspace holds a model (people, software systems, containers, components, deployment nodes and
 // relationships) and several views of it; one view is converted at a time, as a C4 diagram (context, container, component,
 // dynamic or deployment) written by the same writer as the Mermaid and PlantUML C4 converters. Layout, styles and themes are
-// DDN's concern and are reported, not carried.
+// SBN's concern and are reported, not carried.
 import { Notes, type ConversionResult } from '../common.js';
 import { writeC4, PROFILES, type Boundary, type Kind, type Mode, type Node, type Rel, type Shape } from '../mermaid/c4.js';
 
@@ -89,7 +89,7 @@ function readModel(root: Stmt[], notes: Notes, constants: Map<string, string>): 
     const views: View[] = [];
     let hierarchical = false, anonymous = 0;
     const expand = (value: string): string => value.replace(/\$\{(\w+)\}/g, (m, name: string) => constants.get(name) ?? m);
-    const dropped = (s: Stmt, what: string): void => notes.dropped(s.line, `${what} not carried (DDN styles and lays out the diagram itself)`);
+    const dropped = (s: Stmt, what: string): void => notes.dropped(s.line, `${what} not carried (SBN styles and lays out the diagram itself)`);
 
     const walk = (statements: Stmt[], parent: Element | undefined, env: string | undefined): void => {
         for (const s of statements) {
@@ -167,7 +167,7 @@ function readModel(root: Stmt[], notes: Notes, constants: Map<string, string>): 
         const word = (section.tokens[0] ?? '').toLowerCase();
         if (word === 'model') { if (section.block) walk(section.block, undefined, undefined); }
         else if (word === 'views') { if (section.block) readViews(section.block, views, notes); }
-        else if (word === 'configuration' || word === 'styles' || word === 'themes' || word === 'theme' || word === 'branding') notes.dropped(section.line, `"${word}" not carried (DDN styles and lays out the diagram itself)`);
+        else if (word === 'configuration' || word === 'styles' || word === 'themes' || word === 'theme' || word === 'branding') notes.dropped(section.line, `"${word}" not carried (SBN styles and lays out the diagram itself)`);
         else if (word === 'name' || word === 'description' || word === 'properties') { if (word === 'name') model.workspace = text(section.tokens[1]); }
         else if (word === 'workspace') continue;
         else if (word.startsWith('!')) { if (word === '!identifiers') hierarchical = /hierarchical/i.test(section.tokens[1] ?? ''); else notes.unsupported(section.line, `Directive "${word}" is not run`); }
@@ -183,7 +183,7 @@ function readViews(block: Stmt[], out: View[], notes: Notes): void {
     let n = 0;
     for (const s of block) {
         const word = (s.tokens[0] ?? '').toLowerCase();
-        if (word === 'styles' || word === 'theme' || word === 'themes' || word === 'branding' || word === 'terminology' || word === 'configuration') { notes.dropped(s.line, `"${word}" not carried (DDN styles and lays out the diagram itself)`); continue; }
+        if (word === 'styles' || word === 'theme' || word === 'themes' || word === 'branding' || word === 'terminology' || word === 'configuration') { notes.dropped(s.line, `"${word}" not carried (SBN styles and lays out the diagram itself)`); continue; }
         if (word.startsWith('!')) { notes.unsupported(s.line, `Directive "${word}" is not run`); continue; }
         if (!VIEW_TYPES.has(word)) { notes.unsupported(s.line, `Statement not understood: ${s.tokens.map(text).join(' ')}`); continue; }
         const args = s.tokens.slice(1);
@@ -224,7 +224,7 @@ function representative(e: Element, mode: Mode, subject: Element | undefined): E
 function convertView(model: Model, view: View, notes: Notes, heading: string | undefined): ConversionResult {
     const type = view.type;
     const mode: Mode | undefined = type === 'systemlandscape' || type === 'systemcontext' ? 'context' : type === 'container' ? 'container' : type === 'component' ? 'component' : type === 'dynamic' ? 'dynamic' : type === 'deployment' ? 'deployment' : undefined;
-    const fail = (message: string): ConversionResult => ({ ddn: '', diagram: type, report: [...notes.list, { line: view.line, kind: 'unsupported', message }] });
+    const fail = (message: string): ConversionResult => ({ sbn: '', diagram: type, report: [...notes.list, { line: view.line, kind: 'unsupported', message }] });
     if (!mode) return fail(`A "${type}" view is not supported yet`);
     if (type === 'systemlandscape') notes.approximated(view.line, 'A system landscape view is drawn as a system context view that shows every person and system');
     const subject = view.subject ? model.byId.get(view.subject) : undefined;
@@ -338,7 +338,7 @@ function convertView(model: Model, view: View, notes: Notes, heading: string | u
             }
         } else if (word === 'exclude') {
             for (const t of targets) { const e = model.byId.get(t); if (!e) { notes.unsupported(s.line, `exclude "${text(t)}": no such element or expression`); continue; } visible.delete(e); base.delete(e); }
-        } else if (word === 'autolayout' || word === 'animation' || word === 'title' || word === 'description' || word === 'properties' || word === 'default' || word === 'enterpriseboundaryvisible' || word === 'pluginenabled') notes.dropped(s.line, `"${word}" not carried (DDN lays the diagram out itself)`);
+        } else if (word === 'autolayout' || word === 'animation' || word === 'title' || word === 'description' || word === 'properties' || word === 'default' || word === 'enterpriseboundaryvisible' || word === 'pluginenabled') notes.dropped(s.line, `"${word}" not carried (SBN lays the diagram out itself)`);
         else if (word) notes.unsupported(s.line, `View statement not understood: ${s.tokens.map(text).join(' ')}`);
     }
     if (!touchedAll && !visible.size) { everything(); notes.approximated(view.line, 'The view has no "include" line, so it draws everything that belongs to it, as "include *" does'); }
@@ -379,11 +379,11 @@ function finish(mode: Mode, nodes: Map<string, Node>, boundaries: Map<string, Bo
 }
 
 // ---------------------------------------------------------------------------------------------------------------- entry
-/** Convert one view of a Structurizr DSL workspace to DDN (the first, or the one named by `options.view`). */
+/** Convert one view of a Structurizr DSL workspace to SBN (the first, or the one named by `options.view`). */
 export function fromStructurizr(source: string, options: StructurizrOptions = {}): ConversionResult {
     const notes = new Notes();
     const input = String(source ?? '');
-    if (!input.trim()) return { ddn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'No Structurizr workspace found' }] };
+    if (!input.trim()) return { sbn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'No Structurizr workspace found' }] };
     try {
         // !constant NAME "value" and !const are expanded in the rest of the file.
         const constants = new Map<string, string>();
@@ -391,17 +391,17 @@ export function fromStructurizr(source: string, options: StructurizrOptions = {}
         lines.forEach((l, i) => { const m = /^\s*!(?:constant|const|var)\s+(\w+)\s+"?([^"]*)"?\s*$/i.exec(l); if (m) constants.set(m[1]!, m[2]!); });
         for (const [i, l] of lines.entries()) if (/^\s*!(include|docs|adrs|plugin|script|ref|impliedrelationships|elements|relationships)\b/i.test(l)) notes.unsupported(i + 1, `"${l.trim().split(/\s/)[0]}" is not run${/^\s*!include/i.test(l) ? ': the included text is not available, so what it defines is missing' : ''}`);
         const root = parse(input, notes);
-        if (!root.length) return { ddn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'No Structurizr workspace found' }] };
+        if (!root.length) return { sbn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'No Structurizr workspace found' }] };
         const { model, views } = readModel(root, notes, constants);
-        if (!views.length) return { ddn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'The workspace has no views to convert (a Structurizr diagram is a view of the model)' }] };
+        if (!views.length) return { sbn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'The workspace has no views to convert (a Structurizr diagram is a view of the model)' }] };
         const wanted = options.view ?? 1;
         const index = typeof wanted === 'number' ? wanted - 1 : /^\d+$/.test(wanted) ? Number(wanted) - 1 : views.findIndex(v => v.key === wanted);
         const view = views[index];
-        if (!view) return { ddn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: `The workspace has ${views.length} view${views.length === 1 ? '' : 's'}; there is no view ${String(wanted)}` }] };
+        if (!view) return { sbn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: `The workspace has ${views.length} view${views.length === 1 ? '' : 's'}; there is no view ${String(wanted)}` }] };
         views.forEach((v, i) => { if (v !== view) notes.unsupported(v.line, `View ${i + 1} ("${v.key}", ${v.type}) is not converted: one view is converted at a time (this one is view ${index + 1})`); });
         const heading = view.title ?? (view.key.startsWith('view-') ? (view.subject ? model.byId.get(view.subject)?.name : undefined) ?? model.workspace : view.key);
         return convertView(model, view, notes, heading);
     } catch (error) {
-        return { ddn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'The workspace could not be read: ' + (error instanceof Error ? error.message : String(error)) }] };
+        return { sbn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'The workspace could not be read: ' + (error instanceof Error ? error.message : String(error)) }] };
     }
 }

@@ -1,5 +1,5 @@
 import { type ConversionResult } from '../common.js';
-import type { TextExport } from '../ddn-read.js';
+import type { TextExport } from '../sbn-read.js';
 import { type EventViewName } from './events.js';
 export interface CsvEventsOptions {
     /** Which diagram type to write the events into (default: discovery). */
@@ -25,7 +25,7 @@ export declare function parseCsv(input: string): {
     delimiter: string;
     unclosed: boolean;
 };
-/** Convert an event log in CSV (with a header row) to DDN. Never throws. */
+/** Convert an event log in CSV (with a header row) to SBN. Never throws. */
 export declare function fromCsvEvents(source: string, options?: CsvEventsOptions): ConversionResult;
-/** Export the events of the first event-log view of DDN text as CSV: `case,activity,start,timestamp` (no start column when no event has a start). Never throws. */
-export declare function toCsvEvents(ddn: string): TextExport;
+/** Export the events of the first event-log view of SBN text as CSV: `case,activity,start,timestamp` (no start column when no event has a start). Never throws. */
+export declare function toCsvEvents(sbn: string): TextExport;

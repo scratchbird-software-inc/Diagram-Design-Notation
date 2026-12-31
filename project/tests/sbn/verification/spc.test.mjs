@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const sp=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/spc.js')));
-const example=readFileSync('website/examples/basics/183-spc-chart.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const sp=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/spc.js')));
+const example=readFileSync('website/examples/basics/183-spc-chart.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='chart'){
@@ -18,7 +18,7 @@ async function scene(text,id='chart'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('spc.chart@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -29,7 +29,7 @@ const codes=report=>diagnostics(report).map(d=>d.code);
 const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severity;
 const val=v=>JSON.stringify(v);
 const pt=(id,x={})=>`    element ${id} as object : Reading ${id}\n${Object.keys(x).length?`        with\n${Object.entries(x).map(([k,v])=>`            metadata.x_spc.${k} ${val(v)}\n`).join('')}`:''}`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview chart as spc.chart@1\n    with\n        id "chart"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview chart as spc.chart@1\n    with\n        id "chart"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
 const series=(values,options={})=>view(options,...values.map((v,i)=>pt('P'+(i+1),{label:String(i+1),...(v===undefined?{}:{value:v})})));
 const all=async (text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 
@@ -49,28 +49,28 @@ test('a flagged point is never a diagnostic, and a value equal to a limit is not
  assert.equal(f.xbar,11);assert.equal(f.mrbar,2);assert.equal(f.ucl,16.32);assert.equal(f.flagged,0);
  assert.equal(sp.computeSpc([...[10,12,10,12],16.32].map((v,i)=>({key:'k'+i,title:'t'+i,value:v})),undefined,4).flagged,0,'exactly UCL is not strictly greater');
 });
-test('DDN-SPC-VALUE: a value that is not a number is an error, a missing value is a warning; neither is plotted and both are written under the charts',async()=>{
+test('SBN-SPC-VALUE: a value that is not a number is an error, a missing value is a warning; neither is plotted and both are written under the charts',async()=>{
  const bad=view({},pt('A',{label:'a',value:5}),pt('B',{label:'b',value:'abc'}),pt('C',{label:'c',value:7}));
- const r=await verify(bad,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-SPC-VALUE']);assert.equal(severity(r,'DDN-SPC-VALUE'),'error');
+ const r=await verify(bad,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-SPC-VALUE']);assert.equal(severity(r,'SBN-SPC-VALUE'),'error');
  assert.ok((await all(bad)).includes('b: abc'));
  const missing=view({},pt('A',{label:'a',value:5}),pt('B',{label:'b'}),pt('C',{label:'c',value:7}));
- const m=await verify(missing,'review');assert.equal(m.outcome,'valid');assert.deepEqual(codes(m),['DDN-SPC-VALUE']);assert.equal(severity(m,'DDN-SPC-VALUE'),'warning');
+ const m=await verify(missing,'review');assert.equal(m.outcome,'valid');assert.deepEqual(codes(m),['SBN-SPC-VALUE']);assert.equal(severity(m,'SBN-SPC-VALUE'),'warning');
  assert.ok((await all(missing)).includes('b: no value'));
 });
-test('DDN-SPC-BASELINE: a baseline below 2, not whole, or larger than the valid points is an error and computes nothing; fewer than 2 valid points is a warning while drafting and an error in a review',async()=>{
+test('SBN-SPC-BASELINE: a baseline below 2, not whole, or larger than the valid points is an error and computes nothing; fewer than 2 valid points is a warning while drafting and an error in a review',async()=>{
  for(const b of [1,2.5,9]){
   const text=series([10,11,9,10,12,10],{spc_baseline:b});
-  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',String(b));assert.deepEqual(codes(r),['DDN-SPC-BASELINE'],String(b));assert.equal(severity(r,'DDN-SPC-BASELINE'),'error');
+  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',String(b));assert.deepEqual(codes(r),['SBN-SPC-BASELINE'],String(b));assert.equal(severity(r,'SBN-SPC-BASELINE'),'error');
   const t=await all(text);assert.ok(!t.some(x=>x.startsWith('UCL')),'no limits');assert.ok(t.includes('6 points, 0 in the baseline, 0 outside the limits'));assert.ok(t.includes('spc_baseline was not used: '+b));
  }
  const one=series([5]);
  const d=await verify(one,'semantic'),r=await verify(one,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-SPC-BASELINE']);assert.equal(severity(d,'DDN-SPC-BASELINE'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-SPC-BASELINE'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-SPC-BASELINE']);assert.equal(severity(d,'SBN-SPC-BASELINE'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-SPC-BASELINE'),'error');
 });
-test('DDN-SPC-EMPTY and DDN-SPC-DUPLICATE are warnings',async()=>{
- const e=await verify(view({},'    element N as note : Nothing yet\n'),'semantic');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['DDN-SPC-EMPTY']);
+test('SBN-SPC-EMPTY and SBN-SPC-DUPLICATE are warnings',async()=>{
+ const e=await verify(view({},'    element N as note : Nothing yet\n'),'semantic');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['SBN-SPC-EMPTY']);
  const dup=view({},pt('A',{label:'x',value:1}),pt('B',{label:' X ',value:2}),pt('C',{label:'y',value:3}));
- const r=await verify(dup,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-SPC-DUPLICATE']);assert.equal(severity(r,'DDN-SPC-DUPLICATE'),'warning');
+ const r=await verify(dup,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-SPC-DUPLICATE']);assert.equal(severity(r,'SBN-SPC-DUPLICATE'),'warning');
 });
 test('the element title is the label when no label is written; a numeric label is shown as written',async()=>{
  const text=view({},pt('A',{value:1}),pt('B',{label:2,value:2}));

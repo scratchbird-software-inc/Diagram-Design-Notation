@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/rbac.js')));
-const example=readFileSync('website/examples/basics/201-role-based-access.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/rbac.js')));
+const example=readFileSync('website/examples/basics/201-role-based-access.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='view'){
@@ -18,7 +18,7 @@ async function scene(text,id='view'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('rbac.record@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*7}]))},context);
  }finally{runtime.destroy();}
@@ -34,7 +34,7 @@ const ro=(id,m={})=>entry(id,id,{kind:'role',holders:'Ana',...m});
 const re=(id,m={})=>entry(id,id,{kind:'resource',...m});
 const gr=(id,m={})=>entry(id,'Grant '+id,{kind:'grant',role:'Staff',resource:'Orders',actions:'read',...m});
 const OPT={rbac_record:'Shop access',rbac_scope:'The order screen'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview view as rbac.record@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview view as rbac.record@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const all=async(text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 const base=(...extra)=>view(OPT,ro('Staff'),re('Orders'),gr('G1'),...extra);
 const cv=(...s)=>q.computeRbac(s.map((x,i)=>({key:'k'+i,title:'T'+i,...x})),{record:'P',scope:'U'});
@@ -51,7 +51,7 @@ test('the example verifies with no diagnostic at review level and draws the band
 test('roles, resources and grants match ignoring capital letters and spaces at both ends; the first title wins; the placement is by index',()=>{
  const r=cv({kind:'role',title:'Counter staff'},{kind:'role',title:'counter STAFF'},{kind:'resource',title:'Orders'},{kind:'grant',role:' COUNTER staff ',resource:'orders ',actions:'read'},{kind:'grant',role:'Nobody',resource:'Orders',actions:'read'},{kind:'grant',role:'Counter staff',resource:'',actions:'read'});
  assert.deepEqual(r.grants.map(g=>[g.roleAt,g.resourceAt]),[[0,0],[-1,0],[0,-1]]);
- assert.deepEqual(r.problems.map(p=>p.code).sort(),['DDN-RBAC-DUPLICATE','DDN-RBAC-HOLDERS','DDN-RBAC-HOLDERS','DDN-RBAC-RESOURCE','DDN-RBAC-ROLE']);
+ assert.deepEqual(r.problems.map(p=>p.code).sort(),['SBN-RBAC-DUPLICATE','SBN-RBAC-HOLDERS','SBN-RBAC-HOLDERS','SBN-RBAC-RESOURCE','SBN-RBAC-ROLE']);
 });
 test('the caption counts are written as specified',()=>{
  const cap=(...s)=>q.rbacCaption(cv(...s));
@@ -63,56 +63,56 @@ test('an element with an unknown or missing kind is not counted and is listed un
  const r=cv({kind:'payment'},{},{kind:'role'},{kind:'resource'});
  assert.equal(r.others.length,2);assert.equal(q.rbacCaption(r),'1 role, 1 resource, 0 grants: 0 allow, 0 deny; 0 holders written');
 });
-test('DDN-RBAC-RECORD is a warning while drafting and an error in a review',async()=>{
+test('SBN-RBAC-RECORD is a warning while drafting and an error in a review',async()=>{
  const text=view({},ro('Staff'),re('Orders'),gr('G1'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-RBAC-RECORD'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-RBAC-RECORD'),'error');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-RBAC-RECORD'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-RBAC-RECORD'),'error');
  assert.deepEqual(codes(await verify(base(),'review')),[]);
 });
-test('DDN-RBAC-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the element is listed under the last heading',async()=>{
+test('SBN-RBAC-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the element is listed under the last heading',async()=>{
  const miss=base(entry('X','Something',{id:'x'}));
  const d=await verify(miss,'semantic'),r=await verify(miss,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-RBAC-KIND'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-RBAC-KIND'),'error');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-RBAC-KIND'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-RBAC-KIND'),'error');
  const bad=base(entry('X','Something',{kind:'user'}));
- const u=await verify(bad,'semantic');assert.equal(u.outcome,'invalid');assert.equal(severity(u,'DDN-RBAC-KIND'),'error');
+ const u=await verify(bad,'semantic');assert.equal(u.outcome,'invalid');assert.equal(severity(u,'SBN-RBAC-KIND'),'error');
  for(const text of [miss,bad]){const t=await all(text);assert.ok(t.includes('Kind missing or unknown'));assert.ok(t.some(x=>x.includes('Something')));}
 });
-test('DDN-RBAC-ACTION: an unknown word (also a capital) is an error; none with another action and no action are warnings; the six words are accepted',async()=>{
- for(const w of ['Read','view','read; execute'])assert.equal(severity(await verify(base(gr('G2',{actions:w})),'semantic'),'DDN-RBAC-ACTION'),'error',w);
+test('SBN-RBAC-ACTION: an unknown word (also a capital) is an error; none with another action and no action are warnings; the six words are accepted',async()=>{
+ for(const w of ['Read','view','read; execute'])assert.equal(severity(await verify(base(gr('G2',{actions:w})),'semantic'),'SBN-RBAC-ACTION'),'error',w);
  for(const w of ['read','write','delete','admin','approve','none','read; write; delete; admin; approve'])assert.deepEqual(codes(await verify(base(gr('G2',{actions:w})),'review')),[],w);
- let r=await one(base(gr('G2',{actions:'none; read'})));assert.deepEqual(codes(r),['DDN-RBAC-ACTION']);
- r=await one(base(gr('G2',{actions:undefined})));assert.deepEqual(codes(r),['DDN-RBAC-ACTION']);
+ let r=await one(base(gr('G2',{actions:'none; read'})));assert.deepEqual(codes(r),['SBN-RBAC-ACTION']);
+ r=await one(base(gr('G2',{actions:undefined})));assert.deepEqual(codes(r),['SBN-RBAC-ACTION']);
 });
-test('DDN-RBAC-EFFECT: an effect other than allow or deny is an error; missing means allow',async()=>{
- for(const w of ['Allow','permit','deny '.repeat(2).trim()]){const r=await verify(base(gr('G2',{effect:w})),'semantic');assert.equal(r.outcome,'invalid',w);assert.equal(severity(r,'DDN-RBAC-EFFECT'),'error',w);}
+test('SBN-RBAC-EFFECT: an effect other than allow or deny is an error; missing means allow',async()=>{
+ for(const w of ['Allow','permit','deny '.repeat(2).trim()]){const r=await verify(base(gr('G2',{effect:w})),'semantic');assert.equal(r.outcome,'invalid',w);assert.equal(severity(r,'SBN-RBAC-EFFECT'),'error',w);}
  for(const w of ['allow','deny',undefined])assert.deepEqual(codes(await verify(base(gr('G2',{effect:w,actions:'write'})),'review')),[],String(w));
  assert.equal(cv({kind:'grant'}).allow,1);
 });
-test('DDN-RBAC-ROLE and DDN-RBAC-RESOURCE are warnings (never an error in a review); an unplaced grant is drawn under Grants not placed as written text',async()=>{
- let r=await one(base(gr('G2',{role:'Somebody',note:'Written note'})));assert.deepEqual(codes(r),['DDN-RBAC-ROLE']);
- r=await one(base(gr('G2',{resource:'Elsewhere'})));assert.deepEqual(codes(r),['DDN-RBAC-RESOURCE']);
- r=await one(base(gr('G2',{role:undefined,resource:undefined})));assert.deepEqual(codes(r).sort(),['DDN-RBAC-RESOURCE','DDN-RBAC-ROLE']);
+test('SBN-RBAC-ROLE and SBN-RBAC-RESOURCE are warnings (never an error in a review); an unplaced grant is drawn under Grants not placed as written text',async()=>{
+ let r=await one(base(gr('G2',{role:'Somebody',note:'Written note'})));assert.deepEqual(codes(r),['SBN-RBAC-ROLE']);
+ r=await one(base(gr('G2',{resource:'Elsewhere'})));assert.deepEqual(codes(r),['SBN-RBAC-RESOURCE']);
+ r=await one(base(gr('G2',{role:undefined,resource:undefined})));assert.deepEqual(codes(r).sort(),['SBN-RBAC-RESOURCE','SBN-RBAC-ROLE']);
  const t=await all(base(gr('G2',{role:'Somebody',note:'Written note'})));
  assert.ok(t.includes('Grants not placed'));assert.ok(t.some(x=>x.includes('Somebody')&&x.includes('Written note')||x.includes('role: Somebody')));
 });
-test('DDN-RBAC-INHERIT: an unmatched title, self-inheritance and a cycle (reported once) are warnings; a chain is not',async()=>{
- let r=await one(view(OPT,ro('A',{inherits:'Ghost'}),re('Orders')));assert.deepEqual(codes(r),['DDN-RBAC-INHERIT']);
- r=await one(view(OPT,ro('A',{inherits:' a '}),re('Orders')));assert.deepEqual(codes(r),['DDN-RBAC-INHERIT']);assert.ok(r.diagnostics.some(d=>d.message.includes('inherits from itself')));
- r=await one(view(OPT,ro('A',{inherits:'B'}),ro('B',{inherits:'C'}),ro('C',{inherits:'A'}),re('Orders')));assert.deepEqual(codes(r),['DDN-RBAC-INHERIT']);assert.ok(r.diagnostics[0].message.includes('A, B, C'));
+test('SBN-RBAC-INHERIT: an unmatched title, self-inheritance and a cycle (reported once) are warnings; a chain is not',async()=>{
+ let r=await one(view(OPT,ro('A',{inherits:'Ghost'}),re('Orders')));assert.deepEqual(codes(r),['SBN-RBAC-INHERIT']);
+ r=await one(view(OPT,ro('A',{inherits:' a '}),re('Orders')));assert.deepEqual(codes(r),['SBN-RBAC-INHERIT']);assert.ok(r.diagnostics.some(d=>d.message.includes('inherits from itself')));
+ r=await one(view(OPT,ro('A',{inherits:'B'}),ro('B',{inherits:'C'}),ro('C',{inherits:'A'}),re('Orders')));assert.deepEqual(codes(r),['SBN-RBAC-INHERIT']);assert.ok(r.diagnostics[0].message.includes('A, B, C'));
  r=await one(view(OPT,ro('A',{inherits:'B'}),ro('B',{inherits:'C'}),ro('C'),re('Orders')));assert.deepEqual(codes(r),[]);
- r=await one(view(OPT,ro('A',{inherits:'B'}),ro('B',{inherits:'A'}),ro('C',{inherits:'D'}),ro('D',{inherits:'C'}),re('Orders')));assert.deepEqual(codes(r),['DDN-RBAC-INHERIT','DDN-RBAC-INHERIT']);
+ r=await one(view(OPT,ro('A',{inherits:'B'}),ro('B',{inherits:'A'}),ro('C',{inherits:'D'}),ro('D',{inherits:'C'}),re('Orders')));assert.deepEqual(codes(r),['SBN-RBAC-INHERIT','SBN-RBAC-INHERIT']);
 });
-test('DDN-RBAC-CONFLICT: an allow and a deny for the same role, resource and action are reported once; different actions or resources are not',async()=>{
- let r=await one(base(gr('G2',{effect:'deny'}),gr('G3',{effect:'allow'})));assert.deepEqual(codes(r),['DDN-RBAC-CONFLICT']);assert.ok(r.diagnostics[0].message.includes('both allow and deny'));
+test('SBN-RBAC-CONFLICT: an allow and a deny for the same role, resource and action are reported once; different actions or resources are not',async()=>{
+ let r=await one(base(gr('G2',{effect:'deny'}),gr('G3',{effect:'allow'})));assert.deepEqual(codes(r),['SBN-RBAC-CONFLICT']);assert.ok(r.diagnostics[0].message.includes('both allow and deny'));
  r=await one(base(gr('G2',{effect:'deny',actions:'write'})));assert.deepEqual(codes(r),[]);
- r=await one(base(gr('G2',{effect:'deny',actions:'read; write'})));assert.deepEqual(codes(r),['DDN-RBAC-CONFLICT']);
+ r=await one(base(gr('G2',{effect:'deny',actions:'read; write'})));assert.deepEqual(codes(r),['SBN-RBAC-CONFLICT']);
  r=await one(base(gr('G2',{effect:'deny',resource:'Other'}),re('Other')));assert.deepEqual(codes(r),[]);
 });
-test('DDN-RBAC-DUPLICATE, HOLDERS and EMPTY are warnings; nothing is said about how powerful a role is',async()=>{
- let r=await one(view(OPT,ro('Staff'),ro(' staff '),re('Orders')));assert.deepEqual(codes(r),['DDN-RBAC-DUPLICATE']);
- r=await one(view(OPT,ro('Staff'),re('Orders'),re('ORDERS')));assert.deepEqual(codes(r),['DDN-RBAC-DUPLICATE']);
- r=await one(base(ro('Nobody',{holders:undefined})));assert.deepEqual(codes(r),['DDN-RBAC-HOLDERS']);
- r=await one(view(OPT,re('Orders')));assert.deepEqual(codes(r),['DDN-RBAC-EMPTY']);
+test('SBN-RBAC-DUPLICATE, HOLDERS and EMPTY are warnings; nothing is said about how powerful a role is',async()=>{
+ let r=await one(view(OPT,ro('Staff'),ro(' staff '),re('Orders')));assert.deepEqual(codes(r),['SBN-RBAC-DUPLICATE']);
+ r=await one(view(OPT,ro('Staff'),re('Orders'),re('ORDERS')));assert.deepEqual(codes(r),['SBN-RBAC-DUPLICATE']);
+ r=await one(base(ro('Nobody',{holders:undefined})));assert.deepEqual(codes(r),['SBN-RBAC-HOLDERS']);
+ r=await one(view(OPT,re('Orders')));assert.deepEqual(codes(r),['SBN-RBAC-EMPTY']);
  const many=[ro('Staff'),re('Orders'),...Array.from({length:40},(_,i)=>gr('G'+i,{actions:'admin; delete'}))];
  assert.deepEqual(codes(await verify(view(OPT,...many),'review')),[]);
  assert.ok(!(await verify(view(OPT,...many),'review')).diagnostics.some(d=>/power|risk|safe|least/i.test(d.message)));

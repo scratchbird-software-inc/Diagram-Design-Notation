@@ -20,8 +20,8 @@ export const PUBLISH_RULE: readonly string[] = [
 export interface PublishTopicInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly required?: unknown; readonly for?: unknown; readonly variant?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
 export interface PublishProfileInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly audiences?: unknown; readonly variants?: unknown; readonly policy?: unknown; readonly note?: unknown; readonly members: readonly string[] }
 export interface PublishRefInput { readonly key: string; readonly from: string; readonly to: string; readonly kind?: unknown; readonly note?: unknown }
-export type PublishCode = 'DDN-PUBLISH-KIND' | 'DDN-PUBLISH-TOPIC' | 'DDN-PUBLISH-PROFILE' | 'DDN-PUBLISH-REQUIRED' | 'DDN-PUBLISH-POLICY' | 'DDN-PUBLISH-WORDS' | 'DDN-PUBLISH-LINK' | 'DDN-PUBLISH-LOSS'
-    | 'DDN-PUBLISH-UNRESOLVED' | 'DDN-PUBLISH-DUPLICATE' | 'DDN-PUBLISH-UNUSED' | 'DDN-PUBLISH-OUTSIDE' | 'DDN-PUBLISH-EMPTY' | 'DDN-PUBLISH-LIMIT';
+export type PublishCode = 'SBN-PUBLISH-KIND' | 'SBN-PUBLISH-TOPIC' | 'SBN-PUBLISH-PROFILE' | 'SBN-PUBLISH-REQUIRED' | 'SBN-PUBLISH-POLICY' | 'SBN-PUBLISH-WORDS' | 'SBN-PUBLISH-LINK' | 'SBN-PUBLISH-LOSS'
+    | 'SBN-PUBLISH-UNRESOLVED' | 'SBN-PUBLISH-DUPLICATE' | 'SBN-PUBLISH-UNUSED' | 'SBN-PUBLISH-OUTSIDE' | 'SBN-PUBLISH-EMPTY' | 'SBN-PUBLISH-LIMIT';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface PublishIssue { readonly code: PublishCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 /** One block under the tables: a heading and its lines. */
@@ -62,17 +62,17 @@ export function computePublish(profilesIn: readonly PublishProfileInput[], topic
     const issues: PublishIssue[] = [], add = (code: PublishCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const profileKeys = new Set(profilesIn.map(c => c.key)), topicKeys = new Set(topicsIn.map(o => o.key));
     const notDrawn: string[] = [], notTopic = new Set<string>();
-    for (const c of profilesIn) { const kind = clean(c.kind); if (kind && kind !== PUBLISH_PROFILE_KIND) add('DDN-PUBLISH-KIND', 'A profile kind must be profile', c.key, true); }
-    for (const o of topicsIn) { const kind = clean(o.kind); if (kind && kind !== PUBLISH_TOPIC_KIND) { add('DDN-PUBLISH-KIND', 'A topic kind must be topic', o.key, true); notTopic.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a topic, not counted`); } }
+    for (const c of profilesIn) { const kind = clean(c.kind); if (kind && kind !== PUBLISH_PROFILE_KIND) add('SBN-PUBLISH-KIND', 'A profile kind must be profile', c.key, true); }
+    for (const o of topicsIn) { const kind = clean(o.kind); if (kind && kind !== PUBLISH_TOPIC_KIND) { add('SBN-PUBLISH-KIND', 'A topic kind must be topic', o.key, true); notTopic.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a topic, not counted`); } }
     // Nothing is written inside a profile or inside a topic (errors, flagged once); what is written inside is still counted as what it is.
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-PUBLISH-OUTSIDE', message, k, true); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-PUBLISH-OUTSIDE', message, k, true); } };
     for (const c of profilesIn) for (const m of c.members) if (profileKeys.has(m)) flag(m, 'No profile inside a profile'); else if (topicKeys.has(m)) flag(m, 'No topic inside a profile');
     for (const o of topicsIn) for (const m of o.members ?? []) if (profileKeys.has(m) || topicKeys.has(m)) flag(m, 'No element inside a topic');
     // The words of a list, with the checks of the list.
     const listOf = (v: unknown, owner: string, key: string, what: string) => {
         const r = publishWords(v);
-        if (r.empty) add('DDN-PUBLISH-WORDS', `${owner}: the ${what} list has an empty word`, key);
-        for (const w of r.repeated) add('DDN-PUBLISH-WORDS', `${owner}: the ${what} list repeats the word ${w}`, key);
+        if (r.empty) add('SBN-PUBLISH-WORDS', `${owner}: the ${what} list has an empty word`, key);
+        for (const w of r.repeated) add('SBN-PUBLISH-WORDS', `${owner}: the ${what} list repeats the word ${w}`, key);
         return r.words;
     };
     // The profiles drawn: the first PUBLISH_MAX_PROFILES, in the order written.
@@ -81,17 +81,17 @@ export function computePublish(profilesIn: readonly PublishProfileInput[], topic
     for (const c of profilesIn) {
         profileNo++;
         const raw = clean(c.title), id = same(raw), title = raw || `Profile ${profileNo}`;
-        if (!raw) add('DDN-PUBLISH-PROFILE', 'This profile has no title', c.key, false, true);
-        else if (profileTitleSeen.has(id)) add('DDN-PUBLISH-DUPLICATE', `Two profiles have the same title: ${raw}`, c.key); else profileTitleSeen.add(id);
+        if (!raw) add('SBN-PUBLISH-PROFILE', 'This profile has no title', c.key, false, true);
+        else if (profileTitleSeen.has(id)) add('SBN-PUBLISH-DUPLICATE', `Two profiles have the same title: ${raw}`, c.key); else profileTitleSeen.add(id);
         const audiences = listOf(c.audiences, title, c.key, 'audiences'), variants = listOf(c.variants, title, c.key, 'variants');
-        if (!audiences.length) add('DDN-PUBLISH-PROFILE', `${title} lists no audience`, c.key, false, true);
+        if (!audiences.length) add('SBN-PUBLISH-PROFILE', `${title} lists no audience`, c.key, false, true);
         let policy = '', policyText = 'not written';
-        if (!missing(c.policy)) { const word = same(written(c.policy)); if (PUBLISH_POLICIES.includes(word)) { policy = word; policyText = word; } else { add('DDN-PUBLISH-POLICY', `The reference policy must be one of ${PUBLISH_POLICIES.join(', ')}, not ${written(c.policy)}`, c.key, true); policyText = `not read: ${written(c.policy)}`; } }
-        else add('DDN-PUBLISH-POLICY', `${title} has no reference policy`, c.key, false, true);
+        if (!missing(c.policy)) { const word = same(written(c.policy)); if (PUBLISH_POLICIES.includes(word)) { policy = word; policyText = word; } else { add('SBN-PUBLISH-POLICY', `The reference policy must be one of ${PUBLISH_POLICIES.join(', ')}, not ${written(c.policy)}`, c.key, true); policyText = `not read: ${written(c.policy)}`; } }
+        else add('SBN-PUBLISH-POLICY', `${title} has no reference policy`, c.key, false, true);
         if (drawnProfiles.length < PUBLISH_MAX_PROFILES) drawnProfiles.push({ c, title, audiences, variants, policy, policyText, index: drawnProfiles.length });
         else notDrawn.push(`${title}, profile number ${profileNo}: beyond the ${PUBLISH_MAX_PROFILES} profiles drawn, not drawn`);
     }
-    if (profilesIn.length > PUBLISH_MAX_PROFILES) add('DDN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_PROFILES} profiles are drawn; ${profilesIn.length} are written`, undefined, true);
+    if (profilesIn.length > PUBLISH_MAX_PROFILES) add('SBN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_PROFILES} profiles are drawn; ${profilesIn.length} are written`, undefined, true);
     // The topics drawn: the first PUBLISH_MAX_TOPICS, in the order written.
     interface T { readonly o: PublishTopicInput; readonly title: string; readonly required: boolean; readonly requiredText: string; readonly forWords: Word[]; readonly variantWords: Word[]; readonly index: number }
     const drawnTopics: T[] = [], topicTitleSeen = new Set<string>(); let topicNo = 0, topicsWritten = 0;
@@ -99,28 +99,28 @@ export function computePublish(profilesIn: readonly PublishProfileInput[], topic
         if (notTopic.has(o.key)) continue;
         topicNo++; topicsWritten++;
         const raw = clean(o.title), id = same(raw), title = raw || `Topic ${topicNo}`;
-        if (!raw) add('DDN-PUBLISH-TOPIC', 'This topic has no title', o.key, false, true);
-        else if (topicTitleSeen.has(id)) add('DDN-PUBLISH-DUPLICATE', `Two topics have the same title: ${raw}`, o.key); else topicTitleSeen.add(id);
+        if (!raw) add('SBN-PUBLISH-TOPIC', 'This topic has no title', o.key, false, true);
+        else if (topicTitleSeen.has(id)) add('SBN-PUBLISH-DUPLICATE', `Two topics have the same title: ${raw}`, o.key); else topicTitleSeen.add(id);
         let required = false, requiredText = 'optional';
-        if (!missing(o.required)) { const word = same(written(o.required)); if (word === 'yes') { required = true; requiredText = 'required'; } else if (word !== 'no') { add('DDN-PUBLISH-REQUIRED', `Required must be yes or no, not ${written(o.required)}`, o.key, true); requiredText = `not read: ${written(o.required)}`; } }
+        if (!missing(o.required)) { const word = same(written(o.required)); if (word === 'yes') { required = true; requiredText = 'required'; } else if (word !== 'no') { add('SBN-PUBLISH-REQUIRED', `Required must be yes or no, not ${written(o.required)}`, o.key, true); requiredText = `not read: ${written(o.required)}`; } }
         const forWords = listOf(o.for, title, o.key, 'For'), variantWords = listOf(o.variant, title, o.key, 'Variant');
         if (drawnTopics.length < PUBLISH_MAX_TOPICS) drawnTopics.push({ o, title, required, requiredText, forWords, variantWords, index: drawnTopics.length });
         else notDrawn.push(`${title}, topic number ${topicNo}: beyond the ${PUBLISH_MAX_TOPICS} topics drawn, not drawn`);
     }
-    if (topicsWritten > PUBLISH_MAX_TOPICS) add('DDN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_TOPICS} topics are drawn; ${topicsWritten} are written`, undefined, true);
+    if (topicsWritten > PUBLISH_MAX_TOPICS) add('SBN-PUBLISH-LIMIT', `At most ${PUBLISH_MAX_TOPICS} topics are drawn; ${topicsWritten} are written`, undefined, true);
     const topicAt = new Map(drawnTopics.map(t => [t.o.key, t] as const));
     const titleOf = (k: string) => { const t = topicsIn.find(o => o.key === k); return t ? clean(t.title) || 'Untitled' : profilesIn.some(c => c.key === k) ? clean(profilesIn.find(c => c.key === k)!.title) || 'Untitled' : 'Untitled'; };
     // The references: from a topic to another topic, counted once for a pair.
     const refs: { key: string; from: T; to: T; note: string }[] = [], pairSeen = new Set<string>();
     for (const l of refsIn) {
         const kind = clean(l.kind), detail = `${titleOf(l.from)} to ${titleOf(l.to)}${clean(l.note) ? ', note ' + clean(l.note) : ''}`;
-        if (kind && kind !== PUBLISH_REF_KIND) { add('DDN-PUBLISH-KIND', 'A reference kind must be ref', l.key, true); notDrawn.push(`${detail}: kind ${kind}, not a reference, not counted`); continue; }
-        if (!topicKeys.has(l.from) || !topicKeys.has(l.to) || notTopic.has(l.from) || notTopic.has(l.to)) { add('DDN-PUBLISH-LINK', 'A reference must go from a topic to another topic', l.key, true); notDrawn.push(`${detail}: not from a topic to a topic, not counted`); continue; }
-        if (l.from === l.to) { add('DDN-PUBLISH-LINK', 'A reference cannot go from a topic to itself', l.key, true); notDrawn.push(`${detail}: from a topic to itself, not counted`); continue; }
+        if (kind && kind !== PUBLISH_REF_KIND) { add('SBN-PUBLISH-KIND', 'A reference kind must be ref', l.key, true); notDrawn.push(`${detail}: kind ${kind}, not a reference, not counted`); continue; }
+        if (!topicKeys.has(l.from) || !topicKeys.has(l.to) || notTopic.has(l.from) || notTopic.has(l.to)) { add('SBN-PUBLISH-LINK', 'A reference must go from a topic to another topic', l.key, true); notDrawn.push(`${detail}: not from a topic to a topic, not counted`); continue; }
+        if (l.from === l.to) { add('SBN-PUBLISH-LINK', 'A reference cannot go from a topic to itself', l.key, true); notDrawn.push(`${detail}: from a topic to itself, not counted`); continue; }
         const a = topicAt.get(l.from), b = topicAt.get(l.to);
         if (!a || !b) { notDrawn.push(`${detail}: its source or its target is not drawn, not counted`); continue; }
         const pair = l.from + '\0' + l.to;
-        if (pairSeen.has(pair)) { add('DDN-PUBLISH-DUPLICATE', `${a.title} refers to ${b.title} twice`, l.key); notDrawn.push(`${detail}: written twice, counted once`); continue; }
+        if (pairSeen.has(pair)) { add('SBN-PUBLISH-DUPLICATE', `${a.title} refers to ${b.title} twice`, l.key); notDrawn.push(`${detail}: written twice, counted once`); continue; }
         pairSeen.add(pair); refs.push({ key: l.key, from: a, to: b, note: clean(l.note) });
     }
     // The match of each topic with each profile.
@@ -142,22 +142,22 @@ export function computePublish(profilesIn: readonly PublishProfileInput[], topic
     const resolved: PublishSection[] = [], profileRows: string[][] = [];
     for (const p of drawnProfiles) {
         const inTopics = drawnTopics.filter(t => isIn(t, p)), lost = drawnTopics.filter(t => t.required && !isIn(t, p));
-        for (const t of lost) add('DDN-PUBLISH-LOSS', `${t.title} is required but ${p.title} would drop it`, t.o.key, true);
+        for (const t of lost) add('SBN-PUBLISH-LOSS', `${t.title} is required but ${p.title} would drop it`, t.o.key, true);
         const problems = refs.filter(r => isIn(r.from, p) && !isIn(r.to, p));
         const lines: string[] = [`Topics (${inTopics.length} of ${drawnTopics.length}): ${inTopics.length ? inTopics.map(t => t.title).join('; ') : 'none'}`, `Required topics lost: ${lost.length ? lost.map(t => t.title).join('; ') : 'none'}`];
         if (!problems.length) lines.push('Reference problems: none');
         for (const r of problems) {
             const verdict = p.policy === 'fail' ? 'error' : p.policy === 'omit' ? 'the reference is dropped, a warning' : 'policy not read, a warning';
             lines.push(`Reference problem: ${r.from.title} refers to ${r.to.title}, which is out. Policy ${p.policyText}: ${verdict}.`);
-            add('DDN-PUBLISH-UNRESOLVED', `${r.from.title} refers to ${r.to.title}, which is out of ${p.title}${p.policy === 'omit' ? ': the reference is dropped' : ''}`, r.key, p.policy === 'fail');
+            add('SBN-PUBLISH-UNRESOLVED', `${r.from.title} refers to ${r.to.title}, which is out of ${p.title}${p.policy === 'omit' ? ': the reference is dropped' : ''}`, r.key, p.policy === 'fail');
         }
-        if (!inTopics.length && drawnTopics.length) add('DDN-PUBLISH-EMPTY', `No topic is in ${p.title}`, p.c.key);
+        if (!inTopics.length && drawnTopics.length) add('SBN-PUBLISH-EMPTY', `No topic is in ${p.title}`, p.c.key);
         resolved.push({ title: p.title, lines });
         profileRows.push([p.title, p.audiences.length ? p.audiences.map(w => w.text).join('; ') : 'not written', p.variants.length ? p.variants.map(w => w.text).join('; ') : 'none', p.policyText, `${inTopics.length} of ${drawnTopics.length}`, String(lost.length), String(problems.length)]);
     }
-    if (drawnProfiles.length) for (const t of drawnTopics) if (!t.required && !drawnProfiles.some(p => isIn(t, p))) add('DDN-PUBLISH-UNUSED', `${t.title} is in no profile`, t.o.key);
-    if (!profilesIn.length) add('DDN-PUBLISH-EMPTY', 'No profile is written');
-    if (!topicsWritten) add('DDN-PUBLISH-EMPTY', 'No topic is written');
+    if (drawnProfiles.length) for (const t of drawnTopics) if (!t.required && !drawnProfiles.some(p => isIn(t, p))) add('SBN-PUBLISH-UNUSED', `${t.title} is in no profile`, t.o.key);
+    if (!profilesIn.length) add('SBN-PUBLISH-EMPTY', 'No profile is written');
+    if (!topicsWritten) add('SBN-PUBLISH-EMPTY', 'No topic is written');
     const matrixHeaders = ['Topic', 'Required', 'For', 'Variant', ...drawnProfiles.map(p => p.title)];
     const matrix = drawnTopics.map(t => [t.title, t.requiredText, t.forWords.length ? t.forWords.map(w => w.text).join('; ') : 'all', t.variantWords.length ? t.variantWords.map(w => w.text).join('; ') : 'all', ...drawnProfiles.map(p => cell.get(t.index + ',' + p.index)!.text)]);
     const references = refs.map(r => `${r.from.title} to ${r.to.title}${r.note ? ': ' + r.note : ''}`);

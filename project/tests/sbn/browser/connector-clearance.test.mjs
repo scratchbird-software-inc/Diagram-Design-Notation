@@ -2,19 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const {decorateEdge,cleanRoute,routeIntersects}=await import(pathToFileURL(resolve(output,'ddn/packages/presentation/src/graph-common.js')));
-const {nodeGlyph}=await import(pathToFileURL(resolve(output,'ddn/packages/presentation/src/graph-glyphs.js')));
-await (await import(pathToFileURL(resolve(output,'ddn/packages/presentation/src/role-icon-draw.js')))).loadRoleIcons();
-const ref=id=>({file:'main.ddn',id});
-const view={file:'main.ddn',ref:ref('view'),owner:'view',record:{id:'view',profile:'dfd.yourdon@1'}};
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const {decorateEdge,cleanRoute,routeIntersects}=await import(pathToFileURL(resolve(output,'sbn/packages/presentation/src/graph-common.js')));
+const {nodeGlyph}=await import(pathToFileURL(resolve(output,'sbn/packages/presentation/src/graph-glyphs.js')));
+await (await import(pathToFileURL(resolve(output,'sbn/packages/presentation/src/role-icon-draw.js')))).loadRoleIcons();
+const ref=id=>({file:'main.sbnd',id});
+const view={file:'main.sbnd',ref:ref('view'),owner:'view',record:{id:'view',profile:'dfd.yourdon@1'}};
 function node(id,bounds,ellipse=false){
- const definition={file:'main.ddn',ref:ref(id),owner:'definition',record:{id,name:id,role:ellipse?'dfd.process':'dfd.external',category:'element'}};
+ const definition={file:'main.sbnd',ref:ref(id),owner:'definition',record:{id,name:id,role:ellipse?'dfd.process':'dfd.external',category:'element'}};
  return {definition,view,effective:{},item:{occurrence:id,target:ref(id),bounds,transform:[1,0,0,1,0,0],primitives:[{kind:ellipse?'ellipse':'rect',bounds,paint:{fill:'#fff',stroke:'#000'}}],hitTargets:[{id,target:ref(id),bounds}],accessible:{role:'graphics-symbol',label:id}}};
 }
 function relation(id,from,to,route={}){
- const definition={file:'main.ddn',ref:ref(id),owner:'definition',record:{id,name:id,role:'dfd.flow',category:'relation',endpoints:[{definition:ref(from)},{definition:ref(to)}]}};
- return {definition,view,appearance:{file:'main.ddn',ref:ref('use-'+id),record:{route}},effective:{},item:{occurrence:id,target:ref(id),bounds:{x:0,y:0,width:1,height:1},transform:[1,0,0,1,0,0],primitives:[],hitTargets:[],accessible:{role:'graphics-symbol',label:id}}};
+ const definition={file:'main.sbnd',ref:ref(id),owner:'definition',record:{id,name:id,role:'dfd.flow',category:'relation',endpoints:[{definition:ref(from)},{definition:ref(to)}]}};
+ return {definition,view,appearance:{file:'main.sbnd',ref:ref('use-'+id),record:{route}},effective:{},item:{occurrence:id,target:ref(id),bounds:{x:0,y:0,width:1,height:1},transform:[1,0,0,1,0,0],primitives:[],hitTargets:[],accessible:{role:'graphics-symbol',label:id}}};
 }
 const path=e=>e.item.primitives.find(p=>p.kind==='path').d;
 const points=d=>d.match(/[-+]?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number).reduce((r,n,i,a)=>i%2?r:[...r,[n,a[i+1]]],[]);

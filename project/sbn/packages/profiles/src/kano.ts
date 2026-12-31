@@ -11,7 +11,7 @@ export const KANO_FEATURE_KIND = 'feature', KANO_RESPONSE_KIND = 'response';
 
 export interface KanoFeatureInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly note?: unknown; readonly members: readonly string[] }
 export interface KanoResponseInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly functional?: unknown; readonly dysfunctional?: unknown; readonly who?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
-export type KanoCode = 'DDN-KANO-TABLE' | 'DDN-KANO-ANSWER' | 'DDN-KANO-CELL' | 'DDN-KANO-KIND' | 'DDN-KANO-OUTSIDE' | 'DDN-KANO-DUPLICATE' | 'DDN-KANO-EMPTY';
+export type KanoCode = 'SBN-KANO-TABLE' | 'SBN-KANO-ANSWER' | 'SBN-KANO-CELL' | 'SBN-KANO-KIND' | 'SBN-KANO-OUTSIDE' | 'SBN-KANO-DUPLICATE' | 'SBN-KANO-EMPTY';
 /** `incomplete` marks something only missing (the table): a warning while the file is a draft, an error in a review. `error` marks a wrong value. An issue with no key belongs to the whole view. */
 export interface KanoIssue { readonly code: KanoCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 export interface KanoTable {
@@ -63,38 +63,38 @@ export function kanoParseTable(value: unknown): KanoTable {
 export function computeKano(featuresIn: readonly KanoFeatureInput[], objectsIn: readonly KanoResponseInput[], tableIn?: unknown): KanoResult {
     const issues: KanoIssue[] = [], table = kanoParseTable(tableIn);
     const add = (code: KanoCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
-    if (!table.written) add('DDN-KANO-TABLE', 'No kano_table is written', undefined, false, true);
-    if (table.bad.length) add('DDN-KANO-TABLE', 'A kano_table part must read functional/dysfunctional=category with the fixed answer and category words', undefined, true);
-    if (table.repeated.length) add('DDN-KANO-TABLE', 'A kano_table cell is written twice with different categories', undefined, true);
+    if (!table.written) add('SBN-KANO-TABLE', 'No kano_table is written', undefined, false, true);
+    if (table.bad.length) add('SBN-KANO-TABLE', 'A kano_table part must read functional/dysfunctional=category with the fixed answer and category words', undefined, true);
+    if (table.repeated.length) add('SBN-KANO-TABLE', 'A kano_table cell is written twice with different categories', undefined, true);
     const featureKeys = new Set(featuresIn.map(f => f.key)), objectKeys = new Set(objectsIn.map(o => o.key)), byKey = new Map(objectsIn.map(o => [o.key, o] as const));
-    for (const f of featuresIn) { const kind = clean(f.kind); if (kind && kind !== KANO_FEATURE_KIND) add('DDN-KANO-KIND', 'The kind of a feature must be feature', f.key, true); }
+    for (const f of featuresIn) { const kind = clean(f.kind); if (kind && kind !== KANO_FEATURE_KIND) add('SBN-KANO-KIND', 'The kind of a feature must be feature', f.key, true); }
     const other: { title: string; kind: string }[] = [], notResponse = new Set<string>();
-    for (const o of objectsIn) { const kind = clean(o.kind); if (kind && kind !== KANO_RESPONSE_KIND) { add('DDN-KANO-KIND', 'The kind of an object must be response', o.key, true); other.push({ title: clean(o.title), kind }); notResponse.add(o.key); } }
+    for (const o of objectsIn) { const kind = clean(o.kind); if (kind && kind !== KANO_RESPONSE_KIND) { add('SBN-KANO-KIND', 'The kind of an object must be response', o.key, true); other.push({ title: clean(o.title), kind }); notResponse.add(o.key); } }
     // The nesting: a feature inside a feature, an object inside an object (errors, flagged once). The first feature that lists an object holds it.
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-KANO-OUTSIDE', message, k, true); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-KANO-OUTSIDE', message, k, true); } };
     for (const f of featuresIn) for (const m of f.members) if (featureKeys.has(m)) flag(m, 'A feature cannot be inside a feature');
     for (const o of objectsIn) for (const m of o.members ?? []) if (featureKeys.has(m) || objectKeys.has(m)) flag(m, 'Nothing can be inside a response');
     const holder = new Map<string, string>();
     for (const f of featuresIn) for (const m of f.members) if (objectKeys.has(m) && !holder.has(m)) holder.set(m, f.key);
     const response = (o: KanoResponseInput): KanoResponse => {
         const f = clean(o.functional), d = clean(o.dysfunctional), okF = isAnswer(f), okD = isAnswer(d);
-        if (!okF || !okD) add('DDN-KANO-ANSWER', `A response needs a functional and a dysfunctional answer, each one of ${KANO_ANSWERS.join(', ')}`, o.key, true);
+        if (!okF || !okD) add('SBN-KANO-ANSWER', `A response needs a functional and a dysfunctional answer, each one of ${KANO_ANSWERS.join(', ')}`, o.key, true);
         const category = okF && okD ? table.cells.get(f + '/' + d) : undefined;
-        if (okF && okD && table.written && category === undefined) add('DDN-KANO-CELL', `The pair ${f}/${d} is not in the kano_table`, o.key, true);
+        if (okF && okD && table.written && category === undefined) add('SBN-KANO-CELL', `The pair ${f}/${d} is not in the kano_table`, o.key, true);
         return { key: o.key, title: clean(o.title), who: clean(o.who), note: clean(o.note), functional: f, dysfunctional: d, category };
     };
     const titles = new Set<string>();
     const features: KanoFeature[] = featuresIn.map(f => {
         const title = clean(f.title), id = same(title);
-        if (id) { if (titles.has(id)) add('DDN-KANO-DUPLICATE', `Two features have the same title: ${title}`, f.key); else titles.add(id); }
+        if (id) { if (titles.has(id)) add('SBN-KANO-DUPLICATE', `Two features have the same title: ${title}`, f.key); else titles.add(id); }
         const responses = f.members.filter(m => objectKeys.has(m) && !notResponse.has(m) && holder.get(m) === f.key).map(m => response(byKey.get(m)!));
         const counts = KANO_CATEGORIES.map(c => responses.filter(r => r.category === c).length), top = Math.max(...counts), winners = counts.filter(c => c === top).length;
-        if (!responses.length) add('DDN-KANO-EMPTY', 'This feature has no response', f.key);
+        if (!responses.length) add('SBN-KANO-EMPTY', 'This feature has no response', f.key);
         const mostCommon = !responses.length ? 'no responses' : top === 0 ? 'most common: none' : winners === 1 ? 'most common: ' + KANO_CATEGORIES[counts.indexOf(top)] : 'most common: tie';
         return { key: f.key, title, note: clean(f.note), badKind: clean(f.kind) !== '' && clean(f.kind) !== KANO_FEATURE_KIND ? clean(f.kind) : '', responses, counts, mostCommon };
     });
     const outside = objectsIn.filter(o => !holder.has(o.key) && !notResponse.has(o.key)).map(o => { flag(o.key, 'A response must stand inside a feature'); return response(o); });
-    if (!features.length) add('DDN-KANO-EMPTY', 'No feature is written');
+    if (!features.length) add('SBN-KANO-EMPTY', 'No feature is written');
     return { table, features, outside, other, issues };
 }
 

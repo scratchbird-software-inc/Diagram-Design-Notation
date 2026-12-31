@@ -1,8 +1,8 @@
-DDN RECIPE matrix.bcg@1: Growth and share grid
+SBN RECIPE matrix.bcg@1: Growth and share grid
 USE FOR: Which of our products grow fast, and which have a big share of their market?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Portfolio as matrix.bcg@1
     with
@@ -49,4 +49,4 @@ NOTES:
 - Each product is a `connect` from a growth row to a share column, `as assoc`, with the product name as the label.
 - Exactly two rows and two columns. Do not add quadrant names or advice: the grid only holds what you declare.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

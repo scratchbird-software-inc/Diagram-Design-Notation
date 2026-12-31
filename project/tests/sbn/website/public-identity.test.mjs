@@ -12,7 +12,7 @@ const text=html=>html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
 const company=/href=["']https:\/\/scratchbird\.ca\/?["']/;
 const gpl2=/GPL(?:[\s-]*v)?[\s-]*2(?:\.0)?/i;
 
-test('public DDN pages retain GPL identity and sponsorship independently of the commercial host repository',()=>{
+test('public SBN pages retain GPL identity and sponsorship independently of the commercial host repository',()=>{
     const pages=files(site).filter(file=>file.endsWith('.html')).map(file=>({file,html:readFileSync(file,'utf8')})).filter(page=>page.html.includes('class="site-footer"'));
     assert.ok(pages.length>800,'check the generated guides and reference pages as well as the landing page');
     for(const {file,html} of pages){
@@ -26,7 +26,7 @@ test('public DDN pages retain GPL identity and sponsorship independently of the 
     assert.match(text(home),/open[ -]source/i);assert.match(text(home),/sponsor(?:ed|ship)/i);
     assert.match(text(home),/ScratchBird Software Inc\./);
     for(const path of ['weaver','bird','robin'])assert.match(home,new RegExp('href=["\']https://scratchbird\\.ca/'+path+'/?["\']'),'suite link '+path);
-    assert.match(text(home),/ScratchBird CDE/);assert.match(text(home),/ScratchRobin/);
+    assert.match(text(home),/ScratchBird CDE/);assert.match(text(home),/SBStudio/);
     assert.match(text(license),/GNU General Public License/i);assert.match(text(license),/GPL-2\.0-or-later/);
     assert.match(text(license),/(?:Weaver[\s\S]{0,160}commercial|commercial[\s\S]{0,160}Weaver)/i);
     // The notation (standard/) is PostgreSQL-licensed; the tools are GPL; people may make their own tools.
@@ -38,5 +38,5 @@ test('public DDN pages retain GPL identity and sponsorship independently of the 
     // Third-party artwork and font notices are retained under their own terms.
     assert.match(read('assets/icons/tabler-infra-1/NOTICE.txt'),/MIT License/);
     assert.match(read('assets/icons/iconoir-infra-1/NOTICE.txt'),/MIT License/);
-    assert.match(read('assets/ddn-fonts-LICENSES.txt'),/SIL OPEN FONT LICENSE Version 1\.1/);
+    assert.match(read('assets/sbn-fonts-LICENSES.txt'),/SIL OPEN FONT LICENSE Version 1\.1/);
 });

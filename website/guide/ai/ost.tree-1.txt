@@ -1,8 +1,8 @@
-DDN RECIPE ost.tree@1: Opportunity solution tree
+SBN RECIPE ost.tree@1: Opportunity solution tree
 USE FOR: Which customer needs a team is working on, the ideas for each, what must be true for them, and how each is being tested.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Tree as ost.tree@1
     with
@@ -37,4 +37,4 @@ NOTES:
 - On a test, `status` is `planned`, `running` or `done`; `result` is free text, never judged.
 - Give each assumption a test. Left out: scores, ranking, pass or fail.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

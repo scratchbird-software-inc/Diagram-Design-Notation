@@ -3,26 +3,26 @@ import assert from 'node:assert/strict';
 import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const distribution = process.env.DDN_DDN_DISTRIBUTION ?? resolve(root, '.work/builds/ddn-distribution');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const distribution = process.env.SBN_SBN_DISTRIBUTION ?? resolve(root, '.work/builds/sbn-distribution');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const { chromium } = await import(pathToFileURL(join(tool, 'index.mjs')));
 const source = '// Preserve this comment.\nmindmap Plan\n    Research\n        Interviews\n    Delivery\n';
 let browser, page; const errors = [];
 before(async () => {
     browser = await chromium.launch({ headless: true }); page = await browser.newPage({ viewport: { width: 1500, height: 1050 } });
-    page.on('pageerror', error => errors.push(error.message)); await page.goto(pathToFileURL(join(distribution, 'ddn-visual-designer.html')).href);
-    await page.waitForFunction(() => !!window.DDN?.createDesigner);
+    page.on('pageerror', error => errors.push(error.message)); await page.goto(pathToFileURL(join(distribution, 'sbn-visual-designer.html')).href);
+    await page.waitForFunction(() => !!window.SBN?.createDesigner);
 });
 after(async () => { await browser?.close(); });
 async function setup({ editing = true, allowed = true } = {}) {
     await page.evaluate(async ({ source, editing, allowed }) => {
         if (window.mindmapFixture) { const f = mindmapFixture; f.designer?.destroy(); f.viewer.destroy(); f.runtime.destroy(); f.container.remove(); }
         const container = document.createElement('main'); container.id = 'mindmap-fixture'; container.style.cssText = 'position:fixed;inset:0;z-index:1000;padding:10px;background:white'; document.body.append(container);
-        const runtime = DDN.createRuntime(DDN.createNativeRuntimeOptions()), viewer = DDN.createViewer(container, { runtime });
-        const opened = await viewer.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', text: source, revision: 'one', encoding: 'utf-8', writable: true }] });
+        const runtime = SBN.createRuntime(SBN.createNativeRuntimeOptions()), viewer = SBN.createViewer(container, { runtime });
+        const opened = await viewer.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text: source, revision: 'one', encoding: 'utf-8', writable: true }] });
         if (!opened.snapshot) throw Error(JSON.stringify(opened.diagnostics));
-        const designer = editing ? DDN.createDesigner(viewer, { authority: { authorize: async action => ({ allowed, principal: 'mindmap-test', grants: allowed ? [action] : [] }) } }) : undefined;
-        window.mindmapFixture = { container, runtime, viewer, designer, handle: DDN.getViewerHandle(viewer) }; await viewer.navigate({ kind: 'fit-workarea' });
+        const designer = editing ? SBN.createDesigner(viewer, { authority: { authorize: async action => ({ allowed, principal: 'mindmap-test', grants: allowed ? [action] : [] }) } }) : undefined;
+        window.mindmapFixture = { container, runtime, viewer, designer, handle: SBN.getViewerHandle(viewer) }; await viewer.navigate({ kind: 'fit-workarea' });
     }, { source, editing, allowed });
     return page.locator('#mindmap-fixture');
 }
@@ -51,7 +51,7 @@ test('selection controls show allowed branch sides, stay screen-sized under zoom
     const right = await page.evaluate(() => { const f = mindmapFixture, a = f.handle.selectedEntry(), root = f.handle.scene().entries.find(e => e.definition.record.title === 'Plan'); return a.item.bounds.x > root.item.bounds.x; });
     assert.equal(await actionBar().getByRole('button', { name: 'Add linked topic to ' + (right ? 'the right' : 'the left') }).count(), 1);
     const capture = await page.evaluate(async () => { const result = await mindmapFixture.viewer.capture({ scope: { kind: 'workarea' }, format: 'svg', extent: 'content', stale: 'reject', partial: 'reject', includePreview: false }); return result.ok ? await result.artifacts[0].blob.text() : ''; });
-    assert.match(capture, /<svg/); assert.doesNotMatch(capture, /ddn-mindmap-actions|Add linked topic|⥆|⥅/);
+    assert.match(capture, /<svg/); assert.doesNotMatch(capture, /sbn-mindmap-actions|Add linked topic|⥆|⥅/);
     await setup({ editing: false }); await select(); assert.equal(await actionBar().count(), 0);
 });
 test('adding a linked topic is one authorized source edit with exact undo and a persisted side', async () => {
@@ -62,8 +62,8 @@ test('adding a linked topic is one authorized source edit with exact undo and a 
     assert.match(after, /^\/\/ Preserve this comment\./); await cancelDialog();
     const saved = await page.evaluate(async () => {
         const f = mindmapFixture, artifacts = await f.designer.save(), files = await Promise.all(artifacts.map(async artifact => ({ id: artifact.name, text: await artifact.blob.text(), revision: 'saved', encoding: 'utf-8', writable: true })));
-        const reload = DDN.createRuntime(DDN.createNativeRuntimeOptions());
-        try { const opened = await reload.open({ entry: 'main.ddn', files }); const report = await reload.verifier.verifyModel(opened.snapshot, { scope: { kind: 'workarea' }, purpose: 'design', level: 'semantic' }); return { outcome: report.outcome, definitions: opened.snapshot.normalized.files[0].document.definitions.map(item => ({ id: item.id, name: item.name })) }; }
+        const reload = SBN.createRuntime(SBN.createNativeRuntimeOptions());
+        try { const opened = await reload.open({ entry: 'main.sbnd', files }); const report = await reload.verifier.verifyModel(opened.snapshot, { scope: { kind: 'workarea' }, purpose: 'design', level: 'semantic' }); return { outcome: report.outcome, definitions: opened.snapshot.normalized.files[0].document.definitions.map(item => ({ id: item.id, name: item.name })) }; }
         finally { reload.destroy(); }
     });
     assert.equal(saved.outcome, 'valid'); assert.ok(saved.definitions.some(item => item.name === 'New topic'));
@@ -79,7 +79,7 @@ test('a central topic retains both outgoing controls with an external incoming r
     await setup();
     await page.evaluate(async () => {
         const f = mindmapFixture;
-        await f.viewer.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', revision: 'two', encoding: 'utf-8', writable: true, text: 'element Outside as note\nelement Central as object\nelement Child as object\nconnect Outside to Central as assoc named Context\nconnect Central to Child as assoc named Branch\nview Map as mindmap.basic@1\n    use Outside\n    use Central\n    use Child\n    use Context\n        with\n            route.target_side north\n    use Branch\n' }] });
+        await f.viewer.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', revision: 'two', encoding: 'utf-8', writable: true, text: 'element Outside as note\nelement Central as object\nelement Child as object\nconnect Outside to Central as assoc named Context\nconnect Central to Child as assoc named Branch\nview Map as mindmap.basic@1\n    use Outside\n    use Central\n    use Child\n    use Context\n        with\n            route.target_side north\n    use Branch\n' }] });
         await f.viewer.navigate({ kind: 'fit-workarea' });
     });
     await select('Central'); assert.equal(await actionBar().getByRole('button').count(), 5);
@@ -102,14 +102,14 @@ test('editing an ordinary child preserves compact notation and editing a shared 
     assert.match(await text(), /mindmap Plan\n/); assert.doesNotMatch(await text(), /view Plan as mindmap/);
     await page.evaluate(async () => {
         const f = mindmapFixture;
-        await f.viewer.open({ entry: 'sub/map.ddn', files: [
-            { id: 'sub/map.ddn', text: 'include "../topics.ddn"\nview Plan as mindmap.basic@1\n    use "../topics.ddn"::Shared\n', revision: 'one', encoding: 'utf-8', writable: false },
-            { id: 'topics.ddn', text: 'element Shared as object\n', revision: 'one', encoding: 'utf-8', writable: true },
+        await f.viewer.open({ entry: 'sub/map.sbnd', files: [
+            { id: 'sub/map.sbnd', text: 'include "../topics.sbnd"\nview Plan as mindmap.basic@1\n    use "../topics.sbnd"::Shared\n', revision: 'one', encoding: 'utf-8', writable: false },
+            { id: 'topics.sbnd', text: 'element Shared as object\n', revision: 'one', encoding: 'utf-8', writable: true },
         ] }); await f.viewer.navigate({ kind: 'fit-workarea' });
     });
     await select('Shared'); const before = await text(); await actionBar().getByRole('button', { name: 'Edit topic name' }).click();
     dialog = f.getByRole('dialog', { name: 'Edit topic name' }); await dialog.getByRole('textbox', { name: 'Topic name' }).fill('Shared topic'); await applyDialog(dialog);
-    assert.equal(await text(), before); assert.match(await page.evaluate(() => mindmapFixture.runtime.sources().files.find(file => file.id === 'topics.ddn').text), /title "Shared topic"/);
+    assert.equal(await text(), before); assert.match(await page.evaluate(() => mindmapFixture.runtime.sources().files.find(file => file.id === 'topics.sbnd').text), /title "Shared topic"/);
 });
 test('deleting a branch requires explicit descendant consent and undo restores the compact source', async () => {
     const f = await setup(); await select('Research'); const before = await text(); await actionBar().getByRole('button', { name: 'Delete topic', exact: true }).click();
@@ -148,7 +148,7 @@ test('adding outward descendants preserves one parent and a clear layout on both
 });
 test('deletion through another view cannot silently remove compact descendants outside its selection', async () => {
     const f = await setup();
-    await page.evaluate(async source => { const f = mindmapFixture; await f.viewer.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', text: source + '\nview Single as mindmap.basic@1\n    use Research\n', revision: 'two', encoding: 'utf-8', writable: true }] }); await f.viewer.navigate({ kind: 'fit-workarea' }); const entry = f.handle.scene().entries.find(item => item.definition.record.name === 'Research' && item.view.record.name === 'Single'); f.handle.select(entry.definition.ref, entry.item.occurrence); }, source);
+    await page.evaluate(async source => { const f = mindmapFixture; await f.viewer.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text: source + '\nview Single as mindmap.basic@1\n    use Research\n', revision: 'two', encoding: 'utf-8', writable: true }] }); await f.viewer.navigate({ kind: 'fit-workarea' }); const entry = f.handle.scene().entries.find(item => item.definition.record.name === 'Research' && item.view.record.name === 'Single'); f.handle.select(entry.definition.ref, entry.item.occurrence); }, source);
     const before = await text(); await actionBar().getByRole('button', { name: 'Delete topic', exact: true }).click();
     const dialog = f.getByRole('dialog', { name: 'Delete topic' }); await dialog.getByRole('button', { name: 'Apply', exact: true }).click();
     await dialog.getByText('This source block contains other topics', { exact: false }).waitFor(); assert.equal(await text(), before); await cancelDialog();

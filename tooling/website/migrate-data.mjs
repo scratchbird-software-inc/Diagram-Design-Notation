@@ -12,11 +12,11 @@ const at = (record, path) => String(path ?? '').split('.').reduce((value, part) 
 const unique = values => [...new Set(values)];
 
 export function convertData(input, context = {}) {
-    const file = context.file ?? 'main.ddn', resolved = input.resolved;
+    const file = context.file ?? 'main.sbnd', resolved = input.resolved;
     const raw = resolved.view.profiles.projection, profile = raw.profile;
     const definitions = convertDefinitions(input, context);
     const view = convertView(input, context);
-    const document = { version: 'ddn-next-1', definitions, views: [view], data: [], assets: [], appearances: [], publications: convertPublications(input, context) };
+    const document = { version: 'sbnd_v1.00', definitions, views: [view], data: [], assets: [], appearances: [], publications: convertPublications(input, context) };
     const options = convertValue(raw, context);
     delete options.profile; delete options.kind;
     for (const key of channels) if (Object.hasOwn(options, key)) options[key] = channelPath(options[key]);

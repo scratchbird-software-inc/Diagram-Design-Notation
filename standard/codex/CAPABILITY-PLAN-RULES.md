@@ -33,18 +33,18 @@ There is **no total of the gaps, no average, no ranking, no ordering of the capa
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-CAPABILITY-LEVELS` | draft warning, review error | no `levels` option |
-| `DDN-CAPABILITY-LEVELS` | error | an empty name; fewer than 2 or more than 9 names; a name written twice. The scale is then **not read** (it is written under the picture; no strip, no gap) and **no further error is raised for each level** |
-| `DDN-CAPABILITY-CAPABILITY` | error | a `kind` other than `capability`; a `current` or `target` that is not a name of the scale (only when the scale is read) |
-| `DDN-CAPABILITY-CAPABILITY` | draft warning, review error | a capability with no title, no `current` or no `target` |
-| `DDN-CAPABILITY-CAPABILITY` | warning | two capabilities with the same title ignoring capital letters (both are drawn) |
-| `DDN-CAPABILITY-KIND` | error | an element inside a capability with a kind that is not `evidence` or `action` |
-| `DDN-CAPABILITY-KIND` | draft warning, review error | an element inside a capability with no kind |
-| `DDN-CAPABILITY-EVIDENCE` | draft warning, review error | evidence with no text (title) or no `source` |
-| `DDN-CAPABILITY-ACTION` | error | a `status` that is not one of the four words |
-| `DDN-CAPABILITY-ACTION` | draft warning, review error | an action with no text (title), `owner`, `due` or `status` |
-| `DDN-CAPABILITY-OUTSIDE` | error | a capability inside a capability; an object inside an object; evidence, an action or any object outside every capability |
-| `DDN-CAPABILITY-EMPTY` | warning | no capability; a capability with no evidence and no action |
+| `SBN-CAPABILITY-LEVELS` | draft warning, review error | no `levels` option |
+| `SBN-CAPABILITY-LEVELS` | error | an empty name; fewer than 2 or more than 9 names; a name written twice. The scale is then **not read** (it is written under the picture; no strip, no gap) and **no further error is raised for each level** |
+| `SBN-CAPABILITY-CAPABILITY` | error | a `kind` other than `capability`; a `current` or `target` that is not a name of the scale (only when the scale is read) |
+| `SBN-CAPABILITY-CAPABILITY` | draft warning, review error | a capability with no title, no `current` or no `target` |
+| `SBN-CAPABILITY-CAPABILITY` | warning | two capabilities with the same title ignoring capital letters (both are drawn) |
+| `SBN-CAPABILITY-KIND` | error | an element inside a capability with a kind that is not `evidence` or `action` |
+| `SBN-CAPABILITY-KIND` | draft warning, review error | an element inside a capability with no kind |
+| `SBN-CAPABILITY-EVIDENCE` | draft warning, review error | evidence with no text (title) or no `source` |
+| `SBN-CAPABILITY-ACTION` | error | a `status` that is not one of the four words |
+| `SBN-CAPABILITY-ACTION` | draft warning, review error | an action with no text (title), `owner`, `due` or `status` |
+| `SBN-CAPABILITY-OUTSIDE` | error | a capability inside a capability; an object inside an object; evidence, an action or any object outside every capability |
+| `SBN-CAPABILITY-EMPTY` | warning | no capability; a capability with no evidence and no action |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about how large, small, far or late a gap, a plan or a person is, and none about a negative gap. The `due` is not checked: it is text.
 

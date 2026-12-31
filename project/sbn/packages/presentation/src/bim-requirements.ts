@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { computeIds, idsCaption, type IdsFacet } from '../../profiles/src/ids.js';
 import { changed, graphLabelBounds, mark, memberRecords } from './graph-common.js';
 import { box, label, metadata, rounded } from './graph-glyphs.js';

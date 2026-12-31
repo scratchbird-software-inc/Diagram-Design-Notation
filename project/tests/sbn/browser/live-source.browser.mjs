@@ -1,4 +1,4 @@
-// Designer plan D3a: the designer's DDN text area is live both ways and can be copied.
+// Designer plan D3a: the designer's SBN text area is live both ways and can be copied.
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -19,8 +19,8 @@ async function session(mode = 'design') {
     await page.goto(tools + '?mode=' + mode); await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
     return {page, context, async close() {await context.close(); assert.deepEqual(errors, []); assert.deepEqual(network, []);}};
 }
-const source = page => page.getByRole('textbox', {name: 'DDN source', exact: true});
-const shown = (page, name) => page.locator(`.ddn-viewer-stage [data-ref][aria-label="${name}"]`);
+const source = page => page.getByRole('textbox', {name: 'SBN source', exact: true});
+const shown = (page, name) => page.locator(`.sbn-viewer-stage [data-ref][aria-label="${name}"]`);
 async function start(page, text = 'erd Main\n    Customer\n') {
     await source(page).fill(text); await source(page).press('Control+Enter'); await shown(page, 'Customer').waitFor();
 }
@@ -59,7 +59,7 @@ test('a diagram edit rewrites the text; an identical sync keeps the caret; undo 
         assert.equal(await source(page).inputValue(), typed);
         assert.equal(await source(page).evaluate(editor => editor.selectionStart), 10, 'the caret stays where it was');
         await page.getByRole('button', {name: 'Undo', exact: true}).click();
-        await page.waitForFunction(() => !document.querySelector('#ddn-source').value.includes('Product'));
+        await page.waitForFunction(() => !document.querySelector('#sbn-source').value.includes('Product'));
         await shown(page, 'Product').waitFor({state: 'detached'});
     } finally {await s.close();}
 });

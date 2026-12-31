@@ -56,11 +56,11 @@ A sheet where no row has `counts` is simply a **blank template**. This is **not 
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-CHECK-COLUMNS` | warning while drafting, error in a review | no column can be determined at all (no `check_columns` and no `counts`) |
-| `DDN-CHECK-COUNTS` | error | a `counts` part that does not read as `Label:number`; a number that is not a finite non-negative whole number; a label that matches no column when `check_columns` is written (`Count for a column that is not on the sheet`) |
-| `DDN-CHECK-DUPLICATE` | warning | two categories with the same title and group (ignoring capitals); the same column label twice in `check_columns` (drawn once); the same column twice in one row's `counts` (the numbers are added) |
-| `DDN-CHECK-KIND` | error | a `kind` other than `category` |
-| `DDN-CHECK-EMPTY` | warning | no category at all (unusual for a template, hence only a warning) |
+| `SBN-CHECK-COLUMNS` | warning while drafting, error in a review | no column can be determined at all (no `check_columns` and no `counts`) |
+| `SBN-CHECK-COUNTS` | error | a `counts` part that does not read as `Label:number`; a number that is not a finite non-negative whole number; a label that matches no column when `check_columns` is written (`Count for a column that is not on the sheet`) |
+| `SBN-CHECK-DUPLICATE` | warning | two categories with the same title and group (ignoring capitals); the same column label twice in `check_columns` (drawn once); the same column twice in one row's `counts` (the numbers are added) |
+| `SBN-CHECK-KIND` | error | a `kind` other than `category` |
+| `SBN-CHECK-EMPTY` | warning | no category at all (unusual for a template, hence only a warning) |
 
 There is **deliberately no check on the size of a number or on the number of categories or columns.**
 
@@ -72,4 +72,4 @@ There is **deliberately no check on the size of a number or on the number of cat
 - Per-observation timestamps stored separately (a time stamp can be a column label, as written).
 - Validation of observers, or any claim that a count is reliable.
 
-Gallery example: `website/examples/basics/182-check-sheet.ddn`.
+Gallery example: `website/examples/basics/182-check-sheet.sbnd`.

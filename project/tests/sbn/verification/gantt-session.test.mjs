@@ -6,19 +6,19 @@ import {pathToFileURL} from 'node:url';
 
 // A viewer opens and closes the groups of a gantt chart without writing the file (rendering-grid.md, 14.10): the session state is a `viewState` option of the
 // projection. The drawing with a state must equal the drawing of a file that declares the same groups collapsed, and a group row offers a hit target to toggle it.
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {projectSnapshot, refKey} = await load('presentation');
-const set = resolve('standard/conformance/ddn'), caseText = slug => readFileSync(join(set, readdirSync(set).find(f => f.endsWith(`-${slug}.ddn`))), 'utf8');
+const set = resolve('standard/conformance/sbn'), caseText = slug => readFileSync(join(set, readdirSync(set).find(f => f.endsWith(`-${slug}.sbnd`))), 'utf8');
 const KEY = 'projection.options.session';
 async function project(slug, session) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try {
-        const opened = await runtime.open({entry: 'main.ddn', files: [{id: 'main.ddn', text: caseText(slug), revision: '1', encoding: 'utf-8', writable: true}]});
+        const opened = await runtime.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text: caseText(slug), revision: '1', encoding: 'utf-8', writable: true}]});
         assert.ok(opened.snapshot);
         const snapshot = runtime.snapshot(), document = snapshot.normalized.files[0].document, view = snapshot.normalized.files[0].document.views[0];
-        const state = session ? {[refKey({file: 'main.ddn', id: view.id})]: {[KEY]: session}} : undefined;
+        const state = session ? {[refKey({file: 'main.sbnd', id: view.id})]: {[KEY]: session}} : undefined;
         return projectSnapshot(snapshot, {resolve: target => ({values: [...(document.definitions ?? []), ...(document.views ?? [])].find(r => r.id === target.id) ?? {}, properties: [], diagnostics: []}), ...state ? {viewState: state} : {}});
     } finally { runtime.destroy(); }
 }

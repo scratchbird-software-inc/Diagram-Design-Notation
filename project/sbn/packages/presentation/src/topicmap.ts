@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { computeTopicmap, topicmapCaption, TOPICMAP_HOW, type TopicmapLine } from '../../profiles/src/topicmap.js';
 import { themeInfo } from '../../defaults/src/index.js';
 import { changed, endEntry, graphLabelBounds, mark, memberRecords } from './graph-common.js';

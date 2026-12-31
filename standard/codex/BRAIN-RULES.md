@@ -6,7 +6,7 @@ author's own word). It records **what was written**. It never ranks, groups, sco
 
 ## What this version covers, and what it does not
 
-The catalogue entry describes a live whiteboard: sessions, contributions and session controls. DDN is a notation, so **this profile records the output of a brainstorm as a
+The catalogue entry describes a live whiteboard: sessions, contributions and session controls. SBN is a notation, so **this profile records the output of a brainstorm as a
 static diagram**. It does not run or control a session, and it never claims that a single author's board is a multi-person brainstorm: a record with one contributor, or none, is
 only a list of what that author wrote. The catalogue entry covers "local brainstorming capture and organisation" and excludes "claiming a single-user board supplies
 multi-user brainstorming", and so does this version. *Interpretation note for the owner to confirm:* the live-session parts of the entry ("closed shared contributions and session
@@ -49,7 +49,7 @@ the same `round` text (trimmed, compared as written) stand together under a head
 the unlabelled block (when it holds an idea), the blocks made from `round` text, then the container rounds in the order written. The ideas of a block are cards in a grid left to
 right, **at most four in a row**, wrapping to the next row.
 
-A round inside a round, an idea inside an idea and a round inside an idea are errors (`DDN-BRAIN-NEST`); the inner element is still drawn, as if it stood beside the outer one (an
+A round inside a round, an idea inside an idea and a round inside an idea are errors (`SBN-BRAIN-NEST`); the inner element is still drawn, as if it stood beside the outer one (an
 inner round as a round of its own after the others; an inner idea right after its holder in the same block). The compact source form cannot write an element inside an object, so an
 idea inside an idea can only come from the long form (a `members` list on an object) or from an editor.
 
@@ -69,12 +69,12 @@ There is **no count per contributor, no duplicate count, no ranking and no theme
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-BRAIN-PROMPT` | warning while drafting, error in a review | the view has no `prompt` |
-| `DDN-BRAIN-KIND` | error | an object `kind` other than `idea`, or a container `kind` other than `round` |
-| `DDN-BRAIN-STATUS` | warning | a `status` word other than `kept` or `parked` |
-| `DDN-BRAIN-EMPTY` | warning | the record has no idea; a round has no idea |
-| `DDN-BRAIN-DUPLICATE` | warning | an idea whose text is the same as an earlier idea after trimming and ignoring capitals (the later one is marked) |
-| `DDN-BRAIN-NEST` | error | a round inside a round or inside an idea; an idea inside an idea |
+| `SBN-BRAIN-PROMPT` | warning while drafting, error in a review | the view has no `prompt` |
+| `SBN-BRAIN-KIND` | error | an object `kind` other than `idea`, or a container `kind` other than `round` |
+| `SBN-BRAIN-STATUS` | warning | a `status` word other than `kept` or `parked` |
+| `SBN-BRAIN-EMPTY` | warning | the record has no idea; a round has no idea |
+| `SBN-BRAIN-DUPLICATE` | warning | an idea whose text is the same as an earlier idea after trimming and ignoring capitals (the later one is marked) |
+| `SBN-BRAIN-NEST` | error | a round inside a round or inside an idea; an idea inside an idea |
 
 There is **deliberately no check on the number of ideas or of contributors**, and none that says an idea is good, bad, a repeat in meaning or off topic.
 
@@ -89,4 +89,4 @@ The picture is the same either way, except that a missing prompt draws no header
 - **Anonymity guarantees**: `anonymous` is only a word.
 - **Attendance** and **per-contributor statistics**.
 
-Gallery example: `website/examples/basics/177-brainstorm-record.ddn`.
+Gallery example: `website/examples/basics/177-brainstorm-record.sbnd`.

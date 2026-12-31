@@ -1,6 +1,6 @@
-# DDN language implementation
+# SBN language implementation
 
-`decodeSources(sourceSet, {previous?, cancel?, budget?})` reads the new `ddn-next-1` indentation dialect. It does not read the proof-of-concept dialect. Its normalized bundle follows the adopted property codex; omitted defaults remain omitted. Lexical property shapes share the verifier's compiled metadata through `@ddn/profiles`.
+`decodeSources(sourceSet, {previous?, cancel?, budget?})` reads the new `sbnd_v1.00` indentation dialect. It does not read the proof-of-concept dialect. Its normalized bundle follows the adopted property codex; omitted defaults remain omitted. Lexical property shapes share the verifier's compiled metadata through `@sbn/profiles`.
 
 The result contains the normalized bundle, diagnostics, dependency coverage, physical source documents, declaration/property spans, reference spans, and `syntaxValid`. Missing includes and unresolved references produce partial coverage. Malformed syntax does not authorize replacing a runtime's last valid model. The caller retains the original `SourceSet`; decoding never rewrites source.
 
@@ -16,4 +16,4 @@ Structural indentation uses spaces, including after a leading BOM. Tabs and lone
 
 Templates bind typed arguments, apply settings below explicit instance values, and expand child definitions, views, appearances, and notes using deterministic instance identities and prefixed names. Unknown arguments, type mismatches, required missing values, recursive expansion, and collisions are diagnostics. The reconciled template fragment has no named data collection, and the implementation does not invent one. Document sections and relationship endpoints admit only their registered properties; broader prose does not widen their schemas.
 
-Maintained language tests are under `project/tests/ddn/language` and `project/tests/CORE01/language*.test.mjs`. They cover the adopted consolidated examples, parser errors, include cycles, reference ownership, templates, recipes, table precision, and source-preserving designer transactions. Runtime budgets and cooperative scheduling are coordinated by `@ddn/execution`; parsing within a single synchronous decode remains a bounded integration concern rather than a claimed scheduling benchmark.
+Maintained language tests are under `project/tests/sbn/language` and `project/tests/CORE01/language*.test.mjs`. They cover the adopted consolidated examples, parser errors, include cycles, reference ownership, templates, recipes, table precision, and source-preserving designer transactions. Runtime budgets and cooperative scheduling are coordinated by `@sbn/execution`; parsing within a single synchronous decode remains a bounded integration concern rather than a claimed scheduling benchmark.

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/slr.js')));
-const example=readFileSync('website/examples/basics/198-service-level-review.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/slr.js')));
+const example=readFileSync('website/examples/basics/198-service-level-review.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='view'){
@@ -18,7 +18,7 @@ async function scene(text,id='view'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('slr.review@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*7}]))},context);
  }finally{runtime.destroy();}
@@ -31,7 +31,7 @@ const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=x=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`metadata.x_slr.${k} ${val(v)}`);
 const chg=(id,title,m={})=>`    element ${id} as object : ${title}\n        with\n${meta({kind:'objective',...m}).map(l=>'            '+l).join('\n')}\n`;
 const OPT={slr_review:'November 2026'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview view as slr.review@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview view as slr.review@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const all=async(text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 const row=(id,m={})=>chg(id,'Objective '+id,{id,window:'Month',target:99.9,goal:'atleast',observed:99.95,unit:'%',...m});
 const run=(m,review='R')=>q.computeSlr([{key:'x',title:'X',...m}],review).rows[0];
@@ -85,46 +85,46 @@ test('the caption: n objectives, then the number met and missed, zero counts lef
  const met={goal:'atleast',target:1,observed:2},missed={goal:'atleast',target:3,observed:2};
  assert.equal(caption(met,missed,met,{}),'4 objectives: 2 met, 1 missed');assert.equal(caption(missed),'1 objective: 1 missed');assert.equal(caption(met,met),'2 objectives: 2 met');assert.equal(caption({}),'1 objective');assert.equal(caption(),'0 objectives');
 });
-test('DDN-SLR-REVIEW is a warning while drafting and an error in a review',async()=>{
+test('SBN-SLR-REVIEW is a warning while drafting and an error in a review',async()=>{
  const text=view({},row('A'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-SLR-REVIEW']);assert.equal(severity(d,'DDN-SLR-REVIEW'),'warning');
- assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-SLR-REVIEW'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-SLR-REVIEW']);assert.equal(severity(d,'SBN-SLR-REVIEW'),'warning');
+ assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-SLR-REVIEW'),'error');
  assert.deepEqual(codes(await verify(view(OPT,row('A')),'review')),[]);
 });
-test('DDN-SLR-KIND: an unknown word is an error; a missing kind is accepted',async()=>{
- const k=await verify(view(OPT,row('A',{kind:'ticket'})),'semantic');assert.equal(k.outcome,'invalid');assert.deepEqual(codes(k),['DDN-SLR-KIND']);
+test('SBN-SLR-KIND: an unknown word is an error; a missing kind is accepted',async()=>{
+ const k=await verify(view(OPT,row('A',{kind:'ticket'})),'semantic');assert.equal(k.outcome,'invalid');assert.deepEqual(codes(k),['SBN-SLR-KIND']);
  assert.deepEqual(codes(await verify(view(OPT,row('A',{kind:undefined})),'review')),[]);
 });
-test('DDN-SLR-VALUE: a number that is not finite, a negative good and a total that is not above 0 are errors, and the text is drawn as written',async()=>{
+test('SBN-SLR-VALUE: a number that is not finite, a negative good and a total that is not above 0 are errors, and the text is drawn as written',async()=>{
  for(const m of [{target:'high'},{observed:'fast'},{good:'x',total:5,observed:undefined},{good:1,total:'x',observed:undefined},{min:'a'},{max:'b'},{good:-1,total:5,observed:undefined},{good:0,total:0,observed:undefined},{good:1,total:-5,observed:undefined}]){
-  const r=await verify(view(OPT,row('A',m)),'semantic');assert.equal(r.outcome,'invalid',JSON.stringify(m));assert.ok(codes(r).includes('DDN-SLR-VALUE'),JSON.stringify(m));
+  const r=await verify(view(OPT,row('A',m)),'semantic');assert.equal(r.outcome,'invalid',JSON.stringify(m));assert.ok(codes(r).includes('SBN-SLR-VALUE'),JSON.stringify(m));
  }
  assert.ok((await all(view(OPT,row('A',{target:'high'})))).some(x=>x.includes('high')));
  assert.ok((await all(view(OPT,row('A',{observed:'fast'})))).some(x=>x.includes('fast')));
 });
-test('DDN-SLR-GOAL: an unknown goal is an error, a target with no goal is a warning',async()=>{
- const g=await verify(view(OPT,row('A',{goal:'above'})),'semantic');assert.equal(g.outcome,'invalid');assert.deepEqual(codes(g),['DDN-SLR-GOAL']);assert.equal(severity(g,'DDN-SLR-GOAL'),'error');
- const w=await verify(view(OPT,row('A',{goal:undefined})),'review');assert.equal(w.outcome,'valid');assert.deepEqual(codes(w),['DDN-SLR-GOAL']);assert.equal(severity(w,'DDN-SLR-GOAL'),'warning');
+test('SBN-SLR-GOAL: an unknown goal is an error, a target with no goal is a warning',async()=>{
+ const g=await verify(view(OPT,row('A',{goal:'above'})),'semantic');assert.equal(g.outcome,'invalid');assert.deepEqual(codes(g),['SBN-SLR-GOAL']);assert.equal(severity(g,'SBN-SLR-GOAL'),'error');
+ const w=await verify(view(OPT,row('A',{goal:undefined})),'review');assert.equal(w.outcome,'valid');assert.deepEqual(codes(w),['SBN-SLR-GOAL']);assert.equal(severity(w,'SBN-SLR-GOAL'),'warning');
  assert.deepEqual(codes(await verify(view(OPT,row('A',{goal:'atmost'})),'review')),[]);
 });
-test('DDN-SLR-OBSERVATION: observed with good or total and only one of good and total are errors; a target with no observation is a warning',async()=>{
+test('SBN-SLR-OBSERVATION: observed with good or total and only one of good and total are errors; a target with no observation is a warning',async()=>{
  for(const m of [{good:1,total:2},{good:1},{total:2},{observed:undefined,good:1}]){
-  const r=await verify(view(OPT,row('A',m)),'semantic');assert.equal(r.outcome,'invalid',JSON.stringify(m));assert.deepEqual(codes(r),['DDN-SLR-OBSERVATION'],JSON.stringify(m));
+  const r=await verify(view(OPT,row('A',m)),'semantic');assert.equal(r.outcome,'invalid',JSON.stringify(m));assert.deepEqual(codes(r),['SBN-SLR-OBSERVATION'],JSON.stringify(m));
  }
- const w=await verify(view(OPT,row('A',{observed:undefined})),'review');assert.equal(w.outcome,'valid');assert.deepEqual(codes(w),['DDN-SLR-OBSERVATION']);assert.equal(severity(w,'DDN-SLR-OBSERVATION'),'warning');
+ const w=await verify(view(OPT,row('A',{observed:undefined})),'review');assert.equal(w.outcome,'valid');assert.deepEqual(codes(w),['SBN-SLR-OBSERVATION']);assert.equal(severity(w,'SBN-SLR-OBSERVATION'),'warning');
  assert.deepEqual(codes(await verify(view(OPT,row('A',{observed:undefined,target:undefined,goal:undefined})),'review')),[]);
 });
-test('DDN-SLR-GOOD, RANGE, WINDOW, DUPLICATE and EMPTY with the words of the brief',async()=>{
+test('SBN-SLR-GOOD, RANGE, WINDOW, DUPLICATE and EMPTY with the words of the brief',async()=>{
  const one=async(text,sev,...want)=>{const r=await verify(text,'review');assert.equal(r.outcome,sev==='error'?'invalid':'valid',JSON.stringify(r.diagnostics));assert.deepEqual(codes(r),want);return r;};
- await one(view(OPT,row('A',{observed:undefined,good:6,total:5})),'error','DDN-SLR-GOOD');
+ await one(view(OPT,row('A',{observed:undefined,good:6,total:5})),'error','SBN-SLR-GOOD');
  await one(view(OPT,row('A',{observed:undefined,good:5,total:5})),'warning');
- await one(view(OPT,row('A',{min:10,max:10})),'error','DDN-SLR-RANGE');
- await one(view(OPT,row('A',{min:10,max:5})),'error','DDN-SLR-RANGE');
+ await one(view(OPT,row('A',{min:10,max:10})),'error','SBN-SLR-RANGE');
+ await one(view(OPT,row('A',{min:10,max:5})),'error','SBN-SLR-RANGE');
  await one(view(OPT,row('A',{min:99,max:100})),'warning');
- await one(view(OPT,row('A',{window:undefined})),'warning','DDN-SLR-WINDOW');
- let r=await verify(view(OPT,row('A',{id:'SLO-1'}),row('B',{id:' slo-1 '})),'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-SLR-DUPLICATE']);
- const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['DDN-SLR-EMPTY']);
+ await one(view(OPT,row('A',{window:undefined})),'warning','SBN-SLR-WINDOW');
+ let r=await verify(view(OPT,row('A',{id:'SLO-1'}),row('B',{id:' slo-1 '})),'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-SLR-DUPLICATE']);
+ const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['SBN-SLR-EMPTY']);
  assert.deepEqual(codes(await verify(view(OPT,...Array.from({length:30},(_,i)=>row('O'+i,{id:'S-'+i}))),'review')),[]);
 });
 test('a written number or goal word that cannot be used is still drawn as written',async()=>{

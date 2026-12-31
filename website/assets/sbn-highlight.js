@@ -1,20 +1,20 @@
-/* DDN source colouring: GPL-2.0-or-later. Colours any <pre><code class="language-ddn"> and any pre[data-ddn].
+/* SBN source colouring: GPL-2.0-or-later. Colours any <pre><code class="language-sbn"> and any pre[data-sbn].
    It reads the text, splits it into words, and wraps each word in a span whose class names its job. The colours are
    theme tokens (see the block marked "Website review trial, part B" in site.css), so every theme stays readable.
-     ddn-kw       a declaration word (erd, view, element, with, connect, to, as ...)
-     ddn-id       the name a declaration or a row gives to a thing
-     ddn-profile  a profile reference such as matrix.raci@1
-     ddn-prop     a property name inside a "with" block
-     ddn-val      a number, a colour or another value
-     ddn-str      a quoted string
-     ddn-com      a comment (a line beginning with //)
+     sbn-kw       a declaration word (erd, view, element, with, connect, to, as ...)
+     sbn-id       the name a declaration or a row gives to a thing
+     sbn-profile  a profile reference such as matrix.raci@1
+     sbn-prop     a property name inside a "with" block
+     sbn-val      a number, a colour or another value
+     sbn-str      a quoted string
+     sbn-com      a comment (a line beginning with //)
    The text itself is never changed, so copying it gives back exactly the source. */
 (() => {
     'use strict';
     const KEYWORDS = new Set(['version', 'include', 'workarea', 'view', 'element', 'data', 'source', 'notes', 'defaults', 'use', 'connect', 'with', 'draft', 'fields', 'field', 'to', 'as', 'from', 'named']);
     const WORDS = /"(?:[^"]|"")*"|[A-Za-z][\w.-]*@\d+|\S+/g;
     const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const span = (kind, text) => `<span class="ddn-${kind}">${escape(text)}</span>`;
+    const span = (kind, text) => `<span class="sbn-${kind}">${escape(text)}</span>`;
     const isValue = word => /^(?:#[0-9a-fA-F]{3,8}|-?\d[\d.,:]*[A-Za-z%]*)$/.test(word) || /^(?:true|false|none|auto)$/.test(word);
 
     function line(text, state) {
@@ -47,16 +47,16 @@
     }
 
     function highlight(code) {
-        if (code.dataset.ddnHighlighted) return;
+        if (code.dataset.sbnHighlighted) return;
         const state = {withAt: null};
         code.innerHTML = code.textContent.split('\n').map(text => line(text, state)).join('\n');
-        code.dataset.ddnHighlighted = '1';
+        code.dataset.sbnHighlighted = '1';
     }
 
     function run(root = document) {
-        for (const code of root.querySelectorAll('pre > code.language-ddn, pre[data-ddn] > code')) highlight(code);
-        for (const pre of root.querySelectorAll('pre[data-ddn]:not(:has(> code))')) { const code = document.createElement('code'); code.textContent = pre.textContent; pre.replaceChildren(code); highlight(code); }
+        for (const code of root.querySelectorAll('pre > code.language-sbn, pre[data-sbn] > code')) highlight(code);
+        for (const pre of root.querySelectorAll('pre[data-sbn]:not(:has(> code))')) { const code = document.createElement('code'); code.textContent = pre.textContent; pre.replaceChildren(code); highlight(code); }
     }
-    window.DDN_HIGHLIGHT = run;
+    window.SBN_HIGHLIGHT = run;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => run()); else run();
 })();

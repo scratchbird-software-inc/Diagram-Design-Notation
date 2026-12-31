@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:storymap"
     with
@@ -27,293 +27,293 @@ publication "publication:storymap"
             overflow "report"
 
 
-element "ddn.examples.story-map::shop.browse" as "analysis.task"
+element "sbn.examples.story-map::shop.browse" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.browse"
+        id "sbn.examples.story-map::shop.browse"
         title "Browse catalogue"
         description "Synthetic backbone activity: the shopper explores the catalogue."
 
 
-element "ddn.examples.story-map::shop.configure" as "analysis.task"
+element "sbn.examples.story-map::shop.configure" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.configure"
+        id "sbn.examples.story-map::shop.configure"
         title "Configure item"
         description "Synthetic backbone activity: the shopper configures the chosen item."
 
 
-element "ddn.examples.story-map::shop.checkout" as "analysis.task"
+element "sbn.examples.story-map::shop.checkout" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.checkout"
+        id "sbn.examples.story-map::shop.checkout"
         title "Check out"
         description "Synthetic backbone activity: the shopper completes the order."
 
 
-element "ddn.examples.story-map::shop.pay" as "analysis.task"
+element "sbn.examples.story-map::shop.pay" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.pay"
+        id "sbn.examples.story-map::shop.pay"
         title "Pay"
         description "Synthetic backbone activity: the shopper pays for the order."
 
 
-element "ddn.examples.story-map::shop.fulfil" as "analysis.task"
+element "sbn.examples.story-map::shop.fulfil" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.fulfil"
+        id "sbn.examples.story-map::shop.fulfil"
         title "Fulfil order"
         description "Synthetic backbone activity: the shop fulfils the order."
 
 
-element "ddn.examples.story-map::shop.r1" as "record"
+element "sbn.examples.story-map::shop.r1" as "record"
     with
-        id "ddn.examples.story-map::shop.r1"
+        id "sbn.examples.story-map::shop.r1"
         title "Release 1 · walkable skeleton"
         description "Synthetic first release: the thinnest end-to-end purchase path."
 
 
-element "ddn.examples.story-map::shop.r2" as "record"
+element "sbn.examples.story-map::shop.r2" as "record"
     with
-        id "ddn.examples.story-map::shop.r2"
+        id "sbn.examples.story-map::shop.r2"
         title "Release 2 · polish"
         description "Synthetic second release: convenience and polish stories."
 
 
-element "ddn.examples.story-map::shop.s_list" as "analysis.task"
+element "sbn.examples.story-map::shop.s_list" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_list"
+        id "sbn.examples.story-map::shop.s_list"
         title "List products"
         description "Synthetic story: show a plain product list."
 
 
-element "ddn.examples.story-map::shop.s_search" as "analysis.task"
+element "sbn.examples.story-map::shop.s_search" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_search"
+        id "sbn.examples.story-map::shop.s_search"
         title "Search by name"
         description "Synthetic story: find products by name."
 
 
-element "ddn.examples.story-map::shop.s_photo" as "analysis.task"
+element "sbn.examples.story-map::shop.s_photo" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_photo"
+        id "sbn.examples.story-map::shop.s_photo"
         title "Photo gallery"
         description "Synthetic story: browse item photos."
 
 
-element "ddn.examples.story-map::shop.s_cart" as "analysis.task"
+element "sbn.examples.story-map::shop.s_cart" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_cart"
+        id "sbn.examples.story-map::shop.s_cart"
         title "Cart"
         description "Synthetic story: keep items in a cart."
 
 
-element "ddn.examples.story-map::shop.s_guest" as "analysis.task"
+element "sbn.examples.story-map::shop.s_guest" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_guest"
+        id "sbn.examples.story-map::shop.s_guest"
         title "Guest checkout"
         description "Synthetic story: check out without an account."
 
 
-element "ddn.examples.story-map::shop.s_account" as "analysis.task"
+element "sbn.examples.story-map::shop.s_account" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_account"
+        id "sbn.examples.story-map::shop.s_account"
         title "Account checkout"
         description "Synthetic story: check out with a saved account."
 
 
-element "ddn.examples.story-map::shop.s_card" as "analysis.task"
+element "sbn.examples.story-map::shop.s_card" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_card"
+        id "sbn.examples.story-map::shop.s_card"
         title "Card payment"
         description "Synthetic story: pay by card."
 
 
-element "ddn.examples.story-map::shop.s_wallet" as "analysis.task"
+element "sbn.examples.story-map::shop.s_wallet" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_wallet"
+        id "sbn.examples.story-map::shop.s_wallet"
         title "Wallet payment"
         description "Synthetic story: pay with a wallet balance."
 
 
-element "ddn.examples.story-map::shop.s_pick" as "analysis.task"
+element "sbn.examples.story-map::shop.s_pick" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_pick"
+        id "sbn.examples.story-map::shop.s_pick"
         title "Picking list"
         description "Synthetic story: warehouse picking list for the order."
 
 
-element "ddn.examples.story-map::shop.s_track" as "analysis.task"
+element "sbn.examples.story-map::shop.s_track" as "analysis.task"
     with
-        id "ddn.examples.story-map::shop.s_track"
+        id "sbn.examples.story-map::shop.s_track"
         title "Tracking page"
         description "Synthetic story: shipment tracking page."
 
 
-relation "ddn.examples.story-map::shop.r1_list" as "assoc"
+relation "sbn.examples.story-map::shop.r1_list" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r1_list"
+        id "sbn.examples.story-map::shop.r1_list"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_list"
+                    id "sbn.examples.story-map::shop.s_list"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r1"
+                    id "sbn.examples.story-map::shop.r1"
             item
                 definition
-                    id "ddn.examples.story-map::shop.browse"
+                    id "sbn.examples.story-map::shop.browse"
 
 
-relation "ddn.examples.story-map::shop.r1_cart" as "assoc"
+relation "sbn.examples.story-map::shop.r1_cart" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r1_cart"
+        id "sbn.examples.story-map::shop.r1_cart"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_cart"
+                    id "sbn.examples.story-map::shop.s_cart"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r1"
+                    id "sbn.examples.story-map::shop.r1"
             item
                 definition
-                    id "ddn.examples.story-map::shop.configure"
+                    id "sbn.examples.story-map::shop.configure"
 
 
-relation "ddn.examples.story-map::shop.r1_guest" as "assoc"
+relation "sbn.examples.story-map::shop.r1_guest" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r1_guest"
+        id "sbn.examples.story-map::shop.r1_guest"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_guest"
+                    id "sbn.examples.story-map::shop.s_guest"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r1"
+                    id "sbn.examples.story-map::shop.r1"
             item
                 definition
-                    id "ddn.examples.story-map::shop.checkout"
+                    id "sbn.examples.story-map::shop.checkout"
 
 
-relation "ddn.examples.story-map::shop.r1_account" as "assoc"
+relation "sbn.examples.story-map::shop.r1_account" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r1_account"
+        id "sbn.examples.story-map::shop.r1_account"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_account"
+                    id "sbn.examples.story-map::shop.s_account"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r1"
+                    id "sbn.examples.story-map::shop.r1"
             item
                 definition
-                    id "ddn.examples.story-map::shop.checkout"
+                    id "sbn.examples.story-map::shop.checkout"
 
 
-relation "ddn.examples.story-map::shop.r1_card" as "assoc"
+relation "sbn.examples.story-map::shop.r1_card" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r1_card"
+        id "sbn.examples.story-map::shop.r1_card"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_card"
+                    id "sbn.examples.story-map::shop.s_card"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r1"
+                    id "sbn.examples.story-map::shop.r1"
             item
                 definition
-                    id "ddn.examples.story-map::shop.pay"
+                    id "sbn.examples.story-map::shop.pay"
 
 
-relation "ddn.examples.story-map::shop.r1_pick" as "assoc"
+relation "sbn.examples.story-map::shop.r1_pick" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r1_pick"
+        id "sbn.examples.story-map::shop.r1_pick"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_pick"
+                    id "sbn.examples.story-map::shop.s_pick"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r1"
+                    id "sbn.examples.story-map::shop.r1"
             item
                 definition
-                    id "ddn.examples.story-map::shop.fulfil"
+                    id "sbn.examples.story-map::shop.fulfil"
 
 
-relation "ddn.examples.story-map::shop.r2_search" as "assoc"
+relation "sbn.examples.story-map::shop.r2_search" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r2_search"
+        id "sbn.examples.story-map::shop.r2_search"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_search"
+                    id "sbn.examples.story-map::shop.s_search"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r2"
+                    id "sbn.examples.story-map::shop.r2"
             item
                 definition
-                    id "ddn.examples.story-map::shop.browse"
+                    id "sbn.examples.story-map::shop.browse"
 
 
-relation "ddn.examples.story-map::shop.r2_photo" as "assoc"
+relation "sbn.examples.story-map::shop.r2_photo" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r2_photo"
+        id "sbn.examples.story-map::shop.r2_photo"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_photo"
+                    id "sbn.examples.story-map::shop.s_photo"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r2"
+                    id "sbn.examples.story-map::shop.r2"
             item
                 definition
-                    id "ddn.examples.story-map::shop.configure"
+                    id "sbn.examples.story-map::shop.configure"
 
 
-relation "ddn.examples.story-map::shop.r2_wallet" as "assoc"
+relation "sbn.examples.story-map::shop.r2_wallet" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r2_wallet"
+        id "sbn.examples.story-map::shop.r2_wallet"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_wallet"
+                    id "sbn.examples.story-map::shop.s_wallet"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r2"
+                    id "sbn.examples.story-map::shop.r2"
             item
                 definition
-                    id "ddn.examples.story-map::shop.pay"
+                    id "sbn.examples.story-map::shop.pay"
 
 
-relation "ddn.examples.story-map::shop.r2_track" as "assoc"
+relation "sbn.examples.story-map::shop.r2_track" as "assoc"
     with
-        id "ddn.examples.story-map::shop.r2_track"
+        id "sbn.examples.story-map::shop.r2_track"
         title "associated with"
         metadata
             x_story
                 task
-                    id "ddn.examples.story-map::shop.s_track"
+                    id "sbn.examples.story-map::shop.s_track"
         endpoints
             item
                 definition
-                    id "ddn.examples.story-map::shop.r2"
+                    id "sbn.examples.story-map::shop.r2"
             item
                 definition
-                    id "ddn.examples.story-map::shop.fulfil"
+                    id "sbn.examples.story-map::shop.fulfil"
 
 
 view "storymap" as "matrix.storymap@1"
@@ -323,59 +323,59 @@ view "storymap" as "matrix.storymap@1"
         selection
             include
                 item
-                    id "ddn.examples.story-map::shop.browse"
+                    id "sbn.examples.story-map::shop.browse"
                 item
-                    id "ddn.examples.story-map::shop.configure"
+                    id "sbn.examples.story-map::shop.configure"
                 item
-                    id "ddn.examples.story-map::shop.checkout"
+                    id "sbn.examples.story-map::shop.checkout"
                 item
-                    id "ddn.examples.story-map::shop.pay"
+                    id "sbn.examples.story-map::shop.pay"
                 item
-                    id "ddn.examples.story-map::shop.fulfil"
+                    id "sbn.examples.story-map::shop.fulfil"
                 item
-                    id "ddn.examples.story-map::shop.r1"
+                    id "sbn.examples.story-map::shop.r1"
                 item
-                    id "ddn.examples.story-map::shop.r2"
+                    id "sbn.examples.story-map::shop.r2"
                 item
-                    id "ddn.examples.story-map::shop.r1_list"
+                    id "sbn.examples.story-map::shop.r1_list"
                 item
-                    id "ddn.examples.story-map::shop.r1_cart"
+                    id "sbn.examples.story-map::shop.r1_cart"
                 item
-                    id "ddn.examples.story-map::shop.r1_guest"
+                    id "sbn.examples.story-map::shop.r1_guest"
                 item
-                    id "ddn.examples.story-map::shop.r1_account"
+                    id "sbn.examples.story-map::shop.r1_account"
                 item
-                    id "ddn.examples.story-map::shop.r1_card"
+                    id "sbn.examples.story-map::shop.r1_card"
                 item
-                    id "ddn.examples.story-map::shop.r1_pick"
+                    id "sbn.examples.story-map::shop.r1_pick"
                 item
-                    id "ddn.examples.story-map::shop.r2_search"
+                    id "sbn.examples.story-map::shop.r2_search"
                 item
-                    id "ddn.examples.story-map::shop.r2_photo"
+                    id "sbn.examples.story-map::shop.r2_photo"
                 item
-                    id "ddn.examples.story-map::shop.r2_wallet"
+                    id "sbn.examples.story-map::shop.r2_wallet"
                 item
-                    id "ddn.examples.story-map::shop.r2_track"
+                    id "sbn.examples.story-map::shop.r2_track"
                 item
-                    id "ddn.examples.story-map::shop.s_list"
+                    id "sbn.examples.story-map::shop.s_list"
                 item
-                    id "ddn.examples.story-map::shop.s_cart"
+                    id "sbn.examples.story-map::shop.s_cart"
                 item
-                    id "ddn.examples.story-map::shop.s_guest"
+                    id "sbn.examples.story-map::shop.s_guest"
                 item
-                    id "ddn.examples.story-map::shop.s_account"
+                    id "sbn.examples.story-map::shop.s_account"
                 item
-                    id "ddn.examples.story-map::shop.s_card"
+                    id "sbn.examples.story-map::shop.s_card"
                 item
-                    id "ddn.examples.story-map::shop.s_pick"
+                    id "sbn.examples.story-map::shop.s_pick"
                 item
-                    id "ddn.examples.story-map::shop.s_search"
+                    id "sbn.examples.story-map::shop.s_search"
                 item
-                    id "ddn.examples.story-map::shop.s_photo"
+                    id "sbn.examples.story-map::shop.s_photo"
                 item
-                    id "ddn.examples.story-map::shop.s_wallet"
+                    id "sbn.examples.story-map::shop.s_wallet"
                 item
-                    id "ddn.examples.story-map::shop.s_track"
+                    id "sbn.examples.story-map::shop.s_track"
         layout
             algorithm "grid"
             gap 112
@@ -388,20 +388,20 @@ view "storymap" as "matrix.storymap@1"
             options
                 rows
                     item
-                        id "ddn.examples.story-map::shop.r1"
+                        id "sbn.examples.story-map::shop.r1"
                     item
-                        id "ddn.examples.story-map::shop.r2"
+                        id "sbn.examples.story-map::shop.r2"
                 columns
                     item
-                        id "ddn.examples.story-map::shop.browse"
+                        id "sbn.examples.story-map::shop.browse"
                     item
-                        id "ddn.examples.story-map::shop.configure"
+                        id "sbn.examples.story-map::shop.configure"
                     item
-                        id "ddn.examples.story-map::shop.checkout"
+                        id "sbn.examples.story-map::shop.checkout"
                     item
-                        id "ddn.examples.story-map::shop.pay"
+                        id "sbn.examples.story-map::shop.pay"
                     item
-                        id "ddn.examples.story-map::shop.fulfil"
+                        id "sbn.examples.story-map::shop.fulfil"
                 relation "assoc"
                 value "metadata.x_story.task"
                 duplicates "join"

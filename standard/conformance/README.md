@@ -1,6 +1,6 @@
 # Rendering conformance set
 
-**Status: first cut, written for the owner's review.** It lets a program that draws DDN prove that it draws what the reference
+**Status: first cut, written for the owner's review.** It lets a program that draws SBN prove that it draws what the reference
 code draws. The reference code is the standard viewer's presentation package; the rules are in `standard/presentation/`
 (`rendering-foundations.md` and the chapters that follow it).
 
@@ -8,7 +8,7 @@ code draws. The reference code is the standard viewer's presentation package; th
 
 | Path | Contents |
 | --- | --- |
-| `ddn/NNN-name.ddn` | one small DDN file per case; the view is named `view` |
+| `sbn/NNN-name.sbnd` | one small SBN file per case; the view is named `view` |
 | `scenes/NNN-name.scene.json` | the scene the reference code draws from that file |
 | `widths.json` | the width of every string the cases ask to measure, in Inter |
 | `cases.json`, `index.md` | the list of cases: what each shows and which rule it exercises |
@@ -21,9 +21,9 @@ family chapter adds its own cases.
 ## How to use it
 
 1. **Measure.** For each entry of `widths.json`, measure the string at its size and weight in your own program, with the font
-   files the standard names (`project/ddn/assets/fonts`, automatic optical size). Your width should equal the one in the file
+   files the standard names (`project/sbn/assets/fonts`, automatic optical size). Your width should equal the one in the file
    to within 0.01. This is the proof of section 4.1 of the foundations chapter.
-2. **Draw.** For each case, read the DDN file, lay out the view and draw it, but take every text width from `widths.json` (the
+2. **Draw.** For each case, read the SBN file, lay out the view and draw it, but take every text width from `widths.json` (the
    key is the font key, the size, the weight and the text), so that a different font engine cannot change the layout.
 3. **Compare.** Write your scene as the same JSON (an ordered list of items, each with `target`, `layer`, `bounds`, `transform`,
    an optional `clip` and its `primitives`) and compare it with the case's scene: the same items in the same order, the same
@@ -35,7 +35,7 @@ A program that passes step 1 and every case of step 3 draws the graphic the refe
 ## What a scene is
 
 The scene of a case is the list of items of its view in drawing order (`rendering-foundations.md`, section 2). An item is one
-element, relation, group frame or the view's own frame. `target` is the identifier of the DDN record it draws (the view frame has
+element, relation, group frame or the view's own frame. `target` is the identifier of the SBN record it draws (the view frame has
 none). Numbers are rounded to three decimal places. The scene carries no accessibility text and no hit regions.
 
 ## About the widths
@@ -48,7 +48,7 @@ lays out slightly differently from this set; see the open points of the foundati
 ## Regenerating
 
 ```text
-node tooling/website/build-conformance.mjs            write the DDN files and scenes (offline, from widths.json)
+node tooling/website/build-conformance.mjs            write the SBN files and scenes (offline, from widths.json)
 node tooling/website/build-conformance.mjs --check    fail if any file is out of date (part of the test suite)
 node tooling/website/build-conformance.mjs --measure  measure the widths again (needs the browser tooling), then write
 ```

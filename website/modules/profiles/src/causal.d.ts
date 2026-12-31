@@ -21,7 +21,7 @@ export interface CausalLinkInput {
     readonly delay?: unknown;
     readonly note?: unknown;
 }
-export type CausalCode = 'DDN-CAUSAL-POLARITY' | 'DDN-CAUSAL-VARIABLE' | 'DDN-CAUSAL-LINK' | 'DDN-CAUSAL-LIMIT' | 'DDN-CAUSAL-KIND' | 'DDN-CAUSAL-OUTSIDE' | 'DDN-CAUSAL-EMPTY';
+export type CausalCode = 'SBN-CAUSAL-POLARITY' | 'SBN-CAUSAL-VARIABLE' | 'SBN-CAUSAL-LINK' | 'SBN-CAUSAL-LIMIT' | 'SBN-CAUSAL-KIND' | 'SBN-CAUSAL-OUTSIDE' | 'SBN-CAUSAL-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface CausalIssue {
     readonly code: CausalCode;

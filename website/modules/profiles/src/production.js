@@ -31,12 +31,12 @@ export function computeProduction(stepsIn, objectsIn) {
     for (const s of stepsIn) {
         const kind = text(s.kind);
         if (kind && kind !== 'step')
-            add('DDN-PRODUCTION-STEP', 'A step kind must be step', s.key, true);
+            add('SBN-PRODUCTION-STEP', 'A step kind must be step', s.key, true);
     }
     // The nesting: a step inside a step, an object inside an object (errors, flagged once). The first step that lists an object holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-PRODUCTION-OUTSIDE', message, k, true);
+        add('SBN-PRODUCTION-OUTSIDE', message, k, true);
     } };
     for (const s of stepsIn)
         for (const m of s.members)
@@ -63,11 +63,11 @@ export function computeProduction(stepsIn, objectsIn) {
                 notDrawn.push(`Inside a step, not read as a handoff: ${name}`);
             }
             else if (kind === '') {
-                add('DDN-PRODUCTION-KIND', 'This element needs a kind (work or constraint)', o.key, false, true);
+                add('SBN-PRODUCTION-KIND', 'This element needs a kind (work or constraint)', o.key, false, true);
                 notDrawn.push(`No kind written: ${name}`);
             }
             else {
-                add('DDN-PRODUCTION-KIND', 'An element kind inside a step must be work or constraint', o.key, true);
+                add('SBN-PRODUCTION-KIND', 'An element kind inside a step must be work or constraint', o.key, true);
                 notDrawn.push(`${name} (kind written: ${kind})`);
             }
         }
@@ -78,11 +78,11 @@ export function computeProduction(stepsIn, objectsIn) {
         else if (kind === 'handoff')
             kinds.set(o.key, kind);
         else if (kind === '') {
-            add('DDN-PRODUCTION-KIND', 'This element needs a kind (handoff)', o.key, false, true);
+            add('SBN-PRODUCTION-KIND', 'This element needs a kind (handoff)', o.key, false, true);
             notDrawn.push(`No kind written: ${name}`);
         }
         else {
-            add('DDN-PRODUCTION-KIND', 'An element kind outside every step must be handoff', o.key, true);
+            add('SBN-PRODUCTION-KIND', 'An element kind outside every step must be handoff', o.key, true);
             notDrawn.push(`${name} (kind written: ${kind})`);
         }
     }
@@ -99,12 +99,12 @@ export function computeProduction(stepsIn, objectsIn) {
                 notDrawn.push(`In the step left out: ${text(o.title) || text(o.id) || 'no title'}${text(o.note) ? ': ' + text(o.note) : ''}`);
         } };
         if (!title) {
-            add('DDN-PRODUCTION-STEP', 'This step has no title', s.key, false, true);
+            add('SBN-PRODUCTION-STEP', 'This step has no title', s.key, false, true);
             leftOut('A step with no title');
             continue;
         }
         if (titles.has(fold(title))) {
-            add('DDN-PRODUCTION-STEP', `Two steps have the same title: ${title}`, s.key);
+            add('SBN-PRODUCTION-STEP', `Two steps have the same title: ${title}`, s.key);
             leftOut(`Step left out (same title as another): ${title}`);
             continue;
         }
@@ -118,11 +118,11 @@ export function computeProduction(stepsIn, objectsIn) {
             if (kind === 'constraint') {
                 const type = text(o.type), body = text(o.title);
                 if (!type)
-                    add('DDN-PRODUCTION-CONSTRAINT', `A constraint of ${title} needs a type (capacity, material, time or other)`, m, false, true);
+                    add('SBN-PRODUCTION-CONSTRAINT', `A constraint of ${title} needs a type (capacity, material, time or other)`, m, false, true);
                 else if (!PRODUCTION_CONSTRAINTS.includes(type))
-                    add('DDN-PRODUCTION-CONSTRAINT', `Unknown constraint type: ${type}`, m, true);
+                    add('SBN-PRODUCTION-CONSTRAINT', `Unknown constraint type: ${type}`, m, true);
                 if (!body)
-                    add('DDN-PRODUCTION-CONSTRAINT', `A constraint of ${title} needs its text (the title)`, m, false, true);
+                    add('SBN-PRODUCTION-CONSTRAINT', `A constraint of ${title} needs its text (the title)`, m, false, true);
                 constraints.push({ key: m, type, text: body });
                 if (text(o.note))
                     notes.push(`${title}, ${body || 'constraint'}: ${text(o.note)}`);
@@ -131,29 +131,29 @@ export function computeProduction(stepsIn, objectsIn) {
                 workRecords++;
                 const id = text(o.id), item = text(o.title), qw = text(o.quantity), sw = text(o.status), dw = text(o.asOf);
                 if (!id)
-                    add('DDN-PRODUCTION-WORK', `A work record of ${title} needs an id`, m, false, true);
+                    add('SBN-PRODUCTION-WORK', `A work record of ${title} needs an id`, m, false, true);
                 if (!item)
-                    add('DDN-PRODUCTION-WORK', `Work record ${id || 'without an id'} needs its item (the title)`, m, false, true);
+                    add('SBN-PRODUCTION-WORK', `Work record ${id || 'without an id'} needs its item (the title)`, m, false, true);
                 const label = id || item || 'a work record';
                 let qOk = false;
                 if (!qw)
-                    add('DDN-PRODUCTION-WORK', `${label} needs a quantity`, m, false, true);
+                    add('SBN-PRODUCTION-WORK', `${label} needs a quantity`, m, false, true);
                 else if (quantityOf(qw) === undefined)
-                    add('DDN-PRODUCTION-WORK', `${label}: the quantity is not a number that is not negative: ${qw}`, m, true);
+                    add('SBN-PRODUCTION-WORK', `${label}: the quantity is not a number that is not negative: ${qw}`, m, true);
                 else
                     qOk = true;
                 let status = '';
                 if (!sw)
-                    add('DDN-PRODUCTION-WORK', `${label} needs a status (planned, in-progress, blocked or done)`, m, false, true);
+                    add('SBN-PRODUCTION-WORK', `${label} needs a status (planned, in-progress, blocked or done)`, m, false, true);
                 else if (!PRODUCTION_STATUSES.includes(sw))
-                    add('DDN-PRODUCTION-WORK', `${label}: unknown status word: ${sw}`, m, true);
+                    add('SBN-PRODUCTION-WORK', `${label}: unknown status word: ${sw}`, m, true);
                 else
                     status = sw;
                 let dOk = false;
                 if (!dw)
-                    add('DDN-PRODUCTION-WORK', `${label} needs an as_of date`, m, false, true);
+                    add('SBN-PRODUCTION-WORK', `${label} needs an as_of date`, m, false, true);
                 else if (!productionDate(dw))
-                    add('DDN-PRODUCTION-WORK', `${label}: as_of is not a date written YYYY-MM-DD: ${dw}`, m, true);
+                    add('SBN-PRODUCTION-WORK', `${label}: as_of is not a date written YYYY-MM-DD: ${dw}`, m, true);
                 else
                     dOk = true;
                 let counted = status !== '';
@@ -161,7 +161,7 @@ export function computeProduction(stepsIn, objectsIn) {
                     notDrawn.push(`Not counted (status ${sw ? 'not read: ' + sw : 'not written'}): ${label}`);
                 if (id) {
                     if (seenIds.has(fold(id))) {
-                        add('DDN-PRODUCTION-WORK', `Two work records have the id ${id}`, m, true);
+                        add('SBN-PRODUCTION-WORK', `Two work records have the id ${id}`, m, true);
                         if (counted)
                             notDrawn.push(`Not counted (same id as an earlier record): ${id}`);
                         counted = false;
@@ -183,7 +183,7 @@ export function computeProduction(stepsIn, objectsIn) {
         steps.push({ key: s.key, title, note: text(s.note), constraints, work, counts, total, wip: counts[1] + counts[2], handedIn: 0, handedOut: 0 });
     }
     if (!stepsIn.length)
-        add('DDN-PRODUCTION-EMPTY', 'No step is written');
+        add('SBN-PRODUCTION-EMPTY', 'No step is written');
     // The handoffs: from and to name two different steps, a count that is a whole number; one handoff for each ordered pair.
     const handoffs = [], pairs = new Set(), handoffNotes = [];
     for (const o of objectsIn) {
@@ -192,42 +192,42 @@ export function computeProduction(stepsIn, objectsIn) {
         const from = text(o.from), to = text(o.to), cw = text(o.count), label = `${from || '?'} to ${to || '?'}`;
         let bad = false;
         if (!from) {
-            add('DDN-PRODUCTION-HANDOFF', 'A handoff needs from (the title of a step)', o.key, false, true);
+            add('SBN-PRODUCTION-HANDOFF', 'A handoff needs from (the title of a step)', o.key, false, true);
             bad = true;
         }
         if (!to) {
-            add('DDN-PRODUCTION-HANDOFF', 'A handoff needs to (the title of a step)', o.key, false, true);
+            add('SBN-PRODUCTION-HANDOFF', 'A handoff needs to (the title of a step)', o.key, false, true);
             bad = true;
         }
         const fi = from ? titles.get(fold(from)) : undefined, ti = to ? titles.get(fold(to)) : undefined;
         if (from && fi === undefined) {
-            add('DDN-PRODUCTION-HANDOFF', `from is not a step: ${from}`, o.key, true);
+            add('SBN-PRODUCTION-HANDOFF', `from is not a step: ${from}`, o.key, true);
             bad = true;
         }
         if (to && ti === undefined) {
-            add('DDN-PRODUCTION-HANDOFF', `to is not a step: ${to}`, o.key, true);
+            add('SBN-PRODUCTION-HANDOFF', `to is not a step: ${to}`, o.key, true);
             bad = true;
         }
         if (fi !== undefined && fi === ti) {
-            add('DDN-PRODUCTION-HANDOFF', `A handoff must go between two different steps: ${from}`, o.key, true);
+            add('SBN-PRODUCTION-HANDOFF', `A handoff must go between two different steps: ${from}`, o.key, true);
             bad = true;
         }
         let n;
         if (!cw) {
-            add('DDN-PRODUCTION-HANDOFF', `The handoff ${label} needs its observed count`, o.key, false, true);
+            add('SBN-PRODUCTION-HANDOFF', `The handoff ${label} needs its observed count`, o.key, false, true);
             bad = true;
         }
         else {
             n = countOf(cw);
             if (n === undefined) {
-                add('DDN-PRODUCTION-HANDOFF', `The count of the handoff ${label} is not a whole number that is not negative: ${cw}`, o.key, true);
+                add('SBN-PRODUCTION-HANDOFF', `The count of the handoff ${label} is not a whole number that is not negative: ${cw}`, o.key, true);
                 bad = true;
             }
         }
         if (!bad && fi !== undefined && ti !== undefined) {
             const id = fi + ':' + ti;
             if (pairs.has(id)) {
-                add('DDN-PRODUCTION-HANDOFF', `Two handoffs go from ${from} to ${to}`, o.key, true);
+                add('SBN-PRODUCTION-HANDOFF', `Two handoffs go from ${from} to ${to}`, o.key, true);
                 bad = true;
             }
             else

@@ -2,7 +2,7 @@
 // Import: a header row names the columns; the case, activity, finish time, optional start time and optional resource columns are
 // found from a list of common names, or named with the `map` option. Export: header `case,activity,start,timestamp`, one row per event.
 import { Notes } from '../common.js';
-import { EVENT_VIEWS, eventsToDdn, isEventView, readEvents } from './events.js';
+import { EVENT_VIEWS, eventsToSbn, isEventView, readEvents } from './events.js';
 export const CSV_COLUMNS = {
     case: ['case', 'case id', 'caseid', 'case:concept:name', 'case concept name', 'case number', 'case key', 'trace', 'trace id', 'traceid', 'process instance', 'process instance id', 'instance', 'instance id', 'ticket', 'ticket id'],
     activity: ['activity', 'activity name', 'concept:name', 'concept name', 'event', 'event name', 'event type', 'task', 'task name', 'step', 'action', 'operation'],
@@ -72,11 +72,11 @@ export function parseCsv(input) {
         endRow();
     return { rows, delimiter, unclosed: inq };
 }
-/** Convert an event log in CSV (with a header row) to DDN. Never throws. */
+/** Convert an event log in CSV (with a header row) to SBN. Never throws. */
 export function fromCsvEvents(source, options = {}) {
     const notes = new Notes();
     const view = options.view === undefined ? 'discovery' : isEventView(options.view) ? options.view : 'discovery';
-    const empty = (message) => ({ ddn: '', diagram: 'csv-events', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
+    const empty = (message) => ({ sbn: '', diagram: 'csv-events', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
     try {
         if (options.view !== undefined && !isEventView(options.view))
             return empty(`"${options.view}" is not an event view; use discovery, conformance or performance`);
@@ -120,7 +120,7 @@ export function fromCsvEvents(source, options = {}) {
         const used = new Set(Object.values(column));
         notes.approximated(head.line, `Columns read: case = "${headers[column.case]}", activity = "${headers[column.activity]}", finish time = "${headers[column.time]}"${column.start !== undefined ? `, start time = "${headers[column.start]}"` : ''} (delimiter ${csv.delimiter === '\t' ? 'tab' : `"${csv.delimiter}"`})`);
         if (column.resource !== undefined)
-            notes.dropped(head.line, `The resource column "${headers[column.resource]}" is not carried: a DDN event holds a case, an activity, a finish time and a start time only`);
+            notes.dropped(head.line, `The resource column "${headers[column.resource]}" is not carried: a SBN event holds a case, an activity, a finish time and a start time only`);
         const other = headers.filter((h, i) => !used.has(i));
         if (other.length)
             notes.dropped(head.line, `Columns not carried: ${other.slice(0, 12).map(h => `"${h}"`).join(', ')}${other.length > 12 ? `, and ${other.length - 12} more` : ''}`);
@@ -136,21 +136,21 @@ export function fromCsvEvents(source, options = {}) {
             notes.approximated(0, `${ragged} row${ragged === 1 ? ' has' : 's have'} a different number of fields than the header; missing fields are read as empty and extra ones are ignored`);
         if (!events.length)
             return empty('The file has a header and no events');
-        const result = eventsToDdn(events, view, options.title?.trim() || 'Event log', notes);
+        const result = eventsToSbn(events, view, options.title?.trim() || 'Event log', notes);
         if (!result.carried)
             return empty('No event could be carried');
-        return { ddn: result.ddn, diagram: 'csv-events', profile: EVENT_VIEWS[view].profile, report: notes.list };
+        return { sbn: result.sbnd, diagram: 'csv-events', profile: EVENT_VIEWS[view].profile, report: notes.list };
     }
     catch (error) {
         return empty('The file could not be read: ' + (error instanceof Error ? error.message : String(error)));
     }
 }
 const cell = (v) => /[",\r\n]|^\s|\s$/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
-/** Export the events of the first event-log view of DDN text as CSV: `case,activity,start,timestamp` (no start column when no event has a start). Never throws. */
-export function toCsvEvents(ddn) {
+/** Export the events of the first event-log view of SBN text as CSV: `case,activity,start,timestamp` (no start column when no event has a start). Never throws. */
+export function toCsvEvents(sbn) {
     const notes = new Notes();
     try {
-        const read = readEvents(ddn, notes);
+        const read = readEvents(sbn, notes);
         if (!read)
             return { text: '', format: 'csv-events', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'Nothing was exported' }] };
         if (!read.events.length)
@@ -162,7 +162,7 @@ export function toCsvEvents(ddn) {
         return { text, format: 'csv-events', profile: read.view.profile, report: notes.list };
     }
     catch (error) {
-        return { text: '', format: 'csv-events', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'The DDN text could not be exported: ' + (error instanceof Error ? error.message : String(error)) }] };
+        return { text: '', format: 'csv-events', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'The SBN text could not be exported: ' + (error instanceof Error ? error.message : String(error)) }] };
     }
 }
 //# sourceMappingURL=csv.js.map

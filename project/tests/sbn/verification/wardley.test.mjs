@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/wardley.js')));
-const example=readFileSync('website/examples/basics/221-wardley-map.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/wardley.js')));
+const example=readFileSync('website/examples/basics/221-wardley-map.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -18,7 +18,7 @@ const obj=(id,title,x)=>`    element ${id} as object${title?' : '+title:''}\n   
 const need=(id,title,evolution,x={})=>obj(id,title,{kind:'need',evolution,...x}),comp=(id,title,evolution,visibility,x={})=>obj(id,title,{kind:'component',evolution,visibility,...x});
 const conn=(from,to,x)=>`    connect ${from} to ${to} as assoc\n        with\n${meta(x)}\n`;
 const dep=(from,to,x={})=>conn(from,to,{kind:'dependency',...x}),move=(c,target,x={})=>conn(c,c,{kind:'movement',target,...x});
-const view=(...parts)=>`version ddn-next-1\n\nview V as wardley.map@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as wardley.map@1\n    with\n        id "v"\n${parts.join('')}`;
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
 const OK=need('N1','Need',0.5)+comp('C1','Served',0.3)+dep('N1','C1');
 test('the example verifies with no diagnostic',async()=>{const r=await verify(example);assert.equal(r.outcome,'valid',JSON.stringify(r.diagnostics));assert.deepEqual(codes(r),[]);});
@@ -74,52 +74,52 @@ test('computeWardley gives the lists, the heights, the movements and the order',
  // a component nothing needs is level 1; a missing evolution leaves it out of the drawing but not out of the levels
  const r2=q.computeWardley([...o,{key:'z',title:'Orphan',kind:'component'}],l);
  assert.equal(r2.items.find(i=>i.key==='z').level,1);assert.equal(r2.items.find(i=>i.key==='z').evolution,undefined);
- assert.ok(r2.issues.some(i=>i.code==='DDN-WARDLEY-VALUE'&&i.incomplete&&i.key==='z'));assert.ok(r2.issues.some(i=>i.code==='DDN-WARDLEY-ALONE'&&i.key==='z'));
+ assert.ok(r2.issues.some(i=>i.code==='SBN-WARDLEY-VALUE'&&i.incomplete&&i.key==='z'));assert.ok(r2.issues.some(i=>i.code==='SBN-WARDLEY-ALONE'&&i.key==='z'));
 });
 test('each rule gives its code and severity',async()=>{
  assert.deepEqual(codes(await run(OK)),[]);
  const cases=[
-  ['DDN-WARDLEY-KIND','error',OK+obj('X1','Odd',{kind:'service',evolution:0.5})],
-  ['DDN-WARDLEY-KIND','error',OK+conn('N1','C1',{kind:'supplies'})],
-  ['DDN-WARDLEY-TITLE','warning',OK+comp('C9','served',0.6)+dep('N1','C9')],
-  ['DDN-WARDLEY-VALUE','error',OK+comp('C9','Bad',1.5)+dep('N1','C9')],
-  ['DDN-WARDLEY-VALUE','error',OK+comp('C9','Bad','0.1234')+dep('N1','C9')],
-  ['DDN-WARDLEY-VALUE','error',OK+comp('C9','Bad',0.5,'high')+dep('N1','C9')],
-  ['DDN-WARDLEY-VALUE','error',OK+move('C1','soon')],
-  ['DDN-WARDLEY-VALUE','error',OK+move('C1',1.5)],
-  ['DDN-WARDLEY-VALUE','warning',need('N1','Need',0.5,{visibility:0.4})+comp('C1','Served',0.3)+dep('N1','C1')],
-  ['DDN-WARDLEY-VALUE','warning',OK.replace('kind "dependency"','kind "dependency"\n            metadata.x_wardley.target 0.5')],
-  ['DDN-WARDLEY-LINK','error',OK+dep('C1','N1')],
-  ['DDN-WARDLEY-LINK','error',OK+dep('C1','C1')],
-  ['DDN-WARDLEY-LINK','error',OK+comp('C9','Second',0.6)+conn('C1','C9',{kind:'movement',target:0.7})],
-  ['DDN-WARDLEY-LINK','warning',OK+dep('N1','C1')],
-  ['DDN-WARDLEY-CYCLE','error',OK+comp('C2','Second',0.6)+dep('C1','C2')+dep('C2','C1')],
-  ['DDN-WARDLEY-MOVEMENT','warning',OK+move('C1',0.6)+move('C1',0.9)],
-  ['DDN-WARDLEY-MOVEMENT','warning',OK+move('C1',0.3)],
-  ['DDN-WARDLEY-ALONE','warning',OK+comp('C9','Lonely',0.6)],
-  ['DDN-WARDLEY-SAME-PLACE','warning',OK+comp('C9','Twin',0.3)+dep('N1','C9')],
-  ['DDN-WARDLEY-LIMIT','warning',OK+Array.from({length:12},(_,i)=>need('X'+i,'Extra '+i,0.5)).join('')],
-  ['DDN-WARDLEY-LIMIT','warning',need('N1','Need',0.5)+Array.from({length:61},(_,i)=>comp('C'+i,'C'+i,(i%10)/10,undefined)+dep('N1','C'+i)).join('')],
-  ['DDN-WARDLEY-EMPTY','warning',''],
+  ['SBN-WARDLEY-KIND','error',OK+obj('X1','Odd',{kind:'service',evolution:0.5})],
+  ['SBN-WARDLEY-KIND','error',OK+conn('N1','C1',{kind:'supplies'})],
+  ['SBN-WARDLEY-TITLE','warning',OK+comp('C9','served',0.6)+dep('N1','C9')],
+  ['SBN-WARDLEY-VALUE','error',OK+comp('C9','Bad',1.5)+dep('N1','C9')],
+  ['SBN-WARDLEY-VALUE','error',OK+comp('C9','Bad','0.1234')+dep('N1','C9')],
+  ['SBN-WARDLEY-VALUE','error',OK+comp('C9','Bad',0.5,'high')+dep('N1','C9')],
+  ['SBN-WARDLEY-VALUE','error',OK+move('C1','soon')],
+  ['SBN-WARDLEY-VALUE','error',OK+move('C1',1.5)],
+  ['SBN-WARDLEY-VALUE','warning',need('N1','Need',0.5,{visibility:0.4})+comp('C1','Served',0.3)+dep('N1','C1')],
+  ['SBN-WARDLEY-VALUE','warning',OK.replace('kind "dependency"','kind "dependency"\n            metadata.x_wardley.target 0.5')],
+  ['SBN-WARDLEY-LINK','error',OK+dep('C1','N1')],
+  ['SBN-WARDLEY-LINK','error',OK+dep('C1','C1')],
+  ['SBN-WARDLEY-LINK','error',OK+comp('C9','Second',0.6)+conn('C1','C9',{kind:'movement',target:0.7})],
+  ['SBN-WARDLEY-LINK','warning',OK+dep('N1','C1')],
+  ['SBN-WARDLEY-CYCLE','error',OK+comp('C2','Second',0.6)+dep('C1','C2')+dep('C2','C1')],
+  ['SBN-WARDLEY-MOVEMENT','warning',OK+move('C1',0.6)+move('C1',0.9)],
+  ['SBN-WARDLEY-MOVEMENT','warning',OK+move('C1',0.3)],
+  ['SBN-WARDLEY-ALONE','warning',OK+comp('C9','Lonely',0.6)],
+  ['SBN-WARDLEY-SAME-PLACE','warning',OK+comp('C9','Twin',0.3)+dep('N1','C9')],
+  ['SBN-WARDLEY-LIMIT','warning',OK+Array.from({length:12},(_,i)=>need('X'+i,'Extra '+i,0.5)).join('')],
+  ['SBN-WARDLEY-LIMIT','warning',need('N1','Need',0.5)+Array.from({length:61},(_,i)=>comp('C'+i,'C'+i,(i%10)/10,undefined)+dep('N1','C'+i)).join('')],
+  ['SBN-WARDLEY-EMPTY','warning',''],
  ];
  for(const [code,severity,text] of cases){const r=await run(text);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics));assert.equal(sev(r,code),severity,code+' '+text.slice(-200));}
 });
 test('an object written inside an object is an error',async()=>{
  const el=(id,title,x,members)=>`element "${id}" as "object"\n    with\n        id "${id}"\n        title "${title}"\n        metadata\n            x_wardley\n${Object.entries(x).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n${members?`        members\n            item\n                id "${members}"\n`:''}\n`;
- const text=`version ddn-next-1\n\n${el('N1','Need',{kind:'need',evolution:0.5})}${el('C1','Outer',{kind:'component',evolution:0.3},'C2')}${el('C2','Inner',{kind:'component',evolution:0.6})}view "view" as "wardley.map@1"\n    with\n        id "view"\n        title "T"\n        selection\n            include\n                item\n                    id "N1"\n                item\n                    id "C1"\n                item\n                    id "C2"\n`;
- const r=await verify(text,'review');assert.ok(codes(r).includes('DDN-WARDLEY-OUTSIDE'),JSON.stringify(r.diagnostics));assert.equal(sev(r,'DDN-WARDLEY-OUTSIDE'),'error');
+ const text=`version sbnd_v1.00\n\n${el('N1','Need',{kind:'need',evolution:0.5})}${el('C1','Outer',{kind:'component',evolution:0.3},'C2')}${el('C2','Inner',{kind:'component',evolution:0.6})}view "view" as "wardley.map@1"\n    with\n        id "view"\n        title "T"\n        selection\n            include\n                item\n                    id "N1"\n                item\n                    id "C1"\n                item\n                    id "C2"\n`;
+ const r=await verify(text,'review');assert.ok(codes(r).includes('SBN-WARDLEY-OUTSIDE'),JSON.stringify(r.diagnostics));assert.equal(sev(r,'SBN-WARDLEY-OUTSIDE'),'error');
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const missing=[
-  ['DDN-WARDLEY-KIND',OK+obj('X1','Unfinished',{evolution:0.5})],
-  ['DDN-WARDLEY-KIND',OK+conn('N1','C1',{})],
-  ['DDN-WARDLEY-TITLE',OK+need('N9',undefined,0.7)],
-  ['DDN-WARDLEY-VALUE',OK+comp('C9','No place',undefined)+dep('N1','C9')],
-  ['DDN-WARDLEY-VALUE',OK+need('N9','No place',undefined)],
-  ['DDN-WARDLEY-VALUE',OK+move('C1',undefined)],
+  ['SBN-WARDLEY-KIND',OK+obj('X1','Unfinished',{evolution:0.5})],
+  ['SBN-WARDLEY-KIND',OK+conn('N1','C1',{})],
+  ['SBN-WARDLEY-TITLE',OK+need('N9',undefined,0.7)],
+  ['SBN-WARDLEY-VALUE',OK+comp('C9','No place',undefined)+dep('N1','C9')],
+  ['SBN-WARDLEY-VALUE',OK+need('N9','No place',undefined)],
+  ['SBN-WARDLEY-VALUE',OK+move('C1',undefined)],
  ];
  for(const [code,text] of missing){const d=await draft(text),r=await run(text);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
- const wrong=[['DDN-WARDLEY-VALUE',comp('C9','Bad','half')],['DDN-WARDLEY-VALUE',move('C1',-1)],['DDN-WARDLEY-KIND',obj('X9','Odd',{kind:'thing'})],['DDN-WARDLEY-LINK',dep('C1','N1')]];
+ const wrong=[['SBN-WARDLEY-VALUE',comp('C9','Bad','half')],['SBN-WARDLEY-VALUE',move('C1',-1)],['SBN-WARDLEY-KIND',obj('X9','Odd',{kind:'thing'})],['SBN-WARDLEY-LINK',dep('C1','N1')]];
  for(const [code,text] of wrong){const d=await draft(OK+text),r=await run(OK+text);assert.equal(sev(d,code),'error',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
 test('no diagnostic judges a position, a stage, a gap or a movement backwards',async()=>{
@@ -128,6 +128,6 @@ test('no diagnostic judges a position, a stage, a gap or a movement backwards',a
 });
 test('every diagnostic code of the module is listed by the profile contract',async()=>{
  const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8')),listed=new Set(contracts['wardley.map@1'].baseline_observed.diagnostics);
- const text=readFileSync('project/ddn/packages/profiles/src/wardley.ts','utf8'),used=new Set(text.match(/DDN-WARDLEY-[A-Z-]+[A-Z]/g));
+ const text=readFileSync('project/sbn/packages/profiles/src/wardley.ts','utf8'),used=new Set(text.match(/SBN-WARDLEY-[A-Z-]+[A-Z]/g));
  for(const c of used)assert.ok(listed.has(c),c);for(const c of listed)assert.ok(used.has(c),c);
 });

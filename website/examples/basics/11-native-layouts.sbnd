@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:grid"
     with
@@ -135,9 +135,9 @@ publication "publication:grouped"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.native-layouts::model.enterprise" as "context"
+element "sbn.examples.native-layouts::model.enterprise" as "context"
     with
-        id "ddn.examples.native-layouts::model.enterprise"
+        id "sbn.examples.native-layouts::model.enterprise"
         title "Meridian Works"
         facets
             authority
@@ -149,9 +149,9 @@ element "ddn.examples.native-layouts::model.enterprise" as "context"
                 layout_group "authoritative"
 
 
-element "ddn.examples.native-layouts::model.finance" as "application"
+element "sbn.examples.native-layouts::model.finance" as "application"
     with
-        id "ddn.examples.native-layouts::model.finance"
+        id "sbn.examples.native-layouts::model.finance"
         title "Finance"
         facets
             authority
@@ -163,9 +163,9 @@ element "ddn.examples.native-layouts::model.finance" as "application"
                 layout_group "authoritative"
 
 
-element "ddn.examples.native-layouts::model.plant" as "application"
+element "sbn.examples.native-layouts::model.plant" as "application"
     with
-        id "ddn.examples.native-layouts::model.plant"
+        id "sbn.examples.native-layouts::model.plant"
         title "Plant operations"
         facets
             authority
@@ -177,29 +177,29 @@ element "ddn.examples.native-layouts::model.plant" as "application"
                 layout_group "authoritative"
 
 
-element "ddn.examples.native-layouts::model.journal.journal_id" as "field"
+element "sbn.examples.native-layouts::model.journal.journal_id" as "field"
     with
-        id "ddn.examples.native-layouts::model.journal.journal_id"
+        id "sbn.examples.native-layouts::model.journal.journal_id"
         title "journal_id"
         content
             parent
-                id "ddn.examples.native-layouts::model.journal"
+                id "sbn.examples.native-layouts::model.journal"
             ordinal 0
 
 
-element "ddn.examples.native-layouts::model.journal.period_id" as "field"
+element "sbn.examples.native-layouts::model.journal.period_id" as "field"
     with
-        id "ddn.examples.native-layouts::model.journal.period_id"
+        id "sbn.examples.native-layouts::model.journal.period_id"
         title "period_id"
         content
             parent
-                id "ddn.examples.native-layouts::model.journal"
+                id "sbn.examples.native-layouts::model.journal"
             ordinal 1
 
 
-element "ddn.examples.native-layouts::model.journal" as "table"
+element "sbn.examples.native-layouts::model.journal" as "table"
     with
-        id "ddn.examples.native-layouts::model.journal"
+        id "sbn.examples.native-layouts::model.journal"
         title "Posted journals"
         facets
             authority
@@ -211,9 +211,9 @@ element "ddn.examples.native-layouts::model.journal" as "table"
                 layout_group "authoritative"
         members
             item
-                id "ddn.examples.native-layouts::model.journal.journal_id"
+                id "sbn.examples.native-layouts::model.journal.journal_id"
             item
-                id "ddn.examples.native-layouts::model.journal.period_id"
+                id "sbn.examples.native-layouts::model.journal.period_id"
         data
             columns
                 item
@@ -251,29 +251,29 @@ element "ddn.examples.native-layouts::model.journal" as "table"
                     item null
 
 
-element "ddn.examples.native-layouts::model.stock.movement_id" as "field"
+element "sbn.examples.native-layouts::model.stock.movement_id" as "field"
     with
-        id "ddn.examples.native-layouts::model.stock.movement_id"
+        id "sbn.examples.native-layouts::model.stock.movement_id"
         title "movement_id"
         content
             parent
-                id "ddn.examples.native-layouts::model.stock"
+                id "sbn.examples.native-layouts::model.stock"
             ordinal 0
 
 
-element "ddn.examples.native-layouts::model.stock.lot_id" as "field"
+element "sbn.examples.native-layouts::model.stock.lot_id" as "field"
     with
-        id "ddn.examples.native-layouts::model.stock.lot_id"
+        id "sbn.examples.native-layouts::model.stock.lot_id"
         title "lot_id"
         content
             parent
-                id "ddn.examples.native-layouts::model.stock"
+                id "sbn.examples.native-layouts::model.stock"
             ordinal 1
 
 
-element "ddn.examples.native-layouts::model.stock" as "table"
+element "sbn.examples.native-layouts::model.stock" as "table"
     with
-        id "ddn.examples.native-layouts::model.stock"
+        id "sbn.examples.native-layouts::model.stock"
         title "Stock movements"
         facets
             authority
@@ -285,9 +285,9 @@ element "ddn.examples.native-layouts::model.stock" as "table"
                 layout_group "authoritative"
         members
             item
-                id "ddn.examples.native-layouts::model.stock.movement_id"
+                id "sbn.examples.native-layouts::model.stock.movement_id"
             item
-                id "ddn.examples.native-layouts::model.stock.lot_id"
+                id "sbn.examples.native-layouts::model.stock.lot_id"
         data
             columns
                 item
@@ -325,9 +325,9 @@ element "ddn.examples.native-layouts::model.stock" as "table"
                     item null
 
 
-element "ddn.examples.native-layouts::model.analytics" as "dataset"
+element "sbn.examples.native-layouts::model.analytics" as "dataset"
     with
-        id "ddn.examples.native-layouts::model.analytics"
+        id "sbn.examples.native-layouts::model.analytics"
         title "Warehouse projection"
         facets
             authority
@@ -339,99 +339,99 @@ element "ddn.examples.native-layouts::model.analytics" as "dataset"
                 layout_group "derived"
 
 
-relation "ddn.examples.native-layouts::model.f1" as "assoc"
+relation "sbn.examples.native-layouts::model.f1" as "assoc"
     with
-        id "ddn.examples.native-layouts::model.f1"
+        id "sbn.examples.native-layouts::model.f1"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.native-layouts::model.enterprise"
+                    id "sbn.examples.native-layouts::model.enterprise"
             item
                 definition
-                    id "ddn.examples.native-layouts::model.finance"
+                    id "sbn.examples.native-layouts::model.finance"
 
 
-relation "ddn.examples.native-layouts::model.f2" as "assoc"
+relation "sbn.examples.native-layouts::model.f2" as "assoc"
     with
-        id "ddn.examples.native-layouts::model.f2"
+        id "sbn.examples.native-layouts::model.f2"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.native-layouts::model.enterprise"
+                    id "sbn.examples.native-layouts::model.enterprise"
             item
                 definition
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
 
 
-relation "ddn.examples.native-layouts::model.f3" as "assoc"
+relation "sbn.examples.native-layouts::model.f3" as "assoc"
     with
-        id "ddn.examples.native-layouts::model.f3"
+        id "sbn.examples.native-layouts::model.f3"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.native-layouts::model.finance"
+                    id "sbn.examples.native-layouts::model.finance"
             item
                 definition
-                    id "ddn.examples.native-layouts::model.journal"
+                    id "sbn.examples.native-layouts::model.journal"
 
 
-relation "ddn.examples.native-layouts::model.f4" as "assoc"
+relation "sbn.examples.native-layouts::model.f4" as "assoc"
     with
-        id "ddn.examples.native-layouts::model.f4"
+        id "sbn.examples.native-layouts::model.f4"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
             item
                 definition
-                    id "ddn.examples.native-layouts::model.stock"
+                    id "sbn.examples.native-layouts::model.stock"
 
 
-relation "ddn.examples.native-layouts::model.f5" as "assoc"
+relation "sbn.examples.native-layouts::model.f5" as "assoc"
     with
-        id "ddn.examples.native-layouts::model.f5"
+        id "sbn.examples.native-layouts::model.f5"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
             item
                 definition
-                    id "ddn.examples.native-layouts::model.analytics"
+                    id "sbn.examples.native-layouts::model.analytics"
 
 
-view "grid" as "ddn@1"
+view "grid" as "sbn@1"
     with
         id "grid"
         title "Native grid / no coordinates"
         selection
             include
                 item
-                    id "ddn.examples.native-layouts::model.enterprise"
+                    id "sbn.examples.native-layouts::model.enterprise"
                 item
-                    id "ddn.examples.native-layouts::model.finance"
+                    id "sbn.examples.native-layouts::model.finance"
                 item
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
                 item
-                    id "ddn.examples.native-layouts::model.journal"
+                    id "sbn.examples.native-layouts::model.journal"
                 item
-                    id "ddn.examples.native-layouts::model.stock"
+                    id "sbn.examples.native-layouts::model.stock"
                 item
-                    id "ddn.examples.native-layouts::model.analytics"
+                    id "sbn.examples.native-layouts::model.analytics"
                 item
-                    id "ddn.examples.native-layouts::model.f1"
+                    id "sbn.examples.native-layouts::model.f1"
                 item
-                    id "ddn.examples.native-layouts::model.f2"
+                    id "sbn.examples.native-layouts::model.f2"
                 item
-                    id "ddn.examples.native-layouts::model.f3"
+                    id "sbn.examples.native-layouts::model.f3"
                 item
-                    id "ddn.examples.native-layouts::model.f4"
+                    id "sbn.examples.native-layouts::model.f4"
                 item
-                    id "ddn.examples.native-layouts::model.f5"
+                    id "sbn.examples.native-layouts::model.f5"
         layout
             algorithm "grid"
             gap 112
@@ -450,21 +450,21 @@ view "grid" as "ddn@1"
         publication
             id "publication:grid"
 
-    use "ddn.examples.native-layouts::model.enterprise" named "appearance:grid:ddn.examples.native-layouts::model.enterprise"
+    use "sbn.examples.native-layouts::model.enterprise" named "appearance:grid:sbn.examples.native-layouts::model.enterprise"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.enterprise"
+            id "appearance:grid:sbn.examples.native-layouts::model.enterprise"
 
-    use "ddn.examples.native-layouts::model.finance" named "appearance:grid:ddn.examples.native-layouts::model.finance"
+    use "sbn.examples.native-layouts::model.finance" named "appearance:grid:sbn.examples.native-layouts::model.finance"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.finance"
+            id "appearance:grid:sbn.examples.native-layouts::model.finance"
 
-    use "ddn.examples.native-layouts::model.plant" named "appearance:grid:ddn.examples.native-layouts::model.plant"
+    use "sbn.examples.native-layouts::model.plant" named "appearance:grid:sbn.examples.native-layouts::model.plant"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.plant"
+            id "appearance:grid:sbn.examples.native-layouts::model.plant"
 
-    use "ddn.examples.native-layouts::model.journal" named "appearance:grid:ddn.examples.native-layouts::model.journal"
+    use "sbn.examples.native-layouts::model.journal" named "appearance:grid:sbn.examples.native-layouts::model.journal"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.journal"
+            id "appearance:grid:sbn.examples.native-layouts::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -476,9 +476,9 @@ view "grid" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.stock" named "appearance:grid:ddn.examples.native-layouts::model.stock"
+    use "sbn.examples.native-layouts::model.stock" named "appearance:grid:sbn.examples.native-layouts::model.stock"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.stock"
+            id "appearance:grid:sbn.examples.native-layouts::model.stock"
             body "columns"
             column_visibility
                 field "shown"
@@ -490,59 +490,59 @@ view "grid" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.analytics" named "appearance:grid:ddn.examples.native-layouts::model.analytics"
+    use "sbn.examples.native-layouts::model.analytics" named "appearance:grid:sbn.examples.native-layouts::model.analytics"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.analytics"
+            id "appearance:grid:sbn.examples.native-layouts::model.analytics"
 
-    use "ddn.examples.native-layouts::model.f1" named "appearance:grid:ddn.examples.native-layouts::model.f1"
+    use "sbn.examples.native-layouts::model.f1" named "appearance:grid:sbn.examples.native-layouts::model.f1"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.f1"
+            id "appearance:grid:sbn.examples.native-layouts::model.f1"
 
-    use "ddn.examples.native-layouts::model.f2" named "appearance:grid:ddn.examples.native-layouts::model.f2"
+    use "sbn.examples.native-layouts::model.f2" named "appearance:grid:sbn.examples.native-layouts::model.f2"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.f2"
+            id "appearance:grid:sbn.examples.native-layouts::model.f2"
 
-    use "ddn.examples.native-layouts::model.f3" named "appearance:grid:ddn.examples.native-layouts::model.f3"
+    use "sbn.examples.native-layouts::model.f3" named "appearance:grid:sbn.examples.native-layouts::model.f3"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.f3"
+            id "appearance:grid:sbn.examples.native-layouts::model.f3"
 
-    use "ddn.examples.native-layouts::model.f4" named "appearance:grid:ddn.examples.native-layouts::model.f4"
+    use "sbn.examples.native-layouts::model.f4" named "appearance:grid:sbn.examples.native-layouts::model.f4"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.f4"
+            id "appearance:grid:sbn.examples.native-layouts::model.f4"
 
-    use "ddn.examples.native-layouts::model.f5" named "appearance:grid:ddn.examples.native-layouts::model.f5"
+    use "sbn.examples.native-layouts::model.f5" named "appearance:grid:sbn.examples.native-layouts::model.f5"
         with
-            id "appearance:grid:ddn.examples.native-layouts::model.f5"
+            id "appearance:grid:sbn.examples.native-layouts::model.f5"
 
 
-view "layered" as "ddn@1"
+view "layered" as "sbn@1"
     with
         id "layered"
         title "Native layered / no coordinates"
         selection
             include
                 item
-                    id "ddn.examples.native-layouts::model.enterprise"
+                    id "sbn.examples.native-layouts::model.enterprise"
                 item
-                    id "ddn.examples.native-layouts::model.finance"
+                    id "sbn.examples.native-layouts::model.finance"
                 item
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
                 item
-                    id "ddn.examples.native-layouts::model.journal"
+                    id "sbn.examples.native-layouts::model.journal"
                 item
-                    id "ddn.examples.native-layouts::model.stock"
+                    id "sbn.examples.native-layouts::model.stock"
                 item
-                    id "ddn.examples.native-layouts::model.analytics"
+                    id "sbn.examples.native-layouts::model.analytics"
                 item
-                    id "ddn.examples.native-layouts::model.f1"
+                    id "sbn.examples.native-layouts::model.f1"
                 item
-                    id "ddn.examples.native-layouts::model.f2"
+                    id "sbn.examples.native-layouts::model.f2"
                 item
-                    id "ddn.examples.native-layouts::model.f3"
+                    id "sbn.examples.native-layouts::model.f3"
                 item
-                    id "ddn.examples.native-layouts::model.f4"
+                    id "sbn.examples.native-layouts::model.f4"
                 item
-                    id "ddn.examples.native-layouts::model.f5"
+                    id "sbn.examples.native-layouts::model.f5"
         layout
             algorithm "layered"
             gap 112
@@ -561,21 +561,21 @@ view "layered" as "ddn@1"
         publication
             id "publication:layered"
 
-    use "ddn.examples.native-layouts::model.enterprise" named "appearance:layered:ddn.examples.native-layouts::model.enterprise"
+    use "sbn.examples.native-layouts::model.enterprise" named "appearance:layered:sbn.examples.native-layouts::model.enterprise"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.enterprise"
+            id "appearance:layered:sbn.examples.native-layouts::model.enterprise"
 
-    use "ddn.examples.native-layouts::model.finance" named "appearance:layered:ddn.examples.native-layouts::model.finance"
+    use "sbn.examples.native-layouts::model.finance" named "appearance:layered:sbn.examples.native-layouts::model.finance"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.finance"
+            id "appearance:layered:sbn.examples.native-layouts::model.finance"
 
-    use "ddn.examples.native-layouts::model.plant" named "appearance:layered:ddn.examples.native-layouts::model.plant"
+    use "sbn.examples.native-layouts::model.plant" named "appearance:layered:sbn.examples.native-layouts::model.plant"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.plant"
+            id "appearance:layered:sbn.examples.native-layouts::model.plant"
 
-    use "ddn.examples.native-layouts::model.journal" named "appearance:layered:ddn.examples.native-layouts::model.journal"
+    use "sbn.examples.native-layouts::model.journal" named "appearance:layered:sbn.examples.native-layouts::model.journal"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.journal"
+            id "appearance:layered:sbn.examples.native-layouts::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -587,9 +587,9 @@ view "layered" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.stock" named "appearance:layered:ddn.examples.native-layouts::model.stock"
+    use "sbn.examples.native-layouts::model.stock" named "appearance:layered:sbn.examples.native-layouts::model.stock"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.stock"
+            id "appearance:layered:sbn.examples.native-layouts::model.stock"
             body "columns"
             column_visibility
                 field "shown"
@@ -601,63 +601,63 @@ view "layered" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.analytics" named "appearance:layered:ddn.examples.native-layouts::model.analytics"
+    use "sbn.examples.native-layouts::model.analytics" named "appearance:layered:sbn.examples.native-layouts::model.analytics"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.analytics"
+            id "appearance:layered:sbn.examples.native-layouts::model.analytics"
 
-    use "ddn.examples.native-layouts::model.f1" named "appearance:layered:ddn.examples.native-layouts::model.f1"
+    use "sbn.examples.native-layouts::model.f1" named "appearance:layered:sbn.examples.native-layouts::model.f1"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.f1"
+            id "appearance:layered:sbn.examples.native-layouts::model.f1"
 
-    use "ddn.examples.native-layouts::model.f2" named "appearance:layered:ddn.examples.native-layouts::model.f2"
+    use "sbn.examples.native-layouts::model.f2" named "appearance:layered:sbn.examples.native-layouts::model.f2"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.f2"
+            id "appearance:layered:sbn.examples.native-layouts::model.f2"
 
-    use "ddn.examples.native-layouts::model.f3" named "appearance:layered:ddn.examples.native-layouts::model.f3"
+    use "sbn.examples.native-layouts::model.f3" named "appearance:layered:sbn.examples.native-layouts::model.f3"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.f3"
+            id "appearance:layered:sbn.examples.native-layouts::model.f3"
 
-    use "ddn.examples.native-layouts::model.f4" named "appearance:layered:ddn.examples.native-layouts::model.f4"
+    use "sbn.examples.native-layouts::model.f4" named "appearance:layered:sbn.examples.native-layouts::model.f4"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.f4"
+            id "appearance:layered:sbn.examples.native-layouts::model.f4"
 
-    use "ddn.examples.native-layouts::model.f5" named "appearance:layered:ddn.examples.native-layouts::model.f5"
+    use "sbn.examples.native-layouts::model.f5" named "appearance:layered:sbn.examples.native-layouts::model.f5"
         with
-            id "appearance:layered:ddn.examples.native-layouts::model.f5"
+            id "appearance:layered:sbn.examples.native-layouts::model.f5"
 
 
-view "tree" as "ddn@1"
+view "tree" as "sbn@1"
     with
         id "tree"
         title "Native tree / no coordinates"
         selection
             include
                 item
-                    id "ddn.examples.native-layouts::model.enterprise"
+                    id "sbn.examples.native-layouts::model.enterprise"
                 item
-                    id "ddn.examples.native-layouts::model.finance"
+                    id "sbn.examples.native-layouts::model.finance"
                 item
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
                 item
-                    id "ddn.examples.native-layouts::model.journal"
+                    id "sbn.examples.native-layouts::model.journal"
                 item
-                    id "ddn.examples.native-layouts::model.stock"
+                    id "sbn.examples.native-layouts::model.stock"
                 item
-                    id "ddn.examples.native-layouts::model.analytics"
+                    id "sbn.examples.native-layouts::model.analytics"
                 item
-                    id "ddn.examples.native-layouts::model.f1"
+                    id "sbn.examples.native-layouts::model.f1"
                 item
-                    id "ddn.examples.native-layouts::model.f2"
+                    id "sbn.examples.native-layouts::model.f2"
                 item
-                    id "ddn.examples.native-layouts::model.f3"
+                    id "sbn.examples.native-layouts::model.f3"
                 item
-                    id "ddn.examples.native-layouts::model.f4"
+                    id "sbn.examples.native-layouts::model.f4"
                 item
-                    id "ddn.examples.native-layouts::model.f5"
+                    id "sbn.examples.native-layouts::model.f5"
         layout
             algorithm "tree"
             root
-                id "ddn.examples.native-layouts::model.enterprise"
+                id "sbn.examples.native-layouts::model.enterprise"
             hierarchy "assoc"
         legend
             mode "numbers"
@@ -673,21 +673,21 @@ view "tree" as "ddn@1"
         publication
             id "publication:tree"
 
-    use "ddn.examples.native-layouts::model.enterprise" named "appearance:tree:ddn.examples.native-layouts::model.enterprise"
+    use "sbn.examples.native-layouts::model.enterprise" named "appearance:tree:sbn.examples.native-layouts::model.enterprise"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.enterprise"
+            id "appearance:tree:sbn.examples.native-layouts::model.enterprise"
 
-    use "ddn.examples.native-layouts::model.finance" named "appearance:tree:ddn.examples.native-layouts::model.finance"
+    use "sbn.examples.native-layouts::model.finance" named "appearance:tree:sbn.examples.native-layouts::model.finance"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.finance"
+            id "appearance:tree:sbn.examples.native-layouts::model.finance"
 
-    use "ddn.examples.native-layouts::model.plant" named "appearance:tree:ddn.examples.native-layouts::model.plant"
+    use "sbn.examples.native-layouts::model.plant" named "appearance:tree:sbn.examples.native-layouts::model.plant"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.plant"
+            id "appearance:tree:sbn.examples.native-layouts::model.plant"
 
-    use "ddn.examples.native-layouts::model.journal" named "appearance:tree:ddn.examples.native-layouts::model.journal"
+    use "sbn.examples.native-layouts::model.journal" named "appearance:tree:sbn.examples.native-layouts::model.journal"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.journal"
+            id "appearance:tree:sbn.examples.native-layouts::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -699,9 +699,9 @@ view "tree" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.stock" named "appearance:tree:ddn.examples.native-layouts::model.stock"
+    use "sbn.examples.native-layouts::model.stock" named "appearance:tree:sbn.examples.native-layouts::model.stock"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.stock"
+            id "appearance:tree:sbn.examples.native-layouts::model.stock"
             body "columns"
             column_visibility
                 field "shown"
@@ -713,66 +713,66 @@ view "tree" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.analytics" named "appearance:tree:ddn.examples.native-layouts::model.analytics"
+    use "sbn.examples.native-layouts::model.analytics" named "appearance:tree:sbn.examples.native-layouts::model.analytics"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.analytics"
+            id "appearance:tree:sbn.examples.native-layouts::model.analytics"
 
-    use "ddn.examples.native-layouts::model.f1" named "appearance:tree:ddn.examples.native-layouts::model.f1"
+    use "sbn.examples.native-layouts::model.f1" named "appearance:tree:sbn.examples.native-layouts::model.f1"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.f1"
+            id "appearance:tree:sbn.examples.native-layouts::model.f1"
 
-    use "ddn.examples.native-layouts::model.f2" named "appearance:tree:ddn.examples.native-layouts::model.f2"
+    use "sbn.examples.native-layouts::model.f2" named "appearance:tree:sbn.examples.native-layouts::model.f2"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.f2"
+            id "appearance:tree:sbn.examples.native-layouts::model.f2"
 
-    use "ddn.examples.native-layouts::model.f3" named "appearance:tree:ddn.examples.native-layouts::model.f3"
+    use "sbn.examples.native-layouts::model.f3" named "appearance:tree:sbn.examples.native-layouts::model.f3"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.f3"
+            id "appearance:tree:sbn.examples.native-layouts::model.f3"
 
-    use "ddn.examples.native-layouts::model.f4" named "appearance:tree:ddn.examples.native-layouts::model.f4"
+    use "sbn.examples.native-layouts::model.f4" named "appearance:tree:sbn.examples.native-layouts::model.f4"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.f4"
+            id "appearance:tree:sbn.examples.native-layouts::model.f4"
 
-    use "ddn.examples.native-layouts::model.f5" named "appearance:tree:ddn.examples.native-layouts::model.f5"
+    use "sbn.examples.native-layouts::model.f5" named "appearance:tree:sbn.examples.native-layouts::model.f5"
         with
-            id "appearance:tree:ddn.examples.native-layouts::model.f5"
+            id "appearance:tree:sbn.examples.native-layouts::model.f5"
 
 
-view "mindmap" as "ddn@1"
+view "mindmap" as "sbn@1"
     with
         id "mindmap"
         title "Native mind-map / no coordinates"
         selection
             include
                 item
-                    id "ddn.examples.native-layouts::model.enterprise"
+                    id "sbn.examples.native-layouts::model.enterprise"
                 item
-                    id "ddn.examples.native-layouts::model.finance"
+                    id "sbn.examples.native-layouts::model.finance"
                 item
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
                 item
-                    id "ddn.examples.native-layouts::model.journal"
+                    id "sbn.examples.native-layouts::model.journal"
                 item
-                    id "ddn.examples.native-layouts::model.stock"
+                    id "sbn.examples.native-layouts::model.stock"
                 item
-                    id "ddn.examples.native-layouts::model.analytics"
+                    id "sbn.examples.native-layouts::model.analytics"
                 item
-                    id "ddn.examples.native-layouts::model.f1"
+                    id "sbn.examples.native-layouts::model.f1"
                 item
-                    id "ddn.examples.native-layouts::model.f2"
+                    id "sbn.examples.native-layouts::model.f2"
                 item
-                    id "ddn.examples.native-layouts::model.f3"
+                    id "sbn.examples.native-layouts::model.f3"
                 item
-                    id "ddn.examples.native-layouts::model.f4"
+                    id "sbn.examples.native-layouts::model.f4"
                 item
-                    id "ddn.examples.native-layouts::model.f5"
+                    id "sbn.examples.native-layouts::model.f5"
         layout
             algorithm "mindmap"
             routing "curved"
             gap 112
             row_gap 112
             root
-                id "ddn.examples.native-layouts::model.enterprise"
+                id "sbn.examples.native-layouts::model.enterprise"
             hierarchy "assoc"
         legend
             mode "numbers"
@@ -788,21 +788,21 @@ view "mindmap" as "ddn@1"
         publication
             id "publication:mindmap"
 
-    use "ddn.examples.native-layouts::model.enterprise" named "appearance:mindmap:ddn.examples.native-layouts::model.enterprise"
+    use "sbn.examples.native-layouts::model.enterprise" named "appearance:mindmap:sbn.examples.native-layouts::model.enterprise"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.enterprise"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.enterprise"
 
-    use "ddn.examples.native-layouts::model.finance" named "appearance:mindmap:ddn.examples.native-layouts::model.finance"
+    use "sbn.examples.native-layouts::model.finance" named "appearance:mindmap:sbn.examples.native-layouts::model.finance"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.finance"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.finance"
 
-    use "ddn.examples.native-layouts::model.plant" named "appearance:mindmap:ddn.examples.native-layouts::model.plant"
+    use "sbn.examples.native-layouts::model.plant" named "appearance:mindmap:sbn.examples.native-layouts::model.plant"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.plant"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.plant"
 
-    use "ddn.examples.native-layouts::model.journal" named "appearance:mindmap:ddn.examples.native-layouts::model.journal"
+    use "sbn.examples.native-layouts::model.journal" named "appearance:mindmap:sbn.examples.native-layouts::model.journal"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.journal"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -814,9 +814,9 @@ view "mindmap" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.stock" named "appearance:mindmap:ddn.examples.native-layouts::model.stock"
+    use "sbn.examples.native-layouts::model.stock" named "appearance:mindmap:sbn.examples.native-layouts::model.stock"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.stock"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.stock"
             body "columns"
             column_visibility
                 field "shown"
@@ -828,59 +828,59 @@ view "mindmap" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.analytics" named "appearance:mindmap:ddn.examples.native-layouts::model.analytics"
+    use "sbn.examples.native-layouts::model.analytics" named "appearance:mindmap:sbn.examples.native-layouts::model.analytics"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.analytics"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.analytics"
 
-    use "ddn.examples.native-layouts::model.f1" named "appearance:mindmap:ddn.examples.native-layouts::model.f1"
+    use "sbn.examples.native-layouts::model.f1" named "appearance:mindmap:sbn.examples.native-layouts::model.f1"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.f1"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.f1"
 
-    use "ddn.examples.native-layouts::model.f2" named "appearance:mindmap:ddn.examples.native-layouts::model.f2"
+    use "sbn.examples.native-layouts::model.f2" named "appearance:mindmap:sbn.examples.native-layouts::model.f2"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.f2"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.f2"
 
-    use "ddn.examples.native-layouts::model.f3" named "appearance:mindmap:ddn.examples.native-layouts::model.f3"
+    use "sbn.examples.native-layouts::model.f3" named "appearance:mindmap:sbn.examples.native-layouts::model.f3"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.f3"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.f3"
 
-    use "ddn.examples.native-layouts::model.f4" named "appearance:mindmap:ddn.examples.native-layouts::model.f4"
+    use "sbn.examples.native-layouts::model.f4" named "appearance:mindmap:sbn.examples.native-layouts::model.f4"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.f4"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.f4"
 
-    use "ddn.examples.native-layouts::model.f5" named "appearance:mindmap:ddn.examples.native-layouts::model.f5"
+    use "sbn.examples.native-layouts::model.f5" named "appearance:mindmap:sbn.examples.native-layouts::model.f5"
         with
-            id "appearance:mindmap:ddn.examples.native-layouts::model.f5"
+            id "appearance:mindmap:sbn.examples.native-layouts::model.f5"
 
 
-view "grouped" as "ddn@1"
+view "grouped" as "sbn@1"
     with
         id "grouped"
         title "Native grouped / no coordinates"
         selection
             include
                 item
-                    id "ddn.examples.native-layouts::model.enterprise"
+                    id "sbn.examples.native-layouts::model.enterprise"
                 item
-                    id "ddn.examples.native-layouts::model.finance"
+                    id "sbn.examples.native-layouts::model.finance"
                 item
-                    id "ddn.examples.native-layouts::model.plant"
+                    id "sbn.examples.native-layouts::model.plant"
                 item
-                    id "ddn.examples.native-layouts::model.journal"
+                    id "sbn.examples.native-layouts::model.journal"
                 item
-                    id "ddn.examples.native-layouts::model.stock"
+                    id "sbn.examples.native-layouts::model.stock"
                 item
-                    id "ddn.examples.native-layouts::model.analytics"
+                    id "sbn.examples.native-layouts::model.analytics"
                 item
-                    id "ddn.examples.native-layouts::model.f1"
+                    id "sbn.examples.native-layouts::model.f1"
                 item
-                    id "ddn.examples.native-layouts::model.f2"
+                    id "sbn.examples.native-layouts::model.f2"
                 item
-                    id "ddn.examples.native-layouts::model.f3"
+                    id "sbn.examples.native-layouts::model.f3"
                 item
-                    id "ddn.examples.native-layouts::model.f4"
+                    id "sbn.examples.native-layouts::model.f4"
                 item
-                    id "ddn.examples.native-layouts::model.f5"
+                    id "sbn.examples.native-layouts::model.f5"
         layout
             algorithm "grouped"
             gap 112
@@ -901,21 +901,21 @@ view "grouped" as "ddn@1"
         publication
             id "publication:grouped"
 
-    use "ddn.examples.native-layouts::model.enterprise" named "appearance:grouped:ddn.examples.native-layouts::model.enterprise"
+    use "sbn.examples.native-layouts::model.enterprise" named "appearance:grouped:sbn.examples.native-layouts::model.enterprise"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.enterprise"
+            id "appearance:grouped:sbn.examples.native-layouts::model.enterprise"
 
-    use "ddn.examples.native-layouts::model.finance" named "appearance:grouped:ddn.examples.native-layouts::model.finance"
+    use "sbn.examples.native-layouts::model.finance" named "appearance:grouped:sbn.examples.native-layouts::model.finance"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.finance"
+            id "appearance:grouped:sbn.examples.native-layouts::model.finance"
 
-    use "ddn.examples.native-layouts::model.plant" named "appearance:grouped:ddn.examples.native-layouts::model.plant"
+    use "sbn.examples.native-layouts::model.plant" named "appearance:grouped:sbn.examples.native-layouts::model.plant"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.plant"
+            id "appearance:grouped:sbn.examples.native-layouts::model.plant"
 
-    use "ddn.examples.native-layouts::model.journal" named "appearance:grouped:ddn.examples.native-layouts::model.journal"
+    use "sbn.examples.native-layouts::model.journal" named "appearance:grouped:sbn.examples.native-layouts::model.journal"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.journal"
+            id "appearance:grouped:sbn.examples.native-layouts::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -927,9 +927,9 @@ view "grouped" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.stock" named "appearance:grouped:ddn.examples.native-layouts::model.stock"
+    use "sbn.examples.native-layouts::model.stock" named "appearance:grouped:sbn.examples.native-layouts::model.stock"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.stock"
+            id "appearance:grouped:sbn.examples.native-layouts::model.stock"
             body "columns"
             column_visibility
                 field "shown"
@@ -941,26 +941,26 @@ view "grouped" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.native-layouts::model.analytics" named "appearance:grouped:ddn.examples.native-layouts::model.analytics"
+    use "sbn.examples.native-layouts::model.analytics" named "appearance:grouped:sbn.examples.native-layouts::model.analytics"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.analytics"
+            id "appearance:grouped:sbn.examples.native-layouts::model.analytics"
 
-    use "ddn.examples.native-layouts::model.f1" named "appearance:grouped:ddn.examples.native-layouts::model.f1"
+    use "sbn.examples.native-layouts::model.f1" named "appearance:grouped:sbn.examples.native-layouts::model.f1"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.f1"
+            id "appearance:grouped:sbn.examples.native-layouts::model.f1"
 
-    use "ddn.examples.native-layouts::model.f2" named "appearance:grouped:ddn.examples.native-layouts::model.f2"
+    use "sbn.examples.native-layouts::model.f2" named "appearance:grouped:sbn.examples.native-layouts::model.f2"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.f2"
+            id "appearance:grouped:sbn.examples.native-layouts::model.f2"
 
-    use "ddn.examples.native-layouts::model.f3" named "appearance:grouped:ddn.examples.native-layouts::model.f3"
+    use "sbn.examples.native-layouts::model.f3" named "appearance:grouped:sbn.examples.native-layouts::model.f3"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.f3"
+            id "appearance:grouped:sbn.examples.native-layouts::model.f3"
 
-    use "ddn.examples.native-layouts::model.f4" named "appearance:grouped:ddn.examples.native-layouts::model.f4"
+    use "sbn.examples.native-layouts::model.f4" named "appearance:grouped:sbn.examples.native-layouts::model.f4"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.f4"
+            id "appearance:grouped:sbn.examples.native-layouts::model.f4"
 
-    use "ddn.examples.native-layouts::model.f5" named "appearance:grouped:ddn.examples.native-layouts::model.f5"
+    use "sbn.examples.native-layouts::model.f5" named "appearance:grouped:sbn.examples.native-layouts::model.f5"
         with
-            id "appearance:grouped:ddn.examples.native-layouts::model.f5"
+            id "appearance:grouped:sbn.examples.native-layouts::model.f5"

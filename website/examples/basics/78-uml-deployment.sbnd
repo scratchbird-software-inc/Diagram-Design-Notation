@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:main"
     with
@@ -32,51 +32,51 @@ publication "publication:nested"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.umldep::shop.lb" as "uml.device"
+element "sbn.examples.umldep::shop.lb" as "uml.device"
     with
-        id "ddn.examples.umldep::shop.lb"
+        id "sbn.examples.umldep::shop.lb"
         title "Load balancer"
 
 
-element "ddn.examples.umldep::shop.appsrv" as "uml.device"
+element "sbn.examples.umldep::shop.appsrv" as "uml.device"
     with
-        id "ddn.examples.umldep::shop.appsrv"
+        id "sbn.examples.umldep::shop.appsrv"
         title "App server"
 
 
-element "ddn.examples.umldep::shop.jvm" as "uml.executionenv"
+element "sbn.examples.umldep::shop.jvm" as "uml.executionenv"
     with
-        id "ddn.examples.umldep::shop.jvm"
+        id "sbn.examples.umldep::shop.jvm"
         title "Tomcat 10"
 
 
-element "ddn.examples.umldep::shop.war" as "uml.artifact"
+element "sbn.examples.umldep::shop.war" as "uml.artifact"
     with
-        id "ddn.examples.umldep::shop.war"
+        id "sbn.examples.umldep::shop.war"
         title "shop.war"
 
 
-element "ddn.examples.umldep::shop.cart" as "uml.component"
+element "sbn.examples.umldep::shop.cart" as "uml.component"
     with
-        id "ddn.examples.umldep::shop.cart"
+        id "sbn.examples.umldep::shop.cart"
         title "Cart component"
 
 
-element "ddn.examples.umldep::shop.dbnode" as "uml.node"
+element "sbn.examples.umldep::shop.dbnode" as "uml.node"
     with
-        id "ddn.examples.umldep::shop.dbnode"
+        id "sbn.examples.umldep::shop.dbnode"
         title "DB server"
 
 
-element "ddn.examples.umldep::shop.jar" as "uml.artifact"
+element "sbn.examples.umldep::shop.jar" as "uml.artifact"
     with
-        id "ddn.examples.umldep::shop.jar"
+        id "sbn.examples.umldep::shop.jar"
         title "persistence.jar"
 
 
-relation "ddn.examples.umldep::shop.lan" as "uml.commpath"
+relation "sbn.examples.umldep::shop.lan" as "uml.commpath"
     with
-        id "ddn.examples.umldep::shop.lan"
+        id "sbn.examples.umldep::shop.lan"
         title "https"
         metadata
             x_endlabels
@@ -87,122 +87,122 @@ relation "ddn.examples.umldep::shop.lan" as "uml.commpath"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::shop.lb"
+                    id "sbn.examples.umldep::shop.lb"
             item
                 definition
-                    id "ddn.examples.umldep::shop.appsrv"
+                    id "sbn.examples.umldep::shop.appsrv"
 
 
-relation "ddn.examples.umldep::shop.dep1" as "uml.deploy"
+relation "sbn.examples.umldep::shop.dep1" as "uml.deploy"
     with
-        id "ddn.examples.umldep::shop.dep1"
+        id "sbn.examples.umldep::shop.dep1"
         title "«deploy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::shop.war"
+                    id "sbn.examples.umldep::shop.war"
             item
                 definition
-                    id "ddn.examples.umldep::shop.jvm"
+                    id "sbn.examples.umldep::shop.jvm"
 
 
-relation "ddn.examples.umldep::shop.dep2" as "uml.deploy"
+relation "sbn.examples.umldep::shop.dep2" as "uml.deploy"
     with
-        id "ddn.examples.umldep::shop.dep2"
+        id "sbn.examples.umldep::shop.dep2"
         title "«deploy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::shop.cart"
+                    id "sbn.examples.umldep::shop.cart"
             item
                 definition
-                    id "ddn.examples.umldep::shop.jvm"
+                    id "sbn.examples.umldep::shop.jvm"
 
 
-relation "ddn.examples.umldep::shop.dep3" as "uml.deploy"
+relation "sbn.examples.umldep::shop.dep3" as "uml.deploy"
     with
-        id "ddn.examples.umldep::shop.dep3"
+        id "sbn.examples.umldep::shop.dep3"
         title "«deploy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::shop.jar"
+                    id "sbn.examples.umldep::shop.jar"
             item
                 definition
-                    id "ddn.examples.umldep::shop.dbnode"
+                    id "sbn.examples.umldep::shop.dbnode"
 
 
-relation "ddn.examples.umldep::shop.man" as "uml.manifest"
+relation "sbn.examples.umldep::shop.man" as "uml.manifest"
     with
-        id "ddn.examples.umldep::shop.man"
+        id "sbn.examples.umldep::shop.man"
         title "«manifest»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::shop.war"
+                    id "sbn.examples.umldep::shop.war"
             item
                 definition
-                    id "ddn.examples.umldep::shop.cart"
+                    id "sbn.examples.umldep::shop.cart"
 
 
-relation "ddn.examples.umldep::shop.sql" as "uml.commpath"
+relation "sbn.examples.umldep::shop.sql" as "uml.commpath"
     with
-        id "ddn.examples.umldep::shop.sql"
+        id "sbn.examples.umldep::shop.sql"
         title "jdbc"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::shop.appsrv"
+                    id "sbn.examples.umldep::shop.appsrv"
             item
                 definition
-                    id "ddn.examples.umldep::shop.dbnode"
+                    id "sbn.examples.umldep::shop.dbnode"
 
 
-element "ddn.examples.umldep::cluster.zone" as "uml.node"
+element "sbn.examples.umldep::cluster.zone" as "uml.node"
     with
-        id "ddn.examples.umldep::cluster.zone"
+        id "sbn.examples.umldep::cluster.zone"
         title "Failover zone"
 
 
-element "ddn.examples.umldep::cluster.node_a" as "uml.device"
+element "sbn.examples.umldep::cluster.node_a" as "uml.device"
     with
-        id "ddn.examples.umldep::cluster.node_a"
+        id "sbn.examples.umldep::cluster.node_a"
         title "Node A"
 
 
-element "ddn.examples.umldep::cluster.node_b" as "uml.device"
+element "sbn.examples.umldep::cluster.node_b" as "uml.device"
     with
-        id "ddn.examples.umldep::cluster.node_b"
+        id "sbn.examples.umldep::cluster.node_b"
         title "Node B"
 
 
-element "ddn.examples.umldep::cluster.ee_a" as "uml.executionenv"
+element "sbn.examples.umldep::cluster.ee_a" as "uml.executionenv"
     with
-        id "ddn.examples.umldep::cluster.ee_a"
+        id "sbn.examples.umldep::cluster.ee_a"
         title "JVM"
 
 
-element "ddn.examples.umldep::cluster.ee_b" as "uml.executionenv"
+element "sbn.examples.umldep::cluster.ee_b" as "uml.executionenv"
     with
-        id "ddn.examples.umldep::cluster.ee_b"
+        id "sbn.examples.umldep::cluster.ee_b"
         title "JVM"
 
 
-element "ddn.examples.umldep::cluster.app_a" as "uml.artifact"
+element "sbn.examples.umldep::cluster.app_a" as "uml.artifact"
     with
-        id "ddn.examples.umldep::cluster.app_a"
+        id "sbn.examples.umldep::cluster.app_a"
         title "orders.ear"
 
 
-element "ddn.examples.umldep::cluster.app_b" as "uml.artifact"
+element "sbn.examples.umldep::cluster.app_b" as "uml.artifact"
     with
-        id "ddn.examples.umldep::cluster.app_b"
+        id "sbn.examples.umldep::cluster.app_b"
         title "orders.ear"
 
 
-relation "ddn.examples.umldep::cluster.ha" as "uml.commpath"
+relation "sbn.examples.umldep::cluster.ha" as "uml.commpath"
     with
-        id "ddn.examples.umldep::cluster.ha"
+        id "sbn.examples.umldep::cluster.ha"
         title "Communication path"
         metadata
             x_endlabels
@@ -213,36 +213,36 @@ relation "ddn.examples.umldep::cluster.ha" as "uml.commpath"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::cluster.node_a"
+                    id "sbn.examples.umldep::cluster.node_a"
             item
                 definition
-                    id "ddn.examples.umldep::cluster.node_b"
+                    id "sbn.examples.umldep::cluster.node_b"
 
 
-relation "ddn.examples.umldep::cluster.za" as "uml.deploy"
+relation "sbn.examples.umldep::cluster.za" as "uml.deploy"
     with
-        id "ddn.examples.umldep::cluster.za"
+        id "sbn.examples.umldep::cluster.za"
         title "«deploy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::cluster.app_a"
+                    id "sbn.examples.umldep::cluster.app_a"
             item
                 definition
-                    id "ddn.examples.umldep::cluster.ee_a"
+                    id "sbn.examples.umldep::cluster.ee_a"
 
 
-relation "ddn.examples.umldep::cluster.zb" as "uml.deploy"
+relation "sbn.examples.umldep::cluster.zb" as "uml.deploy"
     with
-        id "ddn.examples.umldep::cluster.zb"
+        id "sbn.examples.umldep::cluster.zb"
         title "«deploy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umldep::cluster.app_b"
+                    id "sbn.examples.umldep::cluster.app_b"
             item
                 definition
-                    id "ddn.examples.umldep::cluster.ee_b"
+                    id "sbn.examples.umldep::cluster.ee_b"
 
 
 view "main" as "uml.deployment@1"
@@ -252,38 +252,38 @@ view "main" as "uml.deployment@1"
         selection
             include
                 item
-                    id "ddn.examples.umldep::shop.lb"
+                    id "sbn.examples.umldep::shop.lb"
                 item
-                    id "ddn.examples.umldep::shop.appsrv"
+                    id "sbn.examples.umldep::shop.appsrv"
                 item
-                    id "ddn.examples.umldep::shop.jvm"
+                    id "sbn.examples.umldep::shop.jvm"
                 item
-                    id "ddn.examples.umldep::shop.war"
+                    id "sbn.examples.umldep::shop.war"
                 item
-                    id "ddn.examples.umldep::shop.cart"
+                    id "sbn.examples.umldep::shop.cart"
                 item
-                    id "ddn.examples.umldep::shop.dbnode"
+                    id "sbn.examples.umldep::shop.dbnode"
                 item
-                    id "ddn.examples.umldep::shop.jar"
+                    id "sbn.examples.umldep::shop.jar"
                 item
-                    id "ddn.examples.umldep::shop.lan"
+                    id "sbn.examples.umldep::shop.lan"
                 item
-                    id "ddn.examples.umldep::shop.dep1"
+                    id "sbn.examples.umldep::shop.dep1"
                 item
-                    id "ddn.examples.umldep::shop.dep2"
+                    id "sbn.examples.umldep::shop.dep2"
                 item
-                    id "ddn.examples.umldep::shop.dep3"
+                    id "sbn.examples.umldep::shop.dep3"
                 item
-                    id "ddn.examples.umldep::shop.man"
+                    id "sbn.examples.umldep::shop.man"
                 item
-                    id "ddn.examples.umldep::shop.sql"
+                    id "sbn.examples.umldep::shop.sql"
             exclude
                 item
-                    id "ddn.examples.umldep::cluster.ha"
+                    id "sbn.examples.umldep::cluster.ha"
                 item
-                    id "ddn.examples.umldep::cluster.za"
+                    id "sbn.examples.umldep::cluster.za"
                 item
-                    id "ddn.examples.umldep::cluster.zb"
+                    id "sbn.examples.umldep::cluster.zb"
         layout
             center "pins"
             gap 112
@@ -294,57 +294,57 @@ view "main" as "uml.deployment@1"
         publication
             id "publication:main"
 
-    use "ddn.examples.umldep::shop.lb" named "appearance:main:ddn.examples.umldep::shop.lb"
+    use "sbn.examples.umldep::shop.lb" named "appearance:main:sbn.examples.umldep::shop.lb"
         with
-            id "appearance:main:ddn.examples.umldep::shop.lb"
+            id "appearance:main:sbn.examples.umldep::shop.lb"
 
-    use "ddn.examples.umldep::shop.appsrv" named "appearance:main:ddn.examples.umldep::shop.appsrv"
+    use "sbn.examples.umldep::shop.appsrv" named "appearance:main:sbn.examples.umldep::shop.appsrv"
         with
-            id "appearance:main:ddn.examples.umldep::shop.appsrv"
+            id "appearance:main:sbn.examples.umldep::shop.appsrv"
 
-    use "ddn.examples.umldep::shop.jvm" named "appearance:main:ddn.examples.umldep::shop.jvm"
+    use "sbn.examples.umldep::shop.jvm" named "appearance:main:sbn.examples.umldep::shop.jvm"
         with
-            id "appearance:main:ddn.examples.umldep::shop.jvm"
+            id "appearance:main:sbn.examples.umldep::shop.jvm"
 
-    use "ddn.examples.umldep::shop.war" named "appearance:main:ddn.examples.umldep::shop.war"
+    use "sbn.examples.umldep::shop.war" named "appearance:main:sbn.examples.umldep::shop.war"
         with
-            id "appearance:main:ddn.examples.umldep::shop.war"
+            id "appearance:main:sbn.examples.umldep::shop.war"
 
-    use "ddn.examples.umldep::shop.cart" named "appearance:main:ddn.examples.umldep::shop.cart"
+    use "sbn.examples.umldep::shop.cart" named "appearance:main:sbn.examples.umldep::shop.cart"
         with
-            id "appearance:main:ddn.examples.umldep::shop.cart"
+            id "appearance:main:sbn.examples.umldep::shop.cart"
 
-    use "ddn.examples.umldep::shop.dbnode" named "appearance:main:ddn.examples.umldep::shop.dbnode"
+    use "sbn.examples.umldep::shop.dbnode" named "appearance:main:sbn.examples.umldep::shop.dbnode"
         with
-            id "appearance:main:ddn.examples.umldep::shop.dbnode"
+            id "appearance:main:sbn.examples.umldep::shop.dbnode"
 
-    use "ddn.examples.umldep::shop.jar" named "appearance:main:ddn.examples.umldep::shop.jar"
+    use "sbn.examples.umldep::shop.jar" named "appearance:main:sbn.examples.umldep::shop.jar"
         with
-            id "appearance:main:ddn.examples.umldep::shop.jar"
+            id "appearance:main:sbn.examples.umldep::shop.jar"
 
-    use "ddn.examples.umldep::shop.lan" named "appearance:main:ddn.examples.umldep::shop.lan"
+    use "sbn.examples.umldep::shop.lan" named "appearance:main:sbn.examples.umldep::shop.lan"
         with
-            id "appearance:main:ddn.examples.umldep::shop.lan"
+            id "appearance:main:sbn.examples.umldep::shop.lan"
 
-    use "ddn.examples.umldep::shop.dep1" named "appearance:main:ddn.examples.umldep::shop.dep1"
+    use "sbn.examples.umldep::shop.dep1" named "appearance:main:sbn.examples.umldep::shop.dep1"
         with
-            id "appearance:main:ddn.examples.umldep::shop.dep1"
+            id "appearance:main:sbn.examples.umldep::shop.dep1"
 
-    use "ddn.examples.umldep::shop.dep2" named "appearance:main:ddn.examples.umldep::shop.dep2"
+    use "sbn.examples.umldep::shop.dep2" named "appearance:main:sbn.examples.umldep::shop.dep2"
         with
-            id "appearance:main:ddn.examples.umldep::shop.dep2"
+            id "appearance:main:sbn.examples.umldep::shop.dep2"
 
-    use "ddn.examples.umldep::shop.dep3" named "appearance:main:ddn.examples.umldep::shop.dep3"
+    use "sbn.examples.umldep::shop.dep3" named "appearance:main:sbn.examples.umldep::shop.dep3"
         with
-            id "appearance:main:ddn.examples.umldep::shop.dep3"
+            id "appearance:main:sbn.examples.umldep::shop.dep3"
 
-    use "ddn.examples.umldep::shop.man" named "appearance:main:ddn.examples.umldep::shop.man"
+    use "sbn.examples.umldep::shop.man" named "appearance:main:sbn.examples.umldep::shop.man"
         with
-            id "appearance:main:ddn.examples.umldep::shop.man"
+            id "appearance:main:sbn.examples.umldep::shop.man"
 
-    use "ddn.examples.umldep::shop.sql" named "appearance:main:ddn.examples.umldep::shop.sql"
+    use "sbn.examples.umldep::shop.sql" named "appearance:main:sbn.examples.umldep::shop.sql"
         with
-            id "appearance:main:ddn.examples.umldep::shop.sql"
+            id "appearance:main:sbn.examples.umldep::shop.sql"
 
 
 view "nested" as "uml.deployment@1"
@@ -354,38 +354,38 @@ view "nested" as "uml.deployment@1"
         selection
             include
                 item
-                    id "ddn.examples.umldep::cluster.zone"
+                    id "sbn.examples.umldep::cluster.zone"
                 item
-                    id "ddn.examples.umldep::cluster.node_a"
+                    id "sbn.examples.umldep::cluster.node_a"
                 item
-                    id "ddn.examples.umldep::cluster.node_b"
+                    id "sbn.examples.umldep::cluster.node_b"
                 item
-                    id "ddn.examples.umldep::cluster.ee_a"
+                    id "sbn.examples.umldep::cluster.ee_a"
                 item
-                    id "ddn.examples.umldep::cluster.ee_b"
+                    id "sbn.examples.umldep::cluster.ee_b"
                 item
-                    id "ddn.examples.umldep::cluster.app_a"
+                    id "sbn.examples.umldep::cluster.app_a"
                 item
-                    id "ddn.examples.umldep::cluster.app_b"
+                    id "sbn.examples.umldep::cluster.app_b"
                 item
-                    id "ddn.examples.umldep::cluster.ha"
+                    id "sbn.examples.umldep::cluster.ha"
                 item
-                    id "ddn.examples.umldep::cluster.za"
+                    id "sbn.examples.umldep::cluster.za"
                 item
-                    id "ddn.examples.umldep::cluster.zb"
+                    id "sbn.examples.umldep::cluster.zb"
             exclude
                 item
-                    id "ddn.examples.umldep::shop.lan"
+                    id "sbn.examples.umldep::shop.lan"
                 item
-                    id "ddn.examples.umldep::shop.dep1"
+                    id "sbn.examples.umldep::shop.dep1"
                 item
-                    id "ddn.examples.umldep::shop.dep2"
+                    id "sbn.examples.umldep::shop.dep2"
                 item
-                    id "ddn.examples.umldep::shop.dep3"
+                    id "sbn.examples.umldep::shop.dep3"
                 item
-                    id "ddn.examples.umldep::shop.man"
+                    id "sbn.examples.umldep::shop.man"
                 item
-                    id "ddn.examples.umldep::shop.sql"
+                    id "sbn.examples.umldep::shop.sql"
         layout
             center "pins"
             algorithm "auto"
@@ -393,74 +393,74 @@ view "nested" as "uml.deployment@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.umldep::nested.f_zone"
+                id "sbn.examples.umldep::nested.f_zone"
                 name "Failover zone"
                 scope
-                    id "ddn.examples.umldep::cluster.zone"
+                    id "sbn.examples.umldep::cluster.zone"
                 members
                     item
-                        id "ddn.examples.umldep::cluster.node_a"
+                        id "sbn.examples.umldep::cluster.node_a"
                     item
-                        id "ddn.examples.umldep::cluster.node_b"
+                        id "sbn.examples.umldep::cluster.node_b"
             item
-                id "ddn.examples.umldep::nested.f_a"
+                id "sbn.examples.umldep::nested.f_a"
                 name "Node A"
                 scope
-                    id "ddn.examples.umldep::cluster.node_a"
+                    id "sbn.examples.umldep::cluster.node_a"
                 members
                     item
-                        id "ddn.examples.umldep::cluster.ee_a"
+                        id "sbn.examples.umldep::cluster.ee_a"
                     item
-                        id "ddn.examples.umldep::cluster.app_a"
+                        id "sbn.examples.umldep::cluster.app_a"
             item
-                id "ddn.examples.umldep::nested.f_b"
+                id "sbn.examples.umldep::nested.f_b"
                 name "Node B"
                 scope
-                    id "ddn.examples.umldep::cluster.node_b"
+                    id "sbn.examples.umldep::cluster.node_b"
                 members
                     item
-                        id "ddn.examples.umldep::cluster.ee_b"
+                        id "sbn.examples.umldep::cluster.ee_b"
                     item
-                        id "ddn.examples.umldep::cluster.app_b"
+                        id "sbn.examples.umldep::cluster.app_b"
         publication
             id "publication:nested"
 
-    use "ddn.examples.umldep::cluster.zone" named "appearance:nested:ddn.examples.umldep::cluster.zone"
+    use "sbn.examples.umldep::cluster.zone" named "appearance:nested:sbn.examples.umldep::cluster.zone"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.zone"
+            id "appearance:nested:sbn.examples.umldep::cluster.zone"
 
-    use "ddn.examples.umldep::cluster.node_a" named "appearance:nested:ddn.examples.umldep::cluster.node_a"
+    use "sbn.examples.umldep::cluster.node_a" named "appearance:nested:sbn.examples.umldep::cluster.node_a"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.node_a"
+            id "appearance:nested:sbn.examples.umldep::cluster.node_a"
 
-    use "ddn.examples.umldep::cluster.node_b" named "appearance:nested:ddn.examples.umldep::cluster.node_b"
+    use "sbn.examples.umldep::cluster.node_b" named "appearance:nested:sbn.examples.umldep::cluster.node_b"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.node_b"
+            id "appearance:nested:sbn.examples.umldep::cluster.node_b"
 
-    use "ddn.examples.umldep::cluster.ee_a" named "appearance:nested:ddn.examples.umldep::cluster.ee_a"
+    use "sbn.examples.umldep::cluster.ee_a" named "appearance:nested:sbn.examples.umldep::cluster.ee_a"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.ee_a"
+            id "appearance:nested:sbn.examples.umldep::cluster.ee_a"
 
-    use "ddn.examples.umldep::cluster.ee_b" named "appearance:nested:ddn.examples.umldep::cluster.ee_b"
+    use "sbn.examples.umldep::cluster.ee_b" named "appearance:nested:sbn.examples.umldep::cluster.ee_b"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.ee_b"
+            id "appearance:nested:sbn.examples.umldep::cluster.ee_b"
 
-    use "ddn.examples.umldep::cluster.app_a" named "appearance:nested:ddn.examples.umldep::cluster.app_a"
+    use "sbn.examples.umldep::cluster.app_a" named "appearance:nested:sbn.examples.umldep::cluster.app_a"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.app_a"
+            id "appearance:nested:sbn.examples.umldep::cluster.app_a"
 
-    use "ddn.examples.umldep::cluster.app_b" named "appearance:nested:ddn.examples.umldep::cluster.app_b"
+    use "sbn.examples.umldep::cluster.app_b" named "appearance:nested:sbn.examples.umldep::cluster.app_b"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.app_b"
+            id "appearance:nested:sbn.examples.umldep::cluster.app_b"
 
-    use "ddn.examples.umldep::cluster.ha" named "appearance:nested:ddn.examples.umldep::cluster.ha"
+    use "sbn.examples.umldep::cluster.ha" named "appearance:nested:sbn.examples.umldep::cluster.ha"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.ha"
+            id "appearance:nested:sbn.examples.umldep::cluster.ha"
 
-    use "ddn.examples.umldep::cluster.za" named "appearance:nested:ddn.examples.umldep::cluster.za"
+    use "sbn.examples.umldep::cluster.za" named "appearance:nested:sbn.examples.umldep::cluster.za"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.za"
+            id "appearance:nested:sbn.examples.umldep::cluster.za"
 
-    use "ddn.examples.umldep::cluster.zb" named "appearance:nested:ddn.examples.umldep::cluster.zb"
+    use "sbn.examples.umldep::cluster.zb" named "appearance:nested:sbn.examples.umldep::cluster.zb"
         with
-            id "appearance:nested:ddn.examples.umldep::cluster.zb"
+            id "appearance:nested:sbn.examples.umldep::cluster.zb"

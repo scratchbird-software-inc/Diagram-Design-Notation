@@ -41,22 +41,22 @@ A field that the kind does not use (for example `owner` on a concern) is a warni
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-ORGCHANGE-CHANGE` | draft warning, review error | the view has no title |
-| `DDN-ORGCHANGE-KIND` | error | a kind that is not one of the five words |
-| `DDN-ORGCHANGE-KIND` | draft warning, review error | an element with no kind (it is not drawn and is listed) |
-| `DDN-ORGCHANGE-KIND` | warning | a field that the kind does not use (it is listed) |
-| `DDN-ORGCHANGE-GROUP` | warning | two groups with the same title ignoring capital letters (the second is left out) |
-| `DDN-ORGCHANGE-GROUP` | draft warning, review error | a group with no title (it is left out and listed) |
-| `DDN-ORGCHANGE-IMPACT` | error | a `group` that is not the title of a group (the impact is left out and listed) |
-| `DDN-ORGCHANGE-IMPACT` | draft warning, review error | an impact with no text or no `group` (left out and listed) |
-| `DDN-ORGCHANGE-CONCERN` | draft warning, review error | a concern with no text (left out and listed) or no `raised_by` |
-| `DDN-ORGCHANGE-INTERVENTION` | error | a `status` that is not one of the four words |
-| `DDN-ORGCHANGE-INTERVENTION` | draft warning, review error | an intervention with no text (left out and listed), no `owner`, no `due` or no `status` |
-| `DDN-ORGCHANGE-OUTCOME` | error | a `before` or an `after` that is not a number |
-| `DDN-ORGCHANGE-OUTCOME` | draft warning, review error | an outcome with no title (left out and listed), no `measure`, no `unit`, no `before` or no `after` |
-| `DDN-ORGCHANGE-LINK` | error | a link kind other than `addresses`; a link whose start is not an intervention or whose end is not a concern (including the wrong direction); a second link for the same pair (each such link is left out and listed) |
-| `DDN-ORGCHANGE-OUTSIDE` | error | an element inside an element |
-| `DDN-ORGCHANGE-EMPTY` | warning | nothing written: no group, impact, concern, intervention or outcome |
+| `SBN-ORGCHANGE-CHANGE` | draft warning, review error | the view has no title |
+| `SBN-ORGCHANGE-KIND` | error | a kind that is not one of the five words |
+| `SBN-ORGCHANGE-KIND` | draft warning, review error | an element with no kind (it is not drawn and is listed) |
+| `SBN-ORGCHANGE-KIND` | warning | a field that the kind does not use (it is listed) |
+| `SBN-ORGCHANGE-GROUP` | warning | two groups with the same title ignoring capital letters (the second is left out) |
+| `SBN-ORGCHANGE-GROUP` | draft warning, review error | a group with no title (it is left out and listed) |
+| `SBN-ORGCHANGE-IMPACT` | error | a `group` that is not the title of a group (the impact is left out and listed) |
+| `SBN-ORGCHANGE-IMPACT` | draft warning, review error | an impact with no text or no `group` (left out and listed) |
+| `SBN-ORGCHANGE-CONCERN` | draft warning, review error | a concern with no text (left out and listed) or no `raised_by` |
+| `SBN-ORGCHANGE-INTERVENTION` | error | a `status` that is not one of the four words |
+| `SBN-ORGCHANGE-INTERVENTION` | draft warning, review error | an intervention with no text (left out and listed), no `owner`, no `due` or no `status` |
+| `SBN-ORGCHANGE-OUTCOME` | error | a `before` or an `after` that is not a number |
+| `SBN-ORGCHANGE-OUTCOME` | draft warning, review error | an outcome with no title (left out and listed), no `measure`, no `unit`, no `before` or no `after` |
+| `SBN-ORGCHANGE-LINK` | error | a link kind other than `addresses`; a link whose start is not an intervention or whose end is not a concern (including the wrong direction); a second link for the same pair (each such link is left out and listed) |
+| `SBN-ORGCHANGE-OUTSIDE` | error | an element inside an element |
+| `SBN-ORGCHANGE-EMPTY` | warning | nothing written: no group, impact, concern, intervention or outcome |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about how good, full, late or successful a change is, about the sizes of the numbers, or about a concern with no intervention: that is a fact printed in the picture, not a finding.
 

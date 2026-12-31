@@ -1,13 +1,13 @@
-# DDN documentation
+# SBN documentation
 
-The current contract is `ddn-next-1`, utility API 1.0. These documents describe the standalone foundation (the notation, in `standard/`, and the how-to-build and how-to-use documentation, including these documents, are under the PostgreSQL License, see [LICENSE](LICENSE); the source code is GPL-2.0-or-later) and the 224 bounded profiles.
+The current contract is `sbnd_v1.00`, utility API 1.0. These documents describe the standalone foundation (the notation, in `standard/`, and the how-to-build and how-to-use documentation, including these documents, are under the PostgreSQL License, see [LICENSE](LICENSE); the source code is GPL-2.0-or-later) and the 224 bounded profiles.
 
-- [Start using DDN](../website/guide/quick-start.html), [language guide](../website/guide/language.html), [field guide](../website/guide/index.html).
-- [Complete reference](../website/reference/index.html), [AI authoring reference](../website/guide/ddn-ai-reference.txt), [examples](../website/gallery/index.html).
-- [Put a diagram on your page](../website/guide/embed.html) and the [embed examples](../examples/embed/README.md); [tool packages](../project/ddn/README.md); [modular distribution](DDN/MODULAR-DISTRIBUTION.md).
-- [Building and testing](DDN/BUILDING.md), [design criteria](DDN/DESIGN-CRITERIA.md).
-- [Appearance](DDN/APPEARANCE.md), [fonts](DDN/FONTS.md), [implementation decisions](DDN/IMPLEMENTATION-DECISIONS.md).
-- [Adopted language, schemas and API](../standard/README.md), [profile coverage](DDN/PROFILE-COVERAGE.md), [qualification limits](DDN/IMPLEMENTATION.md).
+- [Start using SBN](../website/guide/quick-start.html), [language guide](../website/guide/language.html), [field guide](../website/guide/index.html).
+- [Complete reference](../website/reference/index.html), [AI authoring reference](../website/guide/sbn-ai-reference.txt), [examples](../website/gallery/index.html).
+- [Put a diagram on your page](../website/guide/embed.html) and the [embed examples](../examples/embed/README.md); [tool packages](../project/sbn/README.md); [modular distribution](SBN/MODULAR-DISTRIBUTION.md).
+- [Building and testing](SBN/BUILDING.md), [design criteria](SBN/DESIGN-CRITERIA.md).
+- [Appearance](SBN/APPEARANCE.md), [fonts](SBN/FONTS.md), [implementation decisions](SBN/IMPLEMENTATION-DECISIONS.md).
+- [Adopted language, schemas and API](../standard/README.md), [profile coverage](SBN/PROFILE-COVERAGE.md), [qualification limits](SBN/IMPLEMENTATION.md).
 - [Website rebuild](../website/README.md), [contributing](../CONTRIBUTING.md).
 
-The website and wiki are generated from these same maintained contracts and content. The old notation CLI, DDNA service runner (an earlier use of the name DDNA; DDNA now means animation of DDN elements) and `@ddn/notation`/designer API are retired; use Git history for historical research. DDN itself needs no commercial server, account or subscription.
+The website and wiki are generated from these same maintained contracts and content. The old notation CLI, SBNA service runner (an earlier use of the name SBNA; SBNA now means animation of SBN elements) and `@sbn/notation`/designer API are retired; use Git history for historical research. SBN itself needs no commercial server, account or subscription.

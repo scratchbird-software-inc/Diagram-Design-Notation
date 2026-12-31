@@ -1,4 +1,4 @@
-// Converters step 1: File > Import > From Mermaid… in the designer, and DDN.fromMermaid on the website.
+// Converters step 1: File > Import > From Mermaid… in the designer, and SBN.fromMermaid on the website.
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -24,14 +24,14 @@ async function fileMenu(page) {
     return page.getByRole('menu', {name: 'File', exact: true});
 }
 
-test('the designer imports a Mermaid flowchart, opens it as DDN and shows the report', async () => {
+test('the designer imports a Mermaid flowchart, opens it as SBN and shows the report', async () => {
     const s = await session('design');
     await (await fileMenu(s.page)).locator('[role^=menuitem][aria-label="From Mermaid…"]').click();
     const dialog = s.page.getByRole('dialog', {name: 'Import from Mermaid'});
     await dialog.getByLabel('Mermaid text').fill('flowchart LR\n    A([Start]) --> B{Ready?}\n    B -->|yes| C([Done])\n    B -.->|no| A2[Wait]\n    A2 --> B\n    classDef x fill:#f00\n');
     await dialog.getByRole('button', {name: 'Convert and open'}).click();
-    await s.page.locator('.ddn-viewer-stage [data-ref][aria-label="Ready?"]').waitFor();
-    const source = await s.page.getByRole('textbox', {name: 'DDN source', exact: true}).inputValue();
+    await s.page.locator('.sbn-viewer-stage [data-ref][aria-label="Ready?"]').waitFor();
+    const source = await s.page.getByRole('textbox', {name: 'SBN source', exact: true}).inputValue();
     assert.match(source, /^view "Flowchart" as flow\.documented@2/);
     assert.match(source, /connect "B" to "C" as flow\.next : "yes"/);
     const report = s.page.getByRole('dialog', {name: 'Mermaid import report'});
@@ -51,25 +51,25 @@ test('an unsupported Mermaid diagram explains itself and opens nothing', async (
     await s.close();
 });
 
-test('the viewer page does not offer the import; the designer page exposes DDN.fromMermaid', async () => {
+test('the viewer page does not offer the import; the designer page exposes SBN.fromMermaid', async () => {
     const s = await session('view');
     assert.equal(await (await fileMenu(s.page)).locator('[role^=menuitem][aria-label="From Mermaid…"]').count(), 0);
     await s.page.keyboard.press('Escape');
-    assert.equal(await s.page.evaluate(() => typeof DDN.fromMermaid), 'undefined', 'the viewer page keeps the converter out');
+    assert.equal(await s.page.evaluate(() => typeof SBN.fromMermaid), 'undefined', 'the viewer page keeps the converter out');
     await s.close();
     const d = await session('design');
-    // Converters are an optional pack, so DDN.fromMermaid is asynchronous (it loads the pack on first use).
-    assert.equal(await d.page.evaluate(async () => (await DDN.fromMermaid('erDiagram\n    A ||--o{ B : has\n')).profile), 'erd.crowfoot@1');
+    // Converters are an optional pack, so SBN.fromMermaid is asynchronous (it loads the pack on first use).
+    assert.equal(await d.page.evaluate(async () => (await SBN.fromMermaid('erDiagram\n    A ||--o{ B : has\n')).profile), 'erd.crowfoot@1');
     await d.close();
 });
 
 test('without the converter pack beside the page, the designer says so and converts nothing', async () => {
-    const s = await session('design', /ddn-convert\.js|convert\/pack\.js/);
+    const s = await session('design', /sbn-convert\.js|convert\/pack\.js/);
     await (await fileMenu(s.page)).locator('[role^=menuitem][aria-label="From Mermaid…"]').click();
     const dialog = s.page.getByRole('dialog', {name: 'Import from Mermaid'});
     await dialog.getByLabel('Mermaid text').fill('flowchart LR\n    A --> B\n');
     await dialog.getByRole('button', {name: 'Convert and open'}).click();
-    await dialog.getByText(/converter pack \(ddn-convert\.js\) was not found beside this page/).waitFor();
+    await dialog.getByText(/converter pack \(sbn-convert\.js\) was not found beside this page/).waitFor();
     assert.equal(await s.page.getByRole('dialog', {name: 'Mermaid import report'}).count(), 0, 'nothing was opened');
     await s.close();
 });

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const mv=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/mvote.js')));
-const example=readFileSync('website/examples/basics/180-mvote-record.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const mv=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/mvote.js')));
+const example=readFileSync('website/examples/basics/180-mvote-record.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='session'){
@@ -18,7 +18,7 @@ async function scene(text,id='session'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('mvote.record@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -36,7 +36,7 @@ const item=(id,title,x={kind:'item'},d=1,...kids)=>obj(id,title,x,d,...kids);
 const ballot=(id,voter,votes,title=voter,extra={})=>obj(id,title,{kind:'ballot',...(voter?{voter}:{}),...(votes?{votes}:{}),...extra});
 const round=(id,title,x={kind:'round'},d=1,...kids)=>`${ind(d)}element ${id} as container : ${title}\n${meta(x,d)}${kids.map(push).join('')}`;
 const OPT={question:'Which first?',allowance:'5 votes each'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview session as mvote.record@1\n    with\n        id "session"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview session as mvote.record@1\n    with\n        id "session"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
 const R=(id,title,...kids)=>round(id,title,{kind:'round'},1,...kids);
 const find=(items,word)=>items.find(i=>texts(i).includes(word));
 const two=(...extra)=>R('R1','Round 1',item('I1','Text them'),item('I2','Card on the desk'),ballot('B1','Ana','Text them:3, Card on the desk:2'),ballot('B2','Ben','Text them:1, Card on the desk:4'),...extra);
@@ -77,64 +77,64 @@ test('the question and the allowance are drawn as written and wrapped; an allowa
  assert.ok(t.includes('Allowance: Up to 3 dots each, in any colour'));assert.ok(t.join(' ').includes('twenty-two'));
  assert.ok(!t.some(s=>/winner|best|consensus|agreed|decision/i.test(s)));
 });
-test('DDN-MVOTE-QUESTION and DDN-MVOTE-ALLOWANCE are warnings while drafting and errors in a review',async()=>{
+test('SBN-MVOTE-QUESTION and SBN-MVOTE-ALLOWANCE are warnings while drafting and errors in a review',async()=>{
  const text=base();
  const noQuestion=text.replace(/ {16}question .*\n/,''),noAllowance=text.replace(/ {16}allowance .*\n/,'');
- for(const [t,code] of [[noQuestion,'DDN-MVOTE-QUESTION'],[noAllowance,'DDN-MVOTE-ALLOWANCE']]){
+ for(const [t,code] of [[noQuestion,'SBN-MVOTE-QUESTION'],[noAllowance,'SBN-MVOTE-ALLOWANCE']]){
   const d=await verify(t,'semantic'),r=await verify(t,'review');
   assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),[code]);assert.equal(severity(d,code),'warning');
   assert.equal(r.outcome,'invalid');assert.equal(severity(r,code),'error');
  }
- const items=view({},R('R1','Round 1',item('I1','One')));const none=await verify(items,'semantic');assert.deepEqual(codes(none).sort(),['DDN-MVOTE-EMPTY','DDN-MVOTE-QUESTION']);
+ const items=view({},R('R1','Round 1',item('I1','One')));const none=await verify(items,'semantic');assert.deepEqual(codes(none).sort(),['SBN-MVOTE-EMPTY','SBN-MVOTE-QUESTION']);
 });
-test('DDN-MVOTE-KIND: a container kind other than round and an object kind other than item or ballot are errors; all are drawn',async()=>{
+test('SBN-MVOTE-KIND: a container kind other than round and an object kind other than item or ballot are errors; all are drawn',async()=>{
  const text=view(OPT,round('R','Round 1',{kind:'group'},1,item('I','Text them',{kind:'thing'}),ballot('B','Ana','Text them:1',undefined,{kind:'vote'})));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r).sort(),['DDN-MVOTE-KIND','DDN-MVOTE-KIND','DDN-MVOTE-KIND']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r).sort(),['SBN-MVOTE-KIND','SBN-MVOTE-KIND','SBN-MVOTE-KIND']);
  const t=(await scene(text)).upsert.flatMap(texts);for(const s of ['Round 1','Text them','Ana'])assert.ok(t.includes(s),s);
 });
-test('DDN-MVOTE-VOTES: a part that does not read, a number that is not finite and a negative number are errors; the part is left out of the sums and drawn under the table',async()=>{
+test('SBN-MVOTE-VOTES: a part that does not read, a number that is not finite and a negative number are errors; the part is left out of the sums and drawn under the table',async()=>{
  for(const votes of ['Text them:3, Card on the desk 2','Text them:3, :2','Text them:3, Card on the desk:high','Text them:3, Card on the desk:1e999','Text them:3, Card on the desk:-1','Text them:3, Card on the desk:','Text them:3,, Card on the desk:2']){
   const text=view(OPT,R('R1','Round 1',item('I1','Text them'),item('I2','Card on the desk'),ballot('B1','Ana',votes)));
-  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',votes);assert.ok(codes(r).includes('DDN-MVOTE-VOTES'),votes);assert.equal(severity(r,'DDN-MVOTE-VOTES'),'error');
+  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',votes);assert.ok(codes(r).includes('SBN-MVOTE-VOTES'),votes);assert.equal(severity(r,'SBN-MVOTE-VOTES'),'error');
  }
  const text=view(OPT,R('R1','Round 1',item('I1','Text them'),item('I2','Card on the desk'),ballot('B1','Ana','Text them:3, Card on the desk:-1')));
  const t=(await scene(text)).upsert.flatMap(texts);assert.ok(t.some(s=>s.startsWith('Not read, Ana')&&s.includes('Card on the desk:-1')));assert.ok(!t.includes('-1'));
 });
-test('DDN-MVOTE-VOTES: a vote for an item that is not in the round is an error; it is drawn as an extra row marked not in this round, and counted',async()=>{
+test('SBN-MVOTE-VOTES: a vote for an item that is not in the round is an error; it is drawn as an extra row marked not in this round, and counted',async()=>{
  const text=view(OPT,R('R1','Round 1',item('I1','Text them'),ballot('B1','Ana','Text them:3, Fridge magnet:2')));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-MVOTE-VOTES']);assert.ok(diagnostics(r)[0].message.includes('not in this round'));
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-MVOTE-VOTES']);assert.ok(diagnostics(r)[0].message.includes('not in this round'));
  const items=(await scene(text)).upsert,extra=find(items,'Fridge magnet'),t=items.flatMap(texts);
  assert.ok(extra&&texts(extra).includes('not in this round'));assert.ok(t.includes('5'),'votes used counts the extra row');
 });
-test('DDN-MVOTE-OVER: votes used above the number read from the allowance is a warning; no number in the allowance turns the check off; items match ignoring case',async()=>{
+test('SBN-MVOTE-OVER: votes used above the number read from the allowance is a warning; no number in the allowance turns the check off; items match ignoring case',async()=>{
  const over=view(OPT,R('R1','Round 1',item('I1','Text them'),ballot('B1','Ana',' TEXT THEM :6')));
- const r=await verify(over,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-MVOTE-OVER']);assert.equal(severity(r,'DDN-MVOTE-OVER'),'warning');assert.ok(diagnostics(r)[0].message.includes('Votes used exceeds the allowance written'));
+ const r=await verify(over,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-MVOTE-OVER']);assert.equal(severity(r,'SBN-MVOTE-OVER'),'warning');assert.ok(diagnostics(r)[0].message.includes('Votes used exceeds the allowance written'));
  const equal=view(OPT,R('R1','Round 1',item('I1','Text them'),ballot('B1','Ana','Text them:5')));assert.deepEqual(codes(await verify(equal,'semantic')),[]);
  const none=view({...OPT,allowance:'as many as you like'},R('R1','Round 1',item('I1','Text them'),ballot('B1','Ana','Text them:600')));assert.deepEqual(codes(await verify(none,'review')),[]);
  assert.ok((await scene(over)).upsert.flatMap(texts).includes('6'));
 });
-test('DDN-MVOTE-DUPLICATE: the same voter on two ballots or two items with one title in a round are warnings; both are drawn',async()=>{
+test('SBN-MVOTE-DUPLICATE: the same voter on two ballots or two items with one title in a round are warnings; both are drawn',async()=>{
  const text=view(OPT,R('R1','Round 1',item('I1','Text them'),item('I2',' text them '),ballot('B1','Ana','Text them:1'),ballot('B2','ANA','Text them:2')));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-MVOTE-DUPLICATE','DDN-MVOTE-DUPLICATE']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-MVOTE-DUPLICATE','SBN-MVOTE-DUPLICATE']);
  const items=(await scene(text)).upsert;assert.equal(items.filter(i=>texts(i).includes('Ana')||texts(i).includes('ANA')).length,2);
  const second=items.filter(i=>texts(i).includes('text them')||texts(i).includes('Text them')).length;assert.equal(second,2);
  const other=view(OPT,R('R1','Round 1',item('I1','Text them'),ballot('B1','Ana','Text them:1')),R('R2','Round 2',item('J1','Text them'),ballot('C1','Ana','Text them:1')));
  assert.deepEqual(codes(await verify(other,'semantic')),[]);
 });
-test('DDN-MVOTE-NEST: a round in a round and an object in an object are errors; the inner one is still drawn',async()=>{
+test('SBN-MVOTE-NEST: a round in a round and an object in an object are errors; the inner one is still drawn',async()=>{
  const rr=view(OPT,R('R','Outer',item('A','Text them'),round('S','Inner',{kind:'round'},1,item('B','Card on the desk'))));
- const a=await verify(rr,'semantic');assert.equal(a.outcome,'invalid');assert.ok(codes(a).includes('DDN-MVOTE-NEST'));
+ const a=await verify(rr,'semantic');assert.equal(a.outcome,'invalid');assert.ok(codes(a).includes('SBN-MVOTE-NEST'));
  const t=(await scene(rr)).upsert.flatMap(texts);for(const s of ['Outer','Inner','Text them','Card on the desk'])assert.ok(t.includes(s),s);
- const nn='version ddn-next-1\n\nelement "A" as "object"\n    with\n        id "A"\n        title "Outer item"\n        members\n            item\n                id "B"\n\nelement "B" as "object"\n    with\n        id "B"\n        title "Inner item"\n\nview "session" as "mvote.record@1"\n    with\n        id "session"\n        projection\n            options\n                question "Q"\n        selection\n            include\n                item\n                    id "A"\n                item\n                    id "B"\n';
- const b=await verify(nn,'semantic');assert.equal(b.outcome,'invalid');assert.ok(codes(b).includes('DDN-MVOTE-NEST'));
+ const nn='version sbnd_v1.00\n\nelement "A" as "object"\n    with\n        id "A"\n        title "Outer item"\n        members\n            item\n                id "B"\n\nelement "B" as "object"\n    with\n        id "B"\n        title "Inner item"\n\nview "session" as "mvote.record@1"\n    with\n        id "session"\n        projection\n            options\n                question "Q"\n        selection\n            include\n                item\n                    id "A"\n                item\n                    id "B"\n';
+ const b=await verify(nn,'semantic');assert.equal(b.outcome,'invalid');assert.ok(codes(b).includes('SBN-MVOTE-NEST'));
  const items=(await scene(nn)).upsert,o=find(items,'Outer item'),i=find(items,'Inner item');assert.ok(o&&i);assert.ok(i.bounds.y===o.bounds.y+o.bounds.height,'the inner item follows its holder in the same round');
 });
-test('DDN-MVOTE-EMPTY: a round with no item, a round with no ballot and a record with nothing are warnings; the rest is still drawn',async()=>{
+test('SBN-MVOTE-EMPTY: a round with no item, a round with no ballot and a record with nothing are warnings; the rest is still drawn',async()=>{
  const noBallots=view(OPT,R('R1','Round 1',item('I1','Text them')));
- const a=await verify(noBallots,'semantic');assert.equal(a.outcome,'valid');assert.deepEqual(codes(a),['DDN-MVOTE-EMPTY']);
- const noItems=view(OPT,R('R1','Round 1',ballot('B1','Ana','')));const b=await verify(noItems,'semantic');assert.equal(b.outcome,'valid');assert.deepEqual(codes(b),['DDN-MVOTE-EMPTY']);
+ const a=await verify(noBallots,'semantic');assert.equal(a.outcome,'valid');assert.deepEqual(codes(a),['SBN-MVOTE-EMPTY']);
+ const noItems=view(OPT,R('R1','Round 1',ballot('B1','Ana','')));const b=await verify(noItems,'semantic');assert.equal(b.outcome,'valid');assert.deepEqual(codes(b),['SBN-MVOTE-EMPTY']);
  const t=(await scene(noItems)).upsert.flatMap(texts);for(const s of ['Round 1','Ana','Votes used','1 round, 0 items, 1 voter'])assert.ok(t.includes(s),s);
- const nothing=view(OPT,R('R1','Round 1'));const c=await verify(nothing,'semantic');assert.deepEqual(codes(c),['DDN-MVOTE-EMPTY','DDN-MVOTE-EMPTY']);
+ const nothing=view(OPT,R('R1','Round 1'));const c=await verify(nothing,'semantic');assert.deepEqual(codes(c),['SBN-MVOTE-EMPTY','SBN-MVOTE-EMPTY']);
 });
 test('objects written outside every container form one unnamed round with no heading, drawn before the named rounds',async()=>{
  const text=view(OPT,item('I1','Text them'),ballot('B1','Ana','Text them:2'),R('R1','Runoff',item('J1','Card'),ballot('C1','Ben','Card:1')));
@@ -165,5 +165,5 @@ test('the calculation: numbers, parsing, sums, counts and the allowance number',
  assert.deepEqual(r.rounds.map(x=>x.items.map(i=>[i.text,i.total])),[[['One',2],['Two',1.5]],[['one',3]]]);
  assert.deepEqual(r.rounds[0].extras.map(x=>[x.text,x.total]),[['Three',1]]);assert.equal(r.rounds[0].ballots[0].used,4.5);assert.equal(r.allowance,2);
  assert.equal(mvoteItemCount(r),2);assert.equal(mvoteVoterCount(r),2);
- assert.deepEqual(r.issues.map(i=>i.code),['DDN-MVOTE-VOTES','DDN-MVOTE-OVER','DDN-MVOTE-OVER']);
+ assert.deepEqual(r.issues.map(i=>i.code),['SBN-MVOTE-VOTES','SBN-MVOTE-OVER','SBN-MVOTE-OVER']);
 });

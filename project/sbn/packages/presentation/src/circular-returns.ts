@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { computeReturns, returnsCaption } from '../../profiles/src/circular-returns.js';
 import { changed, graphLabelBounds, mark, memberRecords } from './graph-common.js';
 import { box, label, line, metadata, polygon, rounded } from './graph-glyphs.js';

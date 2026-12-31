@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::network-generic@1:cloud" as resource from "../../assets/icons/network-generic-1/cloud.svg"
     with
@@ -52,27 +52,27 @@ publication "publication:net"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.icons::m.lan" as "network.bus"
+element "sbn.examples.icons::m.lan" as "network.bus"
     with
-        id "ddn.examples.icons::m.lan"
+        id "sbn.examples.icons::m.lan"
         title "Office LAN"
 
 
-element "ddn.examples.icons::m.srv" as "network.server"
+element "sbn.examples.icons::m.srv" as "network.server"
     with
-        id "ddn.examples.icons::m.srv"
+        id "sbn.examples.icons::m.srv"
         title "App server"
 
 
-element "ddn.examples.icons::m.rack" as "network.rack"
+element "sbn.examples.icons::m.rack" as "network.rack"
     with
-        id "ddn.examples.icons::m.rack"
+        id "sbn.examples.icons::m.rack"
         title "Data rack"
 
 
-element "ddn.examples.icons::m.guest" as "network.server"
+element "sbn.examples.icons::m.guest" as "network.server"
     with
-        id "ddn.examples.icons::m.guest"
+        id "sbn.examples.icons::m.guest"
         title "Guest user"
         metadata
             x_icon
@@ -80,43 +80,43 @@ element "ddn.examples.icons::m.guest" as "network.server"
                 icon "user"
 
 
-relation "ddn.examples.icons::m.a1" as "network.attaches"
+relation "sbn.examples.icons::m.a1" as "network.attaches"
     with
-        id "ddn.examples.icons::m.a1"
+        id "sbn.examples.icons::m.a1"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.icons::m.srv"
+                    id "sbn.examples.icons::m.srv"
             item
                 definition
-                    id "ddn.examples.icons::m.lan"
+                    id "sbn.examples.icons::m.lan"
 
 
-relation "ddn.examples.icons::m.a2" as "network.attaches"
+relation "sbn.examples.icons::m.a2" as "network.attaches"
     with
-        id "ddn.examples.icons::m.a2"
+        id "sbn.examples.icons::m.a2"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.icons::m.rack"
+                    id "sbn.examples.icons::m.rack"
             item
                 definition
-                    id "ddn.examples.icons::m.lan"
+                    id "sbn.examples.icons::m.lan"
 
 
-relation "ddn.examples.icons::m.a3" as "network.attaches"
+relation "sbn.examples.icons::m.a3" as "network.attaches"
     with
-        id "ddn.examples.icons::m.a3"
+        id "sbn.examples.icons::m.a3"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.icons::m.guest"
+                    id "sbn.examples.icons::m.guest"
             item
                 definition
-                    id "ddn.examples.icons::m.lan"
+                    id "sbn.examples.icons::m.lan"
 
 
 view "net" as "network.basic@1"
@@ -126,19 +126,19 @@ view "net" as "network.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.icons::m.lan"
+                    id "sbn.examples.icons::m.lan"
                 item
-                    id "ddn.examples.icons::m.srv"
+                    id "sbn.examples.icons::m.srv"
                 item
-                    id "ddn.examples.icons::m.rack"
+                    id "sbn.examples.icons::m.rack"
                 item
-                    id "ddn.examples.icons::m.guest"
+                    id "sbn.examples.icons::m.guest"
                 item
-                    id "ddn.examples.icons::m.a1"
+                    id "sbn.examples.icons::m.a1"
                 item
-                    id "ddn.examples.icons::m.a2"
+                    id "sbn.examples.icons::m.a2"
                 item
-                    id "ddn.examples.icons::m.a3"
+                    id "sbn.examples.icons::m.a3"
         layout
             center "pins"
             gap 112
@@ -150,9 +150,9 @@ view "net" as "network.basic@1"
         publication
             id "publication:net"
 
-    use "ddn.examples.icons::m.lan" named "appearance:net:ddn.examples.icons::m.lan"
+    use "sbn.examples.icons::m.lan" named "appearance:net:sbn.examples.icons::m.lan"
         with
-            id "appearance:net:ddn.examples.icons::m.lan"
+            id "appearance:net:sbn.examples.icons::m.lan"
             position.x 480
             position.y 300
             size.width 96
@@ -162,9 +162,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:cloud"
 
-    use "ddn.examples.icons::m.srv" named "appearance:net:ddn.examples.icons::m.srv"
+    use "sbn.examples.icons::m.srv" named "appearance:net:sbn.examples.icons::m.srv"
         with
-            id "appearance:net:ddn.examples.icons::m.srv"
+            id "appearance:net:sbn.examples.icons::m.srv"
             position.x 120
             position.y 100
             size.width 96
@@ -174,9 +174,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:server"
 
-    use "ddn.examples.icons::m.rack" named "appearance:net:ddn.examples.icons::m.rack"
+    use "sbn.examples.icons::m.rack" named "appearance:net:sbn.examples.icons::m.rack"
         with
-            id "appearance:net:ddn.examples.icons::m.rack"
+            id "appearance:net:sbn.examples.icons::m.rack"
             position.x 840
             position.y 100
             size.width 96
@@ -186,9 +186,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:database"
 
-    use "ddn.examples.icons::m.guest" named "appearance:net:ddn.examples.icons::m.guest"
+    use "sbn.examples.icons::m.guest" named "appearance:net:sbn.examples.icons::m.guest"
         with
-            id "appearance:net:ddn.examples.icons::m.guest"
+            id "appearance:net:sbn.examples.icons::m.guest"
             position.x 480
             position.y 560
             size.width 96
@@ -198,23 +198,23 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::generic-demo@1:user"
 
-    use "ddn.examples.icons::m.a1" named "appearance:net:ddn.examples.icons::m.a1"
+    use "sbn.examples.icons::m.a1" named "appearance:net:sbn.examples.icons::m.a1"
         with
-            id "appearance:net:ddn.examples.icons::m.a1"
+            id "appearance:net:sbn.examples.icons::m.a1"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.3
 
-    use "ddn.examples.icons::m.a2" named "appearance:net:ddn.examples.icons::m.a2"
+    use "sbn.examples.icons::m.a2" named "appearance:net:sbn.examples.icons::m.a2"
         with
-            id "appearance:net:ddn.examples.icons::m.a2"
+            id "appearance:net:sbn.examples.icons::m.a2"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.3
 
-    use "ddn.examples.icons::m.a3" named "appearance:net:ddn.examples.icons::m.a3"
+    use "sbn.examples.icons::m.a3" named "appearance:net:sbn.examples.icons::m.a3"
         with
-            id "appearance:net:ddn.examples.icons::m.a3"
+            id "appearance:net:sbn.examples.icons::m.a3"
             route.source_side "north"
             route.target_side "south"
             route.target_fraction 0.5

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:settings"
     with
@@ -16,71 +16,71 @@ publication "publication:settings"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.wireframe::m.settings" as "ui.frame"
+element "sbn.examples.wireframe::m.settings" as "ui.frame"
     with
-        id "ddn.examples.wireframe::m.settings"
+        id "sbn.examples.wireframe::m.settings"
         title "Settings"
 
 
-element "ddn.examples.wireframe::m.profile_label" as "ui.label"
+element "sbn.examples.wireframe::m.profile_label" as "ui.label"
     with
-        id "ddn.examples.wireframe::m.profile_label"
+        id "sbn.examples.wireframe::m.profile_label"
         title "Profile"
 
 
-element "ddn.examples.wireframe::m.display_name" as "ui.input"
+element "sbn.examples.wireframe::m.display_name" as "ui.input"
     with
-        id "ddn.examples.wireframe::m.display_name"
+        id "sbn.examples.wireframe::m.display_name"
         title "Display name"
 
 
-element "ddn.examples.wireframe::m.email_notifications" as "ui.checkbox"
+element "sbn.examples.wireframe::m.email_notifications" as "ui.checkbox"
     with
-        id "ddn.examples.wireframe::m.email_notifications"
+        id "sbn.examples.wireframe::m.email_notifications"
         title "Email notifications"
 
 
-element "ddn.examples.wireframe::m.timezone_list.utc" as "field"
+element "sbn.examples.wireframe::m.timezone_list.utc" as "field"
     with
-        id "ddn.examples.wireframe::m.timezone_list.utc"
+        id "sbn.examples.wireframe::m.timezone_list.utc"
         title "utc"
         content
             parent
-                id "ddn.examples.wireframe::m.timezone_list"
+                id "sbn.examples.wireframe::m.timezone_list"
             ordinal 0
 
 
-element "ddn.examples.wireframe::m.timezone_list.berlin" as "field"
+element "sbn.examples.wireframe::m.timezone_list.berlin" as "field"
     with
-        id "ddn.examples.wireframe::m.timezone_list.berlin"
+        id "sbn.examples.wireframe::m.timezone_list.berlin"
         title "berlin"
         content
             parent
-                id "ddn.examples.wireframe::m.timezone_list"
+                id "sbn.examples.wireframe::m.timezone_list"
             ordinal 1
 
 
-element "ddn.examples.wireframe::m.timezone_list.tokyo" as "field"
+element "sbn.examples.wireframe::m.timezone_list.tokyo" as "field"
     with
-        id "ddn.examples.wireframe::m.timezone_list.tokyo"
+        id "sbn.examples.wireframe::m.timezone_list.tokyo"
         title "tokyo"
         content
             parent
-                id "ddn.examples.wireframe::m.timezone_list"
+                id "sbn.examples.wireframe::m.timezone_list"
             ordinal 2
 
 
-element "ddn.examples.wireframe::m.timezone_list" as "ui.list"
+element "sbn.examples.wireframe::m.timezone_list" as "ui.list"
     with
-        id "ddn.examples.wireframe::m.timezone_list"
+        id "sbn.examples.wireframe::m.timezone_list"
         title "Timezone"
         members
             item
-                id "ddn.examples.wireframe::m.timezone_list.utc"
+                id "sbn.examples.wireframe::m.timezone_list.utc"
             item
-                id "ddn.examples.wireframe::m.timezone_list.berlin"
+                id "sbn.examples.wireframe::m.timezone_list.berlin"
             item
-                id "ddn.examples.wireframe::m.timezone_list.tokyo"
+                id "sbn.examples.wireframe::m.timezone_list.tokyo"
         data
             columns
                 item
@@ -125,15 +125,15 @@ element "ddn.examples.wireframe::m.timezone_list" as "ui.list"
                     item null
 
 
-element "ddn.examples.wireframe::m.avatar_placeholder" as "ui.image"
+element "sbn.examples.wireframe::m.avatar_placeholder" as "ui.image"
     with
-        id "ddn.examples.wireframe::m.avatar_placeholder"
+        id "sbn.examples.wireframe::m.avatar_placeholder"
         title "Avatar"
 
 
-element "ddn.examples.wireframe::m.save_button" as "ui.button"
+element "sbn.examples.wireframe::m.save_button" as "ui.button"
     with
-        id "ddn.examples.wireframe::m.save_button"
+        id "sbn.examples.wireframe::m.save_button"
         title "Save"
 
 
@@ -144,17 +144,17 @@ view "settings" as "wireframe.ui@1"
         selection
             include
                 item
-                    id "ddn.examples.wireframe::m.profile_label"
+                    id "sbn.examples.wireframe::m.profile_label"
                 item
-                    id "ddn.examples.wireframe::m.display_name"
+                    id "sbn.examples.wireframe::m.display_name"
                 item
-                    id "ddn.examples.wireframe::m.email_notifications"
+                    id "sbn.examples.wireframe::m.email_notifications"
                 item
-                    id "ddn.examples.wireframe::m.timezone_list"
+                    id "sbn.examples.wireframe::m.timezone_list"
                 item
-                    id "ddn.examples.wireframe::m.avatar_placeholder"
+                    id "sbn.examples.wireframe::m.avatar_placeholder"
                 item
-                    id "ddn.examples.wireframe::m.save_button"
+                    id "sbn.examples.wireframe::m.save_button"
         style
             theme "neutral"
         layout
@@ -162,41 +162,41 @@ view "settings" as "wireframe.ui@1"
             direction "down"
         regions
             item
-                id "ddn.examples.wireframe::settings.settings_area"
+                id "sbn.examples.wireframe::settings.settings_area"
                 name "Settings"
                 scope
-                    id "ddn.examples.wireframe::m.settings"
+                    id "sbn.examples.wireframe::m.settings"
                 members
                     item
-                        id "ddn.examples.wireframe::m.profile_label"
+                        id "sbn.examples.wireframe::m.profile_label"
                     item
-                        id "ddn.examples.wireframe::m.display_name"
+                        id "sbn.examples.wireframe::m.display_name"
                     item
-                        id "ddn.examples.wireframe::m.email_notifications"
+                        id "sbn.examples.wireframe::m.email_notifications"
                     item
-                        id "ddn.examples.wireframe::m.timezone_list"
+                        id "sbn.examples.wireframe::m.timezone_list"
                     item
-                        id "ddn.examples.wireframe::m.avatar_placeholder"
+                        id "sbn.examples.wireframe::m.avatar_placeholder"
                     item
-                        id "ddn.examples.wireframe::m.save_button"
+                        id "sbn.examples.wireframe::m.save_button"
         publication
             id "publication:settings"
 
-    use "ddn.examples.wireframe::m.profile_label" named "appearance:settings:ddn.examples.wireframe::m.profile_label"
+    use "sbn.examples.wireframe::m.profile_label" named "appearance:settings:sbn.examples.wireframe::m.profile_label"
         with
-            id "appearance:settings:ddn.examples.wireframe::m.profile_label"
+            id "appearance:settings:sbn.examples.wireframe::m.profile_label"
 
-    use "ddn.examples.wireframe::m.display_name" named "appearance:settings:ddn.examples.wireframe::m.display_name"
+    use "sbn.examples.wireframe::m.display_name" named "appearance:settings:sbn.examples.wireframe::m.display_name"
         with
-            id "appearance:settings:ddn.examples.wireframe::m.display_name"
+            id "appearance:settings:sbn.examples.wireframe::m.display_name"
 
-    use "ddn.examples.wireframe::m.email_notifications" named "appearance:settings:ddn.examples.wireframe::m.email_notifications"
+    use "sbn.examples.wireframe::m.email_notifications" named "appearance:settings:sbn.examples.wireframe::m.email_notifications"
         with
-            id "appearance:settings:ddn.examples.wireframe::m.email_notifications"
+            id "appearance:settings:sbn.examples.wireframe::m.email_notifications"
 
-    use "ddn.examples.wireframe::m.timezone_list" named "appearance:settings:ddn.examples.wireframe::m.timezone_list"
+    use "sbn.examples.wireframe::m.timezone_list" named "appearance:settings:sbn.examples.wireframe::m.timezone_list"
         with
-            id "appearance:settings:ddn.examples.wireframe::m.timezone_list"
+            id "appearance:settings:sbn.examples.wireframe::m.timezone_list"
             body "columns"
             column_visibility
                 field "shown"
@@ -208,10 +208,10 @@ view "settings" as "wireframe.ui@1"
             table
                 header false
 
-    use "ddn.examples.wireframe::m.avatar_placeholder" named "appearance:settings:ddn.examples.wireframe::m.avatar_placeholder"
+    use "sbn.examples.wireframe::m.avatar_placeholder" named "appearance:settings:sbn.examples.wireframe::m.avatar_placeholder"
         with
-            id "appearance:settings:ddn.examples.wireframe::m.avatar_placeholder"
+            id "appearance:settings:sbn.examples.wireframe::m.avatar_placeholder"
 
-    use "ddn.examples.wireframe::m.save_button" named "appearance:settings:ddn.examples.wireframe::m.save_button"
+    use "sbn.examples.wireframe::m.save_button" named "appearance:settings:sbn.examples.wireframe::m.save_button"
         with
-            id "appearance:settings:ddn.examples.wireframe::m.save_button"
+            id "appearance:settings:sbn.examples.wireframe::m.save_button"

@@ -42,7 +42,7 @@ export function computeBcf(topicsIn, objectsIn) {
     // The nesting: a topic inside a topic, an object inside an object (errors, flagged once). The first topic that lists an object holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-BCF-OUTSIDE', message, k, true);
+        add('SBN-BCF-OUTSIDE', message, k, true);
     } };
     for (const c of topicsIn)
         for (const m of c.members)
@@ -67,11 +67,11 @@ export function computeBcf(topicsIn, objectsIn) {
         else if (BCF_KINDS.includes(kind))
             kinds.set(o.key, kind);
         else if (kind === '') {
-            add('DDN-BCF-KIND', 'This element needs a kind (comment, component, viewpoint or attachment)', o.key, false, true);
+            add('SBN-BCF-KIND', 'This element needs a kind (comment, component, viewpoint or attachment)', o.key, false, true);
             notDrawn.push(`No kind written: ${name}`);
         }
         else {
-            add('DDN-BCF-KIND', 'An element kind inside a topic must be comment, component, viewpoint or attachment', o.key, true);
+            add('SBN-BCF-KIND', 'An element kind inside a topic must be comment, component, viewpoint or attachment', o.key, true);
             notDrawn.push(`${name} (kind written: ${kind})`);
         }
     }
@@ -80,7 +80,7 @@ export function computeBcf(topicsIn, objectsIn) {
     const time = (written, what, key) => {
         const t = parseBcfTime(written);
         if (!t)
-            add('DDN-BCF-TIME', `${what} is not a time: ${written} (write YYYY-MM-DD, YYYY-MM-DDThh:mm or YYYY-MM-DDThh:mm:ss, a real date, no zone)`, key, true);
+            add('SBN-BCF-TIME', `${what} is not a time: ${written} (write YYYY-MM-DD, YYYY-MM-DDThh:mm or YYYY-MM-DDThh:mm:ss, a real date, no zone)`, key, true);
         return t;
     };
     const titles = new Map();
@@ -88,21 +88,21 @@ export function computeBcf(topicsIn, objectsIn) {
     topicsIn.forEach((c, index) => {
         const no = index + 1, title = text(c.title), shown = title || 'a topic with no title', kind = text(c.kind);
         if (kind && kind !== 'topic')
-            add('DDN-BCF-KIND', 'A topic kind must be topic', c.key, true);
+            add('SBN-BCF-KIND', 'A topic kind must be topic', c.key, true);
         if (!title)
-            add('DDN-BCF-TOPIC', 'This topic has no title', c.key, false, true);
+            add('SBN-BCF-TOPIC', 'This topic has no title', c.key, false, true);
         else if (titles.has(fold(title)))
-            add('DDN-BCF-DUPLICATE', `Two topics have the same title: ${title}`, c.key);
+            add('SBN-BCF-DUPLICATE', `Two topics have the same title: ${title}`, c.key);
         else
             titles.set(fold(title), no);
         const status = text(c.status), creator = text(c.creator), created = text(c.created), due = text(c.due);
         if (!status)
-            add('DDN-BCF-TOPIC', `${shown} needs a status (the author's own word)`, c.key, false, true);
+            add('SBN-BCF-TOPIC', `${shown} needs a status (the author's own word)`, c.key, false, true);
         if (!creator)
-            add('DDN-BCF-TOPIC', `${shown} needs a creator`, c.key, false, true);
+            add('SBN-BCF-TOPIC', `${shown} needs a creator`, c.key, false, true);
         let createdDay, dueDay;
         if (!created)
-            add('DDN-BCF-TOPIC', `${shown} needs a created time`, c.key, false, true);
+            add('SBN-BCF-TOPIC', `${shown} needs a created time`, c.key, false, true);
         else
             createdDay = time(created, `${shown}: created`, c.key)?.day;
         if (due)
@@ -120,18 +120,18 @@ export function computeBcf(topicsIn, objectsIn) {
                 if (BCF_FIELDS[k].includes(field) || !text(written))
                     continue;
                 const a = k === 'attachment' ? 'an' : 'a';
-                add('DDN-BCF-KIND', `${field} is not a field of ${a} ${k}`, m, true);
+                add('SBN-BCF-KIND', `${field} is not a field of ${a} ${k}`, m, true);
                 notDrawn.push(`T${no}, ${k} ${body ? '"' + body + '"' : 'with no title'}: ${field} is not a field of ${a} ${k} (not read): ${text(written)}`);
             }
             if (k === 'comment') {
                 const author = text(o.author), at = text(o.at);
                 if (!body)
-                    add('DDN-BCF-COMMENT', `A comment of ${shown} needs its text (the title)`, m, false, true);
+                    add('SBN-BCF-COMMENT', `A comment of ${shown} needs its text (the title)`, m, false, true);
                 if (!author)
-                    add('DDN-BCF-COMMENT', `A comment of ${shown} needs an author`, m, false, true);
+                    add('SBN-BCF-COMMENT', `A comment of ${shown} needs an author`, m, false, true);
                 let sort = '';
                 if (!at)
-                    add('DDN-BCF-COMMENT', `A comment of ${shown} needs a time (at)`, m, false, true);
+                    add('SBN-BCF-COMMENT', `A comment of ${shown} needs a time (at)`, m, false, true);
                 else
                     sort = time(at, `A comment of ${shown}: at`, m)?.sort ?? '';
                 comments.push({ key: m, no, text: body, author, at, sort });
@@ -139,13 +139,13 @@ export function computeBcf(topicsIn, objectsIn) {
             else if (k === 'component') {
                 const guid = text(o.ifcGuid);
                 if (!body)
-                    add('DDN-BCF-COMPONENT', `A component of ${shown} needs its name (the title)`, m, false, true);
+                    add('SBN-BCF-COMPONENT', `A component of ${shown} needs its name (the title)`, m, false, true);
                 if (!guid)
-                    add('DDN-BCF-COMPONENT', `A component of ${shown} needs an ifc_guid`, m, false, true);
+                    add('SBN-BCF-COMPONENT', `A component of ${shown} needs an ifc_guid`, m, false, true);
                 else if (!isBcfGuid(guid))
-                    add('DDN-BCF-COMPONENT', `${body ? '"' + body + '"' : 'A component'} of ${shown}: ifc_guid must have 22 characters from 0-9, A-Z, a-z, _ and $ (it has ${[...guid].length}: ${guid})`, m, true);
+                    add('SBN-BCF-COMPONENT', `${body ? '"' + body + '"' : 'A component'} of ${shown}: ifc_guid must have 22 characters from 0-9, A-Z, a-z, _ and $ (it has ${[...guid].length}: ${guid})`, m, true);
                 else if (guids.has(guid))
-                    add('DDN-BCF-DUPLICATE', `${shown} names the component ${guid} twice`, m);
+                    add('SBN-BCF-DUPLICATE', `${shown} names the component ${guid} twice`, m);
                 if (guid)
                     guids.add(guid);
                 components.push({ key: m, no, name: body, guid, topics: 0 });
@@ -153,24 +153,24 @@ export function computeBcf(topicsIn, objectsIn) {
             else if (k === 'viewpoint') {
                 const snapshot = text(o.snapshot);
                 if (!snapshot)
-                    add('DDN-BCF-VIEWPOINT', `A viewpoint of ${shown} needs its snapshot (a file name)`, m, false, true);
+                    add('SBN-BCF-VIEWPOINT', `A viewpoint of ${shown} needs its snapshot (a file name)`, m, false, true);
                 else if (!/\.(png|jpe?g)$/i.test(snapshot))
-                    add('DDN-BCF-VIEWPOINT', `A snapshot is a .png, .jpg or .jpeg file: ${snapshot}`, m);
+                    add('SBN-BCF-VIEWPOINT', `A snapshot is a .png, .jpg or .jpeg file: ${snapshot}`, m);
                 viewpoints.push({ key: m, no, title: body, snapshot, note: text(o.note) });
             }
             else {
                 const file = text(o.file), sw = text(o.supported), reason = text(o.reason);
                 if (!file)
-                    add('DDN-BCF-ATTACHMENT', `An attachment of ${shown} needs its file`, m, false, true);
+                    add('SBN-BCF-ATTACHMENT', `An attachment of ${shown} needs its file`, m, false, true);
                 let supported = '';
                 if (!sw)
-                    add('DDN-BCF-ATTACHMENT', `${file || 'An attachment'} of ${shown} needs supported (yes or no)`, m, false, true);
+                    add('SBN-BCF-ATTACHMENT', `${file || 'An attachment'} of ${shown} needs supported (yes or no)`, m, false, true);
                 else if (sw !== 'yes' && sw !== 'no')
-                    add('DDN-BCF-ATTACHMENT', `${file || 'An attachment'} of ${shown}: supported must be yes or no (written: ${sw})`, m, true);
+                    add('SBN-BCF-ATTACHMENT', `${file || 'An attachment'} of ${shown}: supported must be yes or no (written: ${sw})`, m, true);
                 else
                     supported = sw;
                 if (supported === 'no' && !reason)
-                    add('DDN-BCF-ATTACHMENT', `${file || 'An attachment'} of ${shown} is marked supported no and needs a reason`, m, false, true);
+                    add('SBN-BCF-ATTACHMENT', `${file || 'An attachment'} of ${shown} is marked supported no and needs a reason`, m, false, true);
                 attachments.push({ key: m, no, title: body, file, supported, supportedWritten: sw, reason });
             }
         }
@@ -178,12 +178,12 @@ export function computeBcf(topicsIn, objectsIn) {
         rows.push({ key: c.key, no, title, status, priority: text(c.priority), topicType: text(c.topicType), assignedTo: text(c.assignedTo), due, creator, created, days, drawn: index < BCF_MAX_TOPICS, comments, components, viewpoints, attachments });
     });
     if (topicsIn.length > BCF_MAX_TOPICS) {
-        add('DDN-BCF-LIMIT', `A view draws at most ${BCF_MAX_TOPICS} topics as cards (${topicsIn.length} are written): the others are listed under the picture and their items stand in the tables`);
+        add('SBN-BCF-LIMIT', `A view draws at most ${BCF_MAX_TOPICS} topics as cards (${topicsIn.length} are written): the others are listed under the picture and their items stand in the tables`);
         for (const t of rows.slice(BCF_MAX_TOPICS))
             notDrawn.push(`Not drawn as a card (more than ${BCF_MAX_TOPICS} topics): T${t.no} ${t.title || 'no title'}`);
     }
     if (!topicsIn.length)
-        add('DDN-BCF-EMPTY', 'No topic is written');
+        add('SBN-BCF-EMPTY', 'No topic is written');
     // The groups by status.
     const groups = [];
     rows.forEach((t, i) => {
@@ -212,7 +212,7 @@ export function computeBcf(topicsIn, objectsIn) {
     const cut = (all, what, describe) => {
         if (all.length <= BCF_MAX_ROWS)
             return all;
-        add('DDN-BCF-LIMIT', `A table lists at most ${BCF_MAX_ROWS} rows (${all.length} ${what} are written): the others are listed under the picture`);
+        add('SBN-BCF-LIMIT', `A table lists at most ${BCF_MAX_ROWS} rows (${all.length} ${what} are written): the others are listed under the picture`);
         for (const r of all.slice(BCF_MAX_ROWS))
             notDrawn.push(`Not drawn (more than ${BCF_MAX_ROWS} ${what}): ${describe(r)}`);
         return all.slice(0, BCF_MAX_ROWS);

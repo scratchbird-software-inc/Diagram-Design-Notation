@@ -2,20 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/ddn');
-const mod=async name=>import(pathToFileURL(path.join(build,'ddn/packages',name,'src/index.js')));
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/sbn');
+const mod=async name=>import(pathToFileURL(path.join(build,'sbn/packages',name,'src/index.js')));
 const {createVerifier}=await mod('verifier');
 const {createNativePack,indexRecords,validateSchema}=await mod('profiles');
 const {resolve,resolveProperties,validateProperty,parseStylesheet,allocateColumnPercentages}=await mod('defaults');
 const {decodeSources}=await mod('language');
 const {fingerprint}=await mod('execution');
-const versions={api:'1.0',language:'ddn-next-1',defaults:'ddn-next-1',packs:{'ddn-native':'1.0.0'}};
+const versions={api:'1.0',language:'sbnd_v1.00',defaults:'sbnd_v1.00',packs:{'sbn-native':'1.0.0'}};
 const runtime=()=>({versions,packs:[createNativePack()]});
 const options={scope:{kind:'workarea'},level:'review',purpose:'design'};
-const source=(text,id='main.ddn')=>({id,text,revision:'r1',encoding:'utf-8',writable:true});
-const sources=(text,files=[])=>({entry:'main.ddn',files:[source(text),...files]});
+const source=(text,id='main.sbnd')=>({id,text,revision:'r1',encoding:'utf-8',writable:true});
+const sources=(text,files=[])=>({entry:'main.sbnd',files:[source(text),...files]});
 const simple='erd Sales\n    Customer\n    Order\n    connect Customer to Order\n';
-function snapshot(input=sources(simple)) {const d=decodeSources(input);assert.equal(d.syntaxValid,true,JSON.stringify(d.diagnostics));return {contract:'ddn-next-1',rootFile:input.entry,revision:{model:'r1',sources:Object.fromEntries(input.files.map(f=>[f.id,f.revision])),data:{}},versions,normalized:d.normalized,semanticFingerprint:fingerprint(d.normalized),coverage:d.coverage};}
+function snapshot(input=sources(simple)) {const d=decodeSources(input);assert.equal(d.syntaxValid,true,JSON.stringify(d.diagnostics));return {contract:'sbnd_v1.00',rootFile:input.entry,revision:{model:'r1',sources:Object.fromEntries(input.files.map(f=>[f.id,f.revision])),data:{}},versions,normalized:d.normalized,semanticFingerprint:fingerprint(d.normalized),coverage:d.coverage};}
 const refresh=s=>({...s,semanticFingerprint:fingerprint(s.normalized)});
 const named=(s,name)=>indexRecords(s.normalized).find(r=>r.record.name===name);
 const errors=r=>JSON.stringify(r.diagnostics);
@@ -23,7 +23,7 @@ const errors=r=>JSON.stringify(r.diagnostics);
 test('native conceptual name-only ERD is valid and source/model checks agree',async()=>{
  const v=createVerifier(runtime());const input=sources(simple);const a=await v.verifySources(input,options),b=await v.verifyModel(snapshot(input),options);
  assert.equal(a.outcome,'valid',errors(a));assert.equal(a.reviewEligible,true);assert.deepEqual(a.diagnostics,b.diagnostics);assert.equal(a.dependencyFingerprint,b.dependencyFingerprint);
- assert.ok(a.ruleVersions['ddn.native.ddn@1']);assert.ok(a.coverage.checked.length>=7);
+ assert.ok(a.ruleVersions['sbn.native.sbnd@1']);assert.ok(a.coverage.checked.length>=7);
 });
 test('draft body and incomplete work can pass structure but block review',async()=>{
  const v=createVerifier(runtime());const s=snapshot(sources('erd Draft\n    Idea\n        draft fields\n            identifier to discuss\n'));
@@ -39,15 +39,15 @@ test('schema rejects unknown properties, invalid enums and non-finite values',as
  assert.ok(validateProperty('definition','style.font_size',-1).length);assert.ok(validateProperty('definition','unknown',true).length);
 });
 test('file CSS standard precedence preserves invalid explicit values',()=>{
- const css=parseStylesheet('.method-ddn.subtype-erd.role-entity { --ddn-style-font: mono !important; }');assert.deepEqual(css.diagnostics,[]);
- const context={method:'ddn',subtype:['erd'],role:'entity',styles:css.rules,fileDefaults:[{selector:{owner:'definition',role:'entity'},declarations:{'style.font':'serif'}}]};
+ const css=parseStylesheet('.method-sbn.subtype-erd.role-entity { --sbn-style-font: mono !important; }');assert.deepEqual(css.diagnostics,[]);
+ const context={method:'sbn',subtype:['erd'],role:'entity',styles:css.rules,fileDefaults:[{selector:{owner:'definition',role:'entity'},declarations:{'style.font':'serif'}}]};
  assert.equal(resolve({},'definition',context).values.style.font,'serif');assert.equal(resolve({},'definition',{...context,fileDefaults:[]}).values.style.font,'mono');
  const explicit=resolve({style:{font:'sans',font_size:-1}},'definition',context);assert.equal(explicit.values.style.font,'sans');assert.equal(explicit.values.style.font_size,-1);assert.ok(explicit.diagnostics.length);
  const wrong=resolve({},'definition',{...context,fileDefaults:[],subtype:['chen']});assert.notEqual(wrong.values.style.font,'mono');
 });
 test('typed filters outrank unfiltered defaults and semantic CSS is rejected',()=>{
  const resolved=resolve({},'definition',{role:'entity',fileDefaults:[{selector:{owner:'definition',role:'entity'},declarations:{'style.font':'serif'}},{selector:{owner:'definition'},declarations:{'style.font':'mono'}}],styles:[{selector:{},declarations:{'design.state':'accepted'}}]});
- assert.equal(resolved.values.style.font,'serif');assert.equal(resolved.values.design.state,'draft');assert.ok(resolved.diagnostics.some(d=>d.code==='DDN-DEFAULT-INELIGIBLE'));
+ assert.equal(resolved.values.style.font,'serif');assert.equal(resolved.values.design.state,'draft');assert.ok(resolved.diagnostics.some(d=>d.code==='SBN-DEFAULT-INELIGIBLE'));
 });
 test('definition style and view role defaults reach an occurrence without mutating source',()=>{
  const s=snapshot(sources('defaults element as entity\n    font serif\nerd Sales\n    defaults element as entity\n        font mono\n    Customer\n'));const before=JSON.stringify(s.normalized);const occurrence=indexRecords(s.normalized).find(r=>r.owner==='appearance');
@@ -57,7 +57,7 @@ test('column percentages use equal auto shares and progressive largest-group cap
  assert.deepEqual(allocateColumnPercentages([undefined,undefined]),[50,50]);assert.deepEqual(allocateColumnPercentages([25,null,null]),[25,37.5,37.5]);assert.deepEqual(allocateColumnPercentages([20,20]),[20,80]);assert.deepEqual(allocateColumnPercentages([80,80,20]),[40,40,20]);assert.ok(allocateColumnPercentages([200,100,50]).every(n=>Math.abs(n-100/3)<1e-10));assert.throws(()=>allocateColumnPercentages([-1]),RangeError);
 });
 test('file-qualified duplicate names work through cyclic includes',async()=>{
- const input=sources('include "sub/other.ddn"\nerd Main\n    Customer\n    connect Customer to "sub/other.ddn"::Customer\n',[source('include "../main.ddn"\nelement Customer as entity\n','sub/other.ddn')]);
+ const input=sources('include "sub/other.sbnd"\nerd Main\n    Customer\n    connect Customer to "sub/other.sbnd"::Customer\n',[source('include "../main.sbnd"\nelement Customer as entity\n','sub/other.sbnd')]);
  const r=await createVerifier(runtime()).verifySources(input,options);assert.equal(r.outcome,'valid',errors(r));
 });
 test('scope isolation keeps an unrelated invalid draft out of a view review',async()=>{
@@ -67,19 +67,19 @@ test('scope isolation keeps an unrelated invalid draft out of a view review',asy
 });
 test('native relation endpoints enforce role compatibility and member ownership',async()=>{
  const s=snapshot();const edge=indexRecords(s.normalized).find(r=>r.record.category==='relation');edge.record.endpoints[0].member=named(s,'Order').ref;
- const r=await createVerifier(runtime()).verifyModel(refresh(s),options);assert.equal(r.outcome,'invalid');assert.ok(r.diagnostics.some(d=>d.code==='DDN-MEMBER-ENDPOINT'));
+ const r=await createVerifier(runtime()).verifyModel(refresh(s),options);assert.equal(r.outcome,'invalid');assert.ok(r.diagnostics.some(d=>d.code==='SBN-MEMBER-ENDPOINT'));
 });
 test('mindmap cycles are checked even when verifying one node',async()=>{
  const s=snapshot(sources('mindmap Map\n    Root\n        Child\n'));const records=indexRecords(s.normalized),view=named(s,'Map'),root=named(s,'Root'),child=named(s,'Child');const doc=s.normalized.files[0].document;
- const edge={id:'cycle',category:'relation',role:'assoc',endpoints:[{definition:child.ref},{definition:root.ref}]};doc.definitions.push(edge);doc.appearances.push({id:'cycle-appearance',target:{file:'main.ddn',id:'cycle'},parent:view.ref});
- const r=await createVerifier(runtime()).verifyModel(refresh(s),{...options,scope:{kind:'item',target:child.ref}});assert.equal(r.outcome,'invalid',errors(r));assert.ok(r.diagnostics.some(d=>d.code==='DDN-MINDMAP-CYCLE'));
+ const edge={id:'cycle',category:'relation',role:'assoc',endpoints:[{definition:child.ref},{definition:root.ref}]};doc.definitions.push(edge);doc.appearances.push({id:'cycle-appearance',target:{file:'main.sbnd',id:'cycle'},parent:view.ref});
+ const r=await createVerifier(runtime()).verifyModel(refresh(s),{...options,scope:{kind:'item',target:child.ref}});assert.equal(r.outcome,'invalid',errors(r));assert.ok(r.diagnostics.some(d=>d.code==='SBN-MINDMAP-CYCLE'));
 });
 test('missing profile packs and unknown purposes remain unsupported',async()=>{
  const s=snapshot();named(s,'Sales').record.profile='chen.basic@1';const v=createVerifier(runtime());const r=await v.verifyModel(refresh(s),options);assert.equal(r.outcome,'unsupported',errors(r));assert.ok(r.missing.includes('profile:chen.basic@1'));
  const purpose=await v.verifyModel(snapshot(),{...options,purpose:'regulated-release-certification'});assert.equal(purpose.outcome,'unsupported');assert.equal(purpose.reviewEligible,false);
 });
 test('trusted installed rule callbacks contribute failure and coverage',async()=>{
- const opts=runtime();let invoked=false;opts.packs.push({manifest:{id:'check',version:'1',api:'1.0',hash:'test',languages:['ddn-next-1'],defaults:['ddn-next-1'],profiles:[],dependencies:['ddn-native'],capabilities:[]},registrations:{rules:[{id:'example-rule',version:'1',profiles:['ddn@1'],levels:['review'],purposes:['design'],readPaths:['name'],globalScope:false,async evaluate(input,o){invoked=true;return {outcome:'incomplete',diagnostics:[],dependencies:[],coverage:{scope:o.scope,complete:false,checked:[],unavailable:['external-evidence']}};}}]}});
+ const opts=runtime();let invoked=false;opts.packs.push({manifest:{id:'check',version:'1',api:'1.0',hash:'test',languages:['sbnd_v1.00'],defaults:['sbnd_v1.00'],profiles:[],dependencies:['sbn-native'],capabilities:[]},registrations:{rules:[{id:'example-rule',version:'1',profiles:['sbn@1'],levels:['review'],purposes:['design'],readPaths:['name'],globalScope:false,async evaluate(input,o){invoked=true;return {outcome:'incomplete',diagnostics:[],dependencies:[],coverage:{scope:o.scope,complete:false,checked:[],unavailable:['external-evidence']}};}}]}});
  const r=await createVerifier(opts).verifyModel(snapshot(),options);assert.equal(invoked,true);assert.equal(r.outcome,'incomplete');assert.ok(r.missing.includes('external-evidence'));
 });
 test('lifecycle transition matrix requires current evidence and explicit grants',async()=>{
@@ -116,14 +116,14 @@ test('fabricated public reports cannot authorize incomplete content',async()=>{
 test('record table accepts explicit header-only data and rejects missing or non-scalar cells',async()=>{
  const base=snapshot();const view=named(base,'Sales');view.record.profile='table.records@1';view.record.selection={include:[]};base.normalized.files[0].document.appearances=[];view.record.projection={options:{columns:[{id:'name'}],records:[]}};const v=createVerifier(runtime());
  const header=await v.verifyModel(refresh(base),options);assert.equal(header.outcome,'valid',errors(header));
- const data={id:'rows',name:'Data',columns:[{id:'other'}],rows:[[3]]};base.normalized.files[0].document.data=[data];view.record.projection.options.records={file:'main.ddn',id:'rows'};let result=await v.verifyModel(refresh(base),options);assert.equal(result.outcome,'invalid');assert.ok(result.diagnostics.some(d=>d.code==='DDN-TABLE-MISSING'));
- data.columns=[{id:'name'}];data.rows=[[{nested:true}]];result=await v.verifyModel(refresh(base),options);assert.equal(result.outcome,'invalid');assert.ok(result.diagnostics.some(d=>d.code==='DDN-TABLE-SCALAR'));
+ const data={id:'rows',name:'Data',columns:[{id:'other'}],rows:[[3]]};base.normalized.files[0].document.data=[data];view.record.projection.options.records={file:'main.sbnd',id:'rows'};let result=await v.verifyModel(refresh(base),options);assert.equal(result.outcome,'invalid');assert.ok(result.diagnostics.some(d=>d.code==='SBN-TABLE-MISSING'));
+ data.columns=[{id:'name'}];data.rows=[[{nested:true}]];result=await v.verifyModel(refresh(base),options);assert.equal(result.outcome,'invalid');assert.ok(result.diagnostics.some(d=>d.code==='SBN-TABLE-SCALAR'));
  data.rows=[[null]];assert.equal((await v.verifyModel(refresh(base),options)).outcome,'valid');
 });
 
 test('generated field content uses its exact role schema',async()=>{
  const input=sources('erd Sales\n    Customer\n        Key.int..primary\n        name.varchar(25)\n');const r=await createVerifier(runtime()).verifySources(input,options);assert.equal(r.outcome,'valid',errors(r));
- assert.deepEqual(validateProperty('definition','content.parent',{file:'main.ddn',id:'owner'},{role:'field'}),[]);assert.ok(validateProperty('definition','content.ordinal',-1,{role:'field'}).length);
+ assert.deepEqual(validateProperty('definition','content.parent',{file:'main.sbnd',id:'owner'},{role:'field'}),[]);assert.ok(validateProperty('definition','content.ordinal',-1,{role:'field'}).length);
 });
 
 test('source budgets account decoding and source cancellation returns typed reports',async()=>{
@@ -131,13 +131,13 @@ test('source budgets account decoding and source cancellation returns typed repo
 });
 
 test('record tables derive a positive column limit from dataset headers',async()=>{
- const base=snapshot();const view=named(base,'Sales');view.record.profile='table.records@1';view.record.selection={include:[]};base.normalized.files[0].document.appearances=[];base.normalized.files[0].document.data=[{id:'rows',name:'Rows',columns:[{id:'a'},{id:'b'}],rows:[[1,2]]}];view.record.projection={options:{columns:1,records:{file:'main.ddn',id:'rows'}}};
+ const base=snapshot();const view=named(base,'Sales');view.record.profile='table.records@1';view.record.selection={include:[]};base.normalized.files[0].document.appearances=[];base.normalized.files[0].document.data=[{id:'rows',name:'Rows',columns:[{id:'a'},{id:'b'}],rows:[[1,2]]}];view.record.projection={options:{columns:1,records:{file:'main.sbnd',id:'rows'}}};
  const result=await createVerifier(runtime()).verifyModel(refresh(base),options);assert.equal(result.outcome,'valid',errors(result));assert.ok(result.coverage.checked.some(r=>r.id==='rows'));
 });
 
 test('identified embedded notes participate in file identity and scoped coverage',async()=>{
  const input=sources('erd Main\n    Customer\n        notes Detail : ##Detail\n            explanation\n');const s=snapshot(input),v=createVerifier(runtime()),note=named(s,'Detail');assert.ok(note);const local=await v.verifyModel(s,{...options,scope:{kind:'item',target:note.ref}});assert.equal(local.outcome,'valid',errors(local));assert.ok(local.coverage.checked.some(r=>r.id===note.ref.id));
- const customer=named(s,'Customer');customer.record.notes.push({...note.record,id:'second-note'});const duplicate=await v.verifyModel(refresh(s),options);assert.equal(duplicate.outcome,'invalid');assert.ok(duplicate.diagnostics.some(d=>d.code==='DDN-NAME-DUPLICATE'));
+ const customer=named(s,'Customer');customer.record.notes.push({...note.record,id:'second-note'});const duplicate=await v.verifyModel(refresh(s),options);assert.equal(duplicate.outcome,'invalid');assert.ok(duplicate.diagnostics.some(d=>d.code==='SBN-NAME-DUPLICATE'));
 });
 
 test('physical-schema completeness reads declared row types without requiring them in conceptual design',async()=>{

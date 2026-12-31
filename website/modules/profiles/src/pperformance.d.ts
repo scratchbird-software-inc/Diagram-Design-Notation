@@ -5,7 +5,7 @@
  * or service time is inferred from events that only record a completion, and no bottleneck is named. Reading the log is the shared eventlog.ts. The rules are in standard/codex/PROCESS-PERFORMANCE-RULES.md.
  */
 export declare const PPERF_KIND = "event";
-export type PPerfCode = 'DDN-PPERF-KIND' | 'DDN-PPERF-OUTSIDE' | 'DDN-PPERF-CASE' | 'DDN-PPERF-ACTIVITY' | 'DDN-PPERF-TIME' | 'DDN-PPERF-TIE' | 'DDN-PPERF-LIMIT' | 'DDN-PPERF-EMPTY';
+export type PPerfCode = 'SBN-PPERF-KIND' | 'SBN-PPERF-OUTSIDE' | 'SBN-PPERF-CASE' | 'SBN-PPERF-ACTIVITY' | 'SBN-PPERF-TIME' | 'SBN-PPERF-TIE' | 'SBN-PPERF-LIMIT' | 'SBN-PPERF-EMPTY';
 export interface PPerfInput {
     readonly key: string;
     readonly title: string;

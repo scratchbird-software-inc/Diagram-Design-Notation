@@ -8,7 +8,7 @@
 export const QPLAN_KIND = 'step';
 export interface QplanStepInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly number?: unknown; readonly owner?: unknown; readonly note?: unknown; readonly characteristics?: unknown; readonly methods?: unknown; readonly criteria?: unknown; readonly evidence?: unknown }
 export interface QplanLinkInput { readonly key?: string; readonly from: string; readonly to: string }
-export type QplanCode = 'DDN-QPLAN-PLAN' | 'DDN-QPLAN-KIND' | 'DDN-QPLAN-LISTS' | 'DDN-QPLAN-CRITERION' | 'DDN-QPLAN-METHOD' | 'DDN-QPLAN-OWNER' | 'DDN-QPLAN-LINK' | 'DDN-QPLAN-DUPLICATE' | 'DDN-QPLAN-EMPTY';
+export type QplanCode = 'SBN-QPLAN-PLAN' | 'SBN-QPLAN-KIND' | 'SBN-QPLAN-LISTS' | 'SBN-QPLAN-CRITERION' | 'SBN-QPLAN-METHOD' | 'SBN-QPLAN-OWNER' | 'SBN-QPLAN-LINK' | 'SBN-QPLAN-DUPLICATE' | 'SBN-QPLAN-EMPTY';
 /** `incomplete` marks something that is only missing (the plan name): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface QplanIssue { readonly code: QplanCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 export interface QplanRow { readonly characteristic: string; readonly method: string; readonly criterion: string; readonly evidence: string }
@@ -39,34 +39,34 @@ export function computeQplan(inputs: readonly QplanStepInput[], links: readonly 
     const issues: QplanIssue[] = [];
     const steps: QplanStep[] = inputs.map((s, index) => {
         const kind = typeof s.kind === 'string' ? s.kind.trim() : s.kind;
-        if (kind !== undefined && kind !== null && kind !== '' && kind !== QPLAN_KIND) issues.push({ code: 'DDN-QPLAN-KIND', message: 'The kind of a step must be step', key: s.key, error: true });
+        if (kind !== undefined && kind !== null && kind !== '' && kind !== QPLAN_KIND) issues.push({ code: 'SBN-QPLAN-KIND', message: 'The kind of a step must be step', key: s.key, error: true });
         const lists = [s.characteristics, s.methods, s.criteria, s.evidence].map(qplanItems), [c, m, k, e] = lists as [string[], string[], string[], string[]];
         const longer = [['methods', m], ['criteria', k], ['evidence', e]].filter(([, l]) => (l as string[]).length > c.length).map(([n]) => n);
-        if (longer.length) issues.push({ code: 'DDN-QPLAN-LISTS', message: `${longer.join(', ')} ${longer.length > 1 ? 'have' : 'has'} more items than characteristics (${c.length}): the extra items are drawn with an empty characteristic`, key: s.key, error: true });
+        if (longer.length) issues.push({ code: 'SBN-QPLAN-LISTS', message: `${longer.join(', ')} ${longer.length > 1 ? 'have' : 'has'} more items than characteristics (${c.length}): the extra items are drawn with an empty characteristic`, key: s.key, error: true });
         const rows = Array.from({ length: Math.max(...lists.map(l => l.length)) }, (_, i) => ({ characteristic: c[i] ?? '', method: m[i] ?? '', criterion: k[i] ?? '', evidence: e[i] ?? '' }));
         rows.forEach((r, i) => {
             if (!r.characteristic) return;
-            if (!r.criterion) issues.push({ code: 'DDN-QPLAN-CRITERION', message: `Characteristic without an acceptance criterion (item ${i + 1}: ${r.characteristic})`, key: s.key });
-            if (!r.method) issues.push({ code: 'DDN-QPLAN-METHOD', message: `Characteristic without a method (item ${i + 1}: ${r.characteristic})`, key: s.key });
+            if (!r.criterion) issues.push({ code: 'SBN-QPLAN-CRITERION', message: `Characteristic without an acceptance criterion (item ${i + 1}: ${r.characteristic})`, key: s.key });
+            if (!r.method) issues.push({ code: 'SBN-QPLAN-METHOD', message: `Characteristic without a method (item ${i + 1}: ${r.characteristic})`, key: s.key });
         });
         const controls = c.filter(Boolean).length, owner = clean(s.owner);
-        if (controls && !owner) issues.push({ code: 'DDN-QPLAN-OWNER', message: 'This step has controls but no owner', key: s.key });
+        if (controls && !owner) issues.push({ code: 'SBN-QPLAN-OWNER', message: 'This step has controls but no owner', key: s.key });
         return { key: s.key, title: s.title, number: clean(s.number) || String(index + 1), owner, note: clean(s.note), rows, controls };
     });
     const seenNumber = new Map<string, string>();
-    for (const s of steps) { const n = same(s.number); if (seenNumber.has(n)) issues.push({ code: 'DDN-QPLAN-DUPLICATE', message: `The step number ${s.number} is used twice`, key: s.key }); else seenNumber.set(n, s.key); }
+    for (const s of steps) { const n = same(s.number); if (seenNumber.has(n)) issues.push({ code: 'SBN-QPLAN-DUPLICATE', message: `The step number ${s.number} is used twice`, key: s.key }); else seenNumber.set(n, s.key); }
     const order = new Map(steps.map((s, i) => [s.key, i] as const)), seen = new Set<string>(), kept: QplanLink[] = [];
     for (const link of links) {
         const at = link.key ?? link.from;
-        if (!order.has(link.from) || !order.has(link.to)) { if (known.has(link.from) && known.has(link.to)) issues.push({ code: 'DDN-QPLAN-LINK', message: 'A link must join two steps: this link is not drawn and not counted', key: at, error: true }); continue; }
-        if (link.from === link.to) { issues.push({ code: 'DDN-QPLAN-LINK', message: 'A step cannot feed itself: this link is not drawn and not counted', key: at, error: true }); continue; }
-        if (order.get(link.to)! < order.get(link.from)!) { issues.push({ code: 'DDN-QPLAN-LINK', message: 'A link must go to a later step in the order written: this link is not drawn and not counted', key: at, error: true }); continue; }
+        if (!order.has(link.from) || !order.has(link.to)) { if (known.has(link.from) && known.has(link.to)) issues.push({ code: 'SBN-QPLAN-LINK', message: 'A link must join two steps: this link is not drawn and not counted', key: at, error: true }); continue; }
+        if (link.from === link.to) { issues.push({ code: 'SBN-QPLAN-LINK', message: 'A step cannot feed itself: this link is not drawn and not counted', key: at, error: true }); continue; }
+        if (order.get(link.to)! < order.get(link.from)!) { issues.push({ code: 'SBN-QPLAN-LINK', message: 'A link must go to a later step in the order written: this link is not drawn and not counted', key: at, error: true }); continue; }
         const id = link.from + '\u0000' + link.to;
-        if (seen.has(id)) { issues.push({ code: 'DDN-QPLAN-DUPLICATE', message: 'This link is written twice; it is drawn and counted once', key: at }); continue; }
+        if (seen.has(id)) { issues.push({ code: 'SBN-QPLAN-DUPLICATE', message: 'This link is written twice; it is drawn and counted once', key: at }); continue; }
         seen.add(id); kept.push({ key: link.key ?? id, from: link.from, to: link.to, number: kept.length + 1 });
     }
-    if (!steps.length) issues.push({ code: 'DDN-QPLAN-EMPTY', message: 'No step is written' });
-    if (!clean(plan)) issues.push({ code: 'DDN-QPLAN-PLAN', message: 'No plan name is written', incomplete: true });
+    if (!steps.length) issues.push({ code: 'SBN-QPLAN-EMPTY', message: 'No step is written' });
+    if (!clean(plan)) issues.push({ code: 'SBN-QPLAN-PLAN', message: 'No plan name is written', incomplete: true });
     return { steps, links: kept, controls: steps.reduce((a, s) => a + s.controls, 0), issues };
 }
 /** "5 steps, 9 controls" ("1 step", "1 control"). */

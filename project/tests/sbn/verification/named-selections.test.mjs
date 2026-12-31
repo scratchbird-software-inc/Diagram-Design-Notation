@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/ddn');
-const mod=async name=>import(pathToFileURL(path.join(build,'ddn/packages',name,'src/index.js')));
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/sbn');
+const mod=async name=>import(pathToFileURL(path.join(build,'sbn/packages',name,'src/index.js')));
 const {createCompletePack,indexRecords,selectedItems,getProfile}=await mod('profiles');
 const {createVerifier}=await mod('verifier');
 const language=await mod('language');
 const {createRuntime,createCompleteRuntimeOptions}=await mod('runtime');
 const {createCompletePresentationPack}=await mod('presentation');
-const fixtures=path.resolve('project/tests/ddn/fixtures/conformance/selections');
-const versions={api:'1.0',language:'ddn-next-1',defaults:'ddn-next-1',packs:{'ddn-complete':'1.0.0'}};
+const fixtures=path.resolve('project/tests/sbn/fixtures/conformance/selections');
+const versions={api:'1.0',language:'sbnd_v1.00',defaults:'sbnd_v1.00',packs:{'sbn-complete':'1.0.0'}};
 const {cases}=JSON.parse(readFileSync(path.join(fixtures,'expected.json'),'utf8'));
 const text=entry=>readFileSync(path.join(fixtures,entry),'utf8');
 const input=(entry,body=text(entry))=>({entry,files:[{id:entry,text:body,revision:'r1',encoding:'utf-8',writable:true}]});
@@ -28,7 +28,7 @@ async function drawn(entry,viewId,body=text(entry)){
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{
   await runtime.open(input(entry,body));
-  const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('ddn@1').projection);
+  const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('sbn@1').projection);
   const scope={snapshot,scope:{kind:'view',target:{file:entry,id:viewId}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(scope,context);
   const scene=await definition.project(scope,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
@@ -48,13 +48,13 @@ for(const item of cases)test(`selection conformance: ${item.entry}`,async()=>{
  }
 });
 test('a rule is live: a new matching item joins the view without editing it',()=>{
- const body=text('named-rule-inherited-level.ddn').replace('    element Remark as note','    element Remark as note\n    element Invoice as entity');
- assert.deepEqual(viewItems('named-rule-inherited-level.ddn',body).result['Logical entities'].labels,['Customer','Order','Invoice','assoc:Customer>Order']);
+ const body=text('named-rule-inherited-level.sbnd').replace('    element Remark as note','    element Remark as note\n    element Invoice as entity');
+ assert.deepEqual(viewItems('named-rule-inherited-level.sbnd',body).result['Logical entities'].labels,['Customer','Order','Invoice','assoc:Customer>Order']);
 });
 test('editing a named rule through a source patch keeps the declaration',()=>{
- const decoded=language.decodeSources(input('traversal.ddn',text('named-rule-inherited-level.ddn')));
+ const decoded=language.decodeSources(input('traversal.sbnd',text('named-rule-inherited-level.sbnd')));
  const rule=decoded.normalized.files[0].document.selections.find(r=>r.name==='stored');
- const patched=language.applySourcePatches(input('traversal.ddn',text('named-rule-inherited-level.ddn')),language.patchProperty(decoded,{file:'traversal.ddn',id:rule.id},'description','Stored tables'));
+ const patched=language.applySourcePatches(input('traversal.sbnd',text('named-rule-inherited-level.sbnd')),language.patchProperty(decoded,{file:'traversal.sbnd',id:rule.id},'description','Stored tables'));
  const again=language.decodeSources(patched);
  assert.deepEqual(again.diagnostics.filter(d=>d.severity==='error'),[]);
  const kept=again.normalized.files[0].document.selections.find(r=>r.name==='stored');
@@ -63,7 +63,7 @@ test('editing a named rule through a source patch keeps the declaration',()=>{
  assert.match(patched.files[0].text,/^selection "stored"$/m);
 });
 test('depth is capped at 8 by the schema',async()=>{
- const body='version ddn-next-1\n\nelement A as entity\n\nview V as "ddn@1"\n    with\n        selection\n            from\n                item A\n            via\n                item assoc\n            depth 9\n';
- const report=await createVerifier({versions,packs:[createCompletePack()]}).verifySources(input('main.ddn',body),{scope:{kind:'workarea'},level:'review',purpose:'design'});
+ const body='version sbnd_v1.00\n\nelement A as entity\n\nview V as "sbn@1"\n    with\n        selection\n            from\n                item A\n            via\n                item assoc\n            depth 9\n';
+ const report=await createVerifier({versions,packs:[createCompletePack()]}).verifySources(input('main.sbnd',body),{scope:{kind:'workarea'},level:'review',purpose:'design'});
  assert.equal(report.outcome,'invalid',JSON.stringify(report.diagnostics));
 });

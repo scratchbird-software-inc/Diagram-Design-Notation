@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const force=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/force.js')));
-const example=readFileSync('website/examples/basics/161-force-field.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const force=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/force.js')));
+const example=readFileSync('website/examples/basics/161-force-field.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='field'){
@@ -18,7 +18,7 @@ async function scene(text,id='field'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('force.field@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -29,7 +29,7 @@ const codes=report=>diagnostics(report).map(d=>d.code);
 const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severity;
 const entry=(id,title,o={})=>`        element ${id} as object : ${title}\n${Object.keys(o).length?`            with\n${Object.entries(o).map(([k,v])=>`                metadata.x_force.${k} ${typeof v==='string'?JSON.stringify(v):v}\n`).join('')}`:''}`;
 const side=(id,s,...entries)=>`    element ${id} as container : ${id}\n${s?`        with\n            metadata.x_force.side ${s}\n`:''}${entries.join('')}`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview field as force.field@1\n    with\n        id "field"\n${options?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview field as force.field@1\n    with\n        id "field"\n${options?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
 const CHANGE={change:'Open on Sundays'};
 const F=(id,o={})=>entry(id,'Force '+id,{evidence:'Seen',...o});
 // A picture with two forces on each side; `o` replaces a side's forces: {driving:[...]}.
@@ -60,47 +60,47 @@ test('only counts are derived: scores are never added and no total, balance or v
 test('a missing side name is a warning while drafting and an error in a review; an unknown or repeated side is always an error',async()=>{
  const text=view(CHANGE,side('Driving','driving',F('D1')),side('Other','',F('R1')));
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'DDN-FORCE-SIDE'),'warning');
- assert.equal(review.outcome,'invalid');assert.equal(severity(review,'DDN-FORCE-SIDE'),'error');
+ assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'SBN-FORCE-SIDE'),'warning');
+ assert.equal(review.outcome,'invalid');assert.equal(severity(review,'SBN-FORCE-SIDE'),'error');
  const unknown=await verify(view(CHANGE,side('Driving','driving',F('D1')),side('Other','against',F('R1'))),'semantic');assert.equal(unknown.outcome,'invalid');
  const twice=await verify(view(CHANGE,side('Driving','driving',F('D1')),side('Again','driving',F('D2')),side('Restraining','restraining',F('R1'))),'semantic');
- assert.equal(twice.outcome,'invalid');assert.deepEqual(codes(twice),['DDN-FORCE-SIDE']);
+ assert.equal(twice.outcome,'invalid');assert.deepEqual(codes(twice),['SBN-FORCE-SIDE']);
  const items=(await scene(view(CHANGE,side('Driving','driving',F('D1')),side('Again','driving',F('D2')),side('Restraining','restraining',F('R1'))))).upsert,at=w=>items.find(i=>texts(i).includes(w)).bounds;
  assert.equal(at('Force D1').x,at('Force D2').x);assert.ok(at('Force D2').y>at('Force D1').y);
 });
 test('a force written outside any side is listed under the picture with the same code',async()=>{
  const text=full({},['    element X as object : Loose force\n']);
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['DDN-FORCE-SIDE','DDN-FORCE-EVIDENCE']);assert.equal(review.outcome,'invalid');
+ assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['SBN-FORCE-SIDE','SBN-FORCE-EVIDENCE']);assert.equal(review.outcome,'invalid');
  assert.ok((await scene(text)).upsert.some(i=>texts(i).includes('Loose force (no side)')));
 });
 test('no change option is a warning while drafting and an error in a review; the box says so',async()=>{
  const text=full({},[],null);
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'DDN-FORCE-CHANGE'),'warning');assert.equal(review.outcome,'invalid');assert.equal(severity(review,'DDN-FORCE-CHANGE'),'error');
+ assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'SBN-FORCE-CHANGE'),'warning');assert.equal(review.outcome,'invalid');assert.equal(severity(review,'SBN-FORCE-CHANGE'),'error');
  assert.ok((await scene(text)).upsert.flatMap(texts).includes('No change written'));
 });
-test('a score that is not a whole number from 1 to 5 is the error DDN-FORCE-SCORE',async()=>{
- for(const score of [6,0,2.5,-1,'high','3']){const r=await verify(full({driving:[F('D1',{score}),F('D2',{score:2})]}),'semantic');assert.equal(r.outcome,'invalid',String(score));assert.ok(codes(r).includes('DDN-FORCE-SCORE'),String(score));assert.equal(severity(r,'DDN-FORCE-SCORE'),'error');}
+test('a score that is not a whole number from 1 to 5 is the error SBN-FORCE-SCORE',async()=>{
+ for(const score of [6,0,2.5,-1,'high','3']){const r=await verify(full({driving:[F('D1',{score}),F('D2',{score:2})]}),'semantic');assert.equal(r.outcome,'invalid',String(score));assert.ok(codes(r).includes('SBN-FORCE-SCORE'),String(score));assert.equal(severity(r,'SBN-FORCE-SCORE'),'error');}
  for(const score of [1,2,3,4,5]){const r=await verify(full({driving:[F('D1',{score}),F('D2',{score:2})]}));assert.deepEqual(codes(r),[],String(score));}
 });
-test('a force with no evidence is the warning DDN-FORCE-EVIDENCE',async()=>{
+test('a force with no evidence is the warning SBN-FORCE-EVIDENCE',async()=>{
  const r=await verify(full({driving:[entry('D1','No proof',{score:3}),F('D2',{score:2})]}));
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-FORCE-EVIDENCE']);assert.equal(severity(r,'DDN-FORCE-EVIDENCE'),'warning');
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-FORCE-EVIDENCE']);assert.equal(severity(r,'SBN-FORCE-EVIDENCE'),'warning');
 });
-test('a side with no forces, or no container, is the warning DDN-FORCE-EMPTY',async()=>{
+test('a side with no forces, or no container, is the warning SBN-FORCE-EMPTY',async()=>{
  const r=await verify(full({restraining:[]}));
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-FORCE-EMPTY']);
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-FORCE-EMPTY']);
  const none=view(CHANGE,side('Driving','driving',F('D1')));
- assert.deepEqual(codes(await verify(none)),['DDN-FORCE-EMPTY']);
+ assert.deepEqual(codes(await verify(none)),['SBN-FORCE-EMPTY']);
  assert.ok((await scene(none)).upsert.flatMap(texts).includes('None written'));
  assert.ok((await scene(none)).upsert.flatMap(texts).includes('0 forces'));
 });
-test('scored and unscored forces on one side is the warning DDN-FORCE-MIXED; an invalid score counts as unscored',async()=>{
+test('scored and unscored forces on one side is the warning SBN-FORCE-MIXED; an invalid score counts as unscored',async()=>{
  const r=await verify(full({driving:[F('D1',{score:4}),F('D2')]}));
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-FORCE-MIXED']);assert.equal(severity(r,'DDN-FORCE-MIXED'),'warning');
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-FORCE-MIXED']);assert.equal(severity(r,'SBN-FORCE-MIXED'),'warning');
  assert.deepEqual(codes(await verify(full({driving:[F('D1'),F('D2')]}))),[]);
- assert.deepEqual(codes(await verify(full({driving:[F('D1',{score:4}),F('D2',{score:7})]}),'semantic')).sort(),['DDN-FORCE-MIXED','DDN-FORCE-SCORE']);
+ assert.deepEqual(codes(await verify(full({driving:[F('D1',{score:4}),F('D2',{score:7})]}),'semantic')).sort(),['SBN-FORCE-MIXED','SBN-FORCE-SCORE']);
  assert.deepEqual(codes(await verify(full({driving:[F('D1',{score:4})],restraining:[F('R1')]}))),[]);
 });
 test('the arrow weight comes from a fixed table; a force with no valid score has the weight of score 1 and no badge',async()=>{
@@ -116,5 +116,5 @@ test('the module counts forces and places by the order written',()=>{
  assert.deepEqual([...FORCE_SIDES],['driving','restraining']);assert.equal(forceName('driving'),'Driving forces');assert.equal(forceCountText(1),'1 force');assert.equal(forceCountText(0),'0 forces');assert.equal(forceCountText(3),'3 forces');
  const r=computeForce([{key:'c1',title:'x',side:'restraining',members:['b','a']},{key:'c2',title:'y',side:' driving ',members:['c']}],[{key:'a',title:'A',score:3,evidence:'e'},{key:'b',title:'B',evidence:'e'},{key:'c',title:'C',note:' n ',evidence:'e'},{key:'d',title:'D',evidence:'e'}],'Change');
  assert.deepEqual(r.sides.map(s=>s.forces.map(f=>f.key)),[['c'],['b','a']]);assert.equal(r.sides[0].forces[0].note,'n');assert.deepEqual(r.unplaced.map(f=>f.key),['d']);
- assert.deepEqual(r.issues.map(i=>i.code).sort(),['DDN-FORCE-MIXED','DDN-FORCE-SIDE']);
+ assert.deepEqual(r.issues.map(i=>i.code).sort(),['SBN-FORCE-MIXED','SBN-FORCE-SIDE']);
 });

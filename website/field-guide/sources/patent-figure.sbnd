@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:fig1"
     with
@@ -93,9 +93,9 @@ publication "publication:fig2"
             color "#475569"
 
 
-element "ddn.fieldguide.patent::method.begin" as "flow.start"
+element "sbn.fieldguide.patent::method.begin" as "flow.start"
     with
-        id "ddn.fieldguide.patent::method.begin"
+        id "sbn.fieldguide.patent::method.begin"
         title "Start"
         notes
             item
@@ -107,9 +107,9 @@ element "ddn.fieldguide.patent::method.begin" as "flow.start"
                 format "plain"
 
 
-element "ddn.fieldguide.patent::method.receive" as "flow.process"
+element "sbn.fieldguide.patent::method.receive" as "flow.process"
     with
-        id "ddn.fieldguide.patent::method.receive"
+        id "sbn.fieldguide.patent::method.receive"
         title "Receive reading"
         notes
             item
@@ -121,9 +121,9 @@ element "ddn.fieldguide.patent::method.receive" as "flow.process"
                 format "plain"
 
 
-element "ddn.fieldguide.patent::method.compare" as "flow.decision"
+element "sbn.fieldguide.patent::method.compare" as "flow.decision"
     with
-        id "ddn.fieldguide.patent::method.compare"
+        id "sbn.fieldguide.patent::method.compare"
         title "Above threshold?"
         notes
             item
@@ -135,9 +135,9 @@ element "ddn.fieldguide.patent::method.compare" as "flow.decision"
                 format "plain"
 
 
-element "ddn.fieldguide.patent::method.actuate" as "flow.process"
+element "sbn.fieldguide.patent::method.actuate" as "flow.process"
     with
-        id "ddn.fieldguide.patent::method.actuate"
+        id "sbn.fieldguide.patent::method.actuate"
         title "Actuate valve"
         notes
             item
@@ -149,9 +149,9 @@ element "ddn.fieldguide.patent::method.actuate" as "flow.process"
                 format "plain"
 
 
-element "ddn.fieldguide.patent::method.end" as "flow.end"
+element "sbn.fieldguide.patent::method.end" as "flow.end"
     with
-        id "ddn.fieldguide.patent::method.end"
+        id "sbn.fieldguide.patent::method.end"
         title "End"
         notes
             item
@@ -163,41 +163,41 @@ element "ddn.fieldguide.patent::method.end" as "flow.end"
                 format "plain"
 
 
-element "ddn.fieldguide.patent::method.ops" as "note"
+element "sbn.fieldguide.patent::method.ops" as "note"
     with
-        id "ddn.fieldguide.patent::method.ops"
+        id "sbn.fieldguide.patent::method.ops"
         title "106 latches until 102 reports two normal readings."
 
 
-relation "ddn.fieldguide.patent::method.f1" as "flow.next"
+relation "sbn.fieldguide.patent::method.f1" as "flow.next"
     with
-        id "ddn.fieldguide.patent::method.f1"
+        id "sbn.fieldguide.patent::method.f1"
         title "tick"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.patent::method.begin"
+                    id "sbn.fieldguide.patent::method.begin"
             item
                 definition
-                    id "ddn.fieldguide.patent::method.receive"
+                    id "sbn.fieldguide.patent::method.receive"
 
 
-relation "ddn.fieldguide.patent::method.f2" as "flow.next"
+relation "sbn.fieldguide.patent::method.f2" as "flow.next"
     with
-        id "ddn.fieldguide.patent::method.f2"
+        id "sbn.fieldguide.patent::method.f2"
         title "read"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.patent::method.receive"
+                    id "sbn.fieldguide.patent::method.receive"
             item
                 definition
-                    id "ddn.fieldguide.patent::method.compare"
+                    id "sbn.fieldguide.patent::method.compare"
 
 
-relation "ddn.fieldguide.patent::method.f3" as "flow.next"
+relation "sbn.fieldguide.patent::method.f3" as "flow.next"
     with
-        id "ddn.fieldguide.patent::method.f3"
+        id "sbn.fieldguide.patent::method.f3"
         title "yes"
         metadata
             x_diagram
@@ -205,15 +205,15 @@ relation "ddn.fieldguide.patent::method.f3" as "flow.next"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.patent::method.compare"
+                    id "sbn.fieldguide.patent::method.compare"
             item
                 definition
-                    id "ddn.fieldguide.patent::method.actuate"
+                    id "sbn.fieldguide.patent::method.actuate"
 
 
-relation "ddn.fieldguide.patent::method.f4" as "flow.next"
+relation "sbn.fieldguide.patent::method.f4" as "flow.next"
     with
-        id "ddn.fieldguide.patent::method.f4"
+        id "sbn.fieldguide.patent::method.f4"
         title "no"
         metadata
             x_diagram
@@ -221,53 +221,53 @@ relation "ddn.fieldguide.patent::method.f4" as "flow.next"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.patent::method.compare"
+                    id "sbn.fieldguide.patent::method.compare"
             item
                 definition
-                    id "ddn.fieldguide.patent::method.end"
+                    id "sbn.fieldguide.patent::method.end"
 
 
-relation "ddn.fieldguide.patent::method.f5" as "flow.next"
+relation "sbn.fieldguide.patent::method.f5" as "flow.next"
     with
-        id "ddn.fieldguide.patent::method.f5"
+        id "sbn.fieldguide.patent::method.f5"
         title "close"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.patent::method.actuate"
+                    id "sbn.fieldguide.patent::method.actuate"
             item
                 definition
-                    id "ddn.fieldguide.patent::method.end"
+                    id "sbn.fieldguide.patent::method.end"
 
 
-view "fig1" as "ddn@1"
+view "fig1" as "sbn@1"
     with
         id "fig1"
         title "FIG. 1 — shutoff control method"
         selection
             include
                 item
-                    id "ddn.fieldguide.patent::method.begin"
+                    id "sbn.fieldguide.patent::method.begin"
                 item
-                    id "ddn.fieldguide.patent::method.receive"
+                    id "sbn.fieldguide.patent::method.receive"
                 item
-                    id "ddn.fieldguide.patent::method.compare"
+                    id "sbn.fieldguide.patent::method.compare"
                 item
-                    id "ddn.fieldguide.patent::method.actuate"
+                    id "sbn.fieldguide.patent::method.actuate"
                 item
-                    id "ddn.fieldguide.patent::method.end"
+                    id "sbn.fieldguide.patent::method.end"
                 item
-                    id "ddn.fieldguide.patent::method.ops"
+                    id "sbn.fieldguide.patent::method.ops"
                 item
-                    id "ddn.fieldguide.patent::method.f1"
+                    id "sbn.fieldguide.patent::method.f1"
                 item
-                    id "ddn.fieldguide.patent::method.f2"
+                    id "sbn.fieldguide.patent::method.f2"
                 item
-                    id "ddn.fieldguide.patent::method.f3"
+                    id "sbn.fieldguide.patent::method.f3"
                 item
-                    id "ddn.fieldguide.patent::method.f4"
+                    id "sbn.fieldguide.patent::method.f4"
                 item
-                    id "ddn.fieldguide.patent::method.f5"
+                    id "sbn.fieldguide.patent::method.f5"
         layout
             center "pins"
             direction "down"
@@ -279,90 +279,90 @@ view "fig1" as "ddn@1"
         publication
             id "publication:fig1"
 
-    use "ddn.fieldguide.patent::method.begin" named "appearance:fig1:ddn.fieldguide.patent::method.begin"
+    use "sbn.fieldguide.patent::method.begin" named "appearance:fig1:sbn.fieldguide.patent::method.begin"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.begin"
+            id "appearance:fig1:sbn.fieldguide.patent::method.begin"
             marks
                 item "100"
 
-    use "ddn.fieldguide.patent::method.receive" named "appearance:fig1:ddn.fieldguide.patent::method.receive"
+    use "sbn.fieldguide.patent::method.receive" named "appearance:fig1:sbn.fieldguide.patent::method.receive"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.receive"
+            id "appearance:fig1:sbn.fieldguide.patent::method.receive"
             marks
                 item "102"
 
-    use "ddn.fieldguide.patent::method.compare" named "appearance:fig1:ddn.fieldguide.patent::method.compare"
+    use "sbn.fieldguide.patent::method.compare" named "appearance:fig1:sbn.fieldguide.patent::method.compare"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.compare"
+            id "appearance:fig1:sbn.fieldguide.patent::method.compare"
             marks
                 item "104"
 
-    use "ddn.fieldguide.patent::method.actuate" named "appearance:fig1:ddn.fieldguide.patent::method.actuate"
+    use "sbn.fieldguide.patent::method.actuate" named "appearance:fig1:sbn.fieldguide.patent::method.actuate"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.actuate"
+            id "appearance:fig1:sbn.fieldguide.patent::method.actuate"
             marks
                 item "106"
 
-    use "ddn.fieldguide.patent::method.end" named "appearance:fig1:ddn.fieldguide.patent::method.end"
+    use "sbn.fieldguide.patent::method.end" named "appearance:fig1:sbn.fieldguide.patent::method.end"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.end"
+            id "appearance:fig1:sbn.fieldguide.patent::method.end"
             marks
                 item "110"
 
-    use "ddn.fieldguide.patent::method.ops" named "appearance:fig1:ddn.fieldguide.patent::method.ops"
+    use "sbn.fieldguide.patent::method.ops" named "appearance:fig1:sbn.fieldguide.patent::method.ops"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.ops"
+            id "appearance:fig1:sbn.fieldguide.patent::method.ops"
             body "draft"
 
-    use "ddn.fieldguide.patent::method.f1" named "appearance:fig1:ddn.fieldguide.patent::method.f1"
+    use "sbn.fieldguide.patent::method.f1" named "appearance:fig1:sbn.fieldguide.patent::method.f1"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.f1"
+            id "appearance:fig1:sbn.fieldguide.patent::method.f1"
 
-    use "ddn.fieldguide.patent::method.f2" named "appearance:fig1:ddn.fieldguide.patent::method.f2"
+    use "sbn.fieldguide.patent::method.f2" named "appearance:fig1:sbn.fieldguide.patent::method.f2"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.f2"
+            id "appearance:fig1:sbn.fieldguide.patent::method.f2"
 
-    use "ddn.fieldguide.patent::method.f3" named "appearance:fig1:ddn.fieldguide.patent::method.f3"
+    use "sbn.fieldguide.patent::method.f3" named "appearance:fig1:sbn.fieldguide.patent::method.f3"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.f3"
+            id "appearance:fig1:sbn.fieldguide.patent::method.f3"
 
-    use "ddn.fieldguide.patent::method.f4" named "appearance:fig1:ddn.fieldguide.patent::method.f4"
+    use "sbn.fieldguide.patent::method.f4" named "appearance:fig1:sbn.fieldguide.patent::method.f4"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.f4"
+            id "appearance:fig1:sbn.fieldguide.patent::method.f4"
 
-    use "ddn.fieldguide.patent::method.f5" named "appearance:fig1:ddn.fieldguide.patent::method.f5"
+    use "sbn.fieldguide.patent::method.f5" named "appearance:fig1:sbn.fieldguide.patent::method.f5"
         with
-            id "appearance:fig1:ddn.fieldguide.patent::method.f5"
+            id "appearance:fig1:sbn.fieldguide.patent::method.f5"
 
 
-view "fig2" as "ddn@1"
+view "fig2" as "sbn@1"
     with
         id "fig2"
         title "FIG. 2 — same method with narration note, content-sized"
         selection
             include
                 item
-                    id "ddn.fieldguide.patent::method.begin"
+                    id "sbn.fieldguide.patent::method.begin"
                 item
-                    id "ddn.fieldguide.patent::method.receive"
+                    id "sbn.fieldguide.patent::method.receive"
                 item
-                    id "ddn.fieldguide.patent::method.compare"
+                    id "sbn.fieldguide.patent::method.compare"
                 item
-                    id "ddn.fieldguide.patent::method.actuate"
+                    id "sbn.fieldguide.patent::method.actuate"
                 item
-                    id "ddn.fieldguide.patent::method.end"
+                    id "sbn.fieldguide.patent::method.end"
                 item
-                    id "ddn.fieldguide.patent::method.ops"
+                    id "sbn.fieldguide.patent::method.ops"
                 item
-                    id "ddn.fieldguide.patent::method.f1"
+                    id "sbn.fieldguide.patent::method.f1"
                 item
-                    id "ddn.fieldguide.patent::method.f2"
+                    id "sbn.fieldguide.patent::method.f2"
                 item
-                    id "ddn.fieldguide.patent::method.f3"
+                    id "sbn.fieldguide.patent::method.f3"
                 item
-                    id "ddn.fieldguide.patent::method.f4"
+                    id "sbn.fieldguide.patent::method.f4"
                 item
-                    id "ddn.fieldguide.patent::method.f5"
+                    id "sbn.fieldguide.patent::method.f5"
         layout
             center "pins"
             algorithm "auto"
@@ -373,57 +373,57 @@ view "fig2" as "ddn@1"
         publication
             id "publication:fig2"
 
-    use "ddn.fieldguide.patent::method.begin" named "appearance:fig2:ddn.fieldguide.patent::method.begin"
+    use "sbn.fieldguide.patent::method.begin" named "appearance:fig2:sbn.fieldguide.patent::method.begin"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.begin"
+            id "appearance:fig2:sbn.fieldguide.patent::method.begin"
             marks
                 item "100"
 
-    use "ddn.fieldguide.patent::method.receive" named "appearance:fig2:ddn.fieldguide.patent::method.receive"
+    use "sbn.fieldguide.patent::method.receive" named "appearance:fig2:sbn.fieldguide.patent::method.receive"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.receive"
+            id "appearance:fig2:sbn.fieldguide.patent::method.receive"
             marks
                 item "102"
 
-    use "ddn.fieldguide.patent::method.compare" named "appearance:fig2:ddn.fieldguide.patent::method.compare"
+    use "sbn.fieldguide.patent::method.compare" named "appearance:fig2:sbn.fieldguide.patent::method.compare"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.compare"
+            id "appearance:fig2:sbn.fieldguide.patent::method.compare"
             marks
                 item "104"
 
-    use "ddn.fieldguide.patent::method.actuate" named "appearance:fig2:ddn.fieldguide.patent::method.actuate"
+    use "sbn.fieldguide.patent::method.actuate" named "appearance:fig2:sbn.fieldguide.patent::method.actuate"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.actuate"
+            id "appearance:fig2:sbn.fieldguide.patent::method.actuate"
             marks
                 item "106"
 
-    use "ddn.fieldguide.patent::method.end" named "appearance:fig2:ddn.fieldguide.patent::method.end"
+    use "sbn.fieldguide.patent::method.end" named "appearance:fig2:sbn.fieldguide.patent::method.end"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.end"
+            id "appearance:fig2:sbn.fieldguide.patent::method.end"
             marks
                 item "110"
 
-    use "ddn.fieldguide.patent::method.ops" named "appearance:fig2:ddn.fieldguide.patent::method.ops"
+    use "sbn.fieldguide.patent::method.ops" named "appearance:fig2:sbn.fieldguide.patent::method.ops"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.ops"
+            id "appearance:fig2:sbn.fieldguide.patent::method.ops"
             body "draft"
 
-    use "ddn.fieldguide.patent::method.f1" named "appearance:fig2:ddn.fieldguide.patent::method.f1"
+    use "sbn.fieldguide.patent::method.f1" named "appearance:fig2:sbn.fieldguide.patent::method.f1"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.f1"
+            id "appearance:fig2:sbn.fieldguide.patent::method.f1"
 
-    use "ddn.fieldguide.patent::method.f2" named "appearance:fig2:ddn.fieldguide.patent::method.f2"
+    use "sbn.fieldguide.patent::method.f2" named "appearance:fig2:sbn.fieldguide.patent::method.f2"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.f2"
+            id "appearance:fig2:sbn.fieldguide.patent::method.f2"
 
-    use "ddn.fieldguide.patent::method.f3" named "appearance:fig2:ddn.fieldguide.patent::method.f3"
+    use "sbn.fieldguide.patent::method.f3" named "appearance:fig2:sbn.fieldguide.patent::method.f3"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.f3"
+            id "appearance:fig2:sbn.fieldguide.patent::method.f3"
 
-    use "ddn.fieldguide.patent::method.f4" named "appearance:fig2:ddn.fieldguide.patent::method.f4"
+    use "sbn.fieldguide.patent::method.f4" named "appearance:fig2:sbn.fieldguide.patent::method.f4"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.f4"
+            id "appearance:fig2:sbn.fieldguide.patent::method.f4"
 
-    use "ddn.fieldguide.patent::method.f5" named "appearance:fig2:ddn.fieldguide.patent::method.f5"
+    use "sbn.fieldguide.patent::method.f5" named "appearance:fig2:sbn.fieldguide.patent::method.f5"
         with
-            id "appearance:fig2:ddn.fieldguide.patent::method.f5"
+            id "appearance:fig2:sbn.fieldguide.patent::method.f5"

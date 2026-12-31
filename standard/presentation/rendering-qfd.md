@@ -93,7 +93,7 @@ All come from the conformance cases `qfd-*`, tested by `rendering-qfd.test.mjs`,
 
 ## Open points for the owner
 
-1. **Words in other languages.** The words drawn inside the picture (`Need`, `Weight`, `Importance`, `Strengths`, `Rings`, `Not in the house`, `Not read`, `No such characteristic`, `Named twice`, `Direction not read`, `Correlation not drawn`, `no word`, `missing`, `-` and the words of the caption) are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
+1. **Words in other languages.** The words drawn inside the picture (`Need`, `Weight`, `Importance`, `Strengths`, `Rings`, `Not in the house`, `Not read`, `No such characteristic`, `Named twice`, `Direction not read`, `Correlation not drawn`, `no word`, `missing`, `-` and the words of the caption) are fixed English words in the drawing. A reader's language is not yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
 2. **A view with no element draws nothing.** A house with no element at all (not even a note) has nothing to draw, so a legend written in the view is not drawn then.
 3. **A tall roof.** The roof is as high as half the width of the columns, so twelve columns make a tall picture; the diamonds keep one size.
 4. **A title with a comma** cannot be linked, because the links text is split at commas.

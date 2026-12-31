@@ -106,6 +106,6 @@ All come from the conformance cases `scen-*`, tested by `rendering-scenario.test
 ## Open points for the owner
 
 1. **Words in other languages.** The group names, `Baseline`, `Scenario`, `Narrative`, `Other entries`, `No column`, `Owner:` and the words of the caption are fixed English words in the drawing. A reader's language is not
-   yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
+   yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
 2. **The difference of units.** A different unit is only marked with `?`; no conversion is attempted.
 3. **Not in this version:** probabilities, probabilistic forecasts, models that compute a measure, percentages, ranking, charts, scenario trees, time axes, links between scenarios.

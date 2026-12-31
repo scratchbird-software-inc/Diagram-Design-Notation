@@ -1,10 +1,10 @@
 # Existing profile defaults
 
-[profile-contracts.json](profile-contracts.json) carries the complete allowed palettes, endpoint contracts, rules, default overrides, applicable property IDs and schema routes. No profile is silently merged into native DDN.
+[profile-contracts.json](profile-contracts.json) carries the complete allowed palettes, endpoint contracts, rules, default overrides, applicable property IDs and schema routes. No profile is silently merged into native SBN.
 
 | Profile | Projection | Method | Standard overrides |
 |---|---|---|---|
-| ddn@1 | graph | MT01 | {"entity.placeholder":{"kind":"literal","value":"<table>"},"appearance.body":{"kind":"literal","value":"title"},"appearance.columns":{"kind":"literal","value":[{"id":"field","path":"field"}]},"design.state":{"kind":"literal","value":"draft" |
+| sbn@1 | graph | MT01 | {"entity.placeholder":{"kind":"literal","value":"<table>"},"appearance.body":{"kind":"literal","value":"title"},"appearance.columns":{"kind":"literal","value":[{"id":"field","path":"field"}]},"design.state":{"kind":"literal","value":"draft" |
 | flow.basic@1 | graph | MT04 | {} |
 | dfd.gane_sarson@1 | graph | MT09 | {} |
 | dfd.yourdon@1 | graph | MT09 | {} |
@@ -233,7 +233,7 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 
 | Profile | Display name | Method | Diagram kind | Built on |
 |---|---|---|---|---|
-| ddn@1 | DDN / ERD | DDN (MT01) | Graph and concept map (VW01) | — |
+| sbn@1 | SBN / ERD | SBN (MT01) | Graph and concept map (VW01) | — |
 | flow.basic@1 | Flowchart | Flowchart (MT04) | Process and flow (VW03) | — |
 | dfd.gane_sarson@1 | Gane–Sarson data flow | DFD (MT09) | Process and flow (VW03) | — |
 | dfd.yourdon@1 | Yourdon data flow | DFD (MT09) | Process and flow (VW03) | — |
@@ -242,31 +242,31 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | uml.deployment@1 | Deployment diagram | UML (MT02) | Architecture and topology (VW04) | — |
 | uml.composite@1 | Composite structure | UML (MT02) | Architecture and topology (VW04) | — |
 | uml.usecase@1 | Use cases | UML (MT02) | Graph and concept map (VW01) | — |
-| requirements.basic@1 | Requirements | DDN (MT01) | Cause, risk and assurance (VW16) | — |
+| requirements.basic@1 | Requirements | SBN (MT01) | Cause, risk and assurance (VW16) | — |
 | chen.basic@1 | Chen ERD | Chen (MT03) | Native ERD and separate ERD methods (VW02) | — |
-| matrix.raci@1 | RACI responsibilities | DDN (MT01) | Matrix (VW06) | matrix.relations@1 |
-| matrix.crud@1 | CRUD matrix | DDN (MT01) | Matrix (VW06) | matrix.relations@1 |
-| matrix.relations@1 | Relationship matrix | DDN (MT01) | Matrix (VW06) | — |
-| panels.basic@1 | Panels | DDN (MT01) | Board and structured canvas (VW05) | — |
-| canvas.bmc@1 | Business model canvas | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| canvas.lean@1 | Lean canvas | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| canvas.pest@1 | PEST analysis | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| canvas.pestle@1 | PESTLE analysis | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| canvas.porter5@1 | Porter’s five forces | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| canvas.empathy@1 | Empathy map | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| canvas.scorecard@1 | Balanced scorecard | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| table.records@1 | Table | DDN (MT01) | Record and field table (VW07) | — |
-| chart.basic@1 | Bar, line & area chart | DDN (MT01) | Statistical and business chart (VW08) | — |
-| chart.radar@1 | Radar chart | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.funnel@1 | Funnel chart | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| timeline.basic@1 | Timeline | DDN (MT01) | Timeline and calendar (VW09) | — |
-| timeline.gantt@1 | Timeline | DDN (MT01) | Timeline and calendar (VW09) | — |
-| fishbone.basic@1 | Fishbone | DDN (MT01) | Cause, risk and assurance (VW16) | — |
-| matrix.heatmap@1 | Matrix heatmap | DDN (MT01) | Matrix (VW06) | matrix.relations@1 |
-| chart.quality@1 | Quality / control chart | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| state.flat@1 | State transitions | DDN (MT01) | Lifecycle and case (VW12) | — |
-| decision.rules@1 | Decision table | DDN (MT01) | Decision table and rules (VW17) | — |
-| panels.composed@1 | Composed dashboard | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| matrix.raci@1 | RACI responsibilities | SBN (MT01) | Matrix (VW06) | matrix.relations@1 |
+| matrix.crud@1 | CRUD matrix | SBN (MT01) | Matrix (VW06) | matrix.relations@1 |
+| matrix.relations@1 | Relationship matrix | SBN (MT01) | Matrix (VW06) | — |
+| panels.basic@1 | Panels | SBN (MT01) | Board and structured canvas (VW05) | — |
+| canvas.bmc@1 | Business model canvas | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| canvas.lean@1 | Lean canvas | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| canvas.pest@1 | PEST analysis | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| canvas.pestle@1 | PESTLE analysis | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| canvas.porter5@1 | Porter’s five forces | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| canvas.empathy@1 | Empathy map | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| canvas.scorecard@1 | Balanced scorecard | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| table.records@1 | Table | SBN (MT01) | Record and field table (VW07) | — |
+| chart.basic@1 | Bar, line & area chart | SBN (MT01) | Statistical and business chart (VW08) | — |
+| chart.radar@1 | Radar chart | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.funnel@1 | Funnel chart | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| timeline.basic@1 | Timeline | SBN (MT01) | Timeline and calendar (VW09) | — |
+| timeline.gantt@1 | Timeline | SBN (MT01) | Timeline and calendar (VW09) | — |
+| fishbone.basic@1 | Fishbone | SBN (MT01) | Cause, risk and assurance (VW16) | — |
+| matrix.heatmap@1 | Matrix heatmap | SBN (MT01) | Matrix (VW06) | matrix.relations@1 |
+| chart.quality@1 | Quality / control chart | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| state.flat@1 | State transitions | SBN (MT01) | Lifecycle and case (VW12) | — |
+| decision.rules@1 | Decision table | SBN (MT01) | Decision table and rules (VW17) | — |
+| panels.composed@1 | Composed dashboard | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
 | uml.usecase@2 | Use cases — detailed | UML (MT02) | Graph and concept map (VW01) | uml.usecase@1 |
 | uml.usecase@3 | Use cases — extended | UML (MT02) | Graph and concept map (VW01) | uml.usecase@2 → uml.usecase@1 |
 | chen.binary@2 | Binary relationships | Chen (MT03) | Native ERD and separate ERD methods (VW02) | chen.basic@1 |
@@ -274,33 +274,33 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | chebotko.conceptual@1 | Chebotko conceptual | Chebotko (MT22) | Native ERD and separate ERD methods (VW02) | chen.binary@2 → chen.basic@1 |
 | chebotko.logical@1 | Chebotko logical | Chebotko (MT22) | Native ERD and separate ERD methods (VW02) | — |
 | flow.documented@2 | Documented flowchart | Flowchart (MT04) | Process and flow (VW03) | flow.basic@1 |
-| chart.gauge@1 | Gauge | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.candlestick@1 | Candlestick chart | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.treemap@1 | Treemap | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.sankey@1 | Sankey diagram | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.gauge@1 | Gauge | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.candlestick@1 | Candlestick chart | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.treemap@1 | Treemap | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.sankey@1 | Sankey diagram | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
 | c4.context@1 | System context | C4 (MT08) | Architecture and topology (VW04) | — |
 | c4.container@1 | Containers | C4 (MT08) | Architecture and topology (VW04) | c4.context@1 |
 | c4.component@1 | Components | C4 (MT08) | Architecture and topology (VW04) | c4.context@1 |
-| org.tree@1 | Organization chart | DDN (MT01) | Graph and concept map (VW01) | — |
-| wbs.tree@1 | Work breakdown | DDN (MT01) | Graph and concept map (VW01) | — |
-| mindmap.basic@1 | Mind map | DDN (MT01) | Graph and concept map (VW01) | — |
-| concept.map@1 | Concept map | DDN (MT01) | Graph and concept map (VW01) | — |
+| org.tree@1 | Organization chart | SBN (MT01) | Graph and concept map (VW01) | — |
+| wbs.tree@1 | Work breakdown | SBN (MT01) | Graph and concept map (VW01) | — |
+| mindmap.basic@1 | Mind map | SBN (MT01) | Graph and concept map (VW01) | — |
+| concept.map@1 | Concept map | SBN (MT01) | Graph and concept map (VW01) | — |
 | epc.basic@1 | Event-driven process | EPC (MT12) | Process and flow (VW03) | — |
-| matrix.bcg@1 | BCG portfolio matrix | DDN (MT01) | Matrix (VW06) | matrix.relations@1 |
-| matrix.ansoff@1 | Ansoff growth matrix | DDN (MT01) | Matrix (VW06) | matrix.relations@1 |
-| matrix.tows@1 | TOWS strategy matrix | DDN (MT01) | Matrix (VW06) | matrix.relations@1 |
-| panels.journey@1 | Customer journey | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| matrix.storymap@1 | User story map | DDN (MT01) | Board and structured canvas (VW05) | matrix.relations@1 |
-| erd.crowfoot@1 | Crow’s-foot ERD | DDN (MT01) | Native ERD and separate ERD methods (VW02) | — |
-| panels.pyramid@1 | Pyramid | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
-| panels.venn@1 | Venn diagram | DDN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| matrix.bcg@1 | BCG portfolio matrix | SBN (MT01) | Matrix (VW06) | matrix.relations@1 |
+| matrix.ansoff@1 | Ansoff growth matrix | SBN (MT01) | Matrix (VW06) | matrix.relations@1 |
+| matrix.tows@1 | TOWS strategy matrix | SBN (MT01) | Matrix (VW06) | matrix.relations@1 |
+| panels.journey@1 | Customer journey | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| matrix.storymap@1 | User story map | SBN (MT01) | Board and structured canvas (VW05) | matrix.relations@1 |
+| erd.crowfoot@1 | Crow’s-foot ERD | SBN (MT01) | Native ERD and separate ERD methods (VW02) | — |
+| panels.pyramid@1 | Pyramid | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
+| panels.venn@1 | Venn diagram | SBN (MT01) | Board and structured canvas (VW05) | panels.basic@1 |
 | uml.sequence@1 | Sequence diagram | UML (MT02) | Interaction sequence (VW10) | — |
 | uml.sequence@2 | Sequence diagram — detailed | UML (MT02) | Interaction sequence (VW10) | uml.sequence@1 |
 | uml.communication@1 | Communication diagram | UML (MT02) | Interaction sequence (VW10) | — |
 | uml.communication@2 | Communication diagram — detailed | UML (MT02) | Interaction sequence (VW10) | uml.communication@1 |
 | uml.object@1 | Object diagram | UML (MT02) | Architecture and topology (VW04) | — |
 | uml.object@2 | Object diagram — detailed | UML (MT02) | Architecture and topology (VW04) | uml.object@1 |
-| state.composite@1 | Nested states | DDN (MT01) | Lifecycle and case (VW12) | — |
+| state.composite@1 | Nested states | SBN (MT01) | Lifecycle and case (VW12) | — |
 | uml.statemachine@1 | State machine | UML (MT02) | Lifecycle and case (VW12) | state.composite@1 |
 | uml.activity@1 | Activity diagram | UML (MT02) | Process and flow (VW03) | — |
 | uml.activity@2 | Activity diagram — detailed | UML (MT02) | Process and flow (VW03) | uml.activity@1 |
@@ -319,38 +319,38 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | sysml.ibd@1 | Internal blocks | SysML (MT10) | Architecture and topology (VW04) | — |
 | sysml.parametric@1 | Parametric constraints | SysML (MT10) | Architecture and topology (VW04) | sysml.ibd@1 |
 | archimate.basic@1 | Architecture layers | ArchiMate (MT11) | Architecture and topology (VW04) | — |
-| pert.cpm@1 | PERT / critical path | DDN (MT01) | Timeline and calendar (VW09) | — |
-| fault.tree@1 | Fault tree | DDN (MT01) | Cause, risk and assurance (VW16) | — |
-| event.tree@1 | Event tree | DDN (MT01) | Cause, risk and assurance (VW16) | — |
-| network.basic@1 | Network diagram | DDN (MT01) | Spatial layout and mockup (VW15) | — |
-| network.rack@1 | Rack layout | DDN (MT01) | Spatial layout and mockup (VW15) | network.basic@1 |
-| wireframe.ui@1 | Interface wireframe | DDN (MT01) | Spatial layout and mockup (VW15) | — |
-| family.tree@1 | Family tree | DDN (MT01) | Graph and concept map (VW01) | — |
-| chart.histogram@1 | Histogram | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.density@1 | Density plot | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.qq@1 | Q–Q plot | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.quantiledot@1 | Quantile dot plot | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.dotplot@1 | Dot plot | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.boxplot@1 | Box plot | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.violin@1 | Violin plot | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.beeswarm@1 | Beeswarm plot | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.topk@1 | Ranked values | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.tidytree@1 | Tidy tree | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.radialtree@1 | Radial tree | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.circlepack@1 | Circle packing | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.sunburst@1 | Sunburst | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.packedbubble@1 | Packed bubbles | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.heatmap@1 | Heatmap | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.densityheatmap@1 | Density heatmap | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.calendar@1 | Calendar heatmap | DDN (MT01) | Timeline and calendar (VW09) | chart.basic@1 |
-| chart.parallelcoords@1 | Parallel coordinates | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.wordcloud@1 | Word cloud | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.arc@1 | Arc diagram | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.force@1 | Force-directed graph | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| chart.edgebundle@1 | Bundled edges | DDN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
-| geo.choropleth@1 | Choropleth map | DDN (MT01) | Geographical (VW14) | — |
-| geo.symbols@1 | Symbol map | DDN (MT01) | Geographical (VW14) | — |
-| geo.outline@1 | Outline map | DDN (MT01) | Geographical (VW14) | — |
+| pert.cpm@1 | PERT / critical path | SBN (MT01) | Timeline and calendar (VW09) | — |
+| fault.tree@1 | Fault tree | SBN (MT01) | Cause, risk and assurance (VW16) | — |
+| event.tree@1 | Event tree | SBN (MT01) | Cause, risk and assurance (VW16) | — |
+| network.basic@1 | Network diagram | SBN (MT01) | Spatial layout and mockup (VW15) | — |
+| network.rack@1 | Rack layout | SBN (MT01) | Spatial layout and mockup (VW15) | network.basic@1 |
+| wireframe.ui@1 | Interface wireframe | SBN (MT01) | Spatial layout and mockup (VW15) | — |
+| family.tree@1 | Family tree | SBN (MT01) | Graph and concept map (VW01) | — |
+| chart.histogram@1 | Histogram | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.density@1 | Density plot | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.qq@1 | Q–Q plot | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.quantiledot@1 | Quantile dot plot | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.dotplot@1 | Dot plot | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.boxplot@1 | Box plot | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.violin@1 | Violin plot | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.beeswarm@1 | Beeswarm plot | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.topk@1 | Ranked values | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.tidytree@1 | Tidy tree | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.radialtree@1 | Radial tree | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.circlepack@1 | Circle packing | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.sunburst@1 | Sunburst | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.packedbubble@1 | Packed bubbles | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.heatmap@1 | Heatmap | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.densityheatmap@1 | Density heatmap | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.calendar@1 | Calendar heatmap | SBN (MT01) | Timeline and calendar (VW09) | chart.basic@1 |
+| chart.parallelcoords@1 | Parallel coordinates | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.wordcloud@1 | Word cloud | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.arc@1 | Arc diagram | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.force@1 | Force-directed graph | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| chart.edgebundle@1 | Bundled edges | SBN (MT01) | Statistical and business chart (VW08) | chart.basic@1 |
+| geo.choropleth@1 | Choropleth map | SBN (MT01) | Geographical (VW14) | — |
+| geo.symbols@1 | Symbol map | SBN (MT01) | Geographical (VW14) | — |
+| geo.outline@1 | Outline map | SBN (MT01) | Geographical (VW14) | — |
 | sysml.requirements@1 | SysML requirements | SysML (MT10) | Cause, risk and assurance (VW16) | — |
 | sysml.bdd@2 | Block definition — detailed | SysML (MT10) | Architecture and topology (VW04) | sysml.bdd@1 |
 | sysml.ibd@2 | Internal blocks — detailed | SysML (MT10) | Architecture and topology (VW04) | sysml.ibd@1 |
@@ -387,71 +387,71 @@ Generated from `label`, `lineage` and `derivation` in [profile-contracts.json](p
 | sdl.process@1 | SDL process | SDL (MT17) | Process and flow (VW03) | uml.statemachine@1 → state.composite@1 |
 | fbd.basic@1 | Function block diagram | Electrical / control (MT21) | Process and flow (VW03) | — |
 | ladder.basic@1 | Ladder logic | Electrical / control (MT21) | Process and flow (VW03) | — |
-| wireframe.ui@2 | Interface wireframe (twelve controls) | DDN (MT01) | Spatial layout and mockup (VW15) | — |
-| wireframe.flow@1 | Screen flow | DDN (MT01) | Spatial layout and mockup (VW15) | — |
-| dimensional.star@1 | Dimensional model (star / snowflake) | DDN (MT01) | Native ERD and separate ERD methods (VW02) | — |
-| quadrant.chart@1 | Quadrant chart | DDN (MT01) | Board and structured canvas (VW05) | — |
-| cynefin.domains@1 | Cynefin framework | DDN (MT01) | Board and structured canvas (VW05) | — |
-| packet.layout@1 | Packet layout | DDN (MT01) | Record and field table (VW07) | — |
-| block.grid@1 | Block diagram | DDN (MT01) | Architecture and topology (VW04) | — |
-| git.history@1 | Git history | DDN (MT01) | Timeline and calendar (VW09) | — |
-| agent.flow@1 | Agent workflow | DDN (MT01) | Process and flow (VW03) | — |
-| event.model@1 | Event model | DDN (MT01) | Timeline and calendar (VW09) | — |
-| railroad.syntax@1 | Railroad diagram | DDN (MT01) | Graph and concept map (VW01) | — |
-| kanban.board@1 | Kanban board | DDN (MT01) | Board and structured canvas (VW05) | — |
-| flow.metrics@1 | Flow metrics | DDN (MT01) | Board and structured canvas (VW05) | — |
-| resource.load@1 | Resource load | DDN (MT01) | Board and structured canvas (VW05) | — |
-| lineage.dataset@1 | Dataset lineage | DDN (MT01) | Board and structured canvas (VW05) | — |
-| incident.timeline@1 | Incident timeline | DDN (MT01) | Board and structured canvas (VW05) | — |
-| sipoc.table@1 | SIPOC table | DDN (MT01) | Board and structured canvas (VW05) | — |
-| pdca.cycle@1 | PDCA cycle | DDN (MT01) | Board and structured canvas (VW05) | — |
-| dmaic.project@1 | DMAIC project | DDN (MT01) | Board and structured canvas (VW05) | — |
-| eightd.report@1 | Eight disciplines report | DDN (MT01) | Board and structured canvas (VW05) | — |
-| whys.tree@1 | Five whys | DDN (MT01) | Board and structured canvas (VW05) | — |
-| a3.sheet@1 | A3 problem solving | DDN (MT01) | Board and structured canvas (VW05) | — |
-| force.field@1 | Force-field analysis | DDN (MT01) | Board and structured canvas (VW05) | — |
-| irel.diagram@1 | Interrelationship diagram | DDN (MT01) | Board and structured canvas (VW05) | — |
-| pdpc.chart@1 | Process decision program chart | DDN (MT01) | Board and structured canvas (VW05) | — |
-| backlog.list@1 | Product backlog | DDN (MT01) | Board and structured canvas (VW05) | — |
-| daily.board@1 | Daily progress inspection | DDN (MT01) | Board and structured canvas (VW05) | — |
-| review.sheet@1 | Sprint review | DDN (MT01) | Board and structured canvas (VW05) | — |
-| retro.board@1 | Retrospective board | DDN (MT01) | Board and structured canvas (VW05) | — |
-| dod.sheet@1 | Definition of Done sheet | DDN (MT01) | Board and structured canvas (VW05) | — |
-| burndown.chart@1 | Burndown chart | DDN (MT01) | Board and structured canvas (VW05) | — |
-| okr.tree@1 | OKR tree | DDN (MT01) | Board and structured canvas (VW05) | — |
-| ost.tree@1 | Opportunity solution tree | DDN (MT01) | Board and structured canvas (VW05) | — |
-| impact.map@1 | Impact map | DDN (MT01) | Board and structured canvas (VW05) | — |
-| exp.record@1 | Experiment record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| brain.record@1 | Brainstorm record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| affinity.record@1 | Affinity grouping record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| ngt.record@1 | Nominal group technique record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| mvote.record@1 | Multivoting record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| ooo.record@1 | 1-2-4-All record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| check.sheet@1 | Check sheet | DDN (MT01) | Board and structured canvas (VW05) | — |
-| spc.chart@1 | Control chart | DDN (MT01) | Board and structured canvas (VW05) | — |
-| qfd.house@1 | House of quality | DDN (MT01) | Board and structured canvas (VW05) | — |
-| kano.model@1 | Kano model | DDN (MT01) | Board and structured canvas (VW05) | — |
-| cohort.retention@1 | Cohort retention matrix | DDN (MT01) | Board and structured canvas (VW05) | — |
-| attribution.record@1 | Multi-touch attribution record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| spag.diagram@1 | Spaghetti diagram | DDN (MT01) | Board and structured canvas (VW05) | — |
-| qplan.sheet@1 | Quality plan | DDN (MT01) | Board and structured canvas (VW05) | — |
-| adr.log@1 | Architecture decision log | DDN (MT01) | Board and structured canvas (VW05) | — |
-| tm.model@1 | Threat model | DDN (MT01) | Board and structured canvas (VW05) | — |
-| csf.profile@1 | Cybersecurity profile | DDN (MT01) | Board and structured canvas (VW05) | — |
-| air.risk@1 | AI risk assessment | DDN (MT01) | Board and structured canvas (VW05) | — |
-| cte.map@1 | Control-to-evidence map | DDN (MT01) | Board and structured canvas (VW05) | — |
-| rrp.plan@1 | Risk response plan | DDN (MT01) | Board and structured canvas (VW05) | — |
-| pm.record@1 | Postmortem | DDN (MT01) | Board and structured canvas (VW05) | — |
-| req.board@1 | Request management | DDN (MT01) | Board and structured canvas (VW05) | — |
-| mon.board@1 | Monitoring snapshot | DDN (MT01) | Board and structured canvas (VW05) | — |
-| chg.log@1 | Change log | DDN (MT01) | Board and structured canvas (VW05) | — |
-| slr.review@1 | Service-level review | DDN (MT01) | Board and structured canvas (VW05) | — |
-| sup.record@1 | Supplier collaboration | DDN (MT01) | Board and structured canvas (VW05) | — |
-| val.plan@1 | Validation planning | DDN (MT01) | Board and structured canvas (VW05) | — |
-| rbac.record@1 | Role-based access record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| runlin.record@1 | Run lineage record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| prov.record@1 | Provenance record | DDN (MT01) | Board and structured canvas (VW05) | — |
-| term.glossary@1 | Linked glossary | DDN (MT01) | Board and structured canvas (VW05) | — |
-| smap.map@1 | Strategy map | DDN (MT01) | Board and structured canvas (VW05) | — |
-| scen.board@1 | Scenario board | DDN (MT01) | Board and structured canvas (VW05) | — |
-| dd.diamond@1 | Double Diamond | DDN (MT01) | Board and structured canvas (VW05) | — |
+| wireframe.ui@2 | Interface wireframe (twelve controls) | SBN (MT01) | Spatial layout and mockup (VW15) | — |
+| wireframe.flow@1 | Screen flow | SBN (MT01) | Spatial layout and mockup (VW15) | — |
+| dimensional.star@1 | Dimensional model (star / snowflake) | SBN (MT01) | Native ERD and separate ERD methods (VW02) | — |
+| quadrant.chart@1 | Quadrant chart | SBN (MT01) | Board and structured canvas (VW05) | — |
+| cynefin.domains@1 | Cynefin framework | SBN (MT01) | Board and structured canvas (VW05) | — |
+| packet.layout@1 | Packet layout | SBN (MT01) | Record and field table (VW07) | — |
+| block.grid@1 | Block diagram | SBN (MT01) | Architecture and topology (VW04) | — |
+| git.history@1 | Git history | SBN (MT01) | Timeline and calendar (VW09) | — |
+| agent.flow@1 | Agent workflow | SBN (MT01) | Process and flow (VW03) | — |
+| event.model@1 | Event model | SBN (MT01) | Timeline and calendar (VW09) | — |
+| railroad.syntax@1 | Railroad diagram | SBN (MT01) | Graph and concept map (VW01) | — |
+| kanban.board@1 | Kanban board | SBN (MT01) | Board and structured canvas (VW05) | — |
+| flow.metrics@1 | Flow metrics | SBN (MT01) | Board and structured canvas (VW05) | — |
+| resource.load@1 | Resource load | SBN (MT01) | Board and structured canvas (VW05) | — |
+| lineage.dataset@1 | Dataset lineage | SBN (MT01) | Board and structured canvas (VW05) | — |
+| incident.timeline@1 | Incident timeline | SBN (MT01) | Board and structured canvas (VW05) | — |
+| sipoc.table@1 | SIPOC table | SBN (MT01) | Board and structured canvas (VW05) | — |
+| pdca.cycle@1 | PDCA cycle | SBN (MT01) | Board and structured canvas (VW05) | — |
+| dmaic.project@1 | DMAIC project | SBN (MT01) | Board and structured canvas (VW05) | — |
+| eightd.report@1 | Eight disciplines report | SBN (MT01) | Board and structured canvas (VW05) | — |
+| whys.tree@1 | Five whys | SBN (MT01) | Board and structured canvas (VW05) | — |
+| a3.sheet@1 | A3 problem solving | SBN (MT01) | Board and structured canvas (VW05) | — |
+| force.field@1 | Force-field analysis | SBN (MT01) | Board and structured canvas (VW05) | — |
+| irel.diagram@1 | Interrelationship diagram | SBN (MT01) | Board and structured canvas (VW05) | — |
+| pdpc.chart@1 | Process decision program chart | SBN (MT01) | Board and structured canvas (VW05) | — |
+| backlog.list@1 | Product backlog | SBN (MT01) | Board and structured canvas (VW05) | — |
+| daily.board@1 | Daily progress inspection | SBN (MT01) | Board and structured canvas (VW05) | — |
+| review.sheet@1 | Sprint review | SBN (MT01) | Board and structured canvas (VW05) | — |
+| retro.board@1 | Retrospective board | SBN (MT01) | Board and structured canvas (VW05) | — |
+| dod.sheet@1 | Definition of Done sheet | SBN (MT01) | Board and structured canvas (VW05) | — |
+| burndown.chart@1 | Burndown chart | SBN (MT01) | Board and structured canvas (VW05) | — |
+| okr.tree@1 | OKR tree | SBN (MT01) | Board and structured canvas (VW05) | — |
+| ost.tree@1 | Opportunity solution tree | SBN (MT01) | Board and structured canvas (VW05) | — |
+| impact.map@1 | Impact map | SBN (MT01) | Board and structured canvas (VW05) | — |
+| exp.record@1 | Experiment record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| brain.record@1 | Brainstorm record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| affinity.record@1 | Affinity grouping record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| ngt.record@1 | Nominal group technique record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| mvote.record@1 | Multivoting record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| ooo.record@1 | 1-2-4-All record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| check.sheet@1 | Check sheet | SBN (MT01) | Board and structured canvas (VW05) | — |
+| spc.chart@1 | Control chart | SBN (MT01) | Board and structured canvas (VW05) | — |
+| qfd.house@1 | House of quality | SBN (MT01) | Board and structured canvas (VW05) | — |
+| kano.model@1 | Kano model | SBN (MT01) | Board and structured canvas (VW05) | — |
+| cohort.retention@1 | Cohort retention matrix | SBN (MT01) | Board and structured canvas (VW05) | — |
+| attribution.record@1 | Multi-touch attribution record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| spag.diagram@1 | Spaghetti diagram | SBN (MT01) | Board and structured canvas (VW05) | — |
+| qplan.sheet@1 | Quality plan | SBN (MT01) | Board and structured canvas (VW05) | — |
+| adr.log@1 | Architecture decision log | SBN (MT01) | Board and structured canvas (VW05) | — |
+| tm.model@1 | Threat model | SBN (MT01) | Board and structured canvas (VW05) | — |
+| csf.profile@1 | Cybersecurity profile | SBN (MT01) | Board and structured canvas (VW05) | — |
+| air.risk@1 | AI risk assessment | SBN (MT01) | Board and structured canvas (VW05) | — |
+| cte.map@1 | Control-to-evidence map | SBN (MT01) | Board and structured canvas (VW05) | — |
+| rrp.plan@1 | Risk response plan | SBN (MT01) | Board and structured canvas (VW05) | — |
+| pm.record@1 | Postmortem | SBN (MT01) | Board and structured canvas (VW05) | — |
+| req.board@1 | Request management | SBN (MT01) | Board and structured canvas (VW05) | — |
+| mon.board@1 | Monitoring snapshot | SBN (MT01) | Board and structured canvas (VW05) | — |
+| chg.log@1 | Change log | SBN (MT01) | Board and structured canvas (VW05) | — |
+| slr.review@1 | Service-level review | SBN (MT01) | Board and structured canvas (VW05) | — |
+| sup.record@1 | Supplier collaboration | SBN (MT01) | Board and structured canvas (VW05) | — |
+| val.plan@1 | Validation planning | SBN (MT01) | Board and structured canvas (VW05) | — |
+| rbac.record@1 | Role-based access record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| runlin.record@1 | Run lineage record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| prov.record@1 | Provenance record | SBN (MT01) | Board and structured canvas (VW05) | — |
+| term.glossary@1 | Linked glossary | SBN (MT01) | Board and structured canvas (VW05) | — |
+| smap.map@1 | Strategy map | SBN (MT01) | Board and structured canvas (VW05) | — |
+| scen.board@1 | Scenario board | SBN (MT01) | Board and structured canvas (VW05) | — |
+| dd.diamond@1 | Double Diamond | SBN (MT01) | Board and structured canvas (VW05) | — |

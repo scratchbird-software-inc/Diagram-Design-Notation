@@ -41,13 +41,13 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
     for (const j of journeysIn) {
         const kind = text(j.kind);
         if (kind && kind !== ATTRIBUTION_JOURNEY_KIND)
-            add('DDN-ATTRIBUTION-KIND', 'A journey kind must be journey', j.key, true);
+            add('SBN-ATTRIBUTION-KIND', 'A journey kind must be journey', j.key, true);
     }
     const notTouch = new Set();
     for (const o of touchesIn) {
         const kind = text(o.kind);
         if (kind && kind !== ATTRIBUTION_TOUCH_KIND) {
-            add('DDN-ATTRIBUTION-KIND', 'A touch kind must be touch', o.key, true);
+            add('SBN-ATTRIBUTION-KIND', 'A touch kind must be touch', o.key, true);
             notTouch.add(o.key);
             notDrawn.push(`${text(o.title) || 'Untitled'} (kind written: ${kind})`);
         }
@@ -55,7 +55,7 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
     // The nesting: a journey inside a journey, an object inside an object (errors, flagged once). The first journey that lists an object holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-ATTRIBUTION-OUTSIDE', message, k, true);
+        add('SBN-ATTRIBUTION-OUTSIDE', message, k, true);
     } };
     for (const j of journeysIn)
         for (const m of j.members)
@@ -73,14 +73,14 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
     // The options.
     const words = text(options.models).split(',').map(w => w.trim()).filter(Boolean), models = [];
     if (!words.length)
-        add('DDN-ATTRIBUTION-MODELS', 'No attribution model is written', undefined, false, true);
+        add('SBN-ATTRIBUTION-MODELS', 'No attribution model is written', undefined, false, true);
     for (const w of words) {
         if (!ATTRIBUTION_MODELS.includes(w)) {
-            add('DDN-ATTRIBUTION-MODELS', `Unknown model word: ${w}`, undefined, true);
+            add('SBN-ATTRIBUTION-MODELS', `Unknown model word: ${w}`, undefined, true);
             notDrawn.push(`Model not read: ${w}`);
         }
         else if (models.includes(w)) {
-            add('DDN-ATTRIBUTION-MODELS', `The model ${w} is listed twice`, undefined, true);
+            add('SBN-ATTRIBUTION-MODELS', `The model ${w} is listed twice`, undefined, true);
             notDrawn.push(`Model listed twice: ${w}`);
         }
         else
@@ -92,28 +92,28 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
         add(code, message + `, not ${text(v)}`, undefined, true);
         return undefined;
     } return n; };
-    const f = read(options.first, n => n <= 100, 'DDN-ATTRIBUTION-WEIGHTS', 'position_first must be a number from 0 to 100'), l = read(options.last, n => n <= 100, 'DDN-ATTRIBUTION-WEIGHTS', 'position_last must be a number from 0 to 100');
+    const f = read(options.first, n => n <= 100, 'SBN-ATTRIBUTION-WEIGHTS', 'position_first must be a number from 0 to 100'), l = read(options.last, n => n <= 100, 'SBN-ATTRIBUTION-WEIGHTS', 'position_last must be a number from 0 to 100');
     const weights = f !== undefined && l !== undefined && f + l <= 100;
     if (f !== undefined && l !== undefined && f + l > 100)
-        add('DDN-ATTRIBUTION-WEIGHTS', 'position_first and position_last together must be at most 100', undefined, true);
+        add('SBN-ATTRIBUTION-WEIGHTS', 'position_first and position_last together must be at most 100', undefined, true);
     if (models.includes('position') && (missing(options.first) || missing(options.last)))
-        add('DDN-ATTRIBUTION-WEIGHTS', 'position needs position_first and position_last', undefined, false, true);
-    const h = read(options.halfLife, n => n > 0, 'DDN-ATTRIBUTION-HALFLIFE', 'decay_half_life must be a number above 0');
+        add('SBN-ATTRIBUTION-WEIGHTS', 'position needs position_first and position_last', undefined, false, true);
+    const h = read(options.halfLife, n => n > 0, 'SBN-ATTRIBUTION-HALFLIFE', 'decay_half_life must be a number above 0');
     if (models.includes('decay') && missing(options.halfLife))
-        add('DDN-ATTRIBUTION-HALFLIFE', 'decay needs decay_half_life', undefined, false, true);
+        add('SBN-ATTRIBUTION-HALFLIFE', 'decay needs decay_half_life', undefined, false, true);
     // The journeys and their touches in the order written.
     const titles = new Set(), channels = [], firstTouch = new Map();
     const journeys = journeysIn.map(j => {
         const title = text(j.title), id = same(title);
         if (id) {
             if (titles.has(id))
-                add('DDN-ATTRIBUTION-DUPLICATE', `Two journeys have the same title: ${title}`, j.key);
+                add('SBN-ATTRIBUTION-DUPLICATE', `Two journeys have the same title: ${title}`, j.key);
             else
                 titles.add(id);
         }
         const value = missing(j.value) ? 1 : num(j.value);
         if (value === undefined)
-            add('DDN-ATTRIBUTION-VALUE', `The value must be a number that is not negative, not ${text(j.value)}`, j.key, true);
+            add('SBN-ATTRIBUTION-VALUE', `The value must be a number that is not negative, not ${text(j.value)}`, j.key, true);
         const touches = [];
         for (const m of j.members) {
             const o = byKey.get(m);
@@ -121,11 +121,11 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
                 continue;
             const channel = text(o.channel), day = missing(o.day) ? undefined : num(o.day);
             if (!channel)
-                add('DDN-ATTRIBUTION-CHANNEL', 'This touch has no channel', o.key, false, true);
+                add('SBN-ATTRIBUTION-CHANNEL', 'This touch has no channel', o.key, false, true);
             if (!missing(o.day) && day === undefined)
-                add('DDN-ATTRIBUTION-DAY', `The day must be a number that is not negative, not ${text(o.day)}`, o.key, true);
+                add('SBN-ATTRIBUTION-DAY', `The day must be a number that is not negative, not ${text(o.day)}`, o.key, true);
             else if (missing(o.day) && models.includes('decay'))
-                add('DDN-ATTRIBUTION-DAY', 'decay needs a day on every touch', o.key, false, true);
+                add('SBN-ATTRIBUTION-DAY', 'decay needs a day on every touch', o.key, false, true);
             if (!channels.includes(channel)) {
                 channels.push(channel);
                 firstTouch.set(channel, o.key);
@@ -133,7 +133,7 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
             touches.push({ key: o.key, channel, day, dayWritten: missing(o.day) ? '' : text(o.day), note: text(o.note) });
         }
         if (!touches.length)
-            add('DDN-ATTRIBUTION-EMPTY', 'No touch in this journey', j.key);
+            add('SBN-ATTRIBUTION-EMPTY', 'No touch in this journey', j.key);
         return { key: j.key, title, note: text(j.note), badKind: text(j.kind) !== '' && text(j.kind) !== ATTRIBUTION_JOURNEY_KIND ? text(j.kind) : '', value, isDefault: missing(j.value), valueWritten: value === undefined ? text(j.value) : '', touches };
     });
     for (const o of touchesIn)
@@ -142,7 +142,7 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
             notDrawn.push(`Outside every journey: ${[text(o.title), 'channel ' + text(o.channel)].filter(Boolean).join(', ')}`);
         }
     if (!journeysIn.length)
-        add('DDN-ATTRIBUTION-EMPTY', 'No journey is written');
+        add('SBN-ATTRIBUTION-EMPTY', 'No journey is written');
     // Channels that differ only by capital letters.
     const folded = new Map();
     for (const c of channels)
@@ -150,7 +150,7 @@ export function computeAttribution(journeysIn, touchesIn, options = {}) {
             folded.set(c.toLowerCase(), [...(folded.get(c.toLowerCase()) ?? []), c]);
     for (const list of folded.values())
         if (list.length > 1)
-            add('DDN-ATTRIBUTION-CHANNEL', `Channel names differ only by capital letters: ${list.join(', ')}`, firstTouch.get(list[1]));
+            add('SBN-ATTRIBUTION-CHANNEL', `Channel names differ only by capital letters: ${list.join(', ')}`, firstTouch.get(list[1]));
     if (!models.length)
         notDrawn.push('No attribution model is written: no credit is drawn');
     // The columns, one for each listed model that can be worked out; a journey that cannot be worked out is left out of that column and written under the table.

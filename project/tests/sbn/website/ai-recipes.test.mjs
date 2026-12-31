@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const {verifySource}=await import(pathToFileURL(join(root,'tooling/website/verify-ddn.mjs')).href);
+const {verifySource}=await import(pathToFileURL(join(root,'tooling/website/verify-sbn.mjs')).href);
 const catalogue=JSON.parse(readFileSync(join(root,'website/gallery/catalogue.json'),'utf8'));
 const recipeDir=join(root,'tooling/website/content/ai-recipes'),out=join(root,'website/guide/ai');
 const names=readdirSync(recipeDir).filter(f=>f.endsWith('.txt'));
@@ -21,12 +21,12 @@ test('the AI recipe files are current, small, and the quick card is short',()=>{
     for(const name of names)assert.ok(existsSync(join(out,name)),name+' is published');
 });
 
-test('every recipe example is valid DDN for the diagram type it names',async()=>{
+test('every recipe example is valid SBN for the diagram type it names',async()=>{
     for(const name of names){
         const id=catalogue.profiles.find(p=>slug(p.id)===name.slice(0,-4)).id;
         const text=readFileSync(join(recipeDir,name),'utf8');
         const example=/EXAMPLE:\n([\s\S]*?)\nNOTES:\n/.exec(text)[1];
-        assert.ok(example.startsWith('version ddn-next-1'),name+' starts with the version line');
+        assert.ok(example.startsWith('version sbnd_v1.00'),name+' starts with the version line');
         // The example uses the type either by name (view X as ID) or by its own short form (erd, mindmap, bar).
         const short={'erd.crowfoot@1':/^erd /m,'mindmap.basic@1':/^mindmap /m};
         assert.ok(example.includes(id)||short[id]?.test(example),name+' uses '+id);

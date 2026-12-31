@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/decision.js')));
-const example=readFileSync('website/examples/basics/235-decision-history.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/decision.js')));
+const example=readFileSync('website/examples/basics/235-decision-history.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -18,7 +18,7 @@ const obj=(id,title,x,pad=8)=>`${' '.repeat(pad)}element ${id} as object${title?
 const dec=(id,title,x={},kids=[])=>`    element ${id} as container${title?' : '+title:''}\n        with\n${meta({kind:'decision',...x},12)}\n`+kids.map(([t,y],k)=>obj(`${id}k${k}`,t,y)).join('');
 const alt=(title,reason,chosen,x={})=>[title,{kind:'alternative',reason,chosen,...x}],app=(name,role,date,x={})=>[name,{kind:'approval',role,date,...x}],ev=(t,x={})=>[t,{kind:'evidence',...x}],ch=(t,x={})=>[t,{kind:'change',...x}];
 const link=(from,to,x={})=>`    connect ${from} to ${to} as assoc\n        with\n${meta({kind:'supersedes',...x},12)}\n`;
-const view=(...parts)=>`version ddn-next-1\n\nview V as decision.history@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as decision.history@1\n    with\n        id "v"\n${parts.join('')}`;
 const D=(id,title,status,x={},kids=[])=>dec(id,title,{date:'2026-01-01',status,question:'Q?',...x},kids);
 const okChoice=[alt('Yes','Because.','yes'),app('Ana','Chair','2026-01-02')];
 const ok=D('A','Old','superseded',{},[alt('Yes','Because.','yes')])+D('B','New','accepted',{},okChoice)+link('B','A');
@@ -54,10 +54,10 @@ test('the plain checks are written in their exact words, in the order of the dec
  assert.deepEqual(r.checks.map(c=>c.text),['D1 Use a spreadsheet: no successor']);
  const t=worked({b:{members:['ba0','ba1']},ba0:{chosen:'no'}},[]);
  assert.ok(t.checks.some(c=>c.text==='D2 Use a database: no choice'),JSON.stringify(t.checks));assert.ok(t.checks.some(c=>c.text==='D2 Use a database: no approval'));
- assert.ok(t.issues.filter(i=>i.code==='DDN-DECISION-GAP').every(i=>!i.error&&!i.incomplete));
+ assert.ok(t.issues.filter(i=>i.code==='SBN-DECISION-GAP').every(i=>!i.error&&!i.incomplete));
  const u=worked({a:{status:'accepted'}});
  assert.deepEqual(u.checks.map(c=>[c.text,c.error]),[['D1 Use a spreadsheet: status words disagree (accepted, but superseded by D2)',true]]);
- assert.ok(u.issues.some(i=>i.code==='DDN-DECISION-STATUS'&&i.error));
+ assert.ok(u.issues.some(i=>i.code==='SBN-DECISION-STATUS'&&i.error));
 });
 test('a rejected or proposed decision that is superseded raises no check, and a decision may be the older end of several supersessions',()=>{
  const r=worked({a:{status:'rejected'}},[{key:'l1',from:'b',to:'a'},{key:'l2',from:'c',to:'a'}]);
@@ -73,12 +73,12 @@ test('supersession cycles: a direct one, a long one, and a chain that is not a c
 test('links: one for each ordered pair, two different decisions, only drawn decisions, kind supersedes',()=>{
  const r=worked({},[{key:'l1',from:'b',to:'a'},{key:'l2',from:'b',to:'a'},{key:'l3',from:'b',to:'b'},{key:'l4',from:'b',to:'ba0'},{key:'l5',from:'c',to:'a',kind:'replaces'},{key:'l6',from:'c',to:'b',kind:'supersedes'}]);
  assert.deepEqual(r.links.map(l=>[l.from,l.to]),[[1,0],[2,1]]);
- assert.equal(r.issues.filter(i=>i.code==='DDN-DECISION-SUPERSEDES'&&i.error).length,4);assert.equal(r.notDrawn.filter(l=>/Supersession left out/.test(l)).length,4);
+ assert.equal(r.issues.filter(i=>i.code==='SBN-DECISION-SUPERSEDES'&&i.error).length,4);assert.equal(r.notDrawn.filter(l=>/Supersession left out/.test(l)).length,4);
 });
 test('the limits: what is over a limit is not drawn, is listed and is an error once',()=>{
  const many=Array.from({length:7},(_,i)=>({key:'o'+i,title:'Option '+i,kind:'alternative',reason:'r',members:[]}));
  const r=q.computeDecision([{key:'d',title:'D',kind:'decision',date:'x',status:'proposed',question:'Q?',members:many.map(o=>o.key)}],many,[]);
- assert.equal(r.decisions[0].alternatives.length,6);assert.equal(r.issues.filter(i=>i.code==='DDN-DECISION-LIMIT').length,1);assert.ok(r.notDrawn.some(l=>/Beyond the limit of 6 \(alternative of D\): Option 6/.test(l)));
+ assert.equal(r.decisions[0].alternatives.length,6);assert.equal(r.issues.filter(i=>i.code==='SBN-DECISION-LIMIT').length,1);assert.ok(r.notDrawn.some(l=>/Beyond the limit of 6 \(alternative of D\): Option 6/.test(l)));
  const full=Array.from({length:7},(_,i)=>({key:'p'+i,title:'Person '+i,kind:'approval',role:'Role '+i,date:'Date '+i,note:'Note '+i,members:[]}));
  const f=q.computeDecision([{key:'d',title:'D',kind:'decision',date:'x',status:'proposed',question:'Q?',members:full.map(o=>o.key)}],full,[]);
  assert.ok(f.notDrawn.some(l=>l.includes('Person 6')&&l.includes('Role: Role 6')&&l.includes('Date: Date 6')&&l.includes('Note: Note 6')));
@@ -89,22 +89,22 @@ test('the limits: what is over a limit is not drawn, is listed and is an error o
  const g=q.computeDecision(ds2,[kid],[]).notDrawn.join('\n');
  for(const w of ['when 20','Q20?','Why 20','N20','Kid','Kid reason']) assert.ok(g.includes(w),w);
  const ds=Array.from({length:21},(_,i)=>({key:'d'+i,title:'D'+i,kind:'decision',date:'x',status:'proposed',question:'Q?',members:[]}));
- const s=q.computeDecision(ds,[],[]);assert.equal(s.decisions.length,20);assert.ok(s.notDrawn.some(l=>/Decision beyond the limit of 20: D20/.test(l)));assert.equal(s.issues.filter(i=>i.code==='DDN-DECISION-LIMIT').length,1);
+ const s=q.computeDecision(ds,[],[]);assert.equal(s.decisions.length,20);assert.ok(s.notDrawn.some(l=>/Decision beyond the limit of 20: D20/.test(l)));assert.equal(s.issues.filter(i=>i.code==='SBN-DECISION-LIMIT').length,1);
  const t=q.computeDecision(ds,[],[{key:'l',from:'d0',to:'d20'}]);assert.equal(t.links.length,0,'a link to a decision beyond the limit is left out');
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-DECISION-DECISION',ok+dec('X','Extra',{status:'proposed',question:'Q?'})],
-  ['DDN-DECISION-DECISION',ok+dec('X','Extra',{date:'2026',question:'Q?'})],
-  ['DDN-DECISION-DECISION',ok+dec('X','Extra',{date:'2026',status:'proposed'})],
-  ['DDN-DECISION-KIND',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[['Unfinished',{note:'no kind'}]])],
-  ['DDN-DECISION-ALTERNATIVE',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[alt(undefined,'r')])],
-  ['DDN-DECISION-ALTERNATIVE',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[alt('Yes',undefined)])],
-  ['DDN-DECISION-APPROVAL',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[app(undefined,'Chair','d')])],
-  ['DDN-DECISION-APPROVAL',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[app('Ana',undefined,'d')])],
-  ['DDN-DECISION-APPROVAL',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[app('Ana','Chair',undefined)])],
-  ['DDN-DECISION-TEXT',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[ev(undefined)])],
-  ['DDN-DECISION-TEXT',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[ch(undefined)])],
+  ['SBN-DECISION-DECISION',ok+dec('X','Extra',{status:'proposed',question:'Q?'})],
+  ['SBN-DECISION-DECISION',ok+dec('X','Extra',{date:'2026',question:'Q?'})],
+  ['SBN-DECISION-DECISION',ok+dec('X','Extra',{date:'2026',status:'proposed'})],
+  ['SBN-DECISION-KIND',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[['Unfinished',{note:'no kind'}]])],
+  ['SBN-DECISION-ALTERNATIVE',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[alt(undefined,'r')])],
+  ['SBN-DECISION-ALTERNATIVE',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[alt('Yes',undefined)])],
+  ['SBN-DECISION-APPROVAL',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[app(undefined,'Chair','d')])],
+  ['SBN-DECISION-APPROVAL',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[app('Ana',undefined,'d')])],
+  ['SBN-DECISION-APPROVAL',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[app('Ana','Chair',undefined)])],
+  ['SBN-DECISION-TEXT',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[ev(undefined)])],
+  ['SBN-DECISION-TEXT',ok+dec('X','Extra',{date:'d',status:'proposed',question:'Q?'},[ch(undefined)])],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
@@ -112,40 +112,40 @@ test('each wrong value is an error and each other rule gives its code and severi
  assert.deepEqual(codes(await run(ok)),[]);
  const x=(kids=[],o={})=>ok+D('X','Extra','proposed',o,kids);
  const cases=[
-  ['DDN-DECISION-DECISION','error',x([],{kind:'ruling'})],
-  ['DDN-DECISION-DECISION','error',x([],{status:'approved'})],
-  ['DDN-DECISION-DECISION','warning',x([],{})+D('Y','extra','proposed')],
-  ['DDN-DECISION-KIND','error',x([['Odd',{kind:'task'}]])],
-  ['DDN-DECISION-ALTERNATIVE','error',x([alt('Yes','r','maybe')])],
-  ['DDN-DECISION-ALTERNATIVE','error',x([alt('Yes','r','yes'),alt('No','r','yes')])],
-  ['DDN-DECISION-SUPERSEDES','error',ok+link('A','B')],
-  ['DDN-DECISION-SUPERSEDES','error',ok+link('B','B')],
-  ['DDN-DECISION-SUPERSEDES','error',ok+link('B','A',{note:'again'})],
-  ['DDN-DECISION-SUPERSEDES','error',x([alt('Yes','r')])+link('X','Xk0')],
-  ['DDN-DECISION-SUPERSEDES','error',x()+link('X','B',{kind:'replaces'})],
-  ['DDN-DECISION-STATUS','error',D('A','Old','accepted',{},okChoice)+D('B','New','accepted',{},okChoice)+link('B','A')],
-  ['DDN-DECISION-GAP','warning',D('A','Old','accepted',{},[alt('Yes','r')])],
-  ['DDN-DECISION-GAP','warning',D('A','Old','accepted',{},[alt('Yes','r','yes')])],
-  ['DDN-DECISION-GAP','warning',D('A','Old','superseded',{},[])],
-  ['DDN-DECISION-OUTSIDE','error',ok+obj('Z','Stray',{kind:'alternative',reason:'r'},4)],
-  ['DDN-DECISION-OUTSIDE','error',ok+`    element Q as container : Outer\n        with\n${meta({kind:'decision',date:'d',status:'proposed',question:'Q?'},12)}\n        element R as container : Inner\n            with\n${meta({kind:'decision',date:'d',status:'proposed',question:'Q?'},16)}\n`],
-  ['DDN-DECISION-LIMIT','error',x(Array.from({length:7},(_,i)=>alt('Option '+i,'r')))],
-  ['DDN-DECISION-LIMIT','error',x(Array.from({length:9},(_,i)=>ev('E'+i)))],
-  ['DDN-DECISION-LIMIT','error',x(Array.from({length:9},(_,i)=>ch('C'+i)))],
-  ['DDN-DECISION-LIMIT','error',x(Array.from({length:7},(_,i)=>app('P'+i,'r','d')))],
-  ['DDN-DECISION-EMPTY','warning',obj('H1','Stray',{kind:'alternative',reason:'r'},4)],
+  ['SBN-DECISION-DECISION','error',x([],{kind:'ruling'})],
+  ['SBN-DECISION-DECISION','error',x([],{status:'approved'})],
+  ['SBN-DECISION-DECISION','warning',x([],{})+D('Y','extra','proposed')],
+  ['SBN-DECISION-KIND','error',x([['Odd',{kind:'task'}]])],
+  ['SBN-DECISION-ALTERNATIVE','error',x([alt('Yes','r','maybe')])],
+  ['SBN-DECISION-ALTERNATIVE','error',x([alt('Yes','r','yes'),alt('No','r','yes')])],
+  ['SBN-DECISION-SUPERSEDES','error',ok+link('A','B')],
+  ['SBN-DECISION-SUPERSEDES','error',ok+link('B','B')],
+  ['SBN-DECISION-SUPERSEDES','error',ok+link('B','A',{note:'again'})],
+  ['SBN-DECISION-SUPERSEDES','error',x([alt('Yes','r')])+link('X','Xk0')],
+  ['SBN-DECISION-SUPERSEDES','error',x()+link('X','B',{kind:'replaces'})],
+  ['SBN-DECISION-STATUS','error',D('A','Old','accepted',{},okChoice)+D('B','New','accepted',{},okChoice)+link('B','A')],
+  ['SBN-DECISION-GAP','warning',D('A','Old','accepted',{},[alt('Yes','r')])],
+  ['SBN-DECISION-GAP','warning',D('A','Old','accepted',{},[alt('Yes','r','yes')])],
+  ['SBN-DECISION-GAP','warning',D('A','Old','superseded',{},[])],
+  ['SBN-DECISION-OUTSIDE','error',ok+obj('Z','Stray',{kind:'alternative',reason:'r'},4)],
+  ['SBN-DECISION-OUTSIDE','error',ok+`    element Q as container : Outer\n        with\n${meta({kind:'decision',date:'d',status:'proposed',question:'Q?'},12)}\n        element R as container : Inner\n            with\n${meta({kind:'decision',date:'d',status:'proposed',question:'Q?'},16)}\n`],
+  ['SBN-DECISION-LIMIT','error',x(Array.from({length:7},(_,i)=>alt('Option '+i,'r')))],
+  ['SBN-DECISION-LIMIT','error',x(Array.from({length:9},(_,i)=>ev('E'+i)))],
+  ['SBN-DECISION-LIMIT','error',x(Array.from({length:9},(_,i)=>ch('C'+i)))],
+  ['SBN-DECISION-LIMIT','error',x(Array.from({length:7},(_,i)=>app('P'+i,'r','d')))],
+  ['SBN-DECISION-EMPTY','warning',obj('H1','Stray',{kind:'alternative',reason:'r'},4)],
  ];
  for(const [code,severity,...parts] of cases){const r=await run(...parts),d=await draft(...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.ok(r.diagnostics.some(g=>g.code===code&&g.severity===severity),code+' '+severity+' '+JSON.stringify(r.diagnostics.filter(g=>g.code===code)));assert.ok(d.diagnostics.some(g=>g.code===code&&g.severity===severity),code+' while drafting');}
- const none=await verify(view(),'review');assert.ok(codes(none).includes('DDN-DECISION-EMPTY'));
- const cyc=await run(D('A','One','proposed')+D('B','Two','proposed')+link('A','B')+link('B','A'));assert.ok(cyc.diagnostics.filter(d=>d.code==='DDN-DECISION-SUPERSEDES'&&d.severity==='error').length>=2,JSON.stringify(cyc.diagnostics));
+ const none=await verify(view(),'review');assert.ok(codes(none).includes('SBN-DECISION-EMPTY'));
+ const cyc=await run(D('A','One','proposed')+D('B','Two','proposed')+link('A','B')+link('B','A'));assert.ok(cyc.diagnostics.filter(d=>d.code==='SBN-DECISION-SUPERSEDES'&&d.severity==='error').length>=2,JSON.stringify(cyc.diagnostics));
 });
 test('a decision with no title (a model built another way: in source the name of an element is its id) is a warning while drafting and an error in a review, and is drawn as no title',()=>{
  const r=q.computeDecision([{key:'s',title:'',kind:'decision',date:'d',status:'proposed',question:'Q?',members:[]}],[],[]);
- assert.equal(r.decisions.length,1);assert.deepEqual(r.issues.filter(i=>i.code==='DDN-DECISION-DECISION').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);assert.deepEqual(r.checks,[]);
+ assert.equal(r.decisions.length,1);assert.deepEqual(r.issues.filter(i=>i.code==='SBN-DECISION-DECISION').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);assert.deepEqual(r.checks,[]);
 });
 test('an object inside an object and an object outside every decision are reported',()=>{
  const r=q.computeDecision([{key:'d',title:'D',kind:'decision',date:'x',status:'proposed',question:'Q?',members:['a']}],[{key:'a',title:'A',kind:'alternative',reason:'r',members:['b']},{key:'b',title:'B',kind:'alternative',reason:'r',members:[]}],[]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-DECISION-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);assert.ok(r.notDrawn.some(l=>/Outside every decision/.test(l)));
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-DECISION-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);assert.ok(r.notDrawn.some(l=>/Outside every decision/.test(l)));
 });
 test('there is no diagnostic about how good or recent a decision is, nothing is ordered by date, and nothing is signed',async()=>{
  const odd=D('A','Old','proposed',{date:'2099-12-31'})+D('B','New','proposed',{date:'1999-01-01'});

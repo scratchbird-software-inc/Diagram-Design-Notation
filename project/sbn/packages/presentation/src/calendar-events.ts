@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { CAL_LINES, CAL_WEEKDAY_NAMES, calCivil, calCount, calIso, computeCalendar, type CalEntry, type CalKind, type CalMark } from '../../profiles/src/calevents.js';
 import { themeInfo } from '../../defaults/src/index.js';
 import { changed, graphLabelBounds, mark } from './graph-common.js';

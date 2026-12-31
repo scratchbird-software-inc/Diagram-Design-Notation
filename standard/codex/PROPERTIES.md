@@ -1,6 +1,6 @@
 # Settable and derived properties
 
-Every row has exact type/limits in the linked machine schema. `absent` is intentional, not an unspecified default. A derived/session record cannot be authored in the DDN file. Structured members are exhaustively indexed in property-codex.json.
+Every row has exact type/limits in the linked machine schema. `absent` is intentional, not an unspecified default. A derived/session record cannot be authored in the SBN file. Structured members are exhaustively indexed in property-codex.json.
 
 | Owner | Property | Default or absence | CSS | Storage | Meaning |
 |---|---|---|---|---|---|
@@ -67,7 +67,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | definition | `draft.text` | {"kind":"literal","value":""} | false | authored | Exact free-form field draft, independent of parsed members and typography. |
 | definition | `draft.source_revision` | {"kind":"literal","value":null} | false | authored | Revision whose field draft conversion reconciliation will compare. |
 | definition | `defaults.body` | {"kind":"context","rule":"title for native ERD; columns for other table-capable roles with supplied structured rows; notes for text/sticky roles; title otherwise. Explicit override wins."} | false | authored | title for native ERD; columns for other table-capable roles with supplied structured rows; notes for text/sticky roles; title otherwise. Explicit override wins. |
-| view_definition | `profile` | {"kind":"literal","value":"ddn@1"} | false | authored | Exact versioned profile; subtype selection resolves this without guessing from contents. |
+| view_definition | `profile` | {"kind":"literal","value":"sbn@1"} | false | authored | Exact versioned profile; subtype selection resolves this without guessing from contents. |
 | view_definition | `subtype` | {"kind":"literal","value":[]} | false | authored | Ordered registered subtype ancestor chain under the selected method; empty uses profile route. |
 | view_definition | `sources` | {"kind":"literal","value":[]} | false | authored | Explicit source collections/data bindings available to this view; imports do not auto-select everything. |
 | view_definition | `selection.mode` | {"kind":"literal","value":"explicit"} | false | authored | Explicit refs or all definitions in declared sources, then scoped filters/exclusions. |
@@ -100,9 +100,9 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `display` | {"kind":"literal","value":{}} | true | authored | Profile display controls; hiding details never deletes semantic content. |
 | view_definition | `legend` | {"kind":"literal","value":{}} | true | authored | Mode, keys, width and placement under profile contract. |
 | view_definition | `projection.defaults` | {"kind":"literal","value":{}} | true | authored | CSS-eligible presentation-only projection defaults; facts and bindings are excluded. |
-| workarea | `method` | {"kind":"literal","value":"ddn"} | false | authored | Selected method route; omitted method is native DDN. |
+| workarea | `method` | {"kind":"literal","value":"sbn"} | false | authored | Selected method route; omitted method is native SBN. |
 | workarea | `allowed_profiles` | {"kind":"literal","value":[]} | false | authored | Optional narrowing of registered method routes; empty means all routes permitted by that method. |
-| workarea | `allow_foreign_views` | {"kind":"context","rule":"true when the active method is ddn; false for foreign methods. Explicit true cannot waive profile rules."} | false | authored | true when the active method is ddn; false for foreign methods. Explicit true cannot waive profile rules. |
+| workarea | `allow_foreign_views` | {"kind":"context","rule":"true when the active method is sbn; false for foreign methods. Explicit true cannot waive profile rules."} | false | authored | true when the active method is sbn; false for foreign methods. Explicit true cannot waive profile rules. |
 | workarea | `extent.mode` | {"kind":"literal","value":"grow"} | false | authored | Automatic surface growth or explicit fixed bounds; independent of viewport size. |
 | workarea | `extent.bounds` | {"kind":"literal","value":{"x":0,"y":0,"width":1280,"height":800}} | false | authored | Initial/reference bounds; fixed mode uses them as the navigable workarea bounds. |
 | workarea | `extent.padding` | {"kind":"literal","value":64} | false | authored | Margin around placed content when growing extents. |
@@ -286,7 +286,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | view_definition | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for this view's items; without it the workarea theme applies. An element's or appearance's own theme wins. base, neutral, dark, night, forest, high-contrast-light, high-contrast-dark or default. |
 | view_placement | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for this placed view's frame on the workarea canvas only; it does not change the view's items. |
 | appearance | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for this one use of an element in one view; wins over the element's, the view's and the workarea's theme. |
-| workarea | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for the whole workarea: base, neutral, dark, night, forest, high-contrast-light or high-contrast-dark (default sets no colours). Reaches every view without its own theme and every element drawn there; an unknown name warns (DDN-THEME-UNKNOWN) and is drawn as default. |
+| workarea | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for the whole workarea: base, neutral, dark, night, forest, high-contrast-light or high-contrast-dark (default sets no colours). Reaches every view without its own theme and every element drawn there; an unknown name warns (SBN-THEME-UNKNOWN) and is drawn as default. |
 | publication | `style.theme` | {"kind":"literal","value":"default"} | true | authored | Theme for the publication's output chrome only; it does not change the items of included views. |
 | definition | `style.font` | {"kind":"literal","value":"sans"} | true | authored | Registered family or registered font asset; never an arbitrary fetch URL. |
 | view_definition | `style.font` | {"kind":"literal","value":"sans"} | true | authored | Registered family or registered font asset; never an arbitrary fetch URL. |
@@ -528,8 +528,8 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | viewer | `playback` | {"kind":"literal","value":{"time":0,"paused":true,"speed":1}} | false | session | Read-only retained trace playback; trace omitted means none selected. |
 | publication | `capture.viewport` | {"kind":"absent"} | false | authored | Frozen nonzero viewport dimensions required for a single-target viewport capture. |
 | publication | `capture.contexts` | {"kind":"literal","value":[]} | false | authored | Per-target frozen cameras/sizes for multiple viewport targets; target IDs must be unique. |
-| view_definition | `verification.purpose` | {"kind":"literal","value":"conceptual"} | false | authored | Registered completeness purpose; foreign profiles retain their own rules, and deployment readiness is explicit. conceptual for native DDN; registered completion purpose of the selected foreign profile otherwise |
-| publication | `verification.purpose` | {"kind":"literal","value":"conceptual"} | false | authored | Registered completeness purpose; foreign profiles retain their own rules, and deployment readiness is explicit. conceptual for native DDN; registered completion purpose of the selected foreign profile otherwise |
+| view_definition | `verification.purpose` | {"kind":"literal","value":"conceptual"} | false | authored | Registered completeness purpose; foreign profiles retain their own rules, and deployment readiness is explicit. conceptual for native SBN; registered completion purpose of the selected foreign profile otherwise |
+| publication | `verification.purpose` | {"kind":"literal","value":"conceptual"} | false | authored | Registered completeness purpose; foreign profiles retain their own rules, and deployment readiness is explicit. conceptual for native SBN; registered completion purpose of the selected foreign profile otherwise |
 | view_definition | `defaults` | {"kind":"literal","value":[]} | false | authored | Ordered explicit file-default Style records (kind defaults); last matching declaration wins at this provider tier. |
 | workarea | `defaults` | {"kind":"literal","value":[]} | false | authored | Ordered explicit file-default Style records (kind defaults); last matching declaration wins at this provider tier. |
 | publication | `defaults` | {"kind":"literal","value":[]} | false | authored | Ordered explicit file-default Style records (kind defaults); last matching declaration wins at this provider tier. |
@@ -760,7 +760,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | appearance | `route.curve` | {"kind":"absent"} | false | authored | Retained route curve; admitted only by the selected profile and mark. |
 | appearance | `route.curve_tension` | {"kind":"absent"} | false | authored | Retained route curve_tension; admitted only by the selected profile and mark. |
 | appearance | `route.curve_radius` | {"kind":"absent"} | false | authored | Retained route curve_radius; admitted only by the selected profile and mark. |
-| file | `version` | {"kind":"literal","value":"ddn-next-1"} | false | authored | Typed file version; dedicated source declaration, not CSS. |
+| file | `version` | {"kind":"literal","value":"sbnd_v1.00"} | false | authored | Typed file version; dedicated source declaration, not CSS. |
 | file | `workarea` | {"kind":"absent"} | false | authored | Typed file workarea; dedicated source declaration, not CSS. |
 | file | `includes` | {"kind":"absent"} | false | authored | Typed file includes; dedicated source declaration, not CSS. |
 | file | `style` | {"kind":"absent"} | false | authored | Typed file style; dedicated source declaration, not CSS. |
@@ -821,7 +821,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | template | `view` | {"kind":"absent"} | false | authored | Typed template view; dedicated source declaration, not CSS. |
 | template | `method` | {"kind":"absent"} | false | authored | Typed template method; dedicated source declaration, not CSS. |
 | template | `profile` | {"kind":"absent"} | false | authored | Typed template profile; dedicated source declaration, not CSS. |
-| template | `version` | {"kind":"literal","value":"ddn-next-1"} | false | authored | Typed template version; dedicated source declaration, not CSS. |
+| template | `version` | {"kind":"literal","value":"sbnd_v1.00"} | false | authored | Typed template version; dedicated source declaration, not CSS. |
 | document | `design.state` | {"kind":"literal","value":"draft"} | false | authored | User-set lifecycle; draft → in-progress → in-review → accepted. Review requires complete verified content; accepted records at/by. |
 | document | `subtype` | {"kind":"literal","value":[]} | false | authored | Ordered registered subtype ancestor chain under the selected method; empty uses profile route. |
 | document | `regions` | {"kind":"literal","value":[]} | false | authored | Named scoped groups/frames; geometry never creates semantic ownership by itself. |
@@ -985,7 +985,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | document | `style.hachure` | {"kind":"literal","value":true} | true | authored | Retained handdrawn hatching toggle; does not replace role glyph semantics. |
 | document | `capture.viewport` | {"kind":"absent"} | false | authored | Frozen nonzero viewport dimensions required for a single-target viewport capture. |
 | document | `capture.contexts` | {"kind":"literal","value":[]} | false | authored | Per-target frozen cameras/sizes for multiple viewport targets; target IDs must be unique. |
-| document | `verification.purpose` | {"kind":"literal","value":"conceptual"} | false | authored | Registered completeness purpose; foreign profiles retain their own rules, and deployment readiness is explicit. conceptual for native DDN; registered completion purpose of the selected foreign profile otherwise |
+| document | `verification.purpose` | {"kind":"literal","value":"conceptual"} | false | authored | Registered completeness purpose; foreign profiles retain their own rules, and deployment readiness is explicit. conceptual for native SBN; registered completion purpose of the selected foreign profile otherwise |
 | document | `defaults` | {"kind":"literal","value":[]} | false | authored | Ordered explicit file-default Style records (kind defaults); last matching declaration wins at this provider tier. |
 | document | `page.frame.style` | {"kind":"literal","value":"none"} | true | authored | Publication frame distinct from the captured diagram border. |
 | document | `page.frame.weight` | {"kind":"literal","value":1} | true | authored | Publication frame line weight in points. |
@@ -6703,7 +6703,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | retained:element | `properties.provider` | {"kind":"absent"} | false | authored | Provider identity; never infer region or capabilities from a logo. |
 | retained:element | `properties.region` | {"kind":"absent"} | false | authored | Scope within provider/account; not a globally unique bare region token. |
 | retained:element | `properties.instance_type` | {"kind":"absent"} | false | authored | Provider's named size or class of a deployed compute or database resource (for example an instance type, VM size or machine type), recorded as the provider names it; capacity is not inferred from the name. |
-| retained:element | `properties.resource_id` | {"kind":"absent"} | false | authored | Provider's identifier for the deployed resource. Compare exactly; it is not a link to fetch and not this item's DDN identity (`id`). |
+| retained:element | `properties.resource_id` | {"kind":"absent"} | false | authored | Provider's identifier for the deployed resource. Compare exactly; it is not a link to fetch and not this item's SBN identity (`id`). |
 | retained:element | `properties.environment` | {"kind":"absent"} | false | authored | Intended environment; production does not imply healthy. |
 | retained:element | `properties.partition_key` | {"kind":"absent"} | false | authored | All fields belong to the partitioned definition or an explicit mapping. |
 | retained:element | `properties.partition_rule` | {"kind":"absent"} | false | authored | Hash/range/version and boundaries are explicit policy information. |
@@ -6744,7 +6744,7 @@ Every row has exact type/limits in the linked machine schema. `absent` is intent
 | retained:relation | `properties.rate` | {"kind":"absent"} | false | authored | Markers in flight on the route; >1 is a staggered particle stream (traffic-style), spread evenly along the route from the first frame. The schema caps it at 32. |
 | retained:relation | `properties.speed` | {"kind":"absent"} | false | authored | Marker travel speed along the route; hop boundaries are route-length/speed derived. |
 | retained:relation | `properties.pulse_color` | {"kind":"absent"} | false | authored | Pulse peak stroke colour for motion:pulse. |
-| retained:object | `properties.depth` | {"kind":"absent"} | false | authored | Per-element extrusion height for isometric views (optional ddn-iso module, B1-034): overrides the view-level projection depth for this object (chart record or graph node). Requires iso:true or a view-level depth; without the ddn-iso.js bundle the view renders flat with a coded diagnostic. |
+| retained:object | `properties.depth` | {"kind":"absent"} | false | authored | Per-element extrusion height for isometric views (optional sbn-iso module, B1-034): overrides the view-level projection depth for this object (chart record or graph node). Requires iso:true or a view-level depth; without the sbn-iso.js bundle the view renders flat with a coded diagnostic. |
 | retained:port,relation_endpoint | `properties.side` | {"kind":"absent"} | false | authored | Declares the edge of the owner an endpoint attaches to; layout honors it as a side hint, never silently reassigns it. |
 | definition | `shadow` | {"kind":"literal","value":null} | true | authored | Optional paper shadow; only paint bounds grow, never semantic geometry or hit areas. Existing shadow object syntax is retained. |
 | definition | `style.paper` | {"kind":"literal","value":"plain"} | true | authored | Paper surface presentation: plain preserves existing presentation; note uses one sheet; pad adds stacked sheets. background.color controls its colour. |

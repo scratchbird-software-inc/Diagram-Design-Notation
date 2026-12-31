@@ -1,9 +1,9 @@
-/* DDN website styles: GPL-2.0-or-later. Sponsored by ScratchBird Software Inc. Local assets only.
+/* SBN website styles: GPL-2.0-or-later. Sponsored by ScratchBird Software Inc. Local assets only.
 
    Look: "Drafting table". A dark navy page with a faint blueprint grid, light-weight large headlines, and drawn diagrams
    on light sheets with a hairline frame. One font (Inter, bundled) and a system monospace stack.
 
-   Colour tokens. Every theme sets the same names, as plain hex values, so a test (project/tests/ddn/website/palette-contrast.test.mjs)
+   Colour tokens. Every theme sets the same names, as plain hex values, so a test (project/tests/sbn/website/palette-contrast.test.mjs)
    can read them and check the contrast minimums:
      --bg, --surface, --input          page, raised surface, form fields
      --text, --muted                   body text, secondary text (both at least 4.5:1 on bg and surface)
@@ -456,7 +456,7 @@ body{background-image:none}
 #gallery-inspector h2::before{display:none}
 #gallery-inspector h2{position:static;margin-top:0}
 
-/* ===== Website review trial, agent A: Features, Appearance and Paper labs, DDN in Action, Showcase, symbol library. Every selector starts with pg-. ===== */
+/* ===== Website review trial, agent A: Features, Appearance and Paper labs, SBN in Action, Showcase, symbol library. Every selector starts with pg-. ===== */
 .pg-features,.pg-action,.pg-showcase,.pg-icons,.pg-labpage{overflow-wrap:normal;word-break:normal}
 .pg-features code,.pg-action code,.pg-showcase code,.pg-icons code,.pg-labpage code{overflow-wrap:normal}
 .pg-jump{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:0 0 2.2rem;padding:0 0 .9rem;border-bottom:1px solid var(--border)}
@@ -560,7 +560,7 @@ body{background-image:none}
 
 /* ======================================================================================================================
    Website review trial, part B: field guide, reference profile pages, developer docs, the standard. (Not for merge as is.)
-   Every selector starts pg- or ddn-, or is scoped by a pg- wrapper, so nothing outside these pages changes. Colours are theme tokens only.
+   Every selector starts pg- or sbn-, or is scoped by a pg- wrapper, so nothing outside these pages changes. Colours are theme tokens only.
    ====================================================================================================================== */
 /* Shared parts */
 .pg-sheet{display:block;background:var(--sheet);border:1px solid var(--border-strong);border-radius:4px;padding:.5rem}
@@ -580,14 +580,14 @@ body{background-image:none}
 .pg-example pre{margin:0;max-height:30rem}
 .pg-example .pg-sheet{padding:.8rem}
 .two-column .pg-example{grid-template-columns:minmax(0,1fr)}
-.pg-ddn{white-space:pre}
-.ddn-kw{color:var(--link);font-weight:600}
-.ddn-id{color:var(--text);font-weight:600}
-.ddn-profile{color:var(--accent2-text)}
-.ddn-prop{color:var(--info)}
-.ddn-val{color:var(--warning)}
-.ddn-str{color:var(--success)}
-.ddn-com{color:var(--muted);font-style:italic}
+.pg-sbn{white-space:pre}
+.sbn-kw{color:var(--link);font-weight:600}
+.sbn-id{color:var(--text);font-weight:600}
+.sbn-profile{color:var(--accent2-text)}
+.sbn-prop{color:var(--info)}
+.sbn-val{color:var(--warning)}
+.sbn-str{color:var(--success)}
+.sbn-com{color:var(--muted);font-style:italic}
 .pg-code{position:relative;max-width:100%}
 .pg-code pre{padding-top:2.3rem}
 .pg-copy-button{position:absolute;top:.45rem;right:.5rem;min-height:30px;padding:.2rem .7rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font-size:.78rem;font-weight:600}
@@ -811,7 +811,7 @@ details.pg-row[open]>summary{margin-bottom:0}
 @media(max-width:900px){.pg-intents ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pg-intents ul{grid-template-columns:minmax(0,1fr)}.pg-meta{grid-template-columns:minmax(0,1fr)}}
 
-/* Site model: the website drawn in DDN. */
+/* Site model: the website drawn in SBN. */
 .pg-model-pic{margin:1.5rem 0 2.5rem}
 .pg-model-pic h2{margin-bottom:.3rem}
 .pg-model-pic figure{margin:1rem 0;padding:.5rem;background:var(--sheet);border:1px solid var(--border-strong);border-radius:4px;overflow:auto}

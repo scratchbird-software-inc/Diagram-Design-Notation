@@ -26,7 +26,7 @@ export interface RetroEntryInput {
 export interface RetroLinkInput { readonly from: string; readonly to: string }
 /** `incomplete` marks something that is only missing (a kind): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. */
 export interface RetroIssue {
-    readonly code: 'DDN-RETRO-KIND' | 'DDN-RETRO-STATUS' | 'DDN-RETRO-LINK' | 'DDN-RETRO-OWNER' | 'DDN-RETRO-FOLLOWUP' | 'DDN-RETRO-THEME';
+    readonly code: 'SBN-RETRO-KIND' | 'SBN-RETRO-STATUS' | 'SBN-RETRO-LINK' | 'SBN-RETRO-OWNER' | 'SBN-RETRO-FOLLOWUP' | 'SBN-RETRO-THEME';
     readonly message: string;
     readonly key?: string;
     readonly incomplete?: boolean;
@@ -91,11 +91,11 @@ export function computeRetro(inputs: readonly RetroEntryInput[], links: readonly
     const byKey = new Map(entries.map(e => [e.key, e] as const));
     inputs.forEach((n, i) => {
         const written = clean(n.kind), e = entries[i]!, status = clean(n.status);
-        if (!written) issues.push({ code: 'DDN-RETRO-KIND', message: 'This entry has no kind: set x_retro.kind to prompt, contribution, theme or action', key: n.key, incomplete: true });
-        else if (!e.kind) issues.push({ code: 'DDN-RETRO-KIND', message: `kind is prompt, contribution, theme or action, and "${written}" is none of them`, key: n.key, error: true });
+        if (!written) issues.push({ code: 'SBN-RETRO-KIND', message: 'This entry has no kind: set x_retro.kind to prompt, contribution, theme or action', key: n.key, incomplete: true });
+        else if (!e.kind) issues.push({ code: 'SBN-RETRO-KIND', message: `kind is prompt, contribution, theme or action, and "${written}" is none of them`, key: n.key, error: true });
         if (status) {
-            if (e.kind && e.kind !== 'action') issues.push({ code: 'DDN-RETRO-STATUS', message: 'A status is read on an action only', key: n.key });
-            else if (!(RETRO_STATUSES as readonly string[]).includes(status)) issues.push({ code: 'DDN-RETRO-STATUS', message: 'status is open, done or dropped; any other word is not drawn', key: n.key });
+            if (e.kind && e.kind !== 'action') issues.push({ code: 'SBN-RETRO-STATUS', message: 'A status is read on an action only', key: n.key });
+            else if (!(RETRO_STATUSES as readonly string[]).includes(status)) issues.push({ code: 'SBN-RETRO-STATUS', message: 'status is open, done or dropped; any other word is not drawn', key: n.key });
         }
     });
     // A link is written from a contribution to the prompt it answers or the theme it was grouped into, or from a theme to the action it led to. A repeated link is checked once.
@@ -105,12 +105,12 @@ export function computeRetro(inputs: readonly RetroEntryInput[], links: readonly
         if (!a || !z || seen.has(id)) continue;
         seen.add(id);
         if (RETRO_LINKS.some(([from, to]) => a.kind === from && z.kind === to)) { if (z.kind === 'theme') grouped.add(z.key); continue; }
-        issues.push({ code: 'DDN-RETRO-LINK', message: 'A link goes from a contribution to a prompt, from a contribution to a theme or from a theme to an action, and this one joins another pair', key: link.from, error: true });
+        issues.push({ code: 'SBN-RETRO-LINK', message: 'A link goes from a contribution to a prompt, from a contribution to a theme or from a theme to an action, and this one joins another pair', key: link.from, error: true });
     }
     for (const e of entries) {
-        if (e.kind === 'theme' && !grouped.has(e.key)) issues.push({ code: 'DDN-RETRO-THEME', message: 'Theme with no contributions: link contributions to this theme', key: e.key });
-        if (e.kind === 'action' && e.status === 'open' && !e.owner) issues.push({ code: 'DDN-RETRO-OWNER', message: 'Open action with no owner: set x_retro.owner', key: e.key });
-        if (e.kind === 'action' && e.status === 'done' && !e.followup) issues.push({ code: 'DDN-RETRO-FOLLOWUP', message: 'Action claimed done without a recorded follow-up: set x_retro.followup', key: e.key });
+        if (e.kind === 'theme' && !grouped.has(e.key)) issues.push({ code: 'SBN-RETRO-THEME', message: 'Theme with no contributions: link contributions to this theme', key: e.key });
+        if (e.kind === 'action' && e.status === 'open' && !e.owner) issues.push({ code: 'SBN-RETRO-OWNER', message: 'Open action with no owner: set x_retro.owner', key: e.key });
+        if (e.kind === 'action' && e.status === 'done' && !e.followup) issues.push({ code: 'SBN-RETRO-FOLLOWUP', message: 'Action claimed done without a recorded follow-up: set x_retro.followup', key: e.key });
     }
     const columns: RetroColumn[] = RETRO_KINDS.map(kind => ({ kind, heading: RETRO_HEADINGS[kind], entries: entries.filter(e => e.kind === kind) }));
     const unsorted = entries.filter(e => !e.kind);

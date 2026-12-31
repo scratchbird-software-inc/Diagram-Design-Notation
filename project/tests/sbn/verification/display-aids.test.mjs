@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const {contrastRatio, uiThemeColours, resolveUIPreferences, UI_THEME_NAMES, UI_PRESENTATION_NAMES} = await import(pathToFileURL(path.join(build, 'ddn/packages/viewer/src/ui-theme.js')));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const {contrastRatio, uiThemeColours, resolveUIPreferences, UI_THEME_NAMES, UI_PRESENTATION_NAMES} = await import(pathToFileURL(path.join(build, 'sbn/packages/viewer/src/ui-theme.js')));
 
 test('contrast ratio matches the WCAG formula', () => {
     assert.equal(Math.round(contrastRatio('#000000', '#ffffff') * 100) / 100, 21);

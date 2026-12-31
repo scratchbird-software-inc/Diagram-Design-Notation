@@ -46,21 +46,21 @@ A journey that cannot be worked out under a model (a touch without a readable `d
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-ATTRIBUTION-MODELS` | error | an unknown model word, or a model listed twice |
-| `DDN-ATTRIBUTION-MODELS` | draft warning, review error | no `attribution_models` at all |
-| `DDN-ATTRIBUTION-WEIGHTS` | error | a weight that is not a number from 0 to 100, or two weights above 100 together |
-| `DDN-ATTRIBUTION-WEIGHTS` | draft warning, review error | `position` listed without both weights |
-| `DDN-ATTRIBUTION-HALFLIFE` | error | a half-life that is not a number above 0 |
-| `DDN-ATTRIBUTION-HALFLIFE` | draft warning, review error | `decay` listed without a half-life |
-| `DDN-ATTRIBUTION-DAY` | error | a day that is negative or not a number |
-| `DDN-ATTRIBUTION-DAY` | draft warning, review error | a touch with no `day` while `decay` is listed |
-| `DDN-ATTRIBUTION-VALUE` | error | a value that is negative or not a number (the journey gives no credit) |
-| `DDN-ATTRIBUTION-CHANNEL` | warning | channel names that differ only by capital letters |
-| `DDN-ATTRIBUTION-CHANNEL` | draft warning, review error | a touch with no channel (drawn as `(no channel written)`) |
-| `DDN-ATTRIBUTION-KIND` | error | a kind other than `journey` on a container or other than `touch` on an object |
-| `DDN-ATTRIBUTION-OUTSIDE` | error | a touch outside every journey, a journey inside a journey, or an object inside an object |
-| `DDN-ATTRIBUTION-DUPLICATE` | warning | two journeys with the same title ignoring capital letters |
-| `DDN-ATTRIBUTION-EMPTY` | warning | no journey, or a journey with no touch |
+| `SBN-ATTRIBUTION-MODELS` | error | an unknown model word, or a model listed twice |
+| `SBN-ATTRIBUTION-MODELS` | draft warning, review error | no `attribution_models` at all |
+| `SBN-ATTRIBUTION-WEIGHTS` | error | a weight that is not a number from 0 to 100, or two weights above 100 together |
+| `SBN-ATTRIBUTION-WEIGHTS` | draft warning, review error | `position` listed without both weights |
+| `SBN-ATTRIBUTION-HALFLIFE` | error | a half-life that is not a number above 0 |
+| `SBN-ATTRIBUTION-HALFLIFE` | draft warning, review error | `decay` listed without a half-life |
+| `SBN-ATTRIBUTION-DAY` | error | a day that is negative or not a number |
+| `SBN-ATTRIBUTION-DAY` | draft warning, review error | a touch with no `day` while `decay` is listed |
+| `SBN-ATTRIBUTION-VALUE` | error | a value that is negative or not a number (the journey gives no credit) |
+| `SBN-ATTRIBUTION-CHANNEL` | warning | channel names that differ only by capital letters |
+| `SBN-ATTRIBUTION-CHANNEL` | draft warning, review error | a touch with no channel (drawn as `(no channel written)`) |
+| `SBN-ATTRIBUTION-KIND` | error | a kind other than `journey` on a container or other than `touch` on an object |
+| `SBN-ATTRIBUTION-OUTSIDE` | error | a touch outside every journey, a journey inside a journey, or an object inside an object |
+| `SBN-ATTRIBUTION-DUPLICATE` | warning | two journeys with the same title ignoring capital letters |
+| `SBN-ATTRIBUTION-EMPTY` | warning | no journey, or a journey with no touch |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about a sample size, the choice of a model or a "dominant" channel.
 

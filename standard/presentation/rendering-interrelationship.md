@@ -123,7 +123,7 @@ All come from the conformance cases `irel-*`, tested by `rendering-interrelation
 
 ## Open points for the owner
 
-1. **Words in other languages.** `out`, `in`, `issue(s)` and `influence(s)` are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has no general way
+1. **Words in other languages.** `out`, `in`, `issue(s)` and `influence(s)` are fixed English words in the drawing. A reader's language is not yet applied to them; SBN has no general way
    to translate words drawn inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Eight Disciplines panel names, the Five whys
    words, the A3 section names and the force-field words).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.

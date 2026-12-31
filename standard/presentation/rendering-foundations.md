@@ -2,7 +2,7 @@
 
 **Status: first part of the rendering specification, written for the owner's review.** It is generated from, and checked
 against, the reference viewer. The goal of the whole specification is that two programs with no shared code draw the same
-graphic from the same DDN. This part covers what every later part relies on: the coordinate system, the scene a viewer
+graphic from the same SBN. This part covers what every later part relies on: the coordinate system, the scene a viewer
 draws, how each drawing primitive becomes pixels, and what a viewer must decide before it can draw any text.
 
 ## 1. Coordinates
@@ -72,9 +72,9 @@ Layout depends on how wide text is: a card's width, where a label breaks and whe
 measured widths. So the font and the measurement are fixed by this specification, not left to the computer.
 
 **The standard font.** The font key `sans`, the default for all diagram text, is **Inter**, from the font files bundled with
-DDN: `Inter-Variable.woff2` (upright) and `Inter-VariableItalic.woff2` (italic), release `353b61b9f4430d5f420d56605a6e7993e0941470`
+SBN: `Inter-Variable.woff2` (upright) and `Inter-VariableItalic.woff2` (italic), release `353b61b9f4430d5f420d56605a6e7993e0941470`
 of https://github.com/rsms/inter, SIL Open Font License 1.1. The files are identified by their SHA-256 in
-`project/ddn/assets/fonts/manifest.json`; a program must use those exact files. `serif`, `mono` and `handwriting` are Source
+`project/sbn/assets/fonts/manifest.json`; a program must use those exact files. `serif`, `mono` and `handwriting` are Source
 Serif 4, JetBrains Mono and Caveat from the same manifest. A diagram that names another font draws and measures with it, and
 is outside this guarantee.
 
@@ -91,7 +91,7 @@ ligatures) and no letter or word spacing. The string is shaped as one run in its
 
 **Proof.** The conformance set carries, for each of the four fonts, the width of a fixed list of strings at 16 pixels in
 weights 400 and 700, so a program can check its measurement before it lays anything out. **Where the files come from.** The font files are too large to be inside every single-file page, so a viewer loads them from the
-font pack that sits beside it (`ddn-fonts.js`, as it does for every bundled font). A viewer that cannot load the files may
+font pack that sits beside it (`sbn-fonts.js`, as it does for every bundled font). A viewer that cannot load the files may
 still draw with another font; it then is not conformant, and says so in its output (the reference viewer shows a notice).
 
 ## 5. Colour and theme
@@ -99,7 +99,7 @@ still draw with another font; it then is not conformant, and says so in its outp
 - A colour is written as the SVG/CSS colour the profile gives (`#rrggbb`, `#rrggbbaa`, a named colour). The viewer passes
   it through unchanged.
 - **Diagram colours do not depend on the interface theme.** The interface (toolbar, panels) has its own six themes; the
-  diagram keeps the colours its profile and the DDN give. The **paper** (the area behind the diagram) is the view's
+  diagram keeps the colours its profile and the SBN give. The **paper** (the area behind the diagram) is the view's
   `background.color` when one is declared and is not `none` or `transparent`; otherwise the fill of the view's frame when
   that has one; otherwise `#ffffff`.
 - A role's colours (fill, stroke, text) come from the role's contract in `standard/codex/role-contracts.json`, then the
@@ -108,7 +108,7 @@ still draw with another font; it then is not conformant, and says so in its outp
 
 ## 6. The conformance set
 
-The conformance set is in `standard/conformance/` (see its `README.md`): 100 small DDN files and, for each, the scene the reference
+The conformance set is in `standard/conformance/` (see its `README.md`): 100 small SBN files and, for each, the scene the reference
 code draws, so a program can compare its own output item by item, and `widths.json`, the width in Inter of every string the
 cases measure, which is the proof of section 4.1. Further cases come with the chapters for the other diagram families.
 

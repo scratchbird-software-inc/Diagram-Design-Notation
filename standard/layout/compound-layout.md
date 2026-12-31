@@ -3,7 +3,7 @@
 This chapter describes how a conforming renderer places the elements of a view whose layout is `layered` (the
 default for most flow and structure profiles) when the view's elements fall into more than one group. Groups are
 the view's `regions`, swimlanes and partitions, use-case subjects, and an "outside" group for elements in none of
-them. The reference implementation is `graphLayout` in `project/ddn/packages/presentation/src/graph-layouts.ts`
+them. The reference implementation is `graphLayout` in `project/sbn/packages/presentation/src/graph-layouts.ts`
 (setting `compound`), called once for the whole view from `layoutGraph` in `graph-profiles.ts`.
 
 A view with a single group, or with another layout algorithm, is placed as before.

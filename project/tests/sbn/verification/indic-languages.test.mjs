@@ -8,8 +8,8 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-const root = fileURLToPath(new URL('../../../../', import.meta.url)), assets = join(root, 'project/ddn/assets/languages');
-const fill = await import(pathToFileURL(join(root, 'project/ddn/tooling/language-fill.mjs')).href);
+const root = fileURLToPath(new URL('../../../../', import.meta.url)), assets = join(root, 'project/sbn/assets/languages');
+const fill = await import(pathToFileURL(join(root, 'project/sbn/tooling/language-fill.mjs')).href);
 const manifest = JSON.parse(readFileSync(join(assets, 'manifest.json'), 'utf8'));
 const seed = JSON.parse(readFileSync(join(assets, 'untranslated-seed.json'), 'utf8'));
 const english = fill.englishGroups();
@@ -49,7 +49,7 @@ for (const [locale, nameInOwnScript] of [['hi', 'हिन्दी'], ['pa', '�
         for (const id of listed) {
             const [file, ...rest] = id.split(':'), key = rest.join(':');
             assert.ok(file in english && key in english[file], `${id} is not an English key`);
-            assert.equal(fill.readGroup(locale, file)[key], english[file][key], `${id} is translated: remove it from untranslated-seed.json (node project/ddn/tooling/language-fill.mjs apply does that)`);
+            assert.equal(fill.readGroup(locale, file)[key], english[file][key], `${id} is translated: remove it from untranslated-seed.json (node project/sbn/tooling/language-fill.mjs apply does that)`);
             assert.ok(!fill.hasNothingToTranslate(english[file][key]), `${id} has nothing to translate and does not belong on the list`);
         }
         assert.equal(new Set(listed).size, fill.pending(locale).length, 'a key is listed twice');
@@ -77,7 +77,7 @@ for (const [locale, nameInOwnScript] of [['hi', 'हिन्दी'], ['pa', '�
     // The gate: always on now that the first complete draft is in; a new English string fails here until it is translated.
     test(`${locale}: GATE the untranslated list is empty`, () => {
         assert.deepEqual(fill.pending(locale), []);
-        assert.ok(existsSync(join(assets, locale, '_source.json')), 'stamp the translation: node project/ddn/tooling/language-source.mjs --stamp ' + locale);
+        assert.ok(existsSync(join(assets, locale, '_source.json')), 'stamp the translation: node project/sbn/tooling/language-source.mjs --stamp ' + locale);
     });
 }
 test('the untranslated list is empty for any language that is not marked draft', () => {
@@ -88,7 +88,7 @@ test('the same-as-english list names real keys', () => {
     for (const locale of ['hi', 'pa']) for (const id of same[locale] ?? []) { const [file, ...rest] = id.split(':'); assert.ok(file in english && rest.join(':') in english[file], id); }
 });
 test('the exemption rule: a value with no words to translate may stay English; a value with words may not', () => {
-    for (const text of ['{count}', 'SVG', '<code>x</code>', 'ddn-viewer.html', '{name} · DDN', 'PNG · SVG']) assert.equal(fill.hasNothingToTranslate(text), true, text);
+    for (const text of ['{count}', 'SVG', '<code>x</code>', 'sbn-viewer.html', '{name} · SBN', 'PNG · SVG']) assert.equal(fill.hasNothingToTranslate(text), true, text);
     for (const text of ['Open', 'Export as PNG', '<strong>Hello</strong>', 'Save {name}']) assert.equal(fill.hasNothingToTranslate(text), false, text);
 });
 test('the checks refuse what a translator must not do', () => {
@@ -100,6 +100,6 @@ test('the checks refuse what a translator must not do', () => {
     assert.match(p('pa', 'k', 'Open', 'खोलें').join(), /no Gurmukhi/);
     assert.match(p('pa', 'k', 'Open…', 'ਖੋਲ੍ਹੋ').join(), /closing …/);
     assert.match(p('hi', 'c.12345678', 'Read <strong>this</strong>', 'यह पढ़ें').join(), /markup/);
-    assert.match(p('hi', 'k', 'About DDN', 'के बारे में').join(), /DDN/);
-    assert.deepEqual(p('hi', 'k', 'DDN', 'DDN'), []);
+    assert.match(p('hi', 'k', 'About SBN', 'के बारे में').join(), /SBN/);
+    assert.deepEqual(p('hi', 'k', 'SBN', 'SBN'), []);
 });

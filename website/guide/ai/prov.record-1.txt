@@ -1,8 +1,8 @@
-DDN RECIPE prov.record@1: Provenance record
+SBN RECIPE prov.record@1: Provenance record
 USE FOR: What was made, what happened, who was responsible, and how these link?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Provenance as prov.record@1
     with
@@ -38,4 +38,4 @@ NOTES:
 - Wrong end kinds are drawn as written with a warning. Optional: `id`, `note`, `started`, `ended`, `role`, `time`.
 - It records only what was written: nothing is checked, inferred or shown to be true.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

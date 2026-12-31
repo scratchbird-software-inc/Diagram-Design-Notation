@@ -68,14 +68,14 @@ The drawing arithmetic is in `standard/presentation/rendering-lineage.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-LINEAGE-CYCLE` | error | a dataset is derived from itself, directly or through others. The message names the datasets that derive from one another. Two ways to reach the same dataset (a diamond) are not a cycle |
-| `DDN-LINEAGE-CONFIDENCE` | error in a review, warning while drafting | a link has no `confidence`. A `confidence` that is not `declared`, `observed` or `inferred` is always an error |
-| `DDN-LINEAGE-DATE` | error | `extracted` is not a real `YYYY-MM-DD` day |
-| `DDN-LINEAGE-ORPHAN` | warning | a dataset has no links at all (nothing is derived from it and it is derived from nothing); the message names it |
+| `SBN-LINEAGE-CYCLE` | error | a dataset is derived from itself, directly or through others. The message names the datasets that derive from one another. Two ways to reach the same dataset (a diamond) are not a cycle |
+| `SBN-LINEAGE-CONFIDENCE` | error in a review, warning while drafting | a link has no `confidence`. A `confidence` that is not `declared`, `observed` or `inferred` is always an error |
+| `SBN-LINEAGE-DATE` | error | `extracted` is not a real `YYYY-MM-DD` day |
+| `SBN-LINEAGE-ORPHAN` | warning | a dataset has no links at all (nothing is derived from it and it is derived from nothing); the message names it |
 
 **Drafts.** What is only *missing* (a confidence) is an **error when the file is checked as finished** (review level) and a
-**warning while it is a draft**, so that a new link, not yet filled in, can still be edited (as for `DDN-FLOW-CUTOFF` in
-`flow.metrics@1` and `DDN-LOAD-DATES` in `resource.load@1`). What is impossible (a cycle, an unreal day) is always an error.
+**warning while it is a draft**, so that a new link, not yet filled in, can still be edited (as for `SBN-FLOW-CUTOFF` in
+`flow.metrics@1` and `SBN-LOAD-DATES` in `resource.load@1`). What is impossible (a cycle, an unreal day) is always an error.
 The picture is the same either way. A `kind` that is not `source`, `derived` or `output` is refused by the schema.
 
 Not checked: that a `source` has nothing derived into it, or that an `output` has nothing derived from it. The `kind` is
@@ -90,4 +90,4 @@ what the author says it is, and the arrows are what they wrote.
 - **Inference from SQL or tools.** Nothing here reads a query.
 - **Freshness and staleness.** The extraction day is shown, never judged: no link is called old.
 
-Gallery example: `website/examples/basics/153-dataset-lineage.ddn`.
+Gallery example: `website/examples/basics/153-dataset-lineage.sbnd`.

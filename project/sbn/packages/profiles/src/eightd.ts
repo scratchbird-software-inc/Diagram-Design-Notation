@@ -15,7 +15,7 @@ export type EightdStatus = 'open' | 'active' | 'done';
 export interface EightdContainerInput { readonly key: string; readonly title: string; readonly discipline?: unknown; readonly status?: unknown; readonly members: readonly string[] }
 export interface EightdEntryInput { readonly key: string; readonly title: string; readonly note?: unknown; readonly kind?: unknown; readonly owner?: unknown; readonly verified?: unknown }
 /** `incomplete` marks something that is only missing (a discipline name): a warning while the file is a draft, an error in a review. */
-export interface EightdIssue { readonly code: 'DDN-8D-DISCIPLINE' | 'DDN-8D-EMPTY' | 'DDN-8D-ORDER' | 'DDN-8D-CAUSE' | 'DDN-8D-VALIDATION' | 'DDN-8D-MEMBER'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
+export interface EightdIssue { readonly code: 'SBN-8D-DISCIPLINE' | 'SBN-8D-EMPTY' | 'SBN-8D-ORDER' | 'SBN-8D-CAUSE' | 'SBN-8D-VALIDATION' | 'SBN-8D-MEMBER'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
 export interface EightdEntry {
     readonly key: string; readonly title: string;
     /** The note as written (trimmed), or '' when none. */
@@ -69,14 +69,14 @@ export function computeEightd(containers: readonly EightdContainerInput[], entri
     for (const container of containers) {
         const written = clean(container.discipline);
         let discipline: EightdDiscipline | undefined;
-        if (!written) issues.push({ code: 'DDN-8D-DISCIPLINE', message: 'A discipline needs x_eightd.discipline: d1 to d8', key: container.key, incomplete: true });
-        else if (!known(written)) issues.push({ code: 'DDN-8D-DISCIPLINE', message: `"${written}" is not a discipline: use d1, d2, d3, d4, d5, d6, d7 or d8`, key: container.key });
-        else if (claimed.has(written)) { issues.push({ code: 'DDN-8D-DISCIPLINE', message: `Two containers are discipline ${written}; their entries are drawn together in it`, key: container.key }); discipline = written; }
+        if (!written) issues.push({ code: 'SBN-8D-DISCIPLINE', message: 'A discipline needs x_eightd.discipline: d1 to d8', key: container.key, incomplete: true });
+        else if (!known(written)) issues.push({ code: 'SBN-8D-DISCIPLINE', message: `"${written}" is not a discipline: use d1, d2, d3, d4, d5, d6, d7 or d8`, key: container.key });
+        else if (claimed.has(written)) { issues.push({ code: 'SBN-8D-DISCIPLINE', message: `Two containers are discipline ${written}; their entries are drawn together in it`, key: container.key }); discipline = written; }
         else { claimed.set(written, container); discipline = written; }
         for (const member of container.members) {
             const input = entries.find(e => e.key === member);
             if (!input) continue;
-            if (inContainer.has(member)) { issues.push({ code: 'DDN-8D-DISCIPLINE', message: 'An entry can be in only one discipline', key: container.key }); continue; }
+            if (inContainer.has(member)) { issues.push({ code: 'SBN-8D-DISCIPLINE', message: 'An entry can be in only one discipline', key: container.key }); continue; }
             inContainer.add(member);
             const entry = buildEntry(input);
             built.set(member, entry);
@@ -89,7 +89,7 @@ export function computeEightd(containers: readonly EightdContainerInput[], entri
         const entry = built.get(input.key) ?? buildEntry(input);
         unplaced.push(entry);
         // An entry inside a container that could not be placed is already reported through that container.
-        if (!inContainer.has(input.key)) issues.push({ code: 'DDN-8D-DISCIPLINE', message: 'This entry is in no discipline; it is listed under the picture', key: input.key, incomplete: true });
+        if (!inContainer.has(input.key)) issues.push({ code: 'SBN-8D-DISCIPLINE', message: 'This entry is in no discipline; it is listed under the picture', key: input.key, incomplete: true });
     }
     const disciplines: EightdDisciplineResult[] = EIGHTD_DISCIPLINES.map(discipline => {
         const owner = claimed.get(discipline), written = owner ? clean(owner.status) : '';
@@ -97,17 +97,17 @@ export function computeEightd(containers: readonly EightdContainerInput[], entri
     });
     const at = (d: EightdDiscipline) => disciplines[EIGHTD_DISCIPLINES.indexOf(d)]!;
     for (const { discipline, entries: list, status } of disciplines)
-        if (status !== 'open' && !list.length) issues.push({ code: 'DDN-8D-EMPTY', message: `Discipline ${discipline} is ${status} but has no entries`, key: claimed.get(discipline)!.key });
+        if (status !== 'open' && !list.length) issues.push({ code: 'SBN-8D-EMPTY', message: `Discipline ${discipline} is ${status} but has no entries`, key: claimed.get(discipline)!.key });
     disciplines.forEach((d, i) => {
         if (d.status !== 'done') return;
         const earlier = disciplines.slice(0, i).find(q => q.status !== 'done');
-        if (earlier) issues.push({ code: 'DDN-8D-ORDER', message: `Discipline ${d.discipline} is done but ${earlier.discipline} is not`, key: claimed.get(d.discipline)!.key });
+        if (earlier) issues.push({ code: 'SBN-8D-ORDER', message: `Discipline ${d.discipline} is done but ${earlier.discipline} is not`, key: claimed.get(d.discipline)!.key });
     });
     const causeEntries = at('d4').entries.filter(e => e.kind === 'cause');
     const verifiedCauses = causeEntries.filter(e => e.verified).length;
-    if (at('d5').entries.some(e => e.kind === 'action') && !verifiedCauses) issues.push({ code: 'DDN-8D-CAUSE', message: 'Discipline d5 has actions but d4 has no cause marked verified yes: the actions rest on no verified cause', key: claimed.get('d5')!.key });
-    if (at('d6').status === 'done' && !at('d6').entries.some(e => e.kind === 'validation')) issues.push({ code: 'DDN-8D-VALIDATION', message: 'Discipline d6 is done but has no entry of kind validation: completing the form does not prove the fix worked', key: claimed.get('d6')!.key });
-    if (claimed.has('d1') && !at('d1').entries.some(e => e.kind === 'member')) issues.push({ code: 'DDN-8D-MEMBER', message: 'Discipline d1 has no entry of kind member', key: claimed.get('d1')!.key });
+    if (at('d5').entries.some(e => e.kind === 'action') && !verifiedCauses) issues.push({ code: 'SBN-8D-CAUSE', message: 'Discipline d5 has actions but d4 has no cause marked verified yes: the actions rest on no verified cause', key: claimed.get('d5')!.key });
+    if (at('d6').status === 'done' && !at('d6').entries.some(e => e.kind === 'validation')) issues.push({ code: 'SBN-8D-VALIDATION', message: 'Discipline d6 is done but has no entry of kind validation: completing the form does not prove the fix worked', key: claimed.get('d6')!.key });
+    if (claimed.has('d1') && !at('d1').entries.some(e => e.kind === 'member')) issues.push({ code: 'SBN-8D-MEMBER', message: 'Discipline d1 has no entry of kind member', key: claimed.get('d1')!.key });
     return { disciplines, unplaced, done: disciplines.filter(d => d.status === 'done').length, causes: causeEntries.length, verifiedCauses, issues };
 }
 

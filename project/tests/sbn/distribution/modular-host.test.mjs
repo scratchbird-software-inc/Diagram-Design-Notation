@@ -4,20 +4,20 @@ import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { Worker } from 'node:worker_threads';
 
-const packages=resolve(process.env.DDN_BUILD_ROOT??'.work/builds/ddn','ddn/packages');
+const packages=resolve(process.env.SBN_BUILD_ROOT??'.work/builds/sbn','sbn/packages');
 function fresh(body){return new Promise((done,fail)=>{
  const setup=`const {parentPort}=require('node:worker_threads');const assert=require('node:assert/strict');const {resolve}=require('node:path');const {pathToFileURL}=require('node:url');const root=${JSON.stringify(packages)};const load=name=>import(pathToFileURL(resolve(root,name)).href);`;
  const helpers=`
  const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return{promise,resolve};};
  const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- const source=(text,id='main.ddn',revision='1')=>({id,text,revision,encoding:'utf-8',writable:true});
- const sources=text=>({entry:'main.ddn',files:[source(text)]});
+ const source=(text,id='main.sbnd',revision='1')=>({id,text,revision,encoding:'utf-8',writable:true});
+ const sources=text=>({entry:'main.sbnd',files:[source(text)]});
  const nativeSource=sources('erd Latest\\n    Customer\\n');
  const chartSource=sources('view Earlier as chart.basic@1\\n');
  const graphSource=sources('view Graph as uml.structure@2\\n    element Thing as uml.class\\n');
  const settings={scope:{kind:'workarea'},level:'semantic',purpose:'inspect'};
  const calls=[];let intercept=async()=>{};
- globalThis.DDN_LOADER={async loadEntry(alias){calls.push(alias);await intercept(alias);const [kind,family]=alias.split(':');if(kind==='schema')await load('standalone/src/schema-native.js');else if(kind==='verify')await load('profiles/src/shards/'+family+'.js');else if(kind==='render')await load('standalone/src/shards/'+family+'.js');},async prepareEntry(alias){calls.push('prepare:'+alias);},worker(){throw Error('Worker unavailable in this host test');}};
+ globalThis.SBN_LOADER={async loadEntry(alias){calls.push(alias);await intercept(alias);const [kind,family]=alias.split(':');if(kind==='schema')await load('standalone/src/schema-native.js');else if(kind==='verify')await load('profiles/src/shards/'+family+'.js');else if(kind==='render')await load('standalone/src/shards/'+family+'.js');},async prepareEntry(alias){calls.push('prepare:'+alias);},worker(){throw Error('Worker unavailable in this host test');}};
  const host=await load('standalone/src/modular-host.js');
  const cancel=()=>{const handlers=new Set();let aborted=false;return{token:{get aborted(){return aborted;},onAbort(fn){handlers.add(fn);return()=>handlers.delete(fn);}},abort(){aborted=true;for(const fn of handlers)fn();}};};
  `;
@@ -42,18 +42,18 @@ test('a slow earlier profile load cannot replace a newer opened document',()=>fr
  gate.resolve();const stale=await earlier;
  assert.ok(stale.diagnostics.some(d=>d.code==='runtime.stale'));
  assert.equal(runtime.sources().files[0].text,nativeSource.files[0].text);
- assert.deepEqual(runtime.registry.describe().map(p=>p.id),['ddn-native']);runtime.destroy();
+ assert.deepEqual(runtime.registry.describe().map(p=>p.id),['sbn-native']);runtime.destroy();
 `));
 
 test('partial source ingestion discovers profiles with the complete merged include tree',()=>fresh(`
  const runtime=host.createModularRuntime(host.createModularRuntimeOptions(),false);
- const initial={entry:'main.ddn',files:[source('include "views.ddn"\\nerd Main\\n    Customer\\n'),source('view Auxiliary as ddn@1\\n','views.ddn')]};
+ const initial={entry:'main.sbnd',files:[source('include "views.sbnd"\\nerd Main\\n    Customer\\n'),source('view Auxiliary as sbn@1\\n','views.sbnd')]};
  const opened=await runtime.open(initial);assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
- const updated=await runtime.ingest({base:opened.revision,origin:'local-provider',sources:[source('view Auxiliary as chart.basic@1\\n','./views.ddn','2')]});
+ const updated=await runtime.ingest({base:opened.revision,origin:'local-provider',sources:[source('view Auxiliary as chart.basic@1\\n','./views.sbnd','2')]});
  assert.ok(updated.snapshot,JSON.stringify(updated.diagnostics));
  assert.ok(calls.includes('verify:charts-standard'));
  assert.equal(runtime.sources().files.length,2);
- assert.ok(runtime.registry.describe().some(p=>p.id==='ddn-charts-standard'));runtime.destroy();
+ assert.ok(runtime.registry.describe().some(p=>p.id==='sbn-charts-standard'));runtime.destroy();
 `));
 
 test('a newer preload immediately supersedes older work already inside the core runtime',()=>fresh(`
@@ -74,7 +74,7 @@ test('aborted preload returns promptly with ordinary cancelled results and no ru
  const pending=runtime.open(chartSource,{cancel:signal.token});await entered.promise;signal.abort();
  const result=await Promise.race([pending,delay(300).then(()=>{throw Error('Cancellation waited for the pending script');})]);
  assert.ok(result.diagnostics.some(d=>d.code==='runtime.cancelled'));
- assert.equal(runtime.snapshot(),undefined);assert.deepEqual(runtime.registry.describe().map(p=>p.id),['ddn-native']);
+ assert.equal(runtime.snapshot(),undefined);assert.deepEqual(runtime.registry.describe().map(p=>p.id),['sbn-native']);
  const verifier=host.createModularVerifier(host.createModularRuntimeOptions());
  const report=await verifier.verifySources(chartSource,{...settings,cancel:signal.token});assert.equal(report.outcome,'cancelled');
  gate.resolve();verifier.destroy();runtime.destroy();
@@ -85,7 +85,7 @@ test('destroying a runtime during preload prevents late registry installation',(
  const runtime=host.createModularRuntime(host.createModularRuntimeOptions(),false);
  const pending=runtime.open(chartSource);await entered.promise;runtime.destroy();gate.resolve();const result=await pending;
  assert.ok(result.diagnostics.some(d=>d.code==='runtime.disposed'));
- assert.equal(runtime.snapshot(),undefined);assert.deepEqual(runtime.registry.describe().map(p=>p.id),['ddn-native']);
+ assert.equal(runtime.snapshot(),undefined);assert.deepEqual(runtime.registry.describe().map(p=>p.id),['sbn-native']);
 `));
 
 test('attaching a viewer upgrades an existing verification runtime to load rendering',()=>fresh(`
@@ -97,7 +97,7 @@ test('attaching a viewer upgrades an existing verification runtime to load rende
 `));
 
 test('missing or incompatible packs preserve the prior model and return explicit failure',()=>fresh(`
- const options=host.createModularRuntimeOptions(),runtime=host.createModularRuntime({...options,versions:{...options.versions,packs:{'ddn-charts-standard':'9.0.0'}}},false);
+ const options=host.createModularRuntimeOptions(),runtime=host.createModularRuntime({...options,versions:{...options.versions,packs:{'sbn-charts-standard':'9.0.0'}}},false);
  const result=await runtime.open(chartSource);
  assert.ok(result.diagnostics.some(d=>/Pack version differs/.test(d.message)));assert.equal(result.coverage.complete,false);
  assert.equal(runtime.snapshot(),undefined);runtime.destroy();

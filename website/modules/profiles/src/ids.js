@@ -38,12 +38,12 @@ export function computeIds(specsIn, objectsIn) {
     for (const s of specsIn) {
         const kind = text(s.x.kind);
         if (kind && kind !== 'spec')
-            add('DDN-IDS-KIND', 'A specification kind must be spec', s.key, true);
+            add('SBN-IDS-KIND', 'A specification kind must be spec', s.key, true);
     }
     // The nesting: a specification inside a specification, an object inside an object (errors, flagged once). The first specification that lists an object holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-IDS-OUTSIDE', message, k, true);
+        add('SBN-IDS-OUTSIDE', message, k, true);
     } };
     for (const s of specsIn)
         for (const m of s.members)
@@ -74,11 +74,11 @@ export function computeIds(specsIn, objectsIn) {
                 notDrawn.push(`Inside a specification, not read as a result: ${name}`);
             }
             else if (kind === '') {
-                add('DDN-IDS-KIND', 'This element needs a kind (facet)', o.key, false, true);
+                add('SBN-IDS-KIND', 'This element needs a kind (facet)', o.key, false, true);
                 notDrawn.push(`No kind written: ${name}`);
             }
             else {
-                add('DDN-IDS-KIND', 'An element kind inside a specification must be facet', o.key, true);
+                add('SBN-IDS-KIND', 'An element kind inside a specification must be facet', o.key, true);
                 notDrawn.push(`Kind not read: ${name}`);
             }
         }
@@ -89,11 +89,11 @@ export function computeIds(specsIn, objectsIn) {
         else if (kind === 'result')
             kinds.set(o.key, kind);
         else if (kind === '') {
-            add('DDN-IDS-KIND', 'This element needs a kind (result)', o.key, false, true);
+            add('SBN-IDS-KIND', 'This element needs a kind (result)', o.key, false, true);
             notDrawn.push(`No kind written: ${name}`);
         }
         else {
-            add('DDN-IDS-KIND', 'An element kind outside every specification must be result', o.key, true);
+            add('SBN-IDS-KIND', 'An element kind outside every specification must be result', o.key, true);
             notDrawn.push(`Kind not read: ${name}`);
         }
     }
@@ -109,19 +109,19 @@ export function computeIds(specsIn, objectsIn) {
                 notDrawn.push(`In the specification left out: ${describe(o)}`);
         } };
         if (!title) {
-            add('DDN-IDS-SPEC', 'This specification has no title', s.key, false, true);
+            add('SBN-IDS-SPEC', 'This specification has no title', s.key, false, true);
             leftOut('A specification with no title');
             continue;
         }
         if (titles.has(fold(title))) {
-            add('DDN-IDS-SPEC', `Two specifications have the same title: ${title}`, s.key);
+            add('SBN-IDS-SPEC', `Two specifications have the same title: ${title}`, s.key);
             leftOut(`Specification left out (same title as another): ${title}`);
             continue;
         }
         if (drawnSpecs >= IDS_MAX_SPECS) {
             if (!limitSpecs) {
                 limitSpecs = true;
-                add('DDN-IDS-LIMIT', `At most ${IDS_MAX_SPECS} specifications are drawn; ${specsIn.length} are written`, undefined, true);
+                add('SBN-IDS-LIMIT', `At most ${IDS_MAX_SPECS} specifications are drawn; ${specsIn.length} are written`, undefined, true);
             }
             leftOut(`Specification beyond the ${IDS_MAX_SPECS} drawn, left out: ${title}`);
             continue;
@@ -131,14 +131,14 @@ export function computeIds(specsIn, objectsIn) {
         const vw = text(s.x.ifc_version), idw = text(s.x.identifier);
         let versionRead = false;
         if (!vw)
-            add('DDN-IDS-SPEC', `${title} needs an ifc_version (IFC2X3, IFC4 or IFC4X3)`, s.key, false, true);
+            add('SBN-IDS-SPEC', `${title} needs an ifc_version (IFC2X3, IFC4 or IFC4X3)`, s.key, false, true);
         else if (!IDS_VERSIONS.includes(vw))
-            add('DDN-IDS-SPEC', `${title}: unknown ifc_version: ${vw}`, s.key, true);
+            add('SBN-IDS-SPEC', `${title}: unknown ifc_version: ${vw}`, s.key, true);
         else
             versionRead = true;
         if (idw) {
             if (identifiers.has(fold(idw)))
-                add('DDN-IDS-SPEC', `Two specifications have the identifier ${idw}`, s.key, true);
+                add('SBN-IDS-SPEC', `Two specifications have the identifier ${idw}`, s.key, true);
             else
                 identifiers.add(fold(idw));
         }
@@ -152,19 +152,19 @@ export function computeIds(specsIn, objectsIn) {
             const side = text(o.x.side), type = text(o.x.facet_type), word = describe(o);
             let bad = false;
             if (!side) {
-                add('DDN-IDS-FACET', `A facet of ${title} needs a side (applicability or requirement)`, m, false, true);
+                add('SBN-IDS-FACET', `A facet of ${title} needs a side (applicability or requirement)`, m, false, true);
                 bad = true;
             }
             else if (!IDS_SIDES.includes(side)) {
-                add('DDN-IDS-FACET', `Unknown facet side: ${side}`, m, true);
+                add('SBN-IDS-FACET', `Unknown facet side: ${side}`, m, true);
                 bad = true;
             }
             if (!type) {
-                add('DDN-IDS-FACET', `A facet of ${title} needs a facet_type (entity, attribute, classification, property, material or partof)`, m, false, true);
+                add('SBN-IDS-FACET', `A facet of ${title} needs a facet_type (entity, attribute, classification, property, material or partof)`, m, false, true);
                 bad = true;
             }
             else if (!IDS_FACET_TYPES.includes(type)) {
-                add('DDN-IDS-FACET', `Unknown facet type: ${type}`, m, true);
+                add('SBN-IDS-FACET', `Unknown facet type: ${type}`, m, true);
                 bad = true;
             }
             if (bad) {
@@ -177,30 +177,30 @@ export function computeIds(specsIn, objectsIn) {
                 if (v)
                     pairs.push([idsParamLabel(p.key), v]);
                 else if (p.required) {
-                    add('DDN-IDS-FACET', `A ${label} facet of ${title} needs ${idsParamLabel(p.key)}`, m, false, true);
+                    add('SBN-IDS-FACET', `A ${label} facet of ${title} needs ${idsParamLabel(p.key)}`, m, false, true);
                     pairs.push([idsParamLabel(p.key), 'not written']);
                 }
             }
             for (const k of IDS_PARAM_KEYS)
                 if (text(o.x[k]) && !used.some(p => p.key === k)) {
-                    add('DDN-IDS-FACET', `${idsParamLabel(k)} is not used by a ${label} facet`, m, true);
+                    add('SBN-IDS-FACET', `${idsParamLabel(k)} is not used by a ${label} facet`, m, true);
                     notDrawn.push(`Parameter not used by a ${label} facet, not drawn: ${idsParamLabel(k)} ${text(o.x[k])} (${title})`);
                 }
             const cw = text(o.x.cardinality);
             let stripe = 'applicability', head = label;
             if (side === 'applicability') {
                 if (cw) {
-                    add('DDN-IDS-CARDINALITY', `An applicability facet has no cardinality: ${cw}`, m, true);
+                    add('SBN-IDS-CARDINALITY', `An applicability facet has no cardinality: ${cw}`, m, true);
                     notDrawn.push(`Cardinality not drawn on an applicability facet: ${cw} (${title}, ${label})`);
                 }
             }
             else if (!cw) {
-                add('DDN-IDS-CARDINALITY', `A requirement facet of ${title} needs a cardinality (required, optional or prohibited)`, m, false, true);
+                add('SBN-IDS-CARDINALITY', `A requirement facet of ${title} needs a cardinality (required, optional or prohibited)`, m, false, true);
                 head += ' (cardinality not written)';
                 stripe = 'unread';
             }
             else if (!IDS_CARDINALITIES.includes(cw)) {
-                add('DDN-IDS-CARDINALITY', `Unknown cardinality: ${cw}`, m, true);
+                add('SBN-IDS-CARDINALITY', `Unknown cardinality: ${cw}`, m, true);
                 head += ` (cardinality not read: ${cw})`;
                 stripe = 'unread';
             }
@@ -212,7 +212,7 @@ export function computeIds(specsIn, objectsIn) {
             if (list.length >= IDS_MAX_FACETS) {
                 if (!limited.has(side)) {
                     limited.add(side);
-                    add('DDN-IDS-LIMIT', `At most ${IDS_MAX_FACETS} ${side} facets are drawn for ${title}`, s.key, true);
+                    add('SBN-IDS-LIMIT', `At most ${IDS_MAX_FACETS} ${side} facets are drawn for ${title}`, s.key, true);
                 }
                 notDrawn.push(`Facet beyond the ${IDS_MAX_FACETS} drawn on the ${side} side of ${title}, not drawn: ${word}`);
                 continue;
@@ -225,13 +225,13 @@ export function computeIds(specsIn, objectsIn) {
         }
         notes.push(...facetNotes);
         if (!sides.applicability.length)
-            add('DDN-IDS-SPEC', `${title} has no applicability facet`, s.key, false, true);
+            add('SBN-IDS-SPEC', `${title} has no applicability facet`, s.key, false, true);
         if (!sides.requirement.length)
-            add('DDN-IDS-SPEC', `${title} has no requirement facet`, s.key);
+            add('SBN-IDS-SPEC', `${title} has no requirement facet`, s.key);
         specs.push({ key: s.key, title, version: vw, versionRead, identifier: idw, description: text(s.x.description), applicability: sides.applicability, requirements: sides.requirement, results: 0 });
     }
     if (!specsIn.length)
-        add('DDN-IDS-EMPTY', 'No specification is written');
+        add('SBN-IDS-EMPTY', 'No specification is written');
     // The results: a specification that is drawn, a checker, and checked and failed as whole numbers with failed no more than checked. Results are taken in the order written; one specification may have several.
     const rows = [], counts = new Map();
     let seen = 0, limitResults = false;
@@ -243,46 +243,46 @@ export function computeIds(specsIn, objectsIn) {
         let bad = false;
         const specTitle = sw ? titles.get(fold(sw)) : undefined;
         if (!sw) {
-            add('DDN-IDS-RESULT', 'A result needs spec (the title of a specification)', o.key, false, true);
+            add('SBN-IDS-RESULT', 'A result needs spec (the title of a specification)', o.key, false, true);
             bad = true;
         }
         else if (specTitle === undefined) {
-            add('DDN-IDS-RESULT', `spec is not a specification: ${sw}`, o.key, true);
+            add('SBN-IDS-RESULT', `spec is not a specification: ${sw}`, o.key, true);
             bad = true;
         }
         if (!checker)
-            add('DDN-IDS-RESULT', `The result for ${specTitle ?? (sw || 'a specification')} needs a checker (who or what supplied it)`, o.key, false, true);
+            add('SBN-IDS-RESULT', `The result for ${specTitle ?? (sw || 'a specification')} needs a checker (who or what supplied it)`, o.key, false, true);
         let c, f;
         if (!cw) {
-            add('DDN-IDS-RESULT', `The result for ${specTitle ?? (sw || 'a specification')} needs a checked count`, o.key, false, true);
+            add('SBN-IDS-RESULT', `The result for ${specTitle ?? (sw || 'a specification')} needs a checked count`, o.key, false, true);
             bad = true;
         }
         else {
             c = countOf(cw);
             if (c === undefined) {
-                add('DDN-IDS-RESULT', `checked is not a whole number that is not negative: ${cw}`, o.key, true);
+                add('SBN-IDS-RESULT', `checked is not a whole number that is not negative: ${cw}`, o.key, true);
                 bad = true;
             }
         }
         if (!fw) {
-            add('DDN-IDS-RESULT', `The result for ${specTitle ?? (sw || 'a specification')} needs a failed count`, o.key, false, true);
+            add('SBN-IDS-RESULT', `The result for ${specTitle ?? (sw || 'a specification')} needs a failed count`, o.key, false, true);
             bad = true;
         }
         else {
             f = countOf(fw);
             if (f === undefined) {
-                add('DDN-IDS-RESULT', `failed is not a whole number that is not negative: ${fw}`, o.key, true);
+                add('SBN-IDS-RESULT', `failed is not a whole number that is not negative: ${fw}`, o.key, true);
                 bad = true;
             }
         }
         if (c !== undefined && f !== undefined && f > c) {
-            add('DDN-IDS-RESULT', `failed (${f}) is more than checked (${c})`, o.key, true);
+            add('SBN-IDS-RESULT', `failed (${f}) is more than checked (${c})`, o.key, true);
             bad = true;
         }
         if (!bad && ++seen > IDS_MAX_RESULTS) {
             if (!limitResults) {
                 limitResults = true;
-                add('DDN-IDS-LIMIT', `At most ${IDS_MAX_RESULTS} results are drawn`, undefined, true);
+                add('SBN-IDS-LIMIT', `At most ${IDS_MAX_RESULTS} results are drawn`, undefined, true);
             }
             notDrawn.push(`Result beyond the ${IDS_MAX_RESULTS} drawn, left out: ${desc}`);
             continue;

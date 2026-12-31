@@ -4,15 +4,15 @@ import assert from 'node:assert/strict';
 import {resolve, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const distribution = process.env.DDN_DDN_DISTRIBUTION ?? resolve(root, '.work/builds/ddn-distribution');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const distribution = process.env.SBN_SBN_DISTRIBUTION ?? resolve(root, '.work/builds/sbn-distribution');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const {chromium} = await import(pathToFileURL(join(tool, 'index.mjs')));
 let browser, page;
 before(async () => {
     browser = await chromium.launch({headless: true});
     page = await browser.newPage({viewport: {width: 1200, height: 900}});
-    await page.goto(pathToFileURL(join(distribution, 'ddn-visual-designer.html')).href);
-    await page.waitForFunction(() => typeof window.DDN?.createViewer === 'function');
+    await page.goto(pathToFileURL(join(distribution, 'sbn-visual-designer.html')).href);
+    await page.waitForFunction(() => typeof window.SBN?.createViewer === 'function');
 });
 after(async () => { await browser?.close(); });
 
@@ -20,10 +20,10 @@ test("the reader's theme redraws at once, keeps the file, and is left out of exp
     const text = 'erd Sales\n    Customer\n        with\n            background.color "#ffeeaa"\n            text.color "#553300"\n    Order\n    connect Customer to Order\n';
     const result = await page.evaluate(async text => {
         const element = document.createElement('div'); element.style.cssText = 'position:fixed;inset:0;background:white;z-index:10000'; document.body.append(element);
-        const runtime = DDN.createRuntime(DDN.createNativeRuntimeOptions()), viewer = DDN.createViewer(element, {runtime}), handle = DDN.getViewerHandle(viewer);
-        await viewer.open({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'r1', encoding: 'utf-8', writable: true}]});
+        const runtime = SBN.createRuntime(SBN.createNativeRuntimeOptions()), viewer = SBN.createViewer(element, {runtime}), handle = SBN.getViewerHandle(viewer);
+        await viewer.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'r1', encoding: 'utf-8', writable: true}]});
         await handle.whenRendered();
-        const stage = () => element.querySelector('.ddn-viewer-stage>svg').innerHTML;
+        const stage = () => element.querySelector('.sbn-viewer-stage>svg').innerHTML;
         const before = stage();
         viewer.setReaderTheme('high-contrast-dark'); await handle.whenRendered();
         const during = stage();

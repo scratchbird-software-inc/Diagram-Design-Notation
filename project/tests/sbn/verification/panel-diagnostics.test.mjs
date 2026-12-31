@@ -6,11 +6,11 @@ import {pathToFileURL} from 'node:url';
 import {panelSource} from './panel-fixtures.mjs';
 
 // The verifier (profile rules) and the drawing must agree on what is wrong with a panel view: this runs both on the same source.
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {projectSnapshot} = await load('presentation');
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true}]});
 async function verify(text, level = 'semantic') {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try { return await runtime.verifier.verifySources(source(text), {scope: {kind: 'workarea'}, purpose: 'design', level}); } finally { runtime.destroy(); }
@@ -35,7 +35,7 @@ test('valid grids verify without a problem and draw without a diagnostic; so do 
     assert.equal(report.outcome, 'valid', JSON.stringify(report.diagnostics));
     assert.deepEqual(drawn.diagnostics, []);
     for (const name of ['140-panels-notes', '141-panels-composed-chart', '142-canvas-pest-notes', '143-venn-three-sets', '144-panels-grid-styled']) {
-        const text = readFileSync(`website/examples/basics/${name}.ddn`, 'utf8'), r = await verify(text), rr = await verify(text, 'review'), d = await draw(text);
+        const text = readFileSync(`website/examples/basics/${name}.sbnd`, 'utf8'), r = await verify(text), rr = await verify(text, 'review'), d = await draw(text);
         assert.equal(r.outcome, 'valid', name + JSON.stringify(r.diagnostics));
         assert.equal(rr.outcome, 'valid', name + ' at review: ' + JSON.stringify(rr.diagnostics));
         assert.deepEqual(codes(r.diagnostics, 'warning'), [], name);
@@ -45,16 +45,16 @@ test('valid grids verify without a problem and draw without a diagnostic; so do 
 
 test('two panels in one cell, or a panel past the last column, are errors in both', async () => {
     const overlap = await both({list: [A, {...B, column: 0}], options: {columns: 2}});
-    assert.ok(codes(overlap.report.diagnostics, 'error').includes('DDN-PANEL-OVERLAP'));
+    assert.ok(codes(overlap.report.diagnostics, 'error').includes('SBN-PANEL-OVERLAP'));
     assert.deepEqual(overlap.drawn.diagnostics.map(d => d.message), ['Panel grid cells overlap.']);
     const outside = await both({list: [{...A, column: 1, colspan: 2}], options: {columns: 2}});
-    assert.ok(codes(outside.report.diagnostics, 'error').includes('DDN-PANEL-BOUNDS'));
+    assert.ok(codes(outside.report.diagnostics, 'error').includes('SBN-PANEL-BOUNDS'));
     assert.deepEqual(outside.drawn.diagnostics.map(d => d.message), ['Panel bounds or spans are outside the declared grid.']);
 });
 
 test('the verifier checks that panel ids are unique; the drawing does not look at it', async () => {
     const twice = await both({list: [A, {...B, key: 'a'}], options: {columns: 2}});
-    assert.ok(codes(twice.report.diagnostics, 'error').includes('DDN-PANEL-ID'));
+    assert.ok(codes(twice.report.diagnostics, 'error').includes('SBN-PANEL-ID'));
     assert.deepEqual(twice.drawn.diagnostics, []);
 });
 
@@ -64,7 +64,7 @@ test('a pyramid needs three to five bands in order: the gap is an error in both,
     assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
     assert.deepEqual(ok.drawn.diagnostics, []);
     const gap = await both({profile: 'panels.pyramid@1', list: [band(0), band(1), band(2, 3)], options: {columns: 1}});
-    assert.ok(codes(gap.report.diagnostics, 'error').includes('DDN-PYRAMID-BANDS'));
+    assert.ok(codes(gap.report.diagnostics, 'error').includes('SBN-PYRAMID-BANDS'));
     assert.deepEqual(gap.drawn.diagnostics.map(d => d.message), ['Pyramid requires three to five contiguous one-column bands.']);
     const two = await both({profile: 'panels.pyramid@1', list: [band(0), band(1)], options: {columns: 1}});
     assert.equal(two.report.outcome, 'valid', 'at the semantic level two bands are not an error');
@@ -75,7 +75,7 @@ test('a pyramid needs three to five bands in order: the gap is an error in both,
 test('a canvas that lacks a block: refused by the drawing, and by the verifier at the review level', async () => {
     const {report, review, drawn} = await both({profile: 'canvas.lean@1', list: [{key: 'problem', title: 'Problem', items: [{title: 'a'}]}, {key: 'solution', title: 'Solution', items: [{title: 'b'}]}]});
     assert.equal(report.outcome, 'valid');
-    assert.ok(codes(review.diagnostics, 'error').includes('DDN-CANVAS-PANELS'), JSON.stringify(review.diagnostics));
+    assert.ok(codes(review.diagnostics, 'error').includes('SBN-CANVAS-PANELS'), JSON.stringify(review.diagnostics));
     assert.deepEqual(drawn.diagnostics.map(d => d.message), ['Required canvas panels are missing.']);
     const none = await both({profile: 'canvas.bmc@1'});
     assert.deepEqual(none.drawn.diagnostics, [], 'with no panel the template is drawn');
@@ -88,10 +88,10 @@ test('a Venn diagram: a member whose sets are not those that hold it is an error
     assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
     assert.deepEqual(ok.drawn.diagnostics, []);
     const unknown = await both({profile: 'panels.venn@1', options: {columns: 2}, list: [{key: 'a', title: 'A', row: 0, column: 0, items: [{title: 'Ada', sets: ['a', 'z']}]}, {key: 'b', title: 'B', row: 0, column: 1, items: [{title: 'Ed', sets: ['b']}]}]});
-    assert.ok(codes(unknown.report.diagnostics, 'error').includes('DDN-VENN-MEMBERSHIP'));
+    assert.ok(codes(unknown.report.diagnostics, 'error').includes('SBN-VENN-MEMBERSHIP'));
     assert.deepEqual(unknown.drawn.diagnostics.map(d => d.message), ['Venn member declares an unknown set.']);
     const four = await both({profile: 'panels.venn@1', options: {columns: 4}, list: ['a', 'b', 'c', 'd'].map((k, i) => ({key: k, title: k, row: 0, column: i, items: [{title: 'm' + k, sets: [k]}]}))});
-    assert.ok(codes(four.report.diagnostics, 'error').includes('DDN-VENN-SETS'));
+    assert.ok(codes(four.report.diagnostics, 'error').includes('SBN-VENN-SETS'));
     assert.deepEqual(four.drawn.diagnostics.map(d => d.message), ['Venn requires two or three set panels.']);
 });
 
@@ -102,7 +102,7 @@ test('a journey: an emotion outside 1 to 5 is an error in both; the grid is draw
     assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
     assert.deepEqual(ok.drawn.diagnostics, []);
     const bad = await both({profile: 'panels.journey@1', options: {columns: 2}, list: [...grid, emotions(9)]});
-    assert.ok(codes(bad.report.diagnostics, 'error').includes('DDN-JOURNEY-EMOTION'));
+    assert.ok(codes(bad.report.diagnostics, 'error').includes('SBN-JOURNEY-EMOTION'));
     assert.deepEqual(bad.drawn.diagnostics.map(d => d.message), ['Journey emotions require one supplied 1..5 value for each phase.']);
     assert.equal(bad.drawn.items.filter(i => /^p\d+$/.test(i.target?.id ?? '')).length, 9, 'the nine panels of the grid are drawn');
 });
@@ -122,13 +122,13 @@ test('grid settings that are wrong are errors in both, with the same meaning', a
     assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
     assert.deepEqual(ok.drawn.diagnostics, []);
     const cases = [
-        [{column_width: {mode: 'auto', min: 400, max: 100}}, 'DDN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
-        [{column_width: {mode: 'fixed', value: 0}}, 'DDN-GRID-SIZE', 'A fixed grid size needs a positive value.'],
-        [{columns: [{index: 5, width: 100}]}, 'DDN-GRID-COLUMN', 'A grid column index is beyond the last column.'],
-        [{columns: [{index: 0, width: 100}, {index: 0, width: 120}]}, 'DDN-GRID-COLUMN', 'A grid column needs a distinct index from 0.'],
-        [{rows: [{index: 0, height: 100}, {index: 0, height: 120}]}, 'DDN-GRID-ROW', 'A grid row needs a distinct index from 0.'],
-        [{cells: [{id: 'nowhere', background: '#fee2e2'}]}, 'DDN-GRID-CELL', 'A grid cell names a panel that is not in the grid.'],
-        [{cells: [{id: 'a'}, {id: 'a'}]}, 'DDN-GRID-CELL', 'A grid cell needs a distinct id.'],
+        [{column_width: {mode: 'auto', min: 400, max: 100}}, 'SBN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
+        [{column_width: {mode: 'fixed', value: 0}}, 'SBN-GRID-SIZE', 'A fixed grid size needs a positive value.'],
+        [{columns: [{index: 5, width: 100}]}, 'SBN-GRID-COLUMN', 'A grid column index is beyond the last column.'],
+        [{columns: [{index: 0, width: 100}, {index: 0, width: 120}]}, 'SBN-GRID-COLUMN', 'A grid column needs a distinct index from 0.'],
+        [{rows: [{index: 0, height: 100}, {index: 0, height: 120}]}, 'SBN-GRID-ROW', 'A grid row needs a distinct index from 0.'],
+        [{cells: [{id: 'nowhere', background: '#fee2e2'}]}, 'SBN-GRID-CELL', 'A grid cell names a panel that is not in the grid.'],
+        [{cells: [{id: 'a'}, {id: 'a'}]}, 'SBN-GRID-CELL', 'A grid cell needs a distinct id.'],
     ];
     for (const [grid, code, message] of cases) {
         const {report, drawn} = await withGrid(grid);

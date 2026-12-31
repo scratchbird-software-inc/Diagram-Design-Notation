@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/production.js')));
-const example=readFileSync('website/examples/basics/215-production-flow.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/production.js')));
+const example=readFileSync('website/examples/basics/215-production-flow.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -18,7 +18,7 @@ const obj=(id,title,x,pad=4)=>`${' '.repeat(pad)}element ${id} as object${title?
 const step=(id,title,children=[],x={})=>`    element ${id} as container${title?' : '+title:''}\n        with\n${meta({kind:'step',...x},12)}\n`+children.map(([t,y],k)=>obj(`${id}c${k}`,t,y,8)).join('');
 const con=(type,text)=>[text,{kind:'constraint',type}],work=(id,item,quantity,status,as_of,x={})=>[item,{kind:'work',id,quantity,status,as_of,...x}];
 const hand=(id,from,to,count,x={})=>obj(id,undefined,{kind:'handoff',from,to,count,...x});
-const view=(...parts)=>`version ddn-next-1\n\nview V as production.flow@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as production.flow@1\n    with\n        id "v"\n${parts.join('')}`;
 const ok=step('S1','Cutting',[con('capacity','Two saws'),work('W-1','Boards',10,'planned','2026-03-02')])+step('S2','Assembly',[work('W-2','Frames',5,'done','2026-03-03')])+hand('H1','Cutting','Assembly',7);
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
 // The input of the module for the worked plan (the same nine records and three handoffs as the conformance case production-worked and the chapter).
@@ -61,17 +61,17 @@ test('handoffs: names are matched ignoring capital letters; one for each ordered
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-PRODUCTION-KIND',ok+step('S9','Extra',[['Unfinished',{note:'no kind'}]])],
-  ['DDN-PRODUCTION-CONSTRAINT',ok+step('S9','Extra',[con(undefined,'Two saws')])],
-  ['DDN-PRODUCTION-CONSTRAINT',ok+step('S9','Extra',[con('time',undefined)])],
-  ['DDN-PRODUCTION-WORK',ok+step('S9','Extra',[work(undefined,'Boards',1,'planned','2026-03-02')])],
-  ['DDN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9',undefined,1,'planned','2026-03-02')])],
-  ['DDN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9','Boards',undefined,'planned','2026-03-02')])],
-  ['DDN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9','Boards',1,undefined,'2026-03-02')])],
-  ['DDN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9','Boards',1,'planned',undefined)])],
-  ['DDN-PRODUCTION-HANDOFF',ok+hand('H9',undefined,'Assembly',1)],
-  ['DDN-PRODUCTION-HANDOFF',ok+hand('H9','Cutting',undefined,1)],
-  ['DDN-PRODUCTION-HANDOFF',ok+hand('H9','Assembly','Cutting',undefined)],
+  ['SBN-PRODUCTION-KIND',ok+step('S9','Extra',[['Unfinished',{note:'no kind'}]])],
+  ['SBN-PRODUCTION-CONSTRAINT',ok+step('S9','Extra',[con(undefined,'Two saws')])],
+  ['SBN-PRODUCTION-CONSTRAINT',ok+step('S9','Extra',[con('time',undefined)])],
+  ['SBN-PRODUCTION-WORK',ok+step('S9','Extra',[work(undefined,'Boards',1,'planned','2026-03-02')])],
+  ['SBN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9',undefined,1,'planned','2026-03-02')])],
+  ['SBN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9','Boards',undefined,'planned','2026-03-02')])],
+  ['SBN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9','Boards',1,undefined,'2026-03-02')])],
+  ['SBN-PRODUCTION-WORK',ok+step('S9','Extra',[work('W-9','Boards',1,'planned',undefined)])],
+  ['SBN-PRODUCTION-HANDOFF',ok+hand('H9',undefined,'Assembly',1)],
+  ['SBN-PRODUCTION-HANDOFF',ok+hand('H9','Cutting',undefined,1)],
+  ['SBN-PRODUCTION-HANDOFF',ok+hand('H9','Assembly','Cutting',undefined)],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
@@ -79,42 +79,42 @@ test('each wrong value is an error and each other rule gives its code and severi
  assert.deepEqual(codes(await run(ok)),[]);
  const w=(...a)=>ok+step('S9','Extra',[work(...a)]),c=(...a)=>ok+step('S9','Extra',[con(...a)]);
  const cases=[
-  ['DDN-PRODUCTION-STEP','error',ok+step('S9','Extra',[],{kind:'stage'})],
-  ['DDN-PRODUCTION-STEP','warning',ok+step('S9','cutting')],
-  ['DDN-PRODUCTION-KIND','error',ok+step('S9','Extra',[['Odd',{kind:'task'}]])],
-  ['DDN-PRODUCTION-KIND','error',ok+obj('X1','Odd',{kind:'task'})],
-  ['DDN-PRODUCTION-CONSTRAINT','error',c('money','Budget')],
-  ['DDN-PRODUCTION-WORK','error',w('W-9','Boards',-1,'planned','2026-03-02')],
-  ['DDN-PRODUCTION-WORK','error',w('W-9','Boards','lots','planned','2026-03-02')],
-  ['DDN-PRODUCTION-WORK','error',w('W-9','Boards',1,'shipped','2026-03-02')],
-  ['DDN-PRODUCTION-WORK','error',w('W-9','Boards',1,'Planned','2026-03-02')],
-  ['DDN-PRODUCTION-WORK','error',w('W-9','Boards',1,'planned','2026-02-30')],
-  ['DDN-PRODUCTION-WORK','error',w('W-9','Boards',1,'planned','2 March 2026')],
-  ['DDN-PRODUCTION-WORK','error',w('w-1','Boards',1,'planned','2026-03-02')],
-  ['DDN-PRODUCTION-HANDOFF','error',ok+hand('H9','Cutting','Shipping',1)],
-  ['DDN-PRODUCTION-HANDOFF','error',ok+hand('H9','Shipping','Cutting',1)],
-  ['DDN-PRODUCTION-HANDOFF','error',ok+hand('H9','Cutting','cutting',1)],
-  ['DDN-PRODUCTION-HANDOFF','error',ok+hand('H9','Assembly','Cutting',-1)],
-  ['DDN-PRODUCTION-HANDOFF','error',ok+hand('H9','Assembly','Cutting',1.5)],
-  ['DDN-PRODUCTION-HANDOFF','error',ok+hand('H9','Assembly','Cutting','many')],
-  ['DDN-PRODUCTION-HANDOFF','error',ok+hand('H9','Cutting','Assembly',9)],
-  ['DDN-PRODUCTION-OUTSIDE','error',ok+step('S9','Extra',[['Inside',{kind:'handoff',from:'Cutting',to:'Assembly',count:1}]])],
-  ['DDN-PRODUCTION-OUTSIDE','error',ok+obj('X1','Stray',{kind:'work',id:'W-8',quantity:1,status:'planned',as_of:'2026-03-02'})],
-  ['DDN-PRODUCTION-OUTSIDE','error',ok+obj('X2','Stray',{kind:'constraint',type:'time'})],
-  ['DDN-PRODUCTION-EMPTY','warning',hand('H1','A','B',1)],
+  ['SBN-PRODUCTION-STEP','error',ok+step('S9','Extra',[],{kind:'stage'})],
+  ['SBN-PRODUCTION-STEP','warning',ok+step('S9','cutting')],
+  ['SBN-PRODUCTION-KIND','error',ok+step('S9','Extra',[['Odd',{kind:'task'}]])],
+  ['SBN-PRODUCTION-KIND','error',ok+obj('X1','Odd',{kind:'task'})],
+  ['SBN-PRODUCTION-CONSTRAINT','error',c('money','Budget')],
+  ['SBN-PRODUCTION-WORK','error',w('W-9','Boards',-1,'planned','2026-03-02')],
+  ['SBN-PRODUCTION-WORK','error',w('W-9','Boards','lots','planned','2026-03-02')],
+  ['SBN-PRODUCTION-WORK','error',w('W-9','Boards',1,'shipped','2026-03-02')],
+  ['SBN-PRODUCTION-WORK','error',w('W-9','Boards',1,'Planned','2026-03-02')],
+  ['SBN-PRODUCTION-WORK','error',w('W-9','Boards',1,'planned','2026-02-30')],
+  ['SBN-PRODUCTION-WORK','error',w('W-9','Boards',1,'planned','2 March 2026')],
+  ['SBN-PRODUCTION-WORK','error',w('w-1','Boards',1,'planned','2026-03-02')],
+  ['SBN-PRODUCTION-HANDOFF','error',ok+hand('H9','Cutting','Shipping',1)],
+  ['SBN-PRODUCTION-HANDOFF','error',ok+hand('H9','Shipping','Cutting',1)],
+  ['SBN-PRODUCTION-HANDOFF','error',ok+hand('H9','Cutting','cutting',1)],
+  ['SBN-PRODUCTION-HANDOFF','error',ok+hand('H9','Assembly','Cutting',-1)],
+  ['SBN-PRODUCTION-HANDOFF','error',ok+hand('H9','Assembly','Cutting',1.5)],
+  ['SBN-PRODUCTION-HANDOFF','error',ok+hand('H9','Assembly','Cutting','many')],
+  ['SBN-PRODUCTION-HANDOFF','error',ok+hand('H9','Cutting','Assembly',9)],
+  ['SBN-PRODUCTION-OUTSIDE','error',ok+step('S9','Extra',[['Inside',{kind:'handoff',from:'Cutting',to:'Assembly',count:1}]])],
+  ['SBN-PRODUCTION-OUTSIDE','error',ok+obj('X1','Stray',{kind:'work',id:'W-8',quantity:1,status:'planned',as_of:'2026-03-02'})],
+  ['SBN-PRODUCTION-OUTSIDE','error',ok+obj('X2','Stray',{kind:'constraint',type:'time'})],
+  ['SBN-PRODUCTION-EMPTY','warning',hand('H1','A','B',1)],
  ];
  for(const [code,severity,...parts] of cases){const r=await run(...parts),d=await draft(...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view(),'review');assert.ok(codes(none).includes('DDN-PRODUCTION-EMPTY'));
+ const none=await verify(view(),'review');assert.ok(codes(none).includes('SBN-PRODUCTION-EMPTY'));
 });
 test('a step with no title (a model built another way: in source the name of an element is its id) is a warning while drafting and an error in a review, and is left out',()=>{
  const r=q.computeProduction([{key:'s',title:'',kind:'step',members:['a']}],[{key:'a',title:'Boards',kind:'work',id:'W-1',quantity:1,status:'planned',asOf:'2026-03-02',members:[]}]);
- assert.equal(r.steps.length,0);assert.deepEqual(r.issues.filter(i=>i.code==='DDN-PRODUCTION-STEP').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);assert.ok(r.notDrawn.some(l=>/A step with no title/.test(l)));
+ assert.equal(r.steps.length,0);assert.deepEqual(r.issues.filter(i=>i.code==='SBN-PRODUCTION-STEP').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);assert.ok(r.notDrawn.some(l=>/A step with no title/.test(l)));
 });
 test('a step inside a step and an object inside an object are reported',async()=>{
  const nested=`    element D as container : Outer\n        with\n${meta({kind:'step'},12)}\n        element E as container : Inner\n            with\n${meta({kind:'step'},16)}\n`;
- assert.ok(codes(await run(nested)).includes('DDN-PRODUCTION-OUTSIDE'));
+ assert.ok(codes(await run(nested)).includes('SBN-PRODUCTION-OUTSIDE'));
  const r=q.computeProduction([{key:'d',title:'D',kind:'step',members:['a']}],[{key:'a',title:'A',kind:'work',members:['b']},{key:'b',title:'B',kind:'work',members:[]}]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-PRODUCTION-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-PRODUCTION-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
 });
 test('there is no diagnostic about how good, full, late or balanced a plan is, and nothing is scheduled',async()=>{
  const lopsided=step('S1','Cutting',[work('W-1','Boards',999999,'blocked','1999-01-01'),work('W-2','Boards',1,'blocked','1999-01-01')])+step('S2','Assembly')+hand('H1','Cutting','Assembly',0)+hand('H2','Assembly','Cutting',500);

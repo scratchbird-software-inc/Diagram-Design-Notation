@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/ddn');
-const mod=async name=>import(pathToFileURL(path.join(build,'ddn/packages',name,'src/index.js')));
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/sbn');
+const mod=async name=>import(pathToFileURL(path.join(build,'sbn/packages',name,'src/index.js')));
 const {createCompletePack,getProfile}=await mod('profiles');
 const {createVerifier}=await mod('verifier');
 const language=await mod('language');
 const {createRuntime,createCompleteRuntimeOptions}=await mod('runtime');
 const {createCompletePresentationPack}=await mod('presentation');
-const fixtures=path.resolve('project/tests/ddn/fixtures/conformance/continuations');
-const versions={api:'1.0',language:'ddn-next-1',defaults:'ddn-next-1',packs:{'ddn-complete':'1.0.0'}};
+const fixtures=path.resolve('project/tests/sbn/fixtures/conformance/continuations');
+const versions={api:'1.0',language:'sbnd_v1.00',defaults:'sbnd_v1.00',packs:{'sbn-complete':'1.0.0'}};
 const {cases}=JSON.parse(readFileSync(path.join(fixtures,'expected.json'),'utf8'));
 const context={checkpoint:async()=>{}};
 const input=(entry,body)=>({entry,files:[{id:entry,text:body??readFileSync(path.join(fixtures,entry),'utf8'),revision:'r1',encoding:'utf-8',writable:true}]});
@@ -20,7 +20,7 @@ async function scene(entry,name,body){
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{
   await runtime.open(input(entry,body));
-  const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('ddn@1').projection);
+  const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('sbn@1').projection);
   const scope={snapshot,scope:{kind:'view',target:{file:entry,id:viewId(entry,name,body)}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(scope,context);
   return await definition.project(scope,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
@@ -42,13 +42,13 @@ for(const item of cases)test(`continuation conformance: ${item.entry}`,async()=>
  }
 });
 test('without continuations, a connector to a hidden item is not drawn, even when placed',async()=>{
- const body=readFileSync(path.join(fixtures,'warnings.ddn'),'utf8').replace('        selection\n            continuations show\n    use Customer\n    use "places"\n        with\n            route\n                continue "Elsewhere"','    use Customer\n    use "places"');
- const result=await scene('warnings.ddn','Customer view',body);
+ const body=readFileSync(path.join(fixtures,'warnings.sbnd'),'utf8').replace('        selection\n            continuations show\n    use Customer\n    use "places"\n        with\n            route\n                continue "Elsewhere"','    use Customer\n    use "places"');
+ const result=await scene('warnings.sbnd','Customer view',body);
  assert.equal(result.upsert.filter(i=>i.layer==='relations').length,0);
 });
 test('gallery example 118: both placed connectors of the customer view continue to the orders view',async()=>{
- const example=readFileSync('website/examples/basics/118-continuations.ddn','utf8');
- const result=await scene('main.ddn','customer',example);
+ const example=readFileSync('website/examples/basics/118-continuations.sbnd','utf8');
+ const result=await scene('main.sbnd','customer',example);
  const continuing=result.upsert.filter(i=>i.layer==='relations'&&texts(i).some(t=>t.includes('\u2192')));
  assert.deepEqual(continuing.flatMap(texts).filter(t=>t.includes('\u2192')).sort(),['billed to \u2192 Invoice','places \u2192 Order']);
 });

@@ -1,6 +1,6 @@
 /** Generate the icon terminal table: node tooling/website/build-icon-terminals.mjs [--check].
  *  Reads standard/codex/icon-terminals.json (the connection points of icons, as data), checks it, and writes
- *  project/ddn/packages/presentation/src/icon-terminals.ts, which the renderer reads. With --check nothing is written and the command
+ *  project/sbn/packages/presentation/src/icon-terminals.ts, which the renderer reads. With --check nothing is written and the command
  *  fails if the generated file is out of date. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
@@ -29,7 +29,7 @@ export interface IconTerminal { readonly id: string; readonly x: number; readonl
 /** The terminals of each icon, keyed by "library:icon"; \`grid\` is the icon's width and height (its viewBox). */
 export const ICON_TERMINALS: Readonly<Record<string, { readonly grid: number; readonly terminals: readonly IconTerminal[] }>> = ${JSON.stringify(Object.fromEntries(Object.entries(source.icons).sort(([a], [b]) => a < b ? -1 : 1)), null, 1)};
 `;
-const target = join(root, 'project/ddn/packages/presentation/src/icon-terminals.ts');
+const target = join(root, 'project/sbn/packages/presentation/src/icon-terminals.ts');
 if (process.argv.includes('--check')) {
     if (!existsSync(target) || readFileSync(target, 'utf8') !== text) { console.error('icon-terminals.ts is out of date; run tooling/website/build-icon-terminals.mjs'); process.exit(1); }
     console.log('icon terminals are current');

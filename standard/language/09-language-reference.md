@@ -1,4 +1,4 @@
-# Consolidated DDN notation draft
+# Consolidated SBN notation draft
 
 This is the current author-language draft, completed under the owner's instruction to infer the remaining notation. Explicit owner decisions remain controlling. The inferred choices are recorded in [the notation decisions](11-notation-decisions.md); they are concrete drafting decisions, not a request for individual approvals. This chapter supersedes unresolved notation questions and competing spelling proposals in chapters 01–08. It specifies a language, not an implemented parser or a completed property/default codex.
 
@@ -11,7 +11,7 @@ erd Sales
     connect Customer to Order
 ```
 
-This declares a native DDN ERD view in the file's single workarea, two name-only entities and the subtype's default relationship. It does not invent fields, keys or cardinalities. The selected version supplies display defaults.
+This declares a native SBN ERD view in the file's single workarea, two name-only entities and the subtype's default relationship. It does not invent fields, keys or cardinalities. The selected version supplies display defaults.
 
 ```text
 mindmap Holiday
@@ -62,7 +62,7 @@ erd Sales : Customer relationships
 
 Without a separate title, the declared name supplies the display label. Repeated displayed text and table-cell values are permitted; duplicate declared names are not. Reusing an item uses a reference rather than redeclaring it. Bare short-form names are declarations, even if the same name was declared earlier.
 
-Either straight quote delimiter can enclose a whole information value. Double the enclosing delimiter to include it literally; the other delimiter is ordinary content. Backslashes are preserved by DDN decoding. Curly quotes are content, not delimiters. Quoted values do not cross physical lines.
+Either straight quote delimiter can enclose a whole information value. Double the enclosing delimiter to include it literally; the other delimiter is ordinary content. Backslashes are preserved by SBN decoding. Curly quotes are content, not delimiters. Quoted values do not cross physical lines.
 
 ```text
 "text 'quoted text' more text"
@@ -70,24 +70,24 @@ Either straight quote delimiter can enclose a whole information value. Double th
 "He said ""it's ready""."
 ```
 
-An apostrophe inside an unquoted word does not start quotation. The lexer recognizes quotation at a value/component boundary. In table/header scanning it also recognizes a quoted component after a dot or a setting colon. Punctuation inside a quoted component does not delimit DDN structure.
+An apostrophe inside an unquoted word does not start quotation. The lexer recognizes quotation at a value/component boundary. In table/header scanning it also recognizes a quoted component after a dot or a setting colon. Punctuation inside a quoted component does not delimit SBN structure.
 
 ## One workarea and included files
 
 The first file opened is the main file. It alone supplies the active workarea. Each file can contain at most one explicit workarea declaration; an omitted declaration supplies that file's implicit workarea when it is opened as the main file.
 
 ```text
-version ddn-next-1
-include "shared.ddn"
+version sbnd_v1.00
+include "shared.sbnd"
 style "theme.css"
 
-workarea Planning as ddn
+workarea Planning as sbn
     with
         background
             color "#f5f5f5"
 
 erd Sales
-    use "shared.ddn"::Customer
+    use "shared.sbnd"::Customer
 ```
 
 The workarea block contains its properties/defaults. View, document and shared-content declarations remain at file level; all participate in the main workarea. An included file's workarea block is inactive in this opening context. Its views, documents, data and shared definitions join the main workarea while retaining their source-file identity. This is inclusion, not a copy or rename operation.
@@ -110,23 +110,23 @@ A local reference is a name. An external reference is a file location, `::`, and
 
 ```text
 Customer
-"shared.ddn"::Customer
+"shared.sbnd"::Customer
 ```
 
 The file qualifier is always required for an external reference, even if the name happens to be unique among loaded files. An unqualified reference inside included content resolves in that content's declaring file. Source references never resolve by the order files happen to finish loading. Method/profile qualification uses `::` in its own typed context and is not interpreted as a file reference.
 
-The draft language/default contract identifier is `ddn-next-1`. This is a planning identifier, not a released version or a claim that all default tables are frozen. `version ddn-next-1` may appear once at file level. Omission binds to that same fixed identifier, never to the newest software version. Included files must resolve to the same language/default contract in this draft. A mismatch is an unresolved dependency diagnostic; it is not silently translated or given the main file's defaults. A future contract changes the identifier when standard defaults change. No compatibility parser is required.
+The draft language/default contract identifier is `sbnd_v1.00`. This is a planning identifier, not a released version or a claim that all default tables are frozen. `version sbnd_v1.00` may appear once at file level. Omission binds to that same fixed identifier, never to the newest software version. Included files must resolve to the same language/default contract in this draft. A mismatch is an unresolved dependency diagnostic; it is not silently translated or given the main file's defaults. A future contract changes the identifier when standard defaults change. No compatibility parser is required.
 
 ## Views and shared definitions
 
 The explicit view form works for every registered profile:
 
 ```text
-view Sales as ddn::erd
+view Sales as sbn::erd
 view Tree as "mindmap.basic@1"
 ```
 
-`erd Name`, `mindmap Name` and `bar Name` are short recipes for native ERD over ddn@1, mindmap.basic@1 and the single-series bar form of chart.basic@1. The qualified aliases ddn::erd, ddn::mindmap and ddn::bar select these same recipes in explicit view declarations. Additional short words require unique entries in the versioned registry. Every retained profile remains addressable by its exact registered profile ID; there is no requirement to invent 151 new keywords. A profile selects its rules and available roles; an alias never merges native ERD with Chen or crow's-foot semantics.
+`erd Name`, `mindmap Name` and `bar Name` are short recipes for native ERD over sbn@1, mindmap.basic@1 and the single-series bar form of chart.basic@1. The qualified aliases sbn::erd, sbn::mindmap and sbn::bar select these same recipes in explicit view declarations. Additional short words require unique entries in the versioned registry. Every retained profile remains addressable by its exact registered profile ID; there is no requirement to invent 151 new keywords. A profile selects its rules and available roles; an alias never merges native ERD with Chen or crow's-foot semantics.
 
 A generic named element is `element Name as Role`. In a view it creates a definition and an appearance; at file level it creates an unplaced shared definition. A role can be an exact registered role token, or `core::TypeName` for a registered core information type. The selected catalogue must permit it. Structural types such as Workarea and View use their dedicated declarations; a generic element cannot bypass single-workarea or containment rules.
 
@@ -199,7 +199,7 @@ Resetting a property removes its authored leaf. No reset keyword is stored: savi
 
 `style "theme.css"` attaches an external stylesheet at file or view scope. Root-file sheets apply to the active workarea's eligible content; included-file sheets apply to that file's content, and view sheets apply to that view. CSS specificity/importance/source order operate within the CSS tier only. The property codex registers eligible properties and selector hooks; CSS cannot set semantic data, identity, status, acceptance or permissions. Standard defaults are compiled into interpreting software and documented by version, not downloaded as an implicit dependency.
 
-The common virtual selector hooks include method-ddn and subtype-erd classes on an ERD view and role-entity on its entity appearances. They describe the DDN scene rather than requiring a particular DOM tree. Registered CSS custom properties use the --ddn- prefix and a codex mapping, for example --ddn-style-font and --ddn-style-font-size. CSS retains its own standard syntax in an external stylesheet; DDN source does not embed CSS braces. The mapping must be unique for each eligible canonical property, and unsupported hooks/properties are diagnosed.
+The common virtual selector hooks include method-sbn and subtype-erd classes on an ERD view and role-entity on its entity appearances. They describe the SBN scene rather than requiring a particular DOM tree. Registered CSS custom properties use the --sbn- prefix and a codex mapping, for example --sbn-style-font and --sbn-style-font-size. CSS retains its own standard syntax in an external stylesheet; SBN source does not embed CSS braces. The mapping must be unique for each eligible canonical property, and unsupported hooks/properties are diagnosed.
 
 ## Values and absence
 
@@ -311,13 +311,13 @@ notes customer_notes : ##Customer design
 
 The optional reference name is before the colon. The shorter `notes : ##Title` allocates an unnamed identity. The title is editable text, not the reference key. A top-level notes declaration creates a text view on the main workarea; within a diagram it creates a text element; within an element it adds an owned note; within an output document it adds a content block. These placements do not silently create domain relationships.
 
-Strip the first nonblank body's structural indentation for interpretation, preserving extra indentation and original source. A less-indented nonblank line closes the literal block and must be valid at an existing outer indentation. Blank lines never close it. Consecutive prose lines form one paragraph; blank lines separate paragraphs. DDN commands and comment markers inside the body are text. EOF closes the body.
+Strip the first nonblank body's structural indentation for interpretation, preserving extra indentation and original source. A less-indented nonblank line closes the literal block and must be valid at an existing outer indentation. Blank lines never close it. Consecutive prose lines form one paragraph; blank lines separate paragraphs. SBN commands and comment markers inside the body are text. EOF closes the body.
 
-The selected text profile is CommonMark 0.31.2 block/inline syntax limited to paragraphs, emphasis/strong emphasis, headings, lists, quotations, inline/fenced/indented code, links and thematic breaks, plus the DDN `++underline++` extension. Raw HTML and Markdown tables/images are not interpreted by this profile; use literal text, DDN tables and declared assets. Autolinks and reference links follow the pinned baseline. Body ATX headings require a space; the notes-title position also accepts `##Title`. Explicit Markdown hard breaks are retained; ordinary source line breaks are soft. Inline-only roles render block markers as text.
+The selected text profile is CommonMark 0.31.2 block/inline syntax limited to paragraphs, emphasis/strong emphasis, headings, lists, quotations, inline/fenced/indented code, links and thematic breaks, plus the SBN `++underline++` extension. Raw HTML and Markdown tables/images are not interpreted by this profile; use literal text, SBN tables and declared assets. Autolinks and reference links follow the pinned baseline. Body ATX headings require a space; the notes-title position also accepts `##Title`. Explicit Markdown hard breaks are retained; ordinary source line breaks are soft. Inline-only roles render block markers as text.
 
-For underline, an unescaped `++` pair opens only before non-whitespace and closes only after non-whitespace. It cannot cross a paragraph, does not nest inside itself, and is literal in code or link destinations. Unmatched markers are literal. Resolve code first, then pair underline delimiters left-to-right and parse ordinary emphasis/links inside the span. A Markdown backslash can escape a plus. This fixes the extension without changing DDN quote decoding.
+For underline, an unescaped `++` pair opens only before non-whitespace and closes only after non-whitespace. It cannot cross a paragraph, does not nest inside itself, and is literal in code or link destinations. Unmatched markers are literal. Resolve code first, then pair underline delimiters left-to-right and parse ordinary emphasis/links inside the span. A Markdown backslash can escape a plus. This fixes the extension without changing SBN quote decoding.
 
-Formatting defaults to Markdown for narrative notes, plain text for identifiers and typed data, and inline Markdown only where a text column/role enables it. `text.format plain` disables markup for that text owner. HTML/PDF/office output maps underline to native styling; plain Markdown output retains ++ with the DDN text-profile identifier, and plain-text output removes formatting while retaining content. No table cell acquires physical multiline source through text formatting.
+Formatting defaults to Markdown for narrative notes, plain text for identifiers and typed data, and inline Markdown only where a text column/role enables it. `text.format plain` disables markup for that text owner. HTML/PDF/office output maps underline to native styling; plain Markdown output retains ++ with the SBN text-profile identifier, and plain-text output removes formatting while retaining content. No table cell acquires physical multiline source through text formatting.
 
 ## Relationships and endpoints
 
@@ -348,7 +348,7 @@ For a registered n-ary relationship use `relation Name as Role` with ordered `en
 
 ## Identity and data bindings
 
-A DDN file is a snapshot: it records what exists and how items relate at the time the file was written. Creating, editing, locking, refreshing and deleting are behaviours of the software that works with the file; the notation makes no rules about them.
+A SBN file is a snapshot: it records what exists and how items relate at the time the file was written. Creating, editing, locking, refreshing and deleting are behaviours of the software that works with the file; the notation makes no rules about them.
 
 **Identity.** Any declaration may carry an optional `id` in its `with` block. The `id` is independent of the display name, so renaming an item does not change its identity. An authored `id` is unique within the workarea, across the root file and every included file; repeating one is an error (`reference.id-duplicate`). A declaration without an authored `id` still has a stable internal identity.
 
@@ -358,7 +358,7 @@ element Customer as entity
         id "customer"
 ```
 
-A reference is resolved by name first and then by `id`, within the referring file (other files use the `file::` qualifier). When an item's `id` equals the name of a different item in the same file, a reference with that spelling resolves to the name; the verifier reports the collision as a warning (`DDN-NAME-ID-COLLISION`) without changing the result.
+A reference is resolved by name first and then by `id`, within the referring file (other files use the `file::` qualifier). When an item's `id` equals the name of a different item in the same file, a reference with that spelling resolves to the name; the verifier reports the collision as a warning (`SBN-NAME-ID-COLLISION`) without changing the result.
 
 **Data bindings.** `bind` describes what is displayed: it records that an element, or one of its members, shows the data held by a field, a dataset column or a whole dataset. It says nothing about how that data is obtained, queried, converted, refreshed or written back:
 
@@ -382,11 +382,11 @@ Each side of `bind` is a reference, optionally followed by `.member`; the last d
 
 The source of a binding may be any element or member. The target is a field or port, a dataset column (which presents the role `field`) or a whole dataset (which presents the role `dataset`). A binding to a column that the file does not declare is an error, the same as any missing member: a file that declares a dataset by `from Source` declares, at least as a header, every column a binding targets. Fetching the data, querying or converting it, and whether it is currently available or valid at its source are the business of the software using the file.
 
-**File-level relationships.** Relationships declared outside every view belong to the main workarea and are checked against the native `ddn@1` relation contracts, with the same arity, self, endpoint-role and member checks a view applies (rule `ddn.native.file-relations`). A member endpoint satisfies a contract when either the member's role or its owner's role is admitted.
+**File-level relationships.** Relationships declared outside every view belong to the main workarea and are checked against the native `sbn@1` relation contracts, with the same arity, self, endpoint-role and member checks a view applies (rule `sbn.native.file-relations`). A member endpoint satisfies a contract when either the member's role or its owner's role is admitted.
 
 ## Modelling levels
 
-DDN began as a data design notation: it carries a design from concepts through logical and physical models to the databases, schemas, servers and platforms it is deployed on. `model.level` records which of these stages an item belongs to: `conceptual`, `logical`, `physical` or `deployment`. Absent means unspecified, so sketches need not say.
+SBN began as a data design notation: it carries a design from concepts through logical and physical models to the databases, schemas, servers and platforms it is deployed on. `model.level` records which of these stages an item belongs to: `conceptual`, `logical`, `physical` or `deployment`. Absent means unspecified, so sketches need not say.
 
 A view or the workarea may set the level once; every item declared inside takes it, and members such as fields take their owner's level. The level comes from where an item is **declared**, not from where it appears: `use` in another view, including a view that shows several levels, does not change it. An item's own `model.level` always wins. The decoded model carries each item's effective level; the source keeps only what was written. Relationships keep only a level written on them, since they usually join items at different levels.
 
@@ -425,7 +425,7 @@ connect customer to Customer as implements
 connect ShopDb to Primary as deployed_on
 ```
 
-Native DDN links items across levels with relationships that already exist in the codex:
+Native SBN links items across levels with relationships that already exist in the codex:
 
 | Token | Relation | Direction | Typical use |
 | --- | --- | --- | --- |
@@ -434,7 +434,7 @@ Native DDN links items across levels with relationships that already exist in th
 | `traces` | RL16 references | either | any other link between levels |
 | `deployed_on` | RL60 deployed-on | deployed item → infrastructure | a database is deployed on a host, cluster, environment or region |
 
-`refines` and `implements` should run from the more detailed level to the less detailed one; when both ends have a level and the link runs the other way, the verifier reports a warning (`DDN-LEVEL-DIRECTION`). Nothing requires a concept to exist at every level. Deployment items use the native roles (`database`, `schema`, `host`, `cluster`, `environment`, `region`, `shard`, `replica`, `replica_set`, `partition`, `pipeline`, `job`, `queue` and others) and their existing properties, such as `properties.platform`, `properties.platform_version`, `properties.provider`, `properties.region` (a reference to a `region` item), `properties.instance_type` (the provider's named size or class, such as an instance type, VM size or machine type) and `properties.resource_id` (the provider's identifier for the resource, compared exactly and never fetched). Completeness checks by level (for example "every logical attribute has a type") are not part of this version; the `physical-schema` verification purpose already requires typed fields.
+`refines` and `implements` should run from the more detailed level to the less detailed one; when both ends have a level and the link runs the other way, the verifier reports a warning (`SBN-LEVEL-DIRECTION`). Nothing requires a concept to exist at every level. Deployment items use the native roles (`database`, `schema`, `host`, `cluster`, `environment`, `region`, `shard`, `replica`, `replica_set`, `partition`, `pipeline`, `job`, `queue` and others) and their existing properties, such as `properties.platform`, `properties.platform_version`, `properties.provider`, `properties.region` (a reference to a `region` item), `properties.instance_type` (the provider's named size or class, such as an instance type, VM size or machine type) and `properties.resource_id` (the provider's identifier for the resource, compared exactly and never fetched). Completeness checks by level (for example "every logical attribute has a type") are not part of this version; the `physical-schema` verification purpose already requires typed fields.
 
 ## Selection rules
 
@@ -451,12 +451,12 @@ selection "logical model"
                 op eq
                 value "logical"
 
-view "logical" as "ddn@1"
+view "logical" as "sbn@1"
     with
         selection
             rule "logical model"
 
-view "around-customer" as "ddn@1"
+view "around-customer" as "sbn@1"
     with
         selection
             from
@@ -472,7 +472,7 @@ view "around-customer" as "ddn@1"
 - A file-level `selection "Name"` declares a rule that several views share through `rule "Name"`. A view uses either a named rule or its own rule fields.
 - The view shows its own items, the rule's items and `include`, minus `exclude`. Explicit `use` entries keep their appearance settings; a rule never adds a second appearance of an item.
 - `selection.relations` decides which connectors are drawn: `between_selected` (the default) adds every connector whose ends are all shown and whose type the view's profile admits; `explicit` draws only connectors the view places; `none` draws none. A `binds` connector is drawn only where a view places it.
-- Rules are live: a new item that matches joins the view the next time the file is read, and saving keeps the rule, not a list. A rule may visit at most 10,000 items; going over is an error, never a silently shortened view. A rule that matches nothing is a warning (`DDN-SELECTION-EMPTY`). Other checks: `DDN-SELECTION-RULE` (a rule that is not a selection, a view with both a named rule and its own fields, `from` without `via` or the reverse, `depth` or `direction` without `from`), `DDN-SELECTION-KEY` (unknown filter key), `DDN-SELECTION-SEED` (a starting item that is not an element), `DDN-SELECTION-LIMIT`.
+- Rules are live: a new item that matches joins the view the next time the file is read, and saving keeps the rule, not a list. A rule may visit at most 10,000 items; going over is an error, never a silently shortened view. A rule that matches nothing is a warning (`SBN-SELECTION-EMPTY`). Other checks: `SBN-SELECTION-RULE` (a rule that is not a selection, a view with both a named rule and its own fields, `from` without `via` or the reverse, `depth` or `direction` without `from`), `SBN-SELECTION-KEY` (unknown filter key), `SBN-SELECTION-SEED` (a starting item that is not an element), `SBN-SELECTION-LIMIT`.
 - `selection.mode sources` and `selection.order` are recorded but not yet acted on.
 
 ### Continuation markers
@@ -480,7 +480,7 @@ view "around-customer" as "ddn@1"
 A connector with one end in the view and the other outside it is not drawn by default. With `selection.continuations show`, such a connector, when its type is admitted by the view's profile, is drawn from the shown item to a continuation marker labelled with the connector's title and the far item's name (`places → Order`). The connector keeps its direction, arrowheads and line style, and starts at the field or port it is attached to; this applies to connectors the view places as well. A `binds` connector never continues. Markers are part of the picture: they count for layout bounds, fitting, export and print.
 
 ```text
-view "customer" as "ddn@1"
+view "customer" as "sbn@1"
     with
         selection
             continuations show
@@ -491,7 +491,7 @@ view "customer" as "ddn@1"
                 continue "orders"
 ```
 
-`route.continue` on a connector's appearance names the view that shows the far end; the viewer opens it when the marker is double-clicked, and the verifier warns (`DDN-CONTINUE-TARGET`) when that view does not show the far item or is not a view. Without it the marker is only a visual sign; the viewer never guesses a view. If the shown item appears more than once, the marker starts from its first appearance unless `route.from` names one. Continuations are drawn for graph diagram types (`ddn@1`, ERD, UML structure and similar); elsewhere `show` produces the warning `DDN-CONTINUE-UNSUPPORTED` and nothing is drawn.
+`route.continue` on a connector's appearance names the view that shows the far end; the viewer opens it when the marker is double-clicked, and the verifier warns (`SBN-CONTINUE-TARGET`) when that view does not show the far item or is not a view. Without it the marker is only a visual sign; the viewer never guesses a view. If the shown item appears more than once, the marker starts from its first appearance unless `route.from` names one. Continuations are drawn for graph diagram types (`sbn@1`, ERD, UML structure and similar); elsewhere `show` produces the warning `SBN-CONTINUE-UNSUPPORTED` and nothing is drawn.
 
 ## Domain cells, removing and Draft/Columns
 
@@ -499,15 +499,15 @@ view "customer" as "ddn@1"
 
 **Removing.** *Remove from this view* takes one appearance out of a view; the element, its data and its other appearances stay. If the element was declared inside that view, its declaration moves to file level with the same identity (an explicit `id` is written if it had a generated one), so other views keep it. *Delete everywhere* removes the definition, every appearance and, unless asked to keep them as reported problems, the connections and other items that depend on it. Undo reverses either.
 
-**Draft and Columns.** Converting a draft to columns is explicit: either every line is a field, or the first line is a table header; blank lines are dropped. Converting again matches lines to the existing fields by name, so each field keeps its type, domain, key and other cells; new lines become new fields and missing ones are removed. Switching back to Draft starts from the current fields, one per line, so the text and the fields agree. A field name that appears more than once in a table gives the warning `DDN-FIELD-DUPLICATE`.
+**Draft and Columns.** Converting a draft to columns is explicit: either every line is a field, or the first line is a table header; blank lines are dropped. Converting again matches lines to the existing fields by name, so each field keeps its type, domain, key and other cells; new lines become new fields and missing ones are removed. Switching back to Draft starts from the current fields, one per line, so the text and the fields agree. A field name that appears more than once in a table gives the warning `SBN-FIELD-DUPLICATE`.
 
 ## Themes
 
-A theme sets an item's background, surface, text, line and accent colours together. The registered themes are `base`, `neutral`, `dark`, `night`, `forest`, `high-contrast-light` and `high-contrast-dark`; `default` sets no colours. A theme name that is not registered gives the warning `DDN-THEME-UNKNOWN`, and the item is drawn as `default`.
+A theme sets an item's background, surface, text, line and accent colours together. The registered themes are `base`, `neutral`, `dark`, `night`, `forest`, `high-contrast-light` and `high-contrast-dark`; `default` sets no colours. A theme name that is not registered gives the warning `SBN-THEME-UNKNOWN`, and the item is drawn as `default`.
 
 The two high-contrast themes are vision aids. Their text reaches at least 7:1 against its surface. Lines and outlines are twice as thick. Chart series use a colour-blind-safe set of colours, and each series also gets its own dash style (lines) or hatching (bars), so no meaning is carried by colour alone.
 
-**Text contrast is guaranteed.** When an item's text colour has less than 4.5:1 contrast (WCAG AA) against its own fill, it is drawn in the theme's ink, black or white, whichever contrasts most. If the file chose either colour, the verifier warns with `DDN-CONTRAST-LOW`.
+**Text contrast is guaranteed.** When an item's text colour has less than 4.5:1 contrast (WCAG AA) against its own fill, it is drawn in the theme's ink, black or white, whichever contrasts most. If the file chose either colour, the verifier warns with `SBN-CONTRAST-LOW`.
 
 **A reader's display aid.** A viewer may draw every view in a high-contrast theme for one reader, for example when the reader's computer asks for more contrast. This replaces the file's theme and its colours on that reader's screen only. The file is unchanged, and builds and exports draw the file's own theme. See [Vision aids](../presentation/vision-aids.md).
 
@@ -516,7 +516,7 @@ workarea Shop
     with
         style.theme dark
 
-view "Sales" as "ddn@1"
+view "Sales" as "sbn@1"
     with
         style.theme forest
     use Customer
@@ -577,26 +577,26 @@ The inferred editing policy is: design status belongs to the shared definition, 
 
 A change of live data can invalidate review evidence; readers report that condition without changing the stored user-set status. Entering In-review checks the current applicable revision. Reopening Accepted retains the old acceptance as history and removes it from the current acceptance slot; reacceptance records a new event. Prior entries can be stored in an ordered acceptance history. Normal forward progression is Draft to In-progress to In-review to Accepted; direct shortcut transitions do not bypass review. These editing/history choices are inferred policies, distinct from the owner's confirmed status meanings.
 
-## The DDN file family
+## The SBN file family
 
-DDN is a family of three file formats that share this lexical, property and reference notation:
+SBN is a family of three file formats that share this lexical, property and reference notation:
 
 | Member | Version line | Extension | Proposed media type | Holds |
 |---|---|---|---|---|
-| DDN | `version ddn-next-1` | `.ddn` | `text/vnd.ddn` | Diagrams and graphs: the workarea, its views and their content, with minimal animation (connector `motion`, mostly SVG effects) |
-| DDNA | `version ddna-next-1` | `.ddna` | `text/vnd.ddn.animation` | Optional animation of DDN elements |
-| DDNN | `version ddnn-next-1` | `.ddnn` | `text/vnd.ddn.notes` | Bulky notes and text kept out of the core file, with embedded formatting, so the text can change while the DDN file's formatting stays the same |
+| SBN | `version sbnd_v1.00` | `.sbnd` | `text/vnd.sbnd` | Diagrams and graphs: the workarea, its views and their content, with minimal animation (connector `motion`, mostly SVG effects) |
+| SBNA | `version sbna_v1.00` | `.sbna` | `text/vnd.sbnd.animation` | Optional animation of SBN elements |
+| SBNN | `version sbnn_v1.00` | `.sbnn` | `text/vnd.sbnd.notes` | Bulky notes and text kept out of the core file, with embedded formatting, so the text can change while the SBN file's formatting stays the same |
 
-The version line identifies the member; the file name does not. A file without a version line is read as DDN. The media types are proposals; none is registered.
+The version line identifies the member; the file name does not. A file without a version line is read as SBN. The media types are proposals; none is registered.
 
-DDNA and DDNN files are companions. A DDN file attaches them with the ordinary `include` statement. A companion:
-- cannot be opened on its own (`family.entry`): open the DDN file that includes it;
+SBNA and SBNN files are companions. A SBN file attaches them with the ordinary `include` statement. A companion:
+- cannot be opened on its own (`family.entry`): open the SBN file that includes it;
 - cannot include other files (`family.include`);
-- holds only its own member's statements (`family.statement`). DDN statements such as views and elements are not admitted in a companion.
+- holds only its own member's statements (`family.statement`). SBN statements such as views and elements are not admitted in a companion.
 
-DDNN is defined in [chapter 13](13-ddnn-text.md): `text KEY` entries, used from DDN with `text @KEY`, with the `\n` newline symbol. DDNA is defined in [chapter 14](14-ddna-animation.md): `animation` statements with ordered steps of `show`, `hide`, `highlight`, `dim` and `flow` actions. Chapter 14 also describes DDN's own connector `motion`. A DDN file and every companion it includes are together the point-in-time record of the work.
+SBNN is defined in [chapter 13](13-sbnn-text.md): `text KEY` entries, used from SBN with `text @KEY`, with the `\n` newline symbol. SBNA is defined in [chapter 14](14-sbna-animation.md): `animation` statements with ordered steps of `show`, `hide`, `highlight`, `dim` and `flow` actions. Chapter 14 also describes SBN's own connector `motion`. A SBN file and every companion it includes are together the point-in-time record of the work.
 
-> 2026-12-04: the names DDNA and DDNN previously described other content: DDNA "registered analysis/automation definitions, bindings, run/result/trace data and schedules" and DDNN "output document views and narrative content". By owner decision (D-B, 2026-12-02) the names now mean animation and keyed text. That content is unchanged and remains ordinary DDN content: automation and run records are DDN elements, and output documents are DDN `document` declarations.
+> 2026-12-04: the names SBNA and SBNN previously described other content: SBNA "registered analysis/automation definitions, bindings, run/result/trace data and schedules" and SBNN "output document views and narrative content". By owner decision (D-B, 2026-12-02) the names now mean animation and keyed text. That content is unchanged and remains ordinary SBN content: automation and run records are SBN elements, and output documents are SBN `document` declarations.
 
 ## Automation
 

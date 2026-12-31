@@ -1,4 +1,4 @@
-name: Build DDN release artifacts
+name: Build SBN release artifacts
 on:
   workflow_dispatch:
 permissions:
@@ -13,10 +13,10 @@ jobs:
           node-version: '24.22.1'
       - run: node tooling/bootstrap/bootstrap.mjs
       - run: bash tooling/run.sh check
-      - run: bash tooling/run.sh test:ddn
-      - run: bash tooling/run.sh build:ddn
+      - run: bash tooling/run.sh test:sbn
+      - run: bash tooling/run.sh build:sbn
       - uses: actions/upload-artifact@v4
         with:
-          name: ddn-next-1-standalone
-          path: .work/builds/ddn-distribution
+          name: sbnd_v1.00-standalone
+          path: .work/builds/sbn-distribution
           retention-days: 7

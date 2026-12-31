@@ -1,4 +1,4 @@
-import type { Budget, ComputationContext, ComputeRequest, ComputeResult, Executor, Json, Outcome, TaskOptions, VersionSet } from '@ddn/types';
+import type { Budget, ComputationContext, ComputeRequest, ComputeResult, Executor, Json, Outcome, TaskOptions, VersionSet } from '@sbn/types';
 /** Portable, deterministic SHA-256; no browser, Node or asynchronous IO dependency. */
 export function sha256(text: string): string {
     const bytes: number[] = [];
@@ -68,7 +68,7 @@ function jsonData(value: unknown, sorted: boolean): string {
     const encode = (item: unknown): string => {
         if (item === null || typeof item === 'string' || typeof item === 'boolean') return JSON.stringify(item);
         if (typeof item === 'number') {
-            if (!Number.isFinite(item)) throw new TypeError('DDN values must be finite');
+            if (!Number.isFinite(item)) throw new TypeError('SBN values must be finite');
             return JSON.stringify(item);
         }
         if (!item || typeof item !== 'object' || (!Array.isArray(item) && Object.getPrototypeOf(item) !== Object.prototype && Object.getPrototypeOf(item) !== null)) throw new TypeError('Expected plain JSON data');

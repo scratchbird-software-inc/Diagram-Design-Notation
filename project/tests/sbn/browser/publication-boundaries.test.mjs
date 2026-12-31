@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const output = process.env.DDN_BUILD_ROOT ?? resolve(root, '.work/builds/ddn');
-const { publicationScene } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/publication.js')));
-const ref = id => ({ file: 'main.ddn', id });
+const output = process.env.SBN_BUILD_ROOT ?? resolve(root, '.work/builds/sbn');
+const { publicationScene } = await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/publication.js')));
+const ref = id => ({ file: 'main.sbnd', id });
 const item = (bounds, clip) => ({ occurrence: 'bounded-child', target: ref('child'), view: ref('view'), layer: 'content', bounds, ...(clip ? { clip } : {}), transform: [1, 0, 0, 1, 0, 0], primitives: [{ kind: 'rect', bounds, paint: { fill: '#123456' } }], hitTargets: [], accessible: { role: 'graphics-symbol', label: 'Bounded child' }, evidence: 'current' });
-const publication = record => ({ file: 'main.ddn', ref: ref('publication'), owner: 'publication', record });
+const publication = record => ({ file: 'main.sbnd', ref: ref('publication'), owner: 'publication', record });
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-7, `${a} differs from ${b}`);
 const intersection = (a, b) => { const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y); return { x, y, width: Math.max(0, Math.min(a.x + a.width, b.x + b.width) - x), height: Math.max(0, Math.min(a.y + a.height, b.y + b.height) - y) }; };
 

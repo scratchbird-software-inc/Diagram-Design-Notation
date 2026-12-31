@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:temporal"
     with
@@ -24,49 +24,49 @@ publication "publication:temporal"
             overflow "report"
 
 
-element "ddn.examples.temporal::model.history.customer_id" as "field"
+element "sbn.examples.temporal::model.history.customer_id" as "field"
     with
-        id "ddn.examples.temporal::model.history.customer_id"
+        id "sbn.examples.temporal::model.history.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.examples.temporal::model.history"
+                id "sbn.examples.temporal::model.history"
             ordinal 0
 
 
-element "ddn.examples.temporal::model.history.status" as "field"
+element "sbn.examples.temporal::model.history.status" as "field"
     with
-        id "ddn.examples.temporal::model.history.status"
+        id "sbn.examples.temporal::model.history.status"
         title "status"
         content
             parent
-                id "ddn.examples.temporal::model.history"
+                id "sbn.examples.temporal::model.history"
             ordinal 1
 
 
-element "ddn.examples.temporal::model.history.valid_from" as "field"
+element "sbn.examples.temporal::model.history.valid_from" as "field"
     with
-        id "ddn.examples.temporal::model.history.valid_from"
+        id "sbn.examples.temporal::model.history.valid_from"
         title "valid_from"
         content
             parent
-                id "ddn.examples.temporal::model.history"
+                id "sbn.examples.temporal::model.history"
             ordinal 2
 
 
-element "ddn.examples.temporal::model.history.recorded_from" as "field"
+element "sbn.examples.temporal::model.history.recorded_from" as "field"
     with
-        id "ddn.examples.temporal::model.history.recorded_from"
+        id "sbn.examples.temporal::model.history.recorded_from"
         title "recorded_from"
         content
             parent
-                id "ddn.examples.temporal::model.history"
+                id "sbn.examples.temporal::model.history"
             ordinal 3
 
 
-element "ddn.examples.temporal::model.history" as "history"
+element "sbn.examples.temporal::model.history" as "history"
     with
-        id "ddn.examples.temporal::model.history"
+        id "sbn.examples.temporal::model.history"
         title "Customer status history"
         facets
             workload
@@ -80,13 +80,13 @@ element "ddn.examples.temporal::model.history" as "history"
             time empty record
         members
             item
-                id "ddn.examples.temporal::model.history.customer_id"
+                id "sbn.examples.temporal::model.history.customer_id"
             item
-                id "ddn.examples.temporal::model.history.status"
+                id "sbn.examples.temporal::model.history.status"
             item
-                id "ddn.examples.temporal::model.history.valid_from"
+                id "sbn.examples.temporal::model.history.valid_from"
             item
-                id "ddn.examples.temporal::model.history.recorded_from"
+                id "sbn.examples.temporal::model.history.recorded_from"
         data
             columns
                 item
@@ -150,21 +150,21 @@ element "ddn.examples.temporal::model.history" as "history"
                 format "plain"
 
 
-element "ddn.examples.temporal::model.example" as "sample"
+element "sbn.examples.temporal::model.example" as "sample"
     with
-        id "ddn.examples.temporal::model.example"
+        id "sbn.examples.temporal::model.example"
         title "Late-arriving fact / synthetic example"
         properties
             mode "synthetic"
             columns
                 item
-                    id "ddn.examples.temporal::model.history.customer_id"
+                    id "sbn.examples.temporal::model.history.customer_id"
                 item
-                    id "ddn.examples.temporal::model.history.status"
+                    id "sbn.examples.temporal::model.history.status"
                 item
-                    id "ddn.examples.temporal::model.history.valid_from"
+                    id "sbn.examples.temporal::model.history.valid_from"
                 item
-                    id "ddn.examples.temporal::model.history.recorded_from"
+                    id "sbn.examples.temporal::model.history.recorded_from"
             rows
                 item
                     item "C001"
@@ -203,40 +203,40 @@ element "ddn.examples.temporal::model.example" as "sample"
                     item "2026-03-02"
 
 
-element "ddn.examples.temporal::model.recovery" as "recovery"
+element "sbn.examples.temporal::model.recovery" as "recovery"
     with
-        id "ddn.examples.temporal::model.recovery"
+        id "sbn.examples.temporal::model.recovery"
         title "Operational restore plan"
         description "PITR is a restore capability, not the business-valid time axis."
 
 
-relation "ddn.examples.temporal::model.illustration" as "example"
+relation "sbn.examples.temporal::model.illustration" as "example"
     with
-        id "ddn.examples.temporal::model.illustration"
+        id "sbn.examples.temporal::model.illustration"
         title "illustrates"
         endpoints
             item
                 definition
-                    id "ddn.examples.temporal::model.example"
+                    id "sbn.examples.temporal::model.example"
             item
                 definition
-                    id "ddn.examples.temporal::model.history"
+                    id "sbn.examples.temporal::model.history"
 
 
-view "temporal" as "ddn@1"
+view "temporal" as "sbn@1"
     with
         id "temporal"
         title "Two time axes / not the same as recovery"
         selection
             include
                 item
-                    id "ddn.examples.temporal::model.history"
+                    id "sbn.examples.temporal::model.history"
                 item
-                    id "ddn.examples.temporal::model.example"
+                    id "sbn.examples.temporal::model.example"
                 item
-                    id "ddn.examples.temporal::model.recovery"
+                    id "sbn.examples.temporal::model.recovery"
                 item
-                    id "ddn.examples.temporal::model.illustration"
+                    id "sbn.examples.temporal::model.illustration"
         layout
             algorithm "grid"
             gap 80
@@ -250,9 +250,9 @@ view "temporal" as "ddn@1"
         publication
             id "publication:temporal"
 
-    use "ddn.examples.temporal::model.history" named "appearance:temporal:ddn.examples.temporal::model.history"
+    use "sbn.examples.temporal::model.history" named "appearance:temporal:sbn.examples.temporal::model.history"
         with
-            id "appearance:temporal:ddn.examples.temporal::model.history"
+            id "appearance:temporal:sbn.examples.temporal::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -264,16 +264,16 @@ view "temporal" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.temporal::model.example" named "appearance:temporal:ddn.examples.temporal::model.example"
+    use "sbn.examples.temporal::model.example" named "appearance:temporal:sbn.examples.temporal::model.example"
         with
-            id "appearance:temporal:ddn.examples.temporal::model.example"
+            id "appearance:temporal:sbn.examples.temporal::model.example"
             body "columns"
 
-    use "ddn.examples.temporal::model.recovery" named "appearance:temporal:ddn.examples.temporal::model.recovery"
+    use "sbn.examples.temporal::model.recovery" named "appearance:temporal:sbn.examples.temporal::model.recovery"
         with
-            id "appearance:temporal:ddn.examples.temporal::model.recovery"
+            id "appearance:temporal:sbn.examples.temporal::model.recovery"
             body "notes"
 
-    use "ddn.examples.temporal::model.illustration" named "appearance:temporal:ddn.examples.temporal::model.illustration"
+    use "sbn.examples.temporal::model.illustration" named "appearance:temporal:sbn.examples.temporal::model.illustration"
         with
-            id "appearance:temporal:ddn.examples.temporal::model.illustration"
+            id "appearance:temporal:sbn.examples.temporal::model.illustration"

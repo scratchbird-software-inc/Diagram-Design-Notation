@@ -7,7 +7,7 @@
 
 export interface IrelIssueInput { readonly key: string; readonly title: string; readonly note?: unknown }
 export interface IrelLinkInput { readonly key?: string; readonly from: string; readonly to: string; readonly label?: unknown; readonly note?: unknown }
-export interface IrelIssue { readonly code: 'DDN-IREL-SELF' | 'DDN-IREL-DUPLICATE' | 'DDN-IREL-ORPHAN' | 'DDN-IREL-SMALL' | 'DDN-IREL-LARGE'; readonly message: string; readonly key?: string }
+export interface IrelIssue { readonly code: 'SBN-IREL-SELF' | 'SBN-IREL-DUPLICATE' | 'SBN-IREL-ORPHAN' | 'SBN-IREL-SMALL' | 'SBN-IREL-LARGE'; readonly message: string; readonly key?: string }
 export interface IrelNode {
     readonly key: string;
     readonly title: string;
@@ -35,7 +35,7 @@ export interface IrelResult {
     readonly issues: readonly IrelIssue[];
 }
 
-/** More issues than this is the warning DDN-IREL-LARGE. */
+/** More issues than this is the warning SBN-IREL-LARGE. */
 export const IREL_LARGE = 12;
 const clean = (value: unknown): string => typeof value === 'string' ? value.trim() : '';
 /** "5 issues, 7 influences" ("1 issue, 1 influence"). */
@@ -47,18 +47,18 @@ export function computeIrel(inputs: readonly IrelIssueInput[], links: readonly I
     const seen = new Set<string>(), kept: IrelLinkInput[] = [];
     for (const link of links) {
         if (!keys.has(link.from) || !keys.has(link.to)) continue;
-        if (link.from === link.to) { issues.push({ code: 'DDN-IREL-SELF', message: 'An issue cannot influence itself: this influence is not drawn and not counted', key: link.key ?? link.from }); continue; }
+        if (link.from === link.to) { issues.push({ code: 'SBN-IREL-SELF', message: 'An issue cannot influence itself: this influence is not drawn and not counted', key: link.key ?? link.from }); continue; }
         const id = link.from + '\u0000' + link.to;
-        if (seen.has(id)) { issues.push({ code: 'DDN-IREL-DUPLICATE', message: 'This influence is written twice; it is drawn and counted once', key: link.key ?? link.from }); continue; }
+        if (seen.has(id)) { issues.push({ code: 'SBN-IREL-DUPLICATE', message: 'This influence is written twice; it is drawn and counted once', key: link.key ?? link.from }); continue; }
         seen.add(id); kept.push(link);
     }
     const out = new Map<string, number>(), arriving = new Map<string, number>();
     for (const link of kept) { out.set(link.from, (out.get(link.from) ?? 0) + 1); arriving.set(link.to, (arriving.get(link.to) ?? 0) + 1); }
     const nodes: IrelNode[] = inputs.map((n, index) => ({ key: n.key, title: n.title, note: clean(n.note), out: out.get(n.key) ?? 0, in: arriving.get(n.key) ?? 0, index }));
     const result: IrelLink[] = kept.map(l => ({ from: l.from, to: l.to, label: clean(l.label), note: clean(l.note), opposite: seen.has(l.to + '\u0000' + l.from) }));
-    if (inputs.length < 2) issues.push({ code: 'DDN-IREL-SMALL', message: 'An interrelationship diagram needs at least two issues', ...(inputs[0] ? { key: inputs[0].key } : {}) });
-    if (inputs.length > IREL_LARGE) issues.push({ code: 'DDN-IREL-LARGE', message: `A circle of ${inputs.length} issues is hard to read; ${IREL_LARGE} or fewer read well`, key: inputs[IREL_LARGE]!.key });
-    if (inputs.length >= 2) for (const n of nodes) if (!n.out && !n.in) issues.push({ code: 'DDN-IREL-ORPHAN', message: 'This issue has no influence at all: connect it to another issue or remove it', key: n.key });
+    if (inputs.length < 2) issues.push({ code: 'SBN-IREL-SMALL', message: 'An interrelationship diagram needs at least two issues', ...(inputs[0] ? { key: inputs[0].key } : {}) });
+    if (inputs.length > IREL_LARGE) issues.push({ code: 'SBN-IREL-LARGE', message: `A circle of ${inputs.length} issues is hard to read; ${IREL_LARGE} or fewer read well`, key: inputs[IREL_LARGE]!.key });
+    if (inputs.length >= 2) for (const n of nodes) if (!n.out && !n.in) issues.push({ code: 'SBN-IREL-ORPHAN', message: 'This issue has no influence at all: connect it to another issue or remove it', key: n.key });
     return { nodes, links: result, issues };
 }
 

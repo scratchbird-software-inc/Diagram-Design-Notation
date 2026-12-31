@@ -69,15 +69,15 @@ kind of parent, a second parent, or a link that closes a circle) is drawn as a d
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-IMPACT-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not one of the four (error), or is missing |
-| `DDN-IMPACT-GOAL` | warning while drafting, an error in a review | the map does not have exactly one goal |
-| `DDN-IMPACT-PARENT` | error | a node has the wrong kind of parent (see the table above; a goal under anything), or two or more different parents |
-| `DDN-IMPACT-CYCLE` | error | the links go round in a circle |
-| `DDN-IMPACT-STATUS` | warning | a `status` on a node that is not a deliverable, or a word other than `idea`, `planned`, `building` or `shipped` |
-| `DDN-IMPACT-MEASURE` | warning | a goal with no `measure` |
-| `DDN-IMPACT-EVIDENCE` | warning | a deliverable whose status is `shipped` and that has no `evidence` text: "shipped, with no recorded evidence of the intended change" (this does not claim the impact was or was not realised) |
-| `DDN-IMPACT-EMPTY` | warning | an actor with no impact under it, or an impact with no deliverable under it |
-| `DDN-IMPACT-ORPHAN` | warning | a node with no parent that is not the goal |
+| `SBN-IMPACT-KIND` | error; for a missing kind, a warning while drafting and an error in a review | `kind` is not one of the four (error), or is missing |
+| `SBN-IMPACT-GOAL` | warning while drafting, an error in a review | the map does not have exactly one goal |
+| `SBN-IMPACT-PARENT` | error | a node has the wrong kind of parent (see the table above; a goal under anything), or two or more different parents |
+| `SBN-IMPACT-CYCLE` | error | the links go round in a circle |
+| `SBN-IMPACT-STATUS` | warning | a `status` on a node that is not a deliverable, or a word other than `idea`, `planned`, `building` or `shipped` |
+| `SBN-IMPACT-MEASURE` | warning | a goal with no `measure` |
+| `SBN-IMPACT-EVIDENCE` | warning | a deliverable whose status is `shipped` and that has no `evidence` text: "shipped, with no recorded evidence of the intended change" (this does not claim the impact was or was not realised) |
+| `SBN-IMPACT-EMPTY` | warning | an actor with no impact under it, or an impact with no deliverable under it |
+| `SBN-IMPACT-ORPHAN` | warning | a node with no parent that is not the goal |
 
 There is **deliberately no check about how many actors, impacts or deliverables there are**. `evidence` or `measure` written on a node of
 another kind is drawn but not checked.
@@ -93,4 +93,4 @@ either way.
 - **Several goals on one page.** One view is one map.
 - **Links across branches.** Each node has one parent.
 
-Gallery example: `website/examples/basics/175-impact-map.ddn`.
+Gallery example: `website/examples/basics/175-impact-map.sbnd`.

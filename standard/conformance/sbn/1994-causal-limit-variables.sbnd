@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 element "conf::v1" as "object"
     with
@@ -796,7 +796,7 @@ relation "conf::x1" as "assoc"
 view "view" as "causal.loop@1"
     with
         id "view"
-        title "More than 40 variables: only the first 40 are searched for loops. The ring of 41 variables closes through the 41st, so it is not found; the small loop between the first two is; DDN-CAUSAL-LIMIT is a warning and a line names the variable that was not searched"
+        title "More than 40 variables: only the first 40 are searched for loops. The ring of 41 variables closes through the 41st, so it is not found; the small loop between the first two is; SBN-CAUSAL-LIMIT is a warning and a line names the variable that was not searched"
         selection
             include
                 item

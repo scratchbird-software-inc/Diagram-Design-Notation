@@ -27,8 +27,8 @@ All-profile size is reported separately and is not subject to the native-only ce
 | Initial visible scene, W2 or W3 | p95 ≤1,000 ms; progress visible by 100 ms |
 | W1/W2 title or isolated cell edit, settled scene | p95 ≤150 ms from commit; input feedback next frame |
 | W3 shared-domain edit | p95 ≤500 ms; update only dependency closure, report wider fan-out |
-| Viewport pan/zoom, W1–W4 | p95 DDN main-thread work ≤8 ms/frame; no synchronous full-model layout |
-| Pointer/keyboard response | ≥95% feedback in the next 60 Hz frame; no DDN main-thread task >50 ms during active input |
+| Viewport pan/zoom, W1–W4 | p95 SBN main-thread work ≤8 ms/frame; no synchronous full-model layout |
+| Pointer/keyboard response | ≥95% feedback in the next 60 Hz frame; no SBN main-thread task >50 ms during active input |
 | Comment-only edit | Zero semantic-rule/layout reruns when structure and resolved values are unchanged; diagnostics locations remapped |
 | Cancellation | Acknowledge within 100 ms; terminate/recreate an unresponsive worker after that deadline |
 | Cooperative fallback | Scheduled work slices target ≤4 ms; yield to the browser task queue between slices |
@@ -36,7 +36,7 @@ All-profile size is reported separately and is not subject to the native-only ce
 | Review verification W1–W3 | p95 ≤500 ms for local structural/semantic closure; expensive global checks have explicit budgets/progress |
 | Disposal | 100 open/attach/detach/destroy cycles leave no live workers, subscriptions or growing retained-instance count |
 
-An 8 ms main-thread budget is not a guarantee of every browser's final frame time. Measure actual frame intervals and long tasks as well as DDN marks. Browser scheduling, fonts, OS and display composition contribute separately. Worker mode and cooperative mode must have equivalent semantic results, but different total completion times may be reported.
+An 8 ms main-thread budget is not a guarantee of every browser's final frame time. Measure actual frame intervals and long tasks as well as SBN marks. Browser scheduling, fonts, OS and display composition contribute separately. Worker mode and cooperative mode must have equivalent semantic results, but different total completion times may be reported.
 
 Use `scheduler.yield()` only when available, otherwise a task-queue fallback; a Promise-only microtask loop does not provide an adequate input/rendering yield. [MDN scheduler.yield](https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield). Cancellation tests deliberately use a long-running graph computation and a missing font, not merely an empty worker.
 
@@ -63,4 +63,4 @@ The requirement register defines acceptance scenarios for each utility and share
 
 Source round trips preserve comments, quotes, note paragraphs, LF table rows, skipped/null cells and sparse defaults. Layout snapshots assert geometry/labels/roles within declared tolerance with pinned fonts; they do not require byte-identical browser SVG across all environments. Full-text, keyboard and assistive-technology checks accompany visual checks. Canvas, if added, must preserve these contracts; drawn canvas objects are not inherently semantic accessible objects. [MDN canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas).
 
-The release gates are: core model/language contract; standalone verifier; native viewer; native progressive designer; all retained profiles; multi-view/live data/publication; measured size/performance; complete offline distribution and embedding. Each gate publishes exact versions, failures, capability exclusions and evidence. New tests/builds and browser profiles belong in the DDN workarea. This specification task checks contract consistency; it does not claim those product release gates have passed.
+The release gates are: core model/language contract; standalone verifier; native viewer; native progressive designer; all retained profiles; multi-view/live data/publication; measured size/performance; complete offline distribution and embedding. Each gate publishes exact versions, failures, capability exclusions and evidence. New tests/builds and browser profiles belong in the SBN workarea. This specification task checks contract consistency; it does not claim those product release gates have passed.

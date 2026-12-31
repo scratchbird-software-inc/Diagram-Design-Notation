@@ -5,8 +5,8 @@ import {createRequire} from 'node:module';
 import {environment,outputPath} from './context.mjs';
 export function shellInputs(entries,built,label){
  if(!existsSync(join(built,'standalone/src/shell.js')))return {entries,built};
- const env=environment(),ts=createRequire(import.meta.url)(join(env.DDN_BUILD_WORKAREA,'tools/toolchain/typescript/lib/typescript.js'));
- const staged=outputPath(join(env.DDN_BUILD_WORKAREA,'builds/optimizer-input',label));
+ const env=environment(),ts=createRequire(import.meta.url)(join(env.SBN_BUILD_WORKAREA,'tools/toolchain/typescript/lib/typescript.js'));
+ const staged=outputPath(join(env.SBN_BUILD_WORKAREA,'builds/optimizer-input',label));
  rmSync(staged,{recursive:true,force:true});mkdirSync(staged,{recursive:true});
  cpSync(built,staged,{recursive:true,filter:path=>!path.endsWith('.map')&&!path.endsWith('.d.ts')});
  function specialize(source,mode){

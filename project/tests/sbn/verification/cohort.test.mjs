@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/cohort.js')));
-const example=readFileSync('website/examples/basics/207-cohort-retention.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/cohort.js')));
+const example=readFileSync('website/examples/basics/207-cohort-retention.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -16,7 +16,7 @@ const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=(x,pad=12)=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`${' '.repeat(pad)}metadata.x_cohort.${k} ${val(v)}`).join('\n');
 const per=(id,m)=>`        element ${id} as object\n            with\n${meta({kind:'period',...m},16)}\n`;
 const coh=(id,title,m,...ps)=>`    element ${id} as container : ${title}\n        with\n${meta({kind:'cohort',...m})}\n${ps.join('')}`;
-const view=(...parts)=>`version ddn-next-1\n\nview V as cohort.retention@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as cohort.retention@1\n    with\n        id "v"\n${parts.join('')}`;
 const run=(...parts)=>verify(view(...parts),'review');
 const key=(s,i)=>({key:'k'+i,title:s.title??'T'+i,kind:s.kind,size:s.size,note:s.note,members:s.members??[]});
 test('the example verifies with no diagnostic',async()=>{const r=await verify(example);assert.equal(r.outcome,'valid',JSON.stringify(r.diagnostics));assert.deepEqual(codes(r),[]);});
@@ -39,22 +39,22 @@ test('each rule gives its code and severity',async()=>{
  const ok=coh('C','Jan',{size:10},per('P0',{period:0,count:10}));
  assert.deepEqual(codes(await run(ok)),[]);
  const cases=[
-  ['DDN-COHORT-SIZE','error',coh('C','Jan',{},per('P0',{period:0,count:1}))],
-  ['DDN-COHORT-SIZE','error',coh('C','Jan',{size:2.5},per('P0',{period:0,count:1}))],
-  ['DDN-COHORT-SIZE','warning',coh('C','Jan',{size:0},per('P0',{period:0,count:0}))],
-  ['DDN-COHORT-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:-1,count:1}))],
-  ['DDN-COHORT-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:0,count:-1}))],
-  ['DDN-COHORT-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:0}))],
-  ['DDN-COHORT-OVER','warning',coh('C','Jan',{size:10},per('P0',{period:0,count:11}))],
-  ['DDN-COHORT-DUPLICATE-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:0,count:1}),per('P1',{period:0,count:2}))],
-  ['DDN-COHORT-DUPLICATE','warning',coh('C','Jan',{size:10},per('P0',{period:0,count:1}))+coh('D','Jan',{size:10},per('Q0',{period:0,count:1}))],
-  ['DDN-COHORT-KIND','error',coh('C','Jan',{size:10,kind:'group'},per('P0',{period:0,count:1}))],
-  ['DDN-COHORT-EMPTY','warning',coh('C','Jan',{size:10})],
+  ['SBN-COHORT-SIZE','error',coh('C','Jan',{},per('P0',{period:0,count:1}))],
+  ['SBN-COHORT-SIZE','error',coh('C','Jan',{size:2.5},per('P0',{period:0,count:1}))],
+  ['SBN-COHORT-SIZE','warning',coh('C','Jan',{size:0},per('P0',{period:0,count:0}))],
+  ['SBN-COHORT-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:-1,count:1}))],
+  ['SBN-COHORT-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:0,count:-1}))],
+  ['SBN-COHORT-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:0}))],
+  ['SBN-COHORT-OVER','warning',coh('C','Jan',{size:10},per('P0',{period:0,count:11}))],
+  ['SBN-COHORT-DUPLICATE-PERIOD','error',coh('C','Jan',{size:10},per('P0',{period:0,count:1}),per('P1',{period:0,count:2}))],
+  ['SBN-COHORT-DUPLICATE','warning',coh('C','Jan',{size:10},per('P0',{period:0,count:1}))+coh('D','Jan',{size:10},per('Q0',{period:0,count:1}))],
+  ['SBN-COHORT-KIND','error',coh('C','Jan',{size:10,kind:'group'},per('P0',{period:0,count:1}))],
+  ['SBN-COHORT-EMPTY','warning',coh('C','Jan',{size:10})],
  ];
  for(const [code,severity,text] of cases){const r=await run(text);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics));assert.equal(sev(r,code),severity,code);}
- const none=await verify(view(),'review');assert.ok(codes(none).includes('DDN-COHORT-EMPTY'));
+ const none=await verify(view(),'review');assert.ok(codes(none).includes('SBN-COHORT-EMPTY'));
 });
 test('a period outside every cohort is reported',async()=>{
  const r=await run(coh('C','Jan',{size:10},per('P0',{period:0,count:1})),`    element Lost as object\n        with\n${meta({kind:'period',period:1,count:1})}\n`);
- assert.ok(codes(r).includes('DDN-COHORT-OUTSIDE'),JSON.stringify(r.diagnostics));
+ assert.ok(codes(r).includes('SBN-COHORT-OUTSIDE'),JSON.stringify(r.diagnostics));
 });

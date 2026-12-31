@@ -1,10 +1,10 @@
-import type { CommandService, TaskOptions } from '@ddn/types';
+import type { CommandService, TaskOptions } from '@sbn/types';
 import { createCommandHistoryGroup, type CommandHistoryGroup } from '../../runtime/src/commands.js';
 import { ComputationStopped } from '../../execution/src/index.js';
 import { t } from '../../viewer/src/i18n.js';
 import './messages-parts-en.js';
 
-export const LIVE_SETTINGS_CHANGE = 'ddn-settings-change';
+export const LIVE_SETTINGS_CHANGE = 'sbn-settings-change';
 export interface LiveSettingsState { readonly busy: boolean; readonly changed: boolean; readonly current: boolean; readonly error?: unknown }
 export interface LiveSettingsOptions {
     readonly body: HTMLElement;
@@ -77,7 +77,7 @@ export function createLiveSettings(options: LiveSettingsOptions): LiveSettings {
             try {
                 if (!group.current) throw Error(t('liveSettings.error.outside'));
                 // Native invalid intermediate numbers (e.g. an empty field) stay local.
-                const invalid = [...body.querySelectorAll<HTMLInputElement>('input:invalid,textarea:invalid,select:invalid')].find(input => !input.disabled && !input.closest('[inert],[hidden],[data-ddn-live-ignore]') && input.getClientRects().length > 0);
+                const invalid = [...body.querySelectorAll<HTMLInputElement>('input:invalid,textarea:invalid,select:invalid')].find(input => !input.disabled && !input.closest('[inert],[hidden],[data-sbn-live-ignore]') && input.getClientRects().length > 0);
                 if (invalid) throw Error(t('liveSettings.error.invalid', { name: invalid.getAttribute('aria-label') ?? invalid.labels?.[0]?.textContent ?? t('liveSettings.thisSetting') }));
                 await group.run(options.submit);
                 if (!stopped) report(undefined);
@@ -122,8 +122,8 @@ export function createLiveSettings(options: LiveSettingsOptions): LiveSettings {
     };
     function changed(event: Event): void {
         const target = event.target as Element | null;
-        if (target?.closest?.('[data-ddn-live-ignore]')) return;
-        if (target?.closest?.('.ddn-ui-dialog') !== body.closest('.ddn-ui-dialog')) return;
+        if (target?.closest?.('[data-sbn-live-ignore]')) return;
+        if (target?.closest?.('.sbn-ui-dialog') !== body.closest('.sbn-ui-dialog')) return;
         session.request();
     }
     for (const event of ['input', 'change', LIVE_SETTINGS_CHANGE]) body.addEventListener(event, changed);

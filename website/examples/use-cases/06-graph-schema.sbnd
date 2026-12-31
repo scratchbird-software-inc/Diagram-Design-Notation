@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,35 +26,35 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.graph::model.customer.customer_id" as "field"
+element "sbn.usecases.graph::model.customer.customer_id" as "field"
     with
-        id "ddn.usecases.graph::model.customer.customer_id"
+        id "sbn.usecases.graph::model.customer.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.usecases.graph::model.customer"
+                id "sbn.usecases.graph::model.customer"
             ordinal 0
 
 
-element "ddn.usecases.graph::model.customer.name" as "field"
+element "sbn.usecases.graph::model.customer.name" as "field"
     with
-        id "ddn.usecases.graph::model.customer.name"
+        id "sbn.usecases.graph::model.customer.name"
         title "name"
         content
             parent
-                id "ddn.usecases.graph::model.customer"
+                id "sbn.usecases.graph::model.customer"
             ordinal 1
 
 
-element "ddn.usecases.graph::model.customer" as "graph_node"
+element "sbn.usecases.graph::model.customer" as "graph_node"
     with
-        id "ddn.usecases.graph::model.customer"
+        id "sbn.usecases.graph::model.customer"
         title "Customer node"
         members
             item
-                id "ddn.usecases.graph::model.customer.customer_id"
+                id "sbn.usecases.graph::model.customer.customer_id"
             item
-                id "ddn.usecases.graph::model.customer.name"
+                id "sbn.usecases.graph::model.customer.name"
         data
             columns
                 item
@@ -92,35 +92,35 @@ element "ddn.usecases.graph::model.customer" as "graph_node"
                     item null
 
 
-element "ddn.usecases.graph::model.purchased.purchased_at" as "field"
+element "sbn.usecases.graph::model.purchased.purchased_at" as "field"
     with
-        id "ddn.usecases.graph::model.purchased.purchased_at"
+        id "sbn.usecases.graph::model.purchased.purchased_at"
         title "purchased_at"
         content
             parent
-                id "ddn.usecases.graph::model.purchased"
+                id "sbn.usecases.graph::model.purchased"
             ordinal 0
 
 
-element "ddn.usecases.graph::model.purchased.quantity" as "field"
+element "sbn.usecases.graph::model.purchased.quantity" as "field"
     with
-        id "ddn.usecases.graph::model.purchased.quantity"
+        id "sbn.usecases.graph::model.purchased.quantity"
         title "quantity"
         content
             parent
-                id "ddn.usecases.graph::model.purchased"
+                id "sbn.usecases.graph::model.purchased"
             ordinal 1
 
 
-element "ddn.usecases.graph::model.purchased" as "graph_edge"
+element "sbn.usecases.graph::model.purchased" as "graph_edge"
     with
-        id "ddn.usecases.graph::model.purchased"
+        id "sbn.usecases.graph::model.purchased"
         title "PURCHASED edge"
         members
             item
-                id "ddn.usecases.graph::model.purchased.purchased_at"
+                id "sbn.usecases.graph::model.purchased.purchased_at"
             item
-                id "ddn.usecases.graph::model.purchased.quantity"
+                id "sbn.usecases.graph::model.purchased.quantity"
         data
             columns
                 item
@@ -158,35 +158,35 @@ element "ddn.usecases.graph::model.purchased" as "graph_edge"
                     item null
 
 
-element "ddn.usecases.graph::model.product.sku" as "field"
+element "sbn.usecases.graph::model.product.sku" as "field"
     with
-        id "ddn.usecases.graph::model.product.sku"
+        id "sbn.usecases.graph::model.product.sku"
         title "sku"
         content
             parent
-                id "ddn.usecases.graph::model.product"
+                id "sbn.usecases.graph::model.product"
             ordinal 0
 
 
-element "ddn.usecases.graph::model.product.title" as "field"
+element "sbn.usecases.graph::model.product.title" as "field"
     with
-        id "ddn.usecases.graph::model.product.title"
+        id "sbn.usecases.graph::model.product.title"
         title "title"
         content
             parent
-                id "ddn.usecases.graph::model.product"
+                id "sbn.usecases.graph::model.product"
             ordinal 1
 
 
-element "ddn.usecases.graph::model.product" as "graph_node"
+element "sbn.usecases.graph::model.product" as "graph_node"
     with
-        id "ddn.usecases.graph::model.product"
+        id "sbn.usecases.graph::model.product"
         title "Product node"
         members
             item
-                id "ddn.usecases.graph::model.product.sku"
+                id "sbn.usecases.graph::model.product.sku"
             item
-                id "ddn.usecases.graph::model.product.title"
+                id "sbn.usecases.graph::model.product.title"
         data
             columns
                 item
@@ -224,48 +224,48 @@ element "ddn.usecases.graph::model.product" as "graph_node"
                     item null
 
 
-relation "ddn.usecases.graph::model.r_source" as "assoc"
+relation "sbn.usecases.graph::model.r_source" as "assoc"
     with
-        id "ddn.usecases.graph::model.r_source"
+        id "sbn.usecases.graph::model.r_source"
         title "source node type"
         endpoints
             item
                 definition
-                    id "ddn.usecases.graph::model.customer"
+                    id "sbn.usecases.graph::model.customer"
             item
                 definition
-                    id "ddn.usecases.graph::model.purchased"
+                    id "sbn.usecases.graph::model.purchased"
 
 
-relation "ddn.usecases.graph::model.r_target" as "assoc"
+relation "sbn.usecases.graph::model.r_target" as "assoc"
     with
-        id "ddn.usecases.graph::model.r_target"
+        id "sbn.usecases.graph::model.r_target"
         title "target node type"
         endpoints
             item
                 definition
-                    id "ddn.usecases.graph::model.purchased"
+                    id "sbn.usecases.graph::model.purchased"
             item
                 definition
-                    id "ddn.usecases.graph::model.product"
+                    id "sbn.usecases.graph::model.product"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "06 / Property-graph schema"
         selection
             include
                 item
-                    id "ddn.usecases.graph::model.customer"
+                    id "sbn.usecases.graph::model.customer"
                 item
-                    id "ddn.usecases.graph::model.purchased"
+                    id "sbn.usecases.graph::model.purchased"
                 item
-                    id "ddn.usecases.graph::model.product"
+                    id "sbn.usecases.graph::model.product"
                 item
-                    id "ddn.usecases.graph::model.r_source"
+                    id "sbn.usecases.graph::model.r_source"
                 item
-                    id "ddn.usecases.graph::model.r_target"
+                    id "sbn.usecases.graph::model.r_target"
         style
             look "neo"
         layout
@@ -282,9 +282,9 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.graph::model.customer" named "appearance:diagram:ddn.usecases.graph::model.customer"
+    use "sbn.usecases.graph::model.customer" named "appearance:diagram:sbn.usecases.graph::model.customer"
         with
-            id "appearance:diagram:ddn.usecases.graph::model.customer"
+            id "appearance:diagram:sbn.usecases.graph::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -296,9 +296,9 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.graph::model.purchased" named "appearance:diagram:ddn.usecases.graph::model.purchased"
+    use "sbn.usecases.graph::model.purchased" named "appearance:diagram:sbn.usecases.graph::model.purchased"
         with
-            id "appearance:diagram:ddn.usecases.graph::model.purchased"
+            id "appearance:diagram:sbn.usecases.graph::model.purchased"
             body "columns"
             column_visibility
                 field "shown"
@@ -310,9 +310,9 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.graph::model.product" named "appearance:diagram:ddn.usecases.graph::model.product"
+    use "sbn.usecases.graph::model.product" named "appearance:diagram:sbn.usecases.graph::model.product"
         with
-            id "appearance:diagram:ddn.usecases.graph::model.product"
+            id "appearance:diagram:sbn.usecases.graph::model.product"
             body "columns"
             column_visibility
                 field "shown"
@@ -324,10 +324,10 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.graph::model.r_source" named "appearance:diagram:ddn.usecases.graph::model.r_source"
+    use "sbn.usecases.graph::model.r_source" named "appearance:diagram:sbn.usecases.graph::model.r_source"
         with
-            id "appearance:diagram:ddn.usecases.graph::model.r_source"
+            id "appearance:diagram:sbn.usecases.graph::model.r_source"
 
-    use "ddn.usecases.graph::model.r_target" named "appearance:diagram:ddn.usecases.graph::model.r_target"
+    use "sbn.usecases.graph::model.r_target" named "appearance:diagram:sbn.usecases.graph::model.r_target"
         with
-            id "appearance:diagram:ddn.usecases.graph::model.r_target"
+            id "appearance:diagram:sbn.usecases.graph::model.r_target"

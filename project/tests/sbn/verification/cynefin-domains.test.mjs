@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const example=readFileSync('website/examples/basics/120-cynefin-domains.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/120-cynefin-domains.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}finally{r.destroy();}}
 async function scene(text){
@@ -17,7 +17,7 @@ async function scene(text){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('cynefin.domains@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id:'situations'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id:'situations'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -28,7 +28,7 @@ const centre=b=>[b.x+b.width/2,b.y+b.height/2];
 test('the example verifies; the item without a domain gives the domain warning',async()=>{
  const report=await verify(example);
  assert.equal(report.outcome,'valid',JSON.stringify(report.diagnostics));
- assert.deepEqual(report.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code),['DDN-CYNEFIN-DOMAIN']);
+ assert.deepEqual(report.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code),['SBN-CYNEFIN-DOMAIN']);
 });
 test('items are drawn in their domain in the standard arrangement, with names, patterns and the cliff',async()=>{
  const result=await scene(example),all=result.upsert;

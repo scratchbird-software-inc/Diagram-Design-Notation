@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "frozen-98f85dafde9ffe2e60e6f62129e391ebf08e679c89c7446c80750d4e3cc1acb8" as resource from "../../assets/snapshots/98f85dafde9ffe2e60e6f62129e391ebf08e679c89c7446c80750d4e3cc1acb8.svg"
     with
@@ -38,9 +38,9 @@ publication "publication:detail"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.drilldown::m.hub" as "flow.process"
+element "sbn.examples.drilldown::m.hub" as "flow.process"
     with
-        id "ddn.examples.drilldown::m.hub"
+        id "sbn.examples.drilldown::m.hub"
         title "Order handling"
         metadata
             x_subdiagram
@@ -48,9 +48,9 @@ element "ddn.examples.drilldown::m.hub" as "flow.process"
                 display "thumbnail"
 
 
-element "ddn.examples.drilldown::m.frozen_hub" as "flow.process"
+element "sbn.examples.drilldown::m.frozen_hub" as "flow.process"
     with
-        id "ddn.examples.drilldown::m.frozen_hub"
+        id "sbn.examples.drilldown::m.frozen_hub"
         title "Payment flow"
         metadata
             x_subdiagram
@@ -61,103 +61,103 @@ element "ddn.examples.drilldown::m.frozen_hub" as "flow.process"
                 snapshot "frozen-98f85dafde9ffe2e60e6f62129e391ebf08e679c89c7446c80750d4e3cc1acb8"
 
 
-element "ddn.examples.drilldown::m.done" as "flow.end"
+element "sbn.examples.drilldown::m.done" as "flow.end"
     with
-        id "ddn.examples.drilldown::m.done"
+        id "sbn.examples.drilldown::m.done"
         title "Done"
 
 
-relation "ddn.examples.drilldown::m.f1" as "flow.next"
+relation "sbn.examples.drilldown::m.f1" as "flow.next"
     with
-        id "ddn.examples.drilldown::m.f1"
+        id "sbn.examples.drilldown::m.f1"
         title "Control passes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.drilldown::m.hub"
+                    id "sbn.examples.drilldown::m.hub"
             item
                 definition
-                    id "ddn.examples.drilldown::m.frozen_hub"
+                    id "sbn.examples.drilldown::m.frozen_hub"
 
 
-relation "ddn.examples.drilldown::m.f2" as "flow.next"
+relation "sbn.examples.drilldown::m.f2" as "flow.next"
     with
-        id "ddn.examples.drilldown::m.f2"
+        id "sbn.examples.drilldown::m.f2"
         title "Control passes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.drilldown::m.frozen_hub"
+                    id "sbn.examples.drilldown::m.frozen_hub"
             item
                 definition
-                    id "ddn.examples.drilldown::m.done"
+                    id "sbn.examples.drilldown::m.done"
 
 
-element "ddn.examples.drilldown::d.take" as "flow.process"
+element "sbn.examples.drilldown::d.take" as "flow.process"
     with
-        id "ddn.examples.drilldown::d.take"
+        id "sbn.examples.drilldown::d.take"
         title "Take order"
 
 
-element "ddn.examples.drilldown::d.pack" as "flow.process"
+element "sbn.examples.drilldown::d.pack" as "flow.process"
     with
-        id "ddn.examples.drilldown::d.pack"
+        id "sbn.examples.drilldown::d.pack"
         title "Pack items"
 
 
-element "ddn.examples.drilldown::d.ship" as "flow.process"
+element "sbn.examples.drilldown::d.ship" as "flow.process"
     with
-        id "ddn.examples.drilldown::d.ship"
+        id "sbn.examples.drilldown::d.ship"
         title "Ship"
 
 
-relation "ddn.examples.drilldown::d.x1" as "flow.next"
+relation "sbn.examples.drilldown::d.x1" as "flow.next"
     with
-        id "ddn.examples.drilldown::d.x1"
+        id "sbn.examples.drilldown::d.x1"
         title "Control passes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.drilldown::d.take"
+                    id "sbn.examples.drilldown::d.take"
             item
                 definition
-                    id "ddn.examples.drilldown::d.pack"
+                    id "sbn.examples.drilldown::d.pack"
 
 
-relation "ddn.examples.drilldown::d.x2" as "flow.next"
+relation "sbn.examples.drilldown::d.x2" as "flow.next"
     with
-        id "ddn.examples.drilldown::d.x2"
+        id "sbn.examples.drilldown::d.x2"
         title "Control passes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.drilldown::d.pack"
+                    id "sbn.examples.drilldown::d.pack"
             item
                 definition
-                    id "ddn.examples.drilldown::d.ship"
+                    id "sbn.examples.drilldown::d.ship"
 
 
-view "overview" as "ddn@1"
+view "overview" as "sbn@1"
     with
         id "overview"
         title "Fulfillment overview"
         selection
             include
                 item
-                    id "ddn.examples.drilldown::m.hub"
+                    id "sbn.examples.drilldown::m.hub"
                 item
-                    id "ddn.examples.drilldown::m.frozen_hub"
+                    id "sbn.examples.drilldown::m.frozen_hub"
                 item
-                    id "ddn.examples.drilldown::m.done"
+                    id "sbn.examples.drilldown::m.done"
                 item
-                    id "ddn.examples.drilldown::m.f1"
+                    id "sbn.examples.drilldown::m.f1"
                 item
-                    id "ddn.examples.drilldown::m.f2"
+                    id "sbn.examples.drilldown::m.f2"
             exclude
                 item
-                    id "ddn.examples.drilldown::d.x1"
+                    id "sbn.examples.drilldown::d.x1"
                 item
-                    id "ddn.examples.drilldown::d.x2"
+                    id "sbn.examples.drilldown::d.x2"
         layout
             algorithm "layered"
         background
@@ -165,48 +165,48 @@ view "overview" as "ddn@1"
         publication
             id "publication:overview"
 
-    use "ddn.examples.drilldown::m.hub" named "appearance:overview:ddn.examples.drilldown::m.hub"
+    use "sbn.examples.drilldown::m.hub" named "appearance:overview:sbn.examples.drilldown::m.hub"
         with
-            id "appearance:overview:ddn.examples.drilldown::m.hub"
+            id "appearance:overview:sbn.examples.drilldown::m.hub"
 
-    use "ddn.examples.drilldown::m.frozen_hub" named "appearance:overview:ddn.examples.drilldown::m.frozen_hub"
+    use "sbn.examples.drilldown::m.frozen_hub" named "appearance:overview:sbn.examples.drilldown::m.frozen_hub"
         with
-            id "appearance:overview:ddn.examples.drilldown::m.frozen_hub"
+            id "appearance:overview:sbn.examples.drilldown::m.frozen_hub"
 
-    use "ddn.examples.drilldown::m.done" named "appearance:overview:ddn.examples.drilldown::m.done"
+    use "sbn.examples.drilldown::m.done" named "appearance:overview:sbn.examples.drilldown::m.done"
         with
-            id "appearance:overview:ddn.examples.drilldown::m.done"
+            id "appearance:overview:sbn.examples.drilldown::m.done"
 
-    use "ddn.examples.drilldown::m.f1" named "appearance:overview:ddn.examples.drilldown::m.f1"
+    use "sbn.examples.drilldown::m.f1" named "appearance:overview:sbn.examples.drilldown::m.f1"
         with
-            id "appearance:overview:ddn.examples.drilldown::m.f1"
+            id "appearance:overview:sbn.examples.drilldown::m.f1"
 
-    use "ddn.examples.drilldown::m.f2" named "appearance:overview:ddn.examples.drilldown::m.f2"
+    use "sbn.examples.drilldown::m.f2" named "appearance:overview:sbn.examples.drilldown::m.f2"
         with
-            id "appearance:overview:ddn.examples.drilldown::m.f2"
+            id "appearance:overview:sbn.examples.drilldown::m.f2"
 
 
-view "detail" as "ddn@1"
+view "detail" as "sbn@1"
     with
         id "detail"
         title "Order handling detail"
         selection
             include
                 item
-                    id "ddn.examples.drilldown::d.take"
+                    id "sbn.examples.drilldown::d.take"
                 item
-                    id "ddn.examples.drilldown::d.pack"
+                    id "sbn.examples.drilldown::d.pack"
                 item
-                    id "ddn.examples.drilldown::d.ship"
+                    id "sbn.examples.drilldown::d.ship"
                 item
-                    id "ddn.examples.drilldown::d.x1"
+                    id "sbn.examples.drilldown::d.x1"
                 item
-                    id "ddn.examples.drilldown::d.x2"
+                    id "sbn.examples.drilldown::d.x2"
             exclude
                 item
-                    id "ddn.examples.drilldown::m.f1"
+                    id "sbn.examples.drilldown::m.f1"
                 item
-                    id "ddn.examples.drilldown::m.f2"
+                    id "sbn.examples.drilldown::m.f2"
         layout
             algorithm "layered"
         background
@@ -214,22 +214,22 @@ view "detail" as "ddn@1"
         publication
             id "publication:detail"
 
-    use "ddn.examples.drilldown::d.take" named "appearance:detail:ddn.examples.drilldown::d.take"
+    use "sbn.examples.drilldown::d.take" named "appearance:detail:sbn.examples.drilldown::d.take"
         with
-            id "appearance:detail:ddn.examples.drilldown::d.take"
+            id "appearance:detail:sbn.examples.drilldown::d.take"
 
-    use "ddn.examples.drilldown::d.pack" named "appearance:detail:ddn.examples.drilldown::d.pack"
+    use "sbn.examples.drilldown::d.pack" named "appearance:detail:sbn.examples.drilldown::d.pack"
         with
-            id "appearance:detail:ddn.examples.drilldown::d.pack"
+            id "appearance:detail:sbn.examples.drilldown::d.pack"
 
-    use "ddn.examples.drilldown::d.ship" named "appearance:detail:ddn.examples.drilldown::d.ship"
+    use "sbn.examples.drilldown::d.ship" named "appearance:detail:sbn.examples.drilldown::d.ship"
         with
-            id "appearance:detail:ddn.examples.drilldown::d.ship"
+            id "appearance:detail:sbn.examples.drilldown::d.ship"
 
-    use "ddn.examples.drilldown::d.x1" named "appearance:detail:ddn.examples.drilldown::d.x1"
+    use "sbn.examples.drilldown::d.x1" named "appearance:detail:sbn.examples.drilldown::d.x1"
         with
-            id "appearance:detail:ddn.examples.drilldown::d.x1"
+            id "appearance:detail:sbn.examples.drilldown::d.x1"
 
-    use "ddn.examples.drilldown::d.x2" named "appearance:detail:ddn.examples.drilldown::d.x2"
+    use "sbn.examples.drilldown::d.x2" named "appearance:detail:sbn.examples.drilldown::d.x2"
         with
-            id "appearance:detail:ddn.examples.drilldown::d.x2"
+            id "appearance:detail:sbn.examples.drilldown::d.x2"

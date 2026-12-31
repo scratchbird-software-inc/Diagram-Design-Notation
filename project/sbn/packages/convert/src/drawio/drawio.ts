@@ -1,4 +1,4 @@
-// draw.io (diagrams.net) → DDN. A page of a draw.io file becomes a generic DDN diagram (ddn@1): every shape is a box, a connector
+// draw.io (diagrams.net) → SBN. A page of a draw.io file becomes a generic SBN diagram (sbn@1): every shape is a box, a connector
 // with an arrowhead a dependency arrow and one without a plain association line; containers and swimlanes are groups (regions)
 // and their shapes are the members. Positions and sizes are kept as pinned (draw.io coordinates are absolute for top-level shapes
 // and relative to the container inside one; they are made absolute here). Styling (colours, fonts, shapes) is not carried.
@@ -12,7 +12,7 @@ export interface DrawioOptions {
     readonly diagram?: number | string;
 }
 
-const PROFILE = 'ddn@1';
+const PROFILE = 'sbn@1';
 const MAX_CELLS = 5000, MAX_ROWS = 40, MAX_COLS = 12, MAX_TEXT = 2000, MAX_DEPTH = 60, MAX_BASE64 = 30_000_000;
 const PLAIN_SHAPES = new Set(['', 'rectangle', 'rect', 'label', 'swimlane', 'group', 'table', 'tablerow', 'partialrectangle', 'process', 'container']);
 const WRAPPER_ATTRS = new Set(['label', 'id', 'placeholders', 'link', 'tooltip', 'value']);
@@ -59,12 +59,12 @@ function parseStyle(style: string | undefined): { map: Map<string, string>; lead
     return { map, lead };
 }
 
-const bad = (message: string): ConversionResult => ({ ddn: '', diagram: 'drawio', report: [{ line: 0, kind: 'unsupported', message }] });
+const bad = (message: string): ConversionResult => ({ sbn: '', diagram: 'drawio', report: [{ line: 0, kind: 'unsupported', message }] });
 
-/** Convert one page of a draw.io file to DDN. Never throws. */
+/** Convert one page of a draw.io file to SBN. Never throws. */
 export function fromDrawio(source: string, options: DrawioOptions = {}): ConversionResult {
     const notes = new Notes();
-    const empty = (message: string, line = 0): ConversionResult => ({ ddn: '', diagram: 'drawio', report: [...notes.list, { line, kind: 'unsupported', message }] });
+    const empty = (message: string, line = 0): ConversionResult => ({ sbn: '', diagram: 'drawio', report: [...notes.list, { line, kind: 'unsupported', message }] });
     try {
         const text = String(source ?? '');
         if (!text.trim()) return bad('No draw.io diagram found');
@@ -124,7 +124,7 @@ function convert(model: XNode, fixedLine: number | undefined, pageName: string, 
     const once = new Set<string>();
     const lineOf = (n: { line: number }): number => fixedLine ?? n.line;
     const report = (kind: 'dropped' | 'approximated' | 'unsupported', key: string, line: number, message: string): void => { if (once.has(key)) return; once.add(key); notes[kind](line, message); };
-    const none = (message: string): ConversionResult => ({ ddn: '', diagram: 'drawio', report: [...notes.list, { line: lineOf(model), kind: 'unsupported', message }] });
+    const none = (message: string): ConversionResult => ({ sbn: '', diagram: 'drawio', report: [...notes.list, { line: lineOf(model), kind: 'unsupported', message }] });
 
     // ---- reading the cells
     const rootEl = kid(model, 'root');
@@ -212,7 +212,7 @@ function convert(model: XNode, fixedLine: number | undefined, pageName: string, 
     for (const c of visible) if (isEdgeLabel(c)) labelsOf.set(c.parent!, [...(labelsOf.get(c.parent!) ?? []), c]);
     const children = new Map<string, Cell[]>();
     for (const c of vertices) { const p = chainOf(c).up[0]; if (p && p.vertex && !p.edge && visibleSet.has(p)) children.set(p.id, [...(children.get(p.id) ?? []), c]); }
-    // A table (shape=table, or a container of table rows) is ONE box whose rows are a DDN data table; its rows and cells are not drawn.
+    // A table (shape=table, or a container of table rows) is ONE box whose rows are a SBN data table; its rows and cells are not drawn.
     const isTable = (c: Cell): boolean => (children.get(c.id) ?? []).some(isRow);
     const tableOf = (c: Cell): Cell | undefined => chainOf(c).up.find(a => a.vertex && isTable(a));
     const drawnKids = (c: Cell): Cell[] => isTable(c) ? [] : (children.get(c.id) ?? []);
@@ -272,30 +272,30 @@ function convert(model: XNode, fixedLine: number | undefined, pageName: string, 
     }
     if (shapeNames.size) notes.approximated(shapeLine, `Shapes (${[...shapeNames].join(', ')}) are drawn as plain boxes; in a generic diagram a shape is only drawing`);
     if (imageNote.any) notes.approximated(imageNote.line, `Images and stencil shapes are drawn as plain boxes with their label; image data, image links and stencil artwork are not carried${imageNote.data ? ' (embedded image data is never read or written)' : ''}`);
-    if (textLine) notes.approximated(textLine, 'Text-only shapes are drawn as boxes with the text as the title (DDN has no borderless text)');
+    if (textLine) notes.approximated(textLine, 'Text-only shapes are drawn as boxes with the text as the title (SBN has no borderless text)');
 
     // ---- edges
     interface DEdge { cell: Cell; from: Cell; to: Cell; label: string; to_arrow: boolean; from_arrow: boolean; description: string }
     const good: DEdge[] = [];
     const shown = new Map(boxes.map(b => [b.id, b]));
     for (const e of edgeCells) {
-        for (const k of e.style.keys()) if (ROUTE_KEYS.test(k)) report('approximated', 'routes', e.line, 'Edge routes (bends, curves and anchor points) are not carried; DDN routes connections itself');
-        if (e.geo?.bends) report('approximated', 'routes', e.line, 'Edge routes (bends, curves and anchor points) are not carried; DDN routes connections itself');
+        for (const k of e.style.keys()) if (ROUTE_KEYS.test(k)) report('approximated', 'routes', e.line, 'Edge routes (bends, curves and anchor points) are not carried; SBN routes connections itself');
+        if (e.geo?.bends) report('approximated', 'routes', e.line, 'Edge routes (bends, curves and anchor points) are not carried; SBN routes connections itself');
         for (const k of e.style.keys()) if (!READ_KEYS.has(k) && !ROUTE_KEYS.test(k)) styleLine.v = styleLine.v || e.line;
         if (e.links) report('dropped', 'links', e.line, 'Links and tooltips of shapes are not carried');
         if (!e.source || !e.target) { notes.unsupported(e.line, `Connector "${e.id}" has an end that is not attached to a shape; it is left out`); continue; }
         const through = (c: Cell | undefined): Cell | undefined => {
             const t = c && visibleSet.has(c) ? tableOf(c) : undefined;
             if (!t) return c;
-            report('approximated', 'row-edge', e.line, 'DDN connectors end at the table, not at a row or cell; a connector that ends inside a table is drawn to the table');
+            report('approximated', 'row-edge', e.line, 'SBN connectors end at the table, not at a row or cell; a connector that ends inside a table is drawn to the table');
             return t;
         };
         const a = through(cells.get(e.source)), b = through(cells.get(e.target));
         const end = (c: Cell | undefined, id: string): string | undefined => !c || !visibleSet.has(c) ? `"${id}" is not a shape that is drawn (missing or hidden)` : isGroup.has(c.id) ? undefined : shown.has(c.id) ? undefined : `"${id}" is ${'not a shape that is drawn'}`;
         const sa = end(a, e.source), sb = end(b, e.target);
-        if (a && isGroup.has(a.id) || b && isGroup.has(b.id)) { notes.unsupported(e.line, `Connector "${e.id}" ends at a group (container), which DDN cannot connect to; it is left out`); continue; }
+        if (a && isGroup.has(a.id) || b && isGroup.has(b.id)) { notes.unsupported(e.line, `Connector "${e.id}" ends at a group (container), which SBN cannot connect to; it is left out`); continue; }
         if (sa || sb) { notes.unsupported(e.line, `Connector "${e.id}": ${sa ?? sb}; it is left out`); continue; }
-        if (a === b) { notes.unsupported(e.line, `Connector "${e.id}" from a shape to itself cannot be drawn in DDN; it is left out`); continue; }
+        if (a === b) { notes.unsupported(e.line, `Connector "${e.id}" from a shape to itself cannot be drawn in SBN; it is left out`); continue; }
         const arrow = (key: string, def: string): boolean => { const v = e.style.get(key); return (v === undefined ? def : v) !== 'none' && (v === undefined ? def : v) !== ''; };
         const texts = [e.label, ...(labelsOf.get(e.id) ?? []).map(l => l.label)].filter(Boolean);
         if (texts.length > 1) notes.dropped(e.line, `Connector "${e.id}" has ${texts.length} labels; only the first is kept ("${texts.slice(1).join('", "')}" dropped)`);
@@ -339,7 +339,7 @@ function convert(model: XNode, fixedLine: number | undefined, pageName: string, 
         if (groupOf.get(b.id)) props.id = name;
         const geo = boundsOf.get(b.id);
         if (useBounds && geo) {
-            // DDN's box needs room for its label and badges: a pinned box that is smaller is enlarged around the same centre.
+            // SBN's box needs room for its label and badges: a pinned box that is smaller is enlarged around the same centre.
             const td0 = tableData.get(b.id);
             // A table box also needs room for its title and every row of its data table (the same centre is kept).
             const width = Math.max(geo.width, 150, Math.ceil((b.label || name).length * 9) + 60, td0 ? td0.header.length * 120 : 0), height = Math.max(geo.height, 60, td0 ? 70 + 30 * (td0.rows.length + 1) : 0);
@@ -366,12 +366,12 @@ function convert(model: XNode, fixedLine: number | undefined, pageName: string, 
         else if (e.from_arrow) { notes.approximated(e.cell.line, `${e.from.id} -> ${e.to.id} has its arrowhead at the source end; it is drawn from ${e.to.id} to ${e.from.id}`); write(b, a, 'depends'); }
         else write(a, b, 'assoc');
     }
-    if (enlarged) notes.approximated(enlarged, 'Boxes smaller than DDN\'s box needs for a label are enlarged around the same centre');
+    if (enlarged) notes.approximated(enlarged, 'Boxes smaller than SBN\'s box needs for a label are enlarged around the same centre');
     if (rowsCut) notes.approximated(rowsCut, `Only the first ${MAX_ROWS} properties of a shape are written to its table`);
     if (useBounds) {
         const missing = boxes.filter(b => !boundsOf.has(b.id));
-        if (missing.length) notes.approximated(missing[0]!.line, `${missing.length} shape${missing.length === 1 ? ' has' : 's have'} no position in the file; DDN places ${missing.length === 1 ? 'it' : 'them'} itself while the others keep their pinned positions`);
+        if (missing.length) notes.approximated(missing[0]!.line, `${missing.length} shape${missing.length === 1 ? ' has' : 's have'} no position in the file; SBN places ${missing.length === 1 ? 'it' : 'them'} itself while the others keep their pinned positions`);
     }
-    if (styleLine.v) notes.dropped(styleLine.v, 'Colours, fonts, line styles, rotation and other drawing styles are not carried (DDN styles by diagram type and your own settings)');
-    return { ddn: out.toString(), diagram: 'drawio', profile: PROFILE, report: notes.list };
+    if (styleLine.v) notes.dropped(styleLine.v, 'Colours, fonts, line styles, rotation and other drawing styles are not carried (SBN styles by diagram type and your own settings)');
+    return { sbn: out.toString(), diagram: 'drawio', profile: PROFILE, report: notes.list };
 }

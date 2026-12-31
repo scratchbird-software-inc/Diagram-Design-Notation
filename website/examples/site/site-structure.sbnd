@@ -1,13 +1,13 @@
-version ddn-next-1
+version sbnd_v1.00
 
-view "DDN website: pages and menus" as wbs.tree@1
+view "SBN website: pages and menus" as wbs.tree@1
     with
         id "structure"
-        title "DDN website: pages and menus"
+        title "SBN website: pages and menus"
         layout
             algorithm "tree"
             direction "right"
-    element "DDN website" as analysis.task : "DDN website"
+    element "SBN website" as analysis.task : "SBN website"
     element "Explore" as analysis.task : "Explore"
     element "Gallery" as analysis.task : "Gallery"
     element "Features" as analysis.task : "Features"
@@ -30,25 +30,25 @@ view "DDN website: pages and menus" as wbs.tree@1
     element "Tools" as analysis.task : "Tools"
     element "Tools: Tools" as analysis.task : "Tools"
     element "Download" as analysis.task : "Download"
-    connect "DDN website" to "Explore" as analysis.decomposes
+    connect "SBN website" to "Explore" as analysis.decomposes
     connect "Explore" to "Gallery" as analysis.decomposes
     connect "Explore" to "Features" as analysis.decomposes
     connect "Explore" to "Icons" as analysis.decomposes
     connect "Explore" to "Action" as analysis.decomposes
     connect "Explore" to "Showcase" as analysis.decomposes
-    connect "DDN website" to "Learn" as analysis.decomposes
+    connect "SBN website" to "Learn" as analysis.decomposes
     connect "Learn" to "Guide" as analysis.decomposes
     connect "Learn" to "Quick start" as analysis.decomposes
     connect "Learn" to "Bring your diagrams" as analysis.decomposes
     connect "Learn" to "FAQ" as analysis.decomposes
-    connect "DDN website" to "Develop" as analysis.decomposes
+    connect "SBN website" to "Develop" as analysis.decomposes
     connect "Develop" to "Docs" as analysis.decomposes
     connect "Develop" to "Source on GitHub" as analysis.decomposes
     connect "Develop" to "Associated projects" as analysis.decomposes
-    connect "DDN website" to "Standard" as analysis.decomposes
+    connect "SBN website" to "Standard" as analysis.decomposes
     connect "Standard" to "Standard: Overview" as analysis.decomposes
     connect "Standard" to "Reference" as analysis.decomposes
     connect "Standard" to "Rendering specification" as analysis.decomposes
-    connect "DDN website" to "Tools" as analysis.decomposes
+    connect "SBN website" to "Tools" as analysis.decomposes
     connect "Tools" to "Tools: Tools" as analysis.decomposes
     connect "Tools" to "Download" as analysis.decomposes

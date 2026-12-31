@@ -1,4 +1,4 @@
-# Instructions for AI agents working on DDN
+# Instructions for AI agents working on SBN
 
 These instructions apply to every AI agent (Claude, ChatGPT/Codex, Kimi and
 others) working in this repository. They restate the owner's current
@@ -9,17 +9,17 @@ directions win over both.
 Many rules below exist because an agent got something wrong before. Follow
 them literally.
 
-## What DDN is (owner, 2026-12-02)
+## What SBN is (owner, 2026-12-02)
 
-- **DDN is a family of file formats.** The open-source project is the
+- **SBN is a family of file formats.** The open-source project is the
   formats, their specifications and standalone proof-of-concept tools.
-  - **DDN** holds diagrams and graphs: what is displayed and how. Animation
+  - **SBN** holds diagrams and graphs: what is displayed and how. Animation
     is minimal (mostly SVG effects).
-  - **DDNA** is an optional extension that lets DDN elements be animated.
-  - **DDNN** keeps bulky notes and text out of the core file. It lets the
-    text change separately while the DDN file's formatting stays stable, and
+  - **SBNA** is an optional extension that lets SBN elements be animated.
+  - **SBNN** keeps bulky notes and text out of the core file. It lets the
+    text change separately while the SBN file's formatting stays stable, and
     it supports embedded formatting (for example a newline symbol).
-- **A DDN file records information as it stood when the file was created or
+- **A SBN file records information as it stood when the file was created or
   last modified.** It is a point-in-time record.
 - **Files are minimal; defaults are extensive.** A file holds only what is
   displayed and anything that differs from the defaults. A user should write
@@ -32,22 +32,22 @@ them literally.
 
 ## What the proof-of-concept tools are
 
-- The viewer, designer and verifier under `project/ddn` are standalone,
-  client-rendered, client-only browser tools. The DDN project supports only
+- The viewer, designer and verifier under `project/sbn` are standalone,
+  client-rendered, client-only browser tools. The SBN project supports only
   that.
-  - verifier: checks DDN that a user has edited, visually or as text;
-  - viewer: renders DDN that is already verified (it verifies only while a
+  - verifier: checks SBN that a user has edited, visually or as text;
+  - viewer: renders SBN that is already verified (it verifies only while a
     designer is attached);
-  - designer: creates and edits DDN, using the viewer and the verifier.
-- **The proof-of-concept rendering is the approved way to display DDN.**
+  - designer: creates and edits SBN, using the viewer and the verifier.
+- **The proof-of-concept rendering is the approved way to display SBN.**
   Where the code and the specification differ, the code's displayed result
   is the approved behaviour until the owner says otherwise, and the
   specification must be brought up to date with it.
-- Other software (for example ScratchWeaver and ScratchRobin) may implement
-  DDN its own way, including host-computed or paged/tiled display. **That
+- Other software (for example ScratchWeaver and SBStudio) may implement
+  SBN its own way, including host-computed or paged/tiled display. **That
   code never comes into this repository.** Do not add server, host-side,
   paging, collaboration, account or deployment code here. Do not import from,
-  or copy, any commercial product's copy of DDN.
+  or copy, any commercial product's copy of SBN.
 - When another product needs something the format cannot hold, the format
   is extended so that it can, provided nothing else breaks. The products
   follow the format; the format is not reshaped around one product's
@@ -82,11 +82,11 @@ them literally.
   defaulted setting to be omitted.
 - Precedence: explicit file settings override CSS; CSS overrides the
   standard defaults. CSS defaults are scoped by diagram method and subtype
-  (for example DDN ERD and Chen ERD are distinct).
-- Methods (DDN, UML, Chen, electrical and others) each define their subtypes,
+  (for example SBN ERD and Chen ERD are distinct).
+- Methods (SBN, UML, Chen, electrical and others) each define their subtypes,
   symbols, connectors and rules. Rules from one method never silently define
   another.
-- Native DDN supports progressive design: unnamed or name-only entities,
+- Native SBN supports progressive design: unnamed or name-only entities,
   draft field text, explicit conversion to columns, provisional domains.
   Draft and validated content coexist. Status, drawing style, body editor
   mode and detail visibility are separate settings.
@@ -95,8 +95,8 @@ them literally.
 
 - Adopted specifications: `standard/` (language, codex, utility contracts).
 - Implementation documentation: `docs/`.
-- Proof-of-concept packages: `project/ddn` (see its `AGENTS.md`).
-- Maintained regression suites: `project/tests/ddn`.
+- Proof-of-concept packages: `project/sbn` (see its `AGENTS.md`).
+- Maintained regression suites: `project/tests/sbn`.
 - Website and wiki sources: `website/`, `tooling/website`, `tooling/wiki`.
 - Build, test and validation commands: `README.md` and `CONTRIBUTING.md`.
 
@@ -112,7 +112,7 @@ assets as a clean-up measure.
 ## Production readiness
 
 Production readiness is judged per connection, query, display or dashboard:
-a specific use of DDN works correctly end to end. It is not a per-element
+a specific use of SBN works correctly end to end. It is not a per-element
 checklist. Release gates also include the open items in the release-roadmap
 issue, the verifier size target, cross-browser and accessibility testing,
 leak and long-run testing, and passing the conformance fixtures that

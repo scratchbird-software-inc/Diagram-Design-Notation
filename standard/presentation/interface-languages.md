@@ -1,8 +1,8 @@
 # Interface languages
 
-This chapter describes how the DDN tools (viewer, designer, verifier and the website's controls) show their own
+This chapter describes how the SBN tools (viewer, designer, verifier and the website's controls) show their own
 interface in the reader's language. It covers the **interface** only. The reference implementation is
-`project/ddn/packages/viewer/src/i18n.ts`, with the English catalogues next to the code that uses them
+`project/sbn/packages/viewer/src/i18n.ts`, with the English catalogues next to the code that uses them
 (`messages-en.ts` in the `viewer`, `standalone` and `designer` packages).
 
 ## What is translated, and what is not
@@ -49,7 +49,7 @@ Changing the language relabels the interface at once, with no reload and without
 ## Direction
 
 The page direction (`dir`) follows the language. Right-to-left languages mirror the interface. **The diagram does
-not mirror:** its geometry and reading order stay as its type defines them, and so do the DDN source text and
+not mirror:** its geometry and reading order stay as its type defines them, and so do the SBN source text and
 other code fields, which stay left to right.
 
 ## Pseudo-locales (for testing)
@@ -73,11 +73,11 @@ a parameter field and a template with placeholders.
 Translations are **external resources**, not part of the tools' code, so a page loads only the language the reader
 chose and the tools stay small. English is the only catalogue built into the code, and it is always the fallback.
 
-- **Files.** A pack is a loader script `ddn-languages.js`, an index `ddn-languages-index.json` and one script per
+- **Files.** A pack is a loader script `sbn-languages.js`, an index `sbn-languages-index.json` and one script per
   language, `languages/<locale>.js`. They sit beside the tool page (the viewer, designer and verifier downloads, the
   modular download and the website), like the optional fonts, so the pages also work from local files.
-- **Loader.** The loader lists the languages (`DDN_LANGUAGES`: locale, the language's own name, direction, whether it
-  is a draft) and loads one on request (`DDN_LOAD_LANGUAGE`). It carries no catalogue.
+- **Loader.** The loader lists the languages (`SBN_LANGUAGES`: locale, the language's own name, direction, whether it
+  is a draft) and loads one on request (`SBN_LOAD_LANGUAGE`). It carries no catalogue.
 - **Without the pack,** or if a language cannot be loaded, the interface stays in English, with no error. A saved
   choice is kept and retried next time. The page's `lang` always names the language that is actually on screen.
 - **If the index arrives late,** after the tool has started, the language is chosen once more, unless the reader has
@@ -109,7 +109,7 @@ others (Czech, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese 
 Traditional Chinese) await feedback and stay marked as drafts. The Language menu no longer says “draft”: About says it for a
 draft language on screen, and the website's download page states which languages are signed off. A language's `draft` flag is
 removed only when a person has reviewed it. A reviewer needs the language's `_glossary.json` (its chosen terms) and the English
-source files in `project/ddn/assets/languages/en/`.
+source files in `project/sbn/assets/languages/en/`.
 
 ### What a language must have
 
@@ -118,7 +118,7 @@ A test holds every shipped language, drafts included, to the same standard:
 - **the same placeholders** in every text (a plural form may use any placeholder of its group);
 - **every plural form the language needs** (`Intl.PluralRules` lists them: Russian needs `one`, `few`, `many`, `other`);
 - a closing `…` is kept (it marks a menu item that opens a dialog);
-- the terms that are never translated (DDN, Mermaid, SVG, PNG, JSON, CSS, ScratchBird Software Inc., ScratchWeaver, …)
+- the terms that are never translated (SBN, Mermaid, SVG, PNG, JSON, CSS, ScratchBird Software Inc., ScratchWeaver, …)
   stay as written.
 
 Each translation records a short fingerprint of the English text it was made from (`_source.json`), so a later change
@@ -129,7 +129,7 @@ to the English shows which translations are out of date.
 The website's own controls (header, navigation, theme and language selectors, menu button, project bar, footer and
 filter counts) are translated from the same pack, in a `website` group of keys. The pages are generated from the
 English catalogue (`en/website.json`), so the English page text cannot drift from it. **The pages' content is not
-translated.** The reader's choice is shared with the tools (`localStorage` key `ddn.language.v1`).
+translated.** The reader's choice is shared with the tools (`localStorage` key `sbn.language.v1`).
 
 ## Not yet done
 

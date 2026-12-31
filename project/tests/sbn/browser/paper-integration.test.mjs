@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {dataProfileFixture} from './data-profile-fixtures.mjs';
-const root=fileURLToPath(new URL('../../../../',import.meta.url)),built=join(root,'.work/builds/ddn/ddn/packages');
+const root=fileURLToPath(new URL('../../../../',import.meta.url)),built=join(root,'.work/builds/sbn/sbn/packages');
 const {resolve,resolveProperties}=await import(pathToFileURL(join(built,'defaults/src/index.js')));
 const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(join(built,'runtime/src/index.js')));
 const {projectSnapshot}=await import(pathToFileURL(join(built,'presentation/src/index.js')));
 
 test('paper colour is a contextual standard and explicit CSS/file colours retain priority',()=>{
- const context={profile:'ddn@1',role:'note'};
+ const context={profile:'sbn@1',role:'note'};
  assert.equal(resolve({role:'note',style:{paper:'note'}},'definition',context).values.background.color,'#fff59d');
- const styles=[{selector:{owner:'definition',profile:'ddn@1'},declarations:{'background.color':'#ffffff'}}];
+ const styles=[{selector:{owner:'definition',profile:'sbn@1'},declarations:{'background.color':'#ffffff'}}];
  assert.equal(resolve({role:'note',style:{paper:'pad'}},'definition',{...context,styles}).values.background.color,'#ffffff');
  assert.equal(resolve({role:'note',style:{paper:'note'},background:{color:'transparent'}},'definition',{...context,styles}).values.background.color,'transparent');
  assert.equal(resolve({role:'note',style:{paper:'plain'}},'definition',context).values.background?.color,undefined);
@@ -31,7 +31,7 @@ test('expanded paper paint does not change routes, hit targets or isometric extr
                 kind paper-clip
                 position rt
                 size 60
-view Board as ddn@1
+view Board as sbn@1
     with
         projection.options.iso true
     use Idea named Here
@@ -43,7 +43,7 @@ view Board as ddn@1
 `;
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{
-  const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
+  const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
   const render=snapshot=>projectSnapshot(snapshot,{resolve:(ref,context)=>resolveProperties(snapshot,ref,context)});
   const sourceBefore=runtime.sources().files[0].text,decorated=render(opened.snapshot),flat=structuredClone(opened.snapshot);
   const definition=flat.normalized.files[0].document.definitions.find(d=>d.name==='Idea');delete definition.style;delete definition.shadow;delete definition.decorations;
@@ -58,7 +58,7 @@ view Board as ddn@1
 test('view paper decorates a chart frame without decorating individual quantitative marks',()=>{
  const fixture=dataProfileFixture('chart.basic@1');fixture.view.record.style={paper:'pad'};fixture.view.record.shadow={kind:'centre'};fixture.view.record.decorations=[{kind:'push-pin'}];
  const projected=projectSnapshot(fixture.snapshot,{resolve:(ref,context)=>resolveProperties(fixture.snapshot,ref,context)});
- const decorated=projected.entries.filter(e=>e.item.primitives.some(p=>p.paint?.['ddn-decoration']));
+ const decorated=projected.entries.filter(e=>e.item.primitives.some(p=>p.paint?.['sbn-decoration']));
  assert.equal(projected.coverage.complete,true,JSON.stringify(projected.diagnostics));
  assert.equal(decorated.length,1);assert.equal(decorated[0].item.layer,'views');
 });
@@ -70,20 +70,20 @@ test('canvas note appearances resolve their own paper colour and attachments',()
  assert.ok(notes.length>1);
  for(const entry of notes){
   assert.ok(entry.item.primitives.some(p=>p.paint?.fill==='#b7e8cf'));
-  assert.ok(entry.item.primitives.some(p=>p.paint?.['ddn-decoration']==='attachment'));
+  assert.ok(entry.item.primitives.some(p=>p.paint?.['sbn-decoration']==='attachment'));
   assert.ok(entry.item.bounds.width>entry.item.hitTargets[0].bounds.width);
  }
- assert.equal(projected.entries.filter(e=>e.item.layer==='views').some(e=>e.item.primitives.some(p=>p.paint?.['ddn-decoration'])),false);
+ assert.equal(projected.entries.filter(e=>e.item.layer==='views').some(e=>e.item.primitives.some(p=>p.paint?.['sbn-decoration'])),false);
 });
 
 test('automatic view placement reserves incoming shadow overhang on both axes',async()=>{
- const source=`view First as ddn@1
-view Second as ddn@1
+ const source=`view First as sbn@1
+view Second as sbn@1
     with
         shadow offset
         shadow.x -160
         shadow.blur 24
-view Third as ddn@1
+view Third as sbn@1
     with
         shadow offset
         shadow.y -160
@@ -91,7 +91,7 @@ view Third as ddn@1
 `;
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{
-  const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot);
+  const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot);
   const projected=projectSnapshot(opened.snapshot,{resolve:(ref,context)=>resolveProperties(opened.snapshot,ref,context)});
   const frame=name=>projected.entries.find(e=>e.definition.record.name===name).item.bounds;
   const first=frame('First'),second=frame('Second'),third=frame('Third');
@@ -114,7 +114,7 @@ test('paper does not enlarge panel header clips or allow headings into neighbour
  const decorated=render();
  for(const header of headers){
   const next=decorated.entries.find(e=>e.item.occurrence===header.item.occurrence);
-  assert.ok(next.item.primitives.some(p=>p.paint?.['ddn-decoration']==='shadow'));
+  assert.ok(next.item.primitives.some(p=>p.paint?.['sbn-decoration']==='shadow'));
   const body=next.item.hitTargets[0].bounds,prior=header.item.hitTargets[0].bounds;
   assert.deepEqual({...next.item.clip,x:next.item.clip.x-body.x,y:next.item.clip.y-body.y},{...header.item.clip,x:header.item.clip.x-prior.x,y:header.item.clip.y-prior.y});
  }
@@ -123,9 +123,9 @@ test('paper does not enlarge panel header clips or allow headings into neighbour
 test('placed-view paper overrides inherit view styling and preserve CSS/file colour priority',async()=>{
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{
-  const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:'view Board as ddn@1\n    with\n        shadow centre\n        shadow.color "#314151"\n',revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot);
+  const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:'view Board as sbn@1\n    with\n        shadow centre\n        shadow.color "#314151"\n',revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot);
   const snapshot=structuredClone(opened.snapshot),document=snapshot.normalized.files[0].document,placement=document.placements[0];
-  const styles=[{selector:{owner:'view_definition',profile:'ddn@1'},declarations:{'style.paper':'note','background.color':'#ffffff'}}];
+  const styles=[{selector:{owner:'view_definition',profile:'sbn@1'},declarations:{'style.paper':'note','background.color':'#ffffff'}}];
   const render=()=>projectSnapshot(snapshot,{resolve:(ref,context)=>resolveProperties(snapshot,ref,{...context,styles})}).entries.find(e=>e.item.layer==='views');
   assert.equal(render().effective.style.paper,'note');assert.equal(render().effective.background.color,'#ffffff');
   placement.style={paper:'pad'};placement.shadow={color:'#613f92'};placement.decorations=[{kind:'binder-clip',color:'#d22e5e'}];

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::network-generic@1:cloud" as resource from "../../assets/icons/network-generic-1/cloud.svg"
     with
@@ -106,15 +106,15 @@ publication "publication:net"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.networksymbols::m.wan" as "network.bus"
+element "sbn.examples.networksymbols::m.wan" as "network.bus"
     with
-        id "ddn.examples.networksymbols::m.wan"
+        id "sbn.examples.networksymbols::m.wan"
         title "Internet"
 
 
-element "ddn.examples.networksymbols::m.fw" as "network.server"
+element "sbn.examples.networksymbols::m.fw" as "network.server"
     with
-        id "ddn.examples.networksymbols::m.fw"
+        id "sbn.examples.networksymbols::m.fw"
         title "Edge firewall"
         metadata
             x_icon
@@ -122,9 +122,9 @@ element "ddn.examples.networksymbols::m.fw" as "network.server"
                 icon "firewall"
 
 
-element "ddn.examples.networksymbols::m.lb" as "network.server"
+element "sbn.examples.networksymbols::m.lb" as "network.server"
     with
-        id "ddn.examples.networksymbols::m.lb"
+        id "sbn.examples.networksymbols::m.lb"
         title "Load balancer"
         metadata
             x_icon
@@ -132,9 +132,9 @@ element "ddn.examples.networksymbols::m.lb" as "network.server"
                 icon "load-balancer"
 
 
-element "ddn.examples.networksymbols::m.rtr" as "network.server"
+element "sbn.examples.networksymbols::m.rtr" as "network.server"
     with
-        id "ddn.examples.networksymbols::m.rtr"
+        id "sbn.examples.networksymbols::m.rtr"
         title "Core router"
         metadata
             x_icon
@@ -142,27 +142,27 @@ element "ddn.examples.networksymbols::m.rtr" as "network.server"
                 icon "router"
 
 
-element "ddn.examples.networksymbols::m.sw" as "network.switch"
+element "sbn.examples.networksymbols::m.sw" as "network.switch"
     with
-        id "ddn.examples.networksymbols::m.sw"
+        id "sbn.examples.networksymbols::m.sw"
         title "Access switch"
 
 
-element "ddn.examples.networksymbols::m.app" as "network.server"
+element "sbn.examples.networksymbols::m.app" as "network.server"
     with
-        id "ddn.examples.networksymbols::m.app"
+        id "sbn.examples.networksymbols::m.app"
         title "App server"
 
 
-element "ddn.examples.networksymbols::m.db" as "network.rack"
+element "sbn.examples.networksymbols::m.db" as "network.rack"
     with
-        id "ddn.examples.networksymbols::m.db"
+        id "sbn.examples.networksymbols::m.db"
         title "Database"
 
 
-element "ddn.examples.networksymbols::m.ap" as "network.server"
+element "sbn.examples.networksymbols::m.ap" as "network.server"
     with
-        id "ddn.examples.networksymbols::m.ap"
+        id "sbn.examples.networksymbols::m.ap"
         title "Wi-Fi AP"
         metadata
             x_icon
@@ -170,9 +170,9 @@ element "ddn.examples.networksymbols::m.ap" as "network.server"
                 icon "wifi-ap"
 
 
-element "ddn.examples.networksymbols::m.ws" as "network.server"
+element "sbn.examples.networksymbols::m.ws" as "network.server"
     with
-        id "ddn.examples.networksymbols::m.ws"
+        id "sbn.examples.networksymbols::m.ws"
         title "Workstation"
         metadata
             x_icon
@@ -180,9 +180,9 @@ element "ddn.examples.networksymbols::m.ws" as "network.server"
                 icon "workstation"
 
 
-element "ddn.examples.networksymbols::m.prn" as "network.server"
+element "sbn.examples.networksymbols::m.prn" as "network.server"
     with
-        id "ddn.examples.networksymbols::m.prn"
+        id "sbn.examples.networksymbols::m.prn"
         title "Printer"
         metadata
             x_icon
@@ -190,140 +190,140 @@ element "ddn.examples.networksymbols::m.prn" as "network.server"
                 icon "printer"
 
 
-element "ddn.examples.networksymbols::m.lan" as "network.bus"
+element "sbn.examples.networksymbols::m.lan" as "network.bus"
     with
-        id "ddn.examples.networksymbols::m.lan"
+        id "sbn.examples.networksymbols::m.lan"
         title "Site LAN"
 
 
-relation "ddn.examples.networksymbols::m.a1" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a1" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a1"
+        id "sbn.examples.networksymbols::m.a1"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.fw"
+                    id "sbn.examples.networksymbols::m.fw"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.wan"
+                    id "sbn.examples.networksymbols::m.wan"
 
 
-relation "ddn.examples.networksymbols::m.a2" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a2" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a2"
+        id "sbn.examples.networksymbols::m.a2"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.rtr"
+                    id "sbn.examples.networksymbols::m.rtr"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.wan"
+                    id "sbn.examples.networksymbols::m.wan"
 
 
-relation "ddn.examples.networksymbols::m.a3" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a3" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a3"
+        id "sbn.examples.networksymbols::m.a3"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.rtr"
+                    id "sbn.examples.networksymbols::m.rtr"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
-relation "ddn.examples.networksymbols::m.a4" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a4" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a4"
+        id "sbn.examples.networksymbols::m.a4"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lb"
+                    id "sbn.examples.networksymbols::m.lb"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
-relation "ddn.examples.networksymbols::m.a5" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a5" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a5"
+        id "sbn.examples.networksymbols::m.a5"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.sw"
+                    id "sbn.examples.networksymbols::m.sw"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
-relation "ddn.examples.networksymbols::m.a6" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a6" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a6"
+        id "sbn.examples.networksymbols::m.a6"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.app"
+                    id "sbn.examples.networksymbols::m.app"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
-relation "ddn.examples.networksymbols::m.a7" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a7" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a7"
+        id "sbn.examples.networksymbols::m.a7"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.db"
+                    id "sbn.examples.networksymbols::m.db"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
-relation "ddn.examples.networksymbols::m.a8" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a8" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a8"
+        id "sbn.examples.networksymbols::m.a8"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.ap"
+                    id "sbn.examples.networksymbols::m.ap"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
-relation "ddn.examples.networksymbols::m.a9" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a9" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a9"
+        id "sbn.examples.networksymbols::m.a9"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.ws"
+                    id "sbn.examples.networksymbols::m.ws"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
-relation "ddn.examples.networksymbols::m.a10" as "network.attaches"
+relation "sbn.examples.networksymbols::m.a10" as "network.attaches"
     with
-        id "ddn.examples.networksymbols::m.a10"
+        id "sbn.examples.networksymbols::m.a10"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networksymbols::m.prn"
+                    id "sbn.examples.networksymbols::m.prn"
             item
                 definition
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
 
 
 view "net" as "network.basic@1"
@@ -333,47 +333,47 @@ view "net" as "network.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.networksymbols::m.wan"
+                    id "sbn.examples.networksymbols::m.wan"
                 item
-                    id "ddn.examples.networksymbols::m.fw"
+                    id "sbn.examples.networksymbols::m.fw"
                 item
-                    id "ddn.examples.networksymbols::m.lb"
+                    id "sbn.examples.networksymbols::m.lb"
                 item
-                    id "ddn.examples.networksymbols::m.rtr"
+                    id "sbn.examples.networksymbols::m.rtr"
                 item
-                    id "ddn.examples.networksymbols::m.sw"
+                    id "sbn.examples.networksymbols::m.sw"
                 item
-                    id "ddn.examples.networksymbols::m.app"
+                    id "sbn.examples.networksymbols::m.app"
                 item
-                    id "ddn.examples.networksymbols::m.db"
+                    id "sbn.examples.networksymbols::m.db"
                 item
-                    id "ddn.examples.networksymbols::m.ap"
+                    id "sbn.examples.networksymbols::m.ap"
                 item
-                    id "ddn.examples.networksymbols::m.ws"
+                    id "sbn.examples.networksymbols::m.ws"
                 item
-                    id "ddn.examples.networksymbols::m.prn"
+                    id "sbn.examples.networksymbols::m.prn"
                 item
-                    id "ddn.examples.networksymbols::m.lan"
+                    id "sbn.examples.networksymbols::m.lan"
                 item
-                    id "ddn.examples.networksymbols::m.a1"
+                    id "sbn.examples.networksymbols::m.a1"
                 item
-                    id "ddn.examples.networksymbols::m.a2"
+                    id "sbn.examples.networksymbols::m.a2"
                 item
-                    id "ddn.examples.networksymbols::m.a3"
+                    id "sbn.examples.networksymbols::m.a3"
                 item
-                    id "ddn.examples.networksymbols::m.a4"
+                    id "sbn.examples.networksymbols::m.a4"
                 item
-                    id "ddn.examples.networksymbols::m.a5"
+                    id "sbn.examples.networksymbols::m.a5"
                 item
-                    id "ddn.examples.networksymbols::m.a6"
+                    id "sbn.examples.networksymbols::m.a6"
                 item
-                    id "ddn.examples.networksymbols::m.a7"
+                    id "sbn.examples.networksymbols::m.a7"
                 item
-                    id "ddn.examples.networksymbols::m.a8"
+                    id "sbn.examples.networksymbols::m.a8"
                 item
-                    id "ddn.examples.networksymbols::m.a9"
+                    id "sbn.examples.networksymbols::m.a9"
                 item
-                    id "ddn.examples.networksymbols::m.a10"
+                    id "sbn.examples.networksymbols::m.a10"
         layout
             center "pins"
             algorithm "manual"
@@ -383,9 +383,9 @@ view "net" as "network.basic@1"
         publication
             id "publication:net"
 
-    use "ddn.examples.networksymbols::m.wan" named "appearance:net:ddn.examples.networksymbols::m.wan"
+    use "sbn.examples.networksymbols::m.wan" named "appearance:net:sbn.examples.networksymbols::m.wan"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.wan"
+            id "appearance:net:sbn.examples.networksymbols::m.wan"
             position.x 500
             position.y 100
             size.width 96
@@ -395,9 +395,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:cloud"
 
-    use "ddn.examples.networksymbols::m.fw" named "appearance:net:ddn.examples.networksymbols::m.fw"
+    use "sbn.examples.networksymbols::m.fw" named "appearance:net:sbn.examples.networksymbols::m.fw"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.fw"
+            id "appearance:net:sbn.examples.networksymbols::m.fw"
             position.x 100
             position.y 100
             size.width 96
@@ -407,9 +407,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:firewall"
 
-    use "ddn.examples.networksymbols::m.lb" named "appearance:net:ddn.examples.networksymbols::m.lb"
+    use "sbn.examples.networksymbols::m.lb" named "appearance:net:sbn.examples.networksymbols::m.lb"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.lb"
+            id "appearance:net:sbn.examples.networksymbols::m.lb"
             position.x 100
             position.y 300
             size.width 96
@@ -419,9 +419,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:load-balancer"
 
-    use "ddn.examples.networksymbols::m.rtr" named "appearance:net:ddn.examples.networksymbols::m.rtr"
+    use "sbn.examples.networksymbols::m.rtr" named "appearance:net:sbn.examples.networksymbols::m.rtr"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.rtr"
+            id "appearance:net:sbn.examples.networksymbols::m.rtr"
             position.x 900
             position.y 100
             size.width 96
@@ -431,9 +431,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:router"
 
-    use "ddn.examples.networksymbols::m.sw" named "appearance:net:ddn.examples.networksymbols::m.sw"
+    use "sbn.examples.networksymbols::m.sw" named "appearance:net:sbn.examples.networksymbols::m.sw"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.sw"
+            id "appearance:net:sbn.examples.networksymbols::m.sw"
             position.x 100
             position.y 500
             size.width 96
@@ -443,9 +443,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:switch"
 
-    use "ddn.examples.networksymbols::m.app" named "appearance:net:ddn.examples.networksymbols::m.app"
+    use "sbn.examples.networksymbols::m.app" named "appearance:net:sbn.examples.networksymbols::m.app"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.app"
+            id "appearance:net:sbn.examples.networksymbols::m.app"
             position.x 100
             position.y 700
             size.width 96
@@ -455,9 +455,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:server"
 
-    use "ddn.examples.networksymbols::m.db" named "appearance:net:ddn.examples.networksymbols::m.db"
+    use "sbn.examples.networksymbols::m.db" named "appearance:net:sbn.examples.networksymbols::m.db"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.db"
+            id "appearance:net:sbn.examples.networksymbols::m.db"
             position.x 900
             position.y 300
             size.width 96
@@ -467,9 +467,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:database"
 
-    use "ddn.examples.networksymbols::m.ap" named "appearance:net:ddn.examples.networksymbols::m.ap"
+    use "sbn.examples.networksymbols::m.ap" named "appearance:net:sbn.examples.networksymbols::m.ap"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.ap"
+            id "appearance:net:sbn.examples.networksymbols::m.ap"
             position.x 900
             position.y 500
             size.width 96
@@ -479,9 +479,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:wifi-ap"
 
-    use "ddn.examples.networksymbols::m.ws" named "appearance:net:ddn.examples.networksymbols::m.ws"
+    use "sbn.examples.networksymbols::m.ws" named "appearance:net:sbn.examples.networksymbols::m.ws"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.ws"
+            id "appearance:net:sbn.examples.networksymbols::m.ws"
             position.x 900
             position.y 700
             size.width 96
@@ -491,9 +491,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:workstation"
 
-    use "ddn.examples.networksymbols::m.prn" named "appearance:net:ddn.examples.networksymbols::m.prn"
+    use "sbn.examples.networksymbols::m.prn" named "appearance:net:sbn.examples.networksymbols::m.prn"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.prn"
+            id "appearance:net:sbn.examples.networksymbols::m.prn"
             position.x 500
             position.y 700
             size.width 96
@@ -503,9 +503,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:printer"
 
-    use "ddn.examples.networksymbols::m.lan" named "appearance:net:ddn.examples.networksymbols::m.lan"
+    use "sbn.examples.networksymbols::m.lan" named "appearance:net:sbn.examples.networksymbols::m.lan"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.lan"
+            id "appearance:net:sbn.examples.networksymbols::m.lan"
             position.x 500
             position.y 400
             size.width 96
@@ -515,72 +515,72 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:cloud"
 
-    use "ddn.examples.networksymbols::m.a1" named "appearance:net:ddn.examples.networksymbols::m.a1"
+    use "sbn.examples.networksymbols::m.a1" named "appearance:net:sbn.examples.networksymbols::m.a1"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a1"
+            id "appearance:net:sbn.examples.networksymbols::m.a1"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.5
 
-    use "ddn.examples.networksymbols::m.a2" named "appearance:net:ddn.examples.networksymbols::m.a2"
+    use "sbn.examples.networksymbols::m.a2" named "appearance:net:sbn.examples.networksymbols::m.a2"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a2"
+            id "appearance:net:sbn.examples.networksymbols::m.a2"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.5
 
-    use "ddn.examples.networksymbols::m.a3" named "appearance:net:ddn.examples.networksymbols::m.a3"
+    use "sbn.examples.networksymbols::m.a3" named "appearance:net:sbn.examples.networksymbols::m.a3"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a3"
+            id "appearance:net:sbn.examples.networksymbols::m.a3"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.1
 
-    use "ddn.examples.networksymbols::m.a4" named "appearance:net:ddn.examples.networksymbols::m.a4"
+    use "sbn.examples.networksymbols::m.a4" named "appearance:net:sbn.examples.networksymbols::m.a4"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a4"
+            id "appearance:net:sbn.examples.networksymbols::m.a4"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.2
 
-    use "ddn.examples.networksymbols::m.a5" named "appearance:net:ddn.examples.networksymbols::m.a5"
+    use "sbn.examples.networksymbols::m.a5" named "appearance:net:sbn.examples.networksymbols::m.a5"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a5"
+            id "appearance:net:sbn.examples.networksymbols::m.a5"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.5
 
-    use "ddn.examples.networksymbols::m.a6" named "appearance:net:ddn.examples.networksymbols::m.a6"
+    use "sbn.examples.networksymbols::m.a6" named "appearance:net:sbn.examples.networksymbols::m.a6"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a6"
+            id "appearance:net:sbn.examples.networksymbols::m.a6"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.8
 
-    use "ddn.examples.networksymbols::m.a7" named "appearance:net:ddn.examples.networksymbols::m.a7"
+    use "sbn.examples.networksymbols::m.a7" named "appearance:net:sbn.examples.networksymbols::m.a7"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a7"
+            id "appearance:net:sbn.examples.networksymbols::m.a7"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.3
 
-    use "ddn.examples.networksymbols::m.a8" named "appearance:net:ddn.examples.networksymbols::m.a8"
+    use "sbn.examples.networksymbols::m.a8" named "appearance:net:sbn.examples.networksymbols::m.a8"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a8"
+            id "appearance:net:sbn.examples.networksymbols::m.a8"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.6
 
-    use "ddn.examples.networksymbols::m.a9" named "appearance:net:ddn.examples.networksymbols::m.a9"
+    use "sbn.examples.networksymbols::m.a9" named "appearance:net:sbn.examples.networksymbols::m.a9"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a9"
+            id "appearance:net:sbn.examples.networksymbols::m.a9"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.85
 
-    use "ddn.examples.networksymbols::m.a10" named "appearance:net:ddn.examples.networksymbols::m.a10"
+    use "sbn.examples.networksymbols::m.a10" named "appearance:net:sbn.examples.networksymbols::m.a10"
         with
-            id "appearance:net:ddn.examples.networksymbols::m.a10"
+            id "appearance:net:sbn.examples.networksymbols::m.a10"
             route.source_side "north"
             route.target_side "south"
             route.target_fraction 0.5

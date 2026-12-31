@@ -99,7 +99,7 @@ and the caption's box is `(x, bottom + 6, 180, 14 × lines)`. A caption with no 
 
 A link is an `assoc` element whose two ends are entries. Its two entries must be in **adjacent columns** (column numbers that differ by
 exactly 1). A link between entries of other columns, or with an end that is in no column, **is not drawn** (and is the warning
-`DDN-SIPOC-LINK`). The order of its ends does not matter: the line leaves the left entry on its right side and enters the right entry on its left side.
+`SBN-SIPOC-LINK`). The order of its ends does not matter: the line leaves the left entry on its right side and enters the right entry on its left side.
 
 - The **anchor** on a plain box is the middle of its side: `(x, y + height / 2)` on the left, `(x + 180, y + height / 2)` on the right. The
   anchor on a step is on the straight part of its side: `(x, y + (h − 12) / 2)` or `(x + 180, y + (h − 12) / 2)`.

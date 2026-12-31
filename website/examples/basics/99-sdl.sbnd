@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:system"
     with
@@ -32,392 +32,392 @@ publication "publication:process"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.sdl::sys.net.g1" as "core::Port"
+element "sbn.examples.sdl::sys.net.g1" as "core::Port"
     with
-        id "ddn.examples.sdl::sys.net.g1"
+        id "sbn.examples.sdl::sys.net.g1"
         title "g1"
         content
             owner
-                id "ddn.examples.sdl::sys.net"
+                id "sbn.examples.sdl::sys.net"
             direction "inout"
 
 
-element "ddn.examples.sdl::sys.net" as "sdl.block"
+element "sbn.examples.sdl::sys.net" as "sdl.block"
     with
-        id "ddn.examples.sdl::sys.net"
+        id "sbn.examples.sdl::sys.net"
         title "Network block"
         members
             item
-                id "ddn.examples.sdl::sys.net.g1"
+                id "sbn.examples.sdl::sys.net.g1"
 
 
-element "ddn.examples.sdl::sys.app.g2" as "core::Port"
+element "sbn.examples.sdl::sys.app.g2" as "core::Port"
     with
-        id "ddn.examples.sdl::sys.app.g2"
+        id "sbn.examples.sdl::sys.app.g2"
         title "g2"
         content
             owner
-                id "ddn.examples.sdl::sys.app"
+                id "sbn.examples.sdl::sys.app"
             direction "inout"
 
 
-element "ddn.examples.sdl::sys.app" as "sdl.block"
+element "sbn.examples.sdl::sys.app" as "sdl.block"
     with
-        id "ddn.examples.sdl::sys.app"
+        id "sbn.examples.sdl::sys.app"
         title "Application block"
         members
             item
-                id "ddn.examples.sdl::sys.app.g2"
+                id "sbn.examples.sdl::sys.app.g2"
 
 
-element "ddn.examples.sdl::sys.sig" as "sdl.signal"
+element "sbn.examples.sdl::sys.sig" as "sdl.signal"
     with
-        id "ddn.examples.sdl::sys.sig"
+        id "sbn.examples.sdl::sys.sig"
         title "OrderReq"
 
 
-element "ddn.examples.sdl::sys.sigs" as "sdl.signalset"
+element "sbn.examples.sdl::sys.sigs" as "sdl.signalset"
     with
-        id "ddn.examples.sdl::sys.sigs"
+        id "sbn.examples.sdl::sys.sigs"
         title "Order signals"
 
 
-element "ddn.examples.sdl::sys.ack" as "sdl.signal"
+element "sbn.examples.sdl::sys.ack" as "sdl.signal"
     with
-        id "ddn.examples.sdl::sys.ack"
+        id "sbn.examples.sdl::sys.ack"
         title "OrderAck"
 
 
-relation "ddn.examples.sdl::sys.ch" as "sdl.channel"
+relation "sbn.examples.sdl::sys.ch" as "sdl.channel"
     with
-        id "ddn.examples.sdl::sys.ch"
+        id "sbn.examples.sdl::sys.ch"
         title "[OrderReq, OrderAck]"
         metadata
             x_sdl
                 signals
                     item
-                        id "ddn.examples.sdl::sys.sig"
+                        id "sbn.examples.sdl::sys.sig"
                     item
-                        id "ddn.examples.sdl::sys.ack"
+                        id "sbn.examples.sdl::sys.ack"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::sys.net"
+                    id "sbn.examples.sdl::sys.net"
                 member
-                    id "ddn.examples.sdl::sys.net.g1"
+                    id "sbn.examples.sdl::sys.net.g1"
             item
                 definition
-                    id "ddn.examples.sdl::sys.app"
+                    id "sbn.examples.sdl::sys.app"
                 member
-                    id "ddn.examples.sdl::sys.app.g2"
+                    id "sbn.examples.sdl::sys.app.g2"
 
 
-relation "ddn.examples.sdl::sys.l1" as "sdl.links"
+relation "sbn.examples.sdl::sys.l1" as "sdl.links"
     with
-        id "ddn.examples.sdl::sys.l1"
+        id "sbn.examples.sdl::sys.l1"
         title "Links"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::sys.sig"
+                    id "sbn.examples.sdl::sys.sig"
             item
                 definition
-                    id "ddn.examples.sdl::sys.net"
+                    id "sbn.examples.sdl::sys.net"
 
 
-relation "ddn.examples.sdl::sys.l2" as "sdl.links"
+relation "sbn.examples.sdl::sys.l2" as "sdl.links"
     with
-        id "ddn.examples.sdl::sys.l2"
+        id "sbn.examples.sdl::sys.l2"
         title "Links"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::sys.sigs"
+                    id "sbn.examples.sdl::sys.sigs"
             item
                 definition
-                    id "ddn.examples.sdl::sys.app"
+                    id "sbn.examples.sdl::sys.app"
 
 
-element "ddn.examples.sdl::p.start" as "state.initial"
+element "sbn.examples.sdl::p.start" as "state.initial"
     with
-        id "ddn.examples.sdl::p.start"
+        id "sbn.examples.sdl::p.start"
         title "start"
 
 
-element "ddn.examples.sdl::p.idle" as "state.state"
+element "sbn.examples.sdl::p.idle" as "state.state"
     with
-        id "ddn.examples.sdl::p.idle"
+        id "sbn.examples.sdl::p.idle"
         title "Idle"
 
 
-element "ddn.examples.sdl::p.in1" as "sdl.input"
+element "sbn.examples.sdl::p.in1" as "sdl.input"
     with
-        id "ddn.examples.sdl::p.in1"
+        id "sbn.examples.sdl::p.in1"
         title "OrderReq"
         metadata
             x_sdl
                 priority "high"
 
 
-element "ddn.examples.sdl::p.tmr" as "sdl.timer"
+element "sbn.examples.sdl::p.tmr" as "sdl.timer"
     with
-        id "ddn.examples.sdl::p.tmr"
+        id "sbn.examples.sdl::p.tmr"
         title "T1"
 
 
-element "ddn.examples.sdl::p.sett" as "sdl.set"
+element "sbn.examples.sdl::p.sett" as "sdl.set"
     with
-        id "ddn.examples.sdl::p.sett"
+        id "sbn.examples.sdl::p.sett"
         title "set(now+5, T1)"
         metadata
             x_sdl
                 timer
-                    id "ddn.examples.sdl::p.tmr"
+                    id "sbn.examples.sdl::p.tmr"
                 duration "5s"
 
 
-element "ddn.examples.sdl::p.rstm" as "sdl.reset"
+element "sbn.examples.sdl::p.rstm" as "sdl.reset"
     with
-        id "ddn.examples.sdl::p.rstm"
+        id "sbn.examples.sdl::p.rstm"
         title "reset(T1)"
         metadata
             x_sdl
                 timer
-                    id "ddn.examples.sdl::p.tmr"
+                    id "sbn.examples.sdl::p.tmr"
 
 
-element "ddn.examples.sdl::p.waiting" as "sdl.input"
+element "sbn.examples.sdl::p.waiting" as "sdl.input"
     with
-        id "ddn.examples.sdl::p.waiting"
+        id "sbn.examples.sdl::p.waiting"
         title "waiting"
         metadata
             x_sdl
                 active
-                    id "ddn.examples.sdl::p.tmr"
+                    id "sbn.examples.sdl::p.tmr"
 
 
-element "ddn.examples.sdl::p.work" as "sdl.task"
+element "sbn.examples.sdl::p.work" as "sdl.task"
     with
-        id "ddn.examples.sdl::p.work"
+        id "sbn.examples.sdl::p.work"
         title "Process order"
 
 
-element "ddn.examples.sdl::p.dec" as "state.junction"
+element "sbn.examples.sdl::p.dec" as "state.junction"
     with
-        id "ddn.examples.sdl::p.dec"
+        id "sbn.examples.sdl::p.dec"
         title "dec"
 
 
-element "ddn.examples.sdl::p.out1" as "sdl.output"
+element "sbn.examples.sdl::p.out1" as "sdl.output"
     with
-        id "ddn.examples.sdl::p.out1"
+        id "sbn.examples.sdl::p.out1"
         title "OrderAck"
 
 
-element "ddn.examples.sdl::p.store" as "sdl.save"
+element "sbn.examples.sdl::p.store" as "sdl.save"
     with
-        id "ddn.examples.sdl::p.store"
+        id "sbn.examples.sdl::p.store"
         title "Save order"
 
 
-element "ddn.examples.sdl::p.proc" as "sdl.procedure"
+element "sbn.examples.sdl::p.proc" as "sdl.procedure"
     with
-        id "ddn.examples.sdl::p.proc"
+        id "sbn.examples.sdl::p.proc"
         title "Billing"
 
 
-element "ddn.examples.sdl::p.newstate" as "sdl.create"
+element "sbn.examples.sdl::p.newstate" as "sdl.create"
     with
-        id "ddn.examples.sdl::p.newstate"
+        id "sbn.examples.sdl::p.newstate"
         title "Tracking"
 
 
-element "ddn.examples.sdl::p.done" as "state.final"
+element "sbn.examples.sdl::p.done" as "state.final"
     with
-        id "ddn.examples.sdl::p.done"
+        id "sbn.examples.sdl::p.done"
         title "done"
 
 
-relation "ddn.examples.sdl::p.t1" as "state.transition"
+relation "sbn.examples.sdl::p.t1" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t1"
+        id "sbn.examples.sdl::p.t1"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.start"
+                    id "sbn.examples.sdl::p.start"
             item
                 definition
-                    id "ddn.examples.sdl::p.idle"
+                    id "sbn.examples.sdl::p.idle"
 
 
-relation "ddn.examples.sdl::p.t2" as "state.transition"
+relation "sbn.examples.sdl::p.t2" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t2"
+        id "sbn.examples.sdl::p.t2"
         title "OrderReq"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.idle"
+                    id "sbn.examples.sdl::p.idle"
             item
                 definition
-                    id "ddn.examples.sdl::p.in1"
+                    id "sbn.examples.sdl::p.in1"
 
 
-relation "ddn.examples.sdl::p.t2b" as "state.transition"
+relation "sbn.examples.sdl::p.t2b" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t2b"
+        id "sbn.examples.sdl::p.t2b"
         title "timeout"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.idle"
+                    id "sbn.examples.sdl::p.idle"
             item
                 definition
-                    id "ddn.examples.sdl::p.waiting"
+                    id "sbn.examples.sdl::p.waiting"
 
 
-relation "ddn.examples.sdl::p.t3" as "state.transition"
+relation "sbn.examples.sdl::p.t3" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t3"
+        id "sbn.examples.sdl::p.t3"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.in1"
+                    id "sbn.examples.sdl::p.in1"
             item
                 definition
-                    id "ddn.examples.sdl::p.sett"
+                    id "sbn.examples.sdl::p.sett"
 
 
-relation "ddn.examples.sdl::p.t3b" as "state.transition"
+relation "sbn.examples.sdl::p.t3b" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t3b"
+        id "sbn.examples.sdl::p.t3b"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.sett"
+                    id "sbn.examples.sdl::p.sett"
             item
                 definition
-                    id "ddn.examples.sdl::p.work"
+                    id "sbn.examples.sdl::p.work"
 
 
-relation "ddn.examples.sdl::p.t3c" as "state.transition"
+relation "sbn.examples.sdl::p.t3c" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t3c"
+        id "sbn.examples.sdl::p.t3c"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.waiting"
+                    id "sbn.examples.sdl::p.waiting"
             item
                 definition
-                    id "ddn.examples.sdl::p.rstm"
+                    id "sbn.examples.sdl::p.rstm"
 
 
-relation "ddn.examples.sdl::p.t3d" as "state.transition"
+relation "sbn.examples.sdl::p.t3d" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t3d"
+        id "sbn.examples.sdl::p.t3d"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.rstm"
+                    id "sbn.examples.sdl::p.rstm"
             item
                 definition
-                    id "ddn.examples.sdl::p.work"
+                    id "sbn.examples.sdl::p.work"
 
 
-relation "ddn.examples.sdl::p.t4" as "state.transition"
+relation "sbn.examples.sdl::p.t4" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t4"
+        id "sbn.examples.sdl::p.t4"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.work"
+                    id "sbn.examples.sdl::p.work"
             item
                 definition
-                    id "ddn.examples.sdl::p.dec"
+                    id "sbn.examples.sdl::p.dec"
 
 
-relation "ddn.examples.sdl::p.t5" as "state.transition"
+relation "sbn.examples.sdl::p.t5" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t5"
+        id "sbn.examples.sdl::p.t5"
         title "ok"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.dec"
+                    id "sbn.examples.sdl::p.dec"
             item
                 definition
-                    id "ddn.examples.sdl::p.out1"
+                    id "sbn.examples.sdl::p.out1"
 
 
-relation "ddn.examples.sdl::p.t6" as "state.transition"
+relation "sbn.examples.sdl::p.t6" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t6"
+        id "sbn.examples.sdl::p.t6"
         title "hold"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.dec"
+                    id "sbn.examples.sdl::p.dec"
             item
                 definition
-                    id "ddn.examples.sdl::p.store"
+                    id "sbn.examples.sdl::p.store"
 
 
-relation "ddn.examples.sdl::p.t7" as "state.transition"
+relation "sbn.examples.sdl::p.t7" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t7"
+        id "sbn.examples.sdl::p.t7"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.out1"
+                    id "sbn.examples.sdl::p.out1"
             item
                 definition
-                    id "ddn.examples.sdl::p.proc"
+                    id "sbn.examples.sdl::p.proc"
 
 
-relation "ddn.examples.sdl::p.t8" as "state.transition"
+relation "sbn.examples.sdl::p.t8" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t8"
+        id "sbn.examples.sdl::p.t8"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.store"
+                    id "sbn.examples.sdl::p.store"
             item
                 definition
-                    id "ddn.examples.sdl::p.proc"
+                    id "sbn.examples.sdl::p.proc"
 
 
-relation "ddn.examples.sdl::p.t9" as "state.transition"
+relation "sbn.examples.sdl::p.t9" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t9"
+        id "sbn.examples.sdl::p.t9"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.proc"
+                    id "sbn.examples.sdl::p.proc"
             item
                 definition
-                    id "ddn.examples.sdl::p.newstate"
+                    id "sbn.examples.sdl::p.newstate"
 
 
-relation "ddn.examples.sdl::p.t10" as "state.transition"
+relation "sbn.examples.sdl::p.t10" as "state.transition"
     with
-        id "ddn.examples.sdl::p.t10"
+        id "sbn.examples.sdl::p.t10"
         title "Event transition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sdl::p.newstate"
+                    id "sbn.examples.sdl::p.newstate"
             item
                 definition
-                    id "ddn.examples.sdl::p.done"
+                    id "sbn.examples.sdl::p.done"
 
 
 view "system" as "sdl.basic@1"
@@ -427,50 +427,50 @@ view "system" as "sdl.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.sdl::sys.net"
+                    id "sbn.examples.sdl::sys.net"
                 item
-                    id "ddn.examples.sdl::sys.app"
+                    id "sbn.examples.sdl::sys.app"
                 item
-                    id "ddn.examples.sdl::sys.sig"
+                    id "sbn.examples.sdl::sys.sig"
                 item
-                    id "ddn.examples.sdl::sys.sigs"
+                    id "sbn.examples.sdl::sys.sigs"
                 item
-                    id "ddn.examples.sdl::sys.ack"
+                    id "sbn.examples.sdl::sys.ack"
                 item
-                    id "ddn.examples.sdl::sys.ch"
+                    id "sbn.examples.sdl::sys.ch"
                 item
-                    id "ddn.examples.sdl::sys.l1"
+                    id "sbn.examples.sdl::sys.l1"
                 item
-                    id "ddn.examples.sdl::sys.l2"
+                    id "sbn.examples.sdl::sys.l2"
             exclude
                 item
-                    id "ddn.examples.sdl::p.t1"
+                    id "sbn.examples.sdl::p.t1"
                 item
-                    id "ddn.examples.sdl::p.t2"
+                    id "sbn.examples.sdl::p.t2"
                 item
-                    id "ddn.examples.sdl::p.t2b"
+                    id "sbn.examples.sdl::p.t2b"
                 item
-                    id "ddn.examples.sdl::p.t3"
+                    id "sbn.examples.sdl::p.t3"
                 item
-                    id "ddn.examples.sdl::p.t3b"
+                    id "sbn.examples.sdl::p.t3b"
                 item
-                    id "ddn.examples.sdl::p.t3c"
+                    id "sbn.examples.sdl::p.t3c"
                 item
-                    id "ddn.examples.sdl::p.t3d"
+                    id "sbn.examples.sdl::p.t3d"
                 item
-                    id "ddn.examples.sdl::p.t4"
+                    id "sbn.examples.sdl::p.t4"
                 item
-                    id "ddn.examples.sdl::p.t5"
+                    id "sbn.examples.sdl::p.t5"
                 item
-                    id "ddn.examples.sdl::p.t6"
+                    id "sbn.examples.sdl::p.t6"
                 item
-                    id "ddn.examples.sdl::p.t7"
+                    id "sbn.examples.sdl::p.t7"
                 item
-                    id "ddn.examples.sdl::p.t8"
+                    id "sbn.examples.sdl::p.t8"
                 item
-                    id "ddn.examples.sdl::p.t9"
+                    id "sbn.examples.sdl::p.t9"
                 item
-                    id "ddn.examples.sdl::p.t10"
+                    id "sbn.examples.sdl::p.t10"
         layout
             center "pins"
             algorithm "auto"
@@ -478,47 +478,47 @@ view "system" as "sdl.basic@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.sdl::system.nb"
+                id "sbn.examples.sdl::system.nb"
                 name "Network"
                 scope
-                    id "ddn.examples.sdl::sys.net"
+                    id "sbn.examples.sdl::sys.net"
                 members
                     item
-                        id "ddn.examples.sdl::sys.sig"
+                        id "sbn.examples.sdl::sys.sig"
         publication
             id "publication:system"
 
-    use "ddn.examples.sdl::sys.net" named "appearance:system:ddn.examples.sdl::sys.net"
+    use "sbn.examples.sdl::sys.net" named "appearance:system:sbn.examples.sdl::sys.net"
         with
-            id "appearance:system:ddn.examples.sdl::sys.net"
+            id "appearance:system:sbn.examples.sdl::sys.net"
 
-    use "ddn.examples.sdl::sys.app" named "appearance:system:ddn.examples.sdl::sys.app"
+    use "sbn.examples.sdl::sys.app" named "appearance:system:sbn.examples.sdl::sys.app"
         with
-            id "appearance:system:ddn.examples.sdl::sys.app"
+            id "appearance:system:sbn.examples.sdl::sys.app"
 
-    use "ddn.examples.sdl::sys.sig" named "appearance:system:ddn.examples.sdl::sys.sig"
+    use "sbn.examples.sdl::sys.sig" named "appearance:system:sbn.examples.sdl::sys.sig"
         with
-            id "appearance:system:ddn.examples.sdl::sys.sig"
+            id "appearance:system:sbn.examples.sdl::sys.sig"
 
-    use "ddn.examples.sdl::sys.sigs" named "appearance:system:ddn.examples.sdl::sys.sigs"
+    use "sbn.examples.sdl::sys.sigs" named "appearance:system:sbn.examples.sdl::sys.sigs"
         with
-            id "appearance:system:ddn.examples.sdl::sys.sigs"
+            id "appearance:system:sbn.examples.sdl::sys.sigs"
 
-    use "ddn.examples.sdl::sys.ack" named "appearance:system:ddn.examples.sdl::sys.ack"
+    use "sbn.examples.sdl::sys.ack" named "appearance:system:sbn.examples.sdl::sys.ack"
         with
-            id "appearance:system:ddn.examples.sdl::sys.ack"
+            id "appearance:system:sbn.examples.sdl::sys.ack"
 
-    use "ddn.examples.sdl::sys.ch" named "appearance:system:ddn.examples.sdl::sys.ch"
+    use "sbn.examples.sdl::sys.ch" named "appearance:system:sbn.examples.sdl::sys.ch"
         with
-            id "appearance:system:ddn.examples.sdl::sys.ch"
+            id "appearance:system:sbn.examples.sdl::sys.ch"
 
-    use "ddn.examples.sdl::sys.l1" named "appearance:system:ddn.examples.sdl::sys.l1"
+    use "sbn.examples.sdl::sys.l1" named "appearance:system:sbn.examples.sdl::sys.l1"
         with
-            id "appearance:system:ddn.examples.sdl::sys.l1"
+            id "appearance:system:sbn.examples.sdl::sys.l1"
 
-    use "ddn.examples.sdl::sys.l2" named "appearance:system:ddn.examples.sdl::sys.l2"
+    use "sbn.examples.sdl::sys.l2" named "appearance:system:sbn.examples.sdl::sys.l2"
         with
-            id "appearance:system:ddn.examples.sdl::sys.l2"
+            id "appearance:system:sbn.examples.sdl::sys.l2"
 
 
 view "process" as "sdl.process@1"
@@ -528,68 +528,68 @@ view "process" as "sdl.process@1"
         selection
             include
                 item
-                    id "ddn.examples.sdl::p.start"
+                    id "sbn.examples.sdl::p.start"
                 item
-                    id "ddn.examples.sdl::p.idle"
+                    id "sbn.examples.sdl::p.idle"
                 item
-                    id "ddn.examples.sdl::p.in1"
+                    id "sbn.examples.sdl::p.in1"
                 item
-                    id "ddn.examples.sdl::p.tmr"
+                    id "sbn.examples.sdl::p.tmr"
                 item
-                    id "ddn.examples.sdl::p.sett"
+                    id "sbn.examples.sdl::p.sett"
                 item
-                    id "ddn.examples.sdl::p.rstm"
+                    id "sbn.examples.sdl::p.rstm"
                 item
-                    id "ddn.examples.sdl::p.waiting"
+                    id "sbn.examples.sdl::p.waiting"
                 item
-                    id "ddn.examples.sdl::p.work"
+                    id "sbn.examples.sdl::p.work"
                 item
-                    id "ddn.examples.sdl::p.dec"
+                    id "sbn.examples.sdl::p.dec"
                 item
-                    id "ddn.examples.sdl::p.out1"
+                    id "sbn.examples.sdl::p.out1"
                 item
-                    id "ddn.examples.sdl::p.store"
+                    id "sbn.examples.sdl::p.store"
                 item
-                    id "ddn.examples.sdl::p.proc"
+                    id "sbn.examples.sdl::p.proc"
                 item
-                    id "ddn.examples.sdl::p.newstate"
+                    id "sbn.examples.sdl::p.newstate"
                 item
-                    id "ddn.examples.sdl::p.done"
+                    id "sbn.examples.sdl::p.done"
                 item
-                    id "ddn.examples.sdl::p.t1"
+                    id "sbn.examples.sdl::p.t1"
                 item
-                    id "ddn.examples.sdl::p.t2"
+                    id "sbn.examples.sdl::p.t2"
                 item
-                    id "ddn.examples.sdl::p.t2b"
+                    id "sbn.examples.sdl::p.t2b"
                 item
-                    id "ddn.examples.sdl::p.t3"
+                    id "sbn.examples.sdl::p.t3"
                 item
-                    id "ddn.examples.sdl::p.t3b"
+                    id "sbn.examples.sdl::p.t3b"
                 item
-                    id "ddn.examples.sdl::p.t3c"
+                    id "sbn.examples.sdl::p.t3c"
                 item
-                    id "ddn.examples.sdl::p.t3d"
+                    id "sbn.examples.sdl::p.t3d"
                 item
-                    id "ddn.examples.sdl::p.t4"
+                    id "sbn.examples.sdl::p.t4"
                 item
-                    id "ddn.examples.sdl::p.t5"
+                    id "sbn.examples.sdl::p.t5"
                 item
-                    id "ddn.examples.sdl::p.t6"
+                    id "sbn.examples.sdl::p.t6"
                 item
-                    id "ddn.examples.sdl::p.t7"
+                    id "sbn.examples.sdl::p.t7"
                 item
-                    id "ddn.examples.sdl::p.t8"
+                    id "sbn.examples.sdl::p.t8"
                 item
-                    id "ddn.examples.sdl::p.t9"
+                    id "sbn.examples.sdl::p.t9"
                 item
-                    id "ddn.examples.sdl::p.t10"
+                    id "sbn.examples.sdl::p.t10"
             exclude
                 item
-                    id "ddn.examples.sdl::sys.ch"
+                    id "sbn.examples.sdl::sys.ch"
                 item
-                    id "ddn.examples.sdl::sys.l1"
+                    id "sbn.examples.sdl::sys.l1"
                 item
-                    id "ddn.examples.sdl::sys.l2"
+                    id "sbn.examples.sdl::sys.l2"
         layout
             center "pins"
             gap 112
@@ -600,114 +600,114 @@ view "process" as "sdl.process@1"
         publication
             id "publication:process"
 
-    use "ddn.examples.sdl::p.start" named "appearance:process:ddn.examples.sdl::p.start"
+    use "sbn.examples.sdl::p.start" named "appearance:process:sbn.examples.sdl::p.start"
         with
-            id "appearance:process:ddn.examples.sdl::p.start"
+            id "appearance:process:sbn.examples.sdl::p.start"
 
-    use "ddn.examples.sdl::p.idle" named "appearance:process:ddn.examples.sdl::p.idle"
+    use "sbn.examples.sdl::p.idle" named "appearance:process:sbn.examples.sdl::p.idle"
         with
-            id "appearance:process:ddn.examples.sdl::p.idle"
+            id "appearance:process:sbn.examples.sdl::p.idle"
 
-    use "ddn.examples.sdl::p.in1" named "appearance:process:ddn.examples.sdl::p.in1"
+    use "sbn.examples.sdl::p.in1" named "appearance:process:sbn.examples.sdl::p.in1"
         with
-            id "appearance:process:ddn.examples.sdl::p.in1"
+            id "appearance:process:sbn.examples.sdl::p.in1"
 
-    use "ddn.examples.sdl::p.tmr" named "appearance:process:ddn.examples.sdl::p.tmr"
+    use "sbn.examples.sdl::p.tmr" named "appearance:process:sbn.examples.sdl::p.tmr"
         with
-            id "appearance:process:ddn.examples.sdl::p.tmr"
+            id "appearance:process:sbn.examples.sdl::p.tmr"
 
-    use "ddn.examples.sdl::p.sett" named "appearance:process:ddn.examples.sdl::p.sett"
+    use "sbn.examples.sdl::p.sett" named "appearance:process:sbn.examples.sdl::p.sett"
         with
-            id "appearance:process:ddn.examples.sdl::p.sett"
+            id "appearance:process:sbn.examples.sdl::p.sett"
 
-    use "ddn.examples.sdl::p.rstm" named "appearance:process:ddn.examples.sdl::p.rstm"
+    use "sbn.examples.sdl::p.rstm" named "appearance:process:sbn.examples.sdl::p.rstm"
         with
-            id "appearance:process:ddn.examples.sdl::p.rstm"
+            id "appearance:process:sbn.examples.sdl::p.rstm"
 
-    use "ddn.examples.sdl::p.waiting" named "appearance:process:ddn.examples.sdl::p.waiting"
+    use "sbn.examples.sdl::p.waiting" named "appearance:process:sbn.examples.sdl::p.waiting"
         with
-            id "appearance:process:ddn.examples.sdl::p.waiting"
+            id "appearance:process:sbn.examples.sdl::p.waiting"
 
-    use "ddn.examples.sdl::p.work" named "appearance:process:ddn.examples.sdl::p.work"
+    use "sbn.examples.sdl::p.work" named "appearance:process:sbn.examples.sdl::p.work"
         with
-            id "appearance:process:ddn.examples.sdl::p.work"
+            id "appearance:process:sbn.examples.sdl::p.work"
 
-    use "ddn.examples.sdl::p.dec" named "appearance:process:ddn.examples.sdl::p.dec"
+    use "sbn.examples.sdl::p.dec" named "appearance:process:sbn.examples.sdl::p.dec"
         with
-            id "appearance:process:ddn.examples.sdl::p.dec"
+            id "appearance:process:sbn.examples.sdl::p.dec"
 
-    use "ddn.examples.sdl::p.out1" named "appearance:process:ddn.examples.sdl::p.out1"
+    use "sbn.examples.sdl::p.out1" named "appearance:process:sbn.examples.sdl::p.out1"
         with
-            id "appearance:process:ddn.examples.sdl::p.out1"
+            id "appearance:process:sbn.examples.sdl::p.out1"
 
-    use "ddn.examples.sdl::p.store" named "appearance:process:ddn.examples.sdl::p.store"
+    use "sbn.examples.sdl::p.store" named "appearance:process:sbn.examples.sdl::p.store"
         with
-            id "appearance:process:ddn.examples.sdl::p.store"
+            id "appearance:process:sbn.examples.sdl::p.store"
 
-    use "ddn.examples.sdl::p.proc" named "appearance:process:ddn.examples.sdl::p.proc"
+    use "sbn.examples.sdl::p.proc" named "appearance:process:sbn.examples.sdl::p.proc"
         with
-            id "appearance:process:ddn.examples.sdl::p.proc"
+            id "appearance:process:sbn.examples.sdl::p.proc"
 
-    use "ddn.examples.sdl::p.newstate" named "appearance:process:ddn.examples.sdl::p.newstate"
+    use "sbn.examples.sdl::p.newstate" named "appearance:process:sbn.examples.sdl::p.newstate"
         with
-            id "appearance:process:ddn.examples.sdl::p.newstate"
+            id "appearance:process:sbn.examples.sdl::p.newstate"
 
-    use "ddn.examples.sdl::p.done" named "appearance:process:ddn.examples.sdl::p.done"
+    use "sbn.examples.sdl::p.done" named "appearance:process:sbn.examples.sdl::p.done"
         with
-            id "appearance:process:ddn.examples.sdl::p.done"
+            id "appearance:process:sbn.examples.sdl::p.done"
 
-    use "ddn.examples.sdl::p.t1" named "appearance:process:ddn.examples.sdl::p.t1"
+    use "sbn.examples.sdl::p.t1" named "appearance:process:sbn.examples.sdl::p.t1"
         with
-            id "appearance:process:ddn.examples.sdl::p.t1"
+            id "appearance:process:sbn.examples.sdl::p.t1"
 
-    use "ddn.examples.sdl::p.t2" named "appearance:process:ddn.examples.sdl::p.t2"
+    use "sbn.examples.sdl::p.t2" named "appearance:process:sbn.examples.sdl::p.t2"
         with
-            id "appearance:process:ddn.examples.sdl::p.t2"
+            id "appearance:process:sbn.examples.sdl::p.t2"
 
-    use "ddn.examples.sdl::p.t2b" named "appearance:process:ddn.examples.sdl::p.t2b"
+    use "sbn.examples.sdl::p.t2b" named "appearance:process:sbn.examples.sdl::p.t2b"
         with
-            id "appearance:process:ddn.examples.sdl::p.t2b"
+            id "appearance:process:sbn.examples.sdl::p.t2b"
 
-    use "ddn.examples.sdl::p.t3" named "appearance:process:ddn.examples.sdl::p.t3"
+    use "sbn.examples.sdl::p.t3" named "appearance:process:sbn.examples.sdl::p.t3"
         with
-            id "appearance:process:ddn.examples.sdl::p.t3"
+            id "appearance:process:sbn.examples.sdl::p.t3"
 
-    use "ddn.examples.sdl::p.t3b" named "appearance:process:ddn.examples.sdl::p.t3b"
+    use "sbn.examples.sdl::p.t3b" named "appearance:process:sbn.examples.sdl::p.t3b"
         with
-            id "appearance:process:ddn.examples.sdl::p.t3b"
+            id "appearance:process:sbn.examples.sdl::p.t3b"
 
-    use "ddn.examples.sdl::p.t3c" named "appearance:process:ddn.examples.sdl::p.t3c"
+    use "sbn.examples.sdl::p.t3c" named "appearance:process:sbn.examples.sdl::p.t3c"
         with
-            id "appearance:process:ddn.examples.sdl::p.t3c"
+            id "appearance:process:sbn.examples.sdl::p.t3c"
 
-    use "ddn.examples.sdl::p.t3d" named "appearance:process:ddn.examples.sdl::p.t3d"
+    use "sbn.examples.sdl::p.t3d" named "appearance:process:sbn.examples.sdl::p.t3d"
         with
-            id "appearance:process:ddn.examples.sdl::p.t3d"
+            id "appearance:process:sbn.examples.sdl::p.t3d"
 
-    use "ddn.examples.sdl::p.t4" named "appearance:process:ddn.examples.sdl::p.t4"
+    use "sbn.examples.sdl::p.t4" named "appearance:process:sbn.examples.sdl::p.t4"
         with
-            id "appearance:process:ddn.examples.sdl::p.t4"
+            id "appearance:process:sbn.examples.sdl::p.t4"
 
-    use "ddn.examples.sdl::p.t5" named "appearance:process:ddn.examples.sdl::p.t5"
+    use "sbn.examples.sdl::p.t5" named "appearance:process:sbn.examples.sdl::p.t5"
         with
-            id "appearance:process:ddn.examples.sdl::p.t5"
+            id "appearance:process:sbn.examples.sdl::p.t5"
 
-    use "ddn.examples.sdl::p.t6" named "appearance:process:ddn.examples.sdl::p.t6"
+    use "sbn.examples.sdl::p.t6" named "appearance:process:sbn.examples.sdl::p.t6"
         with
-            id "appearance:process:ddn.examples.sdl::p.t6"
+            id "appearance:process:sbn.examples.sdl::p.t6"
 
-    use "ddn.examples.sdl::p.t7" named "appearance:process:ddn.examples.sdl::p.t7"
+    use "sbn.examples.sdl::p.t7" named "appearance:process:sbn.examples.sdl::p.t7"
         with
-            id "appearance:process:ddn.examples.sdl::p.t7"
+            id "appearance:process:sbn.examples.sdl::p.t7"
 
-    use "ddn.examples.sdl::p.t8" named "appearance:process:ddn.examples.sdl::p.t8"
+    use "sbn.examples.sdl::p.t8" named "appearance:process:sbn.examples.sdl::p.t8"
         with
-            id "appearance:process:ddn.examples.sdl::p.t8"
+            id "appearance:process:sbn.examples.sdl::p.t8"
 
-    use "ddn.examples.sdl::p.t9" named "appearance:process:ddn.examples.sdl::p.t9"
+    use "sbn.examples.sdl::p.t9" named "appearance:process:sbn.examples.sdl::p.t9"
         with
-            id "appearance:process:ddn.examples.sdl::p.t9"
+            id "appearance:process:sbn.examples.sdl::p.t9"
 
-    use "ddn.examples.sdl::p.t10" named "appearance:process:ddn.examples.sdl::p.t10"
+    use "sbn.examples.sdl::p.t10" named "appearance:process:sbn.examples.sdl::p.t10"
         with
-            id "appearance:process:ddn.examples.sdl::p.t10"
+            id "appearance:process:sbn.examples.sdl::p.t10"

@@ -19,7 +19,7 @@ async function session(width=1440, theme='dark') {
     await page.getByRole('button',{name:'New document…',exact:true}).waitFor();
     return {page,async close(){await context.close();assert.deepEqual(errors,[]);assert.deepEqual(network,[]);}};
 }
-const source=page=>page.locator('#ddn-source');
+const source=page=>page.locator('#sbn-source');
 async function create(page,preset='dynamic',name='Sales') {
     await fileAction(page,'New diagram…',{replace:true});
     const type=await chooseNewDocument(page,{mode:'standalone'});
@@ -28,13 +28,13 @@ async function create(page,preset='dynamic',name='Sales') {
     await type.getByRole('button',{name:'Create view',exact:true}).click();
     await type.waitFor({state:'detached'});
     // Designer plan D4: a fixed surface is set in the source, not in a creation step.
-    if(preset!=='dynamic'){await source(page).fill((await source(page).inputValue()).replace('erd "'+name+'"\n','erd "'+name+'"\n    with\n        surface.preset '+preset+'\n'));await source(page).press('Control+Enter');await page.waitForFunction(p=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.some(e=>e.definition.owner==='view'&&e.effective.surface.preset===p),preset);}
-    await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).whenRendered());
+    if(preset!=='dynamic'){await source(page).fill((await source(page).inputValue()).replace('erd "'+name+'"\n','erd "'+name+'"\n    with\n        surface.preset '+preset+'\n'));await source(page).press('Control+Enter');await page.waitForFunction(p=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.some(e=>e.definition.owner==='view'&&e.effective.surface.preset===p),preset);}
+    await page.evaluate(()=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).whenRendered());
 }
 async function load(page,text) {
-    await source(page).fill(text);await page.getByRole('textbox',{name:'DDN source',exact:true}).press('Control+Enter');
-    await page.waitForFunction(text=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).runtime.sources().files[0].text===text,text);
-    await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).whenRendered());
+    await source(page).fill(text);await page.getByRole('textbox',{name:'SBN source',exact:true}).press('Control+Enter');
+    await page.waitForFunction(text=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).runtime.sources().files[0].text===text,text);
+    await page.evaluate(()=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).whenRendered());
 }
 const dimensions=[['tv-hd',1280,720],['tv-fhd',1920,1080],['tv-2k',2048,1080],['tv-qhd',2560,1440],['tv-4k',3840,2160],['tv-8k',7680,4320]];
 
@@ -47,8 +47,8 @@ test('dashboard choices save compact source and reopen/capture at exact target d
             assert.match(text,new RegExp('surface.preset '+preset));
             assert.doesNotMatch(text,/surface.width|surface.height|style.font|background.color/);
             const result=await page.evaluate(async()=>{
-                const {viewer}=DDN_SITE_STATE,h=DDN.getViewerHandle(viewer), frame=h.scene().entries.find(e=>e.definition.owner==='view');
-                const saved=(await DDN_SITE_STATE.designer.save())[0];
+                const {viewer}=SBN_SITE_STATE,h=SBN.getViewerHandle(viewer), frame=h.scene().entries.find(e=>e.definition.owner==='view');
+                const saved=(await SBN_SITE_STATE.designer.save())[0];
                 const capture=await viewer.capture({scope:{kind:'view',target:frame.definition.ref},format:'svg',extent:'content',includePreview:false,partial:'label',stale:'reject'});
                 if(!capture.ok)throw Error(JSON.stringify(capture));
                 const svg=new DOMParser().parseFromString(await capture.artifacts[0].blob.text(),'image/svg+xml').documentElement;
@@ -59,7 +59,7 @@ test('dashboard choices save compact source and reopen/capture at exact target d
             const [, , w,h]=result.svg.split(/\s+/).map(Number);assert.equal(w,width);assert.equal(h,height);
             assert.equal(result.saved,text);
             await load(page,text+'    Customer\n');
-            const reopened=await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.owner==='view').item.bounds);
+            const reopened=await page.evaluate(()=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.owner==='view').item.bounds);
             assert.equal(reopened.width,width);assert.equal(reopened.height,height);
         }
         await page.screenshot({path:join(reports,'8k-dashboard.png')});
@@ -77,8 +77,8 @@ test('dynamic stays compact, while a view keeps its own surface settings set in 
         await add.getByRole('button',{name:'Apply',exact:true}).click();await add.waitFor({state:'detached'});
         // The surface is an ordinary view property (designer plan D4): set it in the source.
         await source(page).fill((await source(page).inputValue()).replace(/mindmap "?Dashboard"?\n/,match=>match+'    with\n        surface.preset tv-fhd\n'));await source(page).press('Control+Enter');
-        await page.waitForFunction(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.some(e=>e.definition.owner==='view'&&e.definition.record.name==='Dashboard'&&e.effective.surface.preset==='tv-fhd'));
-        const frames=await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.filter(e=>e.definition.owner==='view').map(e=>({name:e.definition.record.name,bounds:e.item.bounds,preset:e.effective.surface.preset})));
+        await page.waitForFunction(()=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.some(e=>e.definition.owner==='view'&&e.definition.record.name==='Dashboard'&&e.effective.surface.preset==='tv-fhd'));
+        const frames=await page.evaluate(()=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.filter(e=>e.definition.owner==='view').map(e=>({name:e.definition.record.name,bounds:e.item.bounds,preset:e.effective.surface.preset})));
         assert.equal(frames.length,2);assert.equal(frames.find(f=>f.name==='Dynamic').preset,'dynamic');
         assert.equal(frames.find(f=>f.name==='Dashboard').bounds.width,1920);assert.equal(frames.find(f=>f.name==='Dashboard').bounds.height,1080);
     }finally{await s.close();}
@@ -88,24 +88,24 @@ test('scaled dashboards preserve logical coordinates during keyboard movement, d
     const s=await session();const {page}=s;
     try{
         await load(page,'workarea Board\n    with\n        mode standalone\nerd Sales\n    with\n        surface.preset tv-4k\n        surface.fit none\n        layout.algorithm manual\n    element Customer as entity\n        with\n            position.x 120\n            position.y 100\n            size.width 240\n            size.height 120\n            pinned true\n');
-        const info=()=>page.evaluate(()=>{const h=DDN.getViewerHandle(DDN_SITE_STATE.viewer),e=h.scene().entries.find(e=>e.definition.record.name==='Customer');return {position:e.appearance.record.position,size:e.appearance.record.size,scale:e.surfaceTransform[0]};});
-        const pick=()=>page.evaluate(()=>{const h=DDN.getViewerHandle(DDN_SITE_STATE.viewer),e=h.scene().entries.find(e=>e.definition.record.name==='Customer');h.select(e.definition.ref,e.item.occurrence);h.surface.focus();});
+        const info=()=>page.evaluate(()=>{const h=SBN.getViewerHandle(SBN_SITE_STATE.viewer),e=h.scene().entries.find(e=>e.definition.record.name==='Customer');return {position:e.appearance.record.position,size:e.appearance.record.size,scale:e.surfaceTransform[0]};});
+        const pick=()=>page.evaluate(()=>{const h=SBN.getViewerHandle(SBN_SITE_STATE.viewer),e=h.scene().entries.find(e=>e.definition.record.name==='Customer');h.select(e.definition.ref,e.item.occurrence);h.surface.focus();});
         await pick();await page.keyboard.press('ArrowRight');
-        await page.waitForFunction(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.record.name==='Customer').appearance.record.position.x===136);
+        await page.waitForFunction(()=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.record.name==='Customer').appearance.record.position.x===136);
         const before=await info();assert.equal(before.scale,2);
         const drag=async(dx,dy,resize=false)=>{
-            const start=await page.evaluate(()=>{const h=DDN.getViewerHandle(DDN_SITE_STATE.viewer),e=h.scene().entries.find(e=>e.definition.record.name==='Customer'),b=e.item.hitTargets[0].bounds,m=h.surface.getScreenCTM();return {x:(b.x+b.width/2)*m.a+m.e,y:(b.y+b.height/2)*m.d+m.f,a:m.a,d:m.d,scale:e.surfaceTransform[0]};});
+            const start=await page.evaluate(()=>{const h=SBN.getViewerHandle(SBN_SITE_STATE.viewer),e=h.scene().entries.find(e=>e.definition.record.name==='Customer'),b=e.item.hitTargets[0].bounds,m=h.surface.getScreenCTM();return {x:(b.x+b.width/2)*m.a+m.e,y:(b.y+b.height/2)*m.d+m.f,a:m.a,d:m.d,scale:e.surfaceTransform[0]};});
             if(resize)await page.keyboard.down('Alt');
             await page.mouse.move(start.x,start.y);await page.mouse.down();await page.mouse.move(start.x+dx*start.scale*start.a,start.y+dy*start.scale*start.d,{steps:5});await page.mouse.up();
             if(resize)await page.keyboard.up('Alt');
         };
         await drag(32,20);
-        await page.waitForFunction(()=>Math.abs(DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.record.name==='Customer').appearance.record.position.x-168)<1);
+        await page.waitForFunction(()=>Math.abs(SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.record.name==='Customer').appearance.record.position.x-168)<1);
         const moved=await info();assert.ok(Math.abs(moved.position.y-120)<1);
         await drag(24,16,true);
-        await page.waitForFunction(()=>Math.abs(DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.record.name==='Customer').appearance.record.size.width-264)<1);
+        await page.waitForFunction(()=>Math.abs(SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.record.name==='Customer').appearance.record.size.width-264)<1);
         const resized=await info();assert.ok(Math.abs(resized.size.height-136)<1);
-        assert.equal(await page.evaluate(()=>DDN.getViewerHandle(DDN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.owner==='view').item.bounds.width),3840);
+        assert.equal(await page.evaluate(()=>SBN.getViewerHandle(SBN_SITE_STATE.viewer).scene().entries.find(e=>e.definition.owner==='view').item.bounds.width),3840);
     }finally{await s.close();}
 });
 

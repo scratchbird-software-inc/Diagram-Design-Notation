@@ -4,8 +4,8 @@ import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const distribution=process.env.DDN_DDN_DISTRIBUTION??join(root,'.work/builds/ddn-distribution');
-const tool=process.env.DDN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
+const distribution=process.env.SBN_SBN_DISTRIBUTION??join(root,'.work/builds/sbn-distribution');
+const tool=process.env.SBN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
 const {chromium}=await import(pathToFileURL(join(tool,'index.mjs')));
 let browser,page;
 const errors=[],network=[];
@@ -13,8 +13,8 @@ before(async()=>{
     browser=await chromium.launch({headless:true});page=await browser.newPage();
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(/^https?:\/\//,route=>{network.push(route.request().url());return route.abort();});
-    await page.goto(pathToFileURL(join(distribution,'complete/ddn-viewer.html')).href);
-    await page.waitForFunction(()=>!!window.DDN?.createCompleteRuntimeOptions);
+    await page.goto(pathToFileURL(join(distribution,'complete/sbn-viewer.html')).href);
+    await page.waitForFunction(()=>!!window.SBN?.createCompleteRuntimeOptions);
 });
 after(async()=>{await browser?.close();});
 
@@ -28,7 +28,7 @@ ${declared?'        intrinsic_size\n            width 300\n            height 10
         title "A deliberately long image caption"
         symbol.image Picture
         symbol.label bottom
-view Board as ddn@1
+view Board as sbn@1
     with
         id Board
     use Device named Here
@@ -41,15 +41,15 @@ view Board as ddn@1
         if(raster){const canvas=new OffscreenCanvas(240,120);const c=canvas.getContext('2d');c.fillStyle='#1d6f91';c.fillRect(0,0,240,120);const blob=await canvas.convertToBlob({type:'image/png'});bytes=new Uint8Array(await blob.arrayBuffer());mime='image/png';}
         else {bytes=new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120"><rect width="240" height="120" fill="#1d6f91"/></svg>');mime='image/svg+xml';}
         const host=document.createElement('main');host.style.cssText='position:fixed;inset:0';document.body.append(host);
-        const runtime=DDN.createRuntime(DDN.createCompleteRuntimeOptions());
-        const viewer=DDN.createViewer(host,{runtime,assets:{read:async()=>{reads++;if(missing)throw Error('Asset unavailable');return {bytes,mime,hash:'test-artwork'};}}});
+        const runtime=SBN.createRuntime(SBN.createCompleteRuntimeOptions());
+        const viewer=SBN.createViewer(host,{runtime,assets:{read:async()=>{reads++;if(missing)throw Error('Asset unavailable');return {bytes,mime,hash:'test-artwork'};}}});
         try{
-            const open=await viewer.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});
+            const open=await viewer.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});
             if(!open.snapshot)throw Error(JSON.stringify(open.diagnostics));
-            const handle=DDN.getViewerHandle(viewer);await handle.whenRendered();
+            const handle=SBN.getViewerHandle(viewer);await handle.whenRendered();
             const item=handle.scene().entries.find(e=>e.definition.record.name==='Device').item;
             const artwork=item.primitives.find(p=>p.kind==='image');
-            const result=await viewer.capture({scope:{kind:'view',target:{file:'main.ddn',id:'Board'}},format:'svg',extent:'content',includePreview:false,partial:'reject',stale:'reject'});
+            const result=await viewer.capture({scope:{kind:'view',target:{file:'main.sbnd',id:'Board'}},format:'svg',extent:'content',includePreview:false,partial:'reject',stale:'reject'});
             let capture;
             if(result.ok){const doc=new DOMParser().parseFromString(await result.artifacts[0].blob.text(),'image/svg+xml'),image=doc.querySelector('image');capture={width:Number(image.getAttribute('width')),height:Number(image.getAttribute('height')),href:image.getAttribute('href')};}
             const image=artwork?{...artwork.bounds,x:artwork.bounds.x+item.transform[4],y:artwork.bounds.y+item.transform[5]}:undefined;

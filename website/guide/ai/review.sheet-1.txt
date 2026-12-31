@@ -1,8 +1,8 @@
-DDN RECIPE review.sheet@1: Sprint review sheet
+SBN RECIPE review.sheet@1: Sprint review sheet
 USE FOR: What the team showed at the end of a sprint, what stakeholders said and which backlog changes were proposed as a result.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Review as review.sheet@1
     with
@@ -36,4 +36,4 @@ NOTES:
 - Errors: an unknown kind, a link between another pair. Warnings: a wrong status word, an outcome with no evidence.
 - Left out: marking the review done or the increment accepted, goal met, attendance, scores.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

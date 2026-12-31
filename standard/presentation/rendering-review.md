@@ -93,7 +93,7 @@ A link goes from the card of its start to the card of its end, as a straight lin
 height of the middle of each card: when the start is further right than the end (its card's `x` is larger), from the start's left edge to the end's
 right edge; when it is further left, from the start's right edge to the end's left edge; when both stand in one column, from the middle of the start to
 the middle of the end (`x + 104` for both). The line is drawn under the cards. Lines may cross each other and are not routed round cards. The
-pairs allowed are evidence to outcome and feedback to change. A link between any other pair (`DDN-REVIEW-LINK`) is drawn the same way, dashed `4 3` and `#b91c1c`.
+pairs allowed are evidence to outcome and feedback to change. A link between any other pair (`SBN-REVIEW-LINK`) is drawn the same way, dashed `4 3` and `#b91c1c`.
 
 ## 7. The caption
 
@@ -138,7 +138,7 @@ All come from the conformance cases `review-*`, tested by `rendering-review.test
 ## Open points for the owner
 
 1. **Words in other languages.** `Sprint goal`, `Evidence`, `Outcomes`, `Feedback`, `Proposed backlog changes`, `Unsorted`, `Source:`, `Status:`, `n entries`, `No sprint goal written`, `No entries written`
-   and the words of the caption are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open
+   and the words of the caption are fixed English words in the drawing. A reader's language is not yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open
    point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Eight Disciplines panel names, the Five whys words, the A3 section names, the force-field words, the interrelationship words,
    the PDPC words, the backlog words and the daily board words).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.

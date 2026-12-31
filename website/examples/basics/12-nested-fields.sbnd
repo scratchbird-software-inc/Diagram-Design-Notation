@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:detailed"
     with
@@ -124,9 +124,9 @@ publication "publication:metrics_chart"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.nested::model.identifier" as "domain"
+element "sbn.examples.nested::model.identifier" as "domain"
     with
-        id "ddn.examples.nested::model.identifier"
+        id "sbn.examples.nested::model.identifier"
         title "Customer identifier"
         content
             meaning "Opaque identifier within the customer registry"
@@ -140,9 +140,9 @@ element "ddn.examples.nested::model.identifier" as "domain"
                 format "plain"
 
 
-element "ddn.examples.nested::model.postal" as "domain"
+element "sbn.examples.nested::model.postal" as "domain"
     with
-        id "ddn.examples.nested::model.postal"
+        id "sbn.examples.nested::model.postal"
         title "Postal code"
         content
             meaning "Postal routing code, with country context required"
@@ -156,23 +156,23 @@ element "ddn.examples.nested::model.postal" as "domain"
                 format "plain"
 
 
-element "ddn.examples.nested::model.customer.customer_id" as "field"
+element "sbn.examples.nested::model.customer.customer_id" as "field"
     with
-        id "ddn.examples.nested::model.customer.customer_id"
+        id "sbn.examples.nested::model.customer.customer_id"
         title "customer_id"
         properties
             domain
-                id "ddn.examples.nested::model.identifier"
+                id "sbn.examples.nested::model.identifier"
             datatype "string"
             key "primary"
             nullable false
         content
             parent
-                id "ddn.examples.nested::model.customer"
+                id "sbn.examples.nested::model.customer"
             ordinal 0
             datatype "string"
             domain
-                id "ddn.examples.nested::model.identifier"
+                id "sbn.examples.nested::model.identifier"
             key "primary"
             nullable false
         notes
@@ -185,9 +185,9 @@ element "ddn.examples.nested::model.customer.customer_id" as "field"
                 format "plain"
 
 
-element "ddn.examples.nested::model.customer.address" as "field"
+element "sbn.examples.nested::model.customer.address" as "field"
     with
-        id "ddn.examples.nested::model.customer.address"
+        id "sbn.examples.nested::model.customer.address"
         title "address"
         properties
             shape "object"
@@ -195,95 +195,95 @@ element "ddn.examples.nested::model.customer.address" as "field"
             nullable false
         content
             parent
-                id "ddn.examples.nested::model.customer"
+                id "sbn.examples.nested::model.customer"
             ordinal 1
             nullable false
 
 
-element "ddn.examples.nested::model.customer.address.street" as "field"
+element "sbn.examples.nested::model.customer.address.street" as "field"
     with
-        id "ddn.examples.nested::model.customer.address.street"
+        id "sbn.examples.nested::model.customer.address.street"
         title "street"
         content
             parent
-                id "ddn.examples.nested::model.customer.address"
+                id "sbn.examples.nested::model.customer.address"
             ordinal 2
 
 
-element "ddn.examples.nested::model.customer.address.city" as "field"
+element "sbn.examples.nested::model.customer.address.city" as "field"
     with
-        id "ddn.examples.nested::model.customer.address.city"
+        id "sbn.examples.nested::model.customer.address.city"
         title "city"
         content
             parent
-                id "ddn.examples.nested::model.customer.address"
+                id "sbn.examples.nested::model.customer.address"
             ordinal 3
 
 
-element "ddn.examples.nested::model.customer.address.postal_code" as "field"
+element "sbn.examples.nested::model.customer.address.postal_code" as "field"
     with
-        id "ddn.examples.nested::model.customer.address.postal_code"
+        id "sbn.examples.nested::model.customer.address.postal_code"
         title "postal_code"
         properties
             datatype "string"
         content
             parent
-                id "ddn.examples.nested::model.customer.address"
+                id "sbn.examples.nested::model.customer.address"
             ordinal 4
             datatype "string"
 
 
-element "ddn.examples.nested::model.customer.contacts" as "field"
+element "sbn.examples.nested::model.customer.contacts" as "field"
     with
-        id "ddn.examples.nested::model.customer.contacts"
+        id "sbn.examples.nested::model.customer.contacts"
         title "contacts"
         properties
             shape "array"
             presence "optional"
         content
             parent
-                id "ddn.examples.nested::model.customer"
+                id "sbn.examples.nested::model.customer"
             ordinal 5
 
 
-element "ddn.examples.nested::model.customer.contacts.kind" as "field"
+element "sbn.examples.nested::model.customer.contacts.kind" as "field"
     with
-        id "ddn.examples.nested::model.customer.contacts.kind"
+        id "sbn.examples.nested::model.customer.contacts.kind"
         title "kind"
         properties
             datatype "string"
         content
             parent
-                id "ddn.examples.nested::model.customer.contacts"
+                id "sbn.examples.nested::model.customer.contacts"
             ordinal 6
             datatype "string"
 
 
-element "ddn.examples.nested::model.customer.contacts.value" as "field"
+element "sbn.examples.nested::model.customer.contacts.value" as "field"
     with
-        id "ddn.examples.nested::model.customer.contacts.value"
+        id "sbn.examples.nested::model.customer.contacts.value"
         title "value"
         properties
             datatype "string"
             nullable true
         content
             parent
-                id "ddn.examples.nested::model.customer.contacts"
+                id "sbn.examples.nested::model.customer.contacts"
             ordinal 7
             datatype "string"
             nullable true
 
 
-element "ddn.examples.nested::model.customer.delivery" as "field"
+element "sbn.examples.nested::model.customer.delivery" as "field"
     with
-        id "ddn.examples.nested::model.customer.delivery"
+        id "sbn.examples.nested::model.customer.delivery"
         title "delivery"
         properties
             shape "variant"
             variants empty list
         content
             parent
-                id "ddn.examples.nested::model.customer"
+                id "sbn.examples.nested::model.customer"
             ordinal 8
         notes
             item
@@ -299,55 +299,55 @@ element "ddn.examples.nested::model.customer.delivery" as "field"
                 format "plain"
 
 
-element "ddn.examples.nested::model.customer.delivery.method" as "field"
+element "sbn.examples.nested::model.customer.delivery.method" as "field"
     with
-        id "ddn.examples.nested::model.customer.delivery.method"
+        id "sbn.examples.nested::model.customer.delivery.method"
         title "method"
         content
             parent
-                id "ddn.examples.nested::model.customer.delivery"
+                id "sbn.examples.nested::model.customer.delivery"
             ordinal 9
 
 
-element "ddn.examples.nested::model.customer.delivery.location" as "field"
+element "sbn.examples.nested::model.customer.delivery.location" as "field"
     with
-        id "ddn.examples.nested::model.customer.delivery.location"
+        id "sbn.examples.nested::model.customer.delivery.location"
         title "location"
         properties
             presence "optional"
         content
             parent
-                id "ddn.examples.nested::model.customer.delivery"
+                id "sbn.examples.nested::model.customer.delivery"
             ordinal 10
 
 
-element "ddn.examples.nested::model.customer" as "collection"
+element "sbn.examples.nested::model.customer" as "collection"
     with
-        id "ddn.examples.nested::model.customer"
+        id "sbn.examples.nested::model.customer"
         title "Customer profile / nested structure"
         members
             item
-                id "ddn.examples.nested::model.customer.customer_id"
+                id "sbn.examples.nested::model.customer.customer_id"
             item
-                id "ddn.examples.nested::model.customer.address"
+                id "sbn.examples.nested::model.customer.address"
             item
-                id "ddn.examples.nested::model.customer.address.street"
+                id "sbn.examples.nested::model.customer.address.street"
             item
-                id "ddn.examples.nested::model.customer.address.city"
+                id "sbn.examples.nested::model.customer.address.city"
             item
-                id "ddn.examples.nested::model.customer.address.postal_code"
+                id "sbn.examples.nested::model.customer.address.postal_code"
             item
-                id "ddn.examples.nested::model.customer.contacts"
+                id "sbn.examples.nested::model.customer.contacts"
             item
-                id "ddn.examples.nested::model.customer.contacts.kind"
+                id "sbn.examples.nested::model.customer.contacts.kind"
             item
-                id "ddn.examples.nested::model.customer.contacts.value"
+                id "sbn.examples.nested::model.customer.contacts.value"
             item
-                id "ddn.examples.nested::model.customer.delivery"
+                id "sbn.examples.nested::model.customer.delivery"
             item
-                id "ddn.examples.nested::model.customer.delivery.method"
+                id "sbn.examples.nested::model.customer.delivery.method"
             item
-                id "ddn.examples.nested::model.customer.delivery.location"
+                id "sbn.examples.nested::model.customer.delivery.location"
         data
             columns
                 item
@@ -373,7 +373,7 @@ element "ddn.examples.nested::model.customer" as "collection"
                     item "customer_id"
                     item "string"
                     item
-                        id "ddn.examples.nested::model.identifier"
+                        id "sbn.examples.nested::model.identifier"
                     item null
                     item true
                     item null
@@ -449,40 +449,40 @@ element "ddn.examples.nested::model.customer" as "collection"
                     item null
 
 
-element "ddn.examples.nested::model.order.order_id" as "field"
+element "sbn.examples.nested::model.order.order_id" as "field"
     with
-        id "ddn.examples.nested::model.order.order_id"
+        id "sbn.examples.nested::model.order.order_id"
         title "order_id"
         content
             parent
-                id "ddn.examples.nested::model.order"
+                id "sbn.examples.nested::model.order"
             ordinal 0
 
 
-element "ddn.examples.nested::model.order.customer_id" as "field"
+element "sbn.examples.nested::model.order.customer_id" as "field"
     with
-        id "ddn.examples.nested::model.order.customer_id"
+        id "sbn.examples.nested::model.order.customer_id"
         title "customer_id"
         properties
             domain
-                id "ddn.examples.nested::model.identifier"
+                id "sbn.examples.nested::model.identifier"
         content
             parent
-                id "ddn.examples.nested::model.order"
+                id "sbn.examples.nested::model.order"
             ordinal 1
             domain
-                id "ddn.examples.nested::model.identifier"
+                id "sbn.examples.nested::model.identifier"
 
 
-element "ddn.examples.nested::model.order" as "table"
+element "sbn.examples.nested::model.order" as "table"
     with
-        id "ddn.examples.nested::model.order"
+        id "sbn.examples.nested::model.order"
         title "Order"
         members
             item
-                id "ddn.examples.nested::model.order.order_id"
+                id "sbn.examples.nested::model.order.order_id"
             item
-                id "ddn.examples.nested::model.order.customer_id"
+                id "sbn.examples.nested::model.order.customer_id"
         data
             columns
                 item
@@ -515,15 +515,15 @@ element "ddn.examples.nested::model.order" as "table"
                     item "customer_id"
                     item null
                     item
-                        id "ddn.examples.nested::model.identifier"
+                        id "sbn.examples.nested::model.identifier"
                     item null
                     item null
                     item null
 
 
-relation "ddn.examples.nested::model.owner" as "ref"
+relation "sbn.examples.nested::model.owner" as "ref"
     with
-        id "ddn.examples.nested::model.owner"
+        id "sbn.examples.nested::model.owner"
         title "references"
         properties
             source_mark "one"
@@ -531,49 +531,49 @@ relation "ddn.examples.nested::model.owner" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.examples.nested::model.order"
+                    id "sbn.examples.nested::model.order"
                 member
-                    id "ddn.examples.nested::model.order.customer_id"
+                    id "sbn.examples.nested::model.order.customer_id"
             item
                 definition
-                    id "ddn.examples.nested::model.customer"
+                    id "sbn.examples.nested::model.customer"
                 member
-                    id "ddn.examples.nested::model.customer.customer_id"
+                    id "sbn.examples.nested::model.customer.customer_id"
 
 
-relation "ddn.examples.nested::model.address_note" as "candidate"
+relation "sbn.examples.nested::model.address_note" as "candidate"
     with
-        id "ddn.examples.nested::model.address_note"
+        id "sbn.examples.nested::model.address_note"
         title "candidate domain match"
         endpoints
             item
                 definition
-                    id "ddn.examples.nested::model.customer"
+                    id "sbn.examples.nested::model.customer"
                 member
-                    id "ddn.examples.nested::model.customer.address.postal_code"
+                    id "sbn.examples.nested::model.customer.address.postal_code"
             item
                 definition
-                    id "ddn.examples.nested::model.postal"
+                    id "sbn.examples.nested::model.postal"
 
 
-relation "ddn.examples.nested::model.id_match" as "candidate"
+relation "sbn.examples.nested::model.id_match" as "candidate"
     with
-        id "ddn.examples.nested::model.id_match"
+        id "sbn.examples.nested::model.id_match"
         title "candidate domain match"
         endpoints
             item
                 definition
-                    id "ddn.examples.nested::model.order"
+                    id "sbn.examples.nested::model.order"
                 member
-                    id "ddn.examples.nested::model.order.customer_id"
+                    id "sbn.examples.nested::model.order.customer_id"
             item
                 definition
-                    id "ddn.examples.nested::model.identifier"
+                    id "sbn.examples.nested::model.identifier"
 
 
-element "ddn.examples.nested::metrics.m1" as "record"
+element "sbn.examples.nested::metrics.m1" as "record"
     with
-        id "ddn.examples.nested::metrics.m1"
+        id "sbn.examples.nested::metrics.m1"
         title "Alpha"
         metadata
             x_record
@@ -582,9 +582,9 @@ element "ddn.examples.nested::metrics.m1" as "record"
                 unit "ms"
 
 
-element "ddn.examples.nested::metrics.m2" as "record"
+element "sbn.examples.nested::metrics.m2" as "record"
     with
-        id "ddn.examples.nested::metrics.m2"
+        id "sbn.examples.nested::metrics.m2"
         title "Beta"
         metadata
             x_record
@@ -593,9 +593,9 @@ element "ddn.examples.nested::metrics.m2" as "record"
                 unit "ms"
 
 
-element "ddn.examples.nested::metrics.m3" as "record"
+element "sbn.examples.nested::metrics.m3" as "record"
     with
-        id "ddn.examples.nested::metrics.m3"
+        id "sbn.examples.nested::metrics.m3"
         title "Gamma"
         metadata
             x_record
@@ -604,9 +604,9 @@ element "ddn.examples.nested::metrics.m3" as "record"
                 unit "ms"
 
 
-element "ddn.examples.nested::metrics.m4" as "record"
+element "sbn.examples.nested::metrics.m4" as "record"
     with
-        id "ddn.examples.nested::metrics.m4"
+        id "sbn.examples.nested::metrics.m4"
         title "Delta"
         metadata
             x_record
@@ -615,9 +615,9 @@ element "ddn.examples.nested::metrics.m4" as "record"
                 unit "ms"
 
 
-element "ddn.examples.nested::metrics.m5" as "record"
+element "sbn.examples.nested::metrics.m5" as "record"
     with
-        id "ddn.examples.nested::metrics.m5"
+        id "sbn.examples.nested::metrics.m5"
         title "m5"
         metadata
             x_record
@@ -635,25 +635,25 @@ element "ddn.examples.nested::metrics.m5" as "record"
                 format "plain"
 
 
-view "detailed" as "ddn@1"
+view "detailed" as "sbn@1"
     with
         id "detailed"
         title "Nested fields / domains and representations"
         selection
             include
                 item
-                    id "ddn.examples.nested::model.order"
+                    id "sbn.examples.nested::model.order"
                 item
-                    id "ddn.examples.nested::model.customer"
+                    id "sbn.examples.nested::model.customer"
                 item
-                    id "ddn.examples.nested::model.postal"
+                    id "sbn.examples.nested::model.postal"
                 item
-                    id "ddn.examples.nested::model.owner"
+                    id "sbn.examples.nested::model.owner"
                 item
-                    id "ddn.examples.nested::model.address_note"
+                    id "sbn.examples.nested::model.address_note"
             exclude
                 item
-                    id "ddn.examples.nested::model.id_match"
+                    id "sbn.examples.nested::model.id_match"
         layout
             algorithm "layered"
             gap 80
@@ -672,9 +672,9 @@ view "detailed" as "ddn@1"
         publication
             id "publication:detailed"
 
-    use "ddn.examples.nested::model.order" named "appearance:detailed:ddn.examples.nested::model.order"
+    use "sbn.examples.nested::model.order" named "appearance:detailed:sbn.examples.nested::model.order"
         with
-            id "appearance:detailed:ddn.examples.nested::model.order"
+            id "appearance:detailed:sbn.examples.nested::model.order"
             body "columns"
             column_visibility
                 field "shown"
@@ -686,9 +686,9 @@ view "detailed" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.nested::model.customer" named "appearance:detailed:ddn.examples.nested::model.customer"
+    use "sbn.examples.nested::model.customer" named "appearance:detailed:sbn.examples.nested::model.customer"
         with
-            id "appearance:detailed:ddn.examples.nested::model.customer"
+            id "appearance:detailed:sbn.examples.nested::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -700,35 +700,35 @@ view "detailed" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.nested::model.postal" named "appearance:detailed:ddn.examples.nested::model.postal"
+    use "sbn.examples.nested::model.postal" named "appearance:detailed:sbn.examples.nested::model.postal"
         with
-            id "appearance:detailed:ddn.examples.nested::model.postal"
+            id "appearance:detailed:sbn.examples.nested::model.postal"
             body "notes"
 
-    use "ddn.examples.nested::model.owner" named "appearance:detailed:ddn.examples.nested::model.owner"
+    use "sbn.examples.nested::model.owner" named "appearance:detailed:sbn.examples.nested::model.owner"
         with
-            id "appearance:detailed:ddn.examples.nested::model.owner"
+            id "appearance:detailed:sbn.examples.nested::model.owner"
 
-    use "ddn.examples.nested::model.address_note" named "appearance:detailed:ddn.examples.nested::model.address_note"
+    use "sbn.examples.nested::model.address_note" named "appearance:detailed:sbn.examples.nested::model.address_note"
         with
-            id "appearance:detailed:ddn.examples.nested::model.address_note"
+            id "appearance:detailed:sbn.examples.nested::model.address_note"
 
 
-view "large" as "ddn@1"
+view "large" as "sbn@1"
     with
         id "large"
         title "20px base / measured wrapping"
         selection
             include
                 item
-                    id "ddn.examples.nested::model.customer"
+                    id "sbn.examples.nested::model.customer"
             exclude
                 item
-                    id "ddn.examples.nested::model.owner"
+                    id "sbn.examples.nested::model.owner"
                 item
-                    id "ddn.examples.nested::model.address_note"
+                    id "sbn.examples.nested::model.address_note"
                 item
-                    id "ddn.examples.nested::model.id_match"
+                    id "sbn.examples.nested::model.id_match"
         style
             font_size 20
         layout
@@ -744,9 +744,9 @@ view "large" as "ddn@1"
         publication
             id "publication:large"
 
-    use "ddn.examples.nested::model.customer" named "appearance:large:ddn.examples.nested::model.customer"
+    use "sbn.examples.nested::model.customer" named "appearance:large:sbn.examples.nested::model.customer"
         with
-            id "appearance:large:ddn.examples.nested::model.customer"
+            id "appearance:large:sbn.examples.nested::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -759,25 +759,25 @@ view "large" as "ddn@1"
                 header false
 
 
-view "collapsed" as "ddn@1"
+view "collapsed" as "sbn@1"
     with
         id "collapsed"
         title "Hidden nested rows / preserved endpoint identities"
         selection
             include
                 item
-                    id "ddn.examples.nested::model.order"
+                    id "sbn.examples.nested::model.order"
                 item
-                    id "ddn.examples.nested::model.customer"
+                    id "sbn.examples.nested::model.customer"
                 item
-                    id "ddn.examples.nested::model.postal"
+                    id "sbn.examples.nested::model.postal"
                 item
-                    id "ddn.examples.nested::model.owner"
+                    id "sbn.examples.nested::model.owner"
                 item
-                    id "ddn.examples.nested::model.address_note"
+                    id "sbn.examples.nested::model.address_note"
             exclude
                 item
-                    id "ddn.examples.nested::model.id_match"
+                    id "sbn.examples.nested::model.id_match"
         layout
             algorithm "layered"
             gap 80
@@ -791,9 +791,9 @@ view "collapsed" as "ddn@1"
         publication
             id "publication:collapsed"
 
-    use "ddn.examples.nested::model.order" named "appearance:collapsed:ddn.examples.nested::model.order"
+    use "sbn.examples.nested::model.order" named "appearance:collapsed:sbn.examples.nested::model.order"
         with
-            id "appearance:collapsed:ddn.examples.nested::model.order"
+            id "appearance:collapsed:sbn.examples.nested::model.order"
             body "title"
             column_visibility
                 field "shown"
@@ -805,9 +805,9 @@ view "collapsed" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.nested::model.customer" named "appearance:collapsed:ddn.examples.nested::model.customer"
+    use "sbn.examples.nested::model.customer" named "appearance:collapsed:sbn.examples.nested::model.customer"
         with
-            id "appearance:collapsed:ddn.examples.nested::model.customer"
+            id "appearance:collapsed:sbn.examples.nested::model.customer"
             body "title"
             column_visibility
                 field "shown"
@@ -819,37 +819,37 @@ view "collapsed" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.nested::model.postal" named "appearance:collapsed:ddn.examples.nested::model.postal"
+    use "sbn.examples.nested::model.postal" named "appearance:collapsed:sbn.examples.nested::model.postal"
         with
-            id "appearance:collapsed:ddn.examples.nested::model.postal"
+            id "appearance:collapsed:sbn.examples.nested::model.postal"
             body "notes"
 
-    use "ddn.examples.nested::model.owner" named "appearance:collapsed:ddn.examples.nested::model.owner"
+    use "sbn.examples.nested::model.owner" named "appearance:collapsed:sbn.examples.nested::model.owner"
         with
-            id "appearance:collapsed:ddn.examples.nested::model.owner"
+            id "appearance:collapsed:sbn.examples.nested::model.owner"
 
-    use "ddn.examples.nested::model.address_note" named "appearance:collapsed:ddn.examples.nested::model.address_note"
+    use "sbn.examples.nested::model.address_note" named "appearance:collapsed:sbn.examples.nested::model.address_note"
         with
-            id "appearance:collapsed:ddn.examples.nested::model.address_note"
+            id "appearance:collapsed:sbn.examples.nested::model.address_note"
 
 
-view "header" as "ddn@1"
+view "header" as "sbn@1"
     with
         id "header"
         title "One-line header / compact view declaration"
         selection
             include
                 item
-                    id "ddn.examples.nested::model.order"
+                    id "sbn.examples.nested::model.order"
                 item
-                    id "ddn.examples.nested::model.customer"
+                    id "sbn.examples.nested::model.customer"
                 item
-                    id "ddn.examples.nested::model.owner"
+                    id "sbn.examples.nested::model.owner"
             exclude
                 item
-                    id "ddn.examples.nested::model.address_note"
+                    id "sbn.examples.nested::model.address_note"
                 item
-                    id "ddn.examples.nested::model.id_match"
+                    id "sbn.examples.nested::model.id_match"
         layout
             algorithm "grid"
             gap 80
@@ -860,9 +860,9 @@ view "header" as "ddn@1"
         publication
             id "publication:header"
 
-    use "ddn.examples.nested::model.order" named "appearance:header:ddn.examples.nested::model.order"
+    use "sbn.examples.nested::model.order" named "appearance:header:sbn.examples.nested::model.order"
         with
-            id "appearance:header:ddn.examples.nested::model.order"
+            id "appearance:header:sbn.examples.nested::model.order"
             body "columns"
             column_visibility
                 field "shown"
@@ -874,9 +874,9 @@ view "header" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.nested::model.customer" named "appearance:header:ddn.examples.nested::model.customer"
+    use "sbn.examples.nested::model.customer" named "appearance:header:sbn.examples.nested::model.customer"
         with
-            id "appearance:header:ddn.examples.nested::model.customer"
+            id "appearance:header:sbn.examples.nested::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -888,9 +888,9 @@ view "header" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.nested::model.owner" named "appearance:header:ddn.examples.nested::model.owner"
+    use "sbn.examples.nested::model.owner" named "appearance:header:sbn.examples.nested::model.owner"
         with
-            id "appearance:header:ddn.examples.nested::model.owner"
+            id "appearance:header:sbn.examples.nested::model.owner"
 
 
 view "metrics_chart" as "chart.basic@1"
@@ -901,11 +901,11 @@ view "metrics_chart" as "chart.basic@1"
             include empty list
             exclude
                 item
-                    id "ddn.examples.nested::model.owner"
+                    id "sbn.examples.nested::model.owner"
                 item
-                    id "ddn.examples.nested::model.address_note"
+                    id "sbn.examples.nested::model.address_note"
                 item
-                    id "ddn.examples.nested::model.id_match"
+                    id "sbn.examples.nested::model.id_match"
         layout
             center "pins"
             algorithm "auto"
@@ -915,13 +915,13 @@ view "metrics_chart" as "chart.basic@1"
             options
                 records
                     item
-                        id "ddn.examples.nested::metrics.m1"
+                        id "sbn.examples.nested::metrics.m1"
                     item
-                        id "ddn.examples.nested::metrics.m2"
+                        id "sbn.examples.nested::metrics.m2"
                     item
-                        id "ddn.examples.nested::metrics.m3"
+                        id "sbn.examples.nested::metrics.m3"
                     item
-                        id "ddn.examples.nested::metrics.m4"
+                        id "sbn.examples.nested::metrics.m4"
                 mark "bar"
                 x "metadata.x_record.label"
                 y "metadata.x_record.value"

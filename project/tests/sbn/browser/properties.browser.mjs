@@ -6,14 +6,14 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const { chromium } = await import(pathToFileURL(join(process.env.DDN_PLAYWRIGHT_ROOT ?? join(root, '.work/tools/browser/node_modules/playwright'), 'index.mjs')));
-const reports = join(root, '.work/reports/ddn-floating-settings');
-const source = `workarea Studio as ddn
+const { chromium } = await import(pathToFileURL(join(process.env.SBN_PLAYWRIGHT_ROOT ?? join(root, '.work/tools/browser/node_modules/playwright'), 'index.mjs')));
+const reports = join(root, '.work/reports/sbn-floating-settings');
+const source = `workarea Studio as sbn
 element Idea as note
     with
         title "Design idea"
         background.color "#f5e9d4"
-view Board as ddn@1
+view Board as sbn@1
     use Idea named Here
 `;
 let browser, page;
@@ -24,8 +24,8 @@ before(async () => {
     page = await browser.newPage({ viewport: { width: 1280, height: 850 } });
     page.on('pageerror', error => errors.push(error.message));
     await page.route(/^https?:\/\//, route => { network.push(route.request().url()); return route.abort(); });
-    await page.goto(pathToFileURL(join(process.env.DDN_DDN_DISTRIBUTION ?? join(root, '.work/builds/ddn-distribution'), 'complete/ddn-visual-designer.html')).href);
-    await page.waitForFunction(() => !!window.DDN);
+    await page.goto(pathToFileURL(join(process.env.SBN_SBN_DISTRIBUTION ?? join(root, '.work/builds/sbn-distribution'), 'complete/sbn-visual-designer.html')).href);
+    await page.waitForFunction(() => !!window.SBN);
 });
 after(async () => { await browser?.close(); });
 
@@ -36,11 +36,11 @@ async function setup(delay = 0) {
         }
         const host = document.createElement('main'); host.id = 'properties-fixture';
         host.style.cssText = 'position:fixed;inset:0;background:white;z-index:100'; document.body.append(host);
-        const runtime = DDN.createRuntime(DDN.createCompleteRuntimeOptions());
-        const viewer = DDN.createViewer(host, { runtime });
-        await viewer.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true }] });
-        const designer = DDN.createDesigner(viewer, { authority: { authorize: async action => { window.propertyAuthorizations=(window.propertyAuthorizations??0)+1;if(delay)await new Promise(resolve=>setTimeout(resolve,delay));return { allowed: true, principal: 'test-editor', grants: [action] }; } } });
-        const handle = DDN.getViewerHandle(viewer); await handle.whenRendered();
+        const runtime = SBN.createRuntime(SBN.createCompleteRuntimeOptions());
+        const viewer = SBN.createViewer(host, { runtime });
+        await viewer.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true }] });
+        const designer = SBN.createDesigner(viewer, { authority: { authorize: async action => { window.propertyAuthorizations=(window.propertyAuthorizations??0)+1;if(delay)await new Promise(resolve=>setTimeout(resolve,delay));return { allowed: true, principal: 'test-editor', grants: [action] }; } } });
+        const handle = SBN.getViewerHandle(viewer); await handle.whenRendered();
         const entry = handle.scene().entries.find(item => item.definition.record.name === 'Idea');
         handle.select(entry.definition.ref, entry.item.occurrence);
         window.propertyFixture = { host, runtime, viewer, designer, handle };

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:treemap"
     with
@@ -27,9 +27,9 @@ publication "publication:treemap"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.treemap::storage.r1" as "record"
+element "sbn.examples.treemap::storage.r1" as "record"
     with
-        id "ddn.examples.treemap::storage.r1"
+        id "sbn.examples.treemap::storage.r1"
         title "analytics.events"
         metadata
             x_record
@@ -38,9 +38,9 @@ element "ddn.examples.treemap::storage.r1" as "record"
                 unit "GB"
 
 
-element "ddn.examples.treemap::storage.r2" as "record"
+element "sbn.examples.treemap::storage.r2" as "record"
     with
-        id "ddn.examples.treemap::storage.r2"
+        id "sbn.examples.treemap::storage.r2"
         title "analytics.sessions"
         metadata
             x_record
@@ -49,9 +49,9 @@ element "ddn.examples.treemap::storage.r2" as "record"
                 unit "GB"
 
 
-element "ddn.examples.treemap::storage.r3" as "record"
+element "sbn.examples.treemap::storage.r3" as "record"
     with
-        id "ddn.examples.treemap::storage.r3"
+        id "sbn.examples.treemap::storage.r3"
         title "core.orders"
         metadata
             x_record
@@ -60,9 +60,9 @@ element "ddn.examples.treemap::storage.r3" as "record"
                 unit "GB"
 
 
-element "ddn.examples.treemap::storage.r4" as "record"
+element "sbn.examples.treemap::storage.r4" as "record"
     with
-        id "ddn.examples.treemap::storage.r4"
+        id "sbn.examples.treemap::storage.r4"
         title "core.customers"
         metadata
             x_record
@@ -71,9 +71,9 @@ element "ddn.examples.treemap::storage.r4" as "record"
                 unit "GB"
 
 
-element "ddn.examples.treemap::storage.r5" as "record"
+element "sbn.examples.treemap::storage.r5" as "record"
     with
-        id "ddn.examples.treemap::storage.r5"
+        id "sbn.examples.treemap::storage.r5"
         title "ops.logs"
         metadata
             x_record
@@ -82,9 +82,9 @@ element "ddn.examples.treemap::storage.r5" as "record"
                 unit "GB"
 
 
-element "ddn.examples.treemap::storage.r6" as "record"
+element "sbn.examples.treemap::storage.r6" as "record"
     with
-        id "ddn.examples.treemap::storage.r6"
+        id "sbn.examples.treemap::storage.r6"
         title "ops.metrics"
         metadata
             x_record
@@ -110,17 +110,17 @@ view "treemap" as "chart.treemap@1"
             options
                 records
                     item
-                        id "ddn.examples.treemap::storage.r1"
+                        id "sbn.examples.treemap::storage.r1"
                     item
-                        id "ddn.examples.treemap::storage.r2"
+                        id "sbn.examples.treemap::storage.r2"
                     item
-                        id "ddn.examples.treemap::storage.r3"
+                        id "sbn.examples.treemap::storage.r3"
                     item
-                        id "ddn.examples.treemap::storage.r4"
+                        id "sbn.examples.treemap::storage.r4"
                     item
-                        id "ddn.examples.treemap::storage.r5"
+                        id "sbn.examples.treemap::storage.r5"
                     item
-                        id "ddn.examples.treemap::storage.r6"
+                        id "sbn.examples.treemap::storage.r6"
                 mark "treemap"
                 x "metadata.x_record.path"
                 y "metadata.x_record.value"

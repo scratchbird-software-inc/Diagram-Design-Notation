@@ -1,8 +1,8 @@
-DDN RECIPE smap.map@1: Strategy map
+SBN RECIPE smap.map@1: Strategy map
 USE FOR: Which objectives we set in each area of the business, and which of them we believe help the others?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Map as smap.map@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - Errors: an objective outside every perspective, a link from an objective to itself, an unknown kind. Warnings: repeated link, empty perspective, objective with no link.
 - Left out: testing a hypothesis, weights, critical paths, built-in perspective names.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

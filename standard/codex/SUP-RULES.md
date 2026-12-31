@@ -60,16 +60,16 @@ The **header band** holds the record name, the two party boxes (a small bold `Bu
 
 | Code | When |
 |---|---|
-| `DDN-SUP-RECORD` | No `sup_record`, or no `sup_buyer`, or no `sup_supplier`: a warning while drafting and an error in a review |
-| `DDN-SUP-KIND` | An unknown kind: an error. A missing kind: a warning while drafting and an error in a review |
-| `DDN-SUP-STATUS` | A status word that is not one of the fixed words for the kind of the entry: an error (a missing status is allowed) |
-| `DDN-SUP-AGREED` | An `agreed` word that is not `both`, `buyer`, `supplier` or `none`: an error |
-| `DDN-SUP-PARTY` | A `party`, `raised`, `from` or `to` text that matches neither party: a warning. A handoff whose `from` equals its `to` ignoring capital letters and spaces at both ends: a warning |
-| `DDN-SUP-COMMITMENT` | An issue or handoff whose `commitment` text matches no commitment `id`: a warning (the text is drawn as written) |
-| `DDN-SUP-DISPUTED` | A commitment with status `disputed` and `agreed` of `both` ("Disputed but confirmed by both"): a warning |
-| `DDN-SUP-EVIDENCE` | A commitment with status `delivered` or `accepted` and no `evidence`: a warning |
-| `DDN-SUP-DUPLICATE` | Two commitments with the same `id` text, or two issues with the same `id` text (compared ignoring capital letters and spaces at both ends): a warning |
-| `DDN-SUP-EMPTY` | No commitment, issue or handoff: a warning |
+| `SBN-SUP-RECORD` | No `sup_record`, or no `sup_buyer`, or no `sup_supplier`: a warning while drafting and an error in a review |
+| `SBN-SUP-KIND` | An unknown kind: an error. A missing kind: a warning while drafting and an error in a review |
+| `SBN-SUP-STATUS` | A status word that is not one of the fixed words for the kind of the entry: an error (a missing status is allowed) |
+| `SBN-SUP-AGREED` | An `agreed` word that is not `both`, `buyer`, `supplier` or `none`: an error |
+| `SBN-SUP-PARTY` | A `party`, `raised`, `from` or `to` text that matches neither party: a warning. A handoff whose `from` equals its `to` ignoring capital letters and spaces at both ends: a warning |
+| `SBN-SUP-COMMITMENT` | An issue or handoff whose `commitment` text matches no commitment `id`: a warning (the text is drawn as written) |
+| `SBN-SUP-DISPUTED` | A commitment with status `disputed` and `agreed` of `both` ("Disputed but confirmed by both"): a warning |
+| `SBN-SUP-EVIDENCE` | A commitment with status `delivered` or `accepted` and no `evidence`: a warning |
+| `SBN-SUP-DUPLICATE` | Two commitments with the same `id` text, or two issues with the same `id` text (compared ignoring capital letters and spaces at both ends): a warning |
+| `SBN-SUP-EMPTY` | No commitment, issue or handoff: a warning |
 
 There is **no diagnostic** about the number of entries, about lateness or about performance.
 

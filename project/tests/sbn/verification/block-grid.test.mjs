@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions,createCommandService}=await load('runtime');
 const {listRecords}=await load('model');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const example=readFileSync('website/examples/basics/122-block-grid.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/122-block-grid.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}finally{r.destroy();}}
 async function scene(text){
@@ -18,7 +18,7 @@ async function scene(text){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('block.grid@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id:'overview'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id:'overview'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -27,7 +27,7 @@ const texts=item=>(item.primitives??[]).filter(p=>p.kind==='text').flatMap(p=>p.
 const find=(all,t)=>all.find(i=>i.layer!=='relations'&&texts(i).includes(t));
 const codes=report=>report.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const inside=(a,b)=>a.x>=b.x&&a.y>=b.y&&a.x+a.width<=b.x+b.width&&a.y+a.height<=b.y+b.height;
-const view=body=>`version ddn-next-1\n\nview "overview" as "block.grid@1"\n    with\n        id "overview"\n${body}`;
+const view=body=>`version sbnd_v1.00\n\nview "overview" as "block.grid@1"\n    with\n        id "overview"\n${body}`;
 const decoded=async text=>{const r=createRuntime(createCompleteRuntimeOptions());try{const o=await r.open(source(text));assert.ok(o.snapshot,JSON.stringify(o.diagnostics));return listRecords(r.snapshot().normalized);}finally{r.destroy();}};
 const points=d=>[...d.matchAll(/([ML])([-\d.]+),([-\d.]+)/g)].reduce((runs,[,c,x,y])=>{if(c==='M')runs.push([]);runs.at(-1).push([+x,+y]);return runs;},[]);
 
@@ -64,7 +64,7 @@ test('indented elements under a group block become its members; a member without
  assert.deepEqual(named('Services').record.members.map(m=>m.id),['Orders','Payments','Catalogue'].map(n=>named(n).ref.id));
  assert.equal(named('Orders').record.role,'object');
  assert.equal((await verify(view('    element "Lonely"\n'))).outcome,'invalid','as stays required at the top level');
- const other='version ddn-next-1\n\nview "v" as "ddn@1"\n    element "Frontend" as container\n        element "Web" as object\n';
+ const other='version sbnd_v1.00\n\nview "v" as "sbn@1"\n    element "Frontend" as container\n        element "Web" as object\n';
  assert.equal((await verify(other)).outcome,'invalid','other profiles keep rejecting nested elements');
 });
 test('editing a nested block keeps the nesting',async()=>{
@@ -82,8 +82,8 @@ test('editing a nested block keeps the nesting',async()=>{
  }finally{runtime.destroy();}
 });
 test('spans wider than their grid warn; a block in two group blocks is an error; a first block alone is clean',async()=>{
- assert.deepEqual(codes(await verify(view('    element "Wide" as object\n        with\n            metadata\n                x_grid\n                    span 4\n'))),['DDN-GRID-SPAN']);
+ assert.deepEqual(codes(await verify(view('    element "Wide" as object\n        with\n            metadata\n                x_grid\n                    span 4\n'))),['SBN-GRID-SPAN']);
  const two='    element "A" as container\n        with\n            members\n                item\n                    id "b"\n    element "C" as container\n        with\n            members\n                item\n                    id "b"\n    element "B" as object\n        with\n            id "b"\n';
- assert.ok(codes(await verify(view(two))).includes('DDN-GRID-PARENT'));
+ assert.ok(codes(await verify(view(two))).includes('SBN-GRID-PARENT'));
  assert.deepEqual(codes(await verify(view('    element "First" as object\n'))),[]);
 });

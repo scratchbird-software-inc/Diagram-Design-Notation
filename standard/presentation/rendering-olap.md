@@ -110,5 +110,5 @@ with its widest word `Revenue` (12 bold: `7 x 0.65 x 12 + 8 = 62.6`, 63 rounded 
 a column spans `71 x 3 = 213`, there are three columns (`2025`, `2026`, `Total`), so `gridW = 120 + 3 x 213 = 759`. The slice line wraps at `max(759, 360) - 12 = 747` to one line, so it is `15 + 6 = 21` high; the heading rows start at `y = 108 + 21 + 4 = 133`:
 `h1 = 28` (a column name is one line) and `h2 = 12 + 14 x 2 = 40` (`Revenue (USD)` and `Margin (%)` are two lines). The rows start at `y = 133 + 28 + 40 = 201`, each `12 + 17 = 29` high: Europe at 201, France 230, Germany 259, Canada 288, Total 317, so the grid ends at 346.
 The cell `France / 2025 / Revenue` is at `x = 196 + 120 = 316`, `y = 230`, 71 wide, with the text `150` centred at `x = 351.5`, baseline `230 + 29 / 2 + 4 = 248.5`; the Orders cell reads `2` and the Margin cell `n/a`. The cell `Canada / 2026` is drawn and its three texts are empty. The Europe row and the Total row, and the Total column, have the heavier fills.
-The test `project/tests/ddn/verification/rendering-olap.test.mjs` recomputes these numbers from the cases and finds them in the committed scenes.
+The test `project/tests/sbn/verification/rendering-olap.test.mjs` recomputes these numbers from the cases and finds them in the committed scenes.
 

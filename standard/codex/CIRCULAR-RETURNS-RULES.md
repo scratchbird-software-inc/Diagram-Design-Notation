@@ -64,19 +64,19 @@ Rounding (case `returns-rounding`): of 3 boxes, 1 is 33.3 and gives **33%**, and
 
 ## The diagnostics
 
-Prefix `DDN-RETURNS-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a return, a reason, a quantity or a disposition.
+Prefix `SBN-RETURNS-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a return, a reason, a quantity or a disposition.
 
 | Code | Error (wrong value) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-RETURNS-KIND` | a reason with a kind other than `reason`; a product with a kind other than `product` (not counted) | | |
-| `DDN-RETURNS-REASON` | | | a reason with no title |
-| `DDN-RETURNS-PRODUCT` | | | a product with no title |
-| `DDN-RETURNS-QUANTITY` | a quantity that is not a number, is negative or has more than 9 digits before or 3 after the point | a quantity of 0 | no quantity; a valid quantity with no unit |
-| `DDN-RETURNS-DISPOSITION` | a word that is not one of the six | | no disposition |
-| `DDN-RETURNS-RECOVERY` | a recovered quantity that is not a number of the same form | | a recovered quantity with no `recovered_unit`; a recovered quantity with no `evidence` text; a `recovered_unit` with no recovered quantity |
-| `DDN-RETURNS-DUPLICATE` | | two reasons with one title; one product title twice in one reason (ignoring capital letters and extra spaces; both are counted) | |
-| `DDN-RETURNS-OUTSIDE` | a product outside every reason; a reason inside a reason; an object inside a product | | |
-| `DDN-RETURNS-EMPTY` | | no reason at all; a reason with no product | |
+| `SBN-RETURNS-KIND` | a reason with a kind other than `reason`; a product with a kind other than `product` (not counted) | | |
+| `SBN-RETURNS-REASON` | | | a reason with no title |
+| `SBN-RETURNS-PRODUCT` | | | a product with no title |
+| `SBN-RETURNS-QUANTITY` | a quantity that is not a number, is negative or has more than 9 digits before or 3 after the point | a quantity of 0 | no quantity; a valid quantity with no unit |
+| `SBN-RETURNS-DISPOSITION` | a word that is not one of the six | | no disposition |
+| `SBN-RETURNS-RECOVERY` | a recovered quantity that is not a number of the same form | | a recovered quantity with no `recovered_unit`; a recovered quantity with no `evidence` text; a `recovered_unit` with no recovered quantity |
+| `SBN-RETURNS-DUPLICATE` | | two reasons with one title; one product title twice in one reason (ignoring capital letters and extra spaces; both are counted) | |
+| `SBN-RETURNS-OUTSIDE` | a product outside every reason; a reason inside a reason; an object inside a product | | |
+| `SBN-RETURNS-EMPTY` | | no reason at all; a reason with no product | |
 
 There is **no diagnostic** about the number of returns, the size of a quantity, a recovered quantity larger or smaller than the quantity returned, a disposition that seems unlikely for a reason, or the units used.
 

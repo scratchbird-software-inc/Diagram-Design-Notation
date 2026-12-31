@@ -1,6 +1,6 @@
-# @ddn/model
+# @sbn/model
 
-Shared normalized DDN record and reference helpers for `ddn-next-1`, licensed
+Shared normalized SBN record and reference helpers for `sbnd_v1.00`, licensed
 GPL-2.0-or-later. The language package constructs the selected include closure;
 these helpers operate on that normalized bundle without loading files.
 
@@ -35,7 +35,7 @@ From the checkout root, with the pinned toolchain already restored:
 ```sh
 source tooling/env.sh
 .work/tools/toolchain/node/bin/node tooling/workspace/run.mjs build:open
-DDN_BUILD_ROOT="$PWD/.work/builds/ddn" \
+SBN_BUILD_ROOT="$PWD/.work/builds/sbn" \
   .work/tools/toolchain/node/bin/node --test project/tests/CORE01/model.test.mjs
 ```
 

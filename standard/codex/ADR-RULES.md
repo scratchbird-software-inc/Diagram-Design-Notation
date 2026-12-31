@@ -7,7 +7,7 @@ It never decides architecture, never edits a historical record, and never says t
 ## What this version covers, and what it does not
 
 The catalogue entry says "Architecture decision records with status, context, alternatives, rationale, consequences and supersession" and excludes "AI deciding architecture or editing historical
-decisions in place". DDN is a notation: **a changed decision is a NEW record** that supersedes the old one, and the old record stays exactly as written. Nothing here approves, recommends or ranks a decision.
+decisions in place". SBN is a notation: **a changed decision is a NEW record** that supersedes the old one, and the old record stays exactly as written. Nothing here approves, recommends or ranks a decision.
 
 **Not in version 1:** any decision-making or recommendation, editing history in place, approvals as authority, date arithmetic, linking decisions to code or components (use other profiles),
 templates other than the five sections.
@@ -52,7 +52,7 @@ A record with no number is drawn without one. Numbers are never sorted, checked 
 
 A link is an arrow in a column to the left of the cards, from the middle of the newer card to the middle of the older card, with its own lane and a **number badge**; links are numbered in the order written.
 Under the caption a **numbered list** gives each link as "n. ADR-012 supersedes ADR-004": the number of each record as written, or its title when it has no number.
-Links are processed **in the order written**. A link is **dropped** (not drawn, not counted, error `DDN-ADR-SUPERSEDE`) when an end is not a record, when it joins a record to itself, or when it
+Links are processed **in the order written**. A link is **dropped** (not drawn, not counted, error `SBN-ADR-SUPERSEDE`) when an end is not a record, when it joins a record to itself, or when it
 **would close a cycle** among the links kept before it. The same link written twice is drawn and counted once (warning). Status and links are compared only for the links that are kept.
 
 ## The only derived values
@@ -65,14 +65,14 @@ the number or the age of decisions.
 
 | Code | Severity | Condition |
 |---|---|---|
-| `DDN-ADR-LOG` | warning while drafting, error in a review | No `adr_log` text is written |
-| `DDN-ADR-STATUS` | error | A status that is not one of the five words (also in other capitals) |
-| `DDN-ADR-STATUS` | warning while drafting, error in a review | A record with no status |
-| `DDN-ADR-FIELD` | warning | An `accepted`, `rejected`, `deprecated` or `superseded` record with no `decision` ("record without a decision") |
-| `DDN-ADR-FIELD` | warning | A record with no `context` |
-| `DDN-ADR-SUPERSEDE` | error | A link to or from something that is not a record, from a record to itself, or that closes a cycle |
-| `DDN-ADR-SUPERSEDE` | warning | A record that a kept link supersedes whose status is not `superseded`; a record with the status `superseded` that no kept link supersedes |
-| `DDN-ADR-DUPLICATE` | warning | Two records with the same number text (ignoring capitals and extra spaces), or the same link written twice |
-| `DDN-ADR-EMPTY` | warning | No record at all |
+| `SBN-ADR-LOG` | warning while drafting, error in a review | No `adr_log` text is written |
+| `SBN-ADR-STATUS` | error | A status that is not one of the five words (also in other capitals) |
+| `SBN-ADR-STATUS` | warning while drafting, error in a review | A record with no status |
+| `SBN-ADR-FIELD` | warning | An `accepted`, `rejected`, `deprecated` or `superseded` record with no `decision` ("record without a decision") |
+| `SBN-ADR-FIELD` | warning | A record with no `context` |
+| `SBN-ADR-SUPERSEDE` | error | A link to or from something that is not a record, from a record to itself, or that closes a cycle |
+| `SBN-ADR-SUPERSEDE` | warning | A record that a kept link supersedes whose status is not `superseded`; a record with the status `superseded` that no kept link supersedes |
+| `SBN-ADR-DUPLICATE` | warning | Two records with the same number text (ignoring capitals and extra spaces), or the same link written twice |
+| `SBN-ADR-EMPTY` | warning | No record at all |
 
 There is **no diagnostic** about the quality, the number or the age of decisions.

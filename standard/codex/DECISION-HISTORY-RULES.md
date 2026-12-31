@@ -50,21 +50,21 @@ On a supersession (`metadata.x_decision`): `kind` (`supersedes`, optional) and a
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-DECISION-DECISION` | error | a kind other than `decision` on a container; a `status` that is not one of the four words |
-| `DDN-DECISION-DECISION` | warning | two decisions with the same title ignoring capital letters (both are drawn) |
-| `DDN-DECISION-DECISION` | draft warning, review error | a decision with no title, no `date`, no `status` or no `question` |
-| `DDN-DECISION-KIND` | error | an element inside a decision with a kind that is not `alternative`, `approval`, `evidence` or `change` (it is not read and is listed) |
-| `DDN-DECISION-KIND` | draft warning, review error | an element inside a decision with no kind |
-| `DDN-DECISION-ALTERNATIVE` | error | a `chosen` that is not `yes` or `no`; more than one alternative with `chosen yes` in one decision |
-| `DDN-DECISION-ALTERNATIVE` | draft warning, review error | an alternative with no text (title) or no `reason` |
-| `DDN-DECISION-APPROVAL` | draft warning, review error | an approval with no name (title), no `role` or no `date` |
-| `DDN-DECISION-TEXT` | draft warning, review error | an evidence chip or a change with no text (it is not drawn and is listed) |
-| `DDN-DECISION-SUPERSEDES` | error | a link kind other than `supersedes`; a link that does not join two decisions; a decision that supersedes itself; a second supersession for the same ordered pair; a supersession cycle (each such link other than a cycle is left out and listed; a cycle is drawn) |
-| `DDN-DECISION-STATUS` | error | an `accepted` decision that another decision supersedes: the status words disagree |
-| `DDN-DECISION-GAP` | warning | `no choice`, `no approval`, `no successor` |
-| `DDN-DECISION-OUTSIDE` | error | a decision inside a decision; an object inside an object; an element written outside every decision |
-| `DDN-DECISION-LIMIT` | error | more than the limits above (the rest is listed) |
-| `DDN-DECISION-EMPTY` | warning | no decision |
+| `SBN-DECISION-DECISION` | error | a kind other than `decision` on a container; a `status` that is not one of the four words |
+| `SBN-DECISION-DECISION` | warning | two decisions with the same title ignoring capital letters (both are drawn) |
+| `SBN-DECISION-DECISION` | draft warning, review error | a decision with no title, no `date`, no `status` or no `question` |
+| `SBN-DECISION-KIND` | error | an element inside a decision with a kind that is not `alternative`, `approval`, `evidence` or `change` (it is not read and is listed) |
+| `SBN-DECISION-KIND` | draft warning, review error | an element inside a decision with no kind |
+| `SBN-DECISION-ALTERNATIVE` | error | a `chosen` that is not `yes` or `no`; more than one alternative with `chosen yes` in one decision |
+| `SBN-DECISION-ALTERNATIVE` | draft warning, review error | an alternative with no text (title) or no `reason` |
+| `SBN-DECISION-APPROVAL` | draft warning, review error | an approval with no name (title), no `role` or no `date` |
+| `SBN-DECISION-TEXT` | draft warning, review error | an evidence chip or a change with no text (it is not drawn and is listed) |
+| `SBN-DECISION-SUPERSEDES` | error | a link kind other than `supersedes`; a link that does not join two decisions; a decision that supersedes itself; a second supersession for the same ordered pair; a supersession cycle (each such link other than a cycle is left out and listed; a cycle is drawn) |
+| `SBN-DECISION-STATUS` | error | an `accepted` decision that another decision supersedes: the status words disagree |
+| `SBN-DECISION-GAP` | warning | `no choice`, `no approval`, `no successor` |
+| `SBN-DECISION-OUTSIDE` | error | a decision inside a decision; an object inside an object; an element written outside every decision |
+| `SBN-DECISION-LIMIT` | error | more than the limits above (the rest is listed) |
+| `SBN-DECISION-EMPTY` | warning | no decision |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** The three plain checks `no choice`, `no approval` and `no successor` are **warnings in both**: they say something about the structure of a history, not that a value is missing. There is no diagnostic about how good, wise, recent, late or well-evidenced a decision is, and none about the dates.
 

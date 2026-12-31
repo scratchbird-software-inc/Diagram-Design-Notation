@@ -1,5 +1,5 @@
 {
- "format": "ddn-conformance-cases-1",
+ "format": "sbn-conformance-cases-1",
  "count": 2895,
  "cases": [
   {
@@ -15871,7 +15871,7 @@
   },
   {
    "name": "1983-causal-limit",
-   "title": "The loop limit: five variables, every pair linked both ways (20 links) form exactly 84 loops; the list stops at 64 (the first 64 in the fixed order), a line says more loops exist than are listed (limit 64), DDN-CAUSAL-LIMIT is a warning and the caption says loops listed",
+   "title": "The loop limit: five variables, every pair linked both ways (20 links) form exactly 84 loops; the list stops at 64 (the first 64 in the fixed order), a line says more loops exist than are listed (limit 64), SBN-CAUSAL-LIMIT is a warning and the caption says loops listed",
    "rules": [
     "rendering-causal-loop"
    ],
@@ -15959,7 +15959,7 @@
   },
   {
    "name": "1994-causal-limit-variables",
-   "title": "More than 40 variables: only the first 40 are searched for loops. The ring of 41 variables closes through the 41st, so it is not found; the small loop between the first two is; DDN-CAUSAL-LIMIT is a warning and a line names the variable that was not searched",
+   "title": "More than 40 variables: only the first 40 are searched for loops. The ring of 41 variables closes through the 41st, so it is not found; the small loop between the first two is; SBN-CAUSAL-LIMIT is a warning and a line names the variable that was not searched",
    "rules": [
     "rendering-causal-loop"
    ],
@@ -21431,7 +21431,7 @@
   },
   {
    "name": "2678-tutorial-diagram-bad",
-   "title": "A diagram reference that is over 120 characters (here 131 and 122; a line break is the other way to be wrong, which a quoted DDN text cannot write) is an error: the chip is dashed, the text is drawn as written and the step is not counted as having a diagram",
+   "title": "A diagram reference that is over 120 characters (here 131 and 122; a line break is the other way to be wrong, which a quoted SBN text cannot write) is an error: the chip is dashed, the text is drawn as written and the step is not counted as having a diagram",
    "rules": [
     "rendering-tutorial"
    ],

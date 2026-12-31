@@ -8,7 +8,7 @@ order: (1) **private idea capture**, the ideas each participant wrote alone; (2)
 ## What this version covers, and what it does not
 
 The catalogue entry describes a live nominal group session ("Nominal-group session phases: private idea capture, round-robin recording, clarification and explicitly configured individual
-ranking"). DDN is a notation, so **this profile records the result of one session as a static diagram**. It does not run a session. The catalogue entry excludes "calling an
+ranking"). SBN is a notation, so **this profile records the result of one session as a static diagram**. It does not run a session. The catalogue entry excludes "calling an
 unrestricted sticky-note discussion nominal-group technique", and so does this profile: **a drawing is a nominal group technique record only when it has the phases below**. A board of
 sticky notes with no private lists, no round-robin order and no individual numbers is not one, and the profile does not call it one. *Interpretation note for the owner to confirm:* the
 live parts of the entry (a facilitated session, timers, collecting the ranks) are read as outside a notation; the record keeps the question, the lists, the clarifications and the
@@ -41,7 +41,7 @@ The view options (all text, all optional in the file; a missing question and a m
 | `participants` | text | The participants as one text, exactly as written, drawn in the header band as `Participants: ...`. **Never parsed or counted** |
 
 The option is called `ranking_scale` and not `scale` because `scale` is already the registered option of the gantt chart (the choices `auto` and `week`), and one name cannot carry two
-meanings in the registry. The diagnostic keeps the word *scale* (`DDN-NGT-SCALE`).
+meanings in the registry. The diagnostic keeps the word *scale* (`SBN-NGT-SCALE`).
 
 On a private list (`metadata.x_ngt`), optional: `kind` (`private`; a missing kind is accepted, any other word is an error and the element is still drawn as a private list).
 
@@ -72,7 +72,7 @@ the **plain sum** of the numbers written for that idea. A rank that was not writ
 the cell joined with ` + ` and both are added (the profile never picks one). A ranks part that does not read, or whose number is not finite, is an error and is left out of the table and the
 sum.
 
-A private list inside a private list, a private list inside an idea and an idea inside an idea are errors (`DDN-NGT-NEST`); the inner element is still drawn, as if it stood beside the
+A private list inside a private list, a private list inside an idea and an idea inside an idea are errors (`SBN-NGT-NEST`); the inner element is still drawn, as if it stood beside the
 outer one (an inner list as a list of its own after the others; an inner idea right after its holder in the same list). The compact source form cannot write an element inside an object,
 so an idea inside an idea can only come from the long form (a `members` list on an object) or from an editor.
 
@@ -95,14 +95,14 @@ arithmetic is in `standard/presentation/rendering-nominal-group.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-NGT-QUESTION` | warning while drafting, error in a review | the view has no `question` |
-| `DDN-NGT-SCALE` | warning while drafting, error in a review | some idea has `ranks` but the view has no `ranking_scale` |
-| `DDN-NGT-KIND` | error | a container `kind` other than `private`, or an object `kind` other than `idea` |
-| `DDN-NGT-RANKS` | error, or warning | a `ranks` part that does not read as a name, a colon and a number, or whose number is not finite (error); the same participant named twice in one idea (warning) |
-| `DDN-NGT-PARTICIPANT` | warning | a participant who ranks some combined ideas but not all: `Name ranked only k of n ideas` |
-| `DDN-NGT-PRIVATE` | warning | private lists exist and a combined idea's text (ignoring capitals and the spaces at the ends) is in no private list |
-| `DDN-NGT-NEST` | error | a private list inside a private list or inside an idea; an idea inside an idea |
-| `DDN-NGT-EMPTY` | warning | the view has no combined idea |
+| `SBN-NGT-QUESTION` | warning while drafting, error in a review | the view has no `question` |
+| `SBN-NGT-SCALE` | warning while drafting, error in a review | some idea has `ranks` but the view has no `ranking_scale` |
+| `SBN-NGT-KIND` | error | a container `kind` other than `private`, or an object `kind` other than `idea` |
+| `SBN-NGT-RANKS` | error, or warning | a `ranks` part that does not read as a name, a colon and a number, or whose number is not finite (error); the same participant named twice in one idea (warning) |
+| `SBN-NGT-PARTICIPANT` | warning | a participant who ranks some combined ideas but not all: `Name ranked only k of n ideas` |
+| `SBN-NGT-PRIVATE` | warning | private lists exist and a combined idea's text (ignoring capitals and the spaces at the ends) is in no private list |
+| `SBN-NGT-NEST` | error | a private list inside a private list or inside an idea; an idea inside an idea |
+| `SBN-NGT-EMPTY` | warning | the view has no combined idea |
 
 There is **deliberately no check on the number of ideas or participants** and none that looks at the values of the scale.
 
@@ -117,4 +117,4 @@ process types). The picture is the same either way.
 - **Ordering or ranking ideas by total**, **declaring a winner**, **ties**, **weights**, averages and positions.
 - **Several questions on one page**: one record, one question.
 
-Gallery example: `website/examples/basics/179-ngt-record.ddn`.
+Gallery example: `website/examples/basics/179-ngt-record.sbnd`.

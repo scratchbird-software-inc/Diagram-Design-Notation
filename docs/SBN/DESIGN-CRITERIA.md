@@ -1,20 +1,20 @@
 # Design criteria
 
-These are the rules the project holds itself to, each with the reason and the file that states or enforces it. They are written for people who build on DDN or change it. Where a rule is not yet fully met, the text says so.
+These are the rules the project holds itself to, each with the reason and the file that states or enforces it. They are written for people who build on SBN or change it. Where a rule is not yet fully met, the text says so.
 
 ## 1. The file format comes first
 
-DDN is a file format. A tool is one way to use it.
+SBN is a file format. A tool is one way to use it.
 
-- **Why:** other programs must be able to read and write DDN without our code. The tools in `project/ddn` are proof-of-concept examples, not the only way.
-- **Where:** `standard/` holds the format. The tools' own README says they "are not the only way to use it" ([project/ddn/README.md](../../project/ddn/README.md)). When another product needs something the format cannot hold, the format is extended; the format is not reshaped around one product ([AGENTS.md](../../AGENTS.md)).
+- **Why:** other programs must be able to read and write SBN without our code. The tools in `project/sbn` are proof-of-concept examples, not the only way.
+- **Where:** `standard/` holds the format. The tools' own README says they "are not the only way to use it" ([project/sbn/README.md](../../project/sbn/README.md)). When another product needs something the format cannot hold, the format is extended; the format is not reshaped around one product ([AGENTS.md](../../AGENTS.md)).
 
 ## 2. The same text draws the same picture everywhere
 
-With the default settings and the accepted fonts, a DDN file draws the same on every device and in every implementation.
+With the default settings and the accepted fonts, a SBN file draws the same on every device and in every implementation.
 
 - **Why:** a diagram that changes shape between programs cannot be shared.
-- **Where:** the rendering rules are the chapters in `standard/presentation/` (start with `rendering-foundations.md`) and `standard/layout/`. The conformance set in `standard/conformance/` lets a program check itself: it holds 2658 cases, each a DDN file in `ddn/` and the scene the reference code draws in `scenes/`, plus `widths.json`, which lists every text width the cases use (28,328 entries), so a different font engine cannot change a layout. How to use the set is in `standard/conformance/README.md`; the generated files are checked by `node tooling/website/build-conformance.mjs --check`, which is part of the test suite.
+- **Where:** the rendering rules are the chapters in `standard/presentation/` (start with `rendering-foundations.md`) and `standard/layout/`. The conformance set in `standard/conformance/` lets a program check itself: it holds 2658 cases, each a SBN file in `sbn/` and the scene the reference code draws in `scenes/`, plus `widths.json`, which lists every text width the cases use (28,328 entries), so a different font engine cannot change a layout. How to use the set is in `standard/conformance/README.md`; the generated files are checked by `node tooling/website/build-conformance.mjs --check`, which is part of the test suite.
 - **Not final:** the set is marked a first cut, written for the owner's review, and its "Not covered yet" list is out of date (it carries an annotation saying so).
 - **Rule for change:** the reference viewer's drawn result is the approved behaviour until the owner says otherwise, and the standard is then brought up to date with it ([AGENTS.md](../../AGENTS.md)). A change to behaviour updates the standard in the same change.
 
@@ -23,14 +23,14 @@ With the default settings and the accepted fonts, a DDN file draws the same on e
 A file holds only what is shown and what differs from the defaults. A new diagram can start with a name and grow.
 
 - **Why:** a person who is not technical should be able to describe a useful diagram in a few lines, and an unfinished diagram should still be valid.
-- **Where:** `standard/language/02-readable-authoring.md` (the requirement), `standard/language/01-default-profiles.md` (the defaults; a subtype selects a complete, versioned default contract), `standard/codex/default-resolution.json`. Precedence is file settings, then CSS, then the standard defaults ([AGENTS.md](../../AGENTS.md)). Name-only entities are valid and no type or fact is invented for them ([project/ddn/README.md](../../project/ddn/README.md)).
+- **Where:** `standard/language/02-readable-authoring.md` (the requirement), `standard/language/01-default-profiles.md` (the defaults; a subtype selects a complete, versioned default contract), `standard/codex/default-resolution.json`. Precedence is file settings, then CSS, then the standard defaults ([AGENTS.md](../../AGENTS.md)). Name-only entities are valid and no type or fact is invented for them ([project/sbn/README.md](../../project/sbn/README.md)).
 
 ## 4. Plain text that edits cleanly
 
-A DDN file is text that a person can read and a tool can edit without disturbing the rest.
+A SBN file is text that a person can read and a tool can edit without disturbing the rest.
 
 - **Why:** files are kept in version control and changed by people and tools together.
-- **Where:** the designer's edits are targeted source patches. They keep comments, quote choices, omitted values, the byte-order mark and newline style ([standard/utilities/01-architecture.md](../../standard/utilities/01-architecture.md), [IMPLEMENTATION.md](IMPLEMENTATION.md)). The grammar is `standard/language/10-grammar.ebnf`. A DDN file records the information as it stood when it was written or last changed ([AGENTS.md](../../AGENTS.md)).
+- **Where:** the designer's edits are targeted source patches. They keep comments, quote choices, omitted values, the byte-order mark and newline style ([standard/utilities/01-architecture.md](../../standard/utilities/01-architecture.md), [IMPLEMENTATION.md](IMPLEMENTATION.md)). The grammar is `standard/language/10-grammar.ebnf`. A SBN file records the information as it stood when it was written or last changed ([AGENTS.md](../../AGENTS.md)).
 
 ## 5. Checking has levels
 
@@ -51,7 +51,7 @@ The tools run in a browser. They have no server code.
 The viewer, designer and verifier do not fetch missing files and do not send data to a service.
 
 - **Why:** a diagram may be private.
-- **Where:** [project/ddn/README.md](../../project/ddn/README.md) states it. The gallery render step rejects any network request ([website/README.md](../../website/README.md)); the browser suites under `project/tests/ddn/browser` and `project/tests/ddn/website` are the checks to read. Saving downloads a file; it does not claim that the browser kept it.
+- **Where:** [project/sbn/README.md](../../project/sbn/README.md) states it. The gallery render step rejects any network request ([website/README.md](../../website/README.md)); the browser suites under `project/tests/sbn/browser` and `project/tests/sbn/website` are the checks to read. Saving downloads a file; it does not claim that the browser kept it.
 
 ## 8. Readable by everyone
 
@@ -72,14 +72,14 @@ A tool should start with only what it needs. Diagram families, panels, fonts and
 The interface of the tools can be shown in 16 languages besides English.
 
 - **Why:** a reader should not have to load languages they do not use, and a translation must not change what a diagram draws.
-- **Where:** `standard/presentation/interface-languages.md` (what is and is not translated; the diagram's own text never is). The packs are in `project/ddn/assets/languages/` with `manifest.json`. They are loaded only when chosen and sit outside the size ceilings. French, German, Spanish and Punjabi have been signed off (2026-12-27); every other translation is still marked a draft until a person has reviewed it ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
+- **Where:** `standard/presentation/interface-languages.md` (what is and is not translated; the diagram's own text never is). The packs are in `project/sbn/assets/languages/` with `manifest.json`. They are loaded only when chosen and sit outside the size ceilings. French, German, Spanish and Punjabi have been signed off (2026-12-27); every other translation is still marked a draft until a person has reviewed it ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 ## 11. Documentation is separate from the packages
 
 The standard and the guides are not part of the tool packages.
 
 - **Why:** the notation and its documentation can be read, copied and used without the tools.
-- **Where:** `standard/` and `docs/` sit apart from `project/ddn/packages`. The font and language packs are optional files beside the tools (`ddn-fonts.js`, `ddn-languages.js`). See the open question below about how far this goes.
+- **Where:** `standard/` and `docs/` sit apart from `project/sbn/packages`. The font and language packs are optional files beside the tools (`sbn-fonts.js`, `sbn-languages.js`). See the open question below about how far this goes.
 
 ## 12. Licences are split
 
@@ -90,6 +90,6 @@ The notation (`standard/`) and the how-to-build and how-to-use documentation are
 
 ## 13. Stability
 
-- **The notation:** `ddn-next-1` is the baseline. It replaced the 0.8 proof of concept, which is retired with no compatibility mode, and there is no backward compatibility before 1.0 ([AGENTS.md](../../AGENTS.md)).
-- **The tools:** the package version is 0.0.0, and no package is released to a registry ([CONTRIBUTING.md](../../CONTRIBUTING.md)). The utility API is called 1.0 and its declarations are in `standard/utilities/contracts`; `node project/ddn/tooling/sync-contracts.mjs --check` fails when they drift. The architecture chapter calls the three public modules stable. Per-function stability tags are being added and are not yet in `main`, so do not rely on them yet.
+- **The notation:** `sbnd_v1.00` is the baseline. It replaced the 0.8 proof of concept, which is retired with no compatibility mode, and there is no backward compatibility before 1.0 ([AGENTS.md](../../AGENTS.md)).
+- **The tools:** the package version is 0.0.0, and no package is released to a registry ([CONTRIBUTING.md](../../CONTRIBUTING.md)). The utility API is called 1.0 and its declarations are in `standard/utilities/contracts`; `node project/sbn/tooling/sync-contracts.mjs --check` fails when they drift. The architecture chapter calls the three public modules stable. Per-function stability tags are being added and are not yet in `main`, so do not rely on them yet.
 - **Not final:** [IMPLEMENTATION.md](IMPLEMENTATION.md) says what remains open. Counts alone do not show conformance or readiness ([CONTRIBUTING.md](../../CONTRIBUTING.md)).

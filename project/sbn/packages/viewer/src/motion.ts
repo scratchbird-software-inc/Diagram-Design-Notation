@@ -1,6 +1,6 @@
 // SMIL for connector motion. Deterministic: the markers of a stream are spread along
 // the route at time 0 by negative begin offsets, so a paused or exported first frame is always the same.
-import type { Json } from '@ddn/types';
+import type { Json } from '@sbn/types';
 
 /** Length of an SVG path made of M/L/H/V/C/Q/Z commands (absolute or relative); curves are sampled. */
 export function pathLength(d: string): number {
@@ -31,7 +31,7 @@ export function pathLength(d: string): number {
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
-/** Appends the SMIL for a `ddn-motion` paint record to `group`, which already holds the route path. */
+/** Appends the SMIL for a `sbn-motion` paint record to `group`, which already holds the route path. */
 export function appendMotion(document: Document, group: SVGGElement, route: SVGPathElement, d: string, motion: Json): void {
     const m = (motion && typeof motion === 'object' && !Array.isArray(motion) ? motion : {}) as Record<string, Json>;
     const ns = 'http://www.w3.org/2000/svg', el = (name: string, attrs: Record<string, string | number>) => { const e = document.createElementNS(ns, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
@@ -51,7 +51,7 @@ export function appendMotion(document: Document, group: SVGGElement, route: SVGP
         marker.setAttribute('fill', String(m.color));
         marker.setAttribute('pointer-events', 'none');
         marker.setAttribute('aria-hidden', 'true');
-        marker.setAttribute('data-ddn-motion-marker', '');
+        marker.setAttribute('data-sbn-motion-marker', '');
         marker.append(el('animateMotion', { path: d, dur: duration + 's', begin: round(-i * duration / rate) + 's', repeatCount: 'indefinite', rotate: 'auto' }));
         group.append(marker);
     }

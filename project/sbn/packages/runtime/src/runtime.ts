@@ -1,4 +1,4 @@
-import type { Diagnostic, ExternalUpdate, Json, ModelSnapshot, OpenResult, Ref, Runtime, RuntimeEvent, RuntimeOptions, SourceFile, SourceSet, TaskOptions, Verifier, ComputeRequest, VerificationReport, VerifyOptions } from '@ddn/types';
+import type { Diagnostic, ExternalUpdate, Json, ModelSnapshot, OpenResult, Ref, Runtime, RuntimeEvent, RuntimeOptions, SourceFile, SourceSet, TaskOptions, Verifier, ComputeRequest, VerificationReport, VerifyOptions } from '@sbn/types';
 import { decodeSources } from '../../language/src/index.js';
 import type { DecodeResult } from '../../language/src/index.js';
 import { asArray, asRecord, asString, findRecord, isRecord, listRecords, normalizeLocation, normalizedFiles } from '../../model/src/index.js';
@@ -55,7 +55,7 @@ export function createRuntime(inputOptions: RuntimeOptions): Runtime {
     let verifier: Verifier | undefined;
     let overlays = new Map<string, ProviderOverlay>();
     let pendingSourceDiagnostics: readonly Diagnostic[] = [];
-    const sessionId = 'ddn-runtime-' + (++sessionSequence);
+    const sessionId = 'sbn-runtime-' + (++sessionSequence);
     let jobSequence = 0;
     const state: RuntimeState = { options, diagnostics: [], disposed: false, generation: 0, counter: 0, emit, materialize, async commitSources(source, task, expected, boundary) {
         let committed = false;
@@ -137,7 +137,7 @@ export function createRuntime(inputOptions: RuntimeOptions): Runtime {
             throw Error('Executor verification evidence does not match the requested snapshot.');
         return freeze(report);
     }
-    function supported(): boolean { return options.versions.api === '1.0' && options.versions.language === 'ddn-next-1' && options.versions.defaults === 'ddn-next-1'; }
+    function supported(): boolean { return options.versions.api === '1.0' && options.versions.language === 'sbnd_v1.00' && options.versions.defaults === 'sbnd_v1.00'; }
     async function openSources(input: SourceSet, task: TaskOptions = {}, retainBrokenBuffer = true, preserveData = false, expectedFingerprint?: string, boundary?: CommitBoundary): Promise<OpenResult> {
         if (state.disposed)
             return failure([diagnostic('runtime.disposed', 'Runtime is disposed')]);
@@ -166,7 +166,7 @@ export function createRuntime(inputOptions: RuntimeOptions): Runtime {
             }
             const digest = fingerprint(parsed.normalized);
             const modelRevision = state.current?.semanticFingerprint === digest ? state.current.revision.model : String(state.counter + 1);
-            const candidate: ModelSnapshot = freeze({ contract: 'ddn-next-1', rootFile: parsed.normalized.entry, normalized: parsed.normalized as unknown as Json, versions: options.versions, semanticFingerprint: digest, revision: { model: modelRevision, sources: Object.fromEntries(source.files.map(f => [f.id, f.revision])), data: preserveData ? state.current?.revision.data ?? {} : {} }, coverage: parsed.coverage });
+            const candidate: ModelSnapshot = freeze({ contract: 'sbnd_v1.00', rootFile: parsed.normalized.entry, normalized: parsed.normalized as unknown as Json, versions: options.versions, semanticFingerprint: digest, revision: { model: modelRevision, sources: Object.fromEntries(source.files.map(f => [f.id, f.revision])), data: preserveData ? state.current?.revision.data ?? {} : {} }, coverage: parsed.coverage });
             if (expectedFingerprint && candidate.semanticFingerprint !== expectedFingerprint)
                 return failure([diagnostic('runtime.prepared-mismatch', 'Prepared model differs from the candidate; no edit was committed.')]);
             const report = await verify(candidate, { scope: { kind: 'workarea' }, purpose: 'design', level: 'structural', ...effectiveTask(task) });
@@ -214,7 +214,7 @@ export function createRuntime(inputOptions: RuntimeOptions): Runtime {
                 return failure([diagnostic('runtime.disposed', 'Runtime is disposed')]);
             const generation = ++state.generation;
             try {
-                if (!supported() || input.contract !== 'ddn-next-1' || input.versions.language !== options.versions.language || input.versions.defaults !== options.versions.defaults)
+                if (!supported() || input.contract !== 'sbnd_v1.00' || input.versions.language !== options.versions.language || input.versions.defaults !== options.versions.defaults)
                     return failure([diagnostic('runtime.contract', 'Snapshot version is unsupported')]);
                 const context = createContext(options.versions, effectiveTask(task));
                 context.check();

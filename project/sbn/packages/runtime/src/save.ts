@@ -1,4 +1,4 @@
-import type { Runtime, SourceSet, TaskOptions } from '@ddn/types';
+import type { Runtime, SourceSet, TaskOptions } from '@sbn/types';
 import { applySourcePatches, decodeSources, patchProperty } from '../../language/src/index.js';
 import { asRecord, listRecords } from '../../model/src/index.js';
 import { canonical, createContext } from '../../execution/src/index.js';

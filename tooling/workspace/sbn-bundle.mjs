@@ -1,13 +1,13 @@
-import {optimizeEntries} from './ddn-optimize.mjs';
+import {optimizeEntries} from './sbn-optimize.mjs';
 import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { relative, resolve, dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
-const factory = module => 'function(module,exports,require,__ddnImport){\n' + module.code + '\n}';
+const factory = module => 'function(module,exports,require,__sbnImport){\n' + module.code + '\n}';
 const factories = (graph, ids) => '{' + [...ids].map(id => JSON.stringify(id) + ':' + factory(graph.modules.get(id))).join(',\n') + '}';
 const namespaceOf = value => {
-    const namespace = value ?? 'DDN_MODULES';
+    const namespace = value ?? 'SBN_MODULES';
     if (!/^[A-Za-z_$][\w$]*$/.test(namespace)) throw new Error('Invalid module registry namespace');
     return namespace;
 };
@@ -20,7 +20,7 @@ export function collectModules(entries, { built, ts }) {
     const root = realpathSync(built), modules = new Map();
     function visit(path) {
         const file = realpathSync(path), id = relative(root, file).replaceAll('\\', '/');
-        if (id === '..' || id.startsWith('../') || !statSync(file).isFile()) throw new Error('Bundle dependency escaped DDN: ' + path);
+        if (id === '..' || id.startsWith('../') || !statSync(file).isFile()) throw new Error('Bundle dependency escaped SBN: ' + path);
         if (modules.has(id)) return id;
         modules.set(id, undefined); // Cycles terminate before their dependencies are visited.
         const dependencies = new Set(), asyncDependencies = new Set();
@@ -45,7 +45,7 @@ export function collectModules(entries, { built, ts }) {
                     const arg=node.arguments[0];
                     if(node.arguments.length!==1 || !arg || !ts.isStringLiteralLike(arg) || !arg.text.startsWith('.'))throw Error('Untrusted dynamic import: '+id);
                     const dependency=visit(resolve(dirname(file),arg.text));asyncDependencies.add(dependency);
-                    return ts.factory.createCallExpression(ts.factory.createIdentifier('__ddnImport'),undefined,[ts.factory.createStringLiteral(dependency)]);
+                    return ts.factory.createCallExpression(ts.factory.createIdentifier('__sbnImport'),undefined,[ts.factory.createStringLiteral(dependency)]);
                 }
                 return ts.visitEachChild(node,transform,context);
             };
@@ -129,22 +129,22 @@ function createModuleRuntime(version, releaseHash, expectedChunks) {
     function register(manifest, incoming) {
         if (!manifest || typeof manifest.id !== 'string' || !manifest.id || typeof manifest.hash !== 'string' || !manifest.hash ||
             manifest.version !== version || !allowed.has(manifest.id) || allowed.get(manifest.id).hash!==manifest.hash || JSON.stringify(allowed.get(manifest.id).dependencies)!==JSON.stringify(manifest.dependencies) || !Array.isArray(manifest.dependencies) || !Array.isArray(manifest.modules))
-            throw new Error('Incompatible or malformed DDN chunk');
+            throw new Error('Incompatible or malformed SBN chunk');
         const existing = chunks.get(manifest.id);
         if (existing) {
-            if (existing.hash !== manifest.hash) throw new Error('Conflicting DDN chunk ' + manifest.id);
+            if (existing.hash !== manifest.hash) throw new Error('Conflicting SBN chunk ' + manifest.id);
             return;
         }
         for (const dependency of manifest.dependencies)
-            if (dependency === manifest.id || !chunks.has(dependency)) throw new Error('Missing DDN chunk dependency ' + dependency);
+            if (dependency === manifest.id || !chunks.has(dependency)) throw new Error('Missing SBN chunk dependency ' + dependency);
         const names = new Set();
         for (const item of manifest.modules) {
             if (!item || typeof item.id !== 'string' || !item.id || names.has(item.id) || typeof item.sha256 !== 'string' || !item.sha256 || !Array.isArray(item.dependencies) ||
-                item.dependencies.some(id => typeof id !== 'string') || !incoming || !Object.hasOwn(incoming, item.id) || typeof incoming[item.id] !== 'function') throw new Error('Malformed DDN module');
+                item.dependencies.some(id => typeof id !== 'string') || !incoming || !Object.hasOwn(incoming, item.id) || typeof incoming[item.id] !== 'function') throw new Error('Malformed SBN module');
             names.add(item.id);
-            if (Object.hasOwn(metadata, item.id) && (metadata[item.id].sha256 !== item.sha256 || JSON.stringify(metadata[item.id].dependencies) !== JSON.stringify(item.dependencies))) throw new Error('Conflicting DDN module ' + item.id);
+            if (Object.hasOwn(metadata, item.id) && (metadata[item.id].sha256 !== item.sha256 || JSON.stringify(metadata[item.id].dependencies) !== JSON.stringify(item.dependencies))) throw new Error('Conflicting SBN module ' + item.id);
         }
-        if (Object.keys(incoming).length !== names.size) throw new Error('Undeclared DDN chunk module');
+        if (Object.keys(incoming).length !== names.size) throw new Error('Undeclared SBN chunk module');
         // Validate first, then install atomically so a failed chunk changes nothing.
         for (const item of manifest.modules) if (!Object.hasOwn(metadata, item.id)) {
             metadata[item.id] = { sha256: item.sha256, dependencies: [...item.dependencies] };
@@ -169,7 +169,7 @@ function createModuleRuntime(version, releaseHash, expectedChunks) {
                 };
             }.toString() + ')(modules);' + entries.map(id => 'require(' + JSON.stringify(id) + ');').join('');
         const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
-        try { return new Worker(url, { name: 'ddn-compute' }); }
+        try { return new Worker(url, { name: 'sbn-compute' }); }
         finally { URL.revokeObjectURL(url); }
     }
     function describe() {
@@ -180,17 +180,17 @@ function createModuleRuntime(version, releaseHash, expectedChunks) {
 }
 
 /** Install one shared registry. Repeated identical runtime scripts are harmless. */
-export function runtimeScript({ namespace, version = 'ddn-next-1', hash, chunks=[], chunkList }) {
+export function runtimeScript({ namespace, version = 'sbnd_v1.00', hash, chunks=[], chunkList }) {
     namespace = namespaceOf(namespace);
     if (typeof hash !== 'string' || !hash || typeof version !== 'string' || !version) throw new Error('Runtime version and hash are required');
     if(chunkList!==undefined&&!/^[A-Za-z_$][\w$]*\.chunks$/.test(chunkList))throw Error('Invalid chunk list reference');
     const selection=chunkList??JSON.stringify(chunks.map(({id,hash,dependencies})=>({id,hash,dependencies})));
     return '(()=>{"use strict";const name=' + JSON.stringify(namespace) + ',version=' + JSON.stringify(version) + ',hash=' + JSON.stringify(hash) + ';' +
-        'if(Object.hasOwn(globalThis,name)){const current=globalThis[name];if(current?.version!==version||current?.hash!==hash||typeof current.register!=="function")throw Error("Incompatible DDN module runtime");return;}' +
+        'if(Object.hasOwn(globalThis,name)){const current=globalThis[name];if(current?.version!==version||current?.hash!==hash||typeof current.register!=="function")throw Error("Incompatible SBN module runtime");return;}' +
         'Object.defineProperty(globalThis,name,{value:(' + createModuleRuntime.toString() + ')(version,hash,'+selection+')});})();';
 }
 
-export function chunkManifest(graph, ids, { id, version = 'ddn-next-1', releaseHash, dependencies = [] }) {
+export function chunkManifest(graph, ids, { id, version = 'sbnd_v1.00', releaseHash, dependencies = [] }) {
     if (!id || !Array.isArray(dependencies)) throw new Error('Chunk id and dependencies are required');
     const modules = moduleReport(graph, ids);
     if (new Set(modules.map(module => module.id)).size !== modules.length) throw new Error('Duplicate module in chunk ' + id);
@@ -202,15 +202,15 @@ export function chunkManifest(graph, ids, { id, version = 'ddn-next-1', releaseH
 export function chunkScript(graph, ids, options) {
     ids = [...ids];
     const manifest = chunkManifest(graph, ids, options), namespace = namespaceOf(options.namespace);
-    return '(()=>{"use strict";const runtime=globalThis[' + JSON.stringify(namespace) + '];if(!runtime)throw Error("Missing DDN module runtime");runtime.register(' +
+    return '(()=>{"use strict";const runtime=globalThis[' + JSON.stringify(namespace) + '];if(!runtime)throw Error("Missing SBN module runtime");runtime.register(' +
         JSON.stringify(manifest) + ',' + factories(graph, ids) + ');})();';
 }
 
 /** Run an installed entry, optionally installing its compute-only worker factory. */
 export function entryScript(entry, { namespace, workerEntry, workerPreloads = [] } = {}) {
     namespace = namespaceOf(namespace);
-    return '(()=>{"use strict";const runtime=globalThis[' + JSON.stringify(namespace) + '];if(!runtime)throw Error("Missing DDN module runtime");' +
-        (workerEntry ? 'Object.defineProperty(globalThis,"__ddnCreateWorker",{configurable:true,value:()=>runtime.worker(' + JSON.stringify(workerEntry) + ',' + JSON.stringify(workerPreloads) + ')});' : '') +
+    return '(()=>{"use strict";const runtime=globalThis[' + JSON.stringify(namespace) + '];if(!runtime)throw Error("Missing SBN module runtime");' +
+        (workerEntry ? 'Object.defineProperty(globalThis,"__sbnCreateWorker",{configurable:true,value:()=>runtime.worker(' + JSON.stringify(workerEntry) + ',' + JSON.stringify(workerPreloads) + ')});' : '') +
         'runtime.require(' + JSON.stringify(entry) + ');})();';
 }
 
@@ -233,6 +233,6 @@ export function bundle(entry, edition, { built, ts }) {
     const graph=collectModules(optimized.entries,{built:optimized.built,ts});
     const workerIds = moduleClosure(graph, graph.entries.worker);
     const loader = 'const require=(' + moduleLoader.toString() + ')(modules);';
-    const workerFactory = 'Object.defineProperty(globalThis,"__ddnCreateWorker",{configurable:true,value:()=>{const source="const modules={"+' + JSON.stringify(workerIds) + '.map(id=>JSON.stringify(id)+":"+modules[id].toString()).join(",")+"};"+' + JSON.stringify(loader + 'require(' + JSON.stringify(graph.entries.worker) + ');') + ';const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));try{return new Worker(url,{name:"ddn-compute"});}finally{URL.revokeObjectURL(url);}}});';
+    const workerFactory = 'Object.defineProperty(globalThis,"__sbnCreateWorker",{configurable:true,value:()=>{const source="const modules={"+' + JSON.stringify(workerIds) + '.map(id=>JSON.stringify(id)+":"+modules[id].toString()).join(",")+"};"+' + JSON.stringify(loader + 'require(' + JSON.stringify(graph.entries.worker) + ');') + ';const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));try{return new Worker(url,{name:"sbn-compute"});}finally{URL.revokeObjectURL(url);}}});';
     return optimized.minifyStandalone('(()=>{"use strict";const modules=' + factories(graph, graph.modules.keys()) + ';' + loader + workerFactory + 'require(' + JSON.stringify(graph.entries.main) + ');})();');
 }

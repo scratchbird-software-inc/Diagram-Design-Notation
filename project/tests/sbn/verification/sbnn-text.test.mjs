@@ -1,20 +1,20 @@
-// Item 1.18 step 2: DDNN keyed text. A DDNN file holds `text KEY` entries; DDN uses them with `text @KEY`.
+// Item 1.18 step 2: SBNN keyed text. A SBNN file holds `text KEY` entries; SBN uses them with `text @KEY`.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const mod = name => import(pathToFileURL(path.join(build, 'ddn/packages', name, 'src/index.js')));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const mod = name => import(pathToFileURL(path.join(build, 'sbn/packages', name, 'src/index.js')));
 const {decodeSources} = await mod('language');
 const {createNativePack} = await mod('profiles');
 const {createVerifier} = await mod('verifier');
-const versions = {api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {'ddn-native': '1.0.0'}};
+const versions = {api: '1.0', language: 'sbnd_v1.00', defaults: 'sbnd_v1.00', packs: {'sbn-native': '1.0.0'}};
 const file = (id, text) => ({id, text, revision: 'r1', encoding: 'utf-8', writable: true});
-const decode = (main, notes) => decodeSources({entry: 'main.ddn', files: [file('main.ddn', main), ...(notes === undefined ? [] : [file('notes.ddnn', notes)])]});
+const decode = (main, notes) => decodeSources({entry: 'main.sbnd', files: [file('main.sbnd', main), ...(notes === undefined ? [] : [file('notes.sbnn', notes)])]});
 const codes = result => result.diagnostics.map(d => d.code);
 const definition = (result, name) => result.normalized.files[0].document.definitions.find(d => d.name === name);
-const head = 'version ddn-next-1\ninclude "notes.ddnn"\n\n';
-const notes = `version ddnn-next-1
+const head = 'version sbnd_v1.00\ninclude "notes.sbnn"\n\n';
+const notes = `version sbnn_v1.00
 
 // Short entries sit after the colon; long ones are an indented body.
 text customer-title : Customer\\naccount
@@ -35,7 +35,7 @@ const main = head + `erd Sales
         notes about text @customer/notes : ##About
 `;
 
-test('DDN titles, properties, table cells and notes take their text from DDNN', () => {
+test('SBN titles, properties, table cells and notes take their text from SBNN', () => {
     const result = decode(main, notes), customer = definition(result, 'Customer');
     assert.deepEqual(codes(result), []);
     assert.equal(customer.title, 'Customer\u2028account', 'the newline symbol is an explicit line break (U+2028) in a single-line slot');
@@ -45,51 +45,51 @@ test('DDN titles, properties, table cells and notes take their text from DDNN', 
     assert.deepEqual(result.normalized.files[1].document.texts.map(t => t.key), ['customer-title', 'customer-description', 'key-comment', 'customer/notes']);
 });
 
-test('the DDNN text is the record; editing it changes the decoded DDN without touching the DDN file', () => {
+test('the SBNN text is the record; editing it changes the decoded SBN without touching the SBN file', () => {
     const edited = decode(main, notes.replace('Who buys', 'The buyer'));
     assert.equal(definition(edited, 'Customer').description, 'The buyer');
 });
 
 test('missing, duplicate and unused keys are reported', () => {
     const missing = decode(head + 'erd Sales\n    Customer : text @nobody\n', notes);
-    assert.ok(codes(missing).includes('ddnn.missing'));
+    assert.ok(codes(missing).includes('sbnn.missing'));
     assert.equal(definition(missing, 'Customer').title, '');
     const duplicate = decode(main, notes + 'text key-comment : again\n');
-    assert.ok(codes(duplicate).includes('ddnn.duplicate'));
+    assert.ok(codes(duplicate).includes('sbnn.duplicate'));
     const unused = decode(main, notes + 'text spare : not used\n');
-    assert.deepEqual(unused.diagnostics.filter(d => d.code === 'ddnn.unused').map(d => [d.severity, d.message]), [['warning', 'No DDN text uses the DDNN key spare']]);
+    assert.deepEqual(unused.diagnostics.filter(d => d.code === 'sbnn.unused').map(d => [d.severity, d.message]), [['warning', 'No SBN text uses the SBNN key spare']]);
 });
 
-test('a DDNN file must be included to be used', () => {
-    const result = decode('version ddn-next-1\n\nerd Sales\n    Customer : text @customer-title\n', notes);
-    assert.ok(codes(result).includes('ddnn.not-included'));
+test('a SBNN file must be included to be used', () => {
+    const result = decode('version sbnd_v1.00\n\nerd Sales\n    Customer : text @customer-title\n', notes);
+    assert.ok(codes(result).includes('sbnn.not-included'));
 });
 
 test('an entry has inline text or a body, not both; notes have a key or a body, not both', () => {
-    assert.ok(codes(decode(main, notes + 'text both : inline\n    and a body\n')).includes('ddnn.both'));
-    assert.ok(codes(decode(head + 'erd Sales\n    Customer\n        notes about text @customer/notes : ##About\n            Inline body\n', notes)).includes('ddnn.both'));
-    assert.ok(codes(decode(main, notes + 'text bad.key : dotted\n')).includes('ddnn.key'));
+    assert.ok(codes(decode(main, notes + 'text both : inline\n    and a body\n')).includes('sbnn.both'));
+    assert.ok(codes(decode(head + 'erd Sales\n    Customer\n        notes about text @customer/notes : ##About\n            Inline body\n', notes)).includes('sbnn.both'));
+    assert.ok(codes(decode(main, notes + 'text bad.key : dotted\n')).includes('sbnn.key'));
 });
 
-test('the newline symbol stays as written in ordinary DDN text, with a warning', () => {
-    const result = decode('version ddn-next-1\n\nerd Sales\n    Customer\n        with\n            description "one\\ntwo"\n');
+test('the newline symbol stays as written in ordinary SBN text, with a warning', () => {
+    const result = decode('version sbnd_v1.00\n\nerd Sales\n    Customer\n        with\n            description "one\\ntwo"\n');
     assert.equal(definition(result, 'Customer').description, 'one\\ntwo');
-    assert.deepEqual(result.diagnostics.map(d => [d.code, d.severity]), [['ddnn.newline-literal', 'warning']]);
+    assert.deepEqual(result.diagnostics.map(d => [d.code, d.severity]), [['sbnn.newline-literal', 'warning']]);
 });
 
-test('a backslash before n is written as two backslashes in DDNN', () => {
-    const result = decode(head + 'erd Sales\n    Customer : text @path\n', 'version ddnn-next-1\ntext path : C:\\\\new\n');
+test('a backslash before n is written as two backslashes in SBNN', () => {
+    const result = decode(head + 'erd Sales\n    Customer : text @path\n', 'version sbnn_v1.00\ntext path : C:\\\\new\n');
     assert.equal(definition(result, 'Customer').title, 'C:\\new');
 });
 
-test('a DDN file using DDNN text verifies clean', async () => {
+test('a SBN file using SBNN text verifies clean', async () => {
     const verifier = createVerifier({versions, packs: [createNativePack()]});
-    const report = await verifier.verifySources({entry: 'main.ddn', files: [file('main.ddn', main), file('notes.ddnn', notes)]}, {scope: {kind: 'workarea'}, level: 'review', purpose: 'design'});
+    const report = await verifier.verifySources({entry: 'main.sbnd', files: [file('main.sbnd', main), file('notes.sbnn', notes)]}, {scope: {kind: 'workarea'}, level: 'review', purpose: 'design'});
     assert.deepEqual(report.diagnostics.filter(d => d.severity === 'error'), []);
 });
 
-test('text layout keeps a DDNN line break (U+2028) and still shows a data newline as a space', async () => {
-    const {wrapCell} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/table.js')));
+test('text layout keeps a SBNN line break (U+2028) and still shows a data newline as a space', async () => {
+    const {wrapCell} = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/table.js')));
     const measure = text => text.length * 7;
     assert.deepEqual(wrapCell('Customer account', 400, measure).lines, ['Customer', 'account']);
     assert.deepEqual(wrapCell('Customer\naccount', 400, measure).lines, ['Customer account']);

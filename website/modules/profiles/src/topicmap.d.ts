@@ -36,7 +36,7 @@ export interface TopicmapLinkInput {
 export interface TopicmapOptions {
     readonly root?: unknown;
 }
-export type TopicmapCode = 'DDN-TOPICMAP-KIND' | 'DDN-TOPICMAP-TITLE' | 'DDN-TOPICMAP-ID' | 'DDN-TOPICMAP-BODY' | 'DDN-TOPICMAP-INCLUDE' | 'DDN-TOPICMAP-ORDER' | 'DDN-TOPICMAP-XREF' | 'DDN-TOPICMAP-DUPLICATE' | 'DDN-TOPICMAP-CYCLE' | 'DDN-TOPICMAP-ROOT' | 'DDN-TOPICMAP-UNUSED' | 'DDN-TOPICMAP-TARGET' | 'DDN-TOPICMAP-LIMIT' | 'DDN-TOPICMAP-OUTSIDE' | 'DDN-TOPICMAP-EMPTY';
+export type TopicmapCode = 'SBN-TOPICMAP-KIND' | 'SBN-TOPICMAP-TITLE' | 'SBN-TOPICMAP-ID' | 'SBN-TOPICMAP-BODY' | 'SBN-TOPICMAP-INCLUDE' | 'SBN-TOPICMAP-ORDER' | 'SBN-TOPICMAP-XREF' | 'SBN-TOPICMAP-DUPLICATE' | 'SBN-TOPICMAP-CYCLE' | 'SBN-TOPICMAP-ROOT' | 'SBN-TOPICMAP-UNUSED' | 'SBN-TOPICMAP-TARGET' | 'SBN-TOPICMAP-LIMIT' | 'SBN-TOPICMAP-OUTSIDE' | 'SBN-TOPICMAP-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface TopicmapIssue {
     readonly code: TopicmapCode;

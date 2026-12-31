@@ -1,4 +1,4 @@
-import type { Bounds } from '@ddn/types';
+import type { Bounds } from '@sbn/types';
 import { str, num } from './model.js';
 import { DataScene, type Datum, colors, finite, sum, unique, box, ellipse, path, label, arcPath, pointsPath, boundsOf, numberLabel, errorText } from './data-common.js';
 interface Tree {

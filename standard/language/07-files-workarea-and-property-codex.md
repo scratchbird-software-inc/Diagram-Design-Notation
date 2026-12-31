@@ -4,7 +4,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 ## Confirmed structure
 
-A DDN file describes one workarea, which can contain multiple views and multiple documents. A document is a view designed for targeted output, such as PDF, HTML, a dashboard, DOCX, ODT, CSV or JSON. Document views are part of the workarea, not a second independent kind of workspace. The exported PDF, CSV or other artifact is the result of using that document view, not the view definition itself.
+A SBN file describes one workarea, which can contain multiple views and multiple documents. A document is a view designed for targeted output, such as PDF, HTML, a dashboard, DOCX, ODT, CSV or JSON. Document views are part of the workarea, not a second independent kind of workspace. The exported PDF, CSV or other artifact is the result of using that document view, not the view definition itself.
 
 Only one workarea is active at a time. The first file opened supplies that workarea. Views, documents, data and other included content from additional files are treated as part of the main workarea. An included file does not establish a second active workarea or replace the main one. Its workarea declaration is not activated as another spatial owner merely because its content is included. A file can supply the main workarea when opened first in a separate opening operation.
 
@@ -23,8 +23,8 @@ A repeated reference to an existing named item is not another declaration. Simil
 The accepted qualification symbol is `::`. A compact candidate spelling is:
 
 ```text
-"sales.ddn"::Customer
-"support.ddn"::Customer
+"sales.sbnd"::Customer
+"support.sbnd"::Customer
 ```
 
 These are two different targets in two source files even when both are displayed in the main workarea. The quoted filename form is a proposal; exact relative-file resolution, aliases and reference serialization are still to be consolidated. A reference written inside an included file retains that file's local-name context rather than accidentally resolving against the main file.
@@ -49,9 +49,9 @@ The established priority remains:
 explicit file settings > applicable CSS > versioned built-in standard defaults
 ```
 
-Choosing an explicit file value or CSS override is not a change to the standard defaults and does not itself require a new standard version. Ordinary DDN files need not repeat a complete defaults table or fetch one from a server. A document using an identified version must not silently acquire a newer version's defaults because newer software opens it.
+Choosing an explicit file value or CSS override is not a change to the standard defaults and does not itself require a new standard version. Ordinary SBN files need not repeat a complete defaults table or fetch one from a server. A document using an identified version must not silently acquire a newer version's defaults because newer software opens it.
 
-The inferred notation selects version ddn-next-1, with omission bound to that same draft contract and included versions required to match. This is a planning identifier, not a released version or a claim that all default tables are frozen. See [the language reference](09-language-reference.md#one-workarea-and-included-files). No compatibility layer is required.
+The inferred notation selects version sbnd_v1.00, with omission bound to that same draft contract and included versions required to match. This is a planning identifier, not a released version or a claim that all default tables are frozen. See [the language reference](09-language-reference.md#one-workarea-and-included-files). No compatibility layer is required.
 
 ## Property reference codex
 

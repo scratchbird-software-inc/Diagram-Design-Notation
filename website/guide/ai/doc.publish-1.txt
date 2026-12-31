@@ -1,8 +1,8 @@
-DDN RECIPE doc.publish@1: Conditional publication
+SBN RECIPE doc.publish@1: Conditional publication
 USE FOR: Which topics go into which output (web, print, partner pack) by audience and variant, and is anything required lost?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Guide as doc.publish@1
     with
@@ -33,4 +33,4 @@ NOTES:
 - A required topic that a profile drops is an error; a reference to a topic that is out is an error under `fail`, a warning under `omit`.
 - Left out: building or sending outputs, opening references, inferring an audience from a person.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -1,8 +1,8 @@
-DDN RECIPE runlin.record@1: Run lineage record
+SBN RECIPE runlin.record@1: Run lineage record
 USE FOR: Which jobs ran, what each run read and wrote, and what happened in each run?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Lineage as runlin.record@1
     with
@@ -38,4 +38,4 @@ NOTES:
 - `state`: `running`, `completed`, `failed`, `aborted`, `unknown`. Event `type`: `start`, `running`, `complete`, `fail`, `abort`, `other`.
 - It records only what was written: nothing runs or is checked. Optional: `started`, `ended`, `time`, `id`, `note`.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

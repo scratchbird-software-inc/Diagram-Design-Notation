@@ -38,7 +38,7 @@ export interface AssignInput {
     readonly raci?: unknown;
     readonly note?: unknown;
 }
-export type RoleCode = 'DDN-ROLE-KIND' | 'DDN-ROLE-ROLE' | 'DDN-ROLE-RESPONSIBILITY' | 'DDN-ROLE-DECISION' | 'DDN-ROLE-LINK' | 'DDN-ROLE-DUPLICATE' | 'DDN-ROLE-RACI' | 'DDN-ROLE-OUTSIDE' | 'DDN-ROLE-EMPTY' | 'DDN-ROLE-LIMIT';
+export type RoleCode = 'SBN-ROLE-KIND' | 'SBN-ROLE-ROLE' | 'SBN-ROLE-RESPONSIBILITY' | 'SBN-ROLE-DECISION' | 'SBN-ROLE-LINK' | 'SBN-ROLE-DUPLICATE' | 'SBN-ROLE-RACI' | 'SBN-ROLE-OUTSIDE' | 'SBN-ROLE-EMPTY' | 'SBN-ROLE-LIMIT';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface RoleIssue {
     readonly code: RoleCode;

@@ -3,18 +3,18 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildFontPack } from '../../../../tooling/workspace/ddn-fonts.mjs';
+import { buildFontPack } from '../../../../tooling/workspace/sbn-fonts.mjs';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? join(root, '.work/tools/browser/node_modules/playwright');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? join(root, '.work/tools/browser/node_modules/playwright');
 const { chromium } = await import(pathToFileURL(join(tool, 'index.mjs')));
-const report = join(root, '.work/reports/ddn-fonts/browser');
+const report = join(root, '.work/reports/sbn-fonts/browser');
 let browser, context, page; const errors = [], network = [];
 before(async () => {
     await mkdir(report, { recursive: true });
-    const pack = buildFontPack(report), module = await readFile(join(root, '.work/builds/ddn/ddn/packages/viewer/src/fonts.js'), 'utf8');
+    const pack = buildFontPack(report), module = await readFile(join(root, '.work/builds/sbn/sbn/packages/viewer/src/fonts.js'), 'utf8');
     // The production bundler wraps these same exports; this standalone fixture isolates the font API.
     await writeFile(join(report, 'font-api.js'), module.replace(/^export /gm, '') + '\nwindow.Fonts={fontFamily,installFontResources,listFonts,loadFontFile,getFontResources,fontCSS};');
-    await writeFile(join(report, 'fonts.html'), '<!doctype html><html><head><meta charset="utf-8"><title>DDN offline font test</title><script src="' + relative(report, pack.script) + '"></script><script src="font-api.js"></script></head><body><main id="samples"></main></body></html>');
+    await writeFile(join(report, 'fonts.html'), '<!doctype html><html><head><meta charset="utf-8"><title>SBN offline font test</title><script src="' + relative(report, pack.script) + '"></script><script src="font-api.js"></script></head><body><main id="samples"></main></body></html>');
     browser = await chromium.launch({ headless: true }); context = await browser.newContext({ viewport: { width: 1200, height: 900 } });
     await context.route(/^https?:\/\//, route => { network.push(route.request().url()); return route.abort(); });
     page = await context.newPage(); page.on('pageerror', error => errors.push(error.message));
@@ -41,7 +41,7 @@ test('all seven bundled faces load from file:// without requests and change canv
 });
 
 test('a custom local font registers, malformed fonts fail, and the same binary exports under its chosen family', async () => {
-    const binary = await readFile(join(root, 'project/tests/ddn/fixtures/fonts/DejaVuSans.ttf'));
+    const binary = await readFile(join(root, 'project/tests/sbn/fixtures/fonts/DejaVuSans.ttf'));
     const result = await page.evaluate(async bytes => {
         const file = new File([new Uint8Array(bytes)], 'My-Local-Font.ttf', { type: 'font/ttf' });
         const loaded = await Fonts.loadFontFile(document, file);

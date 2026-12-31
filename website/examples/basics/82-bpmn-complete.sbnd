@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:process"
     with
@@ -64,18 +64,18 @@ publication "publication:conversation"
             minimum_text 8
 
 
-element "ddn.examples.bpmn::proc.start" as "flow.start"
+element "sbn.examples.bpmn::proc.start" as "flow.start"
     with
-        id "ddn.examples.bpmn::proc.start"
+        id "sbn.examples.bpmn::proc.start"
         title "Order received"
         metadata
             x_event
                 type "message"
 
 
-element "ddn.examples.bpmn::proc.review" as "flow.process"
+element "sbn.examples.bpmn::proc.review" as "flow.process"
     with
-        id "ddn.examples.bpmn::proc.review"
+        id "sbn.examples.bpmn::proc.review"
         title "Review order"
         metadata
             x_activity
@@ -83,9 +83,9 @@ element "ddn.examples.bpmn::proc.review" as "flow.process"
                     item "loop"
 
 
-element "ddn.examples.bpmn::proc.escalate" as "flow.intermediate"
+element "sbn.examples.bpmn::proc.escalate" as "flow.intermediate"
     with
-        id "ddn.examples.bpmn::proc.escalate"
+        id "sbn.examples.bpmn::proc.escalate"
         title "escalate"
         metadata
             x_event
@@ -93,21 +93,21 @@ element "ddn.examples.bpmn::proc.escalate" as "flow.intermediate"
                 position "boundary"
                 interrupting false
                 on
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
 
 
-element "ddn.examples.bpmn::proc.dec" as "flow.gateway"
+element "sbn.examples.bpmn::proc.dec" as "flow.gateway"
     with
-        id "ddn.examples.bpmn::proc.dec"
+        id "sbn.examples.bpmn::proc.dec"
         title "dec"
         metadata
             x_gateway
                 type "exclusive"
 
 
-element "ddn.examples.bpmn::proc.pack" as "flow.process"
+element "sbn.examples.bpmn::proc.pack" as "flow.process"
     with
-        id "ddn.examples.bpmn::proc.pack"
+        id "sbn.examples.bpmn::proc.pack"
         title "Pack"
         metadata
             x_activity
@@ -115,130 +115,130 @@ element "ddn.examples.bpmn::proc.pack" as "flow.process"
                     item "parallel"
 
 
-element "ddn.examples.bpmn::proc.call" as "flow.process"
+element "sbn.examples.bpmn::proc.call" as "flow.process"
     with
-        id "ddn.examples.bpmn::proc.call"
+        id "sbn.examples.bpmn::proc.call"
         title "Billing"
         metadata
             x_activity
                 call true
 
 
-element "ddn.examples.bpmn::proc.tx" as "flow.subprocess"
+element "sbn.examples.bpmn::proc.tx" as "flow.subprocess"
     with
-        id "ddn.examples.bpmn::proc.tx"
+        id "sbn.examples.bpmn::proc.tx"
         title "Reserve stock"
         metadata
             x_activity
                 transaction true
 
 
-element "ddn.examples.bpmn::proc.adhoc" as "flow.process"
+element "sbn.examples.bpmn::proc.adhoc" as "flow.process"
     with
-        id "ddn.examples.bpmn::proc.adhoc"
+        id "sbn.examples.bpmn::proc.adhoc"
         title "Fix up"
         metadata
             x_activity
                 adhoc true
 
 
-element "ddn.examples.bpmn::proc.evsub" as "flow.subprocess"
+element "sbn.examples.bpmn::proc.evsub" as "flow.subprocess"
     with
-        id "ddn.examples.bpmn::proc.evsub"
+        id "sbn.examples.bpmn::proc.evsub"
         title "Timeout handler"
         metadata
             x_activity
                 event_subprocess true
 
 
-element "ddn.examples.bpmn::proc.data" as "flow.dataobject"
+element "sbn.examples.bpmn::proc.data" as "flow.dataobject"
     with
-        id "ddn.examples.bpmn::proc.data"
+        id "sbn.examples.bpmn::proc.data"
         title "Order data"
 
 
-element "ddn.examples.bpmn::proc.din" as "flow.datainput"
+element "sbn.examples.bpmn::proc.din" as "flow.datainput"
     with
-        id "ddn.examples.bpmn::proc.din"
+        id "sbn.examples.bpmn::proc.din"
         title "Credit check"
 
 
-element "ddn.examples.bpmn::proc.dout" as "flow.dataoutput"
+element "sbn.examples.bpmn::proc.dout" as "flow.dataoutput"
     with
-        id "ddn.examples.bpmn::proc.dout"
+        id "sbn.examples.bpmn::proc.dout"
         title "Invoice"
         metadata
             x_io
                 set true
 
 
-element "ddn.examples.bpmn::proc.store" as "flow.datastore"
+element "sbn.examples.bpmn::proc.store" as "flow.datastore"
     with
-        id "ddn.examples.bpmn::proc.store"
+        id "sbn.examples.bpmn::proc.store"
         title "Order store"
 
 
-element "ddn.examples.bpmn::proc.grp" as "flow.group"
+element "sbn.examples.bpmn::proc.grp" as "flow.group"
     with
-        id "ddn.examples.bpmn::proc.grp"
+        id "sbn.examples.bpmn::proc.grp"
         title "Notes"
 
 
-element "ddn.examples.bpmn::proc.cancel_end" as "flow.end"
+element "sbn.examples.bpmn::proc.cancel_end" as "flow.end"
     with
-        id "ddn.examples.bpmn::proc.cancel_end"
+        id "sbn.examples.bpmn::proc.cancel_end"
         title "Cancelled"
         metadata
             x_event
                 type "cancel"
 
 
-element "ddn.examples.bpmn::proc.done" as "flow.end"
+element "sbn.examples.bpmn::proc.done" as "flow.end"
     with
-        id "ddn.examples.bpmn::proc.done"
+        id "sbn.examples.bpmn::proc.done"
         title "Shipped"
         metadata
             x_event
                 type "terminate"
 
 
-relation "ddn.examples.bpmn::proc.f1" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f1" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f1"
+        id "sbn.examples.bpmn::proc.f1"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.start"
+                    id "sbn.examples.bpmn::proc.start"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
 
 
-relation "ddn.examples.bpmn::proc.f2" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f2" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f2"
+        id "sbn.examples.bpmn::proc.f2"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.dec"
+                    id "sbn.examples.bpmn::proc.dec"
 
 
-relation "ddn.examples.bpmn::proc.f3" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f3" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f3"
+        id "sbn.examples.bpmn::proc.f3"
         title "ok"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.dec"
+                    id "sbn.examples.bpmn::proc.dec"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.pack"
+                    id "sbn.examples.bpmn::proc.pack"
         qualifiers
             source
                 mark "slash"
@@ -252,183 +252,183 @@ relation "ddn.examples.bpmn::proc.f3" as "uml.flow"
                 format "plain"
 
 
-relation "ddn.examples.bpmn::proc.f4" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f4" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f4"
+        id "sbn.examples.bpmn::proc.f4"
         title "big"
         properties
             source_mark "diamond"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.dec"
+                    id "sbn.examples.bpmn::proc.dec"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.tx"
+                    id "sbn.examples.bpmn::proc.tx"
         qualifiers
             source
                 mark "diamond"
 
 
-relation "ddn.examples.bpmn::proc.f5" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f5" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f5"
+        id "sbn.examples.bpmn::proc.f5"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.pack"
+                    id "sbn.examples.bpmn::proc.pack"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
 
 
-relation "ddn.examples.bpmn::proc.f6" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f6" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f6"
+        id "sbn.examples.bpmn::proc.f6"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.tx"
+                    id "sbn.examples.bpmn::proc.tx"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
 
 
-relation "ddn.examples.bpmn::proc.f7" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f7" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f7"
+        id "sbn.examples.bpmn::proc.f7"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.done"
+                    id "sbn.examples.bpmn::proc.done"
 
 
-relation "ddn.examples.bpmn::proc.f8" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f8" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f8"
+        id "sbn.examples.bpmn::proc.f8"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.cancel_end"
+                    id "sbn.examples.bpmn::proc.cancel_end"
 
 
-relation "ddn.examples.bpmn::proc.f9" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f9" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f9"
+        id "sbn.examples.bpmn::proc.f9"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.escalate"
+                    id "sbn.examples.bpmn::proc.escalate"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.adhoc"
+                    id "sbn.examples.bpmn::proc.adhoc"
 
 
-relation "ddn.examples.bpmn::proc.f10" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f10" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f10"
+        id "sbn.examples.bpmn::proc.f10"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.adhoc"
+                    id "sbn.examples.bpmn::proc.adhoc"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.done"
+                    id "sbn.examples.bpmn::proc.done"
 
 
-relation "ddn.examples.bpmn::proc.f11" as "uml.flow"
+relation "sbn.examples.bpmn::proc.f11" as "uml.flow"
     with
-        id "ddn.examples.bpmn::proc.f11"
+        id "sbn.examples.bpmn::proc.f11"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.evsub"
+                    id "sbn.examples.bpmn::proc.evsub"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.adhoc"
+                    id "sbn.examples.bpmn::proc.adhoc"
 
 
-relation "ddn.examples.bpmn::proc.a1" as "bpmn.association"
+relation "sbn.examples.bpmn::proc.a1" as "bpmn.association"
     with
-        id "ddn.examples.bpmn::proc.a1"
+        id "sbn.examples.bpmn::proc.a1"
         title "Data association"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.data"
+                    id "sbn.examples.bpmn::proc.data"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
 
 
-relation "ddn.examples.bpmn::proc.a2" as "bpmn.association"
+relation "sbn.examples.bpmn::proc.a2" as "bpmn.association"
     with
-        id "ddn.examples.bpmn::proc.a2"
+        id "sbn.examples.bpmn::proc.a2"
         title "Data association"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.dout"
+                    id "sbn.examples.bpmn::proc.dout"
 
 
-relation "ddn.examples.bpmn::proc.a3" as "bpmn.association"
+relation "sbn.examples.bpmn::proc.a3" as "bpmn.association"
     with
-        id "ddn.examples.bpmn::proc.a3"
+        id "sbn.examples.bpmn::proc.a3"
         title "Data association"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.din"
+                    id "sbn.examples.bpmn::proc.din"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
 
 
-relation "ddn.examples.bpmn::proc.a4" as "bpmn.association"
+relation "sbn.examples.bpmn::proc.a4" as "bpmn.association"
     with
-        id "ddn.examples.bpmn::proc.a4"
+        id "sbn.examples.bpmn::proc.a4"
         title "Data association"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.store"
+                    id "sbn.examples.bpmn::proc.store"
 
 
-relation "ddn.examples.bpmn::proc.msg" as "bpmn.messageflow"
+relation "sbn.examples.bpmn::proc.msg" as "bpmn.messageflow"
     with
-        id "ddn.examples.bpmn::proc.msg"
+        id "sbn.examples.bpmn::proc.msg"
         title "billing status"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::proc.pack"
+                    id "sbn.examples.bpmn::proc.pack"
             item
                 definition
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
 
 
-element "ddn.examples.bpmn::choreo.ship_order" as "flow.choreotask"
+element "sbn.examples.bpmn::choreo.ship_order" as "flow.choreotask"
     with
-        id "ddn.examples.bpmn::choreo.ship_order"
+        id "sbn.examples.bpmn::choreo.ship_order"
         title "Ship order"
         metadata
             x_bands
@@ -436,9 +436,9 @@ element "ddn.examples.bpmn::choreo.ship_order" as "flow.choreotask"
                 item "Carrier"
 
 
-element "ddn.examples.bpmn::choreo.pay" as "flow.choreotask"
+element "sbn.examples.bpmn::choreo.pay" as "flow.choreotask"
     with
-        id "ddn.examples.bpmn::choreo.pay"
+        id "sbn.examples.bpmn::choreo.pay"
         title "Pay"
         metadata
             x_bands
@@ -446,121 +446,121 @@ element "ddn.examples.bpmn::choreo.pay" as "flow.choreotask"
                 item "Bank *"
 
 
-element "ddn.examples.bpmn::choreo.gw" as "flow.gateway"
+element "sbn.examples.bpmn::choreo.gw" as "flow.gateway"
     with
-        id "ddn.examples.bpmn::choreo.gw"
+        id "sbn.examples.bpmn::choreo.gw"
         title "gw"
         metadata
             x_gateway
                 type "parallel"
 
 
-relation "ddn.examples.bpmn::choreo.c1" as "uml.flow"
+relation "sbn.examples.bpmn::choreo.c1" as "uml.flow"
     with
-        id "ddn.examples.bpmn::choreo.c1"
+        id "sbn.examples.bpmn::choreo.c1"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::choreo.ship_order"
+                    id "sbn.examples.bpmn::choreo.ship_order"
             item
                 definition
-                    id "ddn.examples.bpmn::choreo.gw"
+                    id "sbn.examples.bpmn::choreo.gw"
 
 
-relation "ddn.examples.bpmn::choreo.c2" as "uml.flow"
+relation "sbn.examples.bpmn::choreo.c2" as "uml.flow"
     with
-        id "ddn.examples.bpmn::choreo.c2"
+        id "sbn.examples.bpmn::choreo.c2"
         title "Activity edge"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::choreo.gw"
+                    id "sbn.examples.bpmn::choreo.gw"
             item
                 definition
-                    id "ddn.examples.bpmn::choreo.pay"
+                    id "sbn.examples.bpmn::choreo.pay"
 
 
-element "ddn.examples.bpmn::conv.shop" as "uml.actor"
+element "sbn.examples.bpmn::conv.shop" as "uml.actor"
     with
-        id "ddn.examples.bpmn::conv.shop"
+        id "sbn.examples.bpmn::conv.shop"
         title "Shop"
 
 
-element "ddn.examples.bpmn::conv.sup" as "uml.actor"
+element "sbn.examples.bpmn::conv.sup" as "uml.actor"
     with
-        id "ddn.examples.bpmn::conv.sup"
+        id "sbn.examples.bpmn::conv.sup"
         title "Supplier"
 
 
-element "ddn.examples.bpmn::conv.talk" as "flow.conversation"
+element "sbn.examples.bpmn::conv.talk" as "flow.conversation"
     with
-        id "ddn.examples.bpmn::conv.talk"
+        id "sbn.examples.bpmn::conv.talk"
         title "Ordering"
 
 
-element "ddn.examples.bpmn::conv.sub" as "flow.subconversation"
+element "sbn.examples.bpmn::conv.sub" as "flow.subconversation"
     with
-        id "ddn.examples.bpmn::conv.sub"
+        id "sbn.examples.bpmn::conv.sub"
         title "Payment"
 
 
-element "ddn.examples.bpmn::conv.shared" as "flow.callconversation"
+element "sbn.examples.bpmn::conv.shared" as "flow.callconversation"
     with
-        id "ddn.examples.bpmn::conv.shared"
+        id "sbn.examples.bpmn::conv.shared"
         title "Shared billing"
 
 
-relation "ddn.examples.bpmn::conv.l1" as "bpmn.conversationlink"
+relation "sbn.examples.bpmn::conv.l1" as "bpmn.conversationlink"
     with
-        id "ddn.examples.bpmn::conv.l1"
+        id "sbn.examples.bpmn::conv.l1"
         title "Conversation link"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::conv.shop"
+                    id "sbn.examples.bpmn::conv.shop"
             item
                 definition
-                    id "ddn.examples.bpmn::conv.talk"
+                    id "sbn.examples.bpmn::conv.talk"
 
 
-relation "ddn.examples.bpmn::conv.l2" as "bpmn.conversationlink"
+relation "sbn.examples.bpmn::conv.l2" as "bpmn.conversationlink"
     with
-        id "ddn.examples.bpmn::conv.l2"
+        id "sbn.examples.bpmn::conv.l2"
         title "Conversation link"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::conv.sup"
+                    id "sbn.examples.bpmn::conv.sup"
             item
                 definition
-                    id "ddn.examples.bpmn::conv.talk"
+                    id "sbn.examples.bpmn::conv.talk"
 
 
-relation "ddn.examples.bpmn::conv.l3" as "bpmn.conversationlink"
+relation "sbn.examples.bpmn::conv.l3" as "bpmn.conversationlink"
     with
-        id "ddn.examples.bpmn::conv.l3"
+        id "sbn.examples.bpmn::conv.l3"
         title "Conversation link"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::conv.shop"
+                    id "sbn.examples.bpmn::conv.shop"
             item
                 definition
-                    id "ddn.examples.bpmn::conv.sub"
+                    id "sbn.examples.bpmn::conv.sub"
 
 
-relation "ddn.examples.bpmn::conv.l4" as "bpmn.conversationlink"
+relation "sbn.examples.bpmn::conv.l4" as "bpmn.conversationlink"
     with
-        id "ddn.examples.bpmn::conv.l4"
+        id "sbn.examples.bpmn::conv.l4"
         title "Conversation link"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::conv.sup"
+                    id "sbn.examples.bpmn::conv.sup"
             item
                 definition
-                    id "ddn.examples.bpmn::conv.shared"
+                    id "sbn.examples.bpmn::conv.shared"
 
 
 view "process" as "bpmn.process@1"
@@ -570,82 +570,82 @@ view "process" as "bpmn.process@1"
         selection
             include
                 item
-                    id "ddn.examples.bpmn::proc.start"
+                    id "sbn.examples.bpmn::proc.start"
                 item
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
                 item
-                    id "ddn.examples.bpmn::proc.escalate"
+                    id "sbn.examples.bpmn::proc.escalate"
                 item
-                    id "ddn.examples.bpmn::proc.dec"
+                    id "sbn.examples.bpmn::proc.dec"
                 item
-                    id "ddn.examples.bpmn::proc.pack"
+                    id "sbn.examples.bpmn::proc.pack"
                 item
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
                 item
-                    id "ddn.examples.bpmn::proc.tx"
+                    id "sbn.examples.bpmn::proc.tx"
                 item
-                    id "ddn.examples.bpmn::proc.adhoc"
+                    id "sbn.examples.bpmn::proc.adhoc"
                 item
-                    id "ddn.examples.bpmn::proc.evsub"
+                    id "sbn.examples.bpmn::proc.evsub"
                 item
-                    id "ddn.examples.bpmn::proc.data"
+                    id "sbn.examples.bpmn::proc.data"
                 item
-                    id "ddn.examples.bpmn::proc.din"
+                    id "sbn.examples.bpmn::proc.din"
                 item
-                    id "ddn.examples.bpmn::proc.dout"
+                    id "sbn.examples.bpmn::proc.dout"
                 item
-                    id "ddn.examples.bpmn::proc.store"
+                    id "sbn.examples.bpmn::proc.store"
                 item
-                    id "ddn.examples.bpmn::proc.grp"
+                    id "sbn.examples.bpmn::proc.grp"
                 item
-                    id "ddn.examples.bpmn::proc.cancel_end"
+                    id "sbn.examples.bpmn::proc.cancel_end"
                 item
-                    id "ddn.examples.bpmn::proc.done"
+                    id "sbn.examples.bpmn::proc.done"
                 item
-                    id "ddn.examples.bpmn::proc.f1"
+                    id "sbn.examples.bpmn::proc.f1"
                 item
-                    id "ddn.examples.bpmn::proc.f2"
+                    id "sbn.examples.bpmn::proc.f2"
                 item
-                    id "ddn.examples.bpmn::proc.f3"
+                    id "sbn.examples.bpmn::proc.f3"
                 item
-                    id "ddn.examples.bpmn::proc.f4"
+                    id "sbn.examples.bpmn::proc.f4"
                 item
-                    id "ddn.examples.bpmn::proc.f5"
+                    id "sbn.examples.bpmn::proc.f5"
                 item
-                    id "ddn.examples.bpmn::proc.f6"
+                    id "sbn.examples.bpmn::proc.f6"
                 item
-                    id "ddn.examples.bpmn::proc.f7"
+                    id "sbn.examples.bpmn::proc.f7"
                 item
-                    id "ddn.examples.bpmn::proc.f8"
+                    id "sbn.examples.bpmn::proc.f8"
                 item
-                    id "ddn.examples.bpmn::proc.f9"
+                    id "sbn.examples.bpmn::proc.f9"
                 item
-                    id "ddn.examples.bpmn::proc.f10"
+                    id "sbn.examples.bpmn::proc.f10"
                 item
-                    id "ddn.examples.bpmn::proc.f11"
+                    id "sbn.examples.bpmn::proc.f11"
                 item
-                    id "ddn.examples.bpmn::proc.a1"
+                    id "sbn.examples.bpmn::proc.a1"
                 item
-                    id "ddn.examples.bpmn::proc.a2"
+                    id "sbn.examples.bpmn::proc.a2"
                 item
-                    id "ddn.examples.bpmn::proc.a3"
+                    id "sbn.examples.bpmn::proc.a3"
                 item
-                    id "ddn.examples.bpmn::proc.a4"
+                    id "sbn.examples.bpmn::proc.a4"
                 item
-                    id "ddn.examples.bpmn::proc.msg"
+                    id "sbn.examples.bpmn::proc.msg"
             exclude
                 item
-                    id "ddn.examples.bpmn::choreo.c1"
+                    id "sbn.examples.bpmn::choreo.c1"
                 item
-                    id "ddn.examples.bpmn::choreo.c2"
+                    id "sbn.examples.bpmn::choreo.c2"
                 item
-                    id "ddn.examples.bpmn::conv.l1"
+                    id "sbn.examples.bpmn::conv.l1"
                 item
-                    id "ddn.examples.bpmn::conv.l2"
+                    id "sbn.examples.bpmn::conv.l2"
                 item
-                    id "ddn.examples.bpmn::conv.l3"
+                    id "sbn.examples.bpmn::conv.l3"
                 item
-                    id "ddn.examples.bpmn::conv.l4"
+                    id "sbn.examples.bpmn::conv.l4"
         layout
             center "pins"
             gap 112
@@ -655,161 +655,161 @@ view "process" as "bpmn.process@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.bpmn::process.pool"
+                id "sbn.examples.bpmn::process.pool"
                 name "Webshop"
                 members
                     item
-                        id "ddn.examples.bpmn::proc.start"
+                        id "sbn.examples.bpmn::proc.start"
                     item
-                        id "ddn.examples.bpmn::proc.review"
+                        id "sbn.examples.bpmn::proc.review"
                     item
-                        id "ddn.examples.bpmn::proc.escalate"
+                        id "sbn.examples.bpmn::proc.escalate"
                     item
-                        id "ddn.examples.bpmn::proc.dec"
+                        id "sbn.examples.bpmn::proc.dec"
                     item
-                        id "ddn.examples.bpmn::proc.pack"
+                        id "sbn.examples.bpmn::proc.pack"
                     item
-                        id "ddn.examples.bpmn::proc.call"
+                        id "sbn.examples.bpmn::proc.call"
                     item
-                        id "ddn.examples.bpmn::proc.tx"
+                        id "sbn.examples.bpmn::proc.tx"
                     item
-                        id "ddn.examples.bpmn::proc.adhoc"
+                        id "sbn.examples.bpmn::proc.adhoc"
                     item
-                        id "ddn.examples.bpmn::proc.evsub"
+                        id "sbn.examples.bpmn::proc.evsub"
                     item
-                        id "ddn.examples.bpmn::proc.cancel_end"
+                        id "sbn.examples.bpmn::proc.cancel_end"
                     item
-                        id "ddn.examples.bpmn::proc.done"
+                        id "sbn.examples.bpmn::proc.done"
         publication
             id "publication:process"
 
-    use "ddn.examples.bpmn::proc.start" named "appearance:process:ddn.examples.bpmn::proc.start"
+    use "sbn.examples.bpmn::proc.start" named "appearance:process:sbn.examples.bpmn::proc.start"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.start"
+            id "appearance:process:sbn.examples.bpmn::proc.start"
 
-    use "ddn.examples.bpmn::proc.review" named "appearance:process:ddn.examples.bpmn::proc.review"
+    use "sbn.examples.bpmn::proc.review" named "appearance:process:sbn.examples.bpmn::proc.review"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.review"
+            id "appearance:process:sbn.examples.bpmn::proc.review"
 
-    use "ddn.examples.bpmn::proc.escalate" named "appearance:process:ddn.examples.bpmn::proc.escalate"
+    use "sbn.examples.bpmn::proc.escalate" named "appearance:process:sbn.examples.bpmn::proc.escalate"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.escalate"
+            id "appearance:process:sbn.examples.bpmn::proc.escalate"
 
-    use "ddn.examples.bpmn::proc.dec" named "appearance:process:ddn.examples.bpmn::proc.dec"
+    use "sbn.examples.bpmn::proc.dec" named "appearance:process:sbn.examples.bpmn::proc.dec"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.dec"
+            id "appearance:process:sbn.examples.bpmn::proc.dec"
 
-    use "ddn.examples.bpmn::proc.pack" named "appearance:process:ddn.examples.bpmn::proc.pack"
+    use "sbn.examples.bpmn::proc.pack" named "appearance:process:sbn.examples.bpmn::proc.pack"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.pack"
+            id "appearance:process:sbn.examples.bpmn::proc.pack"
 
-    use "ddn.examples.bpmn::proc.call" named "appearance:process:ddn.examples.bpmn::proc.call"
+    use "sbn.examples.bpmn::proc.call" named "appearance:process:sbn.examples.bpmn::proc.call"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.call"
+            id "appearance:process:sbn.examples.bpmn::proc.call"
 
-    use "ddn.examples.bpmn::proc.tx" named "appearance:process:ddn.examples.bpmn::proc.tx"
+    use "sbn.examples.bpmn::proc.tx" named "appearance:process:sbn.examples.bpmn::proc.tx"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.tx"
+            id "appearance:process:sbn.examples.bpmn::proc.tx"
 
-    use "ddn.examples.bpmn::proc.adhoc" named "appearance:process:ddn.examples.bpmn::proc.adhoc"
+    use "sbn.examples.bpmn::proc.adhoc" named "appearance:process:sbn.examples.bpmn::proc.adhoc"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.adhoc"
+            id "appearance:process:sbn.examples.bpmn::proc.adhoc"
 
-    use "ddn.examples.bpmn::proc.evsub" named "appearance:process:ddn.examples.bpmn::proc.evsub"
+    use "sbn.examples.bpmn::proc.evsub" named "appearance:process:sbn.examples.bpmn::proc.evsub"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.evsub"
+            id "appearance:process:sbn.examples.bpmn::proc.evsub"
 
-    use "ddn.examples.bpmn::proc.data" named "appearance:process:ddn.examples.bpmn::proc.data"
+    use "sbn.examples.bpmn::proc.data" named "appearance:process:sbn.examples.bpmn::proc.data"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.data"
+            id "appearance:process:sbn.examples.bpmn::proc.data"
 
-    use "ddn.examples.bpmn::proc.din" named "appearance:process:ddn.examples.bpmn::proc.din"
+    use "sbn.examples.bpmn::proc.din" named "appearance:process:sbn.examples.bpmn::proc.din"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.din"
+            id "appearance:process:sbn.examples.bpmn::proc.din"
 
-    use "ddn.examples.bpmn::proc.dout" named "appearance:process:ddn.examples.bpmn::proc.dout"
+    use "sbn.examples.bpmn::proc.dout" named "appearance:process:sbn.examples.bpmn::proc.dout"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.dout"
+            id "appearance:process:sbn.examples.bpmn::proc.dout"
 
-    use "ddn.examples.bpmn::proc.store" named "appearance:process:ddn.examples.bpmn::proc.store"
+    use "sbn.examples.bpmn::proc.store" named "appearance:process:sbn.examples.bpmn::proc.store"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.store"
+            id "appearance:process:sbn.examples.bpmn::proc.store"
 
-    use "ddn.examples.bpmn::proc.grp" named "appearance:process:ddn.examples.bpmn::proc.grp"
+    use "sbn.examples.bpmn::proc.grp" named "appearance:process:sbn.examples.bpmn::proc.grp"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.grp"
+            id "appearance:process:sbn.examples.bpmn::proc.grp"
 
-    use "ddn.examples.bpmn::proc.cancel_end" named "appearance:process:ddn.examples.bpmn::proc.cancel_end"
+    use "sbn.examples.bpmn::proc.cancel_end" named "appearance:process:sbn.examples.bpmn::proc.cancel_end"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.cancel_end"
+            id "appearance:process:sbn.examples.bpmn::proc.cancel_end"
 
-    use "ddn.examples.bpmn::proc.done" named "appearance:process:ddn.examples.bpmn::proc.done"
+    use "sbn.examples.bpmn::proc.done" named "appearance:process:sbn.examples.bpmn::proc.done"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.done"
+            id "appearance:process:sbn.examples.bpmn::proc.done"
 
-    use "ddn.examples.bpmn::proc.f1" named "appearance:process:ddn.examples.bpmn::proc.f1"
+    use "sbn.examples.bpmn::proc.f1" named "appearance:process:sbn.examples.bpmn::proc.f1"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f1"
+            id "appearance:process:sbn.examples.bpmn::proc.f1"
 
-    use "ddn.examples.bpmn::proc.f2" named "appearance:process:ddn.examples.bpmn::proc.f2"
+    use "sbn.examples.bpmn::proc.f2" named "appearance:process:sbn.examples.bpmn::proc.f2"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f2"
+            id "appearance:process:sbn.examples.bpmn::proc.f2"
 
-    use "ddn.examples.bpmn::proc.f3" named "appearance:process:ddn.examples.bpmn::proc.f3"
+    use "sbn.examples.bpmn::proc.f3" named "appearance:process:sbn.examples.bpmn::proc.f3"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f3"
+            id "appearance:process:sbn.examples.bpmn::proc.f3"
 
-    use "ddn.examples.bpmn::proc.f4" named "appearance:process:ddn.examples.bpmn::proc.f4"
+    use "sbn.examples.bpmn::proc.f4" named "appearance:process:sbn.examples.bpmn::proc.f4"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f4"
+            id "appearance:process:sbn.examples.bpmn::proc.f4"
 
-    use "ddn.examples.bpmn::proc.f5" named "appearance:process:ddn.examples.bpmn::proc.f5"
+    use "sbn.examples.bpmn::proc.f5" named "appearance:process:sbn.examples.bpmn::proc.f5"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f5"
+            id "appearance:process:sbn.examples.bpmn::proc.f5"
 
-    use "ddn.examples.bpmn::proc.f6" named "appearance:process:ddn.examples.bpmn::proc.f6"
+    use "sbn.examples.bpmn::proc.f6" named "appearance:process:sbn.examples.bpmn::proc.f6"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f6"
+            id "appearance:process:sbn.examples.bpmn::proc.f6"
 
-    use "ddn.examples.bpmn::proc.f7" named "appearance:process:ddn.examples.bpmn::proc.f7"
+    use "sbn.examples.bpmn::proc.f7" named "appearance:process:sbn.examples.bpmn::proc.f7"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f7"
+            id "appearance:process:sbn.examples.bpmn::proc.f7"
 
-    use "ddn.examples.bpmn::proc.f8" named "appearance:process:ddn.examples.bpmn::proc.f8"
+    use "sbn.examples.bpmn::proc.f8" named "appearance:process:sbn.examples.bpmn::proc.f8"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f8"
+            id "appearance:process:sbn.examples.bpmn::proc.f8"
 
-    use "ddn.examples.bpmn::proc.f9" named "appearance:process:ddn.examples.bpmn::proc.f9"
+    use "sbn.examples.bpmn::proc.f9" named "appearance:process:sbn.examples.bpmn::proc.f9"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f9"
+            id "appearance:process:sbn.examples.bpmn::proc.f9"
 
-    use "ddn.examples.bpmn::proc.f10" named "appearance:process:ddn.examples.bpmn::proc.f10"
+    use "sbn.examples.bpmn::proc.f10" named "appearance:process:sbn.examples.bpmn::proc.f10"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f10"
+            id "appearance:process:sbn.examples.bpmn::proc.f10"
 
-    use "ddn.examples.bpmn::proc.f11" named "appearance:process:ddn.examples.bpmn::proc.f11"
+    use "sbn.examples.bpmn::proc.f11" named "appearance:process:sbn.examples.bpmn::proc.f11"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.f11"
+            id "appearance:process:sbn.examples.bpmn::proc.f11"
 
-    use "ddn.examples.bpmn::proc.a1" named "appearance:process:ddn.examples.bpmn::proc.a1"
+    use "sbn.examples.bpmn::proc.a1" named "appearance:process:sbn.examples.bpmn::proc.a1"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.a1"
+            id "appearance:process:sbn.examples.bpmn::proc.a1"
 
-    use "ddn.examples.bpmn::proc.a2" named "appearance:process:ddn.examples.bpmn::proc.a2"
+    use "sbn.examples.bpmn::proc.a2" named "appearance:process:sbn.examples.bpmn::proc.a2"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.a2"
+            id "appearance:process:sbn.examples.bpmn::proc.a2"
 
-    use "ddn.examples.bpmn::proc.a3" named "appearance:process:ddn.examples.bpmn::proc.a3"
+    use "sbn.examples.bpmn::proc.a3" named "appearance:process:sbn.examples.bpmn::proc.a3"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.a3"
+            id "appearance:process:sbn.examples.bpmn::proc.a3"
 
-    use "ddn.examples.bpmn::proc.a4" named "appearance:process:ddn.examples.bpmn::proc.a4"
+    use "sbn.examples.bpmn::proc.a4" named "appearance:process:sbn.examples.bpmn::proc.a4"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.a4"
+            id "appearance:process:sbn.examples.bpmn::proc.a4"
 
-    use "ddn.examples.bpmn::proc.msg" named "appearance:process:ddn.examples.bpmn::proc.msg"
+    use "sbn.examples.bpmn::proc.msg" named "appearance:process:sbn.examples.bpmn::proc.msg"
         with
-            id "appearance:process:ddn.examples.bpmn::proc.msg"
+            id "appearance:process:sbn.examples.bpmn::proc.msg"
 
 
 view "collaboration" as "bpmn.process@1"
@@ -819,82 +819,82 @@ view "collaboration" as "bpmn.process@1"
         selection
             include
                 item
-                    id "ddn.examples.bpmn::proc.start"
+                    id "sbn.examples.bpmn::proc.start"
                 item
-                    id "ddn.examples.bpmn::proc.review"
+                    id "sbn.examples.bpmn::proc.review"
                 item
-                    id "ddn.examples.bpmn::proc.escalate"
+                    id "sbn.examples.bpmn::proc.escalate"
                 item
-                    id "ddn.examples.bpmn::proc.dec"
+                    id "sbn.examples.bpmn::proc.dec"
                 item
-                    id "ddn.examples.bpmn::proc.pack"
+                    id "sbn.examples.bpmn::proc.pack"
                 item
-                    id "ddn.examples.bpmn::proc.call"
+                    id "sbn.examples.bpmn::proc.call"
                 item
-                    id "ddn.examples.bpmn::proc.tx"
+                    id "sbn.examples.bpmn::proc.tx"
                 item
-                    id "ddn.examples.bpmn::proc.adhoc"
+                    id "sbn.examples.bpmn::proc.adhoc"
                 item
-                    id "ddn.examples.bpmn::proc.evsub"
+                    id "sbn.examples.bpmn::proc.evsub"
                 item
-                    id "ddn.examples.bpmn::proc.data"
+                    id "sbn.examples.bpmn::proc.data"
                 item
-                    id "ddn.examples.bpmn::proc.din"
+                    id "sbn.examples.bpmn::proc.din"
                 item
-                    id "ddn.examples.bpmn::proc.dout"
+                    id "sbn.examples.bpmn::proc.dout"
                 item
-                    id "ddn.examples.bpmn::proc.store"
+                    id "sbn.examples.bpmn::proc.store"
                 item
-                    id "ddn.examples.bpmn::proc.grp"
+                    id "sbn.examples.bpmn::proc.grp"
                 item
-                    id "ddn.examples.bpmn::proc.cancel_end"
+                    id "sbn.examples.bpmn::proc.cancel_end"
                 item
-                    id "ddn.examples.bpmn::proc.done"
+                    id "sbn.examples.bpmn::proc.done"
                 item
-                    id "ddn.examples.bpmn::proc.f1"
+                    id "sbn.examples.bpmn::proc.f1"
                 item
-                    id "ddn.examples.bpmn::proc.f2"
+                    id "sbn.examples.bpmn::proc.f2"
                 item
-                    id "ddn.examples.bpmn::proc.f3"
+                    id "sbn.examples.bpmn::proc.f3"
                 item
-                    id "ddn.examples.bpmn::proc.f4"
+                    id "sbn.examples.bpmn::proc.f4"
                 item
-                    id "ddn.examples.bpmn::proc.f5"
+                    id "sbn.examples.bpmn::proc.f5"
                 item
-                    id "ddn.examples.bpmn::proc.f6"
+                    id "sbn.examples.bpmn::proc.f6"
                 item
-                    id "ddn.examples.bpmn::proc.f7"
+                    id "sbn.examples.bpmn::proc.f7"
                 item
-                    id "ddn.examples.bpmn::proc.f8"
+                    id "sbn.examples.bpmn::proc.f8"
                 item
-                    id "ddn.examples.bpmn::proc.f9"
+                    id "sbn.examples.bpmn::proc.f9"
                 item
-                    id "ddn.examples.bpmn::proc.f10"
+                    id "sbn.examples.bpmn::proc.f10"
                 item
-                    id "ddn.examples.bpmn::proc.f11"
+                    id "sbn.examples.bpmn::proc.f11"
                 item
-                    id "ddn.examples.bpmn::proc.a1"
+                    id "sbn.examples.bpmn::proc.a1"
                 item
-                    id "ddn.examples.bpmn::proc.a2"
+                    id "sbn.examples.bpmn::proc.a2"
                 item
-                    id "ddn.examples.bpmn::proc.a3"
+                    id "sbn.examples.bpmn::proc.a3"
                 item
-                    id "ddn.examples.bpmn::proc.a4"
+                    id "sbn.examples.bpmn::proc.a4"
                 item
-                    id "ddn.examples.bpmn::proc.msg"
+                    id "sbn.examples.bpmn::proc.msg"
             exclude
                 item
-                    id "ddn.examples.bpmn::choreo.c1"
+                    id "sbn.examples.bpmn::choreo.c1"
                 item
-                    id "ddn.examples.bpmn::choreo.c2"
+                    id "sbn.examples.bpmn::choreo.c2"
                 item
-                    id "ddn.examples.bpmn::conv.l1"
+                    id "sbn.examples.bpmn::conv.l1"
                 item
-                    id "ddn.examples.bpmn::conv.l2"
+                    id "sbn.examples.bpmn::conv.l2"
                 item
-                    id "ddn.examples.bpmn::conv.l3"
+                    id "sbn.examples.bpmn::conv.l3"
                 item
-                    id "ddn.examples.bpmn::conv.l4"
+                    id "sbn.examples.bpmn::conv.l4"
         layout
             center "pins"
             gap 112
@@ -904,157 +904,157 @@ view "collaboration" as "bpmn.process@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.bpmn::collaboration.shop"
+                id "sbn.examples.bpmn::collaboration.shop"
                 name "Webshop"
                 members
                     item
-                        id "ddn.examples.bpmn::proc.start"
+                        id "sbn.examples.bpmn::proc.start"
                     item
-                        id "ddn.examples.bpmn::proc.review"
+                        id "sbn.examples.bpmn::proc.review"
                     item
-                        id "ddn.examples.bpmn::proc.dec"
+                        id "sbn.examples.bpmn::proc.dec"
                     item
-                        id "ddn.examples.bpmn::proc.pack"
+                        id "sbn.examples.bpmn::proc.pack"
                     item
-                        id "ddn.examples.bpmn::proc.done"
+                        id "sbn.examples.bpmn::proc.done"
             item
-                id "ddn.examples.bpmn::collaboration.erp"
+                id "sbn.examples.bpmn::collaboration.erp"
                 name "ERP (black box)"
                 members
                     item
-                        id "ddn.examples.bpmn::proc.call"
+                        id "sbn.examples.bpmn::proc.call"
                     item
-                        id "ddn.examples.bpmn::proc.tx"
+                        id "sbn.examples.bpmn::proc.tx"
         publication
             id "publication:collaboration"
 
-    use "ddn.examples.bpmn::proc.start" named "appearance:collaboration:ddn.examples.bpmn::proc.start"
+    use "sbn.examples.bpmn::proc.start" named "appearance:collaboration:sbn.examples.bpmn::proc.start"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.start"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.start"
 
-    use "ddn.examples.bpmn::proc.review" named "appearance:collaboration:ddn.examples.bpmn::proc.review"
+    use "sbn.examples.bpmn::proc.review" named "appearance:collaboration:sbn.examples.bpmn::proc.review"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.review"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.review"
 
-    use "ddn.examples.bpmn::proc.escalate" named "appearance:collaboration:ddn.examples.bpmn::proc.escalate"
+    use "sbn.examples.bpmn::proc.escalate" named "appearance:collaboration:sbn.examples.bpmn::proc.escalate"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.escalate"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.escalate"
 
-    use "ddn.examples.bpmn::proc.dec" named "appearance:collaboration:ddn.examples.bpmn::proc.dec"
+    use "sbn.examples.bpmn::proc.dec" named "appearance:collaboration:sbn.examples.bpmn::proc.dec"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.dec"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.dec"
 
-    use "ddn.examples.bpmn::proc.pack" named "appearance:collaboration:ddn.examples.bpmn::proc.pack"
+    use "sbn.examples.bpmn::proc.pack" named "appearance:collaboration:sbn.examples.bpmn::proc.pack"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.pack"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.pack"
 
-    use "ddn.examples.bpmn::proc.call" named "appearance:collaboration:ddn.examples.bpmn::proc.call"
+    use "sbn.examples.bpmn::proc.call" named "appearance:collaboration:sbn.examples.bpmn::proc.call"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.call"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.call"
 
-    use "ddn.examples.bpmn::proc.tx" named "appearance:collaboration:ddn.examples.bpmn::proc.tx"
+    use "sbn.examples.bpmn::proc.tx" named "appearance:collaboration:sbn.examples.bpmn::proc.tx"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.tx"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.tx"
 
-    use "ddn.examples.bpmn::proc.adhoc" named "appearance:collaboration:ddn.examples.bpmn::proc.adhoc"
+    use "sbn.examples.bpmn::proc.adhoc" named "appearance:collaboration:sbn.examples.bpmn::proc.adhoc"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.adhoc"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.adhoc"
 
-    use "ddn.examples.bpmn::proc.evsub" named "appearance:collaboration:ddn.examples.bpmn::proc.evsub"
+    use "sbn.examples.bpmn::proc.evsub" named "appearance:collaboration:sbn.examples.bpmn::proc.evsub"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.evsub"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.evsub"
 
-    use "ddn.examples.bpmn::proc.data" named "appearance:collaboration:ddn.examples.bpmn::proc.data"
+    use "sbn.examples.bpmn::proc.data" named "appearance:collaboration:sbn.examples.bpmn::proc.data"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.data"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.data"
 
-    use "ddn.examples.bpmn::proc.din" named "appearance:collaboration:ddn.examples.bpmn::proc.din"
+    use "sbn.examples.bpmn::proc.din" named "appearance:collaboration:sbn.examples.bpmn::proc.din"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.din"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.din"
 
-    use "ddn.examples.bpmn::proc.dout" named "appearance:collaboration:ddn.examples.bpmn::proc.dout"
+    use "sbn.examples.bpmn::proc.dout" named "appearance:collaboration:sbn.examples.bpmn::proc.dout"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.dout"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.dout"
 
-    use "ddn.examples.bpmn::proc.store" named "appearance:collaboration:ddn.examples.bpmn::proc.store"
+    use "sbn.examples.bpmn::proc.store" named "appearance:collaboration:sbn.examples.bpmn::proc.store"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.store"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.store"
 
-    use "ddn.examples.bpmn::proc.grp" named "appearance:collaboration:ddn.examples.bpmn::proc.grp"
+    use "sbn.examples.bpmn::proc.grp" named "appearance:collaboration:sbn.examples.bpmn::proc.grp"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.grp"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.grp"
 
-    use "ddn.examples.bpmn::proc.cancel_end" named "appearance:collaboration:ddn.examples.bpmn::proc.cancel_end"
+    use "sbn.examples.bpmn::proc.cancel_end" named "appearance:collaboration:sbn.examples.bpmn::proc.cancel_end"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.cancel_end"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.cancel_end"
 
-    use "ddn.examples.bpmn::proc.done" named "appearance:collaboration:ddn.examples.bpmn::proc.done"
+    use "sbn.examples.bpmn::proc.done" named "appearance:collaboration:sbn.examples.bpmn::proc.done"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.done"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.done"
 
-    use "ddn.examples.bpmn::proc.f1" named "appearance:collaboration:ddn.examples.bpmn::proc.f1"
+    use "sbn.examples.bpmn::proc.f1" named "appearance:collaboration:sbn.examples.bpmn::proc.f1"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f1"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f1"
 
-    use "ddn.examples.bpmn::proc.f2" named "appearance:collaboration:ddn.examples.bpmn::proc.f2"
+    use "sbn.examples.bpmn::proc.f2" named "appearance:collaboration:sbn.examples.bpmn::proc.f2"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f2"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f2"
 
-    use "ddn.examples.bpmn::proc.f3" named "appearance:collaboration:ddn.examples.bpmn::proc.f3"
+    use "sbn.examples.bpmn::proc.f3" named "appearance:collaboration:sbn.examples.bpmn::proc.f3"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f3"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f3"
 
-    use "ddn.examples.bpmn::proc.f4" named "appearance:collaboration:ddn.examples.bpmn::proc.f4"
+    use "sbn.examples.bpmn::proc.f4" named "appearance:collaboration:sbn.examples.bpmn::proc.f4"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f4"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f4"
 
-    use "ddn.examples.bpmn::proc.f5" named "appearance:collaboration:ddn.examples.bpmn::proc.f5"
+    use "sbn.examples.bpmn::proc.f5" named "appearance:collaboration:sbn.examples.bpmn::proc.f5"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f5"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f5"
 
-    use "ddn.examples.bpmn::proc.f6" named "appearance:collaboration:ddn.examples.bpmn::proc.f6"
+    use "sbn.examples.bpmn::proc.f6" named "appearance:collaboration:sbn.examples.bpmn::proc.f6"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f6"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f6"
 
-    use "ddn.examples.bpmn::proc.f7" named "appearance:collaboration:ddn.examples.bpmn::proc.f7"
+    use "sbn.examples.bpmn::proc.f7" named "appearance:collaboration:sbn.examples.bpmn::proc.f7"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f7"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f7"
 
-    use "ddn.examples.bpmn::proc.f8" named "appearance:collaboration:ddn.examples.bpmn::proc.f8"
+    use "sbn.examples.bpmn::proc.f8" named "appearance:collaboration:sbn.examples.bpmn::proc.f8"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f8"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f8"
 
-    use "ddn.examples.bpmn::proc.f9" named "appearance:collaboration:ddn.examples.bpmn::proc.f9"
+    use "sbn.examples.bpmn::proc.f9" named "appearance:collaboration:sbn.examples.bpmn::proc.f9"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f9"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f9"
 
-    use "ddn.examples.bpmn::proc.f10" named "appearance:collaboration:ddn.examples.bpmn::proc.f10"
+    use "sbn.examples.bpmn::proc.f10" named "appearance:collaboration:sbn.examples.bpmn::proc.f10"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f10"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f10"
 
-    use "ddn.examples.bpmn::proc.f11" named "appearance:collaboration:ddn.examples.bpmn::proc.f11"
+    use "sbn.examples.bpmn::proc.f11" named "appearance:collaboration:sbn.examples.bpmn::proc.f11"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.f11"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.f11"
 
-    use "ddn.examples.bpmn::proc.a1" named "appearance:collaboration:ddn.examples.bpmn::proc.a1"
+    use "sbn.examples.bpmn::proc.a1" named "appearance:collaboration:sbn.examples.bpmn::proc.a1"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.a1"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.a1"
 
-    use "ddn.examples.bpmn::proc.a2" named "appearance:collaboration:ddn.examples.bpmn::proc.a2"
+    use "sbn.examples.bpmn::proc.a2" named "appearance:collaboration:sbn.examples.bpmn::proc.a2"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.a2"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.a2"
 
-    use "ddn.examples.bpmn::proc.a3" named "appearance:collaboration:ddn.examples.bpmn::proc.a3"
+    use "sbn.examples.bpmn::proc.a3" named "appearance:collaboration:sbn.examples.bpmn::proc.a3"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.a3"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.a3"
 
-    use "ddn.examples.bpmn::proc.a4" named "appearance:collaboration:ddn.examples.bpmn::proc.a4"
+    use "sbn.examples.bpmn::proc.a4" named "appearance:collaboration:sbn.examples.bpmn::proc.a4"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.a4"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.a4"
 
-    use "ddn.examples.bpmn::proc.msg" named "appearance:collaboration:ddn.examples.bpmn::proc.msg"
+    use "sbn.examples.bpmn::proc.msg" named "appearance:collaboration:sbn.examples.bpmn::proc.msg"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::proc.msg"
+            id "appearance:collaboration:sbn.examples.bpmn::proc.msg"
 
 
 view "choreography" as "bpmn.choreography@1"
@@ -1064,56 +1064,56 @@ view "choreography" as "bpmn.choreography@1"
         selection
             include
                 item
-                    id "ddn.examples.bpmn::choreo.ship_order"
+                    id "sbn.examples.bpmn::choreo.ship_order"
                 item
-                    id "ddn.examples.bpmn::choreo.pay"
+                    id "sbn.examples.bpmn::choreo.pay"
                 item
-                    id "ddn.examples.bpmn::choreo.gw"
+                    id "sbn.examples.bpmn::choreo.gw"
                 item
-                    id "ddn.examples.bpmn::choreo.c1"
+                    id "sbn.examples.bpmn::choreo.c1"
                 item
-                    id "ddn.examples.bpmn::choreo.c2"
+                    id "sbn.examples.bpmn::choreo.c2"
             exclude
                 item
-                    id "ddn.examples.bpmn::proc.f1"
+                    id "sbn.examples.bpmn::proc.f1"
                 item
-                    id "ddn.examples.bpmn::proc.f2"
+                    id "sbn.examples.bpmn::proc.f2"
                 item
-                    id "ddn.examples.bpmn::proc.f3"
+                    id "sbn.examples.bpmn::proc.f3"
                 item
-                    id "ddn.examples.bpmn::proc.f4"
+                    id "sbn.examples.bpmn::proc.f4"
                 item
-                    id "ddn.examples.bpmn::proc.f5"
+                    id "sbn.examples.bpmn::proc.f5"
                 item
-                    id "ddn.examples.bpmn::proc.f6"
+                    id "sbn.examples.bpmn::proc.f6"
                 item
-                    id "ddn.examples.bpmn::proc.f7"
+                    id "sbn.examples.bpmn::proc.f7"
                 item
-                    id "ddn.examples.bpmn::proc.f8"
+                    id "sbn.examples.bpmn::proc.f8"
                 item
-                    id "ddn.examples.bpmn::proc.f9"
+                    id "sbn.examples.bpmn::proc.f9"
                 item
-                    id "ddn.examples.bpmn::proc.f10"
+                    id "sbn.examples.bpmn::proc.f10"
                 item
-                    id "ddn.examples.bpmn::proc.f11"
+                    id "sbn.examples.bpmn::proc.f11"
                 item
-                    id "ddn.examples.bpmn::proc.a1"
+                    id "sbn.examples.bpmn::proc.a1"
                 item
-                    id "ddn.examples.bpmn::proc.a2"
+                    id "sbn.examples.bpmn::proc.a2"
                 item
-                    id "ddn.examples.bpmn::proc.a3"
+                    id "sbn.examples.bpmn::proc.a3"
                 item
-                    id "ddn.examples.bpmn::proc.a4"
+                    id "sbn.examples.bpmn::proc.a4"
                 item
-                    id "ddn.examples.bpmn::proc.msg"
+                    id "sbn.examples.bpmn::proc.msg"
                 item
-                    id "ddn.examples.bpmn::conv.l1"
+                    id "sbn.examples.bpmn::conv.l1"
                 item
-                    id "ddn.examples.bpmn::conv.l2"
+                    id "sbn.examples.bpmn::conv.l2"
                 item
-                    id "ddn.examples.bpmn::conv.l3"
+                    id "sbn.examples.bpmn::conv.l3"
                 item
-                    id "ddn.examples.bpmn::conv.l4"
+                    id "sbn.examples.bpmn::conv.l4"
         layout
             center "pins"
             algorithm "auto"
@@ -1122,25 +1122,25 @@ view "choreography" as "bpmn.choreography@1"
         publication
             id "publication:choreography"
 
-    use "ddn.examples.bpmn::choreo.ship_order" named "appearance:choreography:ddn.examples.bpmn::choreo.ship_order"
+    use "sbn.examples.bpmn::choreo.ship_order" named "appearance:choreography:sbn.examples.bpmn::choreo.ship_order"
         with
-            id "appearance:choreography:ddn.examples.bpmn::choreo.ship_order"
+            id "appearance:choreography:sbn.examples.bpmn::choreo.ship_order"
 
-    use "ddn.examples.bpmn::choreo.pay" named "appearance:choreography:ddn.examples.bpmn::choreo.pay"
+    use "sbn.examples.bpmn::choreo.pay" named "appearance:choreography:sbn.examples.bpmn::choreo.pay"
         with
-            id "appearance:choreography:ddn.examples.bpmn::choreo.pay"
+            id "appearance:choreography:sbn.examples.bpmn::choreo.pay"
 
-    use "ddn.examples.bpmn::choreo.gw" named "appearance:choreography:ddn.examples.bpmn::choreo.gw"
+    use "sbn.examples.bpmn::choreo.gw" named "appearance:choreography:sbn.examples.bpmn::choreo.gw"
         with
-            id "appearance:choreography:ddn.examples.bpmn::choreo.gw"
+            id "appearance:choreography:sbn.examples.bpmn::choreo.gw"
 
-    use "ddn.examples.bpmn::choreo.c1" named "appearance:choreography:ddn.examples.bpmn::choreo.c1"
+    use "sbn.examples.bpmn::choreo.c1" named "appearance:choreography:sbn.examples.bpmn::choreo.c1"
         with
-            id "appearance:choreography:ddn.examples.bpmn::choreo.c1"
+            id "appearance:choreography:sbn.examples.bpmn::choreo.c1"
 
-    use "ddn.examples.bpmn::choreo.c2" named "appearance:choreography:ddn.examples.bpmn::choreo.c2"
+    use "sbn.examples.bpmn::choreo.c2" named "appearance:choreography:sbn.examples.bpmn::choreo.c2"
         with
-            id "appearance:choreography:ddn.examples.bpmn::choreo.c2"
+            id "appearance:choreography:sbn.examples.bpmn::choreo.c2"
 
 
 view "conversation" as "bpmn.conversation@1"
@@ -1150,60 +1150,60 @@ view "conversation" as "bpmn.conversation@1"
         selection
             include
                 item
-                    id "ddn.examples.bpmn::conv.shop"
+                    id "sbn.examples.bpmn::conv.shop"
                 item
-                    id "ddn.examples.bpmn::conv.sup"
+                    id "sbn.examples.bpmn::conv.sup"
                 item
-                    id "ddn.examples.bpmn::conv.talk"
+                    id "sbn.examples.bpmn::conv.talk"
                 item
-                    id "ddn.examples.bpmn::conv.sub"
+                    id "sbn.examples.bpmn::conv.sub"
                 item
-                    id "ddn.examples.bpmn::conv.shared"
+                    id "sbn.examples.bpmn::conv.shared"
                 item
-                    id "ddn.examples.bpmn::conv.l1"
+                    id "sbn.examples.bpmn::conv.l1"
                 item
-                    id "ddn.examples.bpmn::conv.l2"
+                    id "sbn.examples.bpmn::conv.l2"
                 item
-                    id "ddn.examples.bpmn::conv.l3"
+                    id "sbn.examples.bpmn::conv.l3"
                 item
-                    id "ddn.examples.bpmn::conv.l4"
+                    id "sbn.examples.bpmn::conv.l4"
             exclude
                 item
-                    id "ddn.examples.bpmn::proc.f1"
+                    id "sbn.examples.bpmn::proc.f1"
                 item
-                    id "ddn.examples.bpmn::proc.f2"
+                    id "sbn.examples.bpmn::proc.f2"
                 item
-                    id "ddn.examples.bpmn::proc.f3"
+                    id "sbn.examples.bpmn::proc.f3"
                 item
-                    id "ddn.examples.bpmn::proc.f4"
+                    id "sbn.examples.bpmn::proc.f4"
                 item
-                    id "ddn.examples.bpmn::proc.f5"
+                    id "sbn.examples.bpmn::proc.f5"
                 item
-                    id "ddn.examples.bpmn::proc.f6"
+                    id "sbn.examples.bpmn::proc.f6"
                 item
-                    id "ddn.examples.bpmn::proc.f7"
+                    id "sbn.examples.bpmn::proc.f7"
                 item
-                    id "ddn.examples.bpmn::proc.f8"
+                    id "sbn.examples.bpmn::proc.f8"
                 item
-                    id "ddn.examples.bpmn::proc.f9"
+                    id "sbn.examples.bpmn::proc.f9"
                 item
-                    id "ddn.examples.bpmn::proc.f10"
+                    id "sbn.examples.bpmn::proc.f10"
                 item
-                    id "ddn.examples.bpmn::proc.f11"
+                    id "sbn.examples.bpmn::proc.f11"
                 item
-                    id "ddn.examples.bpmn::proc.a1"
+                    id "sbn.examples.bpmn::proc.a1"
                 item
-                    id "ddn.examples.bpmn::proc.a2"
+                    id "sbn.examples.bpmn::proc.a2"
                 item
-                    id "ddn.examples.bpmn::proc.a3"
+                    id "sbn.examples.bpmn::proc.a3"
                 item
-                    id "ddn.examples.bpmn::proc.a4"
+                    id "sbn.examples.bpmn::proc.a4"
                 item
-                    id "ddn.examples.bpmn::proc.msg"
+                    id "sbn.examples.bpmn::proc.msg"
                 item
-                    id "ddn.examples.bpmn::choreo.c1"
+                    id "sbn.examples.bpmn::choreo.c1"
                 item
-                    id "ddn.examples.bpmn::choreo.c2"
+                    id "sbn.examples.bpmn::choreo.c2"
         layout
             algorithm "layered"
             routing "straight"
@@ -1214,38 +1214,38 @@ view "conversation" as "bpmn.conversation@1"
         publication
             id "publication:conversation"
 
-    use "ddn.examples.bpmn::conv.shop" named "appearance:conversation:ddn.examples.bpmn::conv.shop"
+    use "sbn.examples.bpmn::conv.shop" named "appearance:conversation:sbn.examples.bpmn::conv.shop"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.shop"
+            id "appearance:conversation:sbn.examples.bpmn::conv.shop"
 
-    use "ddn.examples.bpmn::conv.sup" named "appearance:conversation:ddn.examples.bpmn::conv.sup"
+    use "sbn.examples.bpmn::conv.sup" named "appearance:conversation:sbn.examples.bpmn::conv.sup"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.sup"
+            id "appearance:conversation:sbn.examples.bpmn::conv.sup"
 
-    use "ddn.examples.bpmn::conv.talk" named "appearance:conversation:ddn.examples.bpmn::conv.talk"
+    use "sbn.examples.bpmn::conv.talk" named "appearance:conversation:sbn.examples.bpmn::conv.talk"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.talk"
+            id "appearance:conversation:sbn.examples.bpmn::conv.talk"
 
-    use "ddn.examples.bpmn::conv.sub" named "appearance:conversation:ddn.examples.bpmn::conv.sub"
+    use "sbn.examples.bpmn::conv.sub" named "appearance:conversation:sbn.examples.bpmn::conv.sub"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.sub"
+            id "appearance:conversation:sbn.examples.bpmn::conv.sub"
 
-    use "ddn.examples.bpmn::conv.shared" named "appearance:conversation:ddn.examples.bpmn::conv.shared"
+    use "sbn.examples.bpmn::conv.shared" named "appearance:conversation:sbn.examples.bpmn::conv.shared"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.shared"
+            id "appearance:conversation:sbn.examples.bpmn::conv.shared"
 
-    use "ddn.examples.bpmn::conv.l1" named "appearance:conversation:ddn.examples.bpmn::conv.l1"
+    use "sbn.examples.bpmn::conv.l1" named "appearance:conversation:sbn.examples.bpmn::conv.l1"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.l1"
+            id "appearance:conversation:sbn.examples.bpmn::conv.l1"
 
-    use "ddn.examples.bpmn::conv.l2" named "appearance:conversation:ddn.examples.bpmn::conv.l2"
+    use "sbn.examples.bpmn::conv.l2" named "appearance:conversation:sbn.examples.bpmn::conv.l2"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.l2"
+            id "appearance:conversation:sbn.examples.bpmn::conv.l2"
 
-    use "ddn.examples.bpmn::conv.l3" named "appearance:conversation:ddn.examples.bpmn::conv.l3"
+    use "sbn.examples.bpmn::conv.l3" named "appearance:conversation:sbn.examples.bpmn::conv.l3"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.l3"
+            id "appearance:conversation:sbn.examples.bpmn::conv.l3"
 
-    use "ddn.examples.bpmn::conv.l4" named "appearance:conversation:ddn.examples.bpmn::conv.l4"
+    use "sbn.examples.bpmn::conv.l4" named "appearance:conversation:sbn.examples.bpmn::conv.l4"
         with
-            id "appearance:conversation:ddn.examples.bpmn::conv.l4"
+            id "appearance:conversation:sbn.examples.bpmn::conv.l4"

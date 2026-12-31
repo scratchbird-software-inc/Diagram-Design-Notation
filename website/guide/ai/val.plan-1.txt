@@ -1,8 +1,8 @@
-DDN RECIPE val.plan@1: Validation plan
+SBN RECIPE val.plan@1: Validation plan
 USE FOR: Is this thing fit for its intended use? Which scenarios were chosen, what were the criteria, what was seen and what result did the author record?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Plan as val.plan@1
     with
@@ -30,4 +30,4 @@ NOTES:
 - `result` is exactly `not run`, `passed`, `failed` or `inconclusive`; it is only what the author records.
 - A `passed` scenario should have every criterion in `met` and an `observed` text. Optional: `note`, `val_note`.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

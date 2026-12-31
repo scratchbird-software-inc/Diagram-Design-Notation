@@ -3,9 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 await import('../../../../website/assets/learn-restyle.js');
-const {restyleView} = globalThis.DDN_LEARN_RESTYLE;
+const {restyleView} = globalThis.SBN_LEARN_RESTYLE;
 const {lookText} = await import('../../../../tooling/website/gallery-looks.mjs');
-const org = readFileSync('website/examples/basics/26-org-chart.ddn', 'utf8'), erd = readFileSync('website/examples/basics/37-crows-foot-erd.ddn', 'utf8'), gantt = readFileSync('website/examples/basics/148-gantt-release.ddn', 'utf8');
+const org = readFileSync('website/examples/basics/26-org-chart.sbnd', 'utf8'), erd = readFileSync('website/examples/basics/37-crows-foot-erd.sbnd', 'utf8'), gantt = readFileSync('website/examples/basics/148-gantt-release.sbnd', 'utf8');
 const block = (text, id) => { const lines = text.split('\n'), at = lines.findIndex(l => l.startsWith(`view "${id}"`)); let end = at + 1; while (end < lines.length && (lines[end] === '' || /^\s/.test(lines[end]))) end++; return lines.slice(at, end).join('\n'); };
 
 test('theme, look and the dropped background are the same edit the gallery build makes', () => {

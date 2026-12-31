@@ -68,26 +68,26 @@ Only these. All arithmetic is **exact decimal arithmetic** on the numbers writte
 
 ## The diagnostics
 
-Prefix `DDN-EMISSIONS-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges an activity, a factor or a total.
+Prefix `SBN-EMISSIONS-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges an activity, a factor or a total.
 
 | Code | Error (wrong value) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-EMISSIONS-KIND` | an element with a kind other than `activity` or `factor`; a use link with a kind other than `uses` (neither is counted) | | an element with no kind (not counted) |
-| `DDN-EMISSIONS-NAME` | | | an activity or a factor with no title |
-| `DDN-EMISSIONS-SCOPE` | a scope that is not 1, 2 or 3 | | no scope |
-| `DDN-EMISSIONS-AMOUNT` | an amount that is not a non-negative number inside the digit limits | | no amount |
-| `DDN-EMISSIONS-UNIT` | | | an activity with no unit |
-| `DDN-EMISSIONS-EVIDENCE` | | | an activity with no evidence |
-| `DDN-EMISSIONS-FACTOR` | a value that is not a non-negative number inside the digit limits; a year that is not 4 digits | | a factor with no value, no `per`, no source or no year |
-| `DDN-EMISSIONS-NOFACTOR` | | an activity that uses no factor (listed as "no factor"; no emissions are computed for it) | |
-| `DDN-EMISSIONS-MISMATCH` | the unit of an activity differs from the `per` of its factor (not computed, nothing converted) | | |
-| `DDN-EMISSIONS-LINK` | a use link that does not run from a counted activity to a counted factor; a second factor for one activity (the first link written is used, the others are not counted) | | |
-| `DDN-EMISSIONS-BOUNDARY` | | | no `organisation`; no `approach` |
-| `DDN-EMISSIONS-PERIOD` | a `period_start` or `period_end` that is not a real date year-month-day; an end before the start | | no `period_start`; no `period_end` |
-| `DDN-EMISSIONS-DUPLICATE` | | two activities or two factors with one title (both are counted) | |
-| `DDN-EMISSIONS-LIMIT` | more than 40 activities or more than 20 factors (the others are not counted) | | |
-| `DDN-EMISSIONS-OUTSIDE` | an activity or a factor written inside another element (the inner one is still counted) | | |
-| `DDN-EMISSIONS-EMPTY` | | no element at all | |
+| `SBN-EMISSIONS-KIND` | an element with a kind other than `activity` or `factor`; a use link with a kind other than `uses` (neither is counted) | | an element with no kind (not counted) |
+| `SBN-EMISSIONS-NAME` | | | an activity or a factor with no title |
+| `SBN-EMISSIONS-SCOPE` | a scope that is not 1, 2 or 3 | | no scope |
+| `SBN-EMISSIONS-AMOUNT` | an amount that is not a non-negative number inside the digit limits | | no amount |
+| `SBN-EMISSIONS-UNIT` | | | an activity with no unit |
+| `SBN-EMISSIONS-EVIDENCE` | | | an activity with no evidence |
+| `SBN-EMISSIONS-FACTOR` | a value that is not a non-negative number inside the digit limits; a year that is not 4 digits | | a factor with no value, no `per`, no source or no year |
+| `SBN-EMISSIONS-NOFACTOR` | | an activity that uses no factor (listed as "no factor"; no emissions are computed for it) | |
+| `SBN-EMISSIONS-MISMATCH` | the unit of an activity differs from the `per` of its factor (not computed, nothing converted) | | |
+| `SBN-EMISSIONS-LINK` | a use link that does not run from a counted activity to a counted factor; a second factor for one activity (the first link written is used, the others are not counted) | | |
+| `SBN-EMISSIONS-BOUNDARY` | | | no `organisation`; no `approach` |
+| `SBN-EMISSIONS-PERIOD` | a `period_start` or `period_end` that is not a real date year-month-day; an end before the start | | no `period_start`; no `period_end` |
+| `SBN-EMISSIONS-DUPLICATE` | | two activities or two factors with one title (both are counted) | |
+| `SBN-EMISSIONS-LIMIT` | more than 40 activities or more than 20 factors (the others are not counted) | | |
+| `SBN-EMISSIONS-OUTSIDE` | an activity or a factor written inside another element (the inner one is still counted) | | |
+| `SBN-EMISSIONS-EMPTY` | | no element at all | |
 
 There is **no diagnostic** about the size of a value, about a factor that no activity uses, about a scope that has no activity, about the total, about the year of a factor against the period, or about the source text.
 

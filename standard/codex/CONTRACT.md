@@ -1,8 +1,8 @@
-# Reconciled DDN file, property and default contract
+# Reconciled SBN file, property and default contract
 
-This is the complete **specification candidate** for `ddn-next-1`, based on retained runtime **0.8.0**, the fixed unified vocabulary and the owner's later language decisions. It does not claim that a new parser, viewer, designer, verifier, collaboration service or output adapter has been implemented. The version denotes this unreleased contract; it is not a declaration that DDN 1.0 has shipped.
+This is the complete **specification candidate** for `sbnd_v1.00`, based on retained runtime **0.8.0**, the fixed unified vocabulary and the owner's later language decisions. It does not claim that a new parser, viewer, designer, verifier, collaboration service or output adapter has been implemented. The version denotes this unreleased contract; it is not a declaration that SBN 1.0 has shipped.
 
-The authoritative bundle is this document, `ddn.schema.json`, `property-codex.json`, `default-resolution.json`, and the core, relation, role, profile and catalogue indexes in this directory. The [language reference](../language/09-language-reference.md) supplies source spelling. Earlier generated surface schemas are a historical baseline. Where this reconciliation changes them, this pack controls. The [reconciliation ledger](RECONCILIATION.md) records the changes and inferred choices.
+The authoritative bundle is this document, `sbn.schema.json`, `property-codex.json`, `default-resolution.json`, and the core, relation, role, profile and catalogue indexes in this directory. The [language reference](../language/09-language-reference.md) supplies source spelling. Earlier generated surface schemas are a historical baseline. Where this reconciliation changes them, this pack controls. The [reconciliation ledger](RECONCILIATION.md) records the changes and inferred choices.
 
 The owner's [mind-map correction](MINDMAP-RULES.md) specifies horizontal branch
 attachments, tree membership, external context links and designer selection
@@ -163,7 +163,7 @@ The maps are exhaustive over the fixed inventory:
 - `core-contracts.json`: all 55 core types, typed payloads, completion constraints and property IDs.
 - `relation-contracts.json`: all 94 patterns, typed qualifiers and endpoint semantics.
 - `role-contracts.json`: all 375 retained element roles and 185 retained connector roles, exact metadata targets, payload bindings and registered rendering defaults.
-- `profile-contracts.json`: all 224 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `ddn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
+- `profile-contracts.json`: all 224 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `sbn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
 - `catalogue-contracts.json`: all 312 catalogue entries, their decisions, selected core types/relations, available profiles, view contracts, workarea routes and application modules. Empty catalogue overrides explicitly mean that the referenced complete defaults apply. They do not mean an omitted design decision or permission to use every role.
 - `view-workarea-application.json`: the 22 view contracts, method/workarea alternatives and open/closed application requirements inherited from that inventory.
 
@@ -175,7 +175,7 @@ The file schema has one optional `workarea` object; omission creates an implicit
 
 The active workarea may explicitly set `mode standalone`; omitted `mode` retains `workarea`. Standalone contains exactly one view or output document across the reachable include closure and exposes only that view. Its effective extent grows and shrinks with that view; authored workarea extent, placements and navigation cannot expose another surface. Extra views/documents are a structural error at every lifecycle state. Zero views are allowed while draft/in-progress creation is unfinished, but block review/acceptance. Included-file workarea modes are inactive. `mode` is file-authored only, not CSS or defaults-block eligible.
 
-`bundle` is the internal decoded model: an entry location and the decoded documents of its physical files, as the reference implementation's parser produces and its viewer, designer and verifier use it. Programs may read it through the public API, but it is not a file format and not another source-language syntax: DDN source text is what is stored and exchanged. It contains derived content (generated identities, placements, field records built from tables, inherited levels) and none of the source's comments or formatting. *(Owner direction, 2026-12-04, replacing "an exchange/test envelope with an entry location and physical files".)* Resolve relative paths against their containing file. Deduplicate canonical locations before traversing the include graph. Include-file cycles are legal; recursive document inclusion, template expansion and semantic ownership cycles are not. External references may target only the entry file or an explicitly included file.
+`bundle` is the internal decoded model: an entry location and the decoded documents of its physical files, as the reference implementation's parser produces and its viewer, designer and verifier use it. Programs may read it through the public API, but it is not a file format and not another source-language syntax: SBN source text is what is stored and exchanged. It contains derived content (generated identities, placements, field records built from tables, inherited levels) and none of the source's comments or formatting. *(Owner direction, 2026-12-04, replacing "an exchange/test envelope with an entry location and physical files".)* Resolve relative paths against their containing file. Deduplicate canonical locations before traversing the include graph. Include-file cycles are legal; recursive document inclusion, template expansion and semantic ownership cycles are not. External references may target only the entry file or an explicitly included file.
 
 `name` is an optional declared reference name, unique after NFC normalization throughout its physical file. `title` is display text and may repeat. Names remain case-sensitive. `id` is a stable generated identity, optionally stored by the designer, unique within its source-file identity. A reference is `{name}` or `{id}`, optionally with `file` and `revision`; supplying both name and id requires them to resolve to the same target. File qualification remains required outside the declaring file; inclusion does not flatten name scopes.
 
@@ -193,7 +193,7 @@ Backgrounds, typography, geometry and other visual settings use the baseline val
 
 New native core types have an explicit neutral card fallback, with their core type token and label; native core connectors have explicit line/arrow defaults and a visible relation-type label. These defaults are in the core/relation indexes and do not borrow foreign-method glyphs. Role color/fill/line width remain role-specific. Glyph identity, endpoint meaning and method silhouette are registry conventions, not arbitrary CSS substitutions. Per-role `render.*` entries record those exact values. Retained facet metadata can describe domain evidence/operational state, but legacy maturity tokens cannot set the four-state design status or its status badge.
 
-The source selector owners `element` and `relation` normalize to `owner: definition` plus the corresponding category; `view` normalizes to `view_definition`. A selector may additionally restrict source file. These are selector aliases, not new owner types. CSS accepts only registered CSS-eligible property paths for the matched owner/profile/role. A name matching an unrelated property on another owner does not authorize it. Custom-property names replace dots and underscores with hyphens after `--ddn-`, e.g. `style.font_size` → `--ddn-style-font-size`; the generated CSS map checks collisions. `!important` only changes order inside the CSS tier. It never beats file settings. CSS cannot supply names, semantic payloads, sources, permissions, lifecycle state or acceptance.
+The source selector owners `element` and `relation` normalize to `owner: definition` plus the corresponding category; `view` normalizes to `view_definition`. A selector may additionally restrict source file. These are selector aliases, not new owner types. CSS accepts only registered CSS-eligible property paths for the matched owner/profile/role. A name matching an unrelated property on another owner does not authorize it. Custom-property names replace dots and underscores with hyphens after `--sbn-`, e.g. `style.font_size` → `--sbn-style-font-size`; the generated CSS map checks collisions. `!important` only changes order inside the CSS tier. It never beats file settings. CSS cannot supply names, semantic payloads, sources, permissions, lifecycle state or acceptance.
 
 Record properties merge by eligible leaves; an empty record contributes no overriding leaves. Lists replace the inherited list as a whole, including an explicit empty list. Removing an explicit property resets it to omission. Null is not a reset and is allowed only on nullable properties. Absent semantic facts remain absent even if a presentation default displays a placeholder. Semantic identities, facts, lifecycle state and acceptance do not inherit from a parent, stylesheet or defaults block.
 
@@ -269,7 +269,7 @@ The next implementation can consume this pack without inventing additional prope
 
 ## Rendering restoration correction — 2026-10-24
 
-`flow.offpage` admits the existing `x_continuation` and `x_record` metadata groups, alongside `x_pin`. Its previous role-specific admission omitted the continuation identity and page-reference information required by the retained flowchart profile. The full and partial role schemas, role contract, generated DDN registry and portable Weaver schema are reconciled together. This is an additive metadata-admission correction; it changes no versioned default or verification rule.
+`flow.offpage` admits the existing `x_continuation` and `x_record` metadata groups, alongside `x_pin`. Its previous role-specific admission omitted the continuation identity and page-reference information required by the retained flowchart profile. The full and partial role schemas, role contract, generated SBN registry and portable Weaver schema are reconciled together. This is an additive metadata-admission correction; it changes no versioned default or verification rule.
 
 The owner-corrected [symbol presentation](SYMBOL-PRESENTATION.md) contract adds unboxed artwork/text modes and optional caption positions without changing semantic roles.
 
@@ -278,9 +278,9 @@ View surface layout is independent of diagram profile: [VIEW-SURFACES.md](VIEW-S
 ## Where metadata families are accepted — 2026-12-03
 
 Owner direction (Phase 1, item Y). Each `x_*` metadata family is accepted only on the roles of the
-diagram types that use it, in native `ddn@1` views as well:
+diagram types that use it, in native `sbn@1` views as well:
 
-- The users of a family are the profiles whose `metadata_editor_fields` list it. `ddn@1` lists
+- The users of a family are the profiles whose `metadata_editor_fields` list it. `sbn@1` lists
   77 of the 78 families and is not counted.
 - On elements, a family is accepted on the users' `primary_palette` and `context_roles`. On
   connectors, it is accepted on the users' `relation_roles`.
@@ -299,9 +299,9 @@ palettes, and `x_ui` on `assoc` because `wireframe.ui@2` uses it.
 
 Owner direction (Phase 1, item 1.15). Each profile records two separate relationships, and software reads both from the codex rather than from its own tables:
 
-- **Classification** (`lineage`): where the diagram type is filed. The path is the method (for example `MT01`, DDN), the primary diagram kind (for example `VW02`, native ERD and separate ERD methods), then the profile itself. A profile with two kinds files under the first.
+- **Classification** (`lineage`): where the diagram type is filed. The path is the method (for example `MT01`, SBN), the primary diagram kind (for example `VW02`, native ERD and separate ERD methods), then the profile itself. A profile with two kinds files under the first.
 - **Derivation** (`derivation`): what the profile is built on. `inherits` names the parent; the profile starts from the parent's roles, rules and presentation and refines them. A parent may belong to another method (`sysml.activity@1` is built on `uml.activity@2`). `derivation` lists the whole chain, nearest first. Chains have no cycles and every parent exists.
-- **Display names**: each profile has a `label` ("Crow's-foot ERD") and each method in `view-workarea-application.json` a `label` ("DDN", "UML"), alongside its slug. Each method's diagram kinds (`views`) are a list.
+- **Display names**: each profile has a `label` ("Crow's-foot ERD") and each method in `view-workarea-application.json` a `label` ("SBN", "UML"), alongside its slug. Each method's diagram kinds (`views`) are a list.
 
 The profile descriptor exposes `label`, `lineage` and `derivation`. The designer's chooser, the verifier's foreign-method check and the defaults read method slugs and names from the generated `defaults/src/method-names.ts`.
 

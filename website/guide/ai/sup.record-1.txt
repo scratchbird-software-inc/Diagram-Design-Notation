@@ -1,8 +1,8 @@
-DDN RECIPE sup.record@1: Supplier collaboration
+SBN RECIPE sup.record@1: Supplier collaboration
 USE FOR: What did a buyer and a supplier each promise, what went wrong, what changed hands, and who confirmed each entry?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Record as sup.record@1
     with
@@ -33,4 +33,4 @@ NOTES:
 - Commitment `status`: open, delivered, accepted, disputed. Issue: open, resolved, withdrawn. `agreed`: both, buyer, supplier, none (only a record of who agrees).
 - An issue or handoff names a commitment by its `id`. Dates are plain text. Optional: `due`, `evidence`, `note`, `sup_note`.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

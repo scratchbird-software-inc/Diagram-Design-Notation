@@ -1,8 +1,8 @@
-DDN RECIPE procurement.flow@1: Procurement flow
+SBN RECIPE procurement.flow@1: Procurement flow
 USE FOR: How does a purchase go from the need to the supplier, how do the alternatives compare on weighted criteria, and what is the status of each order?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Mixer as procurement.flow@1
     element N1 as object : A mixer
@@ -38,4 +38,4 @@ NOTES:
 - Status: planned, requested, ordered, shipped, received, closed or cancelled. `as_of` is a real date YYYY-MM-DD in quotes.
 - The weighted score is worked out for you. Never name or mark a winner.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

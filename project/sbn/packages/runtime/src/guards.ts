@@ -1,4 +1,4 @@
-import type { Diagnostic, Json, ModelSnapshot, Ref } from '@ddn/types';
+import type { Diagnostic, Json, ModelSnapshot, Ref } from '@sbn/types';
 import { asArray, asRecord, asString, listRecords, resolveReference, normalizedFiles, recordRef } from '../../model/src/index.js';
 import { validateSchema } from '../../profiles/src/schema-core.js';
 import type { RecordValue } from '../../model/src/index.js';

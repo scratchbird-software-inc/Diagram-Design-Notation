@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/cte.js')));
-const example=readFileSync('website/examples/basics/192-control-evidence-map.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/cte.js')));
+const example=readFileSync('website/examples/basics/192-control-evidence-map.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='view'){
@@ -18,7 +18,7 @@ async function scene(text,id='view'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('cte.map@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*7}]))},context);
  }finally{runtime.destroy();}
@@ -34,7 +34,7 @@ const control=(id,m={})=>item(id,'Control '+id,{kind:'control',id:'C-'+id,...m})
 const evidence=(id,m={})=>item(id,'Evidence '+id,{kind:'evidence',id:'E-'+id,...m});
 const map=(a,b,coverage)=>`    connect ${a} to ${b} as sysml.trace\n${coverage?`        with\n            metadata.x_cte.coverage ${val(coverage)}\n`:''}`;
 const OPT={cte_map:'Access map'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview view as cte.map@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview view as cte.map@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const all=async(text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 const pair=(...extra)=>view(OPT,control('A'),evidence('X'),map('A','X'),...extra);
 
@@ -54,45 +54,45 @@ test('the caption has a fixed order, zeros left out, singular forms and no revie
  assert.equal(cap([]),'0 controls, 0 evidence items, 0 mappings');
  assert.equal(q.cteName({id:'AC-2',title:'T'}),'AC-2');assert.equal(q.cteName({id:'',title:'T'}),'T');
 });
-test('DDN-CTE-MAP: no map name is a warning while drafting and an error in a review',async()=>{
+test('SBN-CTE-MAP: no map name is a warning while drafting and an error in a review',async()=>{
  const text=view({},control('A'),evidence('X'),map('A','X'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-CTE-MAP']);assert.equal(severity(d,'DDN-CTE-MAP'),'warning');assert.equal(severity(r,'DDN-CTE-MAP'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-CTE-MAP']);assert.equal(severity(d,'SBN-CTE-MAP'),'warning');assert.equal(severity(r,'SBN-CTE-MAP'),'error');
  assert.deepEqual(codes(await verify(pair(),'review')),[]);
 });
-test('DDN-CTE-KIND: an unknown kind is an error and the element is still drawn as a control; a missing kind is accepted as control',async()=>{
+test('SBN-CTE-KIND: an unknown kind is an error and the element is still drawn as a control; a missing kind is accepted as control',async()=>{
  const text=view(OPT,control('A',{kind:'claim'}),evidence('X'),map('A','X'));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-CTE-KIND']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-CTE-KIND']);
  assert.deepEqual(codes(await verify(view(OPT,control('A',{kind:undefined}),evidence('X'),map('A','X')),'review')),[]);
  assert.ok((await all(text)).some(x=>x.includes('C-A Control A')));
 });
-test('DDN-CTE-REVIEW: an unknown review word is an error (also another capital letter); a missing word is allowed and drawn blank',async()=>{
- for(const w of ['done','Reviewed']){const r=await verify(view(OPT,control('A',{review:w}),evidence('X'),map('A','X')),'semantic');assert.equal(r.outcome,'invalid',w);assert.deepEqual(codes(r),['DDN-CTE-REVIEW'],w);}
+test('SBN-CTE-REVIEW: an unknown review word is an error (also another capital letter); a missing word is allowed and drawn blank',async()=>{
+ for(const w of ['done','Reviewed']){const r=await verify(view(OPT,control('A',{review:w}),evidence('X'),map('A','X')),'semantic');assert.equal(r.outcome,'invalid',w);assert.deepEqual(codes(r),['SBN-CTE-REVIEW'],w);}
  for(const w of ['draft','in review','reviewed','rejected',undefined])assert.deepEqual(codes(await verify(view(OPT,control('A',{review:w}),evidence('X'),map('A','X')),'review')),[],String(w));
  const t=await all(view(OPT,control('A'),evidence('X'),map('A','X')));assert.ok(!t.some(x=>['draft','in review','reviewed','rejected'].includes(x)));
 });
-test('DDN-CTE-LINK: a mapping from evidence to a control, between two controls, between two evidence items or from an element to itself is an error and is not drawn or counted',async()=>{
+test('SBN-CTE-LINK: a mapping from evidence to a control, between two controls, between two evidence items or from an element to itself is an error and is not drawn or counted',async()=>{
  for(const [text,name] of [[view(OPT,control('A'),evidence('X'),map('X','A')),'evidence to control'],[view(OPT,control('A'),control('B'),map('A','B')),'control to control'],[view(OPT,control('A'),evidence('X'),evidence('Y'),map('A','X'),map('X','Y')),'evidence to evidence'],[view(OPT,control('A'),evidence('X'),map('A','X'),map('A','A')),'self']]){
-  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',name);assert.ok(codes(r).includes('DDN-CTE-LINK'),name);
+  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',name);assert.ok(codes(r).includes('SBN-CTE-LINK'),name);
  }
  const t=await all(view(OPT,control('A'),evidence('X'),map('X','A')));assert.ok(t.some(x=>x.includes('0 mappings')));assert.ok(!t.some(x=>/evidenced by/.test(x)));
 });
-test('DDN-CTE-UNMAPPED, DDN-CTE-UNUSED and DDN-CTE-REVIEWED are warnings and say nothing about compliance',async()=>{
- const a=await verify(view(OPT,control('A'),evidence('X')),'review');assert.equal(a.outcome,'valid');assert.deepEqual(codes(a).sort(),['DDN-CTE-UNMAPPED','DDN-CTE-UNUSED']);
+test('SBN-CTE-UNMAPPED, SBN-CTE-UNUSED and SBN-CTE-REVIEWED are warnings and say nothing about compliance',async()=>{
+ const a=await verify(view(OPT,control('A'),evidence('X')),'review');assert.equal(a.outcome,'valid');assert.deepEqual(codes(a).sort(),['SBN-CTE-UNMAPPED','SBN-CTE-UNUSED']);
  for(const c of codes(a))assert.equal(severity(a,c),'warning');
- const b=await verify(view(OPT,control('A',{review:'reviewed'}),evidence('X'),map('A','X'),control('B',{review:'reviewed'})),'review');assert.equal(b.outcome,'valid');assert.deepEqual(codes(b).sort(),['DDN-CTE-REVIEWED','DDN-CTE-UNMAPPED']);
- const c=await verify(view(OPT,control('A',{review:'draft'})),'review');assert.deepEqual(codes(c),['DDN-CTE-UNMAPPED']);
+ const b=await verify(view(OPT,control('A',{review:'reviewed'}),evidence('X'),map('A','X'),control('B',{review:'reviewed'})),'review');assert.equal(b.outcome,'valid');assert.deepEqual(codes(b).sort(),['SBN-CTE-REVIEWED','SBN-CTE-UNMAPPED']);
+ const c=await verify(view(OPT,control('A',{review:'draft'})),'review');assert.deepEqual(codes(c),['SBN-CTE-UNMAPPED']);
  assert.ok(!diagnostics(a).some(d=>/complian|sufficient|certif|equivalen/i.test(d.message)));
 });
-test('DDN-CTE-DUPLICATE: two controls or two evidence items with the same id (any capitals and spaces) and the same mapping twice are warnings; empty ids are not duplicates',async()=>{
- const a=await verify(view(OPT,control('A',{id:'AC-2'}),control('B',{id:' ac-2 '}),evidence('X'),map('A','X'),map('B','X')),'review');assert.equal(a.outcome,'valid');assert.deepEqual(codes(a),['DDN-CTE-DUPLICATE']);
- const b=await verify(view(OPT,control('A'),evidence('X',{id:'EV'}),evidence('Y',{id:'ev'}),map('A','X'),map('A','Y')),'review');assert.deepEqual(codes(b),['DDN-CTE-DUPLICATE']);
- const c=await verify(pair(map('A','X')),'review');assert.equal(c.outcome,'valid');assert.deepEqual(codes(c),['DDN-CTE-DUPLICATE']);
+test('SBN-CTE-DUPLICATE: two controls or two evidence items with the same id (any capitals and spaces) and the same mapping twice are warnings; empty ids are not duplicates',async()=>{
+ const a=await verify(view(OPT,control('A',{id:'AC-2'}),control('B',{id:' ac-2 '}),evidence('X'),map('A','X'),map('B','X')),'review');assert.equal(a.outcome,'valid');assert.deepEqual(codes(a),['SBN-CTE-DUPLICATE']);
+ const b=await verify(view(OPT,control('A'),evidence('X',{id:'EV'}),evidence('Y',{id:'ev'}),map('A','X'),map('A','Y')),'review');assert.deepEqual(codes(b),['SBN-CTE-DUPLICATE']);
+ const c=await verify(pair(map('A','X')),'review');assert.equal(c.outcome,'valid');assert.deepEqual(codes(c),['SBN-CTE-DUPLICATE']);
  const t=await all(pair(map('A','X')));assert.ok(t.some(x=>x.includes('1 mapping')));assert.ok(!t.some(x=>x==='2.'));
  const d=await verify(view(OPT,control('A',{id:undefined}),control('B',{id:undefined}),evidence('X'),map('A','X'),map('B','X')),'review');assert.deepEqual(codes(d),[]);
 });
-test('DDN-CTE-EMPTY is a warning; no diagnostic about the number of controls or evidence items',async()=>{
- const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['DDN-CTE-EMPTY']);
+test('SBN-CTE-EMPTY is a warning; no diagnostic about the number of controls or evidence items',async()=>{
+ const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['SBN-CTE-EMPTY']);
  const many=[...Array.from({length:30},(_,i)=>control('C'+i)),...Array.from({length:30},(_,i)=>evidence('E'+i)),...Array.from({length:30},(_,i)=>map('C'+i,'E'+i))];
  assert.deepEqual(codes(await verify(view(OPT,...many),'review')),[]);
 });

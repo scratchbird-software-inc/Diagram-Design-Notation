@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:reuse"
     with
@@ -55,56 +55,56 @@ publication "publication:traced"
             overflow "report"
 
 
-element "ddn.examples.reuse::model.audit_log.created_at" as "field"
+element "sbn.examples.reuse::model.audit_log.created_at" as "field"
     with
-        id "ddn.examples.reuse::model.audit_log.created_at"
+        id "sbn.examples.reuse::model.audit_log.created_at"
         title "created_at"
         properties
             datatype "timestamp"
         content
             parent
-                id "ddn.examples.reuse::model.audit_log"
+                id "sbn.examples.reuse::model.audit_log"
             ordinal 0
             datatype "timestamp"
 
 
-element "ddn.examples.reuse::model.audit_log.updated_at" as "field"
+element "sbn.examples.reuse::model.audit_log.updated_at" as "field"
     with
-        id "ddn.examples.reuse::model.audit_log.updated_at"
+        id "sbn.examples.reuse::model.audit_log.updated_at"
         title "updated_at"
         properties
             datatype "timestamp"
         content
             parent
-                id "ddn.examples.reuse::model.audit_log"
+                id "sbn.examples.reuse::model.audit_log"
             ordinal 1
             datatype "timestamp"
 
 
-element "ddn.examples.reuse::model.audit_log.event" as "field"
+element "sbn.examples.reuse::model.audit_log.event" as "field"
     with
-        id "ddn.examples.reuse::model.audit_log.event"
+        id "sbn.examples.reuse::model.audit_log.event"
         title "event"
         properties
             datatype "text"
         content
             parent
-                id "ddn.examples.reuse::model.audit_log"
+                id "sbn.examples.reuse::model.audit_log"
             ordinal 2
             datatype "text"
 
 
-element "ddn.examples.reuse::model.audit_log" as "table"
+element "sbn.examples.reuse::model.audit_log" as "table"
     with
-        id "ddn.examples.reuse::model.audit_log"
+        id "sbn.examples.reuse::model.audit_log"
         title "Audit log"
         members
             item
-                id "ddn.examples.reuse::model.audit_log.created_at"
+                id "sbn.examples.reuse::model.audit_log.created_at"
             item
-                id "ddn.examples.reuse::model.audit_log.updated_at"
+                id "sbn.examples.reuse::model.audit_log.updated_at"
             item
-                id "ddn.examples.reuse::model.audit_log.event"
+                id "sbn.examples.reuse::model.audit_log.event"
         data
             columns
                 item
@@ -149,70 +149,70 @@ element "ddn.examples.reuse::model.audit_log" as "table"
                     item null
 
 
-element "ddn.examples.reuse::model.customer.created_at" as "field"
+element "sbn.examples.reuse::model.customer.created_at" as "field"
     with
-        id "ddn.examples.reuse::model.customer.created_at"
+        id "sbn.examples.reuse::model.customer.created_at"
         title "created_at"
         properties
             datatype "timestamp"
         content
             parent
-                id "ddn.examples.reuse::model.customer"
+                id "sbn.examples.reuse::model.customer"
             ordinal 0
             datatype "timestamp"
 
 
-element "ddn.examples.reuse::model.customer.updated_at" as "field"
+element "sbn.examples.reuse::model.customer.updated_at" as "field"
     with
-        id "ddn.examples.reuse::model.customer.updated_at"
+        id "sbn.examples.reuse::model.customer.updated_at"
         title "updated_at"
         properties
             datatype "timestamp"
         content
             parent
-                id "ddn.examples.reuse::model.customer"
+                id "sbn.examples.reuse::model.customer"
             ordinal 1
             datatype "timestamp"
 
 
-element "ddn.examples.reuse::model.customer.customer_id" as "field"
+element "sbn.examples.reuse::model.customer.customer_id" as "field"
     with
-        id "ddn.examples.reuse::model.customer.customer_id"
+        id "sbn.examples.reuse::model.customer.customer_id"
         title "customer_id"
         properties
             key "primary"
             datatype "uuid"
         content
             parent
-                id "ddn.examples.reuse::model.customer"
+                id "sbn.examples.reuse::model.customer"
             ordinal 2
             datatype "uuid"
             key "primary"
 
 
-element "ddn.examples.reuse::model.customer.display_name" as "field"
+element "sbn.examples.reuse::model.customer.display_name" as "field"
     with
-        id "ddn.examples.reuse::model.customer.display_name"
+        id "sbn.examples.reuse::model.customer.display_name"
         title "Display name"
         content
             parent
-                id "ddn.examples.reuse::model.customer"
+                id "sbn.examples.reuse::model.customer"
             ordinal 3
 
 
-element "ddn.examples.reuse::model.customer" as "table"
+element "sbn.examples.reuse::model.customer" as "table"
     with
-        id "ddn.examples.reuse::model.customer"
+        id "sbn.examples.reuse::model.customer"
         title "Customer"
         members
             item
-                id "ddn.examples.reuse::model.customer.created_at"
+                id "sbn.examples.reuse::model.customer.created_at"
             item
-                id "ddn.examples.reuse::model.customer.updated_at"
+                id "sbn.examples.reuse::model.customer.updated_at"
             item
-                id "ddn.examples.reuse::model.customer.customer_id"
+                id "sbn.examples.reuse::model.customer.customer_id"
             item
-                id "ddn.examples.reuse::model.customer.display_name"
+                id "sbn.examples.reuse::model.customer.display_name"
         data
             columns
                 item
@@ -264,73 +264,73 @@ element "ddn.examples.reuse::model.customer" as "table"
                     item null
 
 
-element "ddn.examples.reuse::model.order.created_at" as "field"
+element "sbn.examples.reuse::model.order.created_at" as "field"
     with
-        id "ddn.examples.reuse::model.order.created_at"
+        id "sbn.examples.reuse::model.order.created_at"
         title "created_at"
         properties
             datatype "timestamp"
         content
             parent
-                id "ddn.examples.reuse::model.order"
+                id "sbn.examples.reuse::model.order"
             ordinal 0
             datatype "timestamp"
 
 
-element "ddn.examples.reuse::model.order.updated_at" as "field"
+element "sbn.examples.reuse::model.order.updated_at" as "field"
     with
-        id "ddn.examples.reuse::model.order.updated_at"
+        id "sbn.examples.reuse::model.order.updated_at"
         title "updated_at"
         properties
             datatype "timestamp"
         content
             parent
-                id "ddn.examples.reuse::model.order"
+                id "sbn.examples.reuse::model.order"
             ordinal 1
             datatype "timestamp"
 
 
-element "ddn.examples.reuse::model.order.order_id" as "field"
+element "sbn.examples.reuse::model.order.order_id" as "field"
     with
-        id "ddn.examples.reuse::model.order.order_id"
+        id "sbn.examples.reuse::model.order.order_id"
         title "order_id"
         properties
             key "primary"
             datatype "uuid"
         content
             parent
-                id "ddn.examples.reuse::model.order"
+                id "sbn.examples.reuse::model.order"
             ordinal 2
             datatype "uuid"
             key "primary"
 
 
-element "ddn.examples.reuse::model.order.customer_id" as "field"
+element "sbn.examples.reuse::model.order.customer_id" as "field"
     with
-        id "ddn.examples.reuse::model.order.customer_id"
+        id "sbn.examples.reuse::model.order.customer_id"
         title "customer_id"
         properties
             datatype "uuid"
         content
             parent
-                id "ddn.examples.reuse::model.order"
+                id "sbn.examples.reuse::model.order"
             ordinal 3
             datatype "uuid"
 
 
-element "ddn.examples.reuse::model.order" as "table"
+element "sbn.examples.reuse::model.order" as "table"
     with
-        id "ddn.examples.reuse::model.order"
+        id "sbn.examples.reuse::model.order"
         title "Order"
         members
             item
-                id "ddn.examples.reuse::model.order.created_at"
+                id "sbn.examples.reuse::model.order.created_at"
             item
-                id "ddn.examples.reuse::model.order.updated_at"
+                id "sbn.examples.reuse::model.order.updated_at"
             item
-                id "ddn.examples.reuse::model.order.order_id"
+                id "sbn.examples.reuse::model.order.order_id"
             item
-                id "ddn.examples.reuse::model.order.customer_id"
+                id "sbn.examples.reuse::model.order.customer_id"
         data
             columns
                 item
@@ -382,15 +382,15 @@ element "ddn.examples.reuse::model.order" as "table"
                     item null
 
 
-element "ddn.examples.reuse::model.events" as "queue"
+element "sbn.examples.reuse::model.events" as "queue"
     with
-        id "ddn.examples.reuse::model.events"
+        id "sbn.examples.reuse::model.events"
         title "Order events"
 
 
-relation "ddn.examples.reuse::model.places" as "ref"
+relation "sbn.examples.reuse::model.places" as "ref"
     with
-        id "ddn.examples.reuse::model.places"
+        id "sbn.examples.reuse::model.places"
         title "places"
         properties
             source_mark "zeromany"
@@ -399,14 +399,14 @@ relation "ddn.examples.reuse::model.places" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.examples.reuse::model.order"
+                    id "sbn.examples.reuse::model.order"
                 member
-                    id "ddn.examples.reuse::model.order.customer_id"
+                    id "sbn.examples.reuse::model.order.customer_id"
             item
                 definition
-                    id "ddn.examples.reuse::model.customer"
+                    id "sbn.examples.reuse::model.customer"
                 member
-                    id "ddn.examples.reuse::model.customer.customer_id"
+                    id "sbn.examples.reuse::model.customer.customer_id"
         notes
             item
                 title "Additional source metadata"
@@ -417,19 +417,19 @@ relation "ddn.examples.reuse::model.places" as "ref"
                 format "plain"
 
 
-relation "ddn.examples.reuse::model.logs" as "ref"
+relation "sbn.examples.reuse::model.logs" as "ref"
     with
-        id "ddn.examples.reuse::model.logs"
+        id "sbn.examples.reuse::model.logs"
         title "logs to"
         properties
             enforcement "database"
         endpoints
             item
                 definition
-                    id "ddn.examples.reuse::model.customer"
+                    id "sbn.examples.reuse::model.customer"
             item
                 definition
-                    id "ddn.examples.reuse::model.audit_log"
+                    id "sbn.examples.reuse::model.audit_log"
         notes
             item
                 title "Additional source metadata"
@@ -440,9 +440,9 @@ relation "ddn.examples.reuse::model.logs" as "ref"
                 format "plain"
 
 
-relation "ddn.examples.reuse::model.notifies" as "flow"
+relation "sbn.examples.reuse::model.notifies" as "flow"
     with
-        id "ddn.examples.reuse::model.notifies"
+        id "sbn.examples.reuse::model.notifies"
         title "notifies"
         properties
             motion "pulse"
@@ -451,32 +451,32 @@ relation "ddn.examples.reuse::model.notifies" as "flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.reuse::model.order"
+                    id "sbn.examples.reuse::model.order"
             item
                 definition
-                    id "ddn.examples.reuse::model.events"
+                    id "sbn.examples.reuse::model.events"
 
 
-view "reuse" as "ddn@1"
+view "reuse" as "sbn@1"
     with
         id "reuse"
         title "Reusable presets / customer orders"
         selection
             include
                 item
-                    id "ddn.examples.reuse::model.audit_log"
+                    id "sbn.examples.reuse::model.audit_log"
                 item
-                    id "ddn.examples.reuse::model.customer"
+                    id "sbn.examples.reuse::model.customer"
                 item
-                    id "ddn.examples.reuse::model.order"
+                    id "sbn.examples.reuse::model.order"
                 item
-                    id "ddn.examples.reuse::model.events"
+                    id "sbn.examples.reuse::model.events"
                 item
-                    id "ddn.examples.reuse::model.places"
+                    id "sbn.examples.reuse::model.places"
                 item
-                    id "ddn.examples.reuse::model.logs"
+                    id "sbn.examples.reuse::model.logs"
                 item
-                    id "ddn.examples.reuse::model.notifies"
+                    id "sbn.examples.reuse::model.notifies"
         layout
             algorithm "grid"
             gap 80
@@ -488,9 +488,9 @@ view "reuse" as "ddn@1"
         publication
             id "publication:reuse"
 
-    use "ddn.examples.reuse::model.audit_log" named "appearance:reuse:ddn.examples.reuse::model.audit_log"
+    use "sbn.examples.reuse::model.audit_log" named "appearance:reuse:sbn.examples.reuse::model.audit_log"
         with
-            id "appearance:reuse:ddn.examples.reuse::model.audit_log"
+            id "appearance:reuse:sbn.examples.reuse::model.audit_log"
             body "columns"
             column_visibility
                 field "shown"
@@ -502,9 +502,9 @@ view "reuse" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.reuse::model.customer" named "appearance:reuse:ddn.examples.reuse::model.customer"
+    use "sbn.examples.reuse::model.customer" named "appearance:reuse:sbn.examples.reuse::model.customer"
         with
-            id "appearance:reuse:ddn.examples.reuse::model.customer"
+            id "appearance:reuse:sbn.examples.reuse::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -516,9 +516,9 @@ view "reuse" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.reuse::model.order" named "appearance:reuse:ddn.examples.reuse::model.order"
+    use "sbn.examples.reuse::model.order" named "appearance:reuse:sbn.examples.reuse::model.order"
         with
-            id "appearance:reuse:ddn.examples.reuse::model.order"
+            id "appearance:reuse:sbn.examples.reuse::model.order"
             body "columns"
             column_visibility
                 field "shown"
@@ -530,43 +530,43 @@ view "reuse" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.reuse::model.events" named "appearance:reuse:ddn.examples.reuse::model.events"
+    use "sbn.examples.reuse::model.events" named "appearance:reuse:sbn.examples.reuse::model.events"
         with
-            id "appearance:reuse:ddn.examples.reuse::model.events"
+            id "appearance:reuse:sbn.examples.reuse::model.events"
 
-    use "ddn.examples.reuse::model.places" named "appearance:reuse:ddn.examples.reuse::model.places"
+    use "sbn.examples.reuse::model.places" named "appearance:reuse:sbn.examples.reuse::model.places"
         with
-            id "appearance:reuse:ddn.examples.reuse::model.places"
+            id "appearance:reuse:sbn.examples.reuse::model.places"
 
-    use "ddn.examples.reuse::model.logs" named "appearance:reuse:ddn.examples.reuse::model.logs"
+    use "sbn.examples.reuse::model.logs" named "appearance:reuse:sbn.examples.reuse::model.logs"
         with
-            id "appearance:reuse:ddn.examples.reuse::model.logs"
+            id "appearance:reuse:sbn.examples.reuse::model.logs"
 
-    use "ddn.examples.reuse::model.notifies" named "appearance:reuse:ddn.examples.reuse::model.notifies"
+    use "sbn.examples.reuse::model.notifies" named "appearance:reuse:sbn.examples.reuse::model.notifies"
         with
-            id "appearance:reuse:ddn.examples.reuse::model.notifies"
+            id "appearance:reuse:sbn.examples.reuse::model.notifies"
 
 
-view "traced" as "ddn@1"
+view "traced" as "sbn@1"
     with
         id "traced"
         title "Reusable presets / event trace"
         selection
             include
                 item
-                    id "ddn.examples.reuse::model.audit_log"
+                    id "sbn.examples.reuse::model.audit_log"
                 item
-                    id "ddn.examples.reuse::model.customer"
+                    id "sbn.examples.reuse::model.customer"
                 item
-                    id "ddn.examples.reuse::model.order"
+                    id "sbn.examples.reuse::model.order"
                 item
-                    id "ddn.examples.reuse::model.events"
+                    id "sbn.examples.reuse::model.events"
                 item
-                    id "ddn.examples.reuse::model.places"
+                    id "sbn.examples.reuse::model.places"
                 item
-                    id "ddn.examples.reuse::model.logs"
+                    id "sbn.examples.reuse::model.logs"
                 item
-                    id "ddn.examples.reuse::model.notifies"
+                    id "sbn.examples.reuse::model.notifies"
         layout
             algorithm "grid"
             gap 80
@@ -577,23 +577,23 @@ view "traced" as "ddn@1"
         animation
             steps
                 item
-                    id "ddn.examples.reuse::model.order"
+                    id "sbn.examples.reuse::model.order"
                 item
-                    id "ddn.examples.reuse::model.customer"
+                    id "sbn.examples.reuse::model.customer"
                 item
-                    id "ddn.examples.reuse::model.audit_log"
+                    id "sbn.examples.reuse::model.audit_log"
             marker "square"
             marker_color "#1D4ED8"
             speed 80
             rate 2
             label "Order path"
-            uid "ddn.examples.reuse::traced.order_path"
+            uid "sbn.examples.reuse::traced.order_path"
         publication
             id "publication:traced"
 
-    use "ddn.examples.reuse::model.audit_log" named "appearance:traced:ddn.examples.reuse::model.audit_log"
+    use "sbn.examples.reuse::model.audit_log" named "appearance:traced:sbn.examples.reuse::model.audit_log"
         with
-            id "appearance:traced:ddn.examples.reuse::model.audit_log"
+            id "appearance:traced:sbn.examples.reuse::model.audit_log"
             body "columns"
             column_visibility
                 field "shown"
@@ -605,9 +605,9 @@ view "traced" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.reuse::model.customer" named "appearance:traced:ddn.examples.reuse::model.customer"
+    use "sbn.examples.reuse::model.customer" named "appearance:traced:sbn.examples.reuse::model.customer"
         with
-            id "appearance:traced:ddn.examples.reuse::model.customer"
+            id "appearance:traced:sbn.examples.reuse::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -619,9 +619,9 @@ view "traced" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.reuse::model.order" named "appearance:traced:ddn.examples.reuse::model.order"
+    use "sbn.examples.reuse::model.order" named "appearance:traced:sbn.examples.reuse::model.order"
         with
-            id "appearance:traced:ddn.examples.reuse::model.order"
+            id "appearance:traced:sbn.examples.reuse::model.order"
             body "columns"
             column_visibility
                 field "shown"
@@ -633,18 +633,18 @@ view "traced" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.reuse::model.events" named "appearance:traced:ddn.examples.reuse::model.events"
+    use "sbn.examples.reuse::model.events" named "appearance:traced:sbn.examples.reuse::model.events"
         with
-            id "appearance:traced:ddn.examples.reuse::model.events"
+            id "appearance:traced:sbn.examples.reuse::model.events"
 
-    use "ddn.examples.reuse::model.places" named "appearance:traced:ddn.examples.reuse::model.places"
+    use "sbn.examples.reuse::model.places" named "appearance:traced:sbn.examples.reuse::model.places"
         with
-            id "appearance:traced:ddn.examples.reuse::model.places"
+            id "appearance:traced:sbn.examples.reuse::model.places"
 
-    use "ddn.examples.reuse::model.logs" named "appearance:traced:ddn.examples.reuse::model.logs"
+    use "sbn.examples.reuse::model.logs" named "appearance:traced:sbn.examples.reuse::model.logs"
         with
-            id "appearance:traced:ddn.examples.reuse::model.logs"
+            id "appearance:traced:sbn.examples.reuse::model.logs"
 
-    use "ddn.examples.reuse::model.notifies" named "appearance:traced:ddn.examples.reuse::model.notifies"
+    use "sbn.examples.reuse::model.notifies" named "appearance:traced:sbn.examples.reuse::model.notifies"
         with
-            id "appearance:traced:ddn.examples.reuse::model.notifies"
+            id "appearance:traced:sbn.examples.reuse::model.notifies"

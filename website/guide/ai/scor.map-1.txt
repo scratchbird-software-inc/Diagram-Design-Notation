@@ -1,8 +1,8 @@
-DDN RECIPE scor.map@1: Supply chain map
+SBN RECIPE scor.map@1: Supply chain map
 USE FOR: Which sub-processes and measures does each part of our supply chain have, and who owns them?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Supply as scor.map@1
     element C1 as container
@@ -31,4 +31,4 @@ NOTES:
 - Value and target are shown side by side and never compared. A value is a number, not text.
 - Leave out SCOR practices, metrics catalogues, formulas, benchmark data and any certification claim.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

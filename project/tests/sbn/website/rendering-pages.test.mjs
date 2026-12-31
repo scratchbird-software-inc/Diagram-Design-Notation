@@ -32,7 +32,7 @@ test('the conformance page lists every case', () => {
     const cases = JSON.parse(readFileSync('standard/conformance/cases.json', 'utf8'));
     const html = text('conformance.html');
     for (const c of cases.cases) assert.ok(html.includes(`<code>${c.name}</code>`), c.name);
-    assert.ok(html.includes(`${cases.count} small DDN files`));
+    assert.ok(html.includes(`${cases.count} small SBN files`));
 });
 
 test('a chapter names the page of another chapter as a link', () => {

@@ -1,8 +1,8 @@
-DDN RECIPE dod.sheet@1: Definition of Done sheet
+SBN RECIPE dod.sheet@1: Definition of Done sheet
 USE FOR: What the team agreed "done" means, which criteria the author says were checked for one increment, and what evidence they cite.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Done as dod.sheet@1
     with
@@ -36,4 +36,4 @@ NOTES:
 - Errors: an unknown kind, a link between another pair. Warnings: no version, a bad checked word, a criterion checked yes with no evidence, no criteria.
 - Left out: verification, a done verdict, percentages, differences between versions.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

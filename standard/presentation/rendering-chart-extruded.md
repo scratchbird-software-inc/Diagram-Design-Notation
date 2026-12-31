@@ -55,10 +55,10 @@ The wall is an item of its own, with the target and the source of the bar's item
 ## 3. The depth
 
 - **`depth: <number>`**, from 0 to 2000, is the depth of every mark; without `depth` it is **18**. A number outside 0 to 2000, or that is
-  not a number, is refused by the verifier (the schema, and `DDN-CHART-OPTION`: `Chart extrusion depth must be a channel name or a finite number between 0 and 2000`).
+  not a number, is refused by the verifier (the schema, and `SBN-CHART-OPTION`: `Chart extrusion depth must be a channel name or a finite number between 0 and 2000`).
 - **`depth: "<channel>"`** (a binding written as the others, for example `metadata.x_record.d`) is the depth **of each record**,
   read from the same record the mark was drawn from. **Every record must give a finite number from 0 to 2000**, or the chart is
-  replaced by the message `Every extrusion depth must be finite and between 0 and 2000` (`DDN-CHART-DEPTH`, `chart-iso-error-depth`).
+  replaced by the message `Every extrusion depth must be finite and between 0 and 2000` (`SBN-CHART-DEPTH`, `chart-iso-error-depth`).
 - **A depth of 0** gives that mark **no wall**. A chart whose depths are all 0 has no wall at all, is drawn as the flat chart, and keeps
   the caption of section 7 (`chart-iso-zero`).
 

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:documents"
     with
@@ -27,51 +27,51 @@ publication "publication:documents"
             overflow "report"
 
 
-element "ddn.examples.documents::model.profiles.customer_id" as "field"
+element "sbn.examples.documents::model.profiles.customer_id" as "field"
     with
-        id "ddn.examples.documents::model.profiles.customer_id"
+        id "sbn.examples.documents::model.profiles.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.examples.documents::model.profiles"
+                id "sbn.examples.documents::model.profiles"
             ordinal 0
 
 
-element "ddn.examples.documents::model.profiles.address" as "field"
+element "sbn.examples.documents::model.profiles.address" as "field"
     with
-        id "ddn.examples.documents::model.profiles.address"
+        id "sbn.examples.documents::model.profiles.address"
         title "address"
         content
             parent
-                id "ddn.examples.documents::model.profiles"
+                id "sbn.examples.documents::model.profiles"
             ordinal 1
 
 
-element "ddn.examples.documents::model.profiles.status" as "field"
+element "sbn.examples.documents::model.profiles.status" as "field"
     with
-        id "ddn.examples.documents::model.profiles.status"
+        id "sbn.examples.documents::model.profiles.status"
         title "status"
         properties
             presence "optional"
             nullable true
         content
             parent
-                id "ddn.examples.documents::model.profiles"
+                id "sbn.examples.documents::model.profiles"
             ordinal 2
             nullable true
 
 
-element "ddn.examples.documents::model.profiles" as "collection"
+element "sbn.examples.documents::model.profiles" as "collection"
     with
-        id "ddn.examples.documents::model.profiles"
+        id "sbn.examples.documents::model.profiles"
         title "Customer profiles"
         members
             item
-                id "ddn.examples.documents::model.profiles.customer_id"
+                id "sbn.examples.documents::model.profiles.customer_id"
             item
-                id "ddn.examples.documents::model.profiles.address"
+                id "sbn.examples.documents::model.profiles.address"
             item
-                id "ddn.examples.documents::model.profiles.status"
+                id "sbn.examples.documents::model.profiles.status"
         data
             columns
                 item
@@ -116,47 +116,47 @@ element "ddn.examples.documents::model.profiles" as "collection"
                     item null
 
 
-element "ddn.examples.documents::model.address.street" as "field"
+element "sbn.examples.documents::model.address.street" as "field"
     with
-        id "ddn.examples.documents::model.address.street"
+        id "sbn.examples.documents::model.address.street"
         title "street"
         content
             parent
-                id "ddn.examples.documents::model.address"
+                id "sbn.examples.documents::model.address"
             ordinal 0
 
 
-element "ddn.examples.documents::model.address.city" as "field"
+element "sbn.examples.documents::model.address.city" as "field"
     with
-        id "ddn.examples.documents::model.address.city"
+        id "sbn.examples.documents::model.address.city"
         title "city"
         content
             parent
-                id "ddn.examples.documents::model.address"
+                id "sbn.examples.documents::model.address"
             ordinal 1
 
 
-element "ddn.examples.documents::model.address.postal_code" as "field"
+element "sbn.examples.documents::model.address.postal_code" as "field"
     with
-        id "ddn.examples.documents::model.address.postal_code"
+        id "sbn.examples.documents::model.address.postal_code"
         title "postal_code"
         content
             parent
-                id "ddn.examples.documents::model.address"
+                id "sbn.examples.documents::model.address"
             ordinal 2
 
 
-element "ddn.examples.documents::model.address" as "document"
+element "sbn.examples.documents::model.address" as "document"
     with
-        id "ddn.examples.documents::model.address"
+        id "sbn.examples.documents::model.address"
         title "Embedded address"
         members
             item
-                id "ddn.examples.documents::model.address.street"
+                id "sbn.examples.documents::model.address.street"
             item
-                id "ddn.examples.documents::model.address.city"
+                id "sbn.examples.documents::model.address.city"
             item
-                id "ddn.examples.documents::model.address.postal_code"
+                id "sbn.examples.documents::model.address.postal_code"
         data
             columns
                 item
@@ -201,35 +201,35 @@ element "ddn.examples.documents::model.address" as "document"
                     item null
 
 
-element "ddn.examples.documents::model.contacts.kind" as "field"
+element "sbn.examples.documents::model.contacts.kind" as "field"
     with
-        id "ddn.examples.documents::model.contacts.kind"
+        id "sbn.examples.documents::model.contacts.kind"
         title "kind"
         content
             parent
-                id "ddn.examples.documents::model.contacts"
+                id "sbn.examples.documents::model.contacts"
             ordinal 0
 
 
-element "ddn.examples.documents::model.contacts.value" as "field"
+element "sbn.examples.documents::model.contacts.value" as "field"
     with
-        id "ddn.examples.documents::model.contacts.value"
+        id "sbn.examples.documents::model.contacts.value"
         title "value"
         content
             parent
-                id "ddn.examples.documents::model.contacts"
+                id "sbn.examples.documents::model.contacts"
             ordinal 1
 
 
-element "ddn.examples.documents::model.contacts" as "array"
+element "sbn.examples.documents::model.contacts" as "array"
     with
-        id "ddn.examples.documents::model.contacts"
+        id "sbn.examples.documents::model.contacts"
         title "Contact array"
         members
             item
-                id "ddn.examples.documents::model.contacts.kind"
+                id "sbn.examples.documents::model.contacts.kind"
             item
-                id "ddn.examples.documents::model.contacts.value"
+                id "sbn.examples.documents::model.contacts.value"
         data
             columns
                 item
@@ -267,17 +267,17 @@ element "ddn.examples.documents::model.contacts" as "array"
                     item null
 
 
-element "ddn.examples.documents::model.example" as "sample"
+element "sbn.examples.documents::model.example" as "sample"
     with
-        id "ddn.examples.documents::model.example"
+        id "sbn.examples.documents::model.example"
         title "Absent is not null"
         properties
             mode "synthetic"
             columns
                 item
-                    id "ddn.examples.documents::model.profiles.customer_id"
+                    id "sbn.examples.documents::model.profiles.customer_id"
                 item
-                    id "ddn.examples.documents::model.profiles.status"
+                    id "sbn.examples.documents::model.profiles.status"
             rows
                 item
                     item "C001"
@@ -322,50 +322,50 @@ element "ddn.examples.documents::model.example" as "sample"
                 format "plain"
 
 
-relation "ddn.examples.documents::model.nested" as "emb"
+relation "sbn.examples.documents::model.nested" as "emb"
     with
-        id "ddn.examples.documents::model.nested"
+        id "sbn.examples.documents::model.nested"
         title "embeds"
         endpoints
             item
                 definition
-                    id "ddn.examples.documents::model.profiles"
+                    id "sbn.examples.documents::model.profiles"
             item
                 definition
-                    id "ddn.examples.documents::model.address"
+                    id "sbn.examples.documents::model.address"
 
 
-relation "ddn.examples.documents::model.repeated" as "emb"
+relation "sbn.examples.documents::model.repeated" as "emb"
     with
-        id "ddn.examples.documents::model.repeated"
+        id "sbn.examples.documents::model.repeated"
         title "embeds"
         endpoints
             item
                 definition
-                    id "ddn.examples.documents::model.profiles"
+                    id "sbn.examples.documents::model.profiles"
             item
                 definition
-                    id "ddn.examples.documents::model.contacts"
+                    id "sbn.examples.documents::model.contacts"
 
 
-view "documents" as "ddn@1"
+view "documents" as "sbn@1"
     with
         id "documents"
         title "Document structure / presence versus null"
         selection
             include
                 item
-                    id "ddn.examples.documents::model.profiles"
+                    id "sbn.examples.documents::model.profiles"
                 item
-                    id "ddn.examples.documents::model.address"
+                    id "sbn.examples.documents::model.address"
                 item
-                    id "ddn.examples.documents::model.contacts"
+                    id "sbn.examples.documents::model.contacts"
                 item
-                    id "ddn.examples.documents::model.example"
+                    id "sbn.examples.documents::model.example"
                 item
-                    id "ddn.examples.documents::model.nested"
+                    id "sbn.examples.documents::model.nested"
                 item
-                    id "ddn.examples.documents::model.repeated"
+                    id "sbn.examples.documents::model.repeated"
         layout
             algorithm "grid"
             gap 80
@@ -380,9 +380,9 @@ view "documents" as "ddn@1"
         publication
             id "publication:documents"
 
-    use "ddn.examples.documents::model.profiles" named "appearance:documents:ddn.examples.documents::model.profiles"
+    use "sbn.examples.documents::model.profiles" named "appearance:documents:sbn.examples.documents::model.profiles"
         with
-            id "appearance:documents:ddn.examples.documents::model.profiles"
+            id "appearance:documents:sbn.examples.documents::model.profiles"
             body "columns"
             column_visibility
                 field "shown"
@@ -394,9 +394,9 @@ view "documents" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.documents::model.address" named "appearance:documents:ddn.examples.documents::model.address"
+    use "sbn.examples.documents::model.address" named "appearance:documents:sbn.examples.documents::model.address"
         with
-            id "appearance:documents:ddn.examples.documents::model.address"
+            id "appearance:documents:sbn.examples.documents::model.address"
             body "columns"
             column_visibility
                 field "shown"
@@ -408,9 +408,9 @@ view "documents" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.documents::model.contacts" named "appearance:documents:ddn.examples.documents::model.contacts"
+    use "sbn.examples.documents::model.contacts" named "appearance:documents:sbn.examples.documents::model.contacts"
         with
-            id "appearance:documents:ddn.examples.documents::model.contacts"
+            id "appearance:documents:sbn.examples.documents::model.contacts"
             body "columns"
             column_visibility
                 field "shown"
@@ -422,15 +422,15 @@ view "documents" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.documents::model.example" named "appearance:documents:ddn.examples.documents::model.example"
+    use "sbn.examples.documents::model.example" named "appearance:documents:sbn.examples.documents::model.example"
         with
-            id "appearance:documents:ddn.examples.documents::model.example"
+            id "appearance:documents:sbn.examples.documents::model.example"
             body "columns"
 
-    use "ddn.examples.documents::model.nested" named "appearance:documents:ddn.examples.documents::model.nested"
+    use "sbn.examples.documents::model.nested" named "appearance:documents:sbn.examples.documents::model.nested"
         with
-            id "appearance:documents:ddn.examples.documents::model.nested"
+            id "appearance:documents:sbn.examples.documents::model.nested"
 
-    use "ddn.examples.documents::model.repeated" named "appearance:documents:ddn.examples.documents::model.repeated"
+    use "sbn.examples.documents::model.repeated" named "appearance:documents:sbn.examples.documents::model.repeated"
         with
-            id "appearance:documents:ddn.examples.documents::model.repeated"
+            id "appearance:documents:sbn.examples.documents::model.repeated"

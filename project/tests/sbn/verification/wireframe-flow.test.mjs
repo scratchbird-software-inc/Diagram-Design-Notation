@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
 const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8'));
 const roles=JSON.parse(readFileSync('standard/codex/role-contracts.json','utf8'));
-const example=readFileSync('website/examples/basics/114-screen-flow.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/114-screen-flow.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text){
  const runtime=createRuntime(createCompleteRuntimeOptions());
@@ -32,10 +32,10 @@ async function scene(text){
 const texts=item=>(item.primitives??[]).filter(p=>p.kind==='text').flatMap(p=>p.runs.map(r=>r.text));
 const codes=report=>report.diagnostics.map(d=>d.code);
 
-test('navigation is a native RL25 token admitted by ddn@1 and the screen-flow profile',()=>{
+test('navigation is a native RL25 token admitted by sbn@1 and the screen-flow profile',()=>{
  const token=roles['relation::navigation'];
- assert.equal(token.core,'RL25');assert.deepEqual(token.profiles,['ddn@1','wireframe.flow@1']);
- for(const id of ['ddn@1','wireframe.flow@1']){
+ assert.equal(token.core,'RL25');assert.deepEqual(token.profiles,['sbn@1','wireframe.flow@1']);
+ for(const id of ['sbn@1','wireframe.flow@1']){
   const p=contracts[id],c=p.relation_endpoint_contracts.find(e=>e.role==='navigation');
   assert.ok(p.relation_roles.includes('navigation'),id);assert.deepEqual(c.target_roles,['ui.frame']);assert.ok(c.source_roles.includes('ui.region'));assert.equal(c.member_endpoints,true);
  }

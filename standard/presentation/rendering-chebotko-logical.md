@@ -10,7 +10,7 @@ as wide as its text needs and as high as what is drawn, and nothing is cut, hidd
 A table (role `table`) with its columns as members (role `field`, `content.parent` the table, `content.ordinal` the order): `properties.datatype`, `properties.key` (`partition` or `clustering`),
 `properties.sort` (`asc` or `desc`, for a clustering column), `properties.shape` (`set`, `array` or `map`) and `metadata.x_member.static`. The queries the table serves are in the table's
 `metadata.x_chebotko.queries`: a list of 1 to 24 non-empty texts, exactly as the author wrote them. **No query language is read, parsed or checked.** A table with no `queries` is reported as
-incomplete in a review (`DDN-PROFILE-INCOMPLETE`, a warning; nothing in a draft). Its card has no queries part.
+incomplete in a review (`SBN-PROFILE-INCOMPLETE`, a warning; nothing in a draft). Its card has no queries part.
 
 ## 2. A row
 
@@ -52,4 +52,4 @@ card is 280 wide (the name cell, 280 - 44 = 236 wide, holds the widest text with
 3. **No cross-table lines.** Foreign keys across tables are an exclusion of the profile.
 4. **The double line under the header** (the header's own rule and the top of the first row, 5 apart) is as the other card tables draw it.
 
-`standard/conformance/cases.json` holds every case of this chapter (`chebtab-`, cases 1739 to 1747); `project/tests/ddn/verification/rendering-chebotko.test.mjs` recomputes the card from the text above.
+`standard/conformance/cases.json` holds every case of this chapter (`chebtab-`, cases 1739 to 1747); `project/tests/sbn/verification/rendering-chebotko.test.mjs` recomputes the card from the text above.

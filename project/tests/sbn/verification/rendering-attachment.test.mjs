@@ -5,8 +5,8 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Recomputes the worked examples of standard/presentation/rendering-attachment.md with the reference code.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const g = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/graph-common.js')));
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const g = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/graph-common.js')));
 const node = (id, b, prims = []) => ({definition: {ref: {file: 'f', id}, record: {role: 'object'}}, item: {bounds: b, hitTargets: [{target: {file: 'f', id}, bounds: b}], primitives: prims, transform: [1, 0, 0, 1, 0, 0]}});
 const edge = (route = {}) => ({definition: {file: 'f', record: {endpoints: [{}, {}]}}, appearance: {record: {route}}});
 const A = node('a', {x: 0, y: 0, width: 100, height: 50});

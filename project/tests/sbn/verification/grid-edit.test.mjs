@@ -4,11 +4,11 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 // The edits of the designer's grid panel (designer/src/grid-edit.ts) are pure; what they write must be what the verifier and the drawing accept.
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {projectSnapshot} = await load('presentation');
-const edit = await import(pathToFileURL(resolve(output, 'ddn/packages/designer/src/grid-edit.js')));
+const edit = await import(pathToFileURL(resolve(output, 'sbn/packages/designer/src/grid-edit.js')));
 const quote = value => JSON.stringify(value), pad = n => '    '.repeat(n);
 function emit(key, value, indent, lines) {
     if (value === undefined) return;
@@ -18,14 +18,14 @@ function emit(key, value, indent, lines) {
 }
 const COLUMNS = [{id: 'id', label: 'Id'}, {id: 'name', label: 'Name'}, {id: 'note', label: 'Note'}], ROWS = [['1', 'Ada', 'First program'], ['2', 'Grace', 'First compiler'], ['3', 'Edsger', 'Shortest paths']];
 function tableSource(grid) {
-    const lines = ['version ddn-next-1', '', 'element "d1" as "dataset"', '    with', '        id "d1"', '        title "Data"'];
+    const lines = ['version sbnd_v1.00', '', 'element "d1" as "dataset"', '    with', '        id "d1"', '        title "Data"'];
     emit('data', {columns: COLUMNS, rows: ROWS}, 2, lines);
     lines.push('', 'view "view" as "table.records@1"', '    with', '        id "view"', '        title "Table"', '        selection', '            include empty list');
     emit('projection', {options: {records: [{id: 'd1'}], ...(grid ? {grid} : {})}}, 2, lines);
     lines.push('        background', '            color "#ffffff"', '');
     return lines.join('\n');
 }
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true}]});
 async function verify(text) { const r = createRuntime(createCompleteRuntimeOptions()); try { return await r.verifier.verifySources(source(text), {scope: {kind: 'workarea'}, purpose: 'design', level: 'semantic'}); } finally { r.destroy(); } }
 async function draw(text) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
@@ -93,7 +93,7 @@ test('what the panel writes is what the verifier and the drawing accept: a merge
     assert.deepEqual(drawn.diagnostics, []);
     // The panel does not know the size of the table; the verifier does, and says so.
     const outside = await verify(tableSource(ok(edit.mergeCells(grid, 0, 3, 1, 5))));
-    assert.ok(codes(outside.diagnostics, 'error').includes('DDN-GRID-MERGE'), JSON.stringify(outside.diagnostics));
+    assert.ok(codes(outside.diagnostics, 'error').includes('SBN-GRID-MERGE'), JSON.stringify(outside.diagnostics));
 });
 
 test('the padding of one side: a number or x and y stay what they mean for the other sides; an empty padding goes away', () => {

@@ -1,4 +1,4 @@
-// Builds the DDN text of a map for tests and for the examples of website/examples/basics/136 to 139: the GeoJSON is written in the file, in the
+// Builds the SBN text of a map for tests and for the examples of website/examples/basics/136 to 139: the GeoJSON is written in the file, in the
 // `geography` field of a record that the view names.
 const quote = value => JSON.stringify(value);
 const pad = n => '    '.repeat(n);
@@ -10,7 +10,7 @@ function emit(key, value, indent, lines) {
 }
 /** profile: 'geo.outline@1' | 'geo.symbols@1' | 'geo.choropleth@1'; rows: the records of a data mark, each {title?, ...fields}. */
 export function geoSource({ profile = 'geo.outline@1', title = 'Map', geography, rows = [], options = {}, role = 'record' }) {
-    const lines = ['version ddn-next-1', ''];
+    const lines = ['version sbnd_v1.00', ''];
     lines.push(`element "geography" as ${quote(role)}`, '    with', '        id "geography"', '        title "Geography"');
     emit('metadata', { x_record: { geography } }, 2, lines); lines.push('');
     rows.forEach((row, i) => {

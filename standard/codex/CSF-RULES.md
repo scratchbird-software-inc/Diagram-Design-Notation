@@ -7,7 +7,7 @@ conformance to anything, never scores or rates maturity, never says that a profi
 ## What this version covers, and what it does not
 
 The catalogue entry says "NIST CSF 2.0 current/target profile records, outcome mappings, evidence and improvement gaps" and excludes "NIST certification or an automatic numeric maturity/compliance
-score". DDN is a notation, so **this profile writes down a record; it does not assess anything**. The outcome identifiers (for example `GV.OC-01`), the function names, the statements and the
+score". SBN is a notation, so **this profile writes down a record; it does not assess anything**. The outcome identifiers (for example `GV.OC-01`), the function names, the statements and the
 state names are **text the author writes, drawn as written**. Nothing is checked against the framework.
 
 **Not in version 1:** the NIST CSF outcome catalogue itself, tiers, implementation examples, informative references, automatic numeric maturity or compliance scores, certification, comparing two
@@ -65,13 +65,13 @@ function, no average, and no statement that the profile is complete, compliant o
 
 | Code | When |
 |---|---|
-| `DDN-CSF-PROFILE` | No `csf_profile`: a warning while drafting, an error in a review |
-| `DDN-CSF-LEVELS` | `csf_levels` has fewer than two different names or repeats a name: an error. It is missing: a warning while drafting, an error in a review |
-| `DDN-CSF-STATE` | A `current` or `target` that is not one of the levels: an error (checked when the levels are written). A missing `current` or `target`: a warning while drafting, an error in a review |
-| `DDN-CSF-KIND` | An unknown `x_csf.kind`: an error |
-| `DDN-CSF-EVIDENCE` | An outcome whose current state is above the lowest level and that has no evidence ("state claimed without evidence"): a warning |
-| `DDN-CSF-ACTION` | An outcome below its target with no action: a warning |
-| `DDN-CSF-DUPLICATE` | Two outcomes with the same identifier text (compared as above): a warning |
-| `DDN-CSF-EMPTY` | No outcome: a warning |
+| `SBN-CSF-PROFILE` | No `csf_profile`: a warning while drafting, an error in a review |
+| `SBN-CSF-LEVELS` | `csf_levels` has fewer than two different names or repeats a name: an error. It is missing: a warning while drafting, an error in a review |
+| `SBN-CSF-STATE` | A `current` or `target` that is not one of the levels: an error (checked when the levels are written). A missing `current` or `target`: a warning while drafting, an error in a review |
+| `SBN-CSF-KIND` | An unknown `x_csf.kind`: an error |
+| `SBN-CSF-EVIDENCE` | An outcome whose current state is above the lowest level and that has no evidence ("state claimed without evidence"): a warning |
+| `SBN-CSF-ACTION` | An outcome below its target with no action: a warning |
+| `SBN-CSF-DUPLICATE` | Two outcomes with the same identifier text (compared as above): a warning |
+| `SBN-CSF-EMPTY` | No outcome: a warning |
 
 There is deliberately **no diagnostic about the number of outcomes, about coverage of the framework, or about any score**: the author chooses which outcomes to include.

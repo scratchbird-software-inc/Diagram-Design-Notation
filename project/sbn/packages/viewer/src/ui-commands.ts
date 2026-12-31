@@ -22,7 +22,7 @@ export interface UICommand {
 }
 
 const registries = new WeakMap<Element, Map<string, UICommand>>();
-export const UI_COMMANDS_CHANGED = 'ddn:commands-changed';
+export const UI_COMMANDS_CHANGED = 'sbn:commands-changed';
 
 /** Registers commands on a host element; returns a function that removes them. */
 export function registerUICommands(host: Element, commands: readonly UICommand[]): () => void {
@@ -42,7 +42,7 @@ export function registerUICommands(host: Element, commands: readonly UICommand[]
 export function findUICommand(root: Element, id: string): UICommand | undefined {
     const own = registries.get(root)?.get(id);
     if (own) return own;
-    for (const element of root.querySelectorAll('[data-ddn-commands]')) {
+    for (const element of root.querySelectorAll('[data-sbn-commands]')) {
         const found = registries.get(element)?.get(id);
         if (found) return found;
     }
@@ -51,14 +51,14 @@ export function findUICommand(root: Element, id: string): UICommand | undefined 
 
 export function listUICommands(root: Element): UICommand[] {
     const result = new Map<string, UICommand>();
-    for (const element of [root, ...root.querySelectorAll('[data-ddn-commands]')])
+    for (const element of [root, ...root.querySelectorAll('[data-sbn-commands]')])
         for (const [id, command] of registries.get(element) ?? []) if (!result.has(id)) result.set(id, command);
     return [...result.values()];
 }
 
 /** Tells hosts that enabled/checked/value states may have changed. */
 export function notifyUICommands(host: Element): void {
-    host.setAttribute('data-ddn-commands', '');
+    host.setAttribute('data-sbn-commands', '');
     host.dispatchEvent(new CustomEvent(UI_COMMANDS_CHANGED, { bubbles: true }));
 }
 

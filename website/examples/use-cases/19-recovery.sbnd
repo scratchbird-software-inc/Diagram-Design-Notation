@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,69 +26,69 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.recovery::model.backup" as "backup"
+element "sbn.usecases.recovery::model.backup" as "backup"
     with
-        id "ddn.usecases.recovery::model.backup"
+        id "sbn.usecases.recovery::model.backup"
         title "Full backup artifact"
         description "A synthetic backup-artifact definition; test evidence would be a separate assertion."
 
 
-element "ddn.usecases.recovery::model.restore" as "activity"
+element "sbn.usecases.recovery::model.restore" as "activity"
     with
-        id "ddn.usecases.recovery::model.restore"
+        id "sbn.usecases.recovery::model.restore"
         title "Restore into isolation"
 
 
-element "ddn.usecases.recovery::model.target" as "database"
+element "sbn.usecases.recovery::model.target" as "database"
     with
-        id "ddn.usecases.recovery::model.target"
+        id "sbn.usecases.recovery::model.target"
         title "Restored database"
         properties
             level "instance"
 
 
-relation "ddn.usecases.recovery::model.r_restore" as "restore"
+relation "sbn.usecases.recovery::model.r_restore" as "restore"
     with
-        id "ddn.usecases.recovery::model.r_restore"
+        id "sbn.usecases.recovery::model.r_restore"
         title "restores into"
         endpoints
             item
                 definition
-                    id "ddn.usecases.recovery::model.backup"
+                    id "sbn.usecases.recovery::model.backup"
             item
                 definition
-                    id "ddn.usecases.recovery::model.restore"
+                    id "sbn.usecases.recovery::model.restore"
 
 
-relation "ddn.usecases.recovery::model.r_output" as "write"
+relation "sbn.usecases.recovery::model.r_output" as "write"
     with
-        id "ddn.usecases.recovery::model.r_output"
+        id "sbn.usecases.recovery::model.r_output"
         title "writes output to"
         endpoints
             item
                 definition
-                    id "ddn.usecases.recovery::model.restore"
+                    id "sbn.usecases.recovery::model.restore"
             item
                 definition
-                    id "ddn.usecases.recovery::model.target"
+                    id "sbn.usecases.recovery::model.target"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "19 / Backup and restore design"
         selection
             include
                 item
-                    id "ddn.usecases.recovery::model.backup"
+                    id "sbn.usecases.recovery::model.backup"
                 item
-                    id "ddn.usecases.recovery::model.restore"
+                    id "sbn.usecases.recovery::model.restore"
                 item
-                    id "ddn.usecases.recovery::model.target"
+                    id "sbn.usecases.recovery::model.target"
                 item
-                    id "ddn.usecases.recovery::model.r_restore"
+                    id "sbn.usecases.recovery::model.r_restore"
                 item
-                    id "ddn.usecases.recovery::model.r_output"
+                    id "sbn.usecases.recovery::model.r_output"
         layout
             algorithm "grid"
             gap 120
@@ -103,23 +103,23 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.recovery::model.backup" named "appearance:diagram:ddn.usecases.recovery::model.backup"
+    use "sbn.usecases.recovery::model.backup" named "appearance:diagram:sbn.usecases.recovery::model.backup"
         with
-            id "appearance:diagram:ddn.usecases.recovery::model.backup"
+            id "appearance:diagram:sbn.usecases.recovery::model.backup"
             body "notes"
 
-    use "ddn.usecases.recovery::model.restore" named "appearance:diagram:ddn.usecases.recovery::model.restore"
+    use "sbn.usecases.recovery::model.restore" named "appearance:diagram:sbn.usecases.recovery::model.restore"
         with
-            id "appearance:diagram:ddn.usecases.recovery::model.restore"
+            id "appearance:diagram:sbn.usecases.recovery::model.restore"
 
-    use "ddn.usecases.recovery::model.target" named "appearance:diagram:ddn.usecases.recovery::model.target"
+    use "sbn.usecases.recovery::model.target" named "appearance:diagram:sbn.usecases.recovery::model.target"
         with
-            id "appearance:diagram:ddn.usecases.recovery::model.target"
+            id "appearance:diagram:sbn.usecases.recovery::model.target"
 
-    use "ddn.usecases.recovery::model.r_restore" named "appearance:diagram:ddn.usecases.recovery::model.r_restore"
+    use "sbn.usecases.recovery::model.r_restore" named "appearance:diagram:sbn.usecases.recovery::model.r_restore"
         with
-            id "appearance:diagram:ddn.usecases.recovery::model.r_restore"
+            id "appearance:diagram:sbn.usecases.recovery::model.r_restore"
 
-    use "ddn.usecases.recovery::model.r_output" named "appearance:diagram:ddn.usecases.recovery::model.r_output"
+    use "sbn.usecases.recovery::model.r_output" named "appearance:diagram:sbn.usecases.recovery::model.r_output"
         with
-            id "appearance:diagram:ddn.usecases.recovery::model.r_output"
+            id "appearance:diagram:sbn.usecases.recovery::model.r_output"

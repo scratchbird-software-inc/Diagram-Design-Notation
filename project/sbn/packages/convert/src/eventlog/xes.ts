@@ -5,8 +5,8 @@
 // Export: one trace for each case; an event with a start time is written as a start event and a complete event.
 import { Notes, type ConversionResult } from '../common.js';
 import { attr, kid, kids, parseXml, type XNode } from '../bpmn/xml.js';
-import type { TextExport } from '../ddn-read.js';
-import { EVENT_VIEWS, eventsToDdn, isEventView, readEvents, type EventViewName, type RawEvent } from './events.js';
+import type { TextExport } from '../sbn-read.js';
+import { EVENT_VIEWS, eventsToSbn, isEventView, readEvents, type EventViewName, type RawEvent } from './events.js';
 
 export interface XesOptions {
     /** Which diagram type to write the events into (default: discovery). */
@@ -20,11 +20,11 @@ const xesAttr = (node: XNode, key: string): string | undefined => {
     return undefined;
 };
 
-/** Convert an XES event log to DDN. Never throws. */
+/** Convert an XES event log to SBN. Never throws. */
 export function fromXes(source: string, options: XesOptions = {}): ConversionResult {
     const notes = new Notes();
     const view: EventViewName = options.view === undefined ? 'discovery' : isEventView(options.view) ? options.view : 'discovery';
-    const empty = (message: string): ConversionResult => ({ ddn: '', diagram: 'xes', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
+    const empty = (message: string): ConversionResult => ({ sbn: '', diagram: 'xes', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
     try {
         if (options.view !== undefined && !isEventView(options.view)) return empty(`"${options.view}" is not an event view; use discovery, conformance or performance`);
         const text = String(source ?? '');
@@ -65,13 +65,13 @@ export function fromXes(source: string, options: XesOptions = {}): ConversionRes
         });
         for (const [key, e] of dropped) notes.dropped(e.line, key === 'start without complete' ? `${e.count} start event${e.count === 1 ? '' : 's'} with no complete event after ${e.count === 1 ? 'it' : 'them'} ${e.count === 1 ? 'is' : 'are'} not carried (the first trace is reported here)` : `${e.count} event${e.count === 1 ? '' : 's'} with the lifecycle transition "${key.slice(11)}" ${e.count === 1 ? 'is' : 'are'} not carried: only start and complete are read (the first is reported here)`);
         if (unnamed) notes.approximated(0, `${unnamed} trace${unnamed === 1 ? ' has' : 's have'} no concept:name and ${unnamed === 1 ? 'is' : 'are'} called "trace N" by position`);
-        if (repeated) notes.approximated(0, `${repeated} trace${repeated === 1 ? ' has' : 's have'} the same concept:name as an earlier trace; DDN joins events with one case name into one case`);
-        if (resources) notes.dropped(0, `The org:resource of ${resources} event${resources === 1 ? '' : 's'} is not carried: a DDN event holds a case, an activity, a finish time and a start time only`);
+        if (repeated) notes.approximated(0, `${repeated} trace${repeated === 1 ? ' has' : 's have'} the same concept:name as an earlier trace; SBN joins events with one case name into one case`);
+        if (resources) notes.dropped(0, `The org:resource of ${resources} event${resources === 1 ? '' : 's'} is not carried: a SBN event holds a case, an activity, a finish time and a start time only`);
         if (extra) notes.dropped(0, 'Other attributes of events (and attributes of traces and of the log) are not carried');
         if (!events.length) return empty('The log has no event that can be carried');
-        const result = eventsToDdn(events, view, title, notes);
+        const result = eventsToSbn(events, view, title, notes);
         if (!result.carried) return empty('No event could be carried');
-        return { ddn: result.ddn, diagram: 'xes', profile: EVENT_VIEWS[view].profile, report: notes.list };
+        return { sbn: result.sbnd, diagram: 'xes', profile: EVENT_VIEWS[view].profile, report: notes.list };
     } catch (error) {
         return empty('The file could not be read: ' + (error instanceof Error ? error.message : String(error)));
     }
@@ -79,12 +79,12 @@ export function fromXes(source: string, options: XesOptions = {}): ConversionRes
 
 const esc = (v: string): string => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\t/g, '&#9;').replace(/\n/g, '&#10;').replace(/\r/g, '&#13;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, ' ');
 
-/** Export the events of the first event-log view of DDN text as XES. Never throws. */
-export function toXes(ddn: string): TextExport {
+/** Export the events of the first event-log view of SBN text as XES. Never throws. */
+export function toXes(sbn: string): TextExport {
     const notes = new Notes();
     const fail = (message: string, profile?: string): TextExport => ({ text: '', format: 'xes', ...(profile ? { profile } : {}), report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
     try {
-        const read = readEvents(ddn, notes);
+        const read = readEvents(sbn, notes);
         if (!read) return fail('Nothing was exported');
         if (!read.log.cases.length) return fail('The view has no event to export', read.view.profile);
         const byName = new Map(read.events.map(e => [e.name, e]));
@@ -117,6 +117,6 @@ export function toXes(ddn: string): TextExport {
         if (lifecycle) notes.approximated(0, 'An event with a start time is written as a start event and a complete event; reading it back pairs each start with the next complete of the same activity in the case (events of one activity that overlap in a case may be paired differently)');
         return { text: x, format: 'xes', profile: read.view.profile, report: notes.list };
     } catch (error) {
-        return fail('The DDN text could not be exported: ' + (error instanceof Error ? error.message : String(error)));
+        return fail('The SBN text could not be exported: ' + (error instanceof Error ? error.message : String(error)));
     }
 }

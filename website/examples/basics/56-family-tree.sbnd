@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:family"
     with
@@ -16,135 +16,135 @@ publication "publication:family"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.familytree::m.alex" as "family.person"
+element "sbn.examples.familytree::m.alex" as "family.person"
     with
-        id "ddn.examples.familytree::m.alex"
+        id "sbn.examples.familytree::m.alex"
         title "Alex"
         metadata
             x_birth 1948
             x_death 2019
 
 
-element "ddn.examples.familytree::m.miriam" as "family.person"
+element "sbn.examples.familytree::m.miriam" as "family.person"
     with
-        id "ddn.examples.familytree::m.miriam"
+        id "sbn.examples.familytree::m.miriam"
         title "Miriam"
         metadata
             x_birth 1951
 
 
-element "ddn.examples.familytree::m.union_am" as "family.union"
+element "sbn.examples.familytree::m.union_am" as "family.union"
     with
-        id "ddn.examples.familytree::m.union_am"
+        id "sbn.examples.familytree::m.union_am"
         title "union_am"
 
 
-element "ddn.examples.familytree::m.sam" as "family.person"
+element "sbn.examples.familytree::m.sam" as "family.person"
     with
-        id "ddn.examples.familytree::m.sam"
+        id "sbn.examples.familytree::m.sam"
         title "Sam"
         metadata
             x_birth 1976
 
 
-element "ddn.examples.familytree::m.jo" as "family.person"
+element "sbn.examples.familytree::m.jo" as "family.person"
     with
-        id "ddn.examples.familytree::m.jo"
+        id "sbn.examples.familytree::m.jo"
         title "Jo"
         metadata
             x_birth 1978
 
 
-element "ddn.examples.familytree::m.union_sj" as "family.union"
+element "sbn.examples.familytree::m.union_sj" as "family.union"
     with
-        id "ddn.examples.familytree::m.union_sj"
+        id "sbn.examples.familytree::m.union_sj"
         title "union_sj"
 
 
-element "ddn.examples.familytree::m.robin" as "family.person"
+element "sbn.examples.familytree::m.robin" as "family.person"
     with
-        id "ddn.examples.familytree::m.robin"
+        id "sbn.examples.familytree::m.robin"
         title "Robin"
         metadata
             x_birth 2005
 
 
-relation "ddn.examples.familytree::m.partner_alex" as "family.partner_of"
+relation "sbn.examples.familytree::m.partner_alex" as "family.partner_of"
     with
-        id "ddn.examples.familytree::m.partner_alex"
+        id "sbn.examples.familytree::m.partner_alex"
         title "partner of"
         endpoints
             item
                 definition
-                    id "ddn.examples.familytree::m.alex"
+                    id "sbn.examples.familytree::m.alex"
             item
                 definition
-                    id "ddn.examples.familytree::m.union_am"
+                    id "sbn.examples.familytree::m.union_am"
 
 
-relation "ddn.examples.familytree::m.partner_miriam" as "family.partner_of"
+relation "sbn.examples.familytree::m.partner_miriam" as "family.partner_of"
     with
-        id "ddn.examples.familytree::m.partner_miriam"
+        id "sbn.examples.familytree::m.partner_miriam"
         title "partner of"
         endpoints
             item
                 definition
-                    id "ddn.examples.familytree::m.miriam"
+                    id "sbn.examples.familytree::m.miriam"
             item
                 definition
-                    id "ddn.examples.familytree::m.union_am"
+                    id "sbn.examples.familytree::m.union_am"
 
 
-relation "ddn.examples.familytree::m.partner_sam" as "family.partner_of"
+relation "sbn.examples.familytree::m.partner_sam" as "family.partner_of"
     with
-        id "ddn.examples.familytree::m.partner_sam"
+        id "sbn.examples.familytree::m.partner_sam"
         title "partner of"
         endpoints
             item
                 definition
-                    id "ddn.examples.familytree::m.sam"
+                    id "sbn.examples.familytree::m.sam"
             item
                 definition
-                    id "ddn.examples.familytree::m.union_sj"
+                    id "sbn.examples.familytree::m.union_sj"
 
 
-relation "ddn.examples.familytree::m.partner_jo" as "family.partner_of"
+relation "sbn.examples.familytree::m.partner_jo" as "family.partner_of"
     with
-        id "ddn.examples.familytree::m.partner_jo"
+        id "sbn.examples.familytree::m.partner_jo"
         title "partner of"
         endpoints
             item
                 definition
-                    id "ddn.examples.familytree::m.jo"
+                    id "sbn.examples.familytree::m.jo"
             item
                 definition
-                    id "ddn.examples.familytree::m.union_sj"
+                    id "sbn.examples.familytree::m.union_sj"
 
 
-relation "ddn.examples.familytree::m.child_sam" as "family.parent_of"
+relation "sbn.examples.familytree::m.child_sam" as "family.parent_of"
     with
-        id "ddn.examples.familytree::m.child_sam"
+        id "sbn.examples.familytree::m.child_sam"
         title "parent of"
         endpoints
             item
                 definition
-                    id "ddn.examples.familytree::m.union_am"
+                    id "sbn.examples.familytree::m.union_am"
             item
                 definition
-                    id "ddn.examples.familytree::m.sam"
+                    id "sbn.examples.familytree::m.sam"
 
 
-relation "ddn.examples.familytree::m.child_robin" as "family.parent_of"
+relation "sbn.examples.familytree::m.child_robin" as "family.parent_of"
     with
-        id "ddn.examples.familytree::m.child_robin"
+        id "sbn.examples.familytree::m.child_robin"
         title "parent of"
         endpoints
             item
                 definition
-                    id "ddn.examples.familytree::m.union_sj"
+                    id "sbn.examples.familytree::m.union_sj"
             item
                 definition
-                    id "ddn.examples.familytree::m.robin"
+                    id "sbn.examples.familytree::m.robin"
 
 
 view "family" as "family.tree@1"
@@ -154,31 +154,31 @@ view "family" as "family.tree@1"
         selection
             include
                 item
-                    id "ddn.examples.familytree::m.alex"
+                    id "sbn.examples.familytree::m.alex"
                 item
-                    id "ddn.examples.familytree::m.miriam"
+                    id "sbn.examples.familytree::m.miriam"
                 item
-                    id "ddn.examples.familytree::m.union_am"
+                    id "sbn.examples.familytree::m.union_am"
                 item
-                    id "ddn.examples.familytree::m.sam"
+                    id "sbn.examples.familytree::m.sam"
                 item
-                    id "ddn.examples.familytree::m.jo"
+                    id "sbn.examples.familytree::m.jo"
                 item
-                    id "ddn.examples.familytree::m.union_sj"
+                    id "sbn.examples.familytree::m.union_sj"
                 item
-                    id "ddn.examples.familytree::m.robin"
+                    id "sbn.examples.familytree::m.robin"
                 item
-                    id "ddn.examples.familytree::m.partner_alex"
+                    id "sbn.examples.familytree::m.partner_alex"
                 item
-                    id "ddn.examples.familytree::m.partner_miriam"
+                    id "sbn.examples.familytree::m.partner_miriam"
                 item
-                    id "ddn.examples.familytree::m.partner_sam"
+                    id "sbn.examples.familytree::m.partner_sam"
                 item
-                    id "ddn.examples.familytree::m.partner_jo"
+                    id "sbn.examples.familytree::m.partner_jo"
                 item
-                    id "ddn.examples.familytree::m.child_sam"
+                    id "sbn.examples.familytree::m.child_sam"
                 item
-                    id "ddn.examples.familytree::m.child_robin"
+                    id "sbn.examples.familytree::m.child_robin"
         layout
             algorithm "layered"
             direction "down"
@@ -189,54 +189,54 @@ view "family" as "family.tree@1"
         publication
             id "publication:family"
 
-    use "ddn.examples.familytree::m.alex" named "appearance:family:ddn.examples.familytree::m.alex"
+    use "sbn.examples.familytree::m.alex" named "appearance:family:sbn.examples.familytree::m.alex"
         with
-            id "appearance:family:ddn.examples.familytree::m.alex"
+            id "appearance:family:sbn.examples.familytree::m.alex"
 
-    use "ddn.examples.familytree::m.miriam" named "appearance:family:ddn.examples.familytree::m.miriam"
+    use "sbn.examples.familytree::m.miriam" named "appearance:family:sbn.examples.familytree::m.miriam"
         with
-            id "appearance:family:ddn.examples.familytree::m.miriam"
+            id "appearance:family:sbn.examples.familytree::m.miriam"
 
-    use "ddn.examples.familytree::m.union_am" named "appearance:family:ddn.examples.familytree::m.union_am"
+    use "sbn.examples.familytree::m.union_am" named "appearance:family:sbn.examples.familytree::m.union_am"
         with
-            id "appearance:family:ddn.examples.familytree::m.union_am"
+            id "appearance:family:sbn.examples.familytree::m.union_am"
 
-    use "ddn.examples.familytree::m.sam" named "appearance:family:ddn.examples.familytree::m.sam"
+    use "sbn.examples.familytree::m.sam" named "appearance:family:sbn.examples.familytree::m.sam"
         with
-            id "appearance:family:ddn.examples.familytree::m.sam"
+            id "appearance:family:sbn.examples.familytree::m.sam"
 
-    use "ddn.examples.familytree::m.jo" named "appearance:family:ddn.examples.familytree::m.jo"
+    use "sbn.examples.familytree::m.jo" named "appearance:family:sbn.examples.familytree::m.jo"
         with
-            id "appearance:family:ddn.examples.familytree::m.jo"
+            id "appearance:family:sbn.examples.familytree::m.jo"
 
-    use "ddn.examples.familytree::m.union_sj" named "appearance:family:ddn.examples.familytree::m.union_sj"
+    use "sbn.examples.familytree::m.union_sj" named "appearance:family:sbn.examples.familytree::m.union_sj"
         with
-            id "appearance:family:ddn.examples.familytree::m.union_sj"
+            id "appearance:family:sbn.examples.familytree::m.union_sj"
 
-    use "ddn.examples.familytree::m.robin" named "appearance:family:ddn.examples.familytree::m.robin"
+    use "sbn.examples.familytree::m.robin" named "appearance:family:sbn.examples.familytree::m.robin"
         with
-            id "appearance:family:ddn.examples.familytree::m.robin"
+            id "appearance:family:sbn.examples.familytree::m.robin"
 
-    use "ddn.examples.familytree::m.partner_alex" named "appearance:family:ddn.examples.familytree::m.partner_alex"
+    use "sbn.examples.familytree::m.partner_alex" named "appearance:family:sbn.examples.familytree::m.partner_alex"
         with
-            id "appearance:family:ddn.examples.familytree::m.partner_alex"
+            id "appearance:family:sbn.examples.familytree::m.partner_alex"
 
-    use "ddn.examples.familytree::m.partner_miriam" named "appearance:family:ddn.examples.familytree::m.partner_miriam"
+    use "sbn.examples.familytree::m.partner_miriam" named "appearance:family:sbn.examples.familytree::m.partner_miriam"
         with
-            id "appearance:family:ddn.examples.familytree::m.partner_miriam"
+            id "appearance:family:sbn.examples.familytree::m.partner_miriam"
 
-    use "ddn.examples.familytree::m.partner_sam" named "appearance:family:ddn.examples.familytree::m.partner_sam"
+    use "sbn.examples.familytree::m.partner_sam" named "appearance:family:sbn.examples.familytree::m.partner_sam"
         with
-            id "appearance:family:ddn.examples.familytree::m.partner_sam"
+            id "appearance:family:sbn.examples.familytree::m.partner_sam"
 
-    use "ddn.examples.familytree::m.partner_jo" named "appearance:family:ddn.examples.familytree::m.partner_jo"
+    use "sbn.examples.familytree::m.partner_jo" named "appearance:family:sbn.examples.familytree::m.partner_jo"
         with
-            id "appearance:family:ddn.examples.familytree::m.partner_jo"
+            id "appearance:family:sbn.examples.familytree::m.partner_jo"
 
-    use "ddn.examples.familytree::m.child_sam" named "appearance:family:ddn.examples.familytree::m.child_sam"
+    use "sbn.examples.familytree::m.child_sam" named "appearance:family:sbn.examples.familytree::m.child_sam"
         with
-            id "appearance:family:ddn.examples.familytree::m.child_sam"
+            id "appearance:family:sbn.examples.familytree::m.child_sam"
 
-    use "ddn.examples.familytree::m.child_robin" named "appearance:family:ddn.examples.familytree::m.child_robin"
+    use "sbn.examples.familytree::m.child_robin" named "appearance:family:sbn.examples.familytree::m.child_robin"
         with
-            id "appearance:family:ddn.examples.familytree::m.child_robin"
+            id "appearance:family:sbn.examples.familytree::m.child_robin"

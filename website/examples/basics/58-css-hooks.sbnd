@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:hooks"
     with
@@ -16,38 +16,38 @@ publication "publication:hooks"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.css-hooks::shop.orders.order_id" as "field"
+element "sbn.examples.css-hooks::shop.orders.order_id" as "field"
     with
-        id "ddn.examples.css-hooks::shop.orders.order_id"
+        id "sbn.examples.css-hooks::shop.orders.order_id"
         title "order_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.css-hooks::shop.orders"
+                id "sbn.examples.css-hooks::shop.orders"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.css-hooks::shop.orders.status" as "field"
+element "sbn.examples.css-hooks::shop.orders.status" as "field"
     with
-        id "ddn.examples.css-hooks::shop.orders.status"
+        id "sbn.examples.css-hooks::shop.orders.status"
         title "status"
         content
             parent
-                id "ddn.examples.css-hooks::shop.orders"
+                id "sbn.examples.css-hooks::shop.orders"
             ordinal 1
 
 
-element "ddn.examples.css-hooks::shop.orders" as "table"
+element "sbn.examples.css-hooks::shop.orders" as "table"
     with
-        id "ddn.examples.css-hooks::shop.orders"
+        id "sbn.examples.css-hooks::shop.orders"
         title "Orders"
         members
             item
-                id "ddn.examples.css-hooks::shop.orders.order_id"
+                id "sbn.examples.css-hooks::shop.orders.order_id"
             item
-                id "ddn.examples.css-hooks::shop.orders.status"
+                id "sbn.examples.css-hooks::shop.orders.status"
         data
             columns
                 item
@@ -85,38 +85,38 @@ element "ddn.examples.css-hooks::shop.orders" as "table"
                     item null
 
 
-element "ddn.examples.css-hooks::shop.invoices.invoice_id" as "field"
+element "sbn.examples.css-hooks::shop.invoices.invoice_id" as "field"
     with
-        id "ddn.examples.css-hooks::shop.invoices.invoice_id"
+        id "sbn.examples.css-hooks::shop.invoices.invoice_id"
         title "invoice_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.css-hooks::shop.invoices"
+                id "sbn.examples.css-hooks::shop.invoices"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.css-hooks::shop.invoices.total" as "field"
+element "sbn.examples.css-hooks::shop.invoices.total" as "field"
     with
-        id "ddn.examples.css-hooks::shop.invoices.total"
+        id "sbn.examples.css-hooks::shop.invoices.total"
         title "total"
         content
             parent
-                id "ddn.examples.css-hooks::shop.invoices"
+                id "sbn.examples.css-hooks::shop.invoices"
             ordinal 1
 
 
-element "ddn.examples.css-hooks::shop.invoices" as "table"
+element "sbn.examples.css-hooks::shop.invoices" as "table"
     with
-        id "ddn.examples.css-hooks::shop.invoices"
+        id "sbn.examples.css-hooks::shop.invoices"
         title "Invoices"
         members
             item
-                id "ddn.examples.css-hooks::shop.invoices.invoice_id"
+                id "sbn.examples.css-hooks::shop.invoices.invoice_id"
             item
-                id "ddn.examples.css-hooks::shop.invoices.total"
+                id "sbn.examples.css-hooks::shop.invoices.total"
         data
             columns
                 item
@@ -154,55 +154,55 @@ element "ddn.examples.css-hooks::shop.invoices" as "table"
                     item null
 
 
-element "ddn.examples.css-hooks::shop.audit" as "cache"
+element "sbn.examples.css-hooks::shop.audit" as "cache"
     with
-        id "ddn.examples.css-hooks::shop.audit"
+        id "sbn.examples.css-hooks::shop.audit"
         title "Audit cache"
-        description "Script-level kind choice: page CSS on .ddn-kind-tbl does not apply here."
+        description "Script-level kind choice: page CSS on .sbn-kind-tbl does not apply here."
 
 
-relation "ddn.examples.css-hooks::shop.billed" as "publish"
+relation "sbn.examples.css-hooks::shop.billed" as "publish"
     with
-        id "ddn.examples.css-hooks::shop.billed"
+        id "sbn.examples.css-hooks::shop.billed"
         title "publishes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.css-hooks::shop.orders"
+                    id "sbn.examples.css-hooks::shop.orders"
             item
                 definition
-                    id "ddn.examples.css-hooks::shop.invoices"
+                    id "sbn.examples.css-hooks::shop.invoices"
 
 
-relation "ddn.examples.css-hooks::shop.cached" as "capture"
+relation "sbn.examples.css-hooks::shop.cached" as "capture"
     with
-        id "ddn.examples.css-hooks::shop.cached"
+        id "sbn.examples.css-hooks::shop.cached"
         title "captures changes into"
         endpoints
             item
                 definition
-                    id "ddn.examples.css-hooks::shop.invoices"
+                    id "sbn.examples.css-hooks::shop.invoices"
             item
                 definition
-                    id "ddn.examples.css-hooks::shop.audit"
+                    id "sbn.examples.css-hooks::shop.audit"
 
 
-view "hooks" as "ddn@1"
+view "hooks" as "sbn@1"
     with
         id "hooks"
         title "CSS hooks / page styling"
         selection
             include
                 item
-                    id "ddn.examples.css-hooks::shop.orders"
+                    id "sbn.examples.css-hooks::shop.orders"
                 item
-                    id "ddn.examples.css-hooks::shop.invoices"
+                    id "sbn.examples.css-hooks::shop.invoices"
                 item
-                    id "ddn.examples.css-hooks::shop.audit"
+                    id "sbn.examples.css-hooks::shop.audit"
                 item
-                    id "ddn.examples.css-hooks::shop.billed"
+                    id "sbn.examples.css-hooks::shop.billed"
                 item
-                    id "ddn.examples.css-hooks::shop.cached"
+                    id "sbn.examples.css-hooks::shop.cached"
         layout
             center "pins"
             algorithm "auto"
@@ -210,19 +210,19 @@ view "hooks" as "ddn@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.css-hooks::hooks.billing"
+                id "sbn.examples.css-hooks::hooks.billing"
                 name "BILLING"
                 members
                     item
-                        id "ddn.examples.css-hooks::shop.orders"
+                        id "sbn.examples.css-hooks::shop.orders"
                     item
-                        id "ddn.examples.css-hooks::shop.invoices"
+                        id "sbn.examples.css-hooks::shop.invoices"
         publication
             id "publication:hooks"
 
-    use "ddn.examples.css-hooks::shop.orders" named "appearance:hooks:ddn.examples.css-hooks::shop.orders"
+    use "sbn.examples.css-hooks::shop.orders" named "appearance:hooks:sbn.examples.css-hooks::shop.orders"
         with
-            id "appearance:hooks:ddn.examples.css-hooks::shop.orders"
+            id "appearance:hooks:sbn.examples.css-hooks::shop.orders"
             body "columns"
             column_visibility
                 field "shown"
@@ -234,9 +234,9 @@ view "hooks" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.css-hooks::shop.invoices" named "appearance:hooks:ddn.examples.css-hooks::shop.invoices"
+    use "sbn.examples.css-hooks::shop.invoices" named "appearance:hooks:sbn.examples.css-hooks::shop.invoices"
         with
-            id "appearance:hooks:ddn.examples.css-hooks::shop.invoices"
+            id "appearance:hooks:sbn.examples.css-hooks::shop.invoices"
             body "columns"
             column_visibility
                 field "shown"
@@ -248,15 +248,15 @@ view "hooks" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.css-hooks::shop.audit" named "appearance:hooks:ddn.examples.css-hooks::shop.audit"
+    use "sbn.examples.css-hooks::shop.audit" named "appearance:hooks:sbn.examples.css-hooks::shop.audit"
         with
-            id "appearance:hooks:ddn.examples.css-hooks::shop.audit"
+            id "appearance:hooks:sbn.examples.css-hooks::shop.audit"
             body "notes"
 
-    use "ddn.examples.css-hooks::shop.billed" named "appearance:hooks:ddn.examples.css-hooks::shop.billed"
+    use "sbn.examples.css-hooks::shop.billed" named "appearance:hooks:sbn.examples.css-hooks::shop.billed"
         with
-            id "appearance:hooks:ddn.examples.css-hooks::shop.billed"
+            id "appearance:hooks:sbn.examples.css-hooks::shop.billed"
 
-    use "ddn.examples.css-hooks::shop.cached" named "appearance:hooks:ddn.examples.css-hooks::shop.cached"
+    use "sbn.examples.css-hooks::shop.cached" named "appearance:hooks:sbn.examples.css-hooks::shop.cached"
         with
-            id "appearance:hooks:ddn.examples.css-hooks::shop.cached"
+            id "appearance:hooks:sbn.examples.css-hooks::shop.cached"

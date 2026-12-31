@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const {parseTimestamp,formatDuration,buildEventLog,EVENTLOG_MAX_EVENTS,EVENTLOG_MAX_CASES,EVENTLOG_MAX_ACTIVITIES}=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/eventlog.js')));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const {parseTimestamp,formatDuration,buildEventLog,EVENTLOG_MAX_EVENTS,EVENTLOG_MAX_CASES,EVENTLOG_MAX_ACTIVITIES}=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/eventlog.js')));
 const ev=(id,caseId,activity,at,order,start)=>({id,caseId,activity,at,order,...(start?{start}:{})});
 
 test('times are read as UTC in the three forms, and impossible dates are refused',()=>{

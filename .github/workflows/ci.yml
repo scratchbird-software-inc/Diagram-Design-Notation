@@ -1,4 +1,4 @@
-name: DDN qualification
+name: SBN qualification
 on:
   push:
     branches: [main]
@@ -13,38 +13,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure short browser temporary path
-        run: echo "DDN_TEMP_ROOT=$RUNNER_TEMP/ddn-browser" >> "$GITHUB_ENV"
+        run: echo "SBN_TEMP_ROOT=$RUNNER_TEMP/sbn-browser" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.1'
       - uses: actions/cache@v4
         with:
           path: .work/cache
-          key: ddn-linux-x64-${{ hashFiles('tooling/bootstrap/*lock.json', 'tooling/browser/package-lock.json', 'tooling/optimizer/package-lock.json') }}
+          key: sbn-linux-x64-${{ hashFiles('tooling/bootstrap/*lock.json', 'tooling/browser/package-lock.json', 'tooling/optimizer/package-lock.json') }}
       - name: Bootstrap exact toolchain
         run: node tooling/bootstrap/bootstrap.mjs
       - name: Check contracts and standalone dependency boundary
         run: bash tooling/run.sh check
       - name: Unit and integration suites
-        run: bash tooling/run.sh test:ddn
+        run: bash tooling/run.sh test:sbn
       - name: Bootstrap Chromium
         run: node tooling/browser/bootstrap.mjs
       - name: Install Chromium system dependencies
         run: .work/tools/toolchain/node/bin/node .work/tools/browser/node_modules/playwright/cli.js install-deps chromium
       - name: Build website and capture every gallery view
         id: website_build
-        run: bash tooling/run.sh build:ddn:website
+        run: bash tooling/run.sh build:sbn:website
       - name: Real-browser utility suites
-        run: bash tooling/run.sh test:ddn:browser
+        run: bash tooling/run.sh test:sbn:browser
       - name: Keep the built converter command line for the Node version check
         uses: actions/upload-artifact@v4
         with:
-          name: ddn-convert-cli
-          path: .work/builds/ddn-distribution/ddn-convert.mjs
+          name: sbn-convert-cli
+          path: .work/builds/sbn-distribution/sbn-convert.mjs
           retention-days: 7
       - name: Website suites
         if: ${{ !cancelled() && steps.website_build.outcome == 'success' }}
-        run: bash tooling/run.sh test:ddn:website
+        run: bash tooling/run.sh test:sbn:website
       - name: Generate and validate wiki
         if: ${{ !cancelled() && steps.website_build.outcome == 'success' }}
         run: python3 tooling/wiki/build-wiki.py
@@ -54,12 +54,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ddn-qualification
+          name: sbn-qualification
           path: .work/reports
           retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
-          name: ddn-wiki
+          name: sbn-wiki
           path: .work/builds/wiki
           retention-days: 7
   converter-node:
@@ -74,7 +74,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: ddn-convert-cli
+          name: sbn-convert-cli
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
@@ -82,18 +82,18 @@ jobs:
         run: |
           node --version
           printf 'pie title Pets\n    "Dogs" : 5\n    "Cats" : 3\n' > pets.mmd
-          node ddn-convert.mjs pets.mmd --quiet > pets.ddn
-          test -s pets.ddn
-          node ddn-convert.mjs mermaid pets.mmd --quiet | cmp - pets.ddn
+          node sbn-convert.mjs pets.mmd --quiet > pets.sbnd
+          test -s pets.sbnd
+          node sbn-convert.mjs mermaid pets.mmd --quiet | cmp - pets.sbnd
           printf 'digraph g { a -> b; }\n' > g.gv
-          node ddn-convert.mjs g.gv --quiet | grep -q .
+          node sbn-convert.mjs g.gv --quiet | grep -q .
       - name: Help, version and error codes
         run: |
-          node ddn-convert.mjs --help | grep -q 'Node 18 or newer'
-          node ddn-convert.mjs --version | grep -q '^ddn-convert '
-          node ddn-convert.mjs --list | grep -q 'Notations:'
-          code=0; node ddn-convert.mjs mermaid missing.mmd 2> err.txt || code=$?
+          node sbn-convert.mjs --help | grep -q 'Node 18 or newer'
+          node sbn-convert.mjs --version | grep -q '^sbn-convert '
+          node sbn-convert.mjs --list | grep -q 'Notations:'
+          code=0; node sbn-convert.mjs mermaid missing.mmd 2> err.txt || code=$?
           test "$code" = 3
           grep -q 'cannot read missing.mmd' err.txt
-          code=0; node ddn-convert.mjs mermaid pets.mmd --nonsense 2> /dev/null || code=$?
+          code=0; node sbn-convert.mjs mermaid pets.mmd --nonsense 2> /dev/null || code=$?
           test "$code" = 2

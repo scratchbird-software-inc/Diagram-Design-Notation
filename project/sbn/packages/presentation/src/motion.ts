@@ -1,9 +1,9 @@
-// DDN's own minimal animation. A connector with `motion flow` or `motion pulse` keeps
-// its drawn route; the route path carries a bounded `ddn-motion` paint record that the SVG writer turns
+// SBN's own minimal animation. A connector with `motion flow` or `motion pulse` keeps
+// its drawn route; the route path carries a bounded `sbn-motion` paint record that the SVG writer turns
 // into SMIL (markers travelling along the route, or a pulsing stroke). The defaults are the codex's
 // recorded absence values: marker circle, size 8 px, rate 1, speed 60 px/s, the relation colour for
 // markers and the base theme accent for pulses.
-import type { Json, Primitive } from '@ddn/types';
+import type { Json, Primitive } from '@sbn/types';
 import { num, object, str } from './model.js';
 
 export const motionDefaults = { marker: 'circle', size: 8, rate: 1, speed: 60, pulse: '#244cb4', pulsePeriod: 1.6 } as const;
@@ -30,5 +30,5 @@ export function withMotion(primitives: readonly Primitive[], properties: Json | 
     const path = primitives[route] as Extract<Primitive, { kind: 'path' }>;
     const motion = motionPaint(properties, str(path.paint.stroke, '#64748b'));
     if (!motion) return primitives;
-    return primitives.map((p, i) => i === route ? { ...path, paint: { ...path.paint, 'ddn-motion': motion } } : p);
+    return primitives.map((p, i) => i === route ? { ...path, paint: { ...path.paint, 'sbn-motion': motion } } : p);
 }

@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/refdoc.js')));
-const example=readFileSync('website/examples/basics/231-doc-reference.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/refdoc.js')));
+const example=readFileSync('website/examples/basics/231-doc-reference.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -18,7 +18,7 @@ const obj=(id,title,x,pad=8)=>`${' '.repeat(pad)}element ${id} as object${title?
 const section=(id,title,children=[],x={})=>`    element ${id} as container${title?' : '+title:''}\n        with\n${meta({kind:'section',...x},12)}\n`+children.map(([t,y],k)=>obj(`${id}e${k}`,t,y,8)).join('');
 const entry=(name,type,definition,x={})=>[name,{kind:'entry',type,definition,...x}];
 const opts=o=>Object.keys(o).length?`        projection\n            options\n${Object.entries(o).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n`:'';
-const view=(o,...parts)=>`version ddn-next-1\n\nview V as doc.reference@1\n    with\n        id "v"\n${opts(o)}${parts.join('')}`;
+const view=(o,...parts)=>`version sbnd_v1.00\n\nview V as doc.reference@1\n    with\n        id "v"\n${opts(o)}${parts.join('')}`;
 const ok=section('S1','Settings',[entry('theme','text','The colour scheme.',{default:'light',since:'1.0'}),entry('units','text','The units.')])+section('S2','Commands',[entry('export','command','Writes a file.',{constraint:'at most 200'})]);
 const run=(...parts)=>verify(view({},...parts),'review'),draft=(...parts)=>verify(view({},...parts),'semantic'),runO=(o,...parts)=>verify(view(o,...parts),'review');
 // The input of the module for the worked sheet (the same five entries as the conformance case docref-worked and the chapter).
@@ -46,26 +46,26 @@ test('include selects by name ignoring capital letters and extra spaces; order s
  const none=worked({},{include:'Zoom'});assert.deepEqual(none.sections.map(x=>x.entries.length),[1,0]);
 });
 test('a wrong option is an error and is not used; a name in include that is no entry is an error and the other names still select',()=>{
- const o=worked({},{order:'newest'});assert.equal(o.order,'authored');assert.ok(o.issues.some(i=>i.code==='DDN-REFDOC-OPTION'&&i.error&&/newest/.test(i.message)));
+ const o=worked({},{order:'newest'});assert.equal(o.order,'authored');assert.ok(o.issues.some(i=>i.code==='SBN-REFDOC-OPTION'&&i.error&&/newest/.test(i.message)));
  const n=worked({},{order:['x']});assert.ok(n.issues.some(i=>i.error&&/not text/.test(i.message)));
  const u=worked({},{include:'Zoom; Zoomm; Print'});assert.equal(u.shown,2);assert.ok(u.issues.some(i=>i.error&&/include names no entry: Zoomm/.test(i.message)));assert.ok(u.notDrawn.some(l=>/include names no entry: Zoomm/.test(l)));
  const t=worked({},{include:5});assert.equal(t.selected,false);assert.ok(t.issues.some(i=>i.error&&/include option must be text/.test(i.message)));
 });
 test('a repeated name is looked for in one section only, ignoring capital letters and extra spaces; an entry with no name is never a repeat',()=>{
- const r=worked({Colour:{title:' zoom'}});assert.deepEqual(r.sections[0].entries.map(e=>e.duplicate),[false,true,false]);assert.equal(r.duplicates,1);assert.ok(r.issues.some(i=>i.code==='DDN-REFDOC-DUPLICATE'&&i.error));
+ const r=worked({Colour:{title:' zoom'}});assert.deepEqual(r.sections[0].entries.map(e=>e.duplicate),[false,true,false]);assert.equal(r.duplicates,1);assert.ok(r.issues.some(i=>i.code==='SBN-REFDOC-DUPLICATE'&&i.error));
  const x=worked({Zoom:{title:'Print'}});assert.equal(x.duplicates,0,'the same name in two sections is not a repeat');
- const e=worked({Zoom:{title:''},Colour:{title:''}});assert.equal(e.duplicates,0);assert.equal(e.issues.filter(i=>i.code==='DDN-REFDOC-ENTRY'&&i.incomplete&&/name/.test(i.message)).length,2);
+ const e=worked({Zoom:{title:''},Colour:{title:''}});assert.equal(e.duplicates,0);assert.equal(e.issues.filter(i=>i.code==='SBN-REFDOC-ENTRY'&&i.incomplete&&/name/.test(i.message)).length,2);
  const sel=worked({Colour:{title:'zoom'}},{include:'zoom'});assert.equal(sel.shown,2);assert.equal(sel.duplicates,1);
 });
 test('a missing definition is counted and drawn; a missing kind inside a section is read as an entry; a wrong kind is not read',()=>{
- const r=worked({Zoom:{definition:''}});assert.equal(r.noDefinition,1);assert.equal(r.sections[0].noDefinition,1);assert.ok(r.issues.some(i=>i.code==='DDN-REFDOC-DEFINITION'&&i.incomplete&&/no definition/.test(i.message)));
- const k=worked({Zoom:{kind:undefined}});assert.equal(k.read,5);assert.ok(k.issues.some(i=>i.code==='DDN-REFDOC-KIND'&&i.incomplete));
- const w=worked({Zoom:{kind:'setting'}});assert.equal(w.read,4);assert.ok(w.issues.some(i=>i.code==='DDN-REFDOC-KIND'&&i.error));assert.ok(w.notDrawn.some(l=>/Zoom \(kind written: setting\)/.test(l)));
+ const r=worked({Zoom:{definition:''}});assert.equal(r.noDefinition,1);assert.equal(r.sections[0].noDefinition,1);assert.ok(r.issues.some(i=>i.code==='SBN-REFDOC-DEFINITION'&&i.incomplete&&/no definition/.test(i.message)));
+ const k=worked({Zoom:{kind:undefined}});assert.equal(k.read,5);assert.ok(k.issues.some(i=>i.code==='SBN-REFDOC-KIND'&&i.incomplete));
+ const w=worked({Zoom:{kind:'setting'}});assert.equal(w.read,4);assert.ok(w.issues.some(i=>i.code==='SBN-REFDOC-KIND'&&i.error));assert.ok(w.notDrawn.some(l=>/Zoom \(kind written: setting\)/.test(l)));
 });
 test('the limit: 120 entries are read, the rest are listed and an error',()=>{
  const objs=Array.from({length:121},(_,i)=>({key:'e'+i,title:'n'+i,kind:'entry',type:'t',definition:'d',members:[]}));
  const r=q.computeRefdoc([{key:'s',title:'S',kind:'section',members:objs.map(o=>o.key)}],objs);
- assert.equal(r.read,120);assert.equal(r.sections[0].entries.length,120);assert.ok(r.issues.some(i=>i.code==='DDN-REFDOC-LIMIT'&&i.error&&/121 entries/.test(i.message)));assert.ok(r.notDrawn.some(l=>/Over the limit of 120 entries, not drawn: S, n120/.test(l)));
+ assert.equal(r.read,120);assert.equal(r.sections[0].entries.length,120);assert.ok(r.issues.some(i=>i.code==='SBN-REFDOC-LIMIT'&&i.error&&/121 entries/.test(i.message)));assert.ok(r.notDrawn.some(l=>/Over the limit of 120 entries, not drawn: S, n120/.test(l)));
  const f=q.computeRefdoc([{key:'s',title:'S',kind:'section',members:objs.slice(0,120).map(o=>o.key)}],objs.slice(0,120));assert.deepEqual(f.issues,[]);
 });
 test('numbers and text are drawn as written',()=>{
@@ -73,38 +73,38 @@ test('numbers and text are drawn as written',()=>{
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-REFDOC-KIND',ok+section('S9','Extra',[['Unfinished',{type:'t',definition:'d'}]])],
-  ['DDN-REFDOC-ENTRY',ok+section('S9','Extra',[entry(undefined,'t','d')])],
-  ['DDN-REFDOC-ENTRY',ok+section('S9','Extra',[entry('a',undefined,'d')])],
-  ['DDN-REFDOC-DEFINITION',ok+section('S9','Extra',[entry('a','t',undefined)])],
+  ['SBN-REFDOC-KIND',ok+section('S9','Extra',[['Unfinished',{type:'t',definition:'d'}]])],
+  ['SBN-REFDOC-ENTRY',ok+section('S9','Extra',[entry(undefined,'t','d')])],
+  ['SBN-REFDOC-ENTRY',ok+section('S9','Extra',[entry('a',undefined,'d')])],
+  ['SBN-REFDOC-DEFINITION',ok+section('S9','Extra',[entry('a','t',undefined)])],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
 test('a section with no title (a model built another way: in source the name of an element is its id) is a draft warning and a review error and is drawn as no title',()=>{
  const r=q.computeRefdoc([{key:'s',title:'',kind:'section',members:['a']}],[{key:'a',title:'A',kind:'entry',type:'t',definition:'d',members:[]}]);
- assert.equal(r.sections.length,1);assert.equal(r.sections[0].entries.length,1);assert.deepEqual(r.issues.filter(i=>i.code==='DDN-REFDOC-SECTION').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);
+ assert.equal(r.sections.length,1);assert.equal(r.sections[0].entries.length,1);assert.deepEqual(r.issues.filter(i=>i.code==='SBN-REFDOC-SECTION').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);
 });
 test('each wrong value is an error and each other rule gives its code and severity',async()=>{
  assert.deepEqual(codes(await run(ok)),[]);
  const cases=[
-  ['DDN-REFDOC-SECTION','error',{},ok+section('S9','Extra',[],{kind:'chapter'})],
-  ['DDN-REFDOC-KIND','error',{},ok+section('S9','Extra',[['Odd',{kind:'setting',type:'t',definition:'d'}]])],
-  ['DDN-REFDOC-KIND','error',{},ok+obj('X1','Odd',{kind:'setting'},4)],
-  ['DDN-REFDOC-DUPLICATE','error',{},ok+section('S9','Extra',[entry('a','t','d'),entry('A','t','d')])],
-  ['DDN-REFDOC-OPTION','error',{order:'newest'},ok],
-  ['DDN-REFDOC-OPTION','error',{include:'nothing here'},ok],
-  ['DDN-REFDOC-OUTSIDE','error',{},ok+obj('X1','Stray',{kind:'entry',type:'t',definition:'d'},4)],
-  ['DDN-REFDOC-EMPTY','warning',{},ok+section('S9','Empty')],
+  ['SBN-REFDOC-SECTION','error',{},ok+section('S9','Extra',[],{kind:'chapter'})],
+  ['SBN-REFDOC-KIND','error',{},ok+section('S9','Extra',[['Odd',{kind:'setting',type:'t',definition:'d'}]])],
+  ['SBN-REFDOC-KIND','error',{},ok+obj('X1','Odd',{kind:'setting'},4)],
+  ['SBN-REFDOC-DUPLICATE','error',{},ok+section('S9','Extra',[entry('a','t','d'),entry('A','t','d')])],
+  ['SBN-REFDOC-OPTION','error',{order:'newest'},ok],
+  ['SBN-REFDOC-OPTION','error',{include:'nothing here'},ok],
+  ['SBN-REFDOC-OUTSIDE','error',{},ok+obj('X1','Stray',{kind:'entry',type:'t',definition:'d'},4)],
+  ['SBN-REFDOC-EMPTY','warning',{},ok+section('S9','Empty')],
  ];
  for(const [code,severity,o,...parts] of cases){const r=await runO(o,...parts),d=await verify(view(o,...parts),'semantic');assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view({}),'review');assert.ok(codes(none).includes('DDN-REFDOC-EMPTY'));
- const big=section('S1','Big',Array.from({length:121},(_,i)=>entry('n'+i,'t','d')));assert.equal(sev(await run(big),'DDN-REFDOC-LIMIT'),'error');
+ const none=await verify(view({}),'review');assert.ok(codes(none).includes('SBN-REFDOC-EMPTY'));
+ const big=section('S1','Big',Array.from({length:121},(_,i)=>entry('n'+i,'t','d')));assert.equal(sev(await run(big),'SBN-REFDOC-LIMIT'),'error');
 });
 test('a section inside a section and an entry inside an entry are reported',async()=>{
  const nested=`    element D as container : Outer\n        with\n${meta({kind:'section'},12)}\n        element E as container : Inner\n            with\n${meta({kind:'section'},16)}\n`;
- assert.ok(codes(await run(nested)).includes('DDN-REFDOC-OUTSIDE'));
+ assert.ok(codes(await run(nested)).includes('SBN-REFDOC-OUTSIDE'));
  const r=q.computeRefdoc([{key:'d',title:'D',kind:'section',members:['a']}],[{key:'a',title:'A',kind:'entry',members:['b']},{key:'b',title:'B',kind:'entry',members:[]}]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-REFDOC-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-REFDOC-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
 });
 test('there is no diagnostic about the truth, the length or the age of a definition, and nothing is read from a schema',async()=>{
  const odd=section('S1','Settings',[entry('a','whatever type word','x',{since:'long ago',default:'no',constraint:'none whatsoever'}),entry('b','t','A very very very long definition '.repeat(40))]);

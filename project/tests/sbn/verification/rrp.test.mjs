@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/rrp.js')));
-const example=readFileSync('website/examples/basics/193-risk-response-plan.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/rrp.js')));
+const example=readFileSync('website/examples/basics/193-risk-response-plan.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='view'){
@@ -18,7 +18,7 @@ async function scene(text,id='view'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('rrp.plan@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*7}]))},context);
  }finally{runtime.destroy();}
@@ -31,7 +31,7 @@ const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=x=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`metadata.x_rrp.${k} ${val(v)}`);
 const plan=(id,title,m={})=>`    element ${id} as object : ${title}\n        with\n${meta({kind:'plan',...m}).map(l=>'            '+l).join('\n')}\n`;
 const OPT={rrp_plan:'Payments',rrp_levels:'low; medium; high; severe'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview view as rrp.plan@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview view as rrp.plan@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const all=async(text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 const row=(id,m={})=>plan(id,'Risk '+id,{id,response:'mitigate',owner:'Ana',trigger:'It happens',actions:'Do it; Check it',before:'high',after:'medium',status:'active',...m});
 
@@ -55,55 +55,55 @@ test('the Change words and the caption: counts in a fixed order, zeros left out,
  assert.equal(cap(run(['mitigate','high','low'])),'1 plan: 1 mitigate; 1 lower');assert.equal(cap(run([undefined,'low',undefined])),'1 plan');assert.equal(cap(run()),'0 plans');
  assert.deepEqual(['lower','same','higher',''],['high,low','mid,mid','low,high','low,'].map(p=>{const [b,a]=p.split(',');return run(['mitigate',b,a||undefined]).rows[0].change;}));
 });
-test('DDN-RRP-PLAN is a warning while drafting and an error in a review',async()=>{
+test('SBN-RRP-PLAN is a warning while drafting and an error in a review',async()=>{
  const text=view({rrp_levels:OPT.rrp_levels},row('A'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-RRP-PLAN']);assert.equal(severity(d,'DDN-RRP-PLAN'),'warning');
- assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-RRP-PLAN'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-RRP-PLAN']);assert.equal(severity(d,'SBN-RRP-PLAN'),'warning');
+ assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-RRP-PLAN'),'error');
  assert.deepEqual(codes(await verify(view(OPT,row('A')),'review')),[]);
 });
-test('DDN-RRP-LEVELS: none is a warning while drafting and an error in a review; one name or a repeated name is an error',async()=>{
+test('SBN-RRP-LEVELS: none is a warning while drafting and an error in a review; one name or a repeated name is an error',async()=>{
  const text=view({rrp_plan:'P'},row('A'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.ok(codes(d).includes('DDN-RRP-LEVELS'));assert.equal(severity(d,'DDN-RRP-LEVELS'),'warning');assert.equal(severity(r,'DDN-RRP-LEVELS'),'error');
- for(const lv of ['only one','low; Low','a; b; a','one; ; one']){const x=await verify(view({rrp_plan:'P',rrp_levels:lv},plan('A','S',{id:'A',response:'accept',accepted_by:'x',trigger:'t'})),'semantic');assert.equal(x.outcome,'invalid',lv);assert.ok(codes(x).includes('DDN-RRP-LEVELS'),lv);}
+ assert.ok(codes(d).includes('SBN-RRP-LEVELS'));assert.equal(severity(d,'SBN-RRP-LEVELS'),'warning');assert.equal(severity(r,'SBN-RRP-LEVELS'),'error');
+ for(const lv of ['only one','low; Low','a; b; a','one; ; one']){const x=await verify(view({rrp_plan:'P',rrp_levels:lv},plan('A','S',{id:'A',response:'accept',accepted_by:'x',trigger:'t'})),'semantic');assert.equal(x.outcome,'invalid',lv);assert.ok(codes(x).includes('SBN-RRP-LEVELS'),lv);}
 });
-test('DDN-RRP-RESPONSE: an unknown word is an error; a missing response is a warning while drafting and an error in a review; the five words are accepted',async()=>{
- const bad=await verify(view(OPT,row('A',{response:'ignore'})),'semantic');assert.equal(bad.outcome,'invalid');assert.deepEqual(codes(bad),['DDN-RRP-RESPONSE']);
+test('SBN-RRP-RESPONSE: an unknown word is an error; a missing response is a warning while drafting and an error in a review; the five words are accepted',async()=>{
+ const bad=await verify(view(OPT,row('A',{response:'ignore'})),'semantic');assert.equal(bad.outcome,'invalid');assert.deepEqual(codes(bad),['SBN-RRP-RESPONSE']);
  const text=view(OPT,row('A',{response:undefined}));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-RRP-RESPONSE']);assert.equal(severity(d,'DDN-RRP-RESPONSE'),'warning');assert.equal(severity(r,'DDN-RRP-RESPONSE'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-RRP-RESPONSE']);assert.equal(severity(d,'SBN-RRP-RESPONSE'),'warning');assert.equal(severity(r,'SBN-RRP-RESPONSE'),'error');
  for(const w of ['avoid','mitigate','transfer','escalate'])assert.deepEqual(codes(await verify(view(OPT,row('A',{response:w})),'review')),[],w);
  assert.deepEqual(codes(await verify(view(OPT,row('A',{response:'accept',accepted_by:'Ben'})),'review')),[]);
 });
-test('DDN-RRP-STATE: an assessment that is not a level is an error (shown as written); a missing one is a warning; matching ignores capitals and spaces',async()=>{
+test('SBN-RRP-STATE: an assessment that is not a level is an error (shown as written); a missing one is a warning; matching ignores capitals and spaces',async()=>{
  const text=view(OPT,row('A',{before:'huge'}));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-RRP-STATE']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-RRP-STATE']);
  const t=await all(text);assert.ok(t.includes('huge'));assert.ok(!t.some(x=>x==='lower'||x==='higher'||x==='same'));
  const miss=await verify(view(OPT,row('A',{after:undefined})),'review');
- assert.equal(miss.outcome,'valid');assert.deepEqual(codes(miss),['DDN-RRP-STATE']);assert.equal(severity(miss,'DDN-RRP-STATE'),'warning');
+ assert.equal(miss.outcome,'valid');assert.deepEqual(codes(miss),['SBN-RRP-STATE']);assert.equal(severity(miss,'SBN-RRP-STATE'),'warning');
  assert.deepEqual(codes(await verify(view(OPT,row('A',{before:'HIGH',after:'  Medium '})),'review')),[]);
 });
-test('DDN-RRP-KIND and DDN-RRP-STATUS: an unknown word is an error; a missing kind is accepted and a missing status is allowed',async()=>{
- const k=await verify(view(OPT,row('A',{kind:'register'})),'semantic');assert.equal(k.outcome,'invalid');assert.deepEqual(codes(k),['DDN-RRP-KIND']);
- const s=await verify(view(OPT,row('A',{status:'done'})),'semantic');assert.equal(s.outcome,'invalid');assert.deepEqual(codes(s),['DDN-RRP-STATUS']);
+test('SBN-RRP-KIND and SBN-RRP-STATUS: an unknown word is an error; a missing kind is accepted and a missing status is allowed',async()=>{
+ const k=await verify(view(OPT,row('A',{kind:'register'})),'semantic');assert.equal(k.outcome,'invalid');assert.deepEqual(codes(k),['SBN-RRP-KIND']);
+ const s=await verify(view(OPT,row('A',{status:'done'})),'semantic');assert.equal(s.outcome,'invalid');assert.deepEqual(codes(s),['SBN-RRP-STATUS']);
  assert.deepEqual(codes(await verify(view(OPT,row('A',{kind:undefined,status:undefined})),'review')),[]);
  for(const w of ['planned','active'])assert.deepEqual(codes(await verify(view(OPT,row('A',{status:w})),'review')),[],w);
  assert.deepEqual(codes(await verify(view(OPT,row('A',{status:'closed',evidence:'Report'})),'review')),[]);
 });
-test('DDN-RRP-ACCEPT, OWNER, TRIGGER, HIGHER and CLOSED are warnings with the words of the brief',async()=>{
+test('SBN-RRP-ACCEPT, OWNER, TRIGGER, HIGHER and CLOSED are warnings with the words of the brief',async()=>{
  const one=async m=>{const r=await verify(view(OPT,row('A',m)),'review');assert.equal(r.outcome,'valid');return r;};
- let r=await one({response:'accept'});assert.deepEqual(codes(r),['DDN-RRP-ACCEPT']);assert.ok(r.diagnostics.some(d=>d.message.includes('Residual risk accepted by no named person')));
- r=await one({owner:undefined});assert.deepEqual(codes(r),['DDN-RRP-OWNER']);
+ let r=await one({response:'accept'});assert.deepEqual(codes(r),['SBN-RRP-ACCEPT']);assert.ok(r.diagnostics.some(d=>d.message.includes('Residual risk accepted by no named person')));
+ r=await one({owner:undefined});assert.deepEqual(codes(r),['SBN-RRP-OWNER']);
  assert.deepEqual(codes(await one({owner:undefined,actions:undefined})),[]);
- r=await one({trigger:undefined});assert.deepEqual(codes(r),['DDN-RRP-TRIGGER']);
- r=await one({before:'low',after:'high'});assert.deepEqual(codes(r),['DDN-RRP-HIGHER']);assert.ok(r.diagnostics.some(d=>d.message.includes('Residual assessment above the starting assessment')));
- r=await one({status:'closed'});assert.deepEqual(codes(r),['DDN-RRP-CLOSED']);assert.ok(r.diagnostics.some(d=>d.message.includes('Closed without follow-up evidence')));
+ r=await one({trigger:undefined});assert.deepEqual(codes(r),['SBN-RRP-TRIGGER']);
+ r=await one({before:'low',after:'high'});assert.deepEqual(codes(r),['SBN-RRP-HIGHER']);assert.ok(r.diagnostics.some(d=>d.message.includes('Residual assessment above the starting assessment')));
+ r=await one({status:'closed'});assert.deepEqual(codes(r),['SBN-RRP-CLOSED']);assert.ok(r.diagnostics.some(d=>d.message.includes('Closed without follow-up evidence')));
  r=await one({response:'mitigate',accepted_by:'Someone'});assert.deepEqual(codes(r),[]);
 });
-test('DDN-RRP-DUPLICATE and DDN-RRP-EMPTY are warnings; no diagnostic about the number of plans',async()=>{
- const r=await verify(view(OPT,row('A',{id:'R-1'}),row('B',{id:' r-1 '})),'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-RRP-DUPLICATE']);
- const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['DDN-RRP-EMPTY']);
+test('SBN-RRP-DUPLICATE and SBN-RRP-EMPTY are warnings; no diagnostic about the number of plans',async()=>{
+ const r=await verify(view(OPT,row('A',{id:'R-1'}),row('B',{id:' r-1 '})),'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-RRP-DUPLICATE']);
+ const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['SBN-RRP-EMPTY']);
  const many=Array.from({length:30},(_,i)=>row('O'+i,{id:'R-'+i}));
  assert.deepEqual(codes(await verify(view(OPT,...many),'review')),[]);
 });

@@ -9,9 +9,9 @@ import{pathToFileURL}from'node:url';
 import{createHash}from'node:crypto';
 import{root,environment,outputPath}from'../workspace/context.mjs';
 const env=environment(),site=join(root,'website'),catalogue=JSON.parse(readFileSync(join(site,'gallery/catalogue.json')));
-const{chromium}=await import(pathToFileURL(join(env.DDN_BUILD_WORKAREA,'tools/browser/node_modules/playwright/index.mjs')));
-const reportRoot=outputPath(join(env.DDN_BUILD_WORKAREA,'reports/ddn-website'));mkdirSync(reportRoot,{recursive:true});
-const destination=outputPath(join(env.DDN_BUILD_WORKAREA,'builds/ddn-website-gallery'));mkdirSync(destination,{recursive:true});
+const{chromium}=await import(pathToFileURL(join(env.SBN_BUILD_WORKAREA,'tools/browser/node_modules/playwright/index.mjs')));
+const reportRoot=outputPath(join(env.SBN_BUILD_WORKAREA,'reports/sbn-website'));mkdirSync(reportRoot,{recursive:true});
+const destination=outputPath(join(env.SBN_BUILD_WORKAREA,'builds/sbn-website-gallery'));mkdirSync(destination,{recursive:true});
 const browser=await chromium.launch({headless:true,env:galleryFontEnvironment()}),context=await browser.newContext({viewport:{width:1600,height:1000}}),page=await context.newPage(),errors=[],network=[];
 await context.route(/^https?:\/\//,r=>{network.push(r.request().url());return r.abort();});page.on('pageerror',e=>errors.push(e.message));
 // Gallery output is committed and CI rejects any regeneration difference, so the capture must not
@@ -26,11 +26,11 @@ const assetSources=Object.fromEntries([...new Set([...geography,...Object.values
 const lookSvgs=new Map(),thirdLooks={};
 const evidence=[],slug=s=>s.replace(/[^\w.-]+/g,'-');
 try{
-await page.goto(pathToFileURL(join(site,'tools/index.html')).href);await page.waitForFunction(()=>!!window.DDN);
+await page.goto(pathToFileURL(join(site,'tools/index.html')).href);await page.waitForFunction(()=>!!window.SBN);
 // Fonts normally load on first use, after a fallback measurement; which measurement a capture saw
 // depended on timing. Register every bundled face before the first document so text is measured once.
-await page.evaluate(async()=>{if(typeof window.DDN_LOAD_FONTS!=='function')throw Error('DDN_LOAD_FONTS is unavailable to the gallery renderer');const resources=await window.DDN_LOAD_FONTS();if(!resources.length||resources.some(r=>!r?.dataURL))throw Error('Incomplete local font resources for the gallery renderer');await Promise.all(resources.map(async r=>document.fonts.add(await new FontFace(r.family,'url('+JSON.stringify(r.dataURL)+')',{weight:r.weight,style:r.style??'normal'}).load())));await document.fonts.ready;});
-await page.evaluate(assetSources=>{const target=document.createElement('main');target.style.cssText='position:fixed;inset:0;background:white;z-index:1000';document.body.append(target);const runtime=DDN.createRuntime(DDN.createBrowserRuntimeOptions()),viewer=DDN.createViewer(target,{runtime,assets:{read:async id=>{const[file,key]=JSON.parse(id),asset=runtime.snapshot().normalized.files.find(f=>f.location===file)?.document.assets?.find(a=>a.id===key),source=assetSources[asset?.path];if(!source)throw Error('Unsupplied asset '+id);return{bytes:new TextEncoder().encode(source.text),mime:source.mime,hash:source.hash};}}});window.gallery={runtime,viewer,handle:DDN.getViewerHandle(viewer)};},assetSources);
+await page.evaluate(async()=>{if(typeof window.SBN_LOAD_FONTS!=='function')throw Error('SBN_LOAD_FONTS is unavailable to the gallery renderer');const resources=await window.SBN_LOAD_FONTS();if(!resources.length||resources.some(r=>!r?.dataURL))throw Error('Incomplete local font resources for the gallery renderer');await Promise.all(resources.map(async r=>document.fonts.add(await new FontFace(r.family,'url('+JSON.stringify(r.dataURL)+')',{weight:r.weight,style:r.style??'normal'}).load())));await document.fonts.ready;});
+await page.evaluate(assetSources=>{const target=document.createElement('main');target.style.cssText='position:fixed;inset:0;background:white;z-index:1000';document.body.append(target);const runtime=SBN.createRuntime(SBN.createBrowserRuntimeOptions()),viewer=SBN.createViewer(target,{runtime,assets:{read:async id=>{const[file,key]=JSON.parse(id),asset=runtime.snapshot().normalized.files.find(f=>f.location===file)?.document.assets?.find(a=>a.id===key),source=assetSources[asset?.path];if(!source)throw Error('Unsupplied asset '+id);return{bytes:new TextEncoder().encode(source.text),mime:source.mime,hash:source.hash};}}});window.gallery={runtime,viewer,handle:SBN.getViewerHandle(viewer)};},assetSources);
 for(const entry of catalogue.corpus){
  const text=readFileSync(join(site,entry.entry),'utf8');
  const opened=await page.evaluate(async({entry,files})=>{const f=window.gallery;try{const open=await f.viewer.open({entry,files});await f.handle.whenRendered();const report=open.snapshot?await f.runtime.verifier.verifyModel(open.snapshot,{scope:{kind:'workarea'},purpose:'design',level:'semantic'}):null;return{loaded:!!open.snapshot,diagnostics:open.diagnostics,semantic:report?.outcome,semanticDiagnostics:report?.diagnostics,renderDiagnostics:f.handle.diagnostics(),coverage:f.handle.scene()?.coverage};}catch(e){return{error:e.message};}},{entry:entry.entry,files:exampleFiles(site,entry.entry)});
@@ -82,5 +82,5 @@ if(failures.length||errors.length||network.length){console.error('Gallery checks
  writeFileSync(join(reportRoot,'gallery-looks.json'),JSON.stringify(thirdLooks,null,1)+'\n');
  for(const sheet of catalogue.sheets)for(const item of sheet.items)copy(item.entry,item.view,item.svg);
  for(const item of catalogue.corpus){copy(item.entry,item.views[0].id,item.svg);for(const view of item.views)copy(item.entry,view.id,'gallery/views/'+slug(item.entry)+'--'+slug(view.id)+'.svg');}
- console.log('Updated DDN website gallery: '+evidence.length+' entries / '+evidence.reduce((s,e)=>s+e.views.length,0)+' views.');
+ console.log('Updated SBN website gallery: '+evidence.length+' entries / '+evidence.reduce((s,e)=>s+e.views.length,0)+' views.');
 }

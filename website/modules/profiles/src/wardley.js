@@ -28,15 +28,15 @@ export function computeWardley(objectsIn, linksIn) {
         for (const m of o.members ?? [])
             if (keys.has(m) && !flagged.has(m)) {
                 flagged.add(m);
-                add('DDN-WARDLEY-OUTSIDE', 'No object inside an object', m, true);
+                add('SBN-WARDLEY-OUTSIDE', 'No object inside an object', m, true);
             }
         if (!kind) {
-            add('DDN-WARDLEY-KIND', 'An object needs a kind, need or component: it is not read', o.key, false, true);
+            add('SBN-WARDLEY-KIND', 'An object needs a kind, need or component: it is not read', o.key, false, true);
             notDrawn.push(`${name(o.title)}: no kind written, so it is not read`);
             continue;
         }
         if (kind !== 'need' && kind !== 'component') {
-            add('DDN-WARDLEY-KIND', `The kind ${kind} is not need or component: the object is not read`, o.key, true);
+            add('SBN-WARDLEY-KIND', `The kind ${kind} is not need or component: the object is not read`, o.key, true);
             notDrawn.push(`${name(o.title)}: kind ${kind} is not read`);
             continue;
         }
@@ -44,7 +44,7 @@ export function computeWardley(objectsIn, linksIn) {
             dropped.add(o.key);
             if (!limitSaid[kind]) {
                 limitSaid = { ...limitSaid, [kind]: true };
-                add('DDN-WARDLEY-LIMIT', kind === 'need' ? `More than ${WARDLEY_MAX_NEEDS} needs: the others are not drawn` : `More than ${WARDLEY_MAX_COMPONENTS} components: the others are not drawn`, o.key);
+                add('SBN-WARDLEY-LIMIT', kind === 'need' ? `More than ${WARDLEY_MAX_NEEDS} needs: the others are not drawn` : `More than ${WARDLEY_MAX_COMPONENTS} components: the others are not drawn`, o.key);
             }
             notDrawn.push(`${name(o.title)}: over the limit of ${kind === 'need' ? WARDLEY_MAX_NEEDS + ' needs' : WARDLEY_MAX_COMPONENTS + ' components'}, so it is not read`);
             continue;
@@ -54,32 +54,32 @@ export function computeWardley(objectsIn, linksIn) {
         else
             nComps++;
         if (!o.title)
-            add('DDN-WARDLEY-TITLE', 'A need or component has no title', o.key, false, true);
+            add('SBN-WARDLEY-TITLE', 'A need or component has no title', o.key, false, true);
         const raw = text(o.evolution);
         let evolution, evolutionText = 'not written';
         if (raw) {
             evolution = wardleyThousandths(o.evolution);
             if (evolution === undefined) {
                 evolutionText = `not read: ${raw}`;
-                add('DDN-WARDLEY-VALUE', `The evolution ${raw} is not a number from 0 to 1 with at most three decimals: it has no place on the map`, o.key, true);
+                add('SBN-WARDLEY-VALUE', `The evolution ${raw} is not a number from 0 to 1 with at most three decimals: it has no place on the map`, o.key, true);
                 notDrawn.push(`${name(o.title)}: evolution ${raw} is not read, so it has no place on the map`);
             }
             else
                 evolutionText = wardleyNumber(evolution);
         }
         else {
-            add('DDN-WARDLEY-VALUE', 'No evolution is written: it has no place on the map', o.key, false, true);
+            add('SBN-WARDLEY-VALUE', 'No evolution is written: it has no place on the map', o.key, false, true);
             notDrawn.push(`${name(o.title)}: no evolution written, so it has no place on the map`);
         }
         const vraw = text(o.visibility);
         let written;
         if (vraw) {
             if (kind === 'need')
-                add('DDN-WARDLEY-VALUE', 'A need stands at the top: its visibility is not used', o.key);
+                add('SBN-WARDLEY-VALUE', 'A need stands at the top: its visibility is not used', o.key);
             else {
                 written = wardleyThousandths(o.visibility);
                 if (written === undefined) {
-                    add('DDN-WARDLEY-VALUE', `The visibility ${vraw} is not a number from 0 to 1 with at most three decimals: the height is worked out from the dependencies`, o.key, true);
+                    add('SBN-WARDLEY-VALUE', `The visibility ${vraw} is not a number from 0 to 1 with at most three decimals: the height is worked out from the dependencies`, o.key, true);
                     notDrawn.push(`${name(o.title)}: visibility ${vraw} is not read, so its height comes from the dependencies`);
                 }
             }
@@ -89,7 +89,7 @@ export function computeWardley(objectsIn, linksIn) {
     const seenTitle = new Map();
     drafts.forEach(d => { const f = fold(d.title); if (!f)
         return; if (seenTitle.has(f))
-        add('DDN-WARDLEY-TITLE', `Two elements are called ${d.title}: a line of the lists cannot tell them apart`, d.key);
+        add('SBN-WARDLEY-TITLE', `Two elements are called ${d.title}: a line of the lists cannot tell them apart`, d.key);
     else
         seenTitle.set(f, 1); });
     const needsD = drafts.filter(d => d.kind === 'need'), compsD = drafts.filter(d => d.kind === 'component'), order = [...needsD, ...compsD], index = new Map(order.map((d, i) => [d.key, i]));
@@ -109,12 +109,12 @@ export function computeWardley(objectsIn, linksIn) {
     for (const l of linksIn) {
         const kind = text(l.kind), a = index.get(l.from), b = index.get(l.to), label = `${nm(l.from)} to ${nm(l.to)}`;
         if (!kind) {
-            add('DDN-WARDLEY-KIND', 'A link needs a kind, dependency or movement: it is not read', l.key, false, true);
+            add('SBN-WARDLEY-KIND', 'A link needs a kind, dependency or movement: it is not read', l.key, false, true);
             notDrawn.push(`Link ${label}: no kind written, so it is not read`);
             continue;
         }
         if (kind !== 'dependency' && kind !== 'movement') {
-            add('DDN-WARDLEY-KIND', `The kind ${kind} is not dependency or movement: the link is not read`, l.key, true);
+            add('SBN-WARDLEY-KIND', `The kind ${kind} is not dependency or movement: the link is not read`, l.key, true);
             notDrawn.push(`Link ${label}: kind ${kind} is not read`);
             continue;
         }
@@ -124,25 +124,25 @@ export function computeWardley(objectsIn, linksIn) {
         }
         if (kind === 'dependency') {
             if (text(l.target))
-                add('DDN-WARDLEY-VALUE', 'A dependency has no target: it is not used', l.key);
+                add('SBN-WARDLEY-VALUE', 'A dependency has no target: it is not used', l.key);
             if (a === undefined || b === undefined) {
-                add('DDN-WARDLEY-LINK', 'Both ends of a dependency must be a need or a component, and the second end a component: the dependency is not drawn', l.key, true);
+                add('SBN-WARDLEY-LINK', 'Both ends of a dependency must be a need or a component, and the second end a component: the dependency is not drawn', l.key, true);
                 notDrawn.push(`Dependency ${label}: an end is not a need or a component, so it is not drawn`);
                 continue;
             }
             if (order[b].kind === 'need') {
-                add('DDN-WARDLEY-LINK', 'A dependency cannot end at a need: it is not drawn', l.key, true);
+                add('SBN-WARDLEY-LINK', 'A dependency cannot end at a need: it is not drawn', l.key, true);
                 notDrawn.push(`Dependency ${label}: it ends at a need, so it is not drawn`);
                 continue;
             }
             if (a === b) {
-                add('DDN-WARDLEY-LINK', 'A component cannot depend on itself: the dependency is not drawn', l.key, true);
+                add('SBN-WARDLEY-LINK', 'A component cannot depend on itself: the dependency is not drawn', l.key, true);
                 notDrawn.push(`Dependency ${label}: a component cannot depend on itself, so it is not drawn`);
                 continue;
             }
             const id = a + '/' + b;
             if (seenDep.has(id)) {
-                add('DDN-WARDLEY-LINK', 'The same dependency is written twice; the first one written is drawn and used', l.key);
+                add('SBN-WARDLEY-LINK', 'The same dependency is written twice; the first one written is drawn and used', l.key);
                 notDrawn.push(`Dependency ${label}: written twice, the first is drawn`);
                 continue;
             }
@@ -151,7 +151,7 @@ export function computeWardley(objectsIn, linksIn) {
             touched.add(b);
             const cycle = reaches(b, a);
             if (cycle)
-                add('DDN-WARDLEY-CYCLE', 'This dependency closes a loop with the dependencies written before it: it is drawn and not used for the heights', l.key, true);
+                add('SBN-WARDLEY-CYCLE', 'This dependency closes a loop with the dependencies written before it: it is drawn and not used for the heights', l.key, true);
             else
                 used.set(a, [...(used.get(a) ?? []), b]);
             deps.push({ key: l.key, from: a, to: b, cycle, note: text(l.note) });
@@ -160,30 +160,30 @@ export function computeWardley(objectsIn, linksIn) {
         }
         else {
             if (a === undefined || b === undefined || a !== b || order[a].kind !== 'component') {
-                add('DDN-WARDLEY-LINK', 'A movement is written from a component to the same component: it is not drawn', l.key, true);
+                add('SBN-WARDLEY-LINK', 'A movement is written from a component to the same component: it is not drawn', l.key, true);
                 notDrawn.push(`Movement ${label}: it is not from a component to itself, so it is not drawn`);
                 continue;
             }
             const raw = text(l.target);
             if (!raw) {
-                add('DDN-WARDLEY-VALUE', 'A movement needs a target evolution: it is not drawn', l.key, false, true);
+                add('SBN-WARDLEY-VALUE', 'A movement needs a target evolution: it is not drawn', l.key, false, true);
                 notDrawn.push(`Movement of ${label.split(' to ')[0]}: no target written, so it is not drawn`);
                 continue;
             }
             const t = wardleyThousandths(l.target);
             if (t === undefined) {
-                add('DDN-WARDLEY-VALUE', `The target ${raw} is not a number from 0 to 1 with at most three decimals: the movement is not drawn`, l.key, true);
+                add('SBN-WARDLEY-VALUE', `The target ${raw} is not a number from 0 to 1 with at most three decimals: the movement is not drawn`, l.key, true);
                 notDrawn.push(`Movement of ${nm(l.from)}: target ${raw} is not read, so it is not drawn`);
                 continue;
             }
             if (movedOnce.has(a)) {
-                add('DDN-WARDLEY-MOVEMENT', 'A component has one movement: the second one written is not drawn', l.key);
+                add('SBN-WARDLEY-MOVEMENT', 'A component has one movement: the second one written is not drawn', l.key);
                 notDrawn.push(`Movement of ${nm(l.from)} to ${wardleyNumber(t)}: written twice, the first is drawn`);
                 continue;
             }
             movedOnce.add(a);
             if (order[a].evolution === t)
-                add('DDN-WARDLEY-MOVEMENT', 'The target is the evolution the component already has: no arrow is drawn', l.key);
+                add('SBN-WARDLEY-MOVEMENT', 'The target is the evolution the component already has: no arrow is drawn', l.key);
             moves.push({ key: l.key, item: a, target: t, note: text(l.note) });
             if (text(l.note))
                 notes.push({ label: `Movement of ${nm(l.from)}`, note: text(l.note) });
@@ -208,19 +208,19 @@ export function computeWardley(objectsIn, linksIn) {
     // Checks over the drawn items.
     for (const it of items)
         if (!touched.has(it.index))
-            add('DDN-WARDLEY-ALONE', 'No dependency joins this element', it.key);
+            add('SBN-WARDLEY-ALONE', 'No dependency joins this element', it.key);
     const place = new Map();
     for (const it of items) {
         if (it.evolution === undefined)
             continue;
         const id = it.kind === 'need' ? `n${it.evolution}` : `c${it.evolution}/${it.height}`;
         if (place.has(id))
-            add('DDN-WARDLEY-SAME-PLACE', `This element stands at the same place as ${items[place.get(id)].title}: the two are drawn on top of each other`, it.key);
+            add('SBN-WARDLEY-SAME-PLACE', `This element stands at the same place as ${items[place.get(id)].title}: the two are drawn on top of each other`, it.key);
         else
             place.set(id, it.index);
     }
     if (!items.length)
-        add('DDN-WARDLEY-EMPTY', 'A Wardley map needs at least one need or component');
+        add('SBN-WARDLEY-EMPTY', 'A Wardley map needs at least one need or component');
     const noteLines = [...items.filter(i => i.kind === 'need' && i.note).map(i => `Need ${i.title}: ${i.note}`), ...items.filter(i => i.kind === 'component' && i.note).map(i => `Component ${i.title}: ${i.note}`), ...notes.map(n => `${n.label}: ${n.note}`)];
     const dependencies = deps.map(d => ({ key: d.key, from: d.from, to: d.to, cycle: d.cycle, note: d.note })), movements = moves.map(m => ({ key: m.key, item: m.item, target: m.target, targetText: wardleyNumber(m.target), note: m.note }));
     return { needs: items.filter(i => i.kind === 'need'), components: items.filter(i => i.kind === 'component'), items, dependencies, movements, levels, notes: noteLines, notDrawn, issues };

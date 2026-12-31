@@ -9,7 +9,7 @@
 export const CHECK_KIND = 'category';
 
 export interface CheckRowInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly group?: unknown; readonly note?: unknown; readonly counts?: unknown }
-export type CheckCode = 'DDN-CHECK-COLUMNS' | 'DDN-CHECK-COUNTS' | 'DDN-CHECK-DUPLICATE' | 'DDN-CHECK-KIND' | 'DDN-CHECK-EMPTY';
+export type CheckCode = 'SBN-CHECK-COLUMNS' | 'SBN-CHECK-COUNTS' | 'SBN-CHECK-DUPLICATE' | 'SBN-CHECK-KIND' | 'SBN-CHECK-EMPTY';
 /** `incomplete` marks something that is only missing (the columns): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface CheckIssue { readonly code: CheckCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 
@@ -61,12 +61,12 @@ export function checkParseColumns(value: unknown): string[] { return clean(value
 export function computeCheck(rowsIn: readonly CheckRowInput[], columnsIn?: unknown): CheckResult {
     const issues: CheckIssue[] = [];
     const add = (code: CheckCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
-    for (const r of rowsIn) { const kind = clean(r.kind); if (kind && kind !== CHECK_KIND) add('DDN-CHECK-KIND', 'The kind of a row must be category', r.key, true); }
+    for (const r of rowsIn) { const kind = clean(r.kind); if (kind && kind !== CHECK_KIND) add('SBN-CHECK-KIND', 'The kind of a row must be category', r.key, true); }
     const parsed = rowsIn.map(r => checkParseCounts(r.counts));
     // The columns: the labels of check_columns when it is written (each label once), otherwise the labels of the counts in order of first appearance.
     const written = checkParseColumns(columnsIn), columns: string[] = [], repeated: string[] = [], seen = new Set<string>();
     if (written.length) {
-        for (const label of written) { const n = same(label); if (seen.has(n)) { repeated.push(label); add('DDN-CHECK-DUPLICATE', `The column ${label} is written twice`); } else { seen.add(n); columns.push(label); } }
+        for (const label of written) { const n = same(label); if (seen.has(n)) { repeated.push(label); add('SBN-CHECK-DUPLICATE', `The column ${label} is written twice`); } else { seen.add(n); columns.push(label); } }
     } else {
         for (const p of parsed) for (const c of p.counts) { const n = same(c.label); if (!seen.has(n)) { seen.add(n); columns.push(c.label); } }
     }
@@ -74,14 +74,14 @@ export function computeCheck(rowsIn: readonly CheckRowInput[], columnsIn?: unkno
     const titles = new Set<string>();
     const rows: CheckRow[] = rowsIn.map((r, i) => {
         const title = clean(r.title), group = clean(r.group), id = same(title) + '\0' + same(group);
-        if (titles.has(id)) add('DDN-CHECK-DUPLICATE', `Two categories have the same title and group: ${title}`, r.key); else titles.add(id);
+        if (titles.has(id)) add('SBN-CHECK-DUPLICATE', `Two categories have the same title and group: ${title}`, r.key); else titles.add(id);
         const sums: (number | undefined)[] = columns.map(() => undefined), seenHere = new Set<string>(), offSheet: string[] = [], dup = new Set<string>();
-        if (parsed[i]!.bad.length) add('DDN-CHECK-COUNTS', 'Counts must read Label:number with a whole number that is not negative', r.key, true);
+        if (parsed[i]!.bad.length) add('SBN-CHECK-COUNTS', 'Counts must read Label:number with a whole number that is not negative', r.key, true);
         const unmatched = new Set<string>();
         for (const c of parsed[i]!.counts) {
             const n = same(c.label), at = index.get(n);
-            if (at === undefined) { offSheet.push(c.part); if (!unmatched.has(n)) { unmatched.add(n); add('DDN-CHECK-COUNTS', `Count for a column that is not on the sheet: ${c.label}`, r.key, true); } continue; }
-            if (seenHere.has(n) && !dup.has(n)) { dup.add(n); add('DDN-CHECK-DUPLICATE', `The column ${c.label} is counted twice in one row; the numbers are added`, r.key); }
+            if (at === undefined) { offSheet.push(c.part); if (!unmatched.has(n)) { unmatched.add(n); add('SBN-CHECK-COUNTS', `Count for a column that is not on the sheet: ${c.label}`, r.key, true); } continue; }
+            if (seenHere.has(n) && !dup.has(n)) { dup.add(n); add('SBN-CHECK-DUPLICATE', `The column ${c.label} is counted twice in one row; the numbers are added`, r.key); }
             seenHere.add(n); sums[at] = (sums[at] ?? 0) + c.value;
         }
         const any = sums.some(s => s !== undefined);
@@ -89,8 +89,8 @@ export function computeCheck(rowsIn: readonly CheckRowInput[], columnsIn?: unkno
     });
     const columnTotals = columns.map((_, c) => { const values = rows.map(r => r.cells[c]).filter((v): v is number => v !== undefined); return values.length ? values.reduce((a, v) => a + v, 0) : undefined; });
     const all = rows.map(r => r.total).filter((v): v is number => v !== undefined);
-    if (!rows.length) add('DDN-CHECK-EMPTY', 'No category is written');
-    if (!columns.length) add('DDN-CHECK-COLUMNS', 'No column can be determined: write check_columns or counts', undefined, false, true);
+    if (!rows.length) add('SBN-CHECK-EMPTY', 'No category is written');
+    if (!columns.length) add('SBN-CHECK-COLUMNS', 'No column can be determined: write check_columns or counts', undefined, false, true);
     return { columns, rows, repeated, columnTotals, grand: all.length ? all.reduce((a, v) => a + v, 0) : undefined, issues };
 }
 

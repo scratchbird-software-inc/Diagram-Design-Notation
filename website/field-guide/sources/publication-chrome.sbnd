@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:overview"
     with
@@ -116,66 +116,66 @@ publication "publication:detail"
             color "#475569"
 
 
-element "ddn.fieldguide.pubchrome::model.gateway" as "service"
+element "sbn.fieldguide.pubchrome::model.gateway" as "service"
     with
-        id "ddn.fieldguide.pubchrome::model.gateway"
+        id "sbn.fieldguide.pubchrome::model.gateway"
         title "Edge gateway"
 
 
-element "ddn.fieldguide.pubchrome::model.billing" as "service"
+element "sbn.fieldguide.pubchrome::model.billing" as "service"
     with
-        id "ddn.fieldguide.pubchrome::model.billing"
+        id "sbn.fieldguide.pubchrome::model.billing"
         title "Billing service"
 
 
-element "ddn.fieldguide.pubchrome::model.ledger" as "database"
+element "sbn.fieldguide.pubchrome::model.ledger" as "database"
     with
-        id "ddn.fieldguide.pubchrome::model.ledger"
+        id "sbn.fieldguide.pubchrome::model.ledger"
         title "Ledger"
 
 
-relation "ddn.fieldguide.pubchrome::model.charge" as "calls"
+relation "sbn.fieldguide.pubchrome::model.charge" as "calls"
     with
-        id "ddn.fieldguide.pubchrome::model.charge"
+        id "sbn.fieldguide.pubchrome::model.charge"
         title "charges"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.pubchrome::model.gateway"
+                    id "sbn.fieldguide.pubchrome::model.gateway"
             item
                 definition
-                    id "ddn.fieldguide.pubchrome::model.billing"
+                    id "sbn.fieldguide.pubchrome::model.billing"
 
 
-relation "ddn.fieldguide.pubchrome::model.post" as "flow"
+relation "sbn.fieldguide.pubchrome::model.post" as "flow"
     with
-        id "ddn.fieldguide.pubchrome::model.post"
+        id "sbn.fieldguide.pubchrome::model.post"
         title "posts"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.pubchrome::model.billing"
+                    id "sbn.fieldguide.pubchrome::model.billing"
             item
                 definition
-                    id "ddn.fieldguide.pubchrome::model.ledger"
+                    id "sbn.fieldguide.pubchrome::model.ledger"
 
 
-view "overview" as "ddn@1"
+view "overview" as "sbn@1"
     with
         id "overview"
         title "Billing path overview"
         selection
             include
                 item
-                    id "ddn.fieldguide.pubchrome::model.gateway"
+                    id "sbn.fieldguide.pubchrome::model.gateway"
                 item
-                    id "ddn.fieldguide.pubchrome::model.billing"
+                    id "sbn.fieldguide.pubchrome::model.billing"
                 item
-                    id "ddn.fieldguide.pubchrome::model.ledger"
+                    id "sbn.fieldguide.pubchrome::model.ledger"
                 item
-                    id "ddn.fieldguide.pubchrome::model.charge"
+                    id "sbn.fieldguide.pubchrome::model.charge"
                 item
-                    id "ddn.fieldguide.pubchrome::model.post"
+                    id "sbn.fieldguide.pubchrome::model.post"
         layout
             center "pins"
             algorithm "auto"
@@ -184,43 +184,43 @@ view "overview" as "ddn@1"
         publication
             id "publication:overview"
 
-    use "ddn.fieldguide.pubchrome::model.gateway" named "appearance:overview:ddn.fieldguide.pubchrome::model.gateway"
+    use "sbn.fieldguide.pubchrome::model.gateway" named "appearance:overview:sbn.fieldguide.pubchrome::model.gateway"
         with
-            id "appearance:overview:ddn.fieldguide.pubchrome::model.gateway"
+            id "appearance:overview:sbn.fieldguide.pubchrome::model.gateway"
 
-    use "ddn.fieldguide.pubchrome::model.billing" named "appearance:overview:ddn.fieldguide.pubchrome::model.billing"
+    use "sbn.fieldguide.pubchrome::model.billing" named "appearance:overview:sbn.fieldguide.pubchrome::model.billing"
         with
-            id "appearance:overview:ddn.fieldguide.pubchrome::model.billing"
+            id "appearance:overview:sbn.fieldguide.pubchrome::model.billing"
 
-    use "ddn.fieldguide.pubchrome::model.ledger" named "appearance:overview:ddn.fieldguide.pubchrome::model.ledger"
+    use "sbn.fieldguide.pubchrome::model.ledger" named "appearance:overview:sbn.fieldguide.pubchrome::model.ledger"
         with
-            id "appearance:overview:ddn.fieldguide.pubchrome::model.ledger"
+            id "appearance:overview:sbn.fieldguide.pubchrome::model.ledger"
 
-    use "ddn.fieldguide.pubchrome::model.charge" named "appearance:overview:ddn.fieldguide.pubchrome::model.charge"
+    use "sbn.fieldguide.pubchrome::model.charge" named "appearance:overview:sbn.fieldguide.pubchrome::model.charge"
         with
-            id "appearance:overview:ddn.fieldguide.pubchrome::model.charge"
+            id "appearance:overview:sbn.fieldguide.pubchrome::model.charge"
 
-    use "ddn.fieldguide.pubchrome::model.post" named "appearance:overview:ddn.fieldguide.pubchrome::model.post"
+    use "sbn.fieldguide.pubchrome::model.post" named "appearance:overview:sbn.fieldguide.pubchrome::model.post"
         with
-            id "appearance:overview:ddn.fieldguide.pubchrome::model.post"
+            id "appearance:overview:sbn.fieldguide.pubchrome::model.post"
 
 
-view "detail" as "ddn@1"
+view "detail" as "sbn@1"
     with
         id "detail"
         title "Billing path detail — rotated"
         selection
             include
                 item
-                    id "ddn.fieldguide.pubchrome::model.gateway"
+                    id "sbn.fieldguide.pubchrome::model.gateway"
                 item
-                    id "ddn.fieldguide.pubchrome::model.billing"
+                    id "sbn.fieldguide.pubchrome::model.billing"
                 item
-                    id "ddn.fieldguide.pubchrome::model.ledger"
+                    id "sbn.fieldguide.pubchrome::model.ledger"
                 item
-                    id "ddn.fieldguide.pubchrome::model.charge"
+                    id "sbn.fieldguide.pubchrome::model.charge"
                 item
-                    id "ddn.fieldguide.pubchrome::model.post"
+                    id "sbn.fieldguide.pubchrome::model.post"
         layout
             center "pins"
             direction "down"
@@ -230,22 +230,22 @@ view "detail" as "ddn@1"
         publication
             id "publication:detail"
 
-    use "ddn.fieldguide.pubchrome::model.gateway" named "appearance:detail:ddn.fieldguide.pubchrome::model.gateway"
+    use "sbn.fieldguide.pubchrome::model.gateway" named "appearance:detail:sbn.fieldguide.pubchrome::model.gateway"
         with
-            id "appearance:detail:ddn.fieldguide.pubchrome::model.gateway"
+            id "appearance:detail:sbn.fieldguide.pubchrome::model.gateway"
 
-    use "ddn.fieldguide.pubchrome::model.billing" named "appearance:detail:ddn.fieldguide.pubchrome::model.billing"
+    use "sbn.fieldguide.pubchrome::model.billing" named "appearance:detail:sbn.fieldguide.pubchrome::model.billing"
         with
-            id "appearance:detail:ddn.fieldguide.pubchrome::model.billing"
+            id "appearance:detail:sbn.fieldguide.pubchrome::model.billing"
 
-    use "ddn.fieldguide.pubchrome::model.ledger" named "appearance:detail:ddn.fieldguide.pubchrome::model.ledger"
+    use "sbn.fieldguide.pubchrome::model.ledger" named "appearance:detail:sbn.fieldguide.pubchrome::model.ledger"
         with
-            id "appearance:detail:ddn.fieldguide.pubchrome::model.ledger"
+            id "appearance:detail:sbn.fieldguide.pubchrome::model.ledger"
 
-    use "ddn.fieldguide.pubchrome::model.charge" named "appearance:detail:ddn.fieldguide.pubchrome::model.charge"
+    use "sbn.fieldguide.pubchrome::model.charge" named "appearance:detail:sbn.fieldguide.pubchrome::model.charge"
         with
-            id "appearance:detail:ddn.fieldguide.pubchrome::model.charge"
+            id "appearance:detail:sbn.fieldguide.pubchrome::model.charge"
 
-    use "ddn.fieldguide.pubchrome::model.post" named "appearance:detail:ddn.fieldguide.pubchrome::model.post"
+    use "sbn.fieldguide.pubchrome::model.post" named "appearance:detail:sbn.fieldguide.pubchrome::model.post"
         with
-            id "appearance:detail:ddn.fieldguide.pubchrome::model.post"
+            id "appearance:detail:sbn.fieldguide.pubchrome::model.post"

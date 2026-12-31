@@ -2,7 +2,7 @@
 
 This chapter starts the layout specification. It describes how a conforming renderer draws the connectors of a
 view whose routing is `orthogonal` (the default). It is written so that another program can reproduce the drawing.
-The reference implementation is `project/ddn/packages/presentation/src/connector-router.ts`, with the view-level
+The reference implementation is `project/sbn/packages/presentation/src/connector-router.ts`, with the view-level
 steps in `graph-common.ts` (`planRoutes`).
 
 ## Which connectors

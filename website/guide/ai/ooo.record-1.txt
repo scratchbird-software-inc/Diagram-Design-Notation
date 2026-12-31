@@ -1,8 +1,8 @@
-DDN RECIPE ooo.record@1: 1-2-4-All record
+SBN RECIPE ooo.record@1: 1-2-4-All record
 USE FOR: What did each stage of a 1-2-4-All session produce, and which output fed which?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Session as ooo.record@1
     with
@@ -37,4 +37,4 @@ NOTES:
 - Errors: unknown or repeated stage word, entry outside a stage, link backward or within a stage, link to itself. Warnings: no prompt, repeated link, entry with no incoming link.
 - Left out: timers, ranking, participation claims.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

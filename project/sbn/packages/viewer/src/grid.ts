@@ -1,4 +1,4 @@
-import type { ModelSnapshot } from '@ddn/types';
+import type { ModelSnapshot } from '@sbn/types';
 import { records, object, num } from '../../presentation/src/native.js';
 
 /** The workarea's authored grid step, or the standard 16-unit grid when none is set. */
@@ -11,5 +11,5 @@ export function gridStep(snapshot: ModelSnapshot | undefined): number {
 
 /** Session view settings a host sets on an ancestor of the viewer. */
 export function viewSetting(element: Element, name: 'grid' | 'snap' | 'lod' | 'wheel'): string | undefined {
-    return element.closest(`[data-ddn-${name}]`)?.getAttribute(`data-ddn-${name}`) ?? undefined;
+    return element.closest(`[data-sbn-${name}]`)?.getAttribute(`data-sbn-${name}`) ?? undefined;
 }

@@ -2,25 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const language = await import(pathToFileURL(resolve(output, 'ddn/packages/language/src/index.js')));
-const source = text => ({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true }] });
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const language = await import(pathToFileURL(resolve(output, 'sbn/packages/language/src/index.js')));
+const source = text => ({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true }] });
 const decode = text => language.decodeSources(source(text));
 const definitions = d => d.normalized.files[0].document.definitions;
 const errors = d => d.diagnostics.filter(x => x.severity === 'error').map(x => x.message);
 
 test('a single element or connector type is used when as is omitted', () => {
-    const states = decode('version ddn-next-1\n\nview S as "state.flat@1"\n    element Idle as state.state\n    element Busy as state.state\n    connect Idle to Busy\n');
+    const states = decode('version sbnd_v1.00\n\nview S as "state.flat@1"\n    element Idle as state.state\n    element Busy as state.state\n    connect Idle to Busy\n');
     assert.deepEqual(errors(states), []);
     assert.equal(definitions(states).find(x => x.category === 'relation').role, 'state.transition');
-    const tree = decode('version ddn-next-1\n\nview W as "wbs.tree@1"\n    element Project\n    Phase\n');
+    const tree = decode('version sbnd_v1.00\n\nview W as "wbs.tree@1"\n    element Project\n    Phase\n');
     assert.deepEqual(errors(tree), []);
     assert.deepEqual(definitions(tree).map(x => [x.name, x.role]), [['Project', 'analysis.task'], ['Phase', 'analysis.task']]);
 });
 
 test('as stays required where the profile has more than one type', () => {
-    assert.match(errors(decode('version ddn-next-1\n\nview V as "ddn@1"\n    element A\n')).join(), /requires as Role/);
-    assert.match(errors(decode('version ddn-next-1\n\nview V as "uml.structure@1"\n    element A as uml.class\n    element B as uml.class\n    connect A to B\n')).join(), /relationship role/);
+    assert.match(errors(decode('version sbnd_v1.00\n\nview V as "sbn@1"\n    element A\n')).join(), /requires as Role/);
+    assert.match(errors(decode('version sbnd_v1.00\n\nview V as "uml.structure@1"\n    element A as uml.class\n    element B as uml.class\n    connect A to B\n')).join(), /relationship role/);
 });
 
 test('one-letter alignment keeps the default vertical; two-letter codes are unchanged', () => {
@@ -35,16 +35,16 @@ test('a type may follow the column name; existing headers keep their meaning', (
 });
 
 test('typed columns read their cells as that type and reject invalid values', () => {
-    const good = decode('version ddn-next-1\n\nerd Sales\n    Customer\n        data\n            field.amount:number.paid:boolean\n            id."12.5".true\n');
+    const good = decode('version sbnd_v1.00\n\nerd Sales\n    Customer\n        data\n            field.amount:number.paid:boolean\n            id."12.5".true\n');
     assert.deepEqual(errors(good), []);
     assert.deepEqual(definitions(good)[0].data.rows, [['id', 12.5, true]]);
-    assert.ok(errors(decode('version ddn-next-1\n\nerd Sales\n    Customer\n        data\n            field.amount:number\n            id.abc\n')).length);
+    assert.ok(errors(decode('version sbnd_v1.00\n\nerd Sales\n    Customer\n        data\n            field.amount:number\n            id.abc\n')).length);
 });
 
 test('a typed table is written back in the compact header form and reads back the same', () => {
-    const text = 'version ddn-next-1\n\nerd Sales\n    Customer\n        data\n            field.amount:number:r\n            id."12.5"\n';
+    const text = 'version sbnd_v1.00\n\nerd Sales\n    Customer\n        data\n            field.amount:number:r\n            id."12.5"\n';
     const decoded = decode(text), entity = definitions(decoded)[0];
-    const patched = language.applySourcePatches(source(text), language.replaceDataBody(decoded, { file: 'main.ddn', id: entity.id }, { columns: entity.data.columns, rows: entity.data.rows }));
+    const patched = language.applySourcePatches(source(text), language.replaceDataBody(decoded, { file: 'main.sbnd', id: entity.id }, { columns: entity.data.columns, rows: entity.data.rows }));
     assert.match(patched.files[0].text, /"field"\."amount":number:r/);
     assert.deepEqual(definitions(language.decodeSources(patched))[0].data, entity.data);
 });

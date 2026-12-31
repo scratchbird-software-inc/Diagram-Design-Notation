@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset ComputerArtwork as resource from "../../assets/icons/network-generic-1/workstation.svg"
     with
@@ -66,7 +66,7 @@ element BottomRight as object
         symbol.image ComputerArtwork
         symbol.label bottom-right
 
-view LabelPositions as ddn@1
+view LabelPositions as sbn@1
     with
         id LabelPositions
         title "SVG symbols: eight label positions and a hidden label"
@@ -172,7 +172,7 @@ connect OfficeNote to Office as note named OfficeAnnotation
     with
         title ""
 
-view ImageSymbols as ddn@1
+view ImageSymbols as sbn@1
     with
         id ImageSymbols
         title "Image elements and associated notes"

@@ -1,6 +1,6 @@
-version ddn-next-1
+version sbnd_v1.00
 
-include "108-uaf-operations.ddn"
+include "108-uaf-operations.sbnd"
 
 publication "publication:sv"
     with
@@ -40,7 +40,7 @@ relation "retail.strat::strat.t1" as "uaf.mapsto"
                     id "retail.strat::strat.fulfill"
             item
                 definition
-                    file "108-uaf-operations.ddn"
+                    file "108-uaf-operations.sbnd"
                     id "retail.ops::ops.deliver"
 
 
@@ -54,7 +54,7 @@ relation "retail.strat::strat.t2" as "uaf.mapsto"
                     id "retail.strat::strat.fulfill"
             item
                 definition
-                    file "108-uaf-operations.ddn"
+                    file "108-uaf-operations.sbnd"
                     id "retail.ops::ops.ship"
 
 
@@ -134,7 +134,7 @@ view "sv" as "uaf.strategic@1"
             id "appearance:sv:retail.strat::strat.t1"
             route
                 continue
-                    file "108-uaf-operations.ddn"
+                    file "108-uaf-operations.sbnd"
                     id "ov"
 
     use "retail.strat::strat.t2" named "appearance:sv:retail.strat::strat.t2"
@@ -142,5 +142,5 @@ view "sv" as "uaf.strategic@1"
             id "appearance:sv:retail.strat::strat.t2"
             route
                 continue
-                    file "108-uaf-operations.ddn"
+                    file "108-uaf-operations.sbnd"
                     id "ov"

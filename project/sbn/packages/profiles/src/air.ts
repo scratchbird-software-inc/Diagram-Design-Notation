@@ -7,7 +7,7 @@
 export const AIR_RESPONSES = ['mitigate', 'accept', 'transfer', 'avoid', 'monitor'] as const;
 export const AIR_STATUSES = ['open', 'in progress', 'done'] as const;
 export interface AirInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly interest?: unknown; readonly stakeholders?: unknown; readonly stage?: unknown; readonly framework?: unknown; readonly evaluation?: unknown; readonly response?: unknown; readonly action?: unknown; readonly status?: unknown; readonly note?: unknown }
-export type AirCode = 'DDN-AIR-SYSTEM' | 'DDN-AIR-KIND' | 'DDN-AIR-RESPONSE' | 'DDN-AIR-STAKEHOLDER' | 'DDN-AIR-STAGE' | 'DDN-AIR-STAGES' | 'DDN-AIR-EVALUATION' | 'DDN-AIR-ACTION' | 'DDN-AIR-STATUS' | 'DDN-AIR-DUPLICATE' | 'DDN-AIR-EMPTY';
+export type AirCode = 'SBN-AIR-SYSTEM' | 'SBN-AIR-KIND' | 'SBN-AIR-RESPONSE' | 'SBN-AIR-STAKEHOLDER' | 'SBN-AIR-STAGE' | 'SBN-AIR-STAGES' | 'SBN-AIR-EVALUATION' | 'SBN-AIR-ACTION' | 'SBN-AIR-STATUS' | 'SBN-AIR-DUPLICATE' | 'SBN-AIR-EMPTY';
 /** `incomplete` marks something that is only missing (the system, the purpose, a response): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface AirIssue { readonly code: AirCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 export interface AirStakeholder { readonly key: string; readonly title: string; readonly interest: string }
@@ -36,36 +36,36 @@ export const airSame = (text: string): string => text.trim().toLowerCase().repla
 export const airList = (value: unknown): string[] => typeof value === 'string' ? value.split(';').map(s => s.trim()).filter(Boolean) : [];
 export function computeAir(inputs: readonly AirInput[], system: unknown, purpose: unknown, stagesText: unknown): AirResult {
     const issues: AirIssue[] = [], stages = airList(stagesText), names = stages.map(airSame);
-    if (!clean(system)) issues.push({ code: 'DDN-AIR-SYSTEM', message: 'No system name is written (air_system)', incomplete: true });
-    if (!clean(purpose)) issues.push({ code: 'DDN-AIR-SYSTEM', message: 'No purpose is written (air_purpose)', incomplete: true });
-    if (new Set(names).size < names.length) issues.push({ code: 'DDN-AIR-STAGES', message: 'air_stages names a stage twice', error: true });
+    if (!clean(system)) issues.push({ code: 'SBN-AIR-SYSTEM', message: 'No system name is written (air_system)', incomplete: true });
+    if (!clean(purpose)) issues.push({ code: 'SBN-AIR-SYSTEM', message: 'No purpose is written (air_purpose)', incomplete: true });
+    if (new Set(names).size < names.length) issues.push({ code: 'SBN-AIR-STAGES', message: 'air_stages names a stage twice', error: true });
     const stakeholders: AirStakeholder[] = [], risksIn: AirInput[] = [];
     for (const s of inputs) {
         const kind = clean(s.kind);
         if (kind === 'stakeholder') stakeholders.push({ key: s.key, title: clean(s.title), interest: clean(s.interest) });
-        else { if (kind && kind !== 'risk') issues.push({ code: 'DDN-AIR-KIND', message: 'The kind of an object must be stakeholder or risk', key: s.key, error: true }); risksIn.push(s); }
+        else { if (kind && kind !== 'risk') issues.push({ code: 'SBN-AIR-KIND', message: 'The kind of an object must be stakeholder or risk', key: s.key, error: true }); risksIn.push(s); }
     }
     const lookup = (text: string) => text.trim().toLowerCase(), known = new Set(stakeholders.map(s => lookup(s.title)).filter(Boolean));
     const seenS = new Set<string>(), seenR = new Set<string>(), counts = { mitigate: 0, accept: 0, transfer: 0, avoid: 0, monitor: 0 };
-    for (const s of stakeholders) { const id = airSame(s.title); if (id) { if (seenS.has(id)) issues.push({ code: 'DDN-AIR-DUPLICATE', message: `Two stakeholders have the same title: ${s.title}`, key: s.key }); else seenS.add(id); } }
+    for (const s of stakeholders) { const id = airSame(s.title); if (id) { if (seenS.has(id)) issues.push({ code: 'SBN-AIR-DUPLICATE', message: `Two stakeholders have the same title: ${s.title}`, key: s.key }); else seenS.add(id); } }
     const risks: AirRisk[] = risksIn.map((s, i) => {
         const list = airList(s.stakeholders), stage = clean(s.stage), response = clean(s.response), status = clean(s.status), evaluation = clean(s.evaluation), action = clean(s.action), title = clean(s.title);
         const ok = (AIR_RESPONSES as readonly string[]).includes(response);
-        if (!list.length) issues.push({ code: 'DDN-AIR-STAKEHOLDER', message: 'This risk names no stakeholder', key: s.key });
-        for (const n of list) if (!known.has(lookup(n))) issues.push({ code: 'DDN-AIR-STAKEHOLDER', message: `The stakeholder "${n}" is not a stakeholder of this view`, key: s.key, error: true });
-        if (!stage) issues.push({ code: 'DDN-AIR-STAGE', message: 'This risk has no stage', key: s.key });
-        else if (stages.length && !names.includes(airSame(stage))) issues.push({ code: 'DDN-AIR-STAGE', message: `The stage "${stage}" is not one of air_stages`, key: s.key, error: true });
-        if (!response) issues.push({ code: 'DDN-AIR-RESPONSE', message: 'This risk has no response', key: s.key, incomplete: true });
-        else if (!ok) issues.push({ code: 'DDN-AIR-RESPONSE', message: `The response "${response}" is not one of mitigate, accept, transfer, avoid, monitor`, key: s.key, error: true });
+        if (!list.length) issues.push({ code: 'SBN-AIR-STAKEHOLDER', message: 'This risk names no stakeholder', key: s.key });
+        for (const n of list) if (!known.has(lookup(n))) issues.push({ code: 'SBN-AIR-STAKEHOLDER', message: `The stakeholder "${n}" is not a stakeholder of this view`, key: s.key, error: true });
+        if (!stage) issues.push({ code: 'SBN-AIR-STAGE', message: 'This risk has no stage', key: s.key });
+        else if (stages.length && !names.includes(airSame(stage))) issues.push({ code: 'SBN-AIR-STAGE', message: `The stage "${stage}" is not one of air_stages`, key: s.key, error: true });
+        if (!response) issues.push({ code: 'SBN-AIR-RESPONSE', message: 'This risk has no response', key: s.key, incomplete: true });
+        else if (!ok) issues.push({ code: 'SBN-AIR-RESPONSE', message: `The response "${response}" is not one of mitigate, accept, transfer, avoid, monitor`, key: s.key, error: true });
         else counts[response as keyof typeof counts]++;
-        if ((response === 'accept' || response === 'monitor') && !evaluation) issues.push({ code: 'DDN-AIR-EVALUATION', message: 'A response was chosen without an evaluation', key: s.key });
-        if ((response === 'mitigate' || response === 'transfer' || response === 'avoid') && !action) issues.push({ code: 'DDN-AIR-ACTION', message: `The response ${response} has no action`, key: s.key });
-        if (status && !(AIR_STATUSES as readonly string[]).includes(status)) issues.push({ code: 'DDN-AIR-STATUS', message: `The status "${status}" is not one of open, in progress, done`, key: s.key, error: true });
+        if ((response === 'accept' || response === 'monitor') && !evaluation) issues.push({ code: 'SBN-AIR-EVALUATION', message: 'A response was chosen without an evaluation', key: s.key });
+        if ((response === 'mitigate' || response === 'transfer' || response === 'avoid') && !action) issues.push({ code: 'SBN-AIR-ACTION', message: `The response ${response} has no action`, key: s.key });
+        if (status && !(AIR_STATUSES as readonly string[]).includes(status)) issues.push({ code: 'SBN-AIR-STATUS', message: `The status "${status}" is not one of open, in progress, done`, key: s.key, error: true });
         const id = airSame(title);
-        if (id) { if (seenR.has(id)) issues.push({ code: 'DDN-AIR-DUPLICATE', message: `Two risks have the same title: ${title}`, key: s.key }); else seenR.add(id); }
+        if (id) { if (seenR.has(id)) issues.push({ code: 'SBN-AIR-DUPLICATE', message: `Two risks have the same title: ${title}`, key: s.key }); else seenR.add(id); }
         return { key: s.key, number: i + 1, title, stakeholders: list, stage, framework: clean(s.framework), evaluation, response, known: ok, action, status, note: clean(s.note) };
     });
-    if (!risks.length) issues.push({ code: 'DDN-AIR-EMPTY', message: 'No risk is written' });
+    if (!risks.length) issues.push({ code: 'SBN-AIR-EMPTY', message: 'No risk is written' });
     return { stages, stakeholders, risks, counts, issues };
 }
 /** "8 risks: 3 mitigate, 2 accept, 1 transfer, 1 avoid, 1 monitor; 4 stakeholders": zero counts are left out of the list, "1 risk", "1 stakeholder"; a risk with a missing or unknown response is in the first number only. */

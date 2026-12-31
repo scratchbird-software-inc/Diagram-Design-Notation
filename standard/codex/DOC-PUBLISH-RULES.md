@@ -64,24 +64,24 @@ Safety notes is in both (all audiences, all variants). Getting started is in bot
 
 ## The diagnostics
 
-Prefix `DDN-PUBLISH-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a topic, an audience or an output.
+Prefix `SBN-PUBLISH-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a topic, an audience or an output.
 
 | Code | Error (wrong value, or a loss) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-PUBLISH-KIND` | a profile with a kind other than `profile`; a topic with a kind other than `topic` (not counted); a reference with a kind other than `ref` (not counted) | | |
-| `DDN-PUBLISH-TOPIC` | | | a topic with no title |
-| `DDN-PUBLISH-PROFILE` | | | a profile with no title; a profile with no audience |
-| `DDN-PUBLISH-REQUIRED` | a `required` that is not `yes` or `no` (the topic is taken as optional) | | |
-| `DDN-PUBLISH-POLICY` | a policy that is not `fail` or `omit` | | no policy |
-| `DDN-PUBLISH-WORDS` | | an empty word (`a;;b`) or a repeated word (ignoring capital letters) in a list; it is left out | |
-| `DDN-PUBLISH-LINK` | a reference that does not go from a topic to another topic; a reference from a topic to itself (not counted) | | |
-| `DDN-PUBLISH-LOSS` | **a required topic that a profile would drop**; the message names the topic and the profile | | |
-| `DDN-PUBLISH-UNRESOLVED` | an unresolved reference under the policy `fail` | an unresolved reference under `omit` (the message names the dropped reference) or when the policy is not read | |
-| `DDN-PUBLISH-DUPLICATE` | | two topics or two profiles with one title; the same reference twice (counted once) | |
-| `DDN-PUBLISH-UNUSED` | | an optional topic that is in no profile (when there is a profile) | |
-| `DDN-PUBLISH-OUTSIDE` | a topic or a profile written inside a profile; an element written inside a topic | | |
-| `DDN-PUBLISH-EMPTY` | | no topic at all; no profile at all; a profile that keeps no topic | |
-| `DDN-PUBLISH-LIMIT` | more than 6 profiles; more than 40 topics (the rest is listed, not drawn) | | |
+| `SBN-PUBLISH-KIND` | a profile with a kind other than `profile`; a topic with a kind other than `topic` (not counted); a reference with a kind other than `ref` (not counted) | | |
+| `SBN-PUBLISH-TOPIC` | | | a topic with no title |
+| `SBN-PUBLISH-PROFILE` | | | a profile with no title; a profile with no audience |
+| `SBN-PUBLISH-REQUIRED` | a `required` that is not `yes` or `no` (the topic is taken as optional) | | |
+| `SBN-PUBLISH-POLICY` | a policy that is not `fail` or `omit` | | no policy |
+| `SBN-PUBLISH-WORDS` | | an empty word (`a;;b`) or a repeated word (ignoring capital letters) in a list; it is left out | |
+| `SBN-PUBLISH-LINK` | a reference that does not go from a topic to another topic; a reference from a topic to itself (not counted) | | |
+| `SBN-PUBLISH-LOSS` | **a required topic that a profile would drop**; the message names the topic and the profile | | |
+| `SBN-PUBLISH-UNRESOLVED` | an unresolved reference under the policy `fail` | an unresolved reference under `omit` (the message names the dropped reference) or when the policy is not read | |
+| `SBN-PUBLISH-DUPLICATE` | | two topics or two profiles with one title; the same reference twice (counted once) | |
+| `SBN-PUBLISH-UNUSED` | | an optional topic that is in no profile (when there is a profile) | |
+| `SBN-PUBLISH-OUTSIDE` | a topic or a profile written inside a profile; an element written inside a topic | | |
+| `SBN-PUBLISH-EMPTY` | | no topic at all; no profile at all; a profile that keeps no topic | |
+| `SBN-PUBLISH-LIMIT` | more than 6 profiles; more than 40 topics (the rest is listed, not drawn) | | |
 
 **Nothing is dropped silently**: a required topic that a profile would drop is an error that says what would be lost and where, and an unresolved reference is reported under both policies. There is **no diagnostic** about which audiences or variants exist, how many topics a profile keeps, the words chosen or the people behind an audience.
 

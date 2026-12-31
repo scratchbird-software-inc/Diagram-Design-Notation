@@ -1,8 +1,8 @@
-DDN RECIPE term.glossary@1: Linked glossary
+SBN RECIPE term.glossary@1: Linked glossary
 USE FOR: Which terms are used, what each means, and how do they link?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Glossary as term.glossary@1
     with
@@ -28,4 +28,4 @@ NOTES:
 - A link naming no term is drawn in a dashed box with a warning. Optional: `id`, `definition`, `scope`, `source`, `note`.
 - It records only what was written: no word is defined, judged, merged or translated.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

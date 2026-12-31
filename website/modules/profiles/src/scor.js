@@ -26,7 +26,7 @@ export function computeScor(catsIn, objectsIn) {
     // The nesting: a category inside a category, an object inside an object (errors, flagged once; the inner one is not read). The first category that lists an object holds it.
     const flagged = new Set(), flag = (k, message, shown) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-SCOR-OUTSIDE', message, k, true);
+        add('SBN-SCOR-OUTSIDE', message, k, true);
         notDrawn.push(shown);
     } };
     const nameOf = (t) => t || 'Untitled';
@@ -45,7 +45,7 @@ export function computeScor(catsIn, objectsIn) {
                 holder.set(m, c.key);
     for (const o of objectsIn)
         if (!holder.has(o.key) && !flagged.has(o.key)) {
-            add('DDN-SCOR-OUTSIDE', 'A sub-process or a measure must stand inside a category', o.key, true);
+            add('SBN-SCOR-OUTSIDE', 'A sub-process or a measure must stand inside a category', o.key, true);
             notDrawn.push(`Outside every category, not read: ${nameOf(text(o.title))}`);
         }
     // The categories: a kind other than category, a missing or unknown category word, or a category written twice leaves the element out with all it holds.
@@ -56,23 +56,23 @@ export function computeScor(catsIn, objectsIn) {
             continue;
         const kind = text(c.kind), word = fold(text(c.category)), title = text(c.title), left = (why) => notDrawn.push(`Category left out with all it holds: ${nameOf(title)} (${why})`);
         if (kind && kind !== 'category') {
-            add('DDN-SCOR-KIND', `A category kind must be category, not ${kind}`, c.key, true);
+            add('SBN-SCOR-KIND', `A category kind must be category, not ${kind}`, c.key, true);
             left(`kind written: ${kind}`);
             continue;
         }
         if (!word) {
-            add('DDN-SCOR-CATEGORY', `${nameOf(title)} needs a category (${SCOR_CATEGORIES.join(', ')})`, c.key, false, true);
+            add('SBN-SCOR-CATEGORY', `${nameOf(title)} needs a category (${SCOR_CATEGORIES.join(', ')})`, c.key, false, true);
             left('no category written');
             continue;
         }
         const id = SCOR_CATEGORIES.includes(word) ? word : undefined;
         if (!id) {
-            add('DDN-SCOR-CATEGORY', `Unknown category: ${text(c.category)}`, c.key, true);
+            add('SBN-SCOR-CATEGORY', `Unknown category: ${text(c.category)}`, c.key, true);
             left(`category not read: ${text(c.category)}`);
             continue;
         }
         if (placed.has(id)) {
-            add('DDN-SCOR-CATEGORY', `The category ${SCOR_LABELS[id]} is written twice`, c.key, true);
+            add('SBN-SCOR-CATEGORY', `The category ${SCOR_LABELS[id]} is written twice`, c.key, true);
             left(`${SCOR_LABELS[id]} is already written above`);
             continue;
         }
@@ -87,41 +87,41 @@ export function computeScor(catsIn, objectsIn) {
         const title = text(c.title), processes = [], measures = [], seenP = new Set(), seenM = new Set();
         for (const k of heldBy(c)) {
             const o = byKey.get(k), kind = text(o.kind), name = text(o.title), extra = (names, what) => { const used = names.filter(n => !missing(o[n])); if (used.length) {
-                add(what === 'a sub-process' ? 'DDN-SCOR-PROCESS' : 'DDN-SCOR-MEASURE', `${used.join(', ')} ${used.length === 1 ? 'is' : 'are'} not read on ${what} (${nameOf(name)} in ${label})`, k);
+                add(what === 'a sub-process' ? 'SBN-SCOR-PROCESS' : 'SBN-SCOR-MEASURE', `${used.join(', ')} ${used.length === 1 ? 'is' : 'are'} not read on ${what} (${nameOf(name)} in ${label})`, k);
                 notDrawn.push(`Not read on ${what}, so not drawn: ${used.join(', ')} (${nameOf(name)} in ${label})`);
             } };
             if (kind === '' || kind === 'process') {
                 extra(['value', 'unit', 'target'], 'a sub-process');
                 if (!name) {
-                    add('DDN-SCOR-PROCESS', `A sub-process in ${label} needs a name`, k, false, true);
+                    add('SBN-SCOR-PROCESS', `A sub-process in ${label} needs a name`, k, false, true);
                     notDrawn.push(`A sub-process of ${label} with no name`);
                     continue;
                 }
                 if (seenP.has(fold(name)))
-                    add('DDN-SCOR-DUPLICATE', `Two sub-processes in ${label} have the same name: ${name}`, k);
+                    add('SBN-SCOR-DUPLICATE', `Two sub-processes in ${label} have the same name: ${name}`, k);
                 seenP.add(fold(name));
                 processes.push({ key: k, name, owner: text(o.owner), link: text(o.link), note: text(o.note) });
             }
             else if (kind === 'measure') {
                 extra(['owner', 'link'], 'a measure');
                 if (!name) {
-                    add('DDN-SCOR-MEASURE', `A measure in ${label} needs a name`, k, false, true);
+                    add('SBN-SCOR-MEASURE', `A measure in ${label} needs a name`, k, false, true);
                     notDrawn.push(`A measure of ${label} with no name`);
                     continue;
                 }
                 if (seenM.has(fold(name)))
-                    add('DDN-SCOR-DUPLICATE', `Two measures in ${label} have the same name: ${name}`, k);
+                    add('SBN-SCOR-DUPLICATE', `Two measures in ${label} have the same name: ${name}`, k);
                 seenM.add(fold(name));
                 const unit = text(o.unit), tail = unit ? ' ' + unit : '';
                 let valueText;
                 if (missing(o.value)) {
-                    add('DDN-SCOR-MEASURE', `The measure ${name} needs a value`, k, false, true);
+                    add('SBN-SCOR-MEASURE', `The measure ${name} needs a value`, k, false, true);
                     valueText = 'no value written';
                 }
                 else {
                     const v = read(text(o.value));
                     if (v === undefined) {
-                        add('DDN-SCOR-MEASURE', `The value of ${name} is not a number: ${text(o.value)}`, k, true);
+                        add('SBN-SCOR-MEASURE', `The value of ${name} is not a number: ${text(o.value)}`, k, true);
                         valueText = 'not read: ' + text(o.value);
                     }
                     else
@@ -131,7 +131,7 @@ export function computeScor(catsIn, objectsIn) {
                 if (!missing(o.target)) {
                     const t = read(text(o.target));
                     if (t === undefined) {
-                        add('DDN-SCOR-MEASURE', `The target of ${name} is not a number: ${text(o.target)}`, k, true);
+                        add('SBN-SCOR-MEASURE', `The target of ${name} is not a number: ${text(o.target)}`, k, true);
                         targetText = 'not read: ' + text(o.target);
                     }
                     else
@@ -140,12 +140,12 @@ export function computeScor(catsIn, objectsIn) {
                 measures.push({ key: k, name, note: text(o.note), unit, valueText, targetText });
             }
             else {
-                add('DDN-SCOR-KIND', `A kind inside a category must be process or measure, not ${kind}`, k, true);
+                add('SBN-SCOR-KIND', `A kind inside a category must be process or measure, not ${kind}`, k, true);
                 notDrawn.push(`Kind not read: ${kind} (${nameOf(name)} in ${label})`);
             }
         }
         if (!processes.length && !measures.length)
-            add('DDN-SCOR-EMPTY', `The category ${label} holds no sub-process and no measure`, c.key);
+            add('SBN-SCOR-EMPTY', `The category ${label} holds no sub-process and no measure`, c.key);
         // The notes of a category in the fixed order of the categories: its own note, then its sub-processes, then its measures.
         if (text(c.note))
             notes.push(`${label}: ${text(c.note)}`);
@@ -156,7 +156,7 @@ export function computeScor(catsIn, objectsIn) {
         return { id, label, written: true, title: fold(title) === fold(label) ? '' : title, note: text(c.note), processes, measures };
     });
     if (!catsIn.length)
-        add('DDN-SCOR-EMPTY', 'No category is written');
+        add('SBN-SCOR-EMPTY', 'No category is written');
     const processes = categories.reduce((a, c) => a + c.processes.length, 0), measures = categories.reduce((a, c) => a + c.measures.length, 0), used = categories.filter(c => c.processes.length + c.measures.length > 0).length;
     return { categories, used, processes, measures, notes, notDrawn, issues };
 }

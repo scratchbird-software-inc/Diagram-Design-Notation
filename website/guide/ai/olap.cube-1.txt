@@ -1,8 +1,8 @@
-DDN RECIPE olap.cube@1: OLAP cube and measures
+SBN RECIPE olap.cube@1: OLAP cube and measures
 USE FOR: What do the numbers add up to for each region and year, with subtotals, for the facts you wrote?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Sales as olap.cube@1
     with
@@ -43,4 +43,4 @@ NOTES:
 - aggregation: sum, count, min, max, or none (a ratio: shown only when one fact matches, else n/a). Name leaf members in `at`; no fact = blank, not zero.
 - Left out: MDX/DAX, calculated members, forecasts.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

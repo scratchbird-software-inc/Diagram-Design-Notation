@@ -81,4 +81,4 @@ Case `scor-worked` (caption `4 categories used, 4 sub-processes, 2 measures`): P
 
 A note element stands to the right of the widest block (`x = 32 + wide + 24`), 220 wide, from `y = 64`, stacked 20 apart.
 
-The test `project/tests/ddn/verification/rendering-scor.test.mjs` recomputes these numbers from the cases and finds them in the committed scenes.
+The test `project/tests/sbn/verification/rendering-scor.test.mjs` recomputes these numbers from the cases and finds them in the committed scenes.

@@ -1,10 +1,10 @@
 // Hindi (hi) and Punjabi (pa) are seeded with the English text and filled in by translators. This tool keeps that honest.
 //
-//   node project/ddn/tooling/language-fill.mjs seed <locale>...                 copy English into a new language folder and write its untranslated list
-//   node project/ddn/tooling/language-fill.mjs list [<locale>]                  count the keys still to translate, by file
-//   node project/ddn/tooling/language-fill.mjs work <locale> <out-dir> [size]   write work-NN.json chunks ({"file.json:key": "English"}, at most 250 keys each)
-//   node project/ddn/tooling/language-fill.mjs apply <locale> <done.json>...    merge done-NN.json ({"file.json:key": "translation"}) into the language files
-//   node project/ddn/tooling/language-fill.mjs check [<locale>]                 run the same checks on what is in the files now (exit 1 on a problem)
+//   node project/sbn/tooling/language-fill.mjs seed <locale>...                 copy English into a new language folder and write its untranslated list
+//   node project/sbn/tooling/language-fill.mjs list [<locale>]                  count the keys still to translate, by file
+//   node project/sbn/tooling/language-fill.mjs work <locale> <out-dir> [size]   write work-NN.json chunks ({"file.json:key": "English"}, at most 250 keys each)
+//   node project/sbn/tooling/language-fill.mjs apply <locale> <done.json>...    merge done-NN.json ({"file.json:key": "translation"}) into the language files
+//   node project/sbn/tooling/language-fill.mjs check [<locale>]                 run the same checks on what is in the files now (exit 1 on a problem)
 //
 // The list of keys still to translate is untranslated-seed.json beside the language folders. A translator's job is done when it is empty.
 // `apply` refuses a whole file when any entry breaks a rule (placeholders, markup, <code>, protected terms, closing …, script, still English).
@@ -13,15 +13,15 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
-export const assets = join(root, 'project/ddn/assets/languages');
+export const assets = join(root, 'project/sbn/assets/languages');
 export const seedPath = join(assets, 'untranslated-seed.json');
 export const samePath = join(assets, 'same-as-english.json');
 /** The languages this tool manages, with the script their text must be written in. */
 export const SCRIPTS = { hi: /\p{Script=Devanagari}/u, pa: /\p{Script=Gurmukhi}/u };
 /** Terms that stay as written in every language (the list language-catalogues.test.mjs holds every language to) and names that are never translated. */
-export const PROTECTED = ['DDN', 'DDNN', 'DDNA', 'Mermaid', 'SVG', 'PNG', 'JSON', 'CSS', 'ScratchBird Software Inc.', 'ScratchWeaver', 'GPL-2.0-or-later', 'scratchbird.ca'];
+export const PROTECTED = ['SBN', 'SBNN', 'SBNA', 'Mermaid', 'SVG', 'PNG', 'JSON', 'CSS', 'ScratchBird Software Inc.', 'ScratchWeaver', 'GPL-2.0-or-later', 'scratchbird.ca'];
 /** Names of formats, products and fonts that carry no translatable words (used only to decide that a value has nothing to translate). */
-const NAMES = ['ScratchBird', 'ScratchRobin', 'ScratchWeaver', 'PlantUML', 'Mermaid', 'draw.io', 'diagrams.net', 'GraphML', 'Graphviz', 'BPMN', 'Structurizr', 'GitHub', 'Inter', 'JetBrains Mono', 'Source Serif 4', 'Source Serif', 'Caveat', 'Tabler', 'Iconoir', 'SVG', 'PNG', 'PDF', 'HTML', 'JSON', 'CSS', 'URL', 'UTF-8', 'DOT', 'GPL-2.0-or-later', 'MIT', 'OFL', 'DDNN', 'DDNA', 'DDN'];
+const NAMES = ['ScratchBird', 'SBStudio', 'ScratchWeaver', 'PlantUML', 'Mermaid', 'draw.io', 'diagrams.net', 'GraphML', 'Graphviz', 'BPMN', 'Structurizr', 'GitHub', 'Inter', 'JetBrains Mono', 'Source Serif 4', 'Source Serif', 'Caveat', 'Tabler', 'Iconoir', 'SVG', 'PNG', 'PDF', 'HTML', 'JSON', 'CSS', 'URL', 'UTF-8', 'DOT', 'GPL-2.0-or-later', 'MIT', 'OFL', 'SBNN', 'SBNA', 'SBN'];
 const GROUP_FILES = () => readdirSync(join(assets, 'en')).filter(name => name.endsWith('.json') && !name.startsWith('_')).sort();
 const base = key => key.split('#')[0];
 const slots = text => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
@@ -32,14 +32,14 @@ const writeJson = (path, value) => writeFileSync(path, JSON.stringify(value, nul
 
 /** What has no words to translate once placeholders, markup, code, addresses and fixed names are removed. */
 export function hasNothingToTranslate(text) {
-    let rest = text.replace(/<code>.*?<\/code>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\{\w+\}/g, ' ').replace(/https?:\/\/\S+|[\w.-]+@[\w.-]+\.\w+|\b[\w-]+\.(?:html|json|ddn|svg|png|js|css|md)\b/g, ' ');
+    let rest = text.replace(/<code>.*?<\/code>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\{\w+\}/g, ' ').replace(/https?:\/\/\S+|[\w.-]+@[\w.-]+\.\w+|\b[\w-]+\.(?:html|json|sbn|svg|png|js|css|md)\b/g, ' ');
     for (const name of [...NAMES, ...PROTECTED].sort((a, b) => b.length - a.length)) rest = rest.split(name).join(' ');
     return !/\p{L}/u.test(rest);
 }
 export const readGroup = (locale, file) => readJson(join(assets, locale, file));
 export const groupFiles = GROUP_FILES;
 export function sameAllowed(locale) { return new Set(existsSync(samePath) ? readJson(samePath)[locale] ?? [] : []); }
-export function readSeed() { return existsSync(seedPath) ? readJson(seedPath) : { format: 'ddn-untranslated-seed-1' }; }
+export function readSeed() { return existsSync(seedPath) ? readJson(seedPath) : { format: 'sbn-untranslated-seed-1' }; }
 export function seededKeys(locale) { const seed = readSeed()[locale] ?? {}; return new Set(Object.entries(seed).flatMap(([file, keys]) => keys.map(key => file + ':' + key))); }
 
 /** The problems with one translated value, as short texts; an empty list means the value is acceptable. `english` is the English text of the same key. */
@@ -77,7 +77,7 @@ export function seed(locale) {
         const pending = Object.entries(messages).filter(([, text]) => !hasNothingToTranslate(text)).map(([key]) => key);
         if (pending.length) list[file] = pending;
     }
-    const seedFile = readSeed(); seedFile[locale] = list; seedFile.note = 'Keys of hi and pa whose value is still the English seed. A translator removes a key by translating it (node project/ddn/tooling/language-fill.mjs apply). The list must be empty before the languages are reviewed; see indic-languages.test.mjs.';
+    const seedFile = readSeed(); seedFile[locale] = list; seedFile.note = 'Keys of hi and pa whose value is still the English seed. A translator removes a key by translating it (node project/sbn/tooling/language-fill.mjs apply). The list must be empty before the languages are reviewed; see indic-languages.test.mjs.';
     writeJson(seedPath, Object.fromEntries(Object.entries(seedFile).sort(([a], [b]) => (a === 'format' ? -1 : b === 'format' ? 1 : a < b ? -1 : 1))));
     return Object.values(list).reduce((n, keys) => n + keys.length, 0);
 }

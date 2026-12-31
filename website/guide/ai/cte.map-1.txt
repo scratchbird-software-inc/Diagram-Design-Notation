@@ -1,8 +1,8 @@
-DDN RECIPE cte.map@1: Control-to-evidence map
+SBN RECIPE cte.map@1: Control-to-evidence map
 USE FOR: Which evidence do we hold for each control we say we meet, who owns it, and has the control been reviewed?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view AccessMap as cte.map@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - `review` is exactly `draft`, `in review`, `reviewed` or `rejected` (or left out).
 - Warnings: a control with no evidence, evidence used by no control, a `reviewed` control with no evidence. No score; nothing says a control is met.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const i18n = await import(pathToFileURL(path.join(build, 'ddn/packages/viewer/src/i18n.js')));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const i18n = await import(pathToFileURL(path.join(build, 'sbn/packages/viewer/src/i18n.js')));
 const {t, registerCatalogue, setLocale, chooseLocale, directionOf, pseudo, availableLocales, hasMessage} = i18n;
 registerCatalogue('en', {'test.hello': 'Hello {name}', 'test.items#one': '{count} item', 'test.items#other': '{count} items', 'test.outer': 'Open {what}', 'test.file': 'file'});
 registerCatalogue('fr', {'test.hello': 'Bonjour {name}', 'test.items#one': '{count} élément', 'test.items#other': '{count} éléments', 'test.file': 'fichier'});
@@ -77,15 +77,15 @@ test('a diagnostic is shown from its template when there is one, with the Englis
 
 test('each starter diagnostic template equals the English message its code reports', async () => {
     const {readFileSync} = await import('node:fs');
-    const catalogue = readFileSync('project/ddn/packages/standalone/src/messages-diagnostics-en.ts', 'utf8');
-    const sources = ['verifier', 'defaults'].map(name => readFileSync(`project/ddn/packages/${name}/src/index.ts`, 'utf8')).join('\n');
+    const catalogue = readFileSync('project/sbn/packages/standalone/src/messages-diagnostics-en.ts', 'utf8');
+    const sources = ['verifier', 'defaults'].map(name => readFileSync(`project/sbn/packages/${name}/src/index.ts`, 'utf8')).join('\n');
     const entries = [...catalogue.matchAll(/'diagnostic\.([A-Z0-9-]+)': '([^']+)'/g)];
     assert.ok(entries.length >= 4);
     for (const [, code, message] of entries) assert.ok(sources.includes(`'${code}'`) && sources.includes(message), `${code}: the template matches the reported message`);
 });
 
 test('Chinese is matched by script; a region matches its language; an unlisted language gives English', () => {
-    globalThis.DDN_LANGUAGES = [{locale: 'zh-Hans', name: '简体中文', draft: true}, {locale: 'zh-Hant', name: '繁體中文', draft: true}, {locale: 'pt-BR', name: 'Português (Brasil)', draft: true}, {locale: 'fr', name: 'Français', draft: true}];
+    globalThis.SBN_LANGUAGES = [{locale: 'zh-Hans', name: '简体中文', draft: true}, {locale: 'zh-Hant', name: '繁體中文', draft: true}, {locale: 'pt-BR', name: 'Português (Brasil)', draft: true}, {locale: 'fr', name: 'Français', draft: true}];
     try {
         assert.equal(chooseLocale({preferred: ['zh-TW']}), 'zh-Hant');
         assert.equal(chooseLocale({preferred: ['zh-HK']}), 'zh-Hant');
@@ -97,25 +97,25 @@ test('Chinese is matched by script; a region matches its language; an unlisted l
         assert.equal(chooseLocale({preferred: ['ja']}), 'en');
         assert.ok(availableLocales().includes('zh-Hant'), 'indexed languages are available before they are loaded');
         assert.equal(i18n.languageInfo('fr').draft, true);
-    } finally { delete globalThis.DDN_LANGUAGES; }
+    } finally { delete globalThis.SBN_LANGUAGES; }
 });
 
 test('an indexed language that cannot be loaded leaves English, and the choice is still recorded', async () => {
-    globalThis.DDN_LANGUAGES = [{locale: 'sv', name: 'Svenska', draft: true}];
-    globalThis.DDN_LOAD_LANGUAGE = async () => undefined;
+    globalThis.SBN_LANGUAGES = [{locale: 'sv', name: 'Svenska', draft: true}];
+    globalThis.SBN_LOAD_LANGUAGE = async () => undefined;
     try {
         setLocale('sv');
         assert.equal(await i18n.loadLocale('sv'), false);
         assert.equal(t('test.hello', {name: 'Ada'}), 'Hello Ada', 'English text, no error');
         assert.equal(i18n.currentLocale(), 'sv');
-        globalThis.DDN_LOAD_LANGUAGE = async () => ({'test.hello': 'Hej {name}'});
+        globalThis.SBN_LOAD_LANGUAGE = async () => ({'test.hello': 'Hej {name}'});
         assert.equal(await i18n.loadLocale('sv'), true);
         assert.equal(t('test.hello', {name: 'Ada'}), 'Hej Ada');
-    } finally { setLocale('en'); delete globalThis.DDN_LANGUAGES; delete globalThis.DDN_LOAD_LANGUAGE; }
+    } finally { setLocale('en'); delete globalThis.SBN_LANGUAGES; delete globalThis.SBN_LOAD_LANGUAGE; }
 });
 
 test('Hindi matches by language; Punjabi only in the Gurmukhi script (pa-PK is Shahmukhi and gets English); both are drafts named in their own script', () => {
-    globalThis.DDN_LANGUAGES = [{locale: 'hi', name: 'हिन्दी', draft: true}, {locale: 'pa', name: 'ਪੰਜਾਬੀ', draft: true}, {locale: 'fr', name: 'Français', draft: true}];
+    globalThis.SBN_LANGUAGES = [{locale: 'hi', name: 'हिन्दी', draft: true}, {locale: 'pa', name: 'ਪੰਜਾਬੀ', draft: true}, {locale: 'fr', name: 'Français', draft: true}];
     try {
         assert.equal(chooseLocale({preferred: ['hi-IN']}), 'hi');
         assert.equal(chooseLocale({preferred: ['hi']}), 'hi');
@@ -129,7 +129,7 @@ test('Hindi matches by language; Punjabi only in the Gurmukhi script (pa-PK is S
         assert.equal(directionOf('pa'), 'ltr');
         assert.equal(i18n.languageInfo('hi').draft, true);
         assert.equal(i18n.languageInfo('pa').name, 'ਪੰਜਾਬੀ');
-    } finally { delete globalThis.DDN_LANGUAGES; }
+    } finally { delete globalThis.SBN_LANGUAGES; }
 });
 
 test('Hindi and Punjabi count with the digits 0 to 9 and have the two plural forms of English', () => {

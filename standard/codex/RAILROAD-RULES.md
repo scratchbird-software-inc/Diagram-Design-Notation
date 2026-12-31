@@ -46,11 +46,11 @@ an empty track.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-RR-SYNTAX` | error | the expression does not parse (the message gives the position); the error is also drawn under the track |
-| `DDN-RR-UNKNOWN` | warning | a name that is not a rule in the view |
+| `SBN-RR-SYNTAX` | error | the expression does not parse (the message gives the position); the error is also drawn under the track |
+| `SBN-RR-UNKNOWN` | warning | a name that is not a rule in the view |
 
 ## Not included
 
 Parsing input, generating parsers, and grammar analysis (left recursion, ambiguity).
 
-Gallery example: `website/examples/basics/126-railroad-syntax.ddn`.
+Gallery example: `website/examples/basics/126-railroad-syntax.sbnd`.

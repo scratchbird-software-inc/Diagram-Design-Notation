@@ -3,18 +3,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/ddn');
-const mod=async name=>import(pathToFileURL(path.join(build,'ddn/packages',name,'src/index.js')));
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/sbn');
+const mod=async name=>import(pathToFileURL(path.join(build,'sbn/packages',name,'src/index.js')));
 const profiles=await mod('profiles');
 const {createCompletePack,createNativePack,completeProfileIds,getProfile,indexRecords,validateSchema,nativeProfileDiagnostics,completeProfileDiagnostics,analyzeDecision,evaluateDecision,evaluateFlatTrace,calculateCriticalPath}=profiles;
 const {resolve}=await mod('defaults');
 const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8'));
-const ref=id=>({file:'main.ddn',id});
+const ref=id=>({file:'main.sbnd',id});
 const node=(id,role,metadata={},rest={})=>({id,name:id,category:'element',role,metadata,...rest});
 const edge=(id,role,from,to,metadata={},rest={})=>({id,name:id,category:'relation',role,endpoints:[{definition:ref(from)},{definition:ref(to)}],metadata,...rest});
 function fixture(profile,definitions=[],options={},viewExtra={},data=[]){
  const view={id:'diagram',name:'Diagram',profile,...viewExtra,...(Object.keys(options).length?{projection:{options}}:{})};
- const normalized={version:'ddn-next-1',entry:'main.ddn',files:[{location:'main.ddn',document:{version:'ddn-next-1',workarea:{id:'work',method:'ddn',allow_foreign_views:true},views:[view],definitions,appearances:definitions.map((n,i)=>({id:'a'+i,parent:ref('diagram'),target:ref(n.id)})),...(data.length?{data}:{})}}]};
+ const normalized={version:'sbnd_v1.00',entry:'main.sbnd',files:[{location:'main.sbnd',document:{version:'sbnd_v1.00',workarea:{id:'work',method:'sbn',allow_foreign_views:true},views:[view],definitions,appearances:definitions.map((n,i)=>({id:'a'+i,parent:ref('diagram'),target:ref(n.id)})),...(data.length?{data}:{})}}]};
  const records=indexRecords(normalized);const selected=records.find(r=>r.owner==='view_definition');
  return {normalized,view:selected,records,check:(review=true)=>[...nativeProfileDiagnostics(normalized,selected,records,review),...completeProfileDiagnostics(selected,records,review)]};
 }
@@ -35,7 +35,7 @@ test('Chebotko logical is its own table-only method profile',()=>{
  assert.equal(c.method,'MT22');assert.equal(c.inherits,null);assert.deepEqual(c.primary_palette,['table']);assert.deepEqual(c.relation_roles,['ref']);
  assert.ok(completeProfileIds.includes(ID));assert.equal(getProfile(ID).id,ID);
  const f=fixture(ID,[node('e','entity')]);
- assert.ok(codes(nativeProfileDiagnostics(f.normalized,f.view,f.records)).includes('DDN-PROFILE-ROLE'));
+ assert.ok(codes(nativeProfileDiagnostics(f.normalized,f.view,f.records)).includes('SBN-PROFILE-ROLE'));
 });
 test('Chebotko logical accepts K, C with direction and S columns',()=>{
  const f=logical([col('user',{key:'partition'}),col('posted',{key:'clustering',sort:'desc'}),col('bio',{},{x_member:{static:true}}),col('tags',{shape:'set',datatype:'text'})]);
@@ -43,21 +43,21 @@ test('Chebotko logical accepts K, C with direction and S columns',()=>{
 });
 test('Chebotko logical needs a partition key when reviewed',()=>{
  const f=logical([col('posted',{key:'clustering'})]);
- assert.ok(f.check().some(d=>d.code==='DDN-PROFILE-INCOMPLETE'&&/partition/.test(d.message)),JSON.stringify(f.check()));
+ assert.ok(f.check().some(d=>d.code==='SBN-PROFILE-INCOMPLETE'&&/partition/.test(d.message)),JSON.stringify(f.check()));
 });
 test('Chebotko logical rejects nullable, static and collection key columns',()=>{
  const nullable=logical([col('user',{key:'partition',nullable:true})]);
- assert.ok(codes(nullable.check()).includes('DDN-CHEBOTKO-KEY-NULLABLE'));
+ assert.ok(codes(nullable.check()).includes('SBN-CHEBOTKO-KEY-NULLABLE'));
  const stat=logical([col('user',{key:'partition'},{x_member:{static:true}})]);
- assert.ok(codes(stat.check()).includes('DDN-CHEBOTKO-KEY-STATIC'));
+ assert.ok(codes(stat.check()).includes('SBN-CHEBOTKO-KEY-STATIC'));
  const coll=logical([col('user',{key:'partition',shape:'map'})]);
- assert.ok(codes(coll.check()).includes('DDN-CHEBOTKO-KEY-COLLECTION'));
+ assert.ok(codes(coll.check()).includes('SBN-CHEBOTKO-KEY-COLLECTION'));
 });
 test('Chebotko logical requires clustering for static columns and limits sort to clustering',()=>{
  const noClustering=logical([col('user',{key:'partition'}),col('bio',{},{x_member:{static:true}})]);
- assert.ok(codes(noClustering.check()).includes('DDN-CHEBOTKO-STATIC'));
+ assert.ok(codes(noClustering.check()).includes('SBN-CHEBOTKO-STATIC'));
  const badSort=logical([col('user',{key:'partition',sort:'asc'})]);
- assert.ok(codes(badSort.check()).includes('DDN-CHEBOTKO-SORT'));
+ assert.ok(codes(badSort.check()).includes('SBN-CHEBOTKO-SORT'));
 });
 const withQueries=cols=>{
  const f=logical(cols),t=f.normalized.files[0].document.definitions.find(d=>d.id==='by_user');
@@ -65,7 +65,7 @@ const withQueries=cols=>{
 };
 test('Chebotko logical: a table with no query is incomplete in a review only',()=>{
  const f=logical([col('user',{key:'partition'})]);
- const message=d=>d.code==='DDN-PROFILE-INCOMPLETE'&&/queries/.test(d.message);
+ const message=d=>d.code==='SBN-PROFILE-INCOMPLETE'&&/queries/.test(d.message);
  assert.ok(f.check(true).some(message),JSON.stringify(f.check(true)));
  assert.ok(!f.check(false).some(message),'drafting does not report it');
  assert.equal(f.check(true).find(message).severity,'warning');
@@ -80,8 +80,8 @@ test('Chebotko logical: a table that names its queries in x_chebotko.queries is 
 });
 test('Chebotko logical: x_chebotko.queries is a list of non-empty texts, as the verifier reads a file',async()=>{
  const {createRuntime,createCompleteRuntimeOptions}=await mod('runtime');
- const text=items=>`version ddn-next-1\n\nelement "t" as "table"\n    with\n        id "t"\n        title "t"\n        metadata\n            x_chebotko\n                queries\n${items}\nview "v" as "chebotko.logical@1"\n    with\n        id "v"\n        title "v"\n        selection\n            include\n                item\n                    id "t"\n`;
- const run=async items=>{const r=createRuntime(createCompleteRuntimeOptions());const rep=await r.verifier.verifySources({entry:'main.ddn',files:[{id:'main.ddn',text:text(items),revision:'1',encoding:'utf-8',writable:true}]},{scope:{kind:'workarea'},purpose:'design',level:'review'});r.destroy();return rep.diagnostics.filter(d=>d.severity==='error').map(d=>d.code);};
+ const text=items=>`version sbnd_v1.00\n\nelement "t" as "table"\n    with\n        id "t"\n        title "t"\n        metadata\n            x_chebotko\n                queries\n${items}\nview "v" as "chebotko.logical@1"\n    with\n        id "v"\n        title "v"\n        selection\n            include\n                item\n                    id "t"\n`;
+ const run=async items=>{const r=createRuntime(createCompleteRuntimeOptions());const rep=await r.verifier.verifySources({entry:'main.sbnd',files:[{id:'main.sbnd',text:text(items),revision:'1',encoding:'utf-8',writable:true}]},{scope:{kind:'workarea'},purpose:'design',level:'review'});r.destroy();return rep.diagnostics.filter(d=>d.severity==='error').map(d=>d.code);};
  assert.deepEqual(await run('                    item "Q1: find the videos of a user"'),[]);
  assert.ok((await run('                    item ""')).length>0);
 });

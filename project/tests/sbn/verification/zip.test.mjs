@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const {readZip, writeZip, crc32, ZIP_LIMITS} = await import(pathToFileURL(path.join(build, 'ddn/packages/convert/src/index.js')));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const {readZip, writeZip, crc32, ZIP_LIMITS} = await import(pathToFileURL(path.join(build, 'sbn/packages/convert/src/index.js')));
 const enc = text => new TextEncoder().encode(text);
 const dec = bytes => new TextDecoder().decode(bytes);
 

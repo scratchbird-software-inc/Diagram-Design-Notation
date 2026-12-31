@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:classic"
     with
@@ -81,32 +81,32 @@ publication "publication:neo"
             overflow "report"
 
 
-element "ddn.examples.lookcomparison::model.customer.customer_id" as "field"
+element "sbn.examples.lookcomparison::model.customer.customer_id" as "field"
     with
-        id "ddn.examples.lookcomparison::model.customer.customer_id"
+        id "sbn.examples.lookcomparison::model.customer.customer_id"
         title "customer_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.lookcomparison::model.customer"
+                id "sbn.examples.lookcomparison::model.customer"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.lookcomparison::model.customer.status" as "field"
+element "sbn.examples.lookcomparison::model.customer.status" as "field"
     with
-        id "ddn.examples.lookcomparison::model.customer.status"
+        id "sbn.examples.lookcomparison::model.customer.status"
         title "status"
         content
             parent
-                id "ddn.examples.lookcomparison::model.customer"
+                id "sbn.examples.lookcomparison::model.customer"
             ordinal 1
 
 
-element "ddn.examples.lookcomparison::model.customer" as "table"
+element "sbn.examples.lookcomparison::model.customer" as "table"
     with
-        id "ddn.examples.lookcomparison::model.customer"
+        id "sbn.examples.lookcomparison::model.customer"
         title "Customer"
         facets
             maturity
@@ -118,9 +118,9 @@ element "ddn.examples.lookcomparison::model.customer" as "table"
                 item "oltp"
         members
             item
-                id "ddn.examples.lookcomparison::model.customer.customer_id"
+                id "sbn.examples.lookcomparison::model.customer.customer_id"
             item
-                id "ddn.examples.lookcomparison::model.customer.status"
+                id "sbn.examples.lookcomparison::model.customer.status"
         data
             columns
                 item
@@ -158,45 +158,45 @@ element "ddn.examples.lookcomparison::model.customer" as "table"
                     item null
 
 
-element "ddn.examples.lookcomparison::model.builder" as "activity"
+element "sbn.examples.lookcomparison::model.builder" as "activity"
     with
-        id "ddn.examples.lookcomparison::model.builder"
+        id "sbn.examples.lookcomparison::model.builder"
         title "Build history"
 
 
-element "ddn.examples.lookcomparison::model.history.customer_id" as "field"
+element "sbn.examples.lookcomparison::model.history.customer_id" as "field"
     with
-        id "ddn.examples.lookcomparison::model.history.customer_id"
+        id "sbn.examples.lookcomparison::model.history.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.examples.lookcomparison::model.history"
+                id "sbn.examples.lookcomparison::model.history"
             ordinal 0
 
 
-element "ddn.examples.lookcomparison::model.history.valid_from" as "field"
+element "sbn.examples.lookcomparison::model.history.valid_from" as "field"
     with
-        id "ddn.examples.lookcomparison::model.history.valid_from"
+        id "sbn.examples.lookcomparison::model.history.valid_from"
         title "valid_from"
         content
             parent
-                id "ddn.examples.lookcomparison::model.history"
+                id "sbn.examples.lookcomparison::model.history"
             ordinal 1
 
 
-element "ddn.examples.lookcomparison::model.history.recorded_from" as "field"
+element "sbn.examples.lookcomparison::model.history.recorded_from" as "field"
     with
-        id "ddn.examples.lookcomparison::model.history.recorded_from"
+        id "sbn.examples.lookcomparison::model.history.recorded_from"
         title "recorded_from"
         content
             parent
-                id "ddn.examples.lookcomparison::model.history"
+                id "sbn.examples.lookcomparison::model.history"
             ordinal 2
 
 
-element "ddn.examples.lookcomparison::model.history" as "history"
+element "sbn.examples.lookcomparison::model.history" as "history"
     with
-        id "ddn.examples.lookcomparison::model.history"
+        id "sbn.examples.lookcomparison::model.history"
         title "Customer history"
         facets
             workload
@@ -209,11 +209,11 @@ element "ddn.examples.lookcomparison::model.history" as "history"
             temporal "bitemporal"
         members
             item
-                id "ddn.examples.lookcomparison::model.history.customer_id"
+                id "sbn.examples.lookcomparison::model.history.customer_id"
             item
-                id "ddn.examples.lookcomparison::model.history.valid_from"
+                id "sbn.examples.lookcomparison::model.history.valid_from"
             item
-                id "ddn.examples.lookcomparison::model.history.recorded_from"
+                id "sbn.examples.lookcomparison::model.history.recorded_from"
         data
             columns
                 item
@@ -258,50 +258,50 @@ element "ddn.examples.lookcomparison::model.history" as "history"
                     item null
 
 
-relation "ddn.examples.lookcomparison::model.capture" as "capture"
+relation "sbn.examples.lookcomparison::model.capture" as "capture"
     with
-        id "ddn.examples.lookcomparison::model.capture"
+        id "sbn.examples.lookcomparison::model.capture"
         title "captures changes into"
         properties
             capture "cdc"
         endpoints
             item
                 definition
-                    id "ddn.examples.lookcomparison::model.customer"
+                    id "sbn.examples.lookcomparison::model.customer"
             item
                 definition
-                    id "ddn.examples.lookcomparison::model.builder"
+                    id "sbn.examples.lookcomparison::model.builder"
 
 
-relation "ddn.examples.lookcomparison::model.load" as "write"
+relation "sbn.examples.lookcomparison::model.load" as "write"
     with
-        id "ddn.examples.lookcomparison::model.load"
+        id "sbn.examples.lookcomparison::model.load"
         title "writes output to"
         endpoints
             item
                 definition
-                    id "ddn.examples.lookcomparison::model.builder"
+                    id "sbn.examples.lookcomparison::model.builder"
             item
                 definition
-                    id "ddn.examples.lookcomparison::model.history"
+                    id "sbn.examples.lookcomparison::model.history"
 
 
-view "classic" as "ddn@1"
+view "classic" as "sbn@1"
     with
         id "classic"
         title "Classic / precise single strokes"
         selection
             include
                 item
-                    id "ddn.examples.lookcomparison::model.customer"
+                    id "sbn.examples.lookcomparison::model.customer"
                 item
-                    id "ddn.examples.lookcomparison::model.builder"
+                    id "sbn.examples.lookcomparison::model.builder"
                 item
-                    id "ddn.examples.lookcomparison::model.history"
+                    id "sbn.examples.lookcomparison::model.history"
                 item
-                    id "ddn.examples.lookcomparison::model.capture"
+                    id "sbn.examples.lookcomparison::model.capture"
                 item
-                    id "ddn.examples.lookcomparison::model.load"
+                    id "sbn.examples.lookcomparison::model.load"
         layout
             algorithm "grid"
             gap 95
@@ -316,9 +316,9 @@ view "classic" as "ddn@1"
         publication
             id "publication:classic"
 
-    use "ddn.examples.lookcomparison::model.customer" named "appearance:classic:ddn.examples.lookcomparison::model.customer"
+    use "sbn.examples.lookcomparison::model.customer" named "appearance:classic:sbn.examples.lookcomparison::model.customer"
         with
-            id "appearance:classic:ddn.examples.lookcomparison::model.customer"
+            id "appearance:classic:sbn.examples.lookcomparison::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -330,13 +330,13 @@ view "classic" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.lookcomparison::model.builder" named "appearance:classic:ddn.examples.lookcomparison::model.builder"
+    use "sbn.examples.lookcomparison::model.builder" named "appearance:classic:sbn.examples.lookcomparison::model.builder"
         with
-            id "appearance:classic:ddn.examples.lookcomparison::model.builder"
+            id "appearance:classic:sbn.examples.lookcomparison::model.builder"
 
-    use "ddn.examples.lookcomparison::model.history" named "appearance:classic:ddn.examples.lookcomparison::model.history"
+    use "sbn.examples.lookcomparison::model.history" named "appearance:classic:sbn.examples.lookcomparison::model.history"
         with
-            id "appearance:classic:ddn.examples.lookcomparison::model.history"
+            id "appearance:classic:sbn.examples.lookcomparison::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -348,31 +348,31 @@ view "classic" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.lookcomparison::model.capture" named "appearance:classic:ddn.examples.lookcomparison::model.capture"
+    use "sbn.examples.lookcomparison::model.capture" named "appearance:classic:sbn.examples.lookcomparison::model.capture"
         with
-            id "appearance:classic:ddn.examples.lookcomparison::model.capture"
+            id "appearance:classic:sbn.examples.lookcomparison::model.capture"
 
-    use "ddn.examples.lookcomparison::model.load" named "appearance:classic:ddn.examples.lookcomparison::model.load"
+    use "sbn.examples.lookcomparison::model.load" named "appearance:classic:sbn.examples.lookcomparison::model.load"
         with
-            id "appearance:classic:ddn.examples.lookcomparison::model.load"
+            id "appearance:classic:sbn.examples.lookcomparison::model.load"
 
 
-view "handDrawn" as "ddn@1"
+view "handDrawn" as "sbn@1"
     with
         id "handDrawn"
         title "Hand drawn / organic pen strokes"
         selection
             include
                 item
-                    id "ddn.examples.lookcomparison::model.customer"
+                    id "sbn.examples.lookcomparison::model.customer"
                 item
-                    id "ddn.examples.lookcomparison::model.builder"
+                    id "sbn.examples.lookcomparison::model.builder"
                 item
-                    id "ddn.examples.lookcomparison::model.history"
+                    id "sbn.examples.lookcomparison::model.history"
                 item
-                    id "ddn.examples.lookcomparison::model.capture"
+                    id "sbn.examples.lookcomparison::model.capture"
                 item
-                    id "ddn.examples.lookcomparison::model.load"
+                    id "sbn.examples.lookcomparison::model.load"
         style
             look "handdrawn"
             font "handwriting"
@@ -391,9 +391,9 @@ view "handDrawn" as "ddn@1"
         publication
             id "publication:handDrawn"
 
-    use "ddn.examples.lookcomparison::model.customer" named "appearance:handDrawn:ddn.examples.lookcomparison::model.customer"
+    use "sbn.examples.lookcomparison::model.customer" named "appearance:handDrawn:sbn.examples.lookcomparison::model.customer"
         with
-            id "appearance:handDrawn:ddn.examples.lookcomparison::model.customer"
+            id "appearance:handDrawn:sbn.examples.lookcomparison::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -405,13 +405,13 @@ view "handDrawn" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.lookcomparison::model.builder" named "appearance:handDrawn:ddn.examples.lookcomparison::model.builder"
+    use "sbn.examples.lookcomparison::model.builder" named "appearance:handDrawn:sbn.examples.lookcomparison::model.builder"
         with
-            id "appearance:handDrawn:ddn.examples.lookcomparison::model.builder"
+            id "appearance:handDrawn:sbn.examples.lookcomparison::model.builder"
 
-    use "ddn.examples.lookcomparison::model.history" named "appearance:handDrawn:ddn.examples.lookcomparison::model.history"
+    use "sbn.examples.lookcomparison::model.history" named "appearance:handDrawn:sbn.examples.lookcomparison::model.history"
         with
-            id "appearance:handDrawn:ddn.examples.lookcomparison::model.history"
+            id "appearance:handDrawn:sbn.examples.lookcomparison::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -423,31 +423,31 @@ view "handDrawn" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.lookcomparison::model.capture" named "appearance:handDrawn:ddn.examples.lookcomparison::model.capture"
+    use "sbn.examples.lookcomparison::model.capture" named "appearance:handDrawn:sbn.examples.lookcomparison::model.capture"
         with
-            id "appearance:handDrawn:ddn.examples.lookcomparison::model.capture"
+            id "appearance:handDrawn:sbn.examples.lookcomparison::model.capture"
 
-    use "ddn.examples.lookcomparison::model.load" named "appearance:handDrawn:ddn.examples.lookcomparison::model.load"
+    use "sbn.examples.lookcomparison::model.load" named "appearance:handDrawn:sbn.examples.lookcomparison::model.load"
         with
-            id "appearance:handDrawn:ddn.examples.lookcomparison::model.load"
+            id "appearance:handDrawn:sbn.examples.lookcomparison::model.load"
 
 
-view "neo" as "ddn@1"
+view "neo" as "sbn@1"
     with
         id "neo"
         title "Neo / raised, precise cards"
         selection
             include
                 item
-                    id "ddn.examples.lookcomparison::model.customer"
+                    id "sbn.examples.lookcomparison::model.customer"
                 item
-                    id "ddn.examples.lookcomparison::model.builder"
+                    id "sbn.examples.lookcomparison::model.builder"
                 item
-                    id "ddn.examples.lookcomparison::model.history"
+                    id "sbn.examples.lookcomparison::model.history"
                 item
-                    id "ddn.examples.lookcomparison::model.capture"
+                    id "sbn.examples.lookcomparison::model.capture"
                 item
-                    id "ddn.examples.lookcomparison::model.load"
+                    id "sbn.examples.lookcomparison::model.load"
         style
             look "neo"
         layout
@@ -464,9 +464,9 @@ view "neo" as "ddn@1"
         publication
             id "publication:neo"
 
-    use "ddn.examples.lookcomparison::model.customer" named "appearance:neo:ddn.examples.lookcomparison::model.customer"
+    use "sbn.examples.lookcomparison::model.customer" named "appearance:neo:sbn.examples.lookcomparison::model.customer"
         with
-            id "appearance:neo:ddn.examples.lookcomparison::model.customer"
+            id "appearance:neo:sbn.examples.lookcomparison::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -478,13 +478,13 @@ view "neo" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.lookcomparison::model.builder" named "appearance:neo:ddn.examples.lookcomparison::model.builder"
+    use "sbn.examples.lookcomparison::model.builder" named "appearance:neo:sbn.examples.lookcomparison::model.builder"
         with
-            id "appearance:neo:ddn.examples.lookcomparison::model.builder"
+            id "appearance:neo:sbn.examples.lookcomparison::model.builder"
 
-    use "ddn.examples.lookcomparison::model.history" named "appearance:neo:ddn.examples.lookcomparison::model.history"
+    use "sbn.examples.lookcomparison::model.history" named "appearance:neo:sbn.examples.lookcomparison::model.history"
         with
-            id "appearance:neo:ddn.examples.lookcomparison::model.history"
+            id "appearance:neo:sbn.examples.lookcomparison::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -496,10 +496,10 @@ view "neo" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.lookcomparison::model.capture" named "appearance:neo:ddn.examples.lookcomparison::model.capture"
+    use "sbn.examples.lookcomparison::model.capture" named "appearance:neo:sbn.examples.lookcomparison::model.capture"
         with
-            id "appearance:neo:ddn.examples.lookcomparison::model.capture"
+            id "appearance:neo:sbn.examples.lookcomparison::model.capture"
 
-    use "ddn.examples.lookcomparison::model.load" named "appearance:neo:ddn.examples.lookcomparison::model.load"
+    use "sbn.examples.lookcomparison::model.load" named "appearance:neo:sbn.examples.lookcomparison::model.load"
         with
-            id "appearance:neo:ddn.examples.lookcomparison::model.load"
+            id "appearance:neo:sbn.examples.lookcomparison::model.load"

@@ -1,4 +1,4 @@
-// PlantUML YAML data diagram → DDN generic diagram (ddn@1), through the same data writer as JSON (json.ts). The YAML reader is
+// PlantUML YAML data diagram → SBN generic diagram (sbn@1), through the same data writer as JSON (json.ts). The YAML reader is
 // small: block mappings and sequences, plain/quoted scalars, flow `[a, b]` / `{a: 1}` collections and `|` / `>` text blocks.
 // Anchors, aliases, tags and merge keys are reported as unsupported.
 import type { ConversionResult, Line, Notes } from '../common.js';
@@ -108,16 +108,16 @@ export function parseYaml(lines: Line[]): Data {
 export function fromPlantUmlYaml(lines: Line[], context: Context): ConversionResult {
     const notes: Notes = context.notes, body = stripHighlights(lines, notes);
     const first = body[0]?.n ?? lines[0]?.n ?? 0;
-    if (!body.length) return { ddn: '', diagram: 'yaml', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The YAML diagram is empty, so there is nothing to draw' }] };
+    if (!body.length) return { sbn: '', diagram: 'yaml', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The YAML diagram is empty, so there is nothing to draw' }] };
     let data: Data;
     try {
         const text = body.map(l => l.text).join('\n').trim();
         data = /^[[{]/.test(text) && !/\n/.test(text) ? parseJson(text) : parseYaml(body);
     } catch (error) {
         const line = error instanceof YamlError ? error.line : first;
-        return { ddn: '', diagram: 'yaml', report: [...notes.list, { line, kind: 'unsupported', message: 'The YAML could not be read, so nothing was converted: ' + (error instanceof Error ? error.message : String(error)) }] };
+        return { sbn: '', diagram: 'yaml', report: [...notes.list, { line, kind: 'unsupported', message: 'The YAML could not be read, so nothing was converted: ' + (error instanceof Error ? error.message : String(error)) }] };
     }
-    if (!isContainerData(data)) return { ddn: '', diagram: 'yaml', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The YAML is a single value, not a mapping or list, so there is nothing to draw as a tree' }] };
+    if (!isContainerData(data)) return { sbn: '', diagram: 'yaml', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The YAML is a single value, not a mapping or list, so there is nothing to draw as a tree' }] };
     if (context.header || context.footer) notes.dropped(first, 'Header or footer not carried');
     return writeData(data, 'YAML', 'yaml', first, notes, context.title);
 }

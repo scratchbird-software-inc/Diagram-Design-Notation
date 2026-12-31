@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:tight"
     with
@@ -108,9 +108,9 @@ publication "publication:expanded"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.spacing-hints::model.orders" as "application"
+element "sbn.examples.spacing-hints::model.orders" as "application"
     with
-        id "ddn.examples.spacing-hints::model.orders"
+        id "sbn.examples.spacing-hints::model.orders"
         title "Order capture"
         facets
             authority
@@ -122,9 +122,9 @@ element "ddn.examples.spacing-hints::model.orders" as "application"
                 layout_group "authoritative"
 
 
-element "ddn.examples.spacing-hints::model.ledger" as "application"
+element "sbn.examples.spacing-hints::model.ledger" as "application"
     with
-        id "ddn.examples.spacing-hints::model.ledger"
+        id "sbn.examples.spacing-hints::model.ledger"
         title "Ledger posting"
         facets
             authority
@@ -136,29 +136,29 @@ element "ddn.examples.spacing-hints::model.ledger" as "application"
                 layout_group "authoritative"
 
 
-element "ddn.examples.spacing-hints::model.journal.journal_id" as "field"
+element "sbn.examples.spacing-hints::model.journal.journal_id" as "field"
     with
-        id "ddn.examples.spacing-hints::model.journal.journal_id"
+        id "sbn.examples.spacing-hints::model.journal.journal_id"
         title "journal_id"
         content
             parent
-                id "ddn.examples.spacing-hints::model.journal"
+                id "sbn.examples.spacing-hints::model.journal"
             ordinal 0
 
 
-element "ddn.examples.spacing-hints::model.journal.period_id" as "field"
+element "sbn.examples.spacing-hints::model.journal.period_id" as "field"
     with
-        id "ddn.examples.spacing-hints::model.journal.period_id"
+        id "sbn.examples.spacing-hints::model.journal.period_id"
         title "period_id"
         content
             parent
-                id "ddn.examples.spacing-hints::model.journal"
+                id "sbn.examples.spacing-hints::model.journal"
             ordinal 1
 
 
-element "ddn.examples.spacing-hints::model.journal" as "table"
+element "sbn.examples.spacing-hints::model.journal" as "table"
     with
-        id "ddn.examples.spacing-hints::model.journal"
+        id "sbn.examples.spacing-hints::model.journal"
         title "Posted journals"
         facets
             authority
@@ -170,9 +170,9 @@ element "ddn.examples.spacing-hints::model.journal" as "table"
                 layout_group "authoritative"
         members
             item
-                id "ddn.examples.spacing-hints::model.journal.journal_id"
+                id "sbn.examples.spacing-hints::model.journal.journal_id"
             item
-                id "ddn.examples.spacing-hints::model.journal.period_id"
+                id "sbn.examples.spacing-hints::model.journal.period_id"
         data
             columns
                 item
@@ -210,9 +210,9 @@ element "ddn.examples.spacing-hints::model.journal" as "table"
                     item null
 
 
-element "ddn.examples.spacing-hints::model.analytics" as "dataset"
+element "sbn.examples.spacing-hints::model.analytics" as "dataset"
     with
-        id "ddn.examples.spacing-hints::model.analytics"
+        id "sbn.examples.spacing-hints::model.analytics"
         title "Margin analytics"
         facets
             authority
@@ -224,65 +224,65 @@ element "ddn.examples.spacing-hints::model.analytics" as "dataset"
                 layout_group "derived"
 
 
-relation "ddn.examples.spacing-hints::model.posts" as "flow"
+relation "sbn.examples.spacing-hints::model.posts" as "flow"
     with
-        id "ddn.examples.spacing-hints::model.posts"
+        id "sbn.examples.spacing-hints::model.posts"
         title "Posts every approved order into the ledger for reconciliation"
         endpoints
             item
                 definition
-                    id "ddn.examples.spacing-hints::model.orders"
+                    id "sbn.examples.spacing-hints::model.orders"
             item
                 definition
-                    id "ddn.examples.spacing-hints::model.ledger"
+                    id "sbn.examples.spacing-hints::model.ledger"
 
 
-relation "ddn.examples.spacing-hints::model.records" as "assoc"
+relation "sbn.examples.spacing-hints::model.records" as "assoc"
     with
-        id "ddn.examples.spacing-hints::model.records"
+        id "sbn.examples.spacing-hints::model.records"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.spacing-hints::model.ledger"
+                    id "sbn.examples.spacing-hints::model.ledger"
             item
                 definition
-                    id "ddn.examples.spacing-hints::model.journal"
+                    id "sbn.examples.spacing-hints::model.journal"
 
 
-relation "ddn.examples.spacing-hints::model.feeds" as "assoc"
+relation "sbn.examples.spacing-hints::model.feeds" as "assoc"
     with
-        id "ddn.examples.spacing-hints::model.feeds"
+        id "sbn.examples.spacing-hints::model.feeds"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.spacing-hints::model.journal"
+                    id "sbn.examples.spacing-hints::model.journal"
             item
                 definition
-                    id "ddn.examples.spacing-hints::model.analytics"
+                    id "sbn.examples.spacing-hints::model.analytics"
 
 
-view "tight" as "ddn@1"
+view "tight" as "sbn@1"
     with
         id "tight"
         title "Spacing / tight"
         selection
             include
                 item
-                    id "ddn.examples.spacing-hints::model.orders"
+                    id "sbn.examples.spacing-hints::model.orders"
                 item
-                    id "ddn.examples.spacing-hints::model.ledger"
+                    id "sbn.examples.spacing-hints::model.ledger"
                 item
-                    id "ddn.examples.spacing-hints::model.journal"
+                    id "sbn.examples.spacing-hints::model.journal"
                 item
-                    id "ddn.examples.spacing-hints::model.analytics"
+                    id "sbn.examples.spacing-hints::model.analytics"
                 item
-                    id "ddn.examples.spacing-hints::model.posts"
+                    id "sbn.examples.spacing-hints::model.posts"
                 item
-                    id "ddn.examples.spacing-hints::model.records"
+                    id "sbn.examples.spacing-hints::model.records"
                 item
-                    id "ddn.examples.spacing-hints::model.feeds"
+                    id "sbn.examples.spacing-hints::model.feeds"
         layout
             algorithm "grid"
             gap 52
@@ -294,17 +294,17 @@ view "tight" as "ddn@1"
         publication
             id "publication:tight"
 
-    use "ddn.examples.spacing-hints::model.orders" named "appearance:tight:ddn.examples.spacing-hints::model.orders"
+    use "sbn.examples.spacing-hints::model.orders" named "appearance:tight:sbn.examples.spacing-hints::model.orders"
         with
-            id "appearance:tight:ddn.examples.spacing-hints::model.orders"
+            id "appearance:tight:sbn.examples.spacing-hints::model.orders"
 
-    use "ddn.examples.spacing-hints::model.ledger" named "appearance:tight:ddn.examples.spacing-hints::model.ledger"
+    use "sbn.examples.spacing-hints::model.ledger" named "appearance:tight:sbn.examples.spacing-hints::model.ledger"
         with
-            id "appearance:tight:ddn.examples.spacing-hints::model.ledger"
+            id "appearance:tight:sbn.examples.spacing-hints::model.ledger"
 
-    use "ddn.examples.spacing-hints::model.journal" named "appearance:tight:ddn.examples.spacing-hints::model.journal"
+    use "sbn.examples.spacing-hints::model.journal" named "appearance:tight:sbn.examples.spacing-hints::model.journal"
         with
-            id "appearance:tight:ddn.examples.spacing-hints::model.journal"
+            id "appearance:tight:sbn.examples.spacing-hints::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -316,43 +316,43 @@ view "tight" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.spacing-hints::model.analytics" named "appearance:tight:ddn.examples.spacing-hints::model.analytics"
+    use "sbn.examples.spacing-hints::model.analytics" named "appearance:tight:sbn.examples.spacing-hints::model.analytics"
         with
-            id "appearance:tight:ddn.examples.spacing-hints::model.analytics"
+            id "appearance:tight:sbn.examples.spacing-hints::model.analytics"
 
-    use "ddn.examples.spacing-hints::model.posts" named "appearance:tight:ddn.examples.spacing-hints::model.posts"
+    use "sbn.examples.spacing-hints::model.posts" named "appearance:tight:sbn.examples.spacing-hints::model.posts"
         with
-            id "appearance:tight:ddn.examples.spacing-hints::model.posts"
+            id "appearance:tight:sbn.examples.spacing-hints::model.posts"
 
-    use "ddn.examples.spacing-hints::model.records" named "appearance:tight:ddn.examples.spacing-hints::model.records"
+    use "sbn.examples.spacing-hints::model.records" named "appearance:tight:sbn.examples.spacing-hints::model.records"
         with
-            id "appearance:tight:ddn.examples.spacing-hints::model.records"
+            id "appearance:tight:sbn.examples.spacing-hints::model.records"
 
-    use "ddn.examples.spacing-hints::model.feeds" named "appearance:tight:ddn.examples.spacing-hints::model.feeds"
+    use "sbn.examples.spacing-hints::model.feeds" named "appearance:tight:sbn.examples.spacing-hints::model.feeds"
         with
-            id "appearance:tight:ddn.examples.spacing-hints::model.feeds"
+            id "appearance:tight:sbn.examples.spacing-hints::model.feeds"
 
 
-view "normal" as "ddn@1"
+view "normal" as "sbn@1"
     with
         id "normal"
         title "Spacing / normal (default)"
         selection
             include
                 item
-                    id "ddn.examples.spacing-hints::model.orders"
+                    id "sbn.examples.spacing-hints::model.orders"
                 item
-                    id "ddn.examples.spacing-hints::model.ledger"
+                    id "sbn.examples.spacing-hints::model.ledger"
                 item
-                    id "ddn.examples.spacing-hints::model.journal"
+                    id "sbn.examples.spacing-hints::model.journal"
                 item
-                    id "ddn.examples.spacing-hints::model.analytics"
+                    id "sbn.examples.spacing-hints::model.analytics"
                 item
-                    id "ddn.examples.spacing-hints::model.posts"
+                    id "sbn.examples.spacing-hints::model.posts"
                 item
-                    id "ddn.examples.spacing-hints::model.records"
+                    id "sbn.examples.spacing-hints::model.records"
                 item
-                    id "ddn.examples.spacing-hints::model.feeds"
+                    id "sbn.examples.spacing-hints::model.feeds"
         layout
             algorithm "grid"
             gap 80
@@ -363,17 +363,17 @@ view "normal" as "ddn@1"
         publication
             id "publication:normal"
 
-    use "ddn.examples.spacing-hints::model.orders" named "appearance:normal:ddn.examples.spacing-hints::model.orders"
+    use "sbn.examples.spacing-hints::model.orders" named "appearance:normal:sbn.examples.spacing-hints::model.orders"
         with
-            id "appearance:normal:ddn.examples.spacing-hints::model.orders"
+            id "appearance:normal:sbn.examples.spacing-hints::model.orders"
 
-    use "ddn.examples.spacing-hints::model.ledger" named "appearance:normal:ddn.examples.spacing-hints::model.ledger"
+    use "sbn.examples.spacing-hints::model.ledger" named "appearance:normal:sbn.examples.spacing-hints::model.ledger"
         with
-            id "appearance:normal:ddn.examples.spacing-hints::model.ledger"
+            id "appearance:normal:sbn.examples.spacing-hints::model.ledger"
 
-    use "ddn.examples.spacing-hints::model.journal" named "appearance:normal:ddn.examples.spacing-hints::model.journal"
+    use "sbn.examples.spacing-hints::model.journal" named "appearance:normal:sbn.examples.spacing-hints::model.journal"
         with
-            id "appearance:normal:ddn.examples.spacing-hints::model.journal"
+            id "appearance:normal:sbn.examples.spacing-hints::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -385,43 +385,43 @@ view "normal" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.spacing-hints::model.analytics" named "appearance:normal:ddn.examples.spacing-hints::model.analytics"
+    use "sbn.examples.spacing-hints::model.analytics" named "appearance:normal:sbn.examples.spacing-hints::model.analytics"
         with
-            id "appearance:normal:ddn.examples.spacing-hints::model.analytics"
+            id "appearance:normal:sbn.examples.spacing-hints::model.analytics"
 
-    use "ddn.examples.spacing-hints::model.posts" named "appearance:normal:ddn.examples.spacing-hints::model.posts"
+    use "sbn.examples.spacing-hints::model.posts" named "appearance:normal:sbn.examples.spacing-hints::model.posts"
         with
-            id "appearance:normal:ddn.examples.spacing-hints::model.posts"
+            id "appearance:normal:sbn.examples.spacing-hints::model.posts"
 
-    use "ddn.examples.spacing-hints::model.records" named "appearance:normal:ddn.examples.spacing-hints::model.records"
+    use "sbn.examples.spacing-hints::model.records" named "appearance:normal:sbn.examples.spacing-hints::model.records"
         with
-            id "appearance:normal:ddn.examples.spacing-hints::model.records"
+            id "appearance:normal:sbn.examples.spacing-hints::model.records"
 
-    use "ddn.examples.spacing-hints::model.feeds" named "appearance:normal:ddn.examples.spacing-hints::model.feeds"
+    use "sbn.examples.spacing-hints::model.feeds" named "appearance:normal:sbn.examples.spacing-hints::model.feeds"
         with
-            id "appearance:normal:ddn.examples.spacing-hints::model.feeds"
+            id "appearance:normal:sbn.examples.spacing-hints::model.feeds"
 
 
-view "loose" as "ddn@1"
+view "loose" as "sbn@1"
     with
         id "loose"
         title "Spacing / loose"
         selection
             include
                 item
-                    id "ddn.examples.spacing-hints::model.orders"
+                    id "sbn.examples.spacing-hints::model.orders"
                 item
-                    id "ddn.examples.spacing-hints::model.ledger"
+                    id "sbn.examples.spacing-hints::model.ledger"
                 item
-                    id "ddn.examples.spacing-hints::model.journal"
+                    id "sbn.examples.spacing-hints::model.journal"
                 item
-                    id "ddn.examples.spacing-hints::model.analytics"
+                    id "sbn.examples.spacing-hints::model.analytics"
                 item
-                    id "ddn.examples.spacing-hints::model.posts"
+                    id "sbn.examples.spacing-hints::model.posts"
                 item
-                    id "ddn.examples.spacing-hints::model.records"
+                    id "sbn.examples.spacing-hints::model.records"
                 item
-                    id "ddn.examples.spacing-hints::model.feeds"
+                    id "sbn.examples.spacing-hints::model.feeds"
         layout
             algorithm "grid"
             gap 120
@@ -433,17 +433,17 @@ view "loose" as "ddn@1"
         publication
             id "publication:loose"
 
-    use "ddn.examples.spacing-hints::model.orders" named "appearance:loose:ddn.examples.spacing-hints::model.orders"
+    use "sbn.examples.spacing-hints::model.orders" named "appearance:loose:sbn.examples.spacing-hints::model.orders"
         with
-            id "appearance:loose:ddn.examples.spacing-hints::model.orders"
+            id "appearance:loose:sbn.examples.spacing-hints::model.orders"
 
-    use "ddn.examples.spacing-hints::model.ledger" named "appearance:loose:ddn.examples.spacing-hints::model.ledger"
+    use "sbn.examples.spacing-hints::model.ledger" named "appearance:loose:sbn.examples.spacing-hints::model.ledger"
         with
-            id "appearance:loose:ddn.examples.spacing-hints::model.ledger"
+            id "appearance:loose:sbn.examples.spacing-hints::model.ledger"
 
-    use "ddn.examples.spacing-hints::model.journal" named "appearance:loose:ddn.examples.spacing-hints::model.journal"
+    use "sbn.examples.spacing-hints::model.journal" named "appearance:loose:sbn.examples.spacing-hints::model.journal"
         with
-            id "appearance:loose:ddn.examples.spacing-hints::model.journal"
+            id "appearance:loose:sbn.examples.spacing-hints::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -455,43 +455,43 @@ view "loose" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.spacing-hints::model.analytics" named "appearance:loose:ddn.examples.spacing-hints::model.analytics"
+    use "sbn.examples.spacing-hints::model.analytics" named "appearance:loose:sbn.examples.spacing-hints::model.analytics"
         with
-            id "appearance:loose:ddn.examples.spacing-hints::model.analytics"
+            id "appearance:loose:sbn.examples.spacing-hints::model.analytics"
 
-    use "ddn.examples.spacing-hints::model.posts" named "appearance:loose:ddn.examples.spacing-hints::model.posts"
+    use "sbn.examples.spacing-hints::model.posts" named "appearance:loose:sbn.examples.spacing-hints::model.posts"
         with
-            id "appearance:loose:ddn.examples.spacing-hints::model.posts"
+            id "appearance:loose:sbn.examples.spacing-hints::model.posts"
 
-    use "ddn.examples.spacing-hints::model.records" named "appearance:loose:ddn.examples.spacing-hints::model.records"
+    use "sbn.examples.spacing-hints::model.records" named "appearance:loose:sbn.examples.spacing-hints::model.records"
         with
-            id "appearance:loose:ddn.examples.spacing-hints::model.records"
+            id "appearance:loose:sbn.examples.spacing-hints::model.records"
 
-    use "ddn.examples.spacing-hints::model.feeds" named "appearance:loose:ddn.examples.spacing-hints::model.feeds"
+    use "sbn.examples.spacing-hints::model.feeds" named "appearance:loose:sbn.examples.spacing-hints::model.feeds"
         with
-            id "appearance:loose:ddn.examples.spacing-hints::model.feeds"
+            id "appearance:loose:sbn.examples.spacing-hints::model.feeds"
 
 
-view "expanded" as "ddn@1"
+view "expanded" as "sbn@1"
     with
         id "expanded"
         title "Spacing / expanded"
         selection
             include
                 item
-                    id "ddn.examples.spacing-hints::model.orders"
+                    id "sbn.examples.spacing-hints::model.orders"
                 item
-                    id "ddn.examples.spacing-hints::model.ledger"
+                    id "sbn.examples.spacing-hints::model.ledger"
                 item
-                    id "ddn.examples.spacing-hints::model.journal"
+                    id "sbn.examples.spacing-hints::model.journal"
                 item
-                    id "ddn.examples.spacing-hints::model.analytics"
+                    id "sbn.examples.spacing-hints::model.analytics"
                 item
-                    id "ddn.examples.spacing-hints::model.posts"
+                    id "sbn.examples.spacing-hints::model.posts"
                 item
-                    id "ddn.examples.spacing-hints::model.records"
+                    id "sbn.examples.spacing-hints::model.records"
                 item
-                    id "ddn.examples.spacing-hints::model.feeds"
+                    id "sbn.examples.spacing-hints::model.feeds"
         layout
             algorithm "grid"
             gap 160
@@ -503,17 +503,17 @@ view "expanded" as "ddn@1"
         publication
             id "publication:expanded"
 
-    use "ddn.examples.spacing-hints::model.orders" named "appearance:expanded:ddn.examples.spacing-hints::model.orders"
+    use "sbn.examples.spacing-hints::model.orders" named "appearance:expanded:sbn.examples.spacing-hints::model.orders"
         with
-            id "appearance:expanded:ddn.examples.spacing-hints::model.orders"
+            id "appearance:expanded:sbn.examples.spacing-hints::model.orders"
 
-    use "ddn.examples.spacing-hints::model.ledger" named "appearance:expanded:ddn.examples.spacing-hints::model.ledger"
+    use "sbn.examples.spacing-hints::model.ledger" named "appearance:expanded:sbn.examples.spacing-hints::model.ledger"
         with
-            id "appearance:expanded:ddn.examples.spacing-hints::model.ledger"
+            id "appearance:expanded:sbn.examples.spacing-hints::model.ledger"
 
-    use "ddn.examples.spacing-hints::model.journal" named "appearance:expanded:ddn.examples.spacing-hints::model.journal"
+    use "sbn.examples.spacing-hints::model.journal" named "appearance:expanded:sbn.examples.spacing-hints::model.journal"
         with
-            id "appearance:expanded:ddn.examples.spacing-hints::model.journal"
+            id "appearance:expanded:sbn.examples.spacing-hints::model.journal"
             body "columns"
             column_visibility
                 field "shown"
@@ -525,18 +525,18 @@ view "expanded" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.spacing-hints::model.analytics" named "appearance:expanded:ddn.examples.spacing-hints::model.analytics"
+    use "sbn.examples.spacing-hints::model.analytics" named "appearance:expanded:sbn.examples.spacing-hints::model.analytics"
         with
-            id "appearance:expanded:ddn.examples.spacing-hints::model.analytics"
+            id "appearance:expanded:sbn.examples.spacing-hints::model.analytics"
 
-    use "ddn.examples.spacing-hints::model.posts" named "appearance:expanded:ddn.examples.spacing-hints::model.posts"
+    use "sbn.examples.spacing-hints::model.posts" named "appearance:expanded:sbn.examples.spacing-hints::model.posts"
         with
-            id "appearance:expanded:ddn.examples.spacing-hints::model.posts"
+            id "appearance:expanded:sbn.examples.spacing-hints::model.posts"
 
-    use "ddn.examples.spacing-hints::model.records" named "appearance:expanded:ddn.examples.spacing-hints::model.records"
+    use "sbn.examples.spacing-hints::model.records" named "appearance:expanded:sbn.examples.spacing-hints::model.records"
         with
-            id "appearance:expanded:ddn.examples.spacing-hints::model.records"
+            id "appearance:expanded:sbn.examples.spacing-hints::model.records"
 
-    use "ddn.examples.spacing-hints::model.feeds" named "appearance:expanded:ddn.examples.spacing-hints::model.feeds"
+    use "sbn.examples.spacing-hints::model.feeds" named "appearance:expanded:sbn.examples.spacing-hints::model.feeds"
         with
-            id "appearance:expanded:ddn.examples.spacing-hints::model.feeds"
+            id "appearance:expanded:sbn.examples.spacing-hints::model.feeds"
