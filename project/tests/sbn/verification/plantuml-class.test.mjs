@@ -9,8 +9,8 @@ const {fromPlantUml} = await mod('convert/src/index.js');
 const {verifyText} = await mod('runtime/src/index.js');
 const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const notes = (result, kind) => result.report.filter(n => !kind || n.kind === kind).map(n => n.message);
-const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd); };
-const clean = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbnd, level), [], level + '\n' + r.sbnd); };
+const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbn.includes(line), line + '\n' + r.sbn); };
+const clean = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbn, level), [], level + '\n' + r.sbn); };
 
 const SHOP = `@startuml
 title Menagerie
@@ -61,10 +61,10 @@ test('class: classes, interfaces, enums, members, generics, packages, relations,
     assert.ok(notes(r, 'approximated').some(m => /stereotype «abstract, Entity»/.test(m)));
 });
 
-test('class: every arrow form maps to a SBN role with its marks, whichever end the arrowhead is on', async () => {
+test('class: every arrow form maps to an SBN role with its marks, whichever end the arrowhead is on', async () => {
     const r = fromPlantUml('@startuml\ninterface I\nA <|-- B\nC --|> D\nE ^-- F\nG *-- H\nJ --* K\nL o-- M\nN --o O\nP --> Q\nR <-- S\nT <--> U\nV ..> W\nX <.. Y\nZ ..|> I\nI <|.. A1\nB1 -- C1\nD1 .. E1\nF1 -up-> G1\nH1 -[#red,bold]-> J1\n@enduml');
     await clean(r);
-    const connects = r.sbnd.split('\n').filter(l => /connect/.test(l)).map(l => l.trim());
+    const connects = r.sbn.split('\n').filter(l => /connect/.test(l)).map(l => l.trim());
     for (const c of ['connect "B" to "A" as uml.generalization', 'connect "C" to "D" as uml.generalization', 'connect "F" to "E" as uml.generalization', 'connect "Z" to "I" as uml.realization', 'connect "A1" to "I" as uml.realization', 'connect "V" to "W" as uml.dependency', 'connect "Y" to "X" as uml.dependency', 'connect "S" to "R" as uml.association', 'connect "D1" to "E1" as uml.dependency'])
         assert.ok(connects.includes(c), c + '\n' + connects.join('\n'));
     has(r, 'source_mark "diamond"', 'target_mark "diamond"', 'target_mark "open"', 'source_mark "open"', 'mark "hollow-diamond"');
@@ -84,7 +84,7 @@ test('class: association classes, lollipop interfaces, extends/implements, other
 test('class: kinds SBN cannot hold are reported, never guessed (self and cyclic inheritance, junctions, hidden links)', async () => {
     const r = fromPlantUml('@startuml\nclass A\nclass B\nA <|-- B\nB <|-- A\nA --|> A\ndiamond D\nD -- A\nA -[hidden]-> B\nstruct S\ntogether {\n class X\n}\nrandom junk\n@enduml');
     await clean(r);
-    assert.equal((r.sbnd.match(/uml\.generalization/g) ?? []).length, 1);
+    assert.equal((r.sbn.match(/uml\.generalization/g) ?? []).length, 1);
     for (const re of [/cycle/, /to itself/, /junction point/, /Hidden link/, /together/, /not understood: random junk/]) assert.ok(r.report.some(n => re.test(n.message)), String(re));
     has(r, 'element "S" as uml.class : "«struct» S"');
 });
@@ -101,8 +101,8 @@ test('class: every arrow between a class, an interface and an enum still verifie
 test('class: empty, unclosed and odd input never throws and says what it could not convert', async () => {
     for (const text of ['@startuml\nclass\n@enduml', '@startuml\nclass A {\n+x\n@enduml', '@startuml\nclass A\nA --\nnote\nnote left of\n@enduml', '@startuml\nclass A<T,\n@enduml', '@startuml\npackage p {\nclass A\n@enduml']) {
         const r = fromPlantUml(text);
-        assert.ok(r.report.length > 0 || r.sbnd, text);
-        if (r.sbnd) await clean(r);
+        assert.ok(r.report.length > 0 || r.sbn, text);
+        if (r.sbn) await clean(r);
     }
     const open = fromPlantUml('@startuml\nclass A {\n+x\n@enduml');
     assert.ok(open.report.some(n => /not closed/.test(n.message))); has(open, 'element "A x" as field : "x"');
@@ -143,7 +143,7 @@ test('object: objects and maps become records with a slot table, links keep mark
 test('object: empty and odd input never throws', async () => {
     for (const text of ['@startuml\nobject\n@enduml', '@startuml\nobject o {\n@enduml', '@startuml\nmap m {\n=>\n*->\n}\nobject a\na ->\n@enduml', '@startuml\nobject a\nobject b\na -[hidden]- b\nunknown\n@enduml']) {
         const r = fromPlantUml(text);
-        if (r.sbnd) await clean(r);
+        if (r.sbn) await clean(r);
     }
     const r = fromPlantUml('@startuml\nobject a\nunknown stuff\n@enduml');
     assert.ok(r.report.some(n => /not understood: unknown stuff/.test(n.message)));
@@ -177,7 +177,7 @@ test('er: entities, keys, stereotypes, every IE mark, dashed links and notes; a 
     await clean(r);
     has(r, 'view "Orders" as erd.crowfoot@1', 'element "Customer" as entity : "Customer Account"', 'field.type.key.comment', '"id"."int".primary."mandatory"', '"email"."varchar(200)"', '"created"."date".."mandatory, generated"', '"order_id"."int".primary."mandatory, FK"',
         'connect "Customer" to "Order" as ref : "places"', 'connect "Line" to "Product" as ref : "refers to"', 'text "an order"');
-    const marks = [...r.sbnd.matchAll(/source_mark "(\w+)"\s+target_mark "(\w+)"/g)].map(m => m[1] + '>' + m[2]);
+    const marks = [...r.sbn.matchAll(/source_mark "(\w+)"\s+target_mark "(\w+)"/g)].map(m => m[1] + '>' + m[2]);
     assert.deepEqual(marks, ['one>zeromany', 'one>many', 'zeromany>zeroone', 'many>one']);
     assert.ok(notes(r, 'unsupported').some(m => /without crow's-foot marks/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /mandatory markers/.test(m)));
@@ -188,7 +188,7 @@ test('er: entities, keys, stereotypes, every IE mark, dashed links and notes; a 
 test('er: odd input never throws, the other IE forms verify, and a diagram with no links still converts', async () => {
     for (const text of ['@startuml\nentity E {\n*\n<<PK>>\n}\nA ||--o{ B\n@enduml', '@startuml\nentity A\nentity B\nA |o--o| B\nA ||..|| B\nB }|--|{ A\nA ||--o{ A\n@enduml', '@startuml\nentity A {\n*x\n@enduml\n']) {
         const r = fromPlantUml(text);
-        if (r.sbnd) await clean(r);
+        if (r.sbn) await clean(r);
     }
     const solo = fromPlantUml('@startuml\nentity A\nentity B\nA ||--o{ B\nentity C {\n  id\n}\n@enduml');
     assert.equal(solo.profile, 'erd.crowfoot@1'); await clean(solo);

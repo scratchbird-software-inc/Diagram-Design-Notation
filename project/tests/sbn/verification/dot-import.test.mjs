@@ -25,9 +25,9 @@ digraph build {
 test('a plain digraph: boxes and dependency arrows, labels, rank direction and clusters are kept; styling is reported', async () => {
     const r = fromDot(BUILD);
     assert.equal(r.profile, 'sbn@1'); assert.equal(r.diagram, 'digraph');
-    assert.deepEqual(await errors(r.sbnd), []);
+    assert.deepEqual(await errors(r.sbn), []);
     for (const line of ['view "Build order" as sbn@1', 'direction "right"', 'name "Tests"', 'element "app" as object', 'connect "app" to "lib" as depends : "links"', 'connect "lib" to "util" as depends', 'connect "unit" to "lib" as depends'])
-        assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd);
+        assert.ok(r.sbn.includes(line), line + '\n' + r.sbn);
     assert.ok(notes(r, 'dropped').some(m => /fillcolor/.test(m)));
     assert.ok(notes(r, 'dropped').some(m => /line style "dashed"/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /directed edge is drawn as a dependency arrow \(source depends on target\)/.test(m)));
@@ -36,8 +36,8 @@ test('a plain digraph: boxes and dependency arrows, labels, rank direction and c
 test('an undirected graph: "associated" connections, chained edges expand, and a lone node is kept', async () => {
     const r = fromDot('graph friends {\n    Alice -- Bob -- Carol;\n    Alice -- Carol [label="sisters"];\n    Dave;\n}');
     assert.equal(r.diagram, 'graph');
-    assert.deepEqual(await errors(r.sbnd), []);
-    for (const line of ['element "Dave" as object', 'connect "Alice" to "Bob" as assoc', 'connect "Bob" to "Carol" as assoc', 'connect "Alice" to "Carol" as assoc : "sisters"']) assert.ok(r.sbnd.includes(line), line);
+    assert.deepEqual(await errors(r.sbn), []);
+    for (const line of ['element "Dave" as object', 'connect "Alice" to "Bob" as assoc', 'connect "Bob" to "Carol" as assoc', 'connect "Alice" to "Carol" as assoc : "sisters"']) assert.ok(r.sbn.includes(line), line);
     assert.ok(notes(r, 'approximated').some(m => /undirected edge is drawn as an "associated" line without arrowheads/.test(m)));
 });
 
@@ -56,11 +56,11 @@ const CHECKOUT = `digraph checkout {
 test('a digraph with flowchart shapes becomes a documented flowchart, exactly like the same Mermaid flowchart', async () => {
     const r = fromDot(CHECKOUT);
     assert.equal(r.profile, 'flow.documented@2');
-    assert.deepEqual(await errors(r.sbnd, 'semantic'), []);
+    assert.deepEqual(await errors(r.sbn, 'semantic'), []);
     for (const line of ['element "start" as flow.start : "Start"', 'element "stock" as flow.decision : "In stock?"', 'element "pay" as flow.io : "Enter card"', 'element "db" as flow.storage : "Orders DB"', 'element "done" as flow.end : "Done"', 'connect "stock" to "pay" as flow.next : "yes"'])
-        assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd);
+        assert.ok(r.sbn.includes(line), line + '\n' + r.sbn);
     const mermaid = fromMermaid('flowchart TD\n    start([Start]) --> basket[Check basket]\n    basket --> stock{In stock?}\n    stock -->|yes| pay[/Enter card/]\n    stock -->|no| done([Done])\n    pay --> db[(Orders DB)]\n    db --> done\n');
-    assert.equal(r.sbnd.replace(/view "checkout"/, 'view "Flowchart"').split('\n').filter(l => /element|connect/.test(l)).sort().join('\n'), mermaid.sbnd.split('\n').filter(l => /element|connect/.test(l)).sort().join('\n'), 'the same flowchart writer');
+    assert.equal(r.sbn.replace(/view "checkout"/, 'view "Flowchart"').split('\n').filter(l => /element|connect/.test(l)).sort().join('\n'), mermaid.sbn.split('\n').filter(l => /element|connect/.test(l)).sort().join('\n'), 'the same flowchart writer');
 });
 
 test('names, numerals, quoted strings joined with +, HTML-like labels, \\N and escapes, ports, comments and subgraph edge ends', async () => {
@@ -74,22 +74,22 @@ digraph G {
     g [label="\\N and more"];
     h [label=<<b>Bold</b> text>];
 }`);
-    assert.deepEqual(await errors(r.sbnd), []);
-    for (const line of ['connect "a" to "b"', 'connect "a" to "c"', 'connect "b" to "d"', 'connect "c" to "d"', 'connect "a" to "e"', 'element "ünï"', 'connect "ünï" to "42"', 'connect "42" to "xy"', 'element "f" as object : "line one line two"', 'element "g" as object : "g and more"', 'element "h" as object : "Bold text"']) assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd);
+    assert.deepEqual(await errors(r.sbn), []);
+    for (const line of ['connect "a" to "b"', 'connect "a" to "c"', 'connect "b" to "d"', 'connect "c" to "d"', 'connect "a" to "e"', 'element "ünï"', 'connect "ünï" to "42"', 'connect "42" to "xy"', 'element "f" as object : "line one line two"', 'element "g" as object : "g and more"', 'element "h" as object : "Bold text"']) assert.ok(r.sbn.includes(line), line + '\n' + r.sbn);
     assert.ok(notes(r, 'approximated').some(m => /Port on a not carried/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /HTML-like label/.test(m)));
 });
 
 test('a strict graph merges repeated edges; two-way, reversed and arrowless edges are reported; a repeated name is made unique', async () => {
     const r = fromDot('strict digraph "q" { a -> b; a -> b; b -> c [dir=both]; c -> d [arrowhead=none]; d -> e [dir=back]; "a" -> a2 [label="x"]; a3 [label="a"]; }');
-    assert.deepEqual(await errors(r.sbnd), []);
-    assert.equal(r.sbnd.split('\n').filter(l => /connect "a" to "b"/.test(l)).length, 1);
+    assert.deepEqual(await errors(r.sbn), []);
+    assert.equal(r.sbn.split('\n').filter(l => /connect "a" to "b"/.test(l)).length, 1);
     assert.ok(notes(r, 'dropped').some(m => /Repeated edge a -> b merged/.test(m)));
-    assert.ok(r.sbnd.includes('connect "b" to "c" as depends') && r.sbnd.includes('connect "c" to "b" as depends'), 'dir=both is two arrows');
-    assert.ok(r.sbnd.includes('connect "c" to "d" as assoc'), 'arrowhead=none is a plain line');
-    assert.ok(r.sbnd.includes('connect "e" to "d" as depends'), 'dir=back is drawn from the other end');
+    assert.ok(r.sbn.includes('connect "b" to "c" as depends') && r.sbn.includes('connect "c" to "b" as depends'), 'dir=both is two arrows');
+    assert.ok(r.sbn.includes('connect "c" to "d" as assoc'), 'arrowhead=none is a plain line');
+    assert.ok(r.sbn.includes('connect "e" to "d" as depends'), 'dir=back is drawn from the other end');
     assert.ok(notes(r, 'approximated').some(m => /b <-> c: a two-way arrow is drawn as two arrows/.test(m)) && notes(r, 'approximated').some(m => /dir=back/.test(m)));
-    assert.ok(r.sbnd.includes('element "a3" as object : "a"'), 'a node labelled like another node stays its own node: ' + r.sbnd);
+    assert.ok(r.sbn.includes('element "a3" as object : "a"'), 'a node labelled like another node stays its own node: ' + r.sbn);
 });
 
 test('nested clusters, an anonymous subgraph, a second graph, and layout attributes are reported', () => {
@@ -97,16 +97,16 @@ test('nested clusters, an anonymous subgraph, a second graph, and layout attribu
     assert.ok(notes(r, 'approximated').some(m => /Nested cluster "cluster_inner"/.test(m)));
     assert.ok(notes(r, 'dropped').some(m => /graph attribute "rank"/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /More than one graph/.test(m)));
-    assert.ok(!r.sbnd.includes('"z"'), 'only the first graph is converted');
+    assert.ok(!r.sbn.includes('"z"'), 'only the first graph is converted');
 });
 
 test('broken, empty and non-DOT input never throws and says what happened', () => {
     const cut = fromDot('digraph broken {\n    a -> b\n    c ->\n');
-    assert.ok(cut.sbnd.includes('element "a" as object'), 'what was read before the error is kept');
+    assert.ok(cut.sbn.includes('element "a" as object'), 'what was read before the error is kept');
     assert.ok(notes(cut, 'unsupported').some(m => /Expected a name/.test(m)) && notes(cut, 'unsupported').some(m => /Conversion stopped here/.test(m)));
-    assert.equal(fromDot('graph {}').sbnd, ''); assert.match(fromDot('graph {}').report[0].message, /no nodes/);
-    assert.equal(fromDot('not a graph at all').sbnd, ''); assert.match(fromDot('not a graph at all').report[0].message, /No "graph" or "digraph" found/);
-    assert.equal(fromDot('').sbnd, ''); assert.equal(fromDot(undefined).sbnd, '');
+    assert.equal(fromDot('graph {}').sbn, ''); assert.match(fromDot('graph {}').report[0].message, /no nodes/);
+    assert.equal(fromDot('not a graph at all').sbn, ''); assert.match(fromDot('not a graph at all').report[0].message, /No "graph" or "digraph" found/);
+    assert.equal(fromDot('').sbn, ''); assert.equal(fromDot(undefined).sbn, '');
     assert.equal(fromDot('digraph { a -> b; "unclosed').report.some(n => /not closed/.test(n.message)), true);
 });
 
@@ -115,7 +115,7 @@ test('the "Coming from Graphviz?" page shows exactly what the converter writes, 
     const pairs = JSON.parse(readFileSync('tooling/website/content/from-dot.json', 'utf8'));
     assert.ok(pairs.length >= 3);
     for (const pair of pairs) {
-        assert.equal(fromDot(pair.dot).sbnd, pair.sbnd, pair.title + ': regenerate tooling/website/content/from-dot.json');
-        assert.deepEqual(await errors(pair.sbnd), [], pair.title);
+        assert.equal(fromDot(pair.dot).sbn, pair.sbn, pair.title + ': regenerate tooling/website/content/from-dot.json');
+        assert.deepEqual(await errors(pair.sbn), [], pair.title);
     }
 });

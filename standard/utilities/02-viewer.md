@@ -2,7 +2,7 @@
 
 ## Responsibility and dependencies
 
-The viewer displays a SBN workarea and its views/documents without editing their source or semantic content. It supports inspection, navigation, received data changes and local snapshots. The visual designer uses this exact viewer and adds a separate editing controller.
+The viewer displays an SBN workarea and its views/documents without editing their source or semantic content. It supports inspection, navigation, received data changes and local snapshots. The visual designer uses this exact viewer and adds a separate editing controller.
 
 The viewer depends on language/model/defaults, the verifier facade, presentation, execution and the selected installed profile packs. It must not import designer commands, edit widgets, collaboration clients or every output adapter just to open a native diagram. A host can supply an existing runtime so several viewers share parsed data and computation caches.
 
@@ -30,7 +30,7 @@ Required controls are pan, zoom, fit workarea, fit selected view, expand/restore
 
 Inspection shows the title, type/profile, source-file identity, effective properties with their origin, full note/cell value, relations and applicable diagnostics. Fields hidden by a detail setting remain inspectable. Ellipsis never destroys text. A link to an external included file navigates through the loaded source map; it does not fetch an arbitrary URL implicitly.
 
-A pointer gesture updates only session navigation/selection. Pointer capture is released on cancel, blur and destruction. Reduced motion and high-contrast preferences are session lenses that retain necessary symbol distinctions. The reference tools follow the computer's colour scheme, contrast, forced-colours and motion settings live, and offer display profiles (standard, comfortable, high contrast light and dark, low vision, large targets, reduced motion, compact) with text size 75–300 % and a focus ring of 2–8 px; these are interface preferences and never change a SBN document. Screen reader labels and keyboard focus must survive incremental scene patches.
+A pointer gesture updates only session navigation/selection. Pointer capture is released on cancel, blur and destruction. Reduced motion and high-contrast preferences are session lenses that retain necessary symbol distinctions. The reference tools follow the computer's colour scheme, contrast, forced-colours and motion settings live, and offer display profiles (standard, comfortable, high contrast light and dark, low vision, large targets, reduced motion, compact) with text size 75–300 % and a focus ring of 2–8 px; these are interface preferences and never change an SBN document. Screen reader labels and keyboard focus must survive incremental scene patches.
 
 ## Verification behavior
 

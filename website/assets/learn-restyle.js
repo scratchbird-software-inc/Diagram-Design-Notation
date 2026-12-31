@@ -1,4 +1,4 @@
-/* Re-style one view of a SBN source: the colour scheme (style.theme), the look (style.look: classic or handdrawn) and the direction the layout
+/* Re-style one view of an SBN source: the colour scheme (style.theme), the look (style.look: classic or handdrawn) and the direction the layout
    runs in (layout.direction: "right" is landscape, "down" is portrait). It edits the text of the view's `with` block and touches nothing else.
    The teaching pages (guide/learn/) draw the example again from the edited text with the real viewer. Written for the files the converter and the
    examples use: `view "ID" as "PROFILE"` and an indented `with` block whose parts are four spaces further in. The same edit of theme and look is made

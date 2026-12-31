@@ -1,6 +1,6 @@
 # SBNA: animating SBN elements, and SBN's own connector motion
 
-SBN itself carries minimal animation: connector `motion`, an SVG effect that is part of the drawing. SBNA is the optional family member that animates SBN elements step by step. A SBNA file is a companion: a SBN file attaches it with `include`, and it cannot be opened on its own (see [the SBN file family](09-language-reference.md#the-sbn-file-family)).
+SBN itself carries minimal animation: connector `motion`, an SVG effect that is part of the drawing. SBNA is the optional family member that animates SBN elements step by step. An SBNA file is a companion: an SBN file attaches it with `include`, and it cannot be opened on its own (see [the SBN file family](09-language-reference.md#the-sbn-file-family)).
 
 Neither kind of animation changes the model or runs anything. Both are deterministic and drawn entirely by the client.
 
@@ -33,7 +33,7 @@ connect Queue to Worker as flow named Dispatch
 - Markers are decoration: they are not selectable and are hidden from assistive technology.
 - Motion is drawn on connectors that the main graph renderer draws (`sbn@1`, ERD, UML structure and the other graph diagram types). Other diagram types keep a static route.
 
-## A SBNA file
+## An SBNA file
 
 ```text
 version sbna_v1.00

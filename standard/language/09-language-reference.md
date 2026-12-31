@@ -348,7 +348,7 @@ For a registered n-ary relationship use `relation Name as Role` with ordered `en
 
 ## Identity and data bindings
 
-A SBN file is a snapshot: it records what exists and how items relate at the time the file was written. Creating, editing, locking, refreshing and deleting are behaviours of the software that works with the file; the notation makes no rules about them.
+An SBN file is a snapshot: it records what exists and how items relate at the time the file was written. Creating, editing, locking, refreshing and deleting are behaviours of the software that works with the file; the notation makes no rules about them.
 
 **Identity.** Any declaration may carry an optional `id` in its `with` block. The `id` is independent of the display name, so renaming an item does not change its identity. An authored `id` is unique within the workarea, across the root file and every included file; repeating one is an error (`reference.id-duplicate`). A declaration without an authored `id` still has a stable internal identity.
 
@@ -589,12 +589,12 @@ SBN is a family of three file formats that share this lexical, property and refe
 
 The version line identifies the member; the file name does not. A file without a version line is read as SBN. The media types are proposals; none is registered.
 
-SBNA and SBNN files are companions. A SBN file attaches them with the ordinary `include` statement. A companion:
+SBNA and SBNN files are companions. An SBN file attaches them with the ordinary `include` statement. A companion:
 - cannot be opened on its own (`family.entry`): open the SBN file that includes it;
 - cannot include other files (`family.include`);
 - holds only its own member's statements (`family.statement`). SBN statements such as views and elements are not admitted in a companion.
 
-SBNN is defined in [chapter 13](13-sbnn-text.md): `text KEY` entries, used from SBN with `text @KEY`, with the `\n` newline symbol. SBNA is defined in [chapter 14](14-sbna-animation.md): `animation` statements with ordered steps of `show`, `hide`, `highlight`, `dim` and `flow` actions. Chapter 14 also describes SBN's own connector `motion`. A SBN file and every companion it includes are together the point-in-time record of the work.
+SBNN is defined in [chapter 13](13-sbnn-text.md): `text KEY` entries, used from SBN with `text @KEY`, with the `\n` newline symbol. SBNA is defined in [chapter 14](14-sbna-animation.md): `animation` statements with ordered steps of `show`, `hide`, `highlight`, `dim` and `flow` actions. Chapter 14 also describes SBN's own connector `motion`. An SBN file and every companion it includes are together the point-in-time record of the work.
 
 > 2026-12-04: the names SBNA and SBNN previously described other content: SBNA "registered analysis/automation definitions, bindings, run/result/trace data and schedules" and SBNN "output document views and narrative content". By owner decision (D-B, 2026-12-02) the names now mean animation and keyed text. That content is unchanged and remains ordinary SBN content: automation and run records are SBN elements, and output documents are SBN `document` declarations.
 

@@ -25,7 +25,7 @@ next-block
 Interpretation:
 
 - `notes` identifies the notes declaration; the colon separates it from the displayed title.
-- `##` supplies a level-two heading for the title. The owner's no-space spelling `##title` is valid in this title position; `## title` should also be accepted. This is a SBN header convenience, not a global change to Markdown interpretation in every body or literal value.
+- `##` supplies a level-two heading for the title. The owner's no-space spelling `##title` is valid in this title position; `## title` should also be accepted. This is an SBN header convenience, not a global change to Markdown interpretation in every body or literal value.
 - The indented text is the note body. Its first two ordinary lines form one paragraph and wrap according to the note's available display width.
 - The blank line introduces the next paragraph. Blank lines, even unindented blank lines, do not themselves close the note.
 - The first following nonblank line at the declaration's indentation or a shallower level closes the block and belongs to the surrounding SBN structure. `next-block` is the owner's placeholder for that next declaration, not a newly reserved closing keyword.

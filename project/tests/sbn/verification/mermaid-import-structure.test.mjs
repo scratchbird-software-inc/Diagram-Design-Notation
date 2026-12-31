@@ -9,8 +9,8 @@ const {fromMermaid} = await mod('convert/src/index.js');
 const {verifyText} = await mod('runtime/src/index.js');
 const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const notes = (result, kind) => result.report.filter(n => !kind || n.kind === kind).map(n => n.message);
-const clean = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbnd, level), [], level + '\n' + r.sbnd); };
-const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd); };
+const clean = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbn, level), [], level + '\n' + r.sbn); };
+const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbn.includes(line), line + '\n' + r.sbn); };
 
 test('block: columns, spans, a nested group, arrows with labels; shapes, space and styling are reported', async () => {
     const r = fromMermaid(`block-beta
@@ -34,7 +34,7 @@ test('block: columns, spans, a nested group, arrows with labels; shapes, space a
     await clean(r);
     has(r, 'view "Blocks" as block.grid@1', 'columns 3', 'element "Web" as object : "Web app"', 'element "services" as container', 'element "Payments" : "Payments svc"', 'span 2',
         'connect "Web" to "Api"', 'connect "Api" to "Orders"', 'title "orders"', 'title "sql"', 'connect "Db" to "Search"');
-    assert.ok(/columns 2/.test(r.sbnd));
+    assert.ok(/columns 2/.test(r.sbn));
     assert.ok(notes(r, 'approximated').some(m => /circle shape/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /cylinder shape/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /Payments --- Db/.test(m)));
@@ -52,7 +52,7 @@ test('block: unclosed groups, stray end, block arrows, unknown text and an empty
     assert.ok(notes(r, 'unsupported').some(m => /no open block group/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /\?\?\?/.test(m)));
     const empty = fromMermaid('block-beta\n  columns 2\n');
-    assert.equal(empty.sbnd, '');
+    assert.equal(empty.sbn, '');
     assert.ok(notes(empty, 'unsupported').some(m => /no blocks/.test(m)));
 });
 
@@ -75,19 +75,19 @@ packet-beta
     const tight = fromMermaid('packet\ntitle UDP\n+16: "Source"\n+16: "Dest"\n');
     await clean(tight);
     has(tight, 'field.bits:integer\n', '"Source".16', '"Dest".16');
-    assert.ok(!tight.sbnd.includes('start'));
+    assert.ok(!tight.sbn.includes('start'));
 });
 
 test('packet: an overlap, a backwards range, an unknown line and no fields are reported, never thrown', async () => {
     const r = fromMermaid('packet-beta\n0-15: "A"\n8-23: "B"\n40-30: "C"\nnonsense\n');
     await clean(r);
-    assert.ok(r.sbnd.includes('"A".16'));
-    assert.ok(!r.sbnd.includes('"B"'));
+    assert.ok(r.sbn.includes('"A".16'));
+    assert.ok(!r.sbn.includes('"B"'));
     assert.ok(notes(r, 'unsupported').some(m => /overlaps/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /ends before it starts/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /nonsense/.test(m)));
     const empty = fromMermaid('packet-beta\ntitle Nothing\n');
-    assert.equal(empty.sbnd, '');
+    assert.equal(empty.sbn, '');
     assert.ok(notes(empty, 'unsupported').some(m => /no fields/.test(m)));
 });
 
@@ -136,9 +136,9 @@ test('requirement: unknown relations, undefined names, a requirement that verifi
     await clean(r);
     const bad = notes(r, 'unsupported');
     for (const re of [/weird/, /zzz/, /only a verification case/, /bogus line/, /a: id is missing/]) assert.ok(bad.some(m => re.test(m)), String(re));
-    assert.ok(!r.sbnd.includes('connect'));
+    assert.ok(!r.sbn.includes('connect'));
     const empty = fromMermaid('requirementDiagram\n');
-    assert.equal(empty.sbnd, '');
+    assert.equal(empty.sbn, '');
     assert.ok(notes(empty, 'unsupported').some(m => /nothing to convert/.test(m)));
 });
 
@@ -236,7 +236,7 @@ test('c4 dynamic and deployment: numbered messages; nested nodes become frames a
 
 test('c4: an empty diagram, an unknown function and an undefined relation endpoint are reported without throwing', async () => {
     const empty = fromMermaid('C4Context\n');
-    assert.equal(empty.sbnd, '');
+    assert.equal(empty.sbn, '');
     assert.ok(notes(empty, 'unsupported').some(m => /no elements/.test(m)));
     const r = fromMermaid('C4Container\n  Container(a, "App")\n  Foo(1)\n  Rel(a, nobody, "bad")\n  oops\n');
     await clean(r);

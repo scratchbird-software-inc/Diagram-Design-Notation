@@ -1,4 +1,4 @@
-// Item 1.18 step 2: a SBN file with a SBNN companion in the tools.
+// Item 1.18 step 2: an SBN file with an SBNN companion in the tools.
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -32,7 +32,7 @@ async function open(page, text = words) {
 }
 const lines = (page, name) => node(page, name).first().evaluate(element => [...element.querySelectorAll('text')].map(t => t.textContent).filter(Boolean));
 
-test('a SBNN title with the newline symbol is drawn on two lines, and the node is taller', async () => {
+test('an SBNN title with the newline symbol is drawn on two lines, and the node is taller', async () => {
     const s = await session('view'); const {page} = s;
     try {
         await open(page);
@@ -63,7 +63,7 @@ test('editing the SBNN file redraws the diagram and leaves the SBN file as it wa
     } finally {await s.close();}
 });
 
-test('renaming a SBNN-titled node in the designer writes the new title into the SBN file', async () => {
+test('renaming an SBNN-titled node in the designer writes the new title into the SBN file', async () => {
     const s = await session(); const {page} = s;
     try {
         await open(page);

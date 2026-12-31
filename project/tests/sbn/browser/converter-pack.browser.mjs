@@ -40,11 +40,11 @@ test('the command-line tool converts exactly what the package converts, and says
     mkdirSync(dir, {recursive: true}); writeFileSync(file, PIE);
     try {
         const r = run(['mermaid', file]), expected = fromMermaid(PIE);
-        assert.equal(r.status, 0); assert.equal(r.stdout, expected.sbnd);
+        assert.equal(r.status, 0); assert.equal(r.stdout, expected.sbn);
         assert.match(r.stderr, /^\[approximated\] line 1: /);
-        assert.equal(run(['mermaid', '-'], PIE).stdout, expected.sbnd, 'standard input works');
+        assert.equal(run(['mermaid', '-'], PIE).stdout, expected.sbn, 'standard input works');
         assert.equal(run(['mermaid', file, '--quiet']).stderr, '', '--quiet silences the report');
-        const out = join(dir, 'pets.sbnd'); assert.equal(run(['mermaid', file, '--out', out]).status, 0); assert.equal(readFileSync(out, 'utf8'), expected.sbnd);
+        const out = join(dir, 'pets.sbnd'); assert.equal(run(['mermaid', file, '--out', out]).status, 0); assert.equal(readFileSync(out, 'utf8'), expected.sbn);
     } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 
@@ -52,7 +52,7 @@ test('the command line converts Graphviz DOT too, exactly as the package does', 
     const {fromDot} = await import(pathToFileURL(join(build, 'sbn/packages/convert/src/index.js')).href);
     const DOT = 'digraph g { rankdir=LR; a -> b [label="x"]; b -> c; }';
     const r = run(['dot', '-'], DOT);
-    assert.equal(r.status, 0); assert.equal(r.stdout, fromDot(DOT).sbnd);
+    assert.equal(r.status, 0); assert.equal(r.stdout, fromDot(DOT).sbn);
     assert.match(r.stderr, /\[approximated\] line 1: A DOT edge carries no meaning beyond its direction/);
     const bad = run(['dot', '-'], 'not a graph');
     assert.equal(bad.status, 1); assert.match(bad.stderr, /No "graph" or "digraph" found[\s\S]*Nothing was converted/);
@@ -63,10 +63,10 @@ test('the command line converts PlantUML, picks a diagram with --diagram, and li
     const {fromPlantUml} = await import(pathToFileURL(join(build, 'sbn/packages/convert/src/index.js')).href);
     const TWO = '@startuml\nAlice -> Bob : hi\n@enduml\n@startuml\nclass X\n@enduml\n';
     const first = run(['plantuml', '-'], TWO);
-    assert.equal(first.status, 0); assert.equal(first.stdout, fromPlantUml(TWO).sbnd);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromPlantUml(TWO).sbn);
     assert.match(first.stderr, /\[unsupported\] line 4: Diagram 2 .* is not converted/);
     const second = run(['plantuml', '-', '--diagram', '2'], TWO);
-    assert.equal(second.status, 0); assert.equal(second.stdout, fromPlantUml(TWO, {diagram: 2}).sbnd);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromPlantUml(TWO, {diagram: 2}).sbn);
     assert.match(second.stdout, /class|uml\.structure/);
     const none = run(['plantuml', '-'], '@startarchimate\n@endarchimate\n');
     assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
@@ -78,10 +78,10 @@ test('the command line converts Structurizr DSL, picks a view with --view (numbe
     const {fromStructurizr} = await import(pathToFileURL(join(build, 'sbn/packages/convert/src/index.js')).href);
     const DSL = 'workspace {\n model { u = person "User"\n s = softwareSystem "Shop" { w = container "Web" }\n u -> w "browses" }\n views { systemContext s "ctx" { include * }\n container s "cont" { include * } }\n}\n';
     const first = run(['structurizr', '-'], DSL);
-    assert.equal(first.status, 0); assert.equal(first.stdout, fromStructurizr(DSL).sbnd);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromStructurizr(DSL).sbn);
     assert.match(first.stderr, /View 2 \("cont", container\) is not converted/);
     const second = run(['structurizr', '-', '--view', 'cont'], DSL);
-    assert.equal(second.status, 0); assert.equal(second.stdout, fromStructurizr(DSL, {view: 'cont'}).sbnd); assert.match(second.stdout, /c4\.container@1/);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromStructurizr(DSL, {view: 'cont'}).sbn); assert.match(second.stdout, /c4\.container@1/);
     assert.equal(run(['structurizr', '-', '--view', '2'], DSL).stdout, second.stdout);
     const none = run(['structurizr', '-'], 'workspace { model { } }');
     assert.equal(none.status, 1); assert.match(none.stderr, /no views[\s\S]*Nothing was converted/);
@@ -91,10 +91,10 @@ test('the command line converts BPMN 2.0 XML, picks a diagram with --diagram, an
     const {fromBpmn} = await import(pathToFileURL(join(build, 'sbn/packages/convert/src/index.js')).href);
     const BPMN = '<?xml version="1.0"?>\n<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="d">\n <process id="p1" isExecutable="false">\n  <startEvent id="s"/>\n  <task id="t" name="Do it"/>\n  <endEvent id="e"/>\n  <sequenceFlow id="f1" sourceRef="s" targetRef="t"/>\n  <sequenceFlow id="f2" sourceRef="t" targetRef="e"/>\n </process>\n <process id="p2"><startEvent id="s2"/><endEvent id="e2"/><sequenceFlow id="g" sourceRef="s2" targetRef="e2"/></process>\n</definitions>\n';
     const first = run(['bpmn', '-'], BPMN);
-    assert.equal(first.status, 0); assert.equal(first.stdout, fromBpmn(BPMN).sbnd); assert.match(first.stdout, /bpmn\.process@1/);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromBpmn(BPMN).sbn); assert.match(first.stdout, /bpmn\.process@1/);
     assert.match(first.stderr, /not converted/);
     const second = run(['bpmn', '-', '--diagram', 'p2'], BPMN);
-    assert.equal(second.status, 0); assert.equal(second.stdout, fromBpmn(BPMN, {diagram: 'p2'}).sbnd);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromBpmn(BPMN, {diagram: 'p2'}).sbn);
     assert.equal(run(['bpmn', '-', '--diagram', '2'], BPMN).stdout, second.stdout);
     const none = run(['bpmn', '-'], '<html><body>not bpmn</body></html>');
     assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
@@ -105,10 +105,10 @@ test('the command line converts GraphML, picks a graph with --graph (number or i
     const {fromGraphMl} = await import(pathToFileURL(join(build, 'sbn/packages/convert/src/index.js')).href);
     const GML = '<?xml version="1.0"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n <graph id="G" edgedefault="directed"><node id="a"/><node id="b"/><edge source="a" target="b"/></graph>\n <graph id="H" edgedefault="undirected"><node id="x"/><node id="y"/><edge source="x" target="y"/></graph>\n</graphml>\n';
     const first = run(['graphml', '-'], GML);
-    assert.equal(first.status, 0); assert.equal(first.stdout, fromGraphMl(GML).sbnd); assert.match(first.stdout, /as depends/);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromGraphMl(GML).sbn); assert.match(first.stdout, /as depends/);
     assert.match(first.stderr, /Graph 2 \("H"\) is not converted/);
     const second = run(['graphml', '-', '--graph', 'H'], GML);
-    assert.equal(second.status, 0); assert.equal(second.stdout, fromGraphMl(GML, {graph: 'H'}).sbnd); assert.match(second.stdout, /as assoc/);
+    assert.equal(second.status, 0); assert.equal(second.stdout, fromGraphMl(GML, {graph: 'H'}).sbn); assert.match(second.stdout, /as assoc/);
     assert.equal(run(['graphml', '-', '--graph', '2'], GML).stdout, second.stdout);
     const none = run(['graphml', '-'], '<html/>');
     assert.equal(none.status, 1); assert.match(none.stderr, /Nothing was converted/);
@@ -122,7 +122,7 @@ test('the command line converts draw.io (plain and compressed), picks a page wit
     const packed = deflateRawSync(Buffer.from(encodeURIComponent(model))).toString('base64');
     const FILE = `<mxfile><diagram id="p1" name="Overview">${model}</diagram><diagram id="p2" name="Packed">${packed}</diagram></mxfile>`;
     const first = run(['drawio', '-'], FILE);
-    assert.equal(first.status, 0); assert.equal(first.stdout, fromDrawio(FILE).sbnd); assert.match(first.stdout, /connect "a" to "b" as depends : "HTTP"/);
+    assert.equal(first.status, 0); assert.equal(first.stdout, fromDrawio(FILE).sbn); assert.match(first.stdout, /connect "a" to "b" as depends : "HTTP"/);
     assert.match(first.stderr, /not converted/);
     const second = run(['drawio', '-', '--diagram', 'Packed'], FILE);
     assert.equal(second.status, 0); assert.equal(second.stdout.replace(/view "Packed"/, 'view "Overview"'), first.stdout, 'the compressed page converts to the same diagram');
@@ -136,16 +136,16 @@ test('the command line converts IDS and event logs (CSV with --view and --map, X
     const lib = await import(pathToFileURL(join(build, 'sbn/packages/convert/src/index.js')).href);
     const IDS = '<?xml version="1.0"?>\n<ids xmlns="http://standards.buildingsmart.org/IDS"><info><title>Walls</title></info><specifications><specification name="Walls" ifcVersion="IFC4"><applicability minOccurs="1" maxOccurs="unbounded"><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability><requirements><attribute cardinality="required"><name><simpleValue>Name</simpleValue></name></attribute></requirements></specification></specifications></ids>';
     const ids = run(['ids', '-'], IDS);
-    assert.equal(ids.status, 0); assert.equal(ids.stdout, lib.fromIds(IDS).sbnd); assert.match(ids.stdout, /bim\.requirements@1/);
+    assert.equal(ids.status, 0); assert.equal(ids.stdout, lib.fromIds(IDS).sbn); assert.match(ids.stdout, /bim\.requirements@1/);
     const CSV = 'order;task;done\n1;Pack;2026-03-02T09:00:00+01:00\n1;Ship;2026-03-02T11:00:00+01:00\n';
     const csv = run(['csv-events', '-', '--map', 'case=order,activity=task,time=done', '--view', 'performance'], CSV);
-    assert.equal(csv.status, 0); assert.equal(csv.stdout, lib.fromCsvEvents(CSV, {view: 'performance', map: {case: 'order', activity: 'task', time: 'done'}}).sbnd); assert.match(csv.stdout, /process\.performance@1/);
+    assert.equal(csv.status, 0); assert.equal(csv.stdout, lib.fromCsvEvents(CSV, {view: 'performance', map: {case: 'order', activity: 'task', time: 'done'}}).sbn); assert.match(csv.stdout, /process\.performance@1/);
     assert.match(csv.stderr, /converted to UTC/);
     const unmapped = run(['csv-events', '-'], CSV);
     assert.equal(unmapped.status, 1, 'without --map the case and time columns of this file are not found'); assert.match(unmapped.stderr, /no column for case, time \(the columns are: order, task, done\)/);
     const XES = '<log><trace><string key="concept:name" value="c1"/><event><string key="concept:name" value="A"/><date key="time:timestamp" value="2026-03-02T09:00:00Z"/></event></trace></log>';
     const xes = run(['xes', '-'], XES);
-    assert.equal(xes.status, 0); assert.equal(xes.stdout, lib.fromXes(XES).sbnd);
+    assert.equal(xes.status, 0); assert.equal(xes.stdout, lib.fromXes(XES).sbn);
     assert.equal(run(['xes', '-', '--view', 'nope'], XES).status, 1);
     assert.equal(run(['csv-events', '-', '--map', 'color=x'], CSV).status, 2);
     // Export: the same text the package gives, to standard output or to a file, with the report on standard error.
@@ -205,7 +205,7 @@ for (const [label, file] of pages) {
             for (const [name, {text, options}] of Object.entries(NOTATIONS)) {
                 const got = await page.evaluate(([name, text, options]) => { const promise = SBN[name](text, options); return promise instanceof Promise ? promise : 'not a promise'; }, [name, text, options]);
                 const expected = options ? library[name](text, options) : library[name](text);
-                assert.ok(expected.sbnd.length > 0, name + ' fixture converts');
+                assert.ok(expected.sbn.length > 0, name + ' fixture converts');
                 assert.deepEqual(got, JSON.parse(JSON.stringify(expected)), name);
             }
             // The pack is optional: without it every converter resolves with the same explanation and nothing is thrown.

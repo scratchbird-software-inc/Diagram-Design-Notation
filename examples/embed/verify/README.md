@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: PostgreSQL -->
-# Check a SBN file from Node
+# Check an SBN file from Node
 1. You need Node 18 or newer and a copy of this repository (the verifier needs the `website/modules` folder).
 2. Run `node examples/embed/verify/verify.mjs`. It prints `valid` and exits with 0.
 3. Put a mistake in the text (try `veiw V as sbn@1`). It prints the problem and exits with 1.

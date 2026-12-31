@@ -22,7 +22,7 @@ test('each family member is named by its version line', () => {
     assert.ok(codes(decodeSources(set('main.sbnd', file('main.sbnd', 'version ddnx-next-1\n')))).includes('version.unsupported'));
 });
 
-test('a companion file is opened through a SBN file, never on its own', () => {
+test('a companion file is opened through an SBN file, never on its own', () => {
     const alone = decodeSources(set('notes.sbnn', file('notes.sbnn', 'version sbnn_v1.00\n')));
     assert.ok(codes(alone).includes('family.entry'));
     assert.match(alone.diagnostics.find(d => d.code === 'family.entry').message, /SBNN file is a companion/);
@@ -37,7 +37,7 @@ test('a companion cannot include files or hold SBN statements', () => {
     assert.equal(JSON.stringify(result.normalized).includes('Customer'), false, 'SBN content in a companion is not admitted');
 });
 
-test('a SBN file with empty companions verifies clean', async () => {
+test('an SBN file with empty companions verifies clean', async () => {
     const verifier = createVerifier({versions, packs: [createNativePack()]});
     const report = await verifier.verifySources(set('main.sbnd', file('main.sbnd', main), file('notes.sbnn', 'version sbnn_v1.00\n'), file('motion.sbna', 'version sbna_v1.00\n')), {scope: {kind: 'workarea'}, level: 'review', purpose: 'design'});
     assert.deepEqual(report.diagnostics.filter(d => d.severity === 'error'), []);

@@ -1,4 +1,4 @@
-// Item 1.18 step 2: SBNN keyed text. A SBNN file holds `text KEY` entries; SBN uses them with `text @KEY`.
+// Item 1.18 step 2: SBNN keyed text. An SBNN file holds `text KEY` entries; SBN uses them with `text @KEY`.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -60,7 +60,7 @@ test('missing, duplicate and unused keys are reported', () => {
     assert.deepEqual(unused.diagnostics.filter(d => d.code === 'sbnn.unused').map(d => [d.severity, d.message]), [['warning', 'No SBN text uses the SBNN key spare']]);
 });
 
-test('a SBNN file must be included to be used', () => {
+test('an SBNN file must be included to be used', () => {
     const result = decode('version sbnd_v1.00\n\nerd Sales\n    Customer : text @customer-title\n', notes);
     assert.ok(codes(result).includes('sbnn.not-included'));
 });
@@ -82,13 +82,13 @@ test('a backslash before n is written as two backslashes in SBNN', () => {
     assert.equal(definition(result, 'Customer').title, 'C:\\new');
 });
 
-test('a SBN file using SBNN text verifies clean', async () => {
+test('an SBN file using SBNN text verifies clean', async () => {
     const verifier = createVerifier({versions, packs: [createNativePack()]});
     const report = await verifier.verifySources({entry: 'main.sbnd', files: [file('main.sbnd', main), file('notes.sbnn', notes)]}, {scope: {kind: 'workarea'}, level: 'review', purpose: 'design'});
     assert.deepEqual(report.diagnostics.filter(d => d.severity === 'error'), []);
 });
 
-test('text layout keeps a SBNN line break (U+2028) and still shows a data newline as a space', async () => {
+test('text layout keeps an SBNN line break (U+2028) and still shows a data newline as a space', async () => {
     const {wrapCell} = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/table.js')));
     const measure = text => text.length * 7;
     assert.deepEqual(wrapCell('Customer account', 400, measure).lines, ['Customer', 'account']);

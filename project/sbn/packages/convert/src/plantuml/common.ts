@@ -9,7 +9,7 @@ export interface Context {
     readonly kind: string;
     /** `title …` (single line or block), already unquoted. */
     readonly title?: string;
-    /** `left to right direction` / `top to bottom direction`, as a SBN layout direction. */
+    /** `left to right direction` / `top to bottom direction`, as an SBN layout direction. */
     readonly direction?: 'down' | 'right';
     readonly header?: string;
     readonly footer?: string;
@@ -42,7 +42,7 @@ export function splitBlocks(text: string): Block[] {
 }
 
 const unquote = (value: string): string => { const t = value.trim(); return /^"[\s\S]*"$/.test(t) ? t.slice(1, -1) : t; };
-/** Text with PlantUML's creole line breaks and markup turned into plain text for a SBN label. */
+/** Text with PlantUML's creole line breaks and markup turned into plain text for an SBN label. */
 export const plain = (value: string): string => unquote(value).replace(/\\n|<br\s*\/?>|%n\(\)/gi, ' ').replace(/<\/?(?:b|i|u|s|w|color(?::[^>]*)?|size(?::[^>]*)?|font(?::[^>]*)?|back(?::[^>]*)?|&[^>]*)>/gi, '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\/\/([^/]+)\/\//g, '$1').replace(/__([^_]+)__/g, '$1').replace(/~~([^~]+)~~/g, '$1').replace(/\s+/g, ' ').trim();
 
 export interface Prepared { readonly includes?: readonly string[]; readonly lines: Line[]; readonly title?: string; readonly direction?: 'down' | 'right'; readonly header?: string; readonly footer?: string }

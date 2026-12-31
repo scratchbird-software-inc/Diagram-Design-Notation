@@ -36,7 +36,7 @@ for (const [kind, [text, profile]] of Object.entries(KINDS)) {
         const r = fromPlantUml(text);
         assert.equal(r.diagram, kind);
         assert.equal(r.profile, profile);
-        assert.deepEqual(await errors(r.sbnd), []);
+        assert.deepEqual(await errors(r.sbn), []);
     });
 }
 
@@ -57,22 +57,22 @@ test('a file without @start lines is one diagram; several diagrams convert one a
     assert.ok(notes(first, 'unsupported').some(m => /Diagram 2 .* is not converted/.test(m)));
     assert.ok(notes(second, 'unsupported').some(m => /Diagram 1 .* is not converted/.test(m)));
     assert.match(notes(fromPlantUml(two, {diagram: 3})).join(), /no diagram 3/);
-    assert.equal(fromPlantUml('').sbnd, '');
-    assert.equal(fromPlantUml(uml('')).sbnd, '');
+    assert.equal(fromPlantUml('').sbn, '');
+    assert.equal(fromPlantUml(uml('')).sbn, '');
     assert.match(notes(fromPlantUml(uml(''))).join(), /empty/);
 });
 
 test('the preprocessor removes comments and reports what SBN does not carry; simple !define names are expanded', () => {
     const r = fromPlantUml(uml("' a comment\n/' a block\ncomment '/\nskinparam monochrome true\n!theme plain\nhide empty members\n!define WHO Alice\nWHO -> Bob : hi\n!include other.puml\n!if 1\n!endif"));
     assert.equal(r.diagram, 'sequence');
-    assert.match(r.sbnd, /Alice/);
+    assert.match(r.sbn, /Alice/);
     const dropped = notes(r, 'dropped').join(' | '), unsupported = notes(r, 'unsupported').join(' | ');
     assert.match(dropped, /skinparam/);
     assert.match(dropped, /!theme/);
     assert.match(dropped, /hide/);
     assert.match(unsupported, /!include.*not followed/);
     assert.match(unsupported, /Preprocessor/);
-    assert.doesNotMatch(r.sbnd, /comment/);
+    assert.doesNotMatch(r.sbn, /comment/);
 });
 
 test('the C4 level comes from the include line, so a plain Rel is read at the level the file names', () => {
@@ -84,19 +84,19 @@ test('the C4 level comes from the include line, so a plain Rel is read at the le
 test('data bodies are not read as commands: JSON and YAML keys named like PlantUML words survive', () => {
     const y = fromPlantUml('@startyaml\nshow: true\nscale: 2\nlegend: x\n@endyaml\n');
     assert.equal(y.diagram, 'yaml');
-    assert.match(y.sbnd, /show/);
-    assert.match(y.sbnd, /legend/);
+    assert.match(y.sbn, /show/);
+    assert.match(y.sbn, /legend/);
 });
 
 test('a bare Title inside an attribute list is an attribute, not a title block', () => {
     const r = fromPlantUml('@startchen\nentity MOVIE {\n  Code <<key>>\n  Title\n}\n@endchen\n');
     assert.ok(!notes(r).some(m => /not closed/.test(m)));
-    assert.match(r.sbnd, /Title/);
+    assert.match(r.sbn, /Title/);
 });
 
 test('kinds SBN has no counterpart for are reported, never guessed', () => {
     const r = fromPlantUml('@startarchimate\nrectangle x\n@endarchimate\n');
-    assert.equal(r.sbnd, '');
+    assert.equal(r.sbn, '');
     assert.match(notes(r, 'unsupported').join(), /archimate/);
 });
 
@@ -105,7 +105,7 @@ test('the "Coming from PlantUML?" page shows exactly what the converter writes, 
     const pairs = JSON.parse(readFileSync('tooling/website/content/from-plantuml.json', 'utf8'));
     assert.ok(pairs.length >= 8);
     for (const pair of pairs) {
-        assert.equal(fromPlantUml(pair.plantuml).sbnd, pair.sbnd, pair.title + ': regenerate tooling/website/content/from-plantuml.json');
-        assert.deepEqual(await errors(pair.sbnd), [], pair.title);
+        assert.equal(fromPlantUml(pair.plantuml).sbn, pair.sbn, pair.title + ': regenerate tooling/website/content/from-plantuml.json');
+        assert.deepEqual(await errors(pair.sbn), [], pair.title);
     }
 });

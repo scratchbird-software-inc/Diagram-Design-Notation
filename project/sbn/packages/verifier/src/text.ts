@@ -9,7 +9,7 @@ export interface VerifyTextOptions extends Partial<VerifyOptions> {
 }
 const companion = /^﻿?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?sbn[an]-next-1/;
 
-/** One text becomes `main.sbnd`; with several files the entry is the first SBN file (not a SBNA/SBNN companion). */
+/** One text becomes `main.sbnd`; with several files the entry is the first SBN file (not an SBNA/SBNN companion). */
 export function createSourceSet(input: TextInput, entry?: FileId): SourceSet {
     const named: [string, string][] = typeof input === 'string' ? [['main.sbnd', input]] : Object.entries(input ?? {});
     if (!named.length) throw Error('createSourceSet needs SBN text or at least one file');

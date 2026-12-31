@@ -1,10 +1,10 @@
 # SBNN: keyed text kept out of the SBN file
 
-SBNN is the family member that holds bulky notes and text outside the core SBN file. The text can then change without touching the SBN file, whose formatting stays the same. A SBNN file is a companion: a SBN file attaches it with `include`, and it cannot be opened on its own (see [the SBN file family](09-language-reference.md#the-sbn-file-family)).
+SBNN is the family member that holds bulky notes and text outside the core SBN file. The text can then change without touching the SBN file, whose formatting stays the same. An SBNN file is a companion: an SBN file attaches it with `include`, and it cannot be opened on its own (see [the SBN file family](09-language-reference.md#the-sbn-file-family)).
 
 This chapter also settles item 1.11 (multiline text). The need for multiline text is met by SBNN entries and their newline symbol. SBN quoted values still never cross a physical line.
 
-## A SBNN file
+## An SBNN file
 
 ```text
 version sbnn_v1.00
@@ -53,7 +53,7 @@ erd Sales
 
 - The reference is the whole value: `text @KEY` cannot be mixed with other text in the same slot.
 - A key that no included SBNN file defines is an error (`sbnn.missing`), and the slot is empty.
-- A key found only in a SBNN file that no SBN file includes is an error (`sbnn.not-included`).
+- A key found only in an SBNN file that no SBN file includes is an error (`sbnn.not-included`).
 - An entry that no SBN text uses gives a warning (`sbnn.unused`).
 
 The text is resolved when the files are decoded, so the model, layout, routing, verification and export all see the text itself, exactly as if it had been written in place. The SBN file and its SBNN files together are the point-in-time record of the work.
@@ -70,4 +70,4 @@ The text is resolved when the files are decoded, so the model, layout, routing, 
 
 ## Editing
 
-A SBNN file is plain text and is edited as text. In the tools, open the SBN file together with its SBNN files (or drop them together); editing a SBNN entry redraws the diagram at once. Editing a SBNN-backed value in the visual designer writes the new value into the SBN file in place of the reference.
+An SBNN file is plain text and is edited as text. In the tools, open the SBN file together with its SBNN files (or drop them together); editing an SBNN entry redraws the diagram at once. Editing an SBNN-backed value in the visual designer writes the new value into the SBN file in place of the reference.

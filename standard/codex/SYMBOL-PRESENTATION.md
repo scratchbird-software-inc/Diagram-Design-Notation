@@ -2,7 +2,7 @@
 
 The owner's 24 October 2026 correction extends the unreleased `sbnd_v1.00`
 contract. Electrical and other supported notations use their own symbols; an
-image symbol does not acquire a SBN card merely because its semantic role has a
+image symbol does not acquire an SBN card merely because its semantic role has a
 card presentation. This is presentation, not a new electrical semantic profile
 or a circuit simulator. Native UML symbols retain their existing glyphs.
 
@@ -81,7 +81,7 @@ P06643–P06650 bind these properties in the codex. CSS names are
 
 ## Small elements, named shapes and "in the style of" (owner, 7 December 2026)
 
-A SBN element normally draws as a card (a role's presentation, with its type badge and menu), which needs room. Diagrams from
+An SBN element normally draws as a card (a role's presentation, with its type badge and menu), which needs room. Diagrams from
 other tools, and many hand-drawn ones, use small plain shapes, shapes without names and shapes with no card at all. Three
 additions let a file say that exactly, so every program draws the same picture.
 

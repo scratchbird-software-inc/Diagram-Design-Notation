@@ -4,7 +4,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 ## Confirmed structure
 
-A SBN file describes one workarea, which can contain multiple views and multiple documents. A document is a view designed for targeted output, such as PDF, HTML, a dashboard, DOCX, ODT, CSV or JSON. Document views are part of the workarea, not a second independent kind of workspace. The exported PDF, CSV or other artifact is the result of using that document view, not the view definition itself.
+An SBN file describes one workarea, which can contain multiple views and multiple documents. A document is a view designed for targeted output, such as PDF, HTML, a dashboard, DOCX, ODT, CSV or JSON. Document views are part of the workarea, not a second independent kind of workspace. The exported PDF, CSV or other artifact is the result of using that document view, not the view definition itself.
 
 Only one workarea is active at a time. The first file opened supplies that workarea. Views, documents, data and other included content from additional files are treated as part of the main workarea. An included file does not establish a second active workarea or replace the main one. Its workarea declaration is not activated as another spatial owner merely because its content is included. A file can supply the main workarea when opened first in a separate opening operation.
 

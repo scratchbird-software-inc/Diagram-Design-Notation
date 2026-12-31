@@ -96,7 +96,7 @@ function converterPageScript(english) {
   const body = $('report-body'), section = $('report'), status = $('status');
   body.replaceChildren();
   if (!result) { section.hidden = true; status.textContent = ''; return; }
-  status.textContent = result.sbnd ? t('converter.status.converted', { notation: notationName(), diagram: result.diagram, profile: result.profile ?? '' }) : t('converter.status.nothing');
+  status.textContent = result.sbn ? t('converter.status.converted', { notation: notationName(), diagram: result.diagram, profile: result.profile ?? '' }) : t('converter.status.nothing');
   section.hidden = false;
   if (!result.report.length) { const p = document.createElement('p'); p.textContent = t('converter.report.none'); body.append(p); return; }
   const intro = document.createElement('p'); intro.textContent = t('converter.report.intro'); body.append(intro);
@@ -109,7 +109,7 @@ function converterPageScript(english) {
   const text = $('input').value, c = converters();
   if (!text.trim()) { result = undefined; $('output').value = ''; lastSbn = ''; $('status').textContent = t('converter.status.empty'); $('report').hidden = true; $('copy').disabled = $('download').disabled = true; return; }
   result = c ? (notation() === 'dot' ? c.fromDot(text) : notation() === 'plantuml' ? c.fromPlantUml(text) : notation() === 'structurizr' ? c.fromStructurizr(text) : notation() === 'bpmn' ? c.fromBpmn(text) : notation() === 'graphml' ? c.fromGraphMl(text) : notation() === 'drawio' ? c.fromDrawio(text) : notation() === 'ids' ? c.fromIds(text) : notation() === 'csv-events' ? c.fromCsvEvents(text, { view: $('view').value, map: columnMap($('map').value) }) : notation() === 'xes' ? c.fromXes(text, { view: $('view').value }) : c.fromMermaid(text)) : { sbn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'The converters did not load.' }] };
-  lastSbn = result.sbnd; $('output').value = result.sbnd; $('copy').disabled = $('download').disabled = !result.sbnd; render();
+  lastSbn = result.sbn; $('output').value = result.sbn; $('copy').disabled = $('download').disabled = !result.sbn; render();
  }
  const columnMap = text => Object.fromEntries(text.split(',').map(part => part.split('=')).filter(pair => pair.length >= 2 && pair[0].trim()).map(pair => [pair[0].trim(), pair.slice(1).join('=').trim()]));
  $('convert').addEventListener('click', convert);
@@ -118,7 +118,7 @@ function converterPageScript(english) {
   const c = converters();
   if (!sourceBytes) { result = undefined; $('output').value = ''; lastSbn = ''; $('status').textContent = t('converter.status.empty'); $('report').hidden = true; $('copy').disabled = $('download').disabled = true; return; }
   result = c?.fromBcf ? c.fromBcf(sourceBytes) : { sbn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'The converters did not load.' }] };
-  lastSbn = result.sbnd; $('output').value = result.sbnd; $('copy').disabled = $('download').disabled = !result.sbnd; render();
+  lastSbn = result.sbn; $('output').value = result.sbn; $('copy').disabled = $('download').disabled = !result.sbn; render();
  }
  $('input').addEventListener('input', () => { sourceBytes = undefined; });
  const exporters = { ids: ['toIds', 'exported.ids'], 'csv-events': ['toCsvEvents', 'exported.csv'], xes: ['toXes', 'exported.xes'], bcf: ['toBcf', 'issues.bcfzip', true] };

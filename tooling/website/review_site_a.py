@@ -139,7 +139,7 @@ def features_page(old_body):
     lines = quote(source, 'view "board" as "kanban.board@1"', ['with', 'id "board"', 'title "Support team board"']) + '\n' + quote(
         source, '    element "In progress" as container', ['with', 'metadata', 'x_kanban', 'wip 3'])
     parts.append(section('readable', 'Readable notation',
-        'A SBN file is plain text. Indentation shows what belongs to what: a setting is indented under the thing it changes. The lines on the left are copied from a real example file; the picture on the right is what that file draws.',
+        'An SBN file is plain text. Indentation shows what belongs to what: a setting is indented under the thing it changes. The lines on the left are copied from a real example file; the picture on the right is what that file draws.',
         f'<div class="pg-pair"><pre class="pg-code" tabindex="0"><code>{esc(lines)}</code></pre><figure class="pg-fig">' + img(kanban['svg'], 'A support team kanban board: columns of cards, with a limit of 3 on In progress') +
         f'<figcaption>The board drawn by the view <code>board</code> of <code>{esc(kanban["entry"])}</code>. The line <code>wip 3</code> is the limit shown on the In progress column. The lines are taken from the file in two places, so the second block starts again at a column.</figcaption></figure></div>'
         f'<p><a class="cta light" href="{tool(kanban["entry"], "board", "design")}">Open this file in the designer</a></p>'))
@@ -202,12 +202,12 @@ def features_page(old_body):
     # 7. Method-specific validation (filled in by the recorded verifier runs).
     parts.append(validation_section())
 
-    # 8. Local operation: a plain drawing, not a SBN picture.
+    # 8. Local operation: a plain drawing, not an SBN picture.
     flow = ('<div class="pg-local" role="img" aria-label="A file on your disk is opened by the viewer, designer or verifier in your browser; nothing is sent anywhere">'
             '<div class="pg-box"><strong>Your file</strong><span>a text file on your own disk</span></div><span class="pg-arrow" aria-hidden="true"></span>'
             '<div class="pg-box"><strong>Your browser</strong><span>viewer, designer, verifier</span></div><span class="pg-arrow" aria-hidden="true"></span>'
             '<div class="pg-box"><strong>Your result</strong><span>a picture (SVG or PNG), the file, a report</span></div></div>'
-            '<p class="pg-note">A simple drawing, not a SBN picture. No server, no account and no network connection are needed.</p>')
+            '<p class="pg-note">A simple drawing, not an SBN picture. No server, no account and no network connection are needed.</p>')
     parts.append(section('local', 'Local operation',
         'The tools run in your browser, from files on your own computer. Your diagrams are not sent anywhere. Work you do with other people at the same time belongs to Weaver, a separate product.',
         flow + '<p><a class="cta light" href="../download/index.html">Download the tools to use offline</a> <a class="cta light" href="../docs/architecture.html">How the parts fit together</a></p>'))
@@ -419,7 +419,7 @@ def action_page():
         '<p><a href="../guide/bring-your-diagrams.html">All the formats SBN can read</a></p>'))
     # 7. embedding
     parts.append(section('embed', 'A diagram on your own web page',
-        'You can put a SBN diagram in an ordinary web page. Paste this into your page, with the downloaded <code>sbn-modular</code> folder beside it. The snippet is copied from the guide <a href="../guide/embed.html">Put a diagram on your page</a>. The page below is a mock-up to show the idea, with a picture standing in for the live diagram.',
+        'You can put an SBN diagram in an ordinary web page. Paste this into your page, with the downloaded <code>sbn-modular</code> folder beside it. The snippet is copied from the guide <a href="../guide/embed.html">Put a diagram on your page</a>. The page below is a mock-up to show the idea, with a picture standing in for the live diagram.',
         f'<div class="pg-pair"><pre class="pg-code" tabindex="0"><code>{esc(EMBED_SNIPPET)}</code></pre><figure class="pg-fig"><div class="pg-mockpage" role="group" aria-label="Mock-up of a web page"><div class="pg-mock-bar"><span></span><span></span><span></span><b>Example page</b></div>'
         '<div class="pg-mock-body"><p class="pg-mock-text">Our order system keeps customers and orders in two tables.</p>' + img('gallery/views/examples-basics-01-customer.sbn--embedded.svg', 'The customer and order tables with no title or legend, as they look when embedded') +
         '<p class="pg-mock-text">The diagram above sits in the page like any picture, and stays sharp at any size.</p></div></div><figcaption>A mock-up. The picture is the <code>embedded</code> view of the customer example, which is set to show no title, legend or footer.</figcaption></figure></div>'
@@ -573,7 +573,7 @@ def icons_page():
     counts = {k: sum(1 for i in items if i['k'] == k) for k in ('element', 'connector', 'marker', 'decor', 'art', 'icon')}
     cats = [('element', 'Semantic elements'), ('connector', 'Connectors'), ('marker', 'End marks'), ('decor', 'Decorative symbols'), ('art', 'Illustrations'), ('icon', 'Imported icons')]
     tabs_html = ''.join(f'<button type="button" role="tab" data-cat="{k}" aria-selected="{"true" if k == "element" else "false"}">{n} <span class="pg-count">{counts[k]}</span></button>' for k, n in cats)
-    body = ('<div class="pg-icons">' + heading('The symbol library.', 'Every element, connector and end mark SBN draws, with its meaning and the rules for using it. A SBN symbol is not a decoration: it says what a thing is. Choose a symbol to see its identifier, its meaning, where it is allowed and how to write it. '
+    body = ('<div class="pg-icons">' + heading('The symbol library.', 'Every element, connector and end mark SBN draws, with its meaning and the rules for using it. An SBN symbol is not a decoration: it says what a thing is. Choose a symbol to see its identifier, its meaning, where it is allowed and how to write it. '
             'The pictures come from the current renderer.', 'Reference catalogue') +
             '<p><a class="cta light" href="art.html">Browse the example icon and illustration packs</a> <a class="cta light" href="../reference/roles.html">The role reference as a list</a></p>'
             '<div class="pg-lib" data-icon-library><div class="pg-lib-main"><div class="pg-cats" role="tablist" aria-label="Kinds of symbol">' + tabs_html + '</div>'

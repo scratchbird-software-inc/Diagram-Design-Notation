@@ -95,8 +95,8 @@ if (BINARY.includes(format)) {
  try { bytes = file === '-' ? readFileSync(0) : readFileSync(file); } catch { cannot('read ' + (file === '-' ? 'standard input' : file)); }
  const done = pack.fromBcf(new Uint8Array(bytes));
  if (!option('--quiet')) for (const note of done.report) process.stderr.write('[' + note.kind + ']' + (note.line ? ' line ' + note.line : '') + ': ' + note.message + '\\n');
- if (!done.sbnd) { process.stderr.write('Nothing was converted.\\n'); process.exit(1); }
- if (option('--out')) { try { writeFileSync(option('--out'), done.sbnd); } catch { cannot('write ' + option('--out')); } } else process.stdout.write(done.sbnd);
+ if (!done.sbn) { process.stderr.write('Nothing was converted.\\n'); process.exit(1); }
+ if (option('--out')) { try { writeFileSync(option('--out'), done.sbn); } catch { cannot('write ' + option('--out')); } } else process.stdout.write(done.sbn);
  process.exit(0);
 }
 const map = {};
@@ -109,8 +109,8 @@ let text;
 try { text = file === '-' ? readFileSync(0, 'utf8') : readFileSync(file, 'utf8'); } catch { cannot('read ' + (file === '-' ? 'standard input' : file)); }
 const result = format === 'dot' ? pack.fromDot(text) : format === 'plantuml' ? pack.fromPlantUml(text, { diagram: Number(option('--diagram') ?? 1) }) : format === 'structurizr' ? pack.fromStructurizr(text, { view: option('--view') ?? 1 }) : format === 'bpmn' ? pack.fromBpmn(text, { diagram: option('--diagram') ?? 1 }) : format === 'graphml' ? pack.fromGraphMl(text, { graph: option('--graph') ?? 1 }) : format === 'drawio' ? pack.fromDrawio(text, { diagram: option('--diagram') ?? 1 }) : format === 'ids' ? pack.fromIds(text) : format === 'csv-events' ? pack.fromCsvEvents(text, { ...(option('--view') ? { view: option('--view') } : {}), map }) : format === 'xes' ? pack.fromXes(text, { ...(option('--view') ? { view: option('--view') } : {}) }) : pack.fromMermaid(text);
 if (!option('--quiet')) for (const note of result.report) process.stderr.write(\`[\${note.kind}]\${note.line ? ' line ' + note.line : ''}: \${note.message}\\n\`);
-if (!result.sbnd) { process.stderr.write('Nothing was converted.\\n'); process.exit(1); }
-if (option('--out')) { try { writeFileSync(option('--out'), result.sbnd); } catch { cannot('write ' + option('--out')); } } else process.stdout.write(result.sbnd);
+if (!result.sbn) { process.stderr.write('Nothing was converted.\\n'); process.exit(1); }
+if (option('--out')) { try { writeFileSync(option('--out'), result.sbn); } catch { cannot('write ' + option('--out')); } } else process.stdout.write(result.sbn);
 `;
 
 /** Emit the converter pack (a tiny loader and the converters), the command-line tool, and the standalone converter page. */

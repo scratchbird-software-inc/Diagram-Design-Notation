@@ -21,7 +21,7 @@ const kindOf = (v: Data): string => v === null ? 'null' : typeof v === 'string' 
 export const isContainerData = (v: Data): v is Data[] | Map<string, Data> => typeof v === "object" && v !== null;
 const isContainer = (v: Data): v is Data[] | Map<string, Data> => typeof v === 'object' && v !== null;
 
-/** Write Data as a SBN element tree. `line` is the source line used for reports. */
+/** Write Data as an SBN element tree. `line` is the source line used for reports. */
 export function writeData(value: Data, title: string, diagram: string, line: number, notes: Notes, viewTitle: string | undefined): ConversionResult {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(viewTitle ?? title);
@@ -42,7 +42,7 @@ export function writeData(value: Data, title: string, diagram: string, line: num
     };
     visit(value, title, '', 0);
     if (truncated) notes.unsupported(line, `The data is larger or deeper than ${MAX_NODES} nodes / ${MAX_DEPTH} levels; the rest is left out`);
-    if (multiline) notes.approximated(line, 'Line breaks inside a text value are written as spaces (a SBN table row is one line)');
+    if (multiline) notes.approximated(line, 'Line breaks inside a text value are written as spaces (an SBN table row is one line)');
     notes.approximated(line, 'Drawn as a tree of data elements: each object or array is an element with a table of its plain values (key, type, value) and each nested one is joined to its parent by an association labelled with the key; PlantUML draws nested boxes');
     out.line(0, `view ${q(viewName)} as ${DATA_PROFILE}`);
     for (const e of elements) {

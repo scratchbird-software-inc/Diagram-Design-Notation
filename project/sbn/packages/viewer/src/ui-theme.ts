@@ -1,5 +1,5 @@
 import { contrastRatio as sharedContrastRatio } from '../../defaults/src/index.js';
-/** Interface preferences only: these tokens never enter a SBN document. */
+/** Interface preferences only: these tokens never enter an SBN document. */
 export const UI_THEME_NAMES = ['light', 'dark', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'] as const;
 export type UIThemeName = typeof UI_THEME_NAMES[number];
 const colourTokens = ['bg', 'surface', 'input', 'text', 'muted', 'border', 'accent', 'accent-text', 'danger', 'shadow'] as const;

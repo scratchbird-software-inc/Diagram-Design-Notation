@@ -1,6 +1,6 @@
 # Element data, first-row headings and separate sources
 
-**Status (2026-12-03): adopted.** This chapter is part of the data and source contract of `sbnd_v1.00`. A SBN file is a snapshot of the data: it records datasets, their origin, mapping, persistence and bindings as they stood when the file was written. Refreshing, updating, editing and writing back are behaviours of the software that works with the file; they are collected, as guidance only, under [Software behaviour, outside the format](#software-behaviour-outside-the-format). *(Until 2026-12-03 this chapter was marked as planning.)*
+**Status (2026-12-03): adopted.** This chapter is part of the data and source contract of `sbnd_v1.00`. An SBN file is a snapshot of the data: it records datasets, their origin, mapping, persistence and bindings as they stood when the file was written. Refreshing, updating, editing and writing back are behaviours of the software that works with the file; they are collected, as guidance only, under [Software behaviour, outside the format](#software-behaviour-outside-the-format). *(Until 2026-12-03 this chapter was marked as planning.)*
 
 Current notation is consolidated in [the language reference](09-language-reference.md) under the owner's delegation. Its concrete syntax/interpretation choices supersede unresolved notation statements below; confirmed owner requirements and remaining semantic/default-codex work still apply.
 
@@ -109,7 +109,7 @@ Three rows of the earlier requirements table describe what software does, not wh
 
 ## Software behaviour, outside the format
 
-The paragraphs in this section describe how software may present changing data. The file records none of it: a SBN file is a snapshot, and whether and how software refreshes, edits or writes back is its own business (owner direction, 2026-12-03). They are kept as guidance. *(Earlier heading: "Proposed update behavior".)*
+The paragraphs in this section describe how software may present changing data. The file records none of it: an SBN file is a snapshot, and whether and how software refreshes, edits or writes back is its own business (owner direction, 2026-12-03). They are kept as guidance. *(Earlier heading: "Proposed update behavior".)*
 
 Apply a coherent column-and-row revision together. Preserve the element's placement, style and surviving column selections. Derive menu entries from the current dataset's columns, so new columns become available and removed columns do not remain available as if they still existed. Preserve unresolved display preferences for explanation/recovery rather than silently rebinding them to a different ordinal. Exact automatic visibility for new columns belongs to the display default contract.
 

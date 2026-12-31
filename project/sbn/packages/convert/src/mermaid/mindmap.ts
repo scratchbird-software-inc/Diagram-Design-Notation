@@ -37,7 +37,7 @@ export function mindmap(lines: Line[], title: string | undefined, notes: Notes):
         if (node.shape) notes.dropped(n, `${node.text}: ${node.shape} shape not carried (SBN draws every topic alike)`);
         while (stack.length && stack[stack.length - 1]!.indent >= indent) stack.pop();
         const parent = stack[stack.length - 1]?.topic;
-        if (!parent && root) { notes.unsupported(n, `"${node.text}" is a second root; a SBN mind map has one root topic, so it and its branches are left out`); skipIndent = indent; continue; }
+        if (!parent && root) { notes.unsupported(n, `"${node.text}" is a second root; an SBN mind map has one root topic, so it and its branches are left out`); skipIndent = indent; continue; }
         const topic: Topic = { id: String(topics.length), title: node.text, ...(parent ? { parent } : {}), line: n };
         if (!parent) root = topic;
         topics.push(topic); stack.push({ indent, topic });

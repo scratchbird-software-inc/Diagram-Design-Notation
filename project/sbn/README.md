@@ -107,7 +107,7 @@ const report = await SBN.verifyText('erd Sales\n    Customer\n');
 report.outcome; // 'valid', 'invalid', …
 report.diagnostics; // each with code, message and, when a name is misspelt, suggestions
 
-// Several files: the entry is the first SBN file that is not a SBNA or SBNN companion.
+// Several files: the entry is the first SBN file that is not an SBNA or SBNN companion.
 await SBN.verifyText({ 'main.sbnd': mainText, 'notes.sbnn': notesText });
 const sources = SBN.createSourceSet(text); // { entry: 'main.sbnd', files: [...] } for viewer.open(sources)
 ```

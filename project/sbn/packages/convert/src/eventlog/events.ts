@@ -70,7 +70,7 @@ export function eventsToSbn(events: readonly RawEvent[], view: EventViewName, ti
     const kept: { caseId: string; activity: string; at: string; start?: string }[] = [];
     let offsets = 0, fractions = 0, assumed = 0;
     for (const e of events) {
-        if (/[\r\n]/.test(e.caseId + e.activity)) lines.add('breaks', e.line, 'A line break inside a case or an activity is written as a space (a SBN value is one line)');
+        if (/[\r\n]/.test(e.caseId + e.activity)) lines.add('breaks', e.line, 'A line break inside a case or an activity is written as a space (an SBN value is one line)');
         const caseId = oneLine(e.caseId), activity = oneLine(e.activity);
         if (!caseId) { cut.add('no-case', e.line, 'An event with no case is not carried'); continue; }
         if (!activity) { cut.add('no-activity', e.line, 'An event with no activity is not carried'); continue; }

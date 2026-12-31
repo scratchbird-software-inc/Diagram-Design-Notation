@@ -35,7 +35,7 @@ export function journey(lines: Line[], title: string | undefined, notes: Notes):
         if (filled[0]?.title) notes.dropped(filled[0].line, `Section "${filled[0].title}" not carried: each task is drawn as its own phase`);
     }
     if (columns.length < 2 || columns.length > 8) {
-        const why = columns.length < 2 ? 'a SBN journey map needs at least 2 phases (sections), and this one has 1 task' : `a SBN journey map has 2 to 8 phases, and this one has ${columns.length}`;
+        const why = columns.length < 2 ? 'an SBN journey map needs at least 2 phases (sections), and this one has 1 task' : `an SBN journey map has 2 to 8 phases, and this one has ${columns.length}`;
         return { sbn: '', diagram: 'journey', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: `The journey cannot be drawn: ${why}` }] };
     }
     if (loose.length && filled.length > 1) notes.approximated(loose[0]!.line, 'Tasks before the first section are drawn as a phase with no name');

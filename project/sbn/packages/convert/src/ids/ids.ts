@@ -8,7 +8,7 @@ import { attr, kid, kids, parseXml, textOf, type XNode } from '../bpmn/xml.js';
 import { readSbnView, field, type SbnItem, type TextExport } from '../sbn-read.js';
 
 const PROFILE = 'bim.requirements@1';
-/** A SBN value is one line: a line break in the source becomes a space. */
+/** An SBN value is one line: a line break in the source becomes a space. */
 const oneLine = (v: string): string => v.replace(/\s*[\r\n]+\s*/g, ' ');
 const BAG = 'x_ids';
 const MAX_SPECS = 20, MAX_FACETS = 12;

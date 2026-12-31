@@ -25,7 +25,7 @@ An unset property is displayed as inherited/undecided rather than serialized as 
 
 ## Native ERD design workflow
 
-1. Create a SBN workarea and an ERD view; expand that view without changing its stored placement size.
+1. Create an SBN workarea and an ERD view; expand that view without changing its stored placement size.
 2. Set the view to Draft and choose handdrawn independently. A first entity placed without an explicit location is centered in the current view viewport. Subsequent placement follows the selected layout/gesture.
 3. An unnamed entity displays `<table>` and has a generated identity. Double-click edits its title. The name/reference policy stays file-unique; repeated display labels do not collide.
 4. The context menu provides Draft, Columns, Column Detail, Comments, Constraints and Delete where the selected entity contract permits them. Draft here selects the body editor; design status has its own state action.
