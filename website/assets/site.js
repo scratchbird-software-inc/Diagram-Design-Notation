@@ -40,7 +40,9 @@
         // A block of page text that may hold inline markup (strong, em, code, a): the catalogue text is checked to carry the same markup.
         for (const element of document.querySelectorAll('[data-ddn-i18n-html]')) {
             if (element.dataset.ddnDefaultHtml === undefined) element.dataset.ddnDefaultHtml = element.innerHTML;
-            element.innerHTML = messages[element.dataset.ddnI18nHtml] ?? element.dataset.ddnDefaultHtml;
+            // data-ddn-params holds the page's own numbers (a download size); the catalogue text names their places as {name}.
+            const text = messages[element.dataset.ddnI18nHtml], params = element.dataset.ddnParams ? JSON.parse(element.dataset.ddnParams) : undefined;
+            element.innerHTML = text === undefined ? element.dataset.ddnDefaultHtml : params ? text.replace(/\{(\w+)\}/g, (whole, name) => name in params ? String(params[name]) : whole) : text;
         }
         for (const attribute of ['aria-label', 'title', 'alt']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
             const store = 'ddnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
