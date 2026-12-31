@@ -1,6 +1,6 @@
 import type { SourceSet, VerifiedModel, VerifiedSources, Verifier, VerifyOptions } from '../../types/src/core.js';
 import type { DecodeResult } from '../../language/src/index.js';
-// Internal to DDN's verifier implementations; the verifier index does not
+// Internal to SBN's verifier implementations; the verifier index does not
 // re-export it, so the published bundles do not ship it.
 type ModelVerifier = (input: SourceSet, options: VerifyOptions) => Promise<VerifiedSources>;
 const modelVerifiers = new WeakMap<Verifier, ModelVerifier>();

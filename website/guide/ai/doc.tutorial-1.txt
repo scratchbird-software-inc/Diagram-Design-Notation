@@ -1,8 +1,8 @@
-DDN RECIPE doc.tutorial@1: Tutorial
+SBN RECIPE doc.tutorial@1: Tutorial
 USE FOR: Which steps does a learner follow, in what order, what should each step show, and which diagram goes with it?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Tutorial as doc.tutorial@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - The cards are drawn in order. A number written twice is an error, a gap between numbers a warning; a missing order, action or outcome is a warning while drafting and an error in a review.
 - A diagram is only drawn as a chip: it is never opened or checked. Examples are shown, never run. Left out: an LMS, grading, certification, progress tracking.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

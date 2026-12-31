@@ -5,5 +5,5 @@ import { drawMatrix, drawPanels, drawTimeline, drawDecision } from './data-surfa
 import { str } from './model.js';
 import { analyzeProfile } from '../../profiles/src/analysis-profile.js';
 export const projectSurfaces = createDataProjector(surfaceProfileIds,scene=>{const profile=str(scene.view.record.profile);if(profile.startsWith('matrix.'))drawMatrix(scene);else if(profile.startsWith('panels.')||profile.startsWith('canvas.'))drawPanels(scene);else if(profile.startsWith('timeline.'))drawTimeline(scene);else drawDecision(scene);});
-export const surfacesPresentation: PresentationFamily = Object.freeze({id:'surfaces',version:'1.0.0',language:'ddn-next-1',profiles:surfaceProfileIds,kind:'data',data:projectSurfaces,analyze:analyzeProfile});
+export const surfacesPresentation: PresentationFamily = Object.freeze({id:'surfaces',version:'1.0.0',language:'sbnd_v1.00',profiles:surfaceProfileIds,kind:'data',data:projectSurfaces,analyze:analyzeProfile});
 export function installSurfacesPresentation(): void { installPresentationFamily(surfacesPresentation); }

@@ -6,7 +6,7 @@ Catalogue entry C145, "Process discovery from events" (existing; `process.discov
 
 ## What this version does not do
 
-The catalogue wording names an *event-log mapping*. This version builds the diagram type: the log is **authored in DDN**, one `object` for each event. **Reading an event-log file (XES, CSV) is not part of this version**; it needs a reader and a converter change of its own and is recorded as an open item. Every number on the picture is computed from the events written in the view.
+The catalogue wording names an *event-log mapping*. This version builds the diagram type: the log is **authored in SBN**, one `object` for each event. **Reading an event-log file (XES, CSV) is not part of this version**; it needs a reader and a converter change of its own and is recorded as an open item. Every number on the picture is computed from the events written in the view.
 
 ## The elements
 
@@ -43,16 +43,16 @@ The scope text asks for a directly-follows graph and leaves the arrangement open
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-PDISCOVERY-KIND` | error | an object kind that is not `event` |
-| `DDN-PDISCOVERY-KIND` | draft warning, review error | an object with no kind (it is not read) |
-| `DDN-PDISCOVERY-EVENT` | draft warning, review error | an event with no `case`, no `activity` or no `at` (it is not read) |
-| `DDN-PDISCOVERY-EVENT` | error | an `at` or a `start` that does not read as a time; a `start` after the `at` (the event is not read) |
-| `DDN-PDISCOVERY-LIMIT` | error | an event past 500 events, 60 cases or 30 activities (it is not read) |
-| `DDN-PDISCOVERY-OUTSIDE` | error | a container or a relation in the view (it is not read) |
-| `DDN-PDISCOVERY-SIMILAR` | warning | two cases, or two activities, that differ only in capital letters or spacing: they are counted as two |
-| `DDN-PDISCOVERY-TIE` | warning | events of one case with different activities and the same finish time: the order written is used |
-| `DDN-PDISCOVERY-DUPLICATE` | warning | an event with the same case, activity and finish time as an earlier one: both are counted |
-| `DDN-PDISCOVERY-EMPTY` | warning | no event is read |
+| `SBN-PDISCOVERY-KIND` | error | an object kind that is not `event` |
+| `SBN-PDISCOVERY-KIND` | draft warning, review error | an object with no kind (it is not read) |
+| `SBN-PDISCOVERY-EVENT` | draft warning, review error | an event with no `case`, no `activity` or no `at` (it is not read) |
+| `SBN-PDISCOVERY-EVENT` | error | an `at` or a `start` that does not read as a time; a `start` after the `at` (the event is not read) |
+| `SBN-PDISCOVERY-LIMIT` | error | an event past 500 events, 60 cases or 30 activities (it is not read) |
+| `SBN-PDISCOVERY-OUTSIDE` | error | a container or a relation in the view (it is not read) |
+| `SBN-PDISCOVERY-SIMILAR` | warning | two cases, or two activities, that differ only in capital letters or spacing: they are counted as two |
+| `SBN-PDISCOVERY-TIE` | warning | events of one case with different activities and the same finish time: the order written is used |
+| `SBN-PDISCOVERY-DUPLICATE` | warning | an event with the same case, activity and finish time as an earlier one: both are counted |
+| `SBN-PDISCOVERY-EMPTY` | warning | no event is read |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about a path, a delay, a deviation, a rare variant or the quality of the log.
 

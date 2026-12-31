@@ -1,8 +1,8 @@
-DDN RECIPE impact.map@1: Impact map
+SBN RECIPE impact.map@1: Impact map
 USE FOR: Which people could help or hinder a goal, the change in behaviour wanted from each, and what will be built to bring that change about.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Map as impact.map@1
     with
@@ -31,4 +31,4 @@ NOTES:
 - On the goal, `measure` is free text: how you will know. On a deliverable, `status` is `idea`, `planned`, `building` or `shipped`, and `evidence` is free text, for example "A/B test 12".
 - Give each actor an impact and each impact a deliverable; give a shipped deliverable its evidence. Left out: scores, estimates, dates, and any claim that an impact was realised.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

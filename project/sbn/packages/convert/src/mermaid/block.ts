@@ -1,11 +1,11 @@
-// Mermaid block-beta / block → DDN block grid (block.grid@1): blocks fill a column grid, group blocks hold their own grid, arrows join blocks.
+// Mermaid block-beta / block → SBN block grid (block.grid@1): blocks fill a column grid, group blocks hold their own grid, arrows join blocks.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'block.grid@1';
 interface Block { id: string; title?: string; span: number; group: boolean; columns?: number; members: Block[]; line: number }
 interface Arrow { from: string; to: string; text?: string; line: number }
 
-// Shape delimiters, longest opener first. All of them are drawn as boxes in DDN.
+// Shape delimiters, longest opener first. All of them are drawn as boxes in SBN.
 const SHAPES: [string, string, string][] = [
     ['(((', ')))', 'double circle'], ['((', '))', 'circle'], ['([', '])', 'stadium'], ['[(', ')]', 'cylinder'], ['[[', ']]', 'subroutine'],
     ['{{', '}}', 'hexagon'], ['[/', '/]', 'parallelogram'], ['[\\', '\\]', 'parallelogram'], ['[/', '\\]', 'trapezoid'], ['[\\', '/]', 'trapezoid'],
@@ -80,7 +80,7 @@ export function block(lines: Line[], title: string | undefined, notes: Notes): C
         const found = tokens(t, message => notes.unsupported(n, message));
         let previous: Block | undefined, pending: { text?: string; style: string; both: boolean; none: boolean } | undefined;
         for (const tok of found) {
-            if (tok.kind === 'space') { notes.dropped(n, `space${tok.span > 1 ? ':' + tok.span : ''}: DDN has no empty cells; the blocks after it move up`); continue; }
+            if (tok.kind === 'space') { notes.dropped(n, `space${tok.span > 1 ? ':' + tok.span : ''}: SBN has no empty cells; the blocks after it move up`); continue; }
             if (tok.kind === 'arrow') { pending = tok; continue; }
             const b = place(tok.id, n, tok.title !== undefined ? { title: tok.title } : {});
             if (tok.span > 1) b.span = tok.span;
@@ -96,7 +96,7 @@ export function block(lines: Line[], title: string | undefined, notes: Notes): C
         if (pending) notes.unsupported(n, 'An arrow has nothing after it');
     }
     if (stack.length > 1) notes.unsupported(0, `The block group "${scope().id}" is not closed with "end"`);
-    if (!all.size) return { ddn: '', diagram: 'block-beta', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The block diagram has no blocks to convert' }] };
+    if (!all.size) return { sbn: '', diagram: 'block-beta', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The block diagram has no blocks to convert' }] };
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'Blocks');
     const ids = new Map([...all.keys()].map(id => [id, names.name(id)]));
@@ -121,5 +121,5 @@ export function block(lines: Line[], title: string | undefined, notes: Notes): C
         out.line(1, `connect ${q(ids.get(a.from)!)} to ${q(ids.get(a.to)!)}`);
         if (a.text) out.line(2, 'with').line(3, `title ${q(a.text)}`);
     }
-    return { ddn: out.toString(), diagram: 'block-beta', profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram: 'block-beta', profile: PROFILE, report: notes.list };
 }

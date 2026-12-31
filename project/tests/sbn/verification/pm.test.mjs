@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/pm.js')));
-const example=readFileSync('website/examples/basics/194-postmortem.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/pm.js')));
+const example=readFileSync('website/examples/basics/194-postmortem.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='view'){
@@ -18,7 +18,7 @@ async function scene(text,id='view'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('pm.record@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*7}]))},context);
  }finally{runtime.destroy();}
@@ -34,7 +34,7 @@ const ev=(id,m={})=>entry(id,'Event '+id,{kind:'event',time:'09:00',source:'Log'
 const fa=(id,m={})=>entry(id,'Factor '+id,{kind:'factor',evidence:'Report',...m});
 const ac=(id,m={})=>entry(id,'Action '+id,{kind:'action',owner:'Ana',due:'May',status:'open',addresses:'Factor F',...m});
 const OPT={pm_title:'Checkout outage'};
-const view=(options,...parts)=>`version ddn-next-1\n\nview view as pm.record@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview view as pm.record@1\n    with\n        id "view"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const all=async(text,id)=>(await scene(text,id)).upsert.flatMap(texts);
 const base=(...extra)=>view(OPT,ev('E'),fa('F'),ac('A'),...extra);
 
@@ -48,9 +48,9 @@ test('the example verifies with no diagnostic at review level and draws the band
 test('the lists are split at every semicolon, trimmed, empty items dropped; the match ignores capitals and spaces at both ends',()=>{
  assert.deepEqual(q.pmList(' a; B ;;c; '),['a','B','c']);assert.deepEqual(q.pmList(''),[]);assert.deepEqual(q.pmList(5),[]);
  const r=q.computePm([{key:'f1',title:'Late alarm',kind:'factor',evidence:'e'},{key:'f2',title:'No test',kind:'factor',evidence:'e'},{key:'a1',title:'Fix',kind:'action',owner:'o',addresses:' NO TEST ;late alarm; nothing here'}],'T');
- assert.deepEqual(r.actions[0].addresses,[1,2]);assert.deepEqual(r.issues.map(i=>i.code),['DDN-PM-ADDRESS']);
+ assert.deepEqual(r.actions[0].addresses,[1,2]);assert.deepEqual(r.issues.map(i=>i.code),['SBN-PM-ADDRESS']);
  const dup=q.computePm([{key:'f1',title:'Same',kind:'factor',evidence:'e'},{key:'f2',title:' same ',kind:'factor',evidence:'e'},{key:'a1',title:'Fix',kind:'action',owner:'o',addresses:'SAME; same'}],'T');
- assert.deepEqual(dup.actions[0].addresses,[1]);assert.deepEqual(dup.issues.map(i=>i.code).sort(),['DDN-PM-DUPLICATE','DDN-PM-UNADDRESSED']);
+ assert.deepEqual(dup.actions[0].addresses,[1]);assert.deepEqual(dup.issues.map(i=>i.code).sort(),['SBN-PM-DUPLICATE','SBN-PM-UNADDRESSED']);
 });
 test('the caption: three counts always written, singular for 1, zero status counts left out, nothing after the colon without a status word',()=>{
  const cap=(...s)=>q.pmCaption(q.computePm(s.map((x,i)=>({key:'k'+i,title:'T'+i,...x})),'T'));
@@ -59,53 +59,53 @@ test('the caption: three counts always written, singular for 1, zero status coun
  assert.equal(cap(),'0 events, 0 factors, 0 actions');
  assert.equal(cap({kind:'action',owner:'o',status:'done',evidence:'e'},{kind:'action',owner:'o',status:'dropped'},{kind:'action',owner:'o',status:'open'},{kind:'action',owner:'o',status:'open'}),'0 events, 0 factors, 4 actions: 2 open, 1 done, 1 dropped');
 });
-test('DDN-PM-TITLE is a warning while drafting and an error in a review',async()=>{
+test('SBN-PM-TITLE is a warning while drafting and an error in a review',async()=>{
  const text=view({},ev('E'),fa('F'),ac('A'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-PM-TITLE']);assert.equal(severity(d,'DDN-PM-TITLE'),'warning');
- assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-PM-TITLE'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-PM-TITLE']);assert.equal(severity(d,'SBN-PM-TITLE'),'warning');
+ assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-PM-TITLE'),'error');
  assert.deepEqual(codes(await verify(base(),'review')),[]);
 });
-test('DDN-PM-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the element is listed under the last heading',async()=>{
+test('SBN-PM-KIND: an unknown kind is an error; a missing kind is a warning while drafting and an error in a review; the element is listed under the last heading',async()=>{
  const miss=view(OPT,ev('E'),entry('X','Something',{time:'09:00'}));
  const d=await verify(miss,'semantic'),r=await verify(miss,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-PM-KIND'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-PM-KIND'),'error');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-PM-KIND'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-PM-KIND'),'error');
  const bad=view(OPT,ev('E'),entry('X','Something',{time:'09:00',kind:'cause'}));
- const u=await verify(bad,'semantic');assert.equal(u.outcome,'invalid');assert.equal(severity(u,'DDN-PM-KIND'),'error');
+ const u=await verify(bad,'semantic');assert.equal(u.outcome,'invalid');assert.equal(severity(u,'SBN-PM-KIND'),'error');
  for(const text of [miss,bad]){const t=await all(text);assert.ok(t.includes('Kind missing or unknown'));assert.ok(t.some(x=>x.includes('Something')));}
 });
-test('DDN-PM-STATUS: an unknown word (also Done with a capital) is an error; a missing status is allowed; the four words are accepted',async()=>{
- for(const w of ['finished','Done','in-progress']){const r=await verify(base(ac('B',{status:w,addresses:'Factor F'})),'semantic');assert.equal(r.outcome,'invalid',w);assert.deepEqual(codes(r),['DDN-PM-STATUS'],w);}
+test('SBN-PM-STATUS: an unknown word (also Done with a capital) is an error; a missing status is allowed; the four words are accepted',async()=>{
+ for(const w of ['finished','Done','in-progress']){const r=await verify(base(ac('B',{status:w,addresses:'Factor F'})),'semantic');assert.equal(r.outcome,'invalid',w);assert.deepEqual(codes(r),['SBN-PM-STATUS'],w);}
  assert.deepEqual(codes(await verify(view(OPT,ev('E'),fa('F'),ac('A',{status:undefined})),'review')),[]);
  for(const w of ['open','in progress','dropped'])assert.deepEqual(codes(await verify(view(OPT,ev('E'),fa('F'),ac('A',{status:w})),'review')),[],w);
  assert.deepEqual(codes(await verify(view(OPT,ev('E'),fa('F'),ac('A',{status:'done',evidence:'Plan'})),'review')),[]);
 });
-test('DDN-PM-ADDRESS: an item that matches no factor is an error and its text is never drawn in the Addresses cell; a case difference matches',async()=>{
+test('SBN-PM-ADDRESS: an item that matches no factor is an error and its text is never drawn in the Addresses cell; a case difference matches',async()=>{
  const bad=await verify(view(OPT,ev('E'),fa('F'),ac('A',{addresses:'Factor F; Nobody wrote this'})),'semantic');
- assert.equal(bad.outcome,'invalid');assert.deepEqual(codes(bad),['DDN-PM-ADDRESS']);
+ assert.equal(bad.outcome,'invalid');assert.deepEqual(codes(bad),['SBN-PM-ADDRESS']);
  const t=await all(view(OPT,ev('E'),fa('F'),ac('A',{addresses:'Factor F; Nobody wrote this'})));
  assert.ok(t.includes('F1'));assert.ok(!t.some(x=>x.includes('Nobody wrote this')));
  assert.deepEqual(codes(await verify(view(OPT,ev('E'),fa('F'),ac('A',{addresses:'  FACTOR f '})),'review')),[]);
 });
-test('DDN-PM-UNADDRESSED, ACTION, DONE, EVIDENCE and TIME are warnings with the words of the brief',async()=>{
+test('SBN-PM-UNADDRESSED, ACTION, DONE, EVIDENCE and TIME are warnings with the words of the brief',async()=>{
  const one=async(text)=>{const r=await verify(text,'review');assert.equal(r.outcome,'valid');return r;};
- let r=await one(view(OPT,ev('E'),fa('F'),fa('G'),ac('A')));assert.deepEqual(codes(r),['DDN-PM-UNADDRESSED']);assert.ok(r.diagnostics.some(d=>d.message.includes('Factor with no follow-up action')));
- r=await one(view(OPT,ev('E'),fa('F'),ac('A',{addresses:undefined})));assert.deepEqual(codes(r).filter(c=>c==='DDN-PM-ACTION'),['DDN-PM-ACTION']);
- r=await one(view(OPT,ev('E'),fa('F'),ac('A',{owner:undefined})));assert.deepEqual(codes(r),['DDN-PM-ACTION']);
- r=await one(view(OPT,ev('E'),fa('F'),ac('A',{status:'done'})));assert.deepEqual(codes(r),['DDN-PM-DONE']);assert.ok(r.diagnostics.some(d=>d.message.includes('Done without follow-up evidence')));
- r=await one(view(OPT,ev('E'),fa('F',{evidence:undefined}),ac('A')));assert.deepEqual(codes(r),['DDN-PM-EVIDENCE']);
- r=await one(view(OPT,ev('E',{time:undefined}),fa('F'),ac('A')));assert.deepEqual(codes(r),['DDN-PM-TIME']);
+ let r=await one(view(OPT,ev('E'),fa('F'),fa('G'),ac('A')));assert.deepEqual(codes(r),['SBN-PM-UNADDRESSED']);assert.ok(r.diagnostics.some(d=>d.message.includes('Factor with no follow-up action')));
+ r=await one(view(OPT,ev('E'),fa('F'),ac('A',{addresses:undefined})));assert.deepEqual(codes(r).filter(c=>c==='SBN-PM-ACTION'),['SBN-PM-ACTION']);
+ r=await one(view(OPT,ev('E'),fa('F'),ac('A',{owner:undefined})));assert.deepEqual(codes(r),['SBN-PM-ACTION']);
+ r=await one(view(OPT,ev('E'),fa('F'),ac('A',{status:'done'})));assert.deepEqual(codes(r),['SBN-PM-DONE']);assert.ok(r.diagnostics.some(d=>d.message.includes('Done without follow-up evidence')));
+ r=await one(view(OPT,ev('E'),fa('F',{evidence:undefined}),ac('A')));assert.deepEqual(codes(r),['SBN-PM-EVIDENCE']);
+ r=await one(view(OPT,ev('E',{time:undefined}),fa('F'),ac('A')));assert.deepEqual(codes(r),['SBN-PM-TIME']);
 });
-test('DDN-PM-DUPLICATE and DDN-PM-EMPTY are warnings; no diagnostic about the number of entries or about words in free text',async()=>{
+test('SBN-PM-DUPLICATE and SBN-PM-EMPTY are warnings; no diagnostic about the number of entries or about words in free text',async()=>{
  let r=await verify(view(OPT,ev('E'),entry('F1','Same',{kind:'factor',evidence:'e'}),entry('F2',' SAME',{kind:'factor',evidence:'e'}),ac('A',{addresses:'same'})),'review');
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r).sort(),['DDN-PM-DUPLICATE','DDN-PM-UNADDRESSED']);
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r).sort(),['SBN-PM-DUPLICATE','SBN-PM-UNADDRESSED']);
  r=await verify(view(OPT,ev('E'),fa('F'),entry('A1','Same',{kind:'action',owner:'o',addresses:'Factor F'}),entry('A2','same ',{kind:'action',owner:'o',addresses:'Factor F'})),'review');
- assert.deepEqual(codes(r),['DDN-PM-DUPLICATE']);
- const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['DDN-PM-EMPTY']);
+ assert.deepEqual(codes(r),['SBN-PM-DUPLICATE']);
+ const e=await verify(view(OPT),'review');assert.equal(e.outcome,'valid');assert.deepEqual(codes(e),['SBN-PM-EMPTY']);
  const many=[...Array.from({length:40},(_,i)=>ev('E'+i)),fa('F'),...Array.from({length:30},(_,i)=>ac('A'+i))];
  assert.deepEqual(codes(await verify(view(OPT,...many),'review')),[]);
  const words=await verify(base(entry('G','The root cause was a careless person to blame',{kind:'factor',evidence:'It will never happen again'}),),'review');
- assert.deepEqual(codes(words),['DDN-PM-UNADDRESSED']);
+ assert.deepEqual(codes(words),['SBN-PM-UNADDRESSED']);
 });
 test('all authored text is drawn, a section with no entries says none written, and no cause, score, percentage or recurrence statement appears',async()=>{
  const long='word '.repeat(60).trim();

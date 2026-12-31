@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/bcf.js')));
-const example=readFileSync('website/examples/basics/225-bim-issues.ddn','utf8');
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/bcf.js')));
+const example=readFileSync('website/examples/basics/225-bim-issues.sbnd','utf8');
 const recipe=readFileSync('tooling/website/content/ai-recipes/bim.issues-1.txt','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -19,7 +19,7 @@ const obj=(id,title,x,pad=8)=>`${' '.repeat(pad)}element ${id} as object${title?
 const GOOD='2O2Fr$t4X7Zf8NOew3FLOH',GOOD2='0Rx1BqAnL5DvGJm_c8hU$e';
 const top=(id,title,x={},children=[])=>`    element ${id} as container${title?' : '+title:''}\n        with\n${meta({kind:'topic',status:'Open',creator:'Ana',created:'2026-03-02',...x},12)}\n`+children.map(([t,y],k)=>obj(`${id}c${k}`,t,y,8)).join('');
 const com=(text,author,at,x={})=>[text,{kind:'comment',author,at,...x}],cmp=(name,guid,x={})=>[name,{kind:'component',ifc_guid:guid,...x}],vp=(title,snapshot,x={})=>[title,{kind:'viewpoint',snapshot,...x}],att=(title,file,supported,reason,x={})=>[title,{kind:'attachment',file,supported,reason,...x}];
-const view=(...parts)=>`version ddn-next-1\n\nview V as bim.issues@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as bim.issues@1\n    with\n        id "v"\n${parts.join('')}`;
 const ok=top('T1','Duct meets beam',{due:'2026-03-20'},[com('Which one moves?','Tom','2026-03-03T09:00'),cmp('Duct',GOOD),vp('Corridor','corridor.png'),att('Results','run.nwd','no','A closed format')]);
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
 // The module's input for a topic and its items, built from the same authored data as the cases (independent of the verifier).
@@ -69,7 +69,7 @@ test('a component is counted once for each drawn topic that names its GUID, comp
  const k=(key,guid)=>O(key,{kind:'component',ifcGuid:guid,title:key});
  const r=q.computeBcf([T('A',{},['1','2']),T('B',{},['3']),T('C',{},['4','5'])],[k('1',GOOD),k('2',GOOD2),k('3',GOOD),k('4',GOOD.toLowerCase().padEnd(22,'x')),k('5',GOOD)]);
  assert.deepEqual(r.componentRows.map(x=>x.component.topics),[3,1,3,1,3]);
- const twice=q.computeBcf([T('A',{},['1','2'])],[k('1',GOOD),k('2',GOOD)]);assert.deepEqual(twice.componentRows.map(x=>x.component.topics),[1,1]);assert.deepEqual(twice.issues.map(i=>[i.code,!i.error&&!i.incomplete]),[['DDN-BCF-DUPLICATE',true]]);
+ const twice=q.computeBcf([T('A',{},['1','2'])],[k('1',GOOD),k('2',GOOD)]);assert.deepEqual(twice.componentRows.map(x=>x.component.topics),[1,1]);assert.deepEqual(twice.issues.map(i=>[i.code,!i.error&&!i.incomplete]),[['SBN-BCF-DUPLICATE',true]]);
  const none=q.computeBcf([T('A',{},['1'])],[O('1',{kind:'component',title:'No guid'})]);assert.equal(none.componentRows[0].component.topics,0);
 });
 test('a GUID: exactly 22 characters from 0-9, A-Z, a-z, _ and $; nothing else is checked',()=>{
@@ -83,19 +83,19 @@ test('an attachment with the word no is in the report with its reason; one with 
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-BCF-TOPIC',ok+top('T9','No status',{status:undefined})],
-  ['DDN-BCF-TOPIC',ok+top('T9','No creator',{creator:undefined})],
-  ['DDN-BCF-TOPIC',ok+top('T9','No created',{created:undefined})],
-  ['DDN-BCF-KIND',ok+top('T9','Kind',{},[['Unfinished',{author:'Ana'}]])],
-  ['DDN-BCF-COMMENT',ok+top('T9','Missing',{},[com(undefined,'Ana','2026-03-03')])],
-  ['DDN-BCF-COMMENT',ok+top('T9','Missing',{},[com('A',undefined,'2026-03-03')])],
-  ['DDN-BCF-COMMENT',ok+top('T9','Missing',{},[com('A','Ana',undefined)])],
-  ['DDN-BCF-COMPONENT',ok+top('T9','Missing',{},[cmp(undefined,GOOD)])],
-  ['DDN-BCF-COMPONENT',ok+top('T9','Missing',{},[cmp('A',undefined)])],
-  ['DDN-BCF-VIEWPOINT',ok+top('T9','Missing',{},[vp('A',undefined)])],
-  ['DDN-BCF-ATTACHMENT',ok+top('T9','Missing',{},[att('A',undefined,'yes')])],
-  ['DDN-BCF-ATTACHMENT',ok+top('T9','Missing',{},[att('A','a.pdf',undefined)])],
-  ['DDN-BCF-ATTACHMENT',ok+top('T9','Missing',{},[att('A','a.nwd','no')])],
+  ['SBN-BCF-TOPIC',ok+top('T9','No status',{status:undefined})],
+  ['SBN-BCF-TOPIC',ok+top('T9','No creator',{creator:undefined})],
+  ['SBN-BCF-TOPIC',ok+top('T9','No created',{created:undefined})],
+  ['SBN-BCF-KIND',ok+top('T9','Kind',{},[['Unfinished',{author:'Ana'}]])],
+  ['SBN-BCF-COMMENT',ok+top('T9','Missing',{},[com(undefined,'Ana','2026-03-03')])],
+  ['SBN-BCF-COMMENT',ok+top('T9','Missing',{},[com('A',undefined,'2026-03-03')])],
+  ['SBN-BCF-COMMENT',ok+top('T9','Missing',{},[com('A','Ana',undefined)])],
+  ['SBN-BCF-COMPONENT',ok+top('T9','Missing',{},[cmp(undefined,GOOD)])],
+  ['SBN-BCF-COMPONENT',ok+top('T9','Missing',{},[cmp('A',undefined)])],
+  ['SBN-BCF-VIEWPOINT',ok+top('T9','Missing',{},[vp('A',undefined)])],
+  ['SBN-BCF-ATTACHMENT',ok+top('T9','Missing',{},[att('A',undefined,'yes')])],
+  ['SBN-BCF-ATTACHMENT',ok+top('T9','Missing',{},[att('A','a.pdf',undefined)])],
+  ['SBN-BCF-ATTACHMENT',ok+top('T9','Missing',{},[att('A','a.nwd','no')])],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
@@ -103,59 +103,59 @@ test('each wrong value is an error and each other rule gives its code and severi
  assert.deepEqual(codes(await run(ok)),[]);
  const inside=(...c)=>ok+top('T9','Extra',{},c);
  const cases=[
-  ['DDN-BCF-KIND','error',ok+top('T9','Extra',{kind:'issue'})],
-  ['DDN-BCF-KIND','error',inside(['Odd',{kind:'note'}])],
-  ['DDN-BCF-TIME','error',ok+top('T9','Extra',{created:'2026-02-30'})],
-  ['DDN-BCF-TIME','error',ok+top('T9','Extra',{due:'2026-3-1'})],
-  ['DDN-BCF-TIME','error',inside(com('A','Ana','2026-03-01T09:00Z'))],
-  ['DDN-BCF-TIME','error',inside(com('A','Ana','next Tuesday'))],
-  ['DDN-BCF-COMPONENT','error',inside(cmp('Short','2O2Fr$t4X7Zf8NOew3FLO'))],
-  ['DDN-BCF-COMPONENT','error',inside(cmp('Long',GOOD+'H'))],
-  ['DDN-BCF-COMPONENT','error',inside(cmp('Alphabet','2O2Fr$t4X7Zf8NOew3FL-H'))],
-  ['DDN-BCF-VIEWPOINT','warning',inside(vp('Gif','view.gif'))],
-  ['DDN-BCF-ATTACHMENT','error',inside(att('A','a.pdf','maybe'))],
-  ['DDN-BCF-ATTACHMENT','error',inside(att('A','a.pdf','Yes'))],
-  ['DDN-BCF-DUPLICATE','warning',ok+top('T9','duct meets beam')],
-  ['DDN-BCF-DUPLICATE','warning',inside(cmp('A',GOOD),cmp('B',GOOD))],
-  ['DDN-BCF-OUTSIDE','error',ok+obj('X1','Stray',{kind:'comment',author:'Ana',at:'2026-03-03'},4)],
-  ['DDN-BCF-OUTSIDE','error',ok+obj('X2','Stray',{kind:'component',ifc_guid:GOOD},4)],
-  ['DDN-BCF-EMPTY','warning',obj('X1','Stray',{kind:'comment',author:'Ana',at:'2026-03-03'},4)],
+  ['SBN-BCF-KIND','error',ok+top('T9','Extra',{kind:'issue'})],
+  ['SBN-BCF-KIND','error',inside(['Odd',{kind:'note'}])],
+  ['SBN-BCF-TIME','error',ok+top('T9','Extra',{created:'2026-02-30'})],
+  ['SBN-BCF-TIME','error',ok+top('T9','Extra',{due:'2026-3-1'})],
+  ['SBN-BCF-TIME','error',inside(com('A','Ana','2026-03-01T09:00Z'))],
+  ['SBN-BCF-TIME','error',inside(com('A','Ana','next Tuesday'))],
+  ['SBN-BCF-COMPONENT','error',inside(cmp('Short','2O2Fr$t4X7Zf8NOew3FLO'))],
+  ['SBN-BCF-COMPONENT','error',inside(cmp('Long',GOOD+'H'))],
+  ['SBN-BCF-COMPONENT','error',inside(cmp('Alphabet','2O2Fr$t4X7Zf8NOew3FL-H'))],
+  ['SBN-BCF-VIEWPOINT','warning',inside(vp('Gif','view.gif'))],
+  ['SBN-BCF-ATTACHMENT','error',inside(att('A','a.pdf','maybe'))],
+  ['SBN-BCF-ATTACHMENT','error',inside(att('A','a.pdf','Yes'))],
+  ['SBN-BCF-DUPLICATE','warning',ok+top('T9','duct meets beam')],
+  ['SBN-BCF-DUPLICATE','warning',inside(cmp('A',GOOD),cmp('B',GOOD))],
+  ['SBN-BCF-OUTSIDE','error',ok+obj('X1','Stray',{kind:'comment',author:'Ana',at:'2026-03-03'},4)],
+  ['SBN-BCF-OUTSIDE','error',ok+obj('X2','Stray',{kind:'component',ifc_guid:GOOD},4)],
+  ['SBN-BCF-EMPTY','warning',obj('X1','Stray',{kind:'comment',author:'Ana',at:'2026-03-03'},4)],
  ];
  for(const [code,severity,...parts] of cases){const r=await run(...parts),d=await draft(...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view(),'review');assert.ok(codes(none).includes('DDN-BCF-EMPTY'));
+ const none=await verify(view(),'review');assert.ok(codes(none).includes('SBN-BCF-EMPTY'));
 });
 test('a topic with no title (a model built another way: in source the name of an element is its id) is a warning while drafting and an error in a review',()=>{
  const r=q.computeBcf([{key:'c',title:'',kind:'topic',status:'Open',creator:'Ana',created:'2026-03-02',members:['a']}],[C('a','2026-03-03')]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-BCF-TOPIC').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);assert.equal(r.topics.length,1);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-BCF-TOPIC').map(i=>[!!i.error,!!i.incomplete]),[[false,true]]);assert.equal(r.topics.length,1);
 });
 test('a topic inside a topic and an object inside an object are reported once',async()=>{
  const nested=`    element D as container : Outer\n        with\n${meta({kind:'topic',status:'Open',creator:'Ana',created:'2026-03-02'},12)}\n        element E as container : Inner\n            with\n${meta({kind:'topic',status:'Open',creator:'Ana',created:'2026-03-02'},16)}\n`;
- assert.ok(codes(await run(nested)).includes('DDN-BCF-OUTSIDE'));
+ assert.ok(codes(await run(nested)).includes('SBN-BCF-OUTSIDE'));
  const r=q.computeBcf([T('d',{},['a'])],[O('a',{kind:'comment',author:'Ana',at:'2026-03-03',members:['b']}),O('b',{kind:'comment',author:'Ana',at:'2026-03-03'})]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-BCF-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-BCF-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
 });
 test('the limits: 40 topics as cards and 200 rows in a table; what is over is listed, and the items of every topic stand in the tables',()=>{
  const many=Array.from({length:41},(_,i)=>T('t'+i,{},i===40?['x','y']:[]));
  const r=q.computeBcf(many,[C('x','2026-03-03'),O('y',{kind:'attachment',file:'late.nwd',supported:'no',reason:'Closed'})]);
  assert.equal(r.topics.length,41);assert.equal(r.topics.filter(t=>t.drawn).length,40);assert.equal(r.groups.reduce((a,g)=>a+g.topics.length,0),40);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-BCF-LIMIT').length,1);assert.deepEqual(r.notDrawn,['Not drawn as a card (more than 40 topics): T41 t40']);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-BCF-LIMIT').length,1);assert.deepEqual(r.notDrawn,['Not drawn as a card (more than 40 topics): T41 t40']);
  assert.equal(r.thread.length,1);assert.equal(r.thread[0].no,41);assert.deepEqual(r.unsupported.map(u=>[u.no,u.attachment.file]),[[41,'late.nwd']]);assert.deepEqual([r.commentCount,r.attachmentCount],[1,1]);
  const rows=Array.from({length:201},(_,i)=>C('c'+i,'2026-03-03T'+String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0')));
  const w=q.computeBcf([T('A',{},rows.map(o=>o.key))],rows);
- assert.equal(w.thread.length,200);assert.equal(w.commentCount,201);assert.equal(w.issues.filter(i=>i.code==='DDN-BCF-LIMIT').length,1);assert.equal(w.notDrawn.filter(l=>l.startsWith('Not drawn (more than 200 comments)')).length,1);
+ assert.equal(w.thread.length,200);assert.equal(w.commentCount,201);assert.equal(w.issues.filter(i=>i.code==='SBN-BCF-LIMIT').length,1);assert.equal(w.notDrawn.filter(l=>l.startsWith('Not drawn (more than 200 comments)')).length,1);
  assert.equal(q.computeBcf([T('A',{},rows.slice(0,200).map(o=>o.key))],rows.slice(0,200)).issues.length,0);
 });
 test('a field written on a kind that does not read it is an error and is listed with its value; nothing written is lost',async()=>{
  const r=q.computeBcf([T('A',{},['1','2','3'])],[C('1','2026-03-03',{note:'A note',ifcGuid:GOOD}),O('2',{kind:'component',ifcGuid:GOOD,author:'Ben',reason:'R'}),O('3',{kind:'attachment',file:'a',supported:'yes',snapshot:'a.png'})]);
- assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.error]),[['DDN-BCF-KIND','1',true],['DDN-BCF-KIND','1',true],['DDN-BCF-KIND','2',true],['DDN-BCF-KIND','2',true],['DDN-BCF-KIND','3',true]]);
+ assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.error]),[['SBN-BCF-KIND','1',true],['SBN-BCF-KIND','1',true],['SBN-BCF-KIND','2',true],['SBN-BCF-KIND','2',true],['SBN-BCF-KIND','3',true]]);
  assert.deepEqual(r.notDrawn,['T1, comment "Text 1": ifc_guid is not a field of a comment (not read): '+GOOD,'T1, comment "Text 1": note is not a field of a comment (not read): A note','T1, component "2": author is not a field of a component (not read): Ben','T1, component "2": reason is not a field of a component (not read): R','T1, attachment "3": snapshot is not a field of an attachment (not read): a.png']);
  const text=ok+top('T9','Extra',{},[['A comment',{kind:'comment',author:'Ana',at:'2026-03-03',note:'A note'}]]);
- const v=await run(text),d=await draft(text);assert.equal(sev(v,'DDN-BCF-KIND'),'error');assert.equal(sev(d,'DDN-BCF-KIND'),'error');
+ const v=await run(text),d=await draft(text);assert.equal(sev(v,'SBN-BCF-KIND'),'error');assert.equal(sev(d,'SBN-BCF-KIND'),'error');
  for(const [kind,field] of [['comment','author'],['comment','at'],['component','ifc_guid'],['viewpoint','snapshot'],['viewpoint','note'],['attachment','file'],['attachment','supported'],['attachment','reason']])assert.ok(q.BCF_FIELDS[kind].includes(field),kind+' '+field);
 });
 test('there is no diagnostic about a due before the created time, a comment before its topic, a status word or how many items there are, and no built-in word',async()=>{
  const odd=top('T1','Backwards',{created:'2026-03-11',due:'2026-03-01',status:'Resolved',priority:'Whenever'},[com('Before the topic existed','Ana','2020-01-01')]);
  assert.deepEqual(codes(await run(odd)),[]);
- const text=readFileSync('project/ddn/packages/profiles/src/bcf.ts','utf8').replace(/\/\*\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'');
+ const text=readFileSync('project/sbn/packages/profiles/src/bcf.ts','utf8').replace(/\/\*\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'');
  assert.ok(!/overdue|late\b|resolved|score|rank|severity|critical/i.test(text));
 });

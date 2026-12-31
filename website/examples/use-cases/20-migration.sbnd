@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,29 +26,29 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.migration::model.legacy.id" as "field"
+element "sbn.usecases.migration::model.legacy.id" as "field"
     with
-        id "ddn.usecases.migration::model.legacy.id"
+        id "sbn.usecases.migration::model.legacy.id"
         title "id"
         content
             parent
-                id "ddn.usecases.migration::model.legacy"
+                id "sbn.usecases.migration::model.legacy"
             ordinal 0
 
 
-element "ddn.usecases.migration::model.legacy.full_name" as "field"
+element "sbn.usecases.migration::model.legacy.full_name" as "field"
     with
-        id "ddn.usecases.migration::model.legacy.full_name"
+        id "sbn.usecases.migration::model.legacy.full_name"
         title "full_name"
         content
             parent
-                id "ddn.usecases.migration::model.legacy"
+                id "sbn.usecases.migration::model.legacy"
             ordinal 1
 
 
-element "ddn.usecases.migration::model.legacy" as "table"
+element "sbn.usecases.migration::model.legacy" as "table"
     with
-        id "ddn.usecases.migration::model.legacy"
+        id "sbn.usecases.migration::model.legacy"
         title "Customer / legacy"
         facets
             maturity
@@ -57,9 +57,9 @@ element "ddn.usecases.migration::model.legacy" as "table"
             level "instance"
         members
             item
-                id "ddn.usecases.migration::model.legacy.id"
+                id "sbn.usecases.migration::model.legacy.id"
             item
-                id "ddn.usecases.migration::model.legacy.full_name"
+                id "sbn.usecases.migration::model.legacy.full_name"
         data
             columns
                 item
@@ -97,35 +97,35 @@ element "ddn.usecases.migration::model.legacy" as "table"
                     item null
 
 
-element "ddn.usecases.migration::model.convert" as "activity"
+element "sbn.usecases.migration::model.convert" as "activity"
     with
-        id "ddn.usecases.migration::model.convert"
+        id "sbn.usecases.migration::model.convert"
         title "Map and reconcile"
 
 
-element "ddn.usecases.migration::model.target.customer_id" as "field"
+element "sbn.usecases.migration::model.target.customer_id" as "field"
     with
-        id "ddn.usecases.migration::model.target.customer_id"
+        id "sbn.usecases.migration::model.target.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.usecases.migration::model.target"
+                id "sbn.usecases.migration::model.target"
             ordinal 0
 
 
-element "ddn.usecases.migration::model.target.display_name" as "field"
+element "sbn.usecases.migration::model.target.display_name" as "field"
     with
-        id "ddn.usecases.migration::model.target.display_name"
+        id "sbn.usecases.migration::model.target.display_name"
         title "display_name"
         content
             parent
-                id "ddn.usecases.migration::model.target"
+                id "sbn.usecases.migration::model.target"
             ordinal 1
 
 
-element "ddn.usecases.migration::model.target" as "table"
+element "sbn.usecases.migration::model.target" as "table"
     with
-        id "ddn.usecases.migration::model.target"
+        id "sbn.usecases.migration::model.target"
         title "Customer / target"
         facets
             maturity
@@ -134,9 +134,9 @@ element "ddn.usecases.migration::model.target" as "table"
             level "instance"
         members
             item
-                id "ddn.usecases.migration::model.target.customer_id"
+                id "sbn.usecases.migration::model.target.customer_id"
             item
-                id "ddn.usecases.migration::model.target.display_name"
+                id "sbn.usecases.migration::model.target.display_name"
         data
             columns
                 item
@@ -174,48 +174,48 @@ element "ddn.usecases.migration::model.target" as "table"
                     item null
 
 
-relation "ddn.usecases.migration::model.r_extract" as "extract"
+relation "sbn.usecases.migration::model.r_extract" as "extract"
     with
-        id "ddn.usecases.migration::model.r_extract"
+        id "sbn.usecases.migration::model.r_extract"
         title "extracts into"
         endpoints
             item
                 definition
-                    id "ddn.usecases.migration::model.legacy"
+                    id "sbn.usecases.migration::model.legacy"
             item
                 definition
-                    id "ddn.usecases.migration::model.convert"
+                    id "sbn.usecases.migration::model.convert"
 
 
-relation "ddn.usecases.migration::model.r_load" as "load"
+relation "sbn.usecases.migration::model.r_load" as "load"
     with
-        id "ddn.usecases.migration::model.r_load"
+        id "sbn.usecases.migration::model.r_load"
         title "loads into"
         endpoints
             item
                 definition
-                    id "ddn.usecases.migration::model.convert"
+                    id "sbn.usecases.migration::model.convert"
             item
                 definition
-                    id "ddn.usecases.migration::model.target"
+                    id "sbn.usecases.migration::model.target"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "20 / Migration and target design"
         selection
             include
                 item
-                    id "ddn.usecases.migration::model.legacy"
+                    id "sbn.usecases.migration::model.legacy"
                 item
-                    id "ddn.usecases.migration::model.convert"
+                    id "sbn.usecases.migration::model.convert"
                 item
-                    id "ddn.usecases.migration::model.target"
+                    id "sbn.usecases.migration::model.target"
                 item
-                    id "ddn.usecases.migration::model.r_extract"
+                    id "sbn.usecases.migration::model.r_extract"
                 item
-                    id "ddn.usecases.migration::model.r_load"
+                    id "sbn.usecases.migration::model.r_load"
         layout
             algorithm "grid"
             gap 120
@@ -230,9 +230,9 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.migration::model.legacy" named "appearance:diagram:ddn.usecases.migration::model.legacy"
+    use "sbn.usecases.migration::model.legacy" named "appearance:diagram:sbn.usecases.migration::model.legacy"
         with
-            id "appearance:diagram:ddn.usecases.migration::model.legacy"
+            id "appearance:diagram:sbn.usecases.migration::model.legacy"
             body "columns"
             column_visibility
                 field "shown"
@@ -244,13 +244,13 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.migration::model.convert" named "appearance:diagram:ddn.usecases.migration::model.convert"
+    use "sbn.usecases.migration::model.convert" named "appearance:diagram:sbn.usecases.migration::model.convert"
         with
-            id "appearance:diagram:ddn.usecases.migration::model.convert"
+            id "appearance:diagram:sbn.usecases.migration::model.convert"
 
-    use "ddn.usecases.migration::model.target" named "appearance:diagram:ddn.usecases.migration::model.target"
+    use "sbn.usecases.migration::model.target" named "appearance:diagram:sbn.usecases.migration::model.target"
         with
-            id "appearance:diagram:ddn.usecases.migration::model.target"
+            id "appearance:diagram:sbn.usecases.migration::model.target"
             body "columns"
             column_visibility
                 field "shown"
@@ -262,10 +262,10 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.migration::model.r_extract" named "appearance:diagram:ddn.usecases.migration::model.r_extract"
+    use "sbn.usecases.migration::model.r_extract" named "appearance:diagram:sbn.usecases.migration::model.r_extract"
         with
-            id "appearance:diagram:ddn.usecases.migration::model.r_extract"
+            id "appearance:diagram:sbn.usecases.migration::model.r_extract"
 
-    use "ddn.usecases.migration::model.r_load" named "appearance:diagram:ddn.usecases.migration::model.r_load"
+    use "sbn.usecases.migration::model.r_load" named "appearance:diagram:sbn.usecases.migration::model.r_load"
         with
-            id "appearance:diagram:ddn.usecases.migration::model.r_load"
+            id "appearance:diagram:sbn.usecases.migration::model.r_load"

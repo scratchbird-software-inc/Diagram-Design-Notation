@@ -28,7 +28,7 @@ export interface ProductionObjectInput {
     readonly note?: unknown;
     readonly members?: readonly string[];
 }
-export type ProductionCode = 'DDN-PRODUCTION-STEP' | 'DDN-PRODUCTION-KIND' | 'DDN-PRODUCTION-CONSTRAINT' | 'DDN-PRODUCTION-WORK' | 'DDN-PRODUCTION-HANDOFF' | 'DDN-PRODUCTION-OUTSIDE' | 'DDN-PRODUCTION-EMPTY';
+export type ProductionCode = 'SBN-PRODUCTION-STEP' | 'SBN-PRODUCTION-KIND' | 'SBN-PRODUCTION-CONSTRAINT' | 'SBN-PRODUCTION-WORK' | 'SBN-PRODUCTION-HANDOFF' | 'SBN-PRODUCTION-OUTSIDE' | 'SBN-PRODUCTION-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface ProductionIssue {
     readonly code: ProductionCode;

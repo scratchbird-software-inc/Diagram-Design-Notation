@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:overlap"
     with
@@ -27,9 +27,9 @@ publication "publication:overlap"
             overflow "report"
 
 
-element "ddn.examples.venn::features.f_offline" as "note"
+element "sbn.examples.venn::features.f_offline" as "note"
     with
-        id "ddn.examples.venn::features.f_offline"
+        id "sbn.examples.venn::features.f_offline"
         title "Offline sync"
         description "Synthetic: works without connectivity."
         metadata
@@ -41,9 +41,9 @@ element "ddn.examples.venn::features.f_offline" as "note"
             text "Synthetic: works without connectivity."
 
 
-element "ddn.examples.venn::features.f_sso" as "note"
+element "sbn.examples.venn::features.f_sso" as "note"
     with
-        id "ddn.examples.venn::features.f_sso"
+        id "sbn.examples.venn::features.f_sso"
         title "SSO login"
         description "Synthetic: single sign-on for teams."
         metadata
@@ -55,9 +55,9 @@ element "ddn.examples.venn::features.f_sso" as "note"
             text "Synthetic: single sign-on for teams."
 
 
-element "ddn.examples.venn::features.f_sdk" as "note"
+element "sbn.examples.venn::features.f_sdk" as "note"
     with
-        id "ddn.examples.venn::features.f_sdk"
+        id "sbn.examples.venn::features.f_sdk"
         title "Public SDK"
         description "Synthetic: embeddable developer kit."
         metadata
@@ -69,9 +69,9 @@ element "ddn.examples.venn::features.f_sdk" as "note"
             text "Synthetic: embeddable developer kit."
 
 
-element "ddn.examples.venn::features.f_audit" as "note"
+element "sbn.examples.venn::features.f_audit" as "note"
     with
-        id "ddn.examples.venn::features.f_audit"
+        id "sbn.examples.venn::features.f_audit"
         title "Audit log"
         description "Synthetic: immutable activity trail."
         metadata
@@ -84,9 +84,9 @@ element "ddn.examples.venn::features.f_audit" as "note"
             text "Synthetic: immutable activity trail."
 
 
-element "ddn.examples.venn::features.f_share" as "note"
+element "sbn.examples.venn::features.f_share" as "note"
     with
-        id "ddn.examples.venn::features.f_share"
+        id "sbn.examples.venn::features.f_share"
         title "Shared workspaces"
         description "Synthetic: multi-team spaces."
         metadata
@@ -99,9 +99,9 @@ element "ddn.examples.venn::features.f_share" as "note"
             text "Synthetic: multi-team spaces."
 
 
-element "ddn.examples.venn::features.f_embed" as "note"
+element "sbn.examples.venn::features.f_embed" as "note"
     with
-        id "ddn.examples.venn::features.f_embed"
+        id "sbn.examples.venn::features.f_embed"
         title "Embeddable widget"
         description "Synthetic: drop-in UI component."
         metadata
@@ -114,9 +114,9 @@ element "ddn.examples.venn::features.f_embed" as "note"
             text "Synthetic: drop-in UI component."
 
 
-element "ddn.examples.venn::features.f_export" as "note"
+element "sbn.examples.venn::features.f_export" as "note"
     with
-        id "ddn.examples.venn::features.f_export"
+        id "sbn.examples.venn::features.f_export"
         title "CSV export"
         description "Synthetic: one-click data export."
         metadata
@@ -129,9 +129,9 @@ element "ddn.examples.venn::features.f_export" as "note"
             text "Synthetic: one-click data export."
 
 
-element "ddn.examples.venn::features.f_search" as "note"
+element "sbn.examples.venn::features.f_search" as "note"
     with
-        id "ddn.examples.venn::features.f_search"
+        id "sbn.examples.venn::features.f_search"
         title "Full-text search"
         description "Synthetic: ranked search across content."
         metadata
@@ -158,15 +158,15 @@ element "overlap::panel::atlas" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.venn::features.f_offline"
+                        id "sbn.examples.venn::features.f_offline"
                     item
-                        id "ddn.examples.venn::features.f_audit"
+                        id "sbn.examples.venn::features.f_audit"
                     item
-                        id "ddn.examples.venn::features.f_share"
+                        id "sbn.examples.venn::features.f_share"
                     item
-                        id "ddn.examples.venn::features.f_embed"
+                        id "sbn.examples.venn::features.f_embed"
                     item
-                        id "ddn.examples.venn::features.f_search"
+                        id "sbn.examples.venn::features.f_search"
 
 
 element "overlap::panel::beacon" as "note"
@@ -182,15 +182,15 @@ element "overlap::panel::beacon" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.venn::features.f_sso"
+                        id "sbn.examples.venn::features.f_sso"
                     item
-                        id "ddn.examples.venn::features.f_audit"
+                        id "sbn.examples.venn::features.f_audit"
                     item
-                        id "ddn.examples.venn::features.f_share"
+                        id "sbn.examples.venn::features.f_share"
                     item
-                        id "ddn.examples.venn::features.f_export"
+                        id "sbn.examples.venn::features.f_export"
                     item
-                        id "ddn.examples.venn::features.f_search"
+                        id "sbn.examples.venn::features.f_search"
 
 
 element "overlap::panel::cipher" as "note"
@@ -206,13 +206,13 @@ element "overlap::panel::cipher" as "note"
                 colspan 1
                 items
                     item
-                        id "ddn.examples.venn::features.f_sdk"
+                        id "sbn.examples.venn::features.f_sdk"
                     item
-                        id "ddn.examples.venn::features.f_embed"
+                        id "sbn.examples.venn::features.f_embed"
                     item
-                        id "ddn.examples.venn::features.f_export"
+                        id "sbn.examples.venn::features.f_export"
                     item
-                        id "ddn.examples.venn::features.f_search"
+                        id "sbn.examples.venn::features.f_search"
 
 
 view "overlap" as "panels.venn@1"

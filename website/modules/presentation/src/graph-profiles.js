@@ -292,7 +292,7 @@ function decorateNode(entry, all, profile, preserveBounds = false) {
         return entry;
     const record = entry.definition.record, role = str(record.role), effective = entry.effective;
     // Crow's-foot changes relation notation; its progressive entity body keeps
-    // the same measured columns/draft editor presentation as native DDN.
+    // the same measured columns/draft editor presentation as native SBN.
     if (profile === 'erd.crowfoot@1' && entry.item.primitives.length && ['columns', 'draft', 'notes'].includes(str(entry.appearance?.record.body, str(effective.body))))
         return entry;
     let bounds = preserveBounds ? entry.item.bounds : dimensions(entry, profile);
@@ -437,7 +437,7 @@ function decorateNode(entry, all, profile, preserveBounds = false) {
             primitives.push(label('→ ' + titleOf(target.record), bounds.x + 4, bounds.y + bounds.height + 16, 11, stroke));
     }
     const status = str(pathValue(record, 'design.state'), 'draft');
-    primitives.push({ kind: 'ellipse', bounds: { x: bounds.x + bounds.width - 10, y: bounds.y - 4, width: 8, height: 8 }, paint: { fill: status === 'accepted' ? '#15803d' : status === 'in-review' ? '#7c3aed' : status === 'in-progress' ? '#2563eb' : '#d97706', stroke: '#fff', 'stroke-width': 1, 'ddn-design-status': status } });
+    primitives.push({ kind: 'ellipse', bounds: { x: bounds.x + bounds.width - 10, y: bounds.y - 4, width: 8, height: 8 }, paint: { fill: status === 'accepted' ? '#15803d' : status === 'in-review' ? '#7c3aed' : status === 'in-progress' ? '#2563eb' : '#d97706', stroke: '#fff', 'stroke-width': 1, 'sbn-design-status': status } });
     const imageRef = pathValue(effective, 'background.image'), asset = imageRef ? resolveRecord(all, imageRef, entry.definition.file) : undefined;
     if (asset)
         primitives.push({ kind: 'image', assetId: refKey(asset.ref), bounds: { x: bounds.x + 8, y: bounds.y + 8, width: 24, height: 24 } });
@@ -920,7 +920,7 @@ function cynefin(entries, all, frame, viewProperties, view) {
 /**
  * Profiles whose own drawing makes assoc connectors directional (items 1.12a, b, d): the target end gets an
  * open arrowhead unless the author set stroke.target_mark on the connector's appearance. assoc stays the role,
- * so the connector is valid wherever ddn@1 allows assoc.
+ * so the connector is valid wherever sbn@1 allows assoc.
  */
 function withArrowhead(edge) {
     const record = object(edge.appearance?.record);
@@ -2440,7 +2440,7 @@ function pdpcChart(entries, all, frame, view) {
             linkOut.push(changed(edge, { x: Math.min(sx, z.x), y: Math.min(sy, ey), width: Math.abs(z.x - sx), height: Math.abs(ey - sy) }, [path(`M${sx},${sy}V${ey}H${z.x}`, 'none', slate, 1.5)], description));
         }
         else {
-            // A link the rules do not allow (reported as DDN-PDPC-PARENT or DDN-PDPC-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+            // A link the rules do not allow (reported as SBN-PDPC-PARENT or SBN-PDPC-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
             const sx = centreOf(a), sy = a.y + a.height, ex = centreOf(z), ey = z.y;
             linkOut.push(changed(edge, { x: Math.min(sx, ex), y: Math.min(sy, ey), width: Math.abs(ex - sx), height: Math.abs(ey - sy) }, [line([sx, sy], [ex, ey], red, 1.5, '4 3')], description));
         }
@@ -8791,7 +8791,7 @@ function okrTree(entries, all, frame, viewProperties, view) {
         out.push(changed(p.entry, b, prims, description + (node.owner ? ', owner ' + node.owner : '') + (node.note ? ': ' + node.note : '')));
     }
     // The links: a rail 12 inside the parent's left edge, from the parent's bottom down to the middle of the child and across to its left edge. A link the rules do not allow
-    // (reported as DDN-OKR-PARENT or DDN-OKR-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+    // (reported as SBN-OKR-PARENT or SBN-OKR-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
     const linkOut = [];
     for (const [edge, pair] of linkEnds) {
         const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
@@ -8933,7 +8933,7 @@ function ostTree(entries, all, frame, view) {
         out.push(changed(p.entry, b, prims, description));
     }
     // The links: a tree link runs from the middle of the bottom of the parent down to a bar half a level under the tallest card of the parent's row, along the bar to the middle of the child, and down to the top of the child.
-    // A link the rules do not allow, a second parent, or one that closes a circle (reported as DDN-OST-PARENT or DDN-OST-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+    // A link the rules do not allow, a second parent, or one that closes a circle (reported as SBN-OST-PARENT or SBN-OST-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
     const linkOut = [];
     for (const [edge, pair] of linkEnds) {
         const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
@@ -9356,7 +9356,7 @@ function impactMap(entries, all, frame, view) {
         out.push(changed(p.entry, b, prims, description));
     }
     // The links: a tree link runs from the middle of the bottom of the parent down to a bar half a level under the tallest card of the parent's row, along the bar to the middle of the child, and down to the top of the child.
-    // A link the rules do not allow, a second parent, or one that closes a circle (reported as DDN-OST-PARENT or DDN-OST-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+    // A link the rules do not allow, a second parent, or one that closes a circle (reported as SBN-OST-PARENT or SBN-OST-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
     const linkOut = [];
     for (const [edge, pair] of linkEnds) {
         const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
@@ -9495,7 +9495,7 @@ function expRecord(entries, all, frame, view) {
         out.push(changed(p.entry, b, prims, description));
     }
     // The links: a tree link runs from the middle of the bottom of the parent down to a bar half a level under the tallest card of the parent's row, along the bar to the middle of the child, and down to the top of the child.
-    // A link the rules do not allow, a second parent, or one that closes a circle (reported as DDN-EXP-PARENT or DDN-EXP-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
+    // A link the rules do not allow, a second parent, or one that closes a circle (reported as SBN-EXP-PARENT or SBN-EXP-CYCLE) is drawn as a dashed red line from the middle of the bottom of its start to the middle of the top of its end.
     const linkOut = [];
     for (const [edge, pair] of linkEnds) {
         const a = pair && boxes.get(key(pair[0])), z = pair && boxes.get(key(pair[1]));
@@ -9711,7 +9711,7 @@ function dailyBoard(entries, all, frame, viewProperties, view) {
             y += card.height + CARD_GAP;
         }
     });
-    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (DDN-DAILY-LINK) is drawn dashed and red.
+    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (SBN-DAILY-LINK) is drawn dashed and red.
     const linkOut = [];
     const kindOfKey = new Map(result.entries.map(e => [e.key, e.kind]));
     for (const [edge, pair] of linkEnds) {
@@ -9821,7 +9821,7 @@ function reviewSheet(entries, all, frame, viewProperties, view) {
             y += card.height + CARD_GAP;
         }
     });
-    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (DDN-REVIEW-LINK) is drawn dashed and red.
+    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (SBN-REVIEW-LINK) is drawn dashed and red.
     const linkOut = [];
     const kindOfKey = new Map(result.entries.map(e => [e.key, e.kind]));
     for (const [edge, pair] of linkEnds) {
@@ -9929,7 +9929,7 @@ function retroBoard(entries, all, frame, viewProperties, view) {
             y += card.height + CARD_GAP;
         }
     });
-    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (DDN-REVIEW-LINK) is drawn dashed and red.
+    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (SBN-REVIEW-LINK) is drawn dashed and red.
     const linkOut = [];
     const kindOfKey = new Map(result.entries.map(e => [e.key, e.kind]));
     for (const [edge, pair] of linkEnds) {
@@ -10042,7 +10042,7 @@ function dodSheet(entries, all, frame, viewProperties, view) {
             y += card.height + CARD_GAP;
         }
     });
-    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (DDN-DOD-LINK) is drawn dashed and red.
+    // The links: a plain line between the facing edges of the two cards (the left edge of the start to the right edge of the end when the start is further right; the right edge of the start to the left edge of the end when it is further left; the two centres when they stand in one column). A link the rules do not allow (SBN-DOD-LINK) is drawn dashed and red.
     const linkOut = [];
     const kindOfKey = new Map(result.entries.map(e => [e.key, e.kind]));
     for (const [edge, pair] of linkEnds) {
@@ -11716,7 +11716,7 @@ function methodCaption(entries, view, text) {
     return [...entries, { ...caption, item: { ...caption.item, layer: 'annotations' } }];
 }
 export function projectGraphProfile(snapshot, view, entries, options = {}) {
-    const profile = str(view.record.profile), native = ['ddn@1', 'mindmap.basic@1', 'concept.map@1'].includes(profile);
+    const profile = str(view.record.profile), native = ['sbn@1', 'mindmap.basic@1', 'concept.map@1'].includes(profile);
     if (native)
         return projectNativeGraph(snapshot, view, entries, options, projectGraphProfile, id => !!graphCatalogue[id]);
     const contract = graphCatalogue[profile], diagnostics = [], unavailable = [];

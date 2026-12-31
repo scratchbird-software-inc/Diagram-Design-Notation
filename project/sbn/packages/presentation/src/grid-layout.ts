@@ -1,4 +1,4 @@
-import type { Json, Primitive } from '@ddn/types';
+import type { Json, Primitive } from '@sbn/types';
 import { array, object, str, num } from './model.js';
 import { finite, label } from './data-common.js';
 import { wrapCell } from './table.js';

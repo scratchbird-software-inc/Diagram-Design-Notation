@@ -1,4 +1,4 @@
-import type { Bounds, Json, Primitive } from '@ddn/types';
+import type { Bounds, Json, Primitive } from '@sbn/types';
 import { cardTextLayout } from './card-text.js';
 import { roleIcon } from './role-icon-draw.js';
 import { roleDescriptor } from '../../profiles/src/core.js';

@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {createCompletePresentationPack} = await load('presentation');
 const {getProfile} = await load('profiles');
@@ -14,7 +14,7 @@ const context = {checkpoint: async () => {}};
 
 /** Project one gallery view as the website does, using the example's offline payload. */
 async function view(entry, id, profile) {
-    const initial = JSON.parse(readFileSync(`website/${entry}.js`, 'utf8').replace(/^window\.DDN_SITE_INITIAL=/, '').replace(/;\s*$/, ''));
+    const initial = JSON.parse(readFileSync(`website/${entry}.js`, 'utf8').replace(/^window\.SBN_SITE_INITIAL=/, '').replace(/;\s*$/, ''));
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try {
         await runtime.open(initial.sources);
@@ -56,32 +56,32 @@ const named = (connectors, text) => connectors.find(c => c.text.includes(`"${tex
 const allPairs = list => list.flatMap((a, i) => list.slice(i + 1).map(b => [a, b]));
 
 test('pump block definition: the water connector crosses no other connector', async () => {
-    const {connectors} = await view('examples/basics/85-sysml-blocks.ddn', 'bdd', 'sysml.bdd@2');
+    const {connectors} = await view('examples/basics/85-sysml-blocks.sbnd', 'bdd', 'sysml.bdd@2');
     const water = named(connectors, 'water');
     assert.ok(water, 'water is drawn');
     for (const other of connectors.filter(c => c !== water)) assert.equal(crossings(water.route, other.route), 0, 'water crosses ' + (other.item.target?.id ?? '?'));
 });
 
 test('pump station internals: connectors running side by side keep at least 12 px apart', async () => {
-    const {connectors} = await view('examples/basics/85-sysml-blocks.ddn', 'ibd', 'sysml.ibd@2');
+    const {connectors} = await view('examples/basics/85-sysml-blocks.sbnd', 'ibd', 'sysml.ibd@2');
     for (const [a, b] of allPairs(connectors)) assert.ok(minimumGap(a.route, b.route) >= 12, `${a.item.target?.id} and ${b.item.target?.id} run ${minimumGap(a.route, b.route).toFixed(1)} px apart`);
 });
 
 test('declared class / interface view: arrowheads at a box are apart, and no line grazes a box it does not join', async () => {
-    const {connectors, boxes} = await view('examples/projections/views.ddn', 'structure', 'uml.structure@1');
+    const {connectors, boxes} = await view('examples/projections/views.sbnd', 'structure', 'uml.structure@1');
     const ends = connectors.map(c => c.route.at(-1));
     for (const [a, b] of allPairs(ends)) if (Math.abs(a[0] - b[0]) < 1 || Math.abs(a[1] - b[1]) < 1) assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 14, `arrowheads ${a} and ${b} are too close`);
     for (const c of connectors) for (const box of boxes) if (!ownBox(c.route, box.bounds)) assert.ok(!segments(c.route).some(s => grazes(s, box.bounds, 3)), `${c.item.target?.id} grazes ${box.target?.id}`);
 });
 
 test('UML component ports and assembly: no line runs through a box, and connectors meeting at a port do not overlap', async () => {
-    const {connectors, boxes} = await view('examples/basics/79-uml-composite.ddn', 'components', 'uml.composite@1');
+    const {connectors, boxes} = await view('examples/basics/79-uml-composite.sbnd', 'components', 'uml.composite@1');
     for (const c of connectors) for (const box of boxes) if (!ownBox(c.route, box.bounds)) assert.ok(!segments(c.route).some(s => grazes(s, box.bounds, 0)), `${c.item.target?.id} runs through ${box.target?.id}`);
     for (const [a, b] of allPairs(connectors)) assert.ok(minimumGap(a.route, b.route) >= 8, `${a.item.target?.id} and ${b.item.target?.id} overlap`);
 });
 
 test('block-grid and crow\'s-foot ERD stay free of crossings', async () => {
-    for (const [entry, id, profile] of [['examples/basics/122-block-grid.ddn', 'overview', 'block.grid@1'], ['examples/basics/37-crows-foot-erd.ddn', 'erd', 'erd.crowfoot@1']]) {
+    for (const [entry, id, profile] of [['examples/basics/122-block-grid.sbnd', 'overview', 'block.grid@1'], ['examples/basics/37-crows-foot-erd.sbnd', 'erd', 'erd.crowfoot@1']]) {
         const {connectors} = await view(entry, id, profile);
         for (const [a, b] of allPairs(connectors)) assert.equal(crossings(a.route, b.route), 0, `${entry}: ${a.item.target?.id} crosses ${b.item.target?.id}`);
     }

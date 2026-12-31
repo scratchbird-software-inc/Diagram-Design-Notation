@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/language');
-const {decodeSources,applySourcePatches,patchProperty}=await import(pathToFileURL(path.join(build,'ddn/packages/language/src/index.js')));
-const {listRecords}=await import(pathToFileURL(path.join(build,'ddn/packages/model/src/index.js')));
-const input=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'one',encoding:'utf-8',writable:true}]});
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/language');
+const {decodeSources,applySourcePatches,patchProperty}=await import(pathToFileURL(path.join(build,'sbn/packages/language/src/index.js')));
+const {listRecords}=await import(pathToFileURL(path.join(build,'sbn/packages/model/src/index.js')));
+const input=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'one',encoding:'utf-8',writable:true}]});
 const byName=(decoded,name)=>listRecords(decoded.normalized).find(r=>r.record.name===name);
 const appearance=(decoded,target,parent)=>listRecords(decoded.normalized).find(r=>r.kind==='appearance'&&r.record.target.id===target.id&&(!parent||r.record.parent.id===parent.id));
 function decode(source,previous){const result=decodeSources(source,{previous});assert.equal(result.syntaxValid,true,JSON.stringify(result.diagnostics));assert.deepEqual(result.diagnostics.filter(d=>d.severity==='error'),[]);return result;}

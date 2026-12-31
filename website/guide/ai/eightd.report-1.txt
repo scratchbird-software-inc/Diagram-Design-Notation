@@ -1,8 +1,8 @@
-DDN RECIPE eightd.report@1: Eight disciplines report
+SBN RECIPE eightd.report@1: Eight disciplines report
 USE FOR: How far has the team got with a corrective-action investigation, from team to prevention?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Report as eightd.report@1
     element Team as container : Team
@@ -35,4 +35,4 @@ NOTES:
 - Warnings: actions with no verified cause, D6 done with no validation entry, a later panel done before an earlier one.
 - Left out: D0, statistics, sign-off, cost.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

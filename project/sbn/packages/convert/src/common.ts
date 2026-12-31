@@ -1,4 +1,4 @@
-// Shared parts of the converters into DDN: the result, the report, and a small DDN text writer.
+// Shared parts of the converters into SBN: the result, the report, and a small SBN text writer.
 
 /** One thing the converter approximated or left out, with the source line it came from (1-based). */
 export interface ConversionNote {
@@ -7,11 +7,11 @@ export interface ConversionNote {
     readonly message: string;
 }
 export interface ConversionResult {
-    /** DDN text, ready to open. Empty when the input could not be converted at all. */
-    readonly ddn: string;
+    /** SBN text, ready to open. Empty when the input could not be converted at all. */
+    readonly sbn: string;
     /** The source diagram type, for example "flowchart" or "erDiagram". */
     readonly diagram: string;
-    /** The DDN diagram type (profile) chosen. */
+    /** The SBN diagram type (profile) chosen. */
     readonly profile?: string;
     readonly report: readonly ConversionNote[];
 }
@@ -26,10 +26,10 @@ export class Notes {
 /** A source line with its 1-based number. */
 export interface Line { readonly n: number; readonly text: string }
 
-/** Quote a value for DDN: always quoted, with the delimiter doubled. */
+/** Quote a value for SBN: always quoted, with the delimiter doubled. */
 export const q = (value: string): string => '"' + value.replace(/"/g, '""') + '"';
 
-/** Give every source name one file-unique DDN name; names are always written quoted. */
+/** Give every source name one file-unique SBN name; names are always written quoted. */
 export class Names {
     private readonly used = new Set<string>();
     private readonly map = new Map<string, string>();
@@ -47,7 +47,7 @@ export class Names {
     fresh(base: string): string { let name = base, i = 2; while (this.used.has(name)) name = `${base} ${i++}`; this.used.add(name); return name; }
 }
 
-/** Indented DDN text. */
+/** Indented SBN text. */
 export class Writer {
     private readonly lines: string[] = [];
     line(depth: number, text: string): this { this.lines.push('    '.repeat(depth) + text); return this; }
@@ -93,7 +93,7 @@ export function prepare(text: string, notes: Notes): { lines: Line[]; title?: st
     }
     for (; i < raw.length; i++) {
         let textLine = raw[i]!;
-        if (/^\s*%%\{.*\}%%\s*$/.test(textLine)) { notes.dropped(i + 1, 'Mermaid directive not carried (DDN uses its own defaults)'); continue; }
+        if (/^\s*%%\{.*\}%%\s*$/.test(textLine)) { notes.dropped(i + 1, 'Mermaid directive not carried (SBN uses its own defaults)'); continue; }
         if (/^\s*%%/.test(textLine)) continue;
         textLine = textLine.replace(/\s+%%(?!\{).*$/, '');
         if (textLine.trim()) lines.push({ n: i + 1, text: textLine });

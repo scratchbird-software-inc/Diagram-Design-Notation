@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/procurement.js')));
-const example=readFileSync('website/examples/basics/214-procurement-flow.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/procurement.js')));
+const example=readFileSync('website/examples/basics/214-procurement-flow.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -19,7 +19,7 @@ const need=(id,title,x={})=>obj(id,title,{kind:'need',...x}),plan=(id,title,n,x=
 const crit=(id,title,weight,scores,x={})=>obj(id,title,{kind:'criterion',weight,scores,...x});
 const ord=(id,title,status,as_of,x={})=>obj(id,title,{kind:'order',status,as_of,...x},16);
 const hand=(id,title,alternative,orders,x={})=>`    element ${id} as container : ${title}\n        with\n${meta({kind:'handoff',alternative,...x},12)}\n${orders.join('')}`;
-const view=(...parts)=>`version ddn-next-1\n\nview V as procurement.flow@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as procurement.flow@1\n    with\n        id "v"\n${parts.join('')}`;
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
 const OK=need('N1','Mixer')+plan('P1','Quotes','Mixer')+alt('A1','Alpha')+alt('A2','Beta')+crit('C1','Price',2,'Alpha=4, Beta=3')+hand('H1','Desk','Alpha',[ord('O1','PO-1','shipped','2026-12-10')]);
 // An independent exact implementation: decimal texts to BigInt fractions, the weighted score by BigInt division.
@@ -55,60 +55,60 @@ test('computeProcurement gives the lists, the scores and the order of the column
  assert.deepEqual(r.issues,[]);
  // a score missing for one alternative makes that one n/a and the others stay
  const r2=q.computeProcurement(h,o.map(x=>x.key==='c2'?{...x,scores:'Alpha=3, Beta=4'}:x));
- assert.deepEqual(r2.weighted,['3.90','3.50','n/a']);assert.ok(r2.issues.some(i=>i.code==='DDN-PROCUREMENT-SCORE'&&i.incomplete));
+ assert.deepEqual(r2.weighted,['3.90','3.50','n/a']);assert.ok(r2.issues.some(i=>i.code==='SBN-PROCUREMENT-SCORE'&&i.incomplete));
  // no weighted score of any kind when a weight is missing
  const r3=q.computeProcurement(h,o.map(x=>x.key==='c1'?{...x,weight:undefined}:x));
  assert.deepEqual(r3.weighted,['n/a','n/a','n/a']);assert.equal(r3.totalWeight,'');
  // all zero weights
  const r4=q.computeProcurement(h,o.map(x=>x.kind==='criterion'?{...x,weight:0}:x));
- assert.deepEqual(r4.weighted,['n/a','n/a','n/a']);assert.equal(r4.totalWeight,'0');assert.ok(r4.issues.some(i=>i.code==='DDN-PROCUREMENT-WEIGHT'&&!i.error));
+ assert.deepEqual(r4.weighted,['n/a','n/a','n/a']);assert.equal(r4.totalWeight,'0');assert.ok(r4.issues.some(i=>i.code==='SBN-PROCUREMENT-WEIGHT'&&!i.error));
 });
 test('each rule gives its code and severity',async()=>{
  assert.deepEqual(codes(await run(OK)),[]);
  const cases=[
-  ['DDN-PROCUREMENT-KIND','error',OK+obj('X1','Odd',{kind:'supplier'})],
-  ['DDN-PROCUREMENT-KIND','error',OK.replace('"handoff"','"group"')],
-  ['DDN-PROCUREMENT-OUTSIDE','error',OK+ded(ord('O9','PO-9','ordered','2026-12-01'))],
-  ['DDN-PROCUREMENT-OUTSIDE','error',view(hand('H1','Desk','Alpha',[ind(need('N9','Inside'))+ord('O1','PO-1','ordered','2026-12-01')]),alt('A1','Alpha'))],
-  ['DDN-PROCUREMENT-DUPLICATE','warning',OK+alt('A9','alpha')],
-  ['DDN-PROCUREMENT-LINK','error',OK+plan('P2','Other','Nothing')],
-  ['DDN-PROCUREMENT-LINK','error',OK+hand('H2','Desk two','Nobody',[ord('O2','PO-2','ordered','2026-12-01')])],
-  ['DDN-PROCUREMENT-WEIGHT','error',OK+crit('C2','Bad',-1,'Alpha=1, Beta=1')],
-  ['DDN-PROCUREMENT-WEIGHT','error',OK+crit('C2','Bad','heavy','Alpha=1, Beta=1')],
-  ['DDN-PROCUREMENT-WEIGHT','error',OK+crit('C2','Bad',1.234,'Alpha=1, Beta=1')],
-  ['DDN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha 1, Beta=1')],
-  ['DDN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha=1, Beta=1, Nobody=2')],
-  ['DDN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha=1, Alpha=2, Beta=1')],
-  ['DDN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha=high, Beta=1')],
-  ['DDN-PROCUREMENT-SCORE','error',OK+alt('A9','Smith, Jones')],
-  ['DDN-PROCUREMENT-STATUS','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','Shipped','2026-12-01')]))],
-  ['DDN-PROCUREMENT-STATUS','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','delivered','2026-12-01')]))],
-  ['DDN-PROCUREMENT-ASOF','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','ordered','2026-02-30')]))],
-  ['DDN-PROCUREMENT-ASOF','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','ordered','12/01/2026')]))],
-  ['DDN-PROCUREMENT-EMPTY','warning',OK+hand('H2','Desk two','Alpha',[])],
-  ['DDN-PROCUREMENT-EMPTY','warning',alt('A1','Alpha')],
-  ['DDN-PROCUREMENT-EMPTY','warning',crit('C1','Price',1)],
-  ['DDN-PROCUREMENT-WEIGHT','warning',alt('A1','Alpha')+crit('C1','Price',0,'Alpha=1')],
+  ['SBN-PROCUREMENT-KIND','error',OK+obj('X1','Odd',{kind:'supplier'})],
+  ['SBN-PROCUREMENT-KIND','error',OK.replace('"handoff"','"group"')],
+  ['SBN-PROCUREMENT-OUTSIDE','error',OK+ded(ord('O9','PO-9','ordered','2026-12-01'))],
+  ['SBN-PROCUREMENT-OUTSIDE','error',view(hand('H1','Desk','Alpha',[ind(need('N9','Inside'))+ord('O1','PO-1','ordered','2026-12-01')]),alt('A1','Alpha'))],
+  ['SBN-PROCUREMENT-DUPLICATE','warning',OK+alt('A9','alpha')],
+  ['SBN-PROCUREMENT-LINK','error',OK+plan('P2','Other','Nothing')],
+  ['SBN-PROCUREMENT-LINK','error',OK+hand('H2','Desk two','Nobody',[ord('O2','PO-2','ordered','2026-12-01')])],
+  ['SBN-PROCUREMENT-WEIGHT','error',OK+crit('C2','Bad',-1,'Alpha=1, Beta=1')],
+  ['SBN-PROCUREMENT-WEIGHT','error',OK+crit('C2','Bad','heavy','Alpha=1, Beta=1')],
+  ['SBN-PROCUREMENT-WEIGHT','error',OK+crit('C2','Bad',1.234,'Alpha=1, Beta=1')],
+  ['SBN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha 1, Beta=1')],
+  ['SBN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha=1, Beta=1, Nobody=2')],
+  ['SBN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha=1, Alpha=2, Beta=1')],
+  ['SBN-PROCUREMENT-SCORE','error',OK+crit('C2','Bad',1,'Alpha=high, Beta=1')],
+  ['SBN-PROCUREMENT-SCORE','error',OK+alt('A9','Smith, Jones')],
+  ['SBN-PROCUREMENT-STATUS','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','Shipped','2026-12-01')]))],
+  ['SBN-PROCUREMENT-STATUS','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','delivered','2026-12-01')]))],
+  ['SBN-PROCUREMENT-ASOF','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','ordered','2026-02-30')]))],
+  ['SBN-PROCUREMENT-ASOF','error',view(alt('A1','Alpha'),hand('H1','Desk','Alpha',[ord('O1','PO-1','ordered','12/01/2026')]))],
+  ['SBN-PROCUREMENT-EMPTY','warning',OK+hand('H2','Desk two','Alpha',[])],
+  ['SBN-PROCUREMENT-EMPTY','warning',alt('A1','Alpha')],
+  ['SBN-PROCUREMENT-EMPTY','warning',crit('C1','Price',1)],
+  ['SBN-PROCUREMENT-WEIGHT','warning',alt('A1','Alpha')+crit('C1','Price',0,'Alpha=1')],
  ];
  for(const [code,severity,text] of cases){const r=await verify(text.startsWith('version')?text:view(text),'review');assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics));assert.equal(sev(r,code),severity,code+' '+text.slice(-160));}
- const none=await verify(view(),'review');assert.ok(codes(none).includes('DDN-PROCUREMENT-EMPTY'));
+ const none=await verify(view(),'review');assert.ok(codes(none).includes('SBN-PROCUREMENT-EMPTY'));
  const nested=await run(`    element H1 as container : Outer\n        with\n            metadata.x_procurement.kind handoff\n            metadata.x_procurement.alternative "Alpha"\n        element H2 as container : Inner\n            with\n                metadata.x_procurement.kind handoff\n`,alt('A1','Alpha'));
- assert.ok(codes(nested).includes('DDN-PROCUREMENT-OUTSIDE'),JSON.stringify(nested.diagnostics));
+ assert.ok(codes(nested).includes('SBN-PROCUREMENT-OUTSIDE'),JSON.stringify(nested.diagnostics));
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const missing=[
-  ['DDN-PROCUREMENT-KIND',OK+obj('X1','Unfinished',{})],
-  ['DDN-PROCUREMENT-TITLE',OK+need('N9',undefined)],
-  ['DDN-PROCUREMENT-LINK',OK+obj('P2','Plan',{kind:'plan'})],
-  ['DDN-PROCUREMENT-LINK',OK+hand('H2','Desk two',undefined,[ord('O2','PO-2','ordered','2026-12-01')])],
-  ['DDN-PROCUREMENT-WEIGHT',OK+crit('C2','No weight',undefined,'Alpha=1, Beta=1')],
-  ['DDN-PROCUREMENT-SCORE',OK+crit('C2','Half scored',1,'Alpha=1')],
-  ['DDN-PROCUREMENT-SCORE',OK+crit('C2','Not scored',1,undefined)],
-  ['DDN-PROCUREMENT-STATUS',OK+hand('H2','Desk two','Alpha',[ord('O2','PO-2',undefined,'2026-12-01')])],
-  ['DDN-PROCUREMENT-ASOF',OK+hand('H2','Desk two','Alpha',[ord('O2','PO-2','ordered',undefined)])],
+  ['SBN-PROCUREMENT-KIND',OK+obj('X1','Unfinished',{})],
+  ['SBN-PROCUREMENT-TITLE',OK+need('N9',undefined)],
+  ['SBN-PROCUREMENT-LINK',OK+obj('P2','Plan',{kind:'plan'})],
+  ['SBN-PROCUREMENT-LINK',OK+hand('H2','Desk two',undefined,[ord('O2','PO-2','ordered','2026-12-01')])],
+  ['SBN-PROCUREMENT-WEIGHT',OK+crit('C2','No weight',undefined,'Alpha=1, Beta=1')],
+  ['SBN-PROCUREMENT-SCORE',OK+crit('C2','Half scored',1,'Alpha=1')],
+  ['SBN-PROCUREMENT-SCORE',OK+crit('C2','Not scored',1,undefined)],
+  ['SBN-PROCUREMENT-STATUS',OK+hand('H2','Desk two','Alpha',[ord('O2','PO-2',undefined,'2026-12-01')])],
+  ['SBN-PROCUREMENT-ASOF',OK+hand('H2','Desk two','Alpha',[ord('O2','PO-2','ordered',undefined)])],
  ];
  for(const [code,text] of missing){const d=await draft(text),r=await run(text);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
- const wrong=[['DDN-PROCUREMENT-WEIGHT',crit('C2','Bad',-1,'Alpha=1, Beta=1')],['DDN-PROCUREMENT-SCORE',crit('C2','Bad',1,'Alpha=x, Beta=1')],['DDN-PROCUREMENT-STATUS',hand('H2','Desk two','Alpha',[ord('O2','PO-2','late','2026-12-01')])],['DDN-PROCUREMENT-ASOF',hand('H2','Desk two','Alpha',[ord('O2','PO-2','ordered','soon')])]];
+ const wrong=[['SBN-PROCUREMENT-WEIGHT',crit('C2','Bad',-1,'Alpha=1, Beta=1')],['SBN-PROCUREMENT-SCORE',crit('C2','Bad',1,'Alpha=x, Beta=1')],['SBN-PROCUREMENT-STATUS',hand('H2','Desk two','Alpha',[ord('O2','PO-2','late','2026-12-01')])],['SBN-PROCUREMENT-ASOF',hand('H2','Desk two','Alpha',[ord('O2','PO-2','ordered','soon')])]];
  for(const [code,text] of wrong){const d=await draft(OK+text),r=await run(OK+text);assert.equal(sev(d,code),'error',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
 test('no diagnostic judges a supplier, a price, a weight, a winner or a late order',async()=>{
@@ -117,6 +117,6 @@ test('no diagnostic judges a supplier, a price, a weight, a winner or a late ord
 });
 test('every diagnostic code of the module is listed by the profile contract',async()=>{
  const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8')),listed=new Set(contracts['procurement.flow@1'].baseline_observed.diagnostics);
- const text=readFileSync('project/ddn/packages/profiles/src/procurement.ts','utf8'),used=new Set(text.match(/DDN-PROCUREMENT-[A-Z]+/g));
+ const text=readFileSync('project/sbn/packages/profiles/src/procurement.ts','utf8'),used=new Set(text.match(/SBN-PROCUREMENT-[A-Z]+/g));
  for(const c of used)assert.ok(listed.has(c),c);for(const c of listed)assert.ok(used.has(c),c);
 });

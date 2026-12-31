@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const { createRuntime, createCompleteRuntimeOptions } = await load('runtime');
 const { projectSnapshot } = await load('presentation');
 const { resolveProperties } = await load('defaults');
@@ -23,7 +23,7 @@ const image = entry => entry.item.primitives.find(p => p.kind === 'image');
 const words = entry => entry.item.primitives.flatMap(p => p.kind === 'text' ? p.runs.map(run => run.text) : []);
 
 test('electrical gallery renders thirteen symbols at real size without card decoration or generic wire labels', async () => {
-    await review('examples/basics/105-electrical-symbols.ddn', scene => {
+    await review('examples/basics/105-electrical-symbols.sbnd', scene => {
         const symbols = scene.entries.filter(entry => entry.definition.record.metadata?.x_icon?.library === 'electrical-common@1');
         assert.equal(symbols.length, 13);
         for (const symbol of symbols) {
@@ -47,7 +47,7 @@ test('electrical gallery renders thirteen symbols at real size without card deco
 
 test('all icon-library examples use their selected artwork as the element', async () => {
     for (const name of ['98-icons', '102-vsm-symbols', '103-network-symbols', '104-pid-symbols', '106-tabler-icons', '107-iconoir-icons']) {
-        await review(`examples/basics/${name}.ddn`, scene => {
+        await review(`examples/basics/${name}.sbnd`, scene => {
             const selected = scene.entries.filter(entry => entry.definition.owner === 'definition' && entry.appearance?.record.symbol?.image);
             assert.ok(selected.length > 0, name);
             if (['98-icons', '103-network-symbols', '106-tabler-icons', '107-iconoir-icons'].includes(name)) {
@@ -66,7 +66,7 @@ test('all icon-library examples use their selected artwork as the element', asyn
 });
 
 test('human-review image example preserves all label placements, image aspect and unboxed linked notes', async () => {
-    await review('examples/appearance/symbols.ddn', scene => {
+    await review('examples/appearance/symbols.sbnd', scene => {
         const labels = scene.entries.filter(entry => entry.view?.ref.id === 'LabelPositions' && image(entry));
         assert.equal(labels.length, 9);
         assert.deepEqual(new Set(labels.map(entry => entry.definition.record.symbol.label)), new Set(['top-left', 'top', 'top-right', 'left', 'none', 'right', 'bottom-left', 'bottom', 'bottom-right']));

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::electrical-common@1:battery" as resource from "../../assets/icons/electrical-common-1/battery.svg"
     with
@@ -133,9 +133,9 @@ publication "publication:sch"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.electricalsymbols::m.bat" as "network.server"
+element "sbn.examples.electricalsymbols::m.bat" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.bat"
+        id "sbn.examples.electricalsymbols::m.bat"
         title "Battery"
         metadata
             x_icon
@@ -143,9 +143,9 @@ element "ddn.examples.electricalsymbols::m.bat" as "network.server"
                 icon "battery"
 
 
-element "ddn.examples.electricalsymbols::m.sw" as "network.server"
+element "sbn.examples.electricalsymbols::m.sw" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.sw"
+        id "sbn.examples.electricalsymbols::m.sw"
         title "Main switch"
         metadata
             x_icon
@@ -153,9 +153,9 @@ element "ddn.examples.electricalsymbols::m.sw" as "network.server"
                 icon "switch-no"
 
 
-element "ddn.examples.electricalsymbols::m.fu" as "network.server"
+element "sbn.examples.electricalsymbols::m.fu" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.fu"
+        id "sbn.examples.electricalsymbols::m.fu"
         title "Fuse"
         metadata
             x_icon
@@ -163,9 +163,9 @@ element "ddn.examples.electricalsymbols::m.fu" as "network.server"
                 icon "fuse"
 
 
-element "ddn.examples.electricalsymbols::m.r1" as "network.server"
+element "sbn.examples.electricalsymbols::m.r1" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.r1"
+        id "sbn.examples.electricalsymbols::m.r1"
         title "R1"
         notes
             item
@@ -176,9 +176,9 @@ element "ddn.examples.electricalsymbols::m.r1" as "network.server"
                 icon "resistor"
 
 
-element "ddn.examples.electricalsymbols::m.c1" as "network.server"
+element "sbn.examples.electricalsymbols::m.c1" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.c1"
+        id "sbn.examples.electricalsymbols::m.c1"
         title "C1"
         metadata
             x_icon
@@ -186,9 +186,9 @@ element "ddn.examples.electricalsymbols::m.c1" as "network.server"
                 icon "capacitor"
 
 
-element "ddn.examples.electricalsymbols::m.l1" as "network.server"
+element "sbn.examples.electricalsymbols::m.l1" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.l1"
+        id "sbn.examples.electricalsymbols::m.l1"
         title "L1"
         metadata
             x_icon
@@ -196,9 +196,9 @@ element "ddn.examples.electricalsymbols::m.l1" as "network.server"
                 icon "inductor"
 
 
-element "ddn.examples.electricalsymbols::m.d1" as "network.server"
+element "sbn.examples.electricalsymbols::m.d1" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.d1"
+        id "sbn.examples.electricalsymbols::m.d1"
         title "D1"
         metadata
             x_icon
@@ -206,9 +206,9 @@ element "ddn.examples.electricalsymbols::m.d1" as "network.server"
                 icon "diode"
 
 
-element "ddn.examples.electricalsymbols::m.led" as "network.server"
+element "sbn.examples.electricalsymbols::m.led" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.led"
+        id "sbn.examples.electricalsymbols::m.led"
         title "LED1"
         metadata
             x_icon
@@ -216,9 +216,9 @@ element "ddn.examples.electricalsymbols::m.led" as "network.server"
                 icon "led"
 
 
-element "ddn.examples.electricalsymbols::m.q1" as "network.server"
+element "sbn.examples.electricalsymbols::m.q1" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.q1"
+        id "sbn.examples.electricalsymbols::m.q1"
         title "Q1"
         metadata
             x_icon
@@ -226,9 +226,9 @@ element "ddn.examples.electricalsymbols::m.q1" as "network.server"
                 icon "transistor-npn"
 
 
-element "ddn.examples.electricalsymbols::m.gnd" as "network.server"
+element "sbn.examples.electricalsymbols::m.gnd" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.gnd"
+        id "sbn.examples.electricalsymbols::m.gnd"
         title "GND"
         metadata
             x_icon
@@ -236,9 +236,9 @@ element "ddn.examples.electricalsymbols::m.gnd" as "network.server"
                 icon "ground"
 
 
-element "ddn.examples.electricalsymbols::m.u1" as "network.server"
+element "sbn.examples.electricalsymbols::m.u1" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.u1"
+        id "sbn.examples.electricalsymbols::m.u1"
         title "AND gate"
         metadata
             x_icon
@@ -246,9 +246,9 @@ element "ddn.examples.electricalsymbols::m.u1" as "network.server"
                 icon "gate-and"
 
 
-element "ddn.examples.electricalsymbols::m.u2" as "network.server"
+element "sbn.examples.electricalsymbols::m.u2" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.u2"
+        id "sbn.examples.electricalsymbols::m.u2"
         title "XOR gate"
         metadata
             x_icon
@@ -256,9 +256,9 @@ element "ddn.examples.electricalsymbols::m.u2" as "network.server"
                 icon "gate-xor"
 
 
-element "ddn.examples.electricalsymbols::m.u3" as "network.server"
+element "sbn.examples.electricalsymbols::m.u3" as "network.server"
     with
-        id "ddn.examples.electricalsymbols::m.u3"
+        id "sbn.examples.electricalsymbols::m.u3"
         title "Op-amp"
         metadata
             x_icon
@@ -266,147 +266,147 @@ element "ddn.examples.electricalsymbols::m.u3" as "network.server"
                 icon "op-amp"
 
 
-relation "ddn.examples.electricalsymbols::m.w1" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w1" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w1"
+        id "sbn.examples.electricalsymbols::m.w1"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.bat"
+                    id "sbn.examples.electricalsymbols::m.bat"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.sw"
+                    id "sbn.examples.electricalsymbols::m.sw"
 
 
-relation "ddn.examples.electricalsymbols::m.w2" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w2" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w2"
+        id "sbn.examples.electricalsymbols::m.w2"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.sw"
+                    id "sbn.examples.electricalsymbols::m.sw"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.fu"
+                    id "sbn.examples.electricalsymbols::m.fu"
 
 
-relation "ddn.examples.electricalsymbols::m.w3" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w3" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w3"
+        id "sbn.examples.electricalsymbols::m.w3"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.fu"
+                    id "sbn.examples.electricalsymbols::m.fu"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.r1"
+                    id "sbn.examples.electricalsymbols::m.r1"
 
 
-relation "ddn.examples.electricalsymbols::m.w4" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w4" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w4"
+        id "sbn.examples.electricalsymbols::m.w4"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.r1"
+                    id "sbn.examples.electricalsymbols::m.r1"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.led"
+                    id "sbn.examples.electricalsymbols::m.led"
 
 
-relation "ddn.examples.electricalsymbols::m.w5" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w5" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w5"
+        id "sbn.examples.electricalsymbols::m.w5"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.led"
+                    id "sbn.examples.electricalsymbols::m.led"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.gnd"
+                    id "sbn.examples.electricalsymbols::m.gnd"
 
 
-relation "ddn.examples.electricalsymbols::m.w6" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w6" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w6"
+        id "sbn.examples.electricalsymbols::m.w6"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.c1"
+                    id "sbn.examples.electricalsymbols::m.c1"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.gnd"
+                    id "sbn.examples.electricalsymbols::m.gnd"
 
 
-relation "ddn.examples.electricalsymbols::m.w7" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w7" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w7"
+        id "sbn.examples.electricalsymbols::m.w7"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.l1"
+                    id "sbn.examples.electricalsymbols::m.l1"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.c1"
+                    id "sbn.examples.electricalsymbols::m.c1"
 
 
-relation "ddn.examples.electricalsymbols::m.w8" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w8" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w8"
+        id "sbn.examples.electricalsymbols::m.w8"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.d1"
+                    id "sbn.examples.electricalsymbols::m.d1"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.q1"
+                    id "sbn.examples.electricalsymbols::m.q1"
 
 
-relation "ddn.examples.electricalsymbols::m.w9" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w9" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w9"
+        id "sbn.examples.electricalsymbols::m.w9"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.q1"
+                    id "sbn.examples.electricalsymbols::m.q1"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.gnd"
+                    id "sbn.examples.electricalsymbols::m.gnd"
 
 
-relation "ddn.examples.electricalsymbols::m.w10" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w10" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w10"
+        id "sbn.examples.electricalsymbols::m.w10"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.u1"
+                    id "sbn.examples.electricalsymbols::m.u1"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.u2"
+                    id "sbn.examples.electricalsymbols::m.u2"
 
 
-relation "ddn.examples.electricalsymbols::m.w11" as "assoc"
+relation "sbn.examples.electricalsymbols::m.w11" as "assoc"
     with
-        id "ddn.examples.electricalsymbols::m.w11"
+        id "sbn.examples.electricalsymbols::m.w11"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.u2"
+                    id "sbn.examples.electricalsymbols::m.u2"
             item
                 definition
-                    id "ddn.examples.electricalsymbols::m.u3"
+                    id "sbn.examples.electricalsymbols::m.u3"
 
 
 view "sch" as "network.basic@1"
@@ -416,53 +416,53 @@ view "sch" as "network.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.electricalsymbols::m.bat"
+                    id "sbn.examples.electricalsymbols::m.bat"
                 item
-                    id "ddn.examples.electricalsymbols::m.sw"
+                    id "sbn.examples.electricalsymbols::m.sw"
                 item
-                    id "ddn.examples.electricalsymbols::m.fu"
+                    id "sbn.examples.electricalsymbols::m.fu"
                 item
-                    id "ddn.examples.electricalsymbols::m.r1"
+                    id "sbn.examples.electricalsymbols::m.r1"
                 item
-                    id "ddn.examples.electricalsymbols::m.c1"
+                    id "sbn.examples.electricalsymbols::m.c1"
                 item
-                    id "ddn.examples.electricalsymbols::m.l1"
+                    id "sbn.examples.electricalsymbols::m.l1"
                 item
-                    id "ddn.examples.electricalsymbols::m.d1"
+                    id "sbn.examples.electricalsymbols::m.d1"
                 item
-                    id "ddn.examples.electricalsymbols::m.led"
+                    id "sbn.examples.electricalsymbols::m.led"
                 item
-                    id "ddn.examples.electricalsymbols::m.q1"
+                    id "sbn.examples.electricalsymbols::m.q1"
                 item
-                    id "ddn.examples.electricalsymbols::m.gnd"
+                    id "sbn.examples.electricalsymbols::m.gnd"
                 item
-                    id "ddn.examples.electricalsymbols::m.u1"
+                    id "sbn.examples.electricalsymbols::m.u1"
                 item
-                    id "ddn.examples.electricalsymbols::m.u2"
+                    id "sbn.examples.electricalsymbols::m.u2"
                 item
-                    id "ddn.examples.electricalsymbols::m.u3"
+                    id "sbn.examples.electricalsymbols::m.u3"
                 item
-                    id "ddn.examples.electricalsymbols::m.w1"
+                    id "sbn.examples.electricalsymbols::m.w1"
                 item
-                    id "ddn.examples.electricalsymbols::m.w2"
+                    id "sbn.examples.electricalsymbols::m.w2"
                 item
-                    id "ddn.examples.electricalsymbols::m.w3"
+                    id "sbn.examples.electricalsymbols::m.w3"
                 item
-                    id "ddn.examples.electricalsymbols::m.w4"
+                    id "sbn.examples.electricalsymbols::m.w4"
                 item
-                    id "ddn.examples.electricalsymbols::m.w5"
+                    id "sbn.examples.electricalsymbols::m.w5"
                 item
-                    id "ddn.examples.electricalsymbols::m.w6"
+                    id "sbn.examples.electricalsymbols::m.w6"
                 item
-                    id "ddn.examples.electricalsymbols::m.w7"
+                    id "sbn.examples.electricalsymbols::m.w7"
                 item
-                    id "ddn.examples.electricalsymbols::m.w8"
+                    id "sbn.examples.electricalsymbols::m.w8"
                 item
-                    id "ddn.examples.electricalsymbols::m.w9"
+                    id "sbn.examples.electricalsymbols::m.w9"
                 item
-                    id "ddn.examples.electricalsymbols::m.w10"
+                    id "sbn.examples.electricalsymbols::m.w10"
                 item
-                    id "ddn.examples.electricalsymbols::m.w11"
+                    id "sbn.examples.electricalsymbols::m.w11"
         layout
             algorithm "manual"
             routing "orthogonal"
@@ -475,9 +475,9 @@ view "sch" as "network.basic@1"
         publication
             id "publication:sch"
 
-    use "ddn.examples.electricalsymbols::m.bat" named "appearance:sch:ddn.examples.electricalsymbols::m.bat"
+    use "sbn.examples.electricalsymbols::m.bat" named "appearance:sch:sbn.examples.electricalsymbols::m.bat"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.bat"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.bat"
             position
                 x 60
                 y 100
@@ -491,9 +491,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:battery"
 
-    use "ddn.examples.electricalsymbols::m.sw" named "appearance:sch:ddn.examples.electricalsymbols::m.sw"
+    use "sbn.examples.electricalsymbols::m.sw" named "appearance:sch:sbn.examples.electricalsymbols::m.sw"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.sw"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.sw"
             position
                 x 220
                 y 82
@@ -507,9 +507,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:switch-no"
 
-    use "ddn.examples.electricalsymbols::m.fu" named "appearance:sch:ddn.examples.electricalsymbols::m.fu"
+    use "sbn.examples.electricalsymbols::m.fu" named "appearance:sch:sbn.examples.electricalsymbols::m.fu"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.fu"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.fu"
             position
                 x 380
                 y 100
@@ -523,9 +523,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:fuse"
 
-    use "ddn.examples.electricalsymbols::m.r1" named "appearance:sch:ddn.examples.electricalsymbols::m.r1"
+    use "sbn.examples.electricalsymbols::m.r1" named "appearance:sch:sbn.examples.electricalsymbols::m.r1"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.r1"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.r1"
             body "notes"
             position
                 x 540
@@ -540,9 +540,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:resistor"
 
-    use "ddn.examples.electricalsymbols::m.c1" named "appearance:sch:ddn.examples.electricalsymbols::m.c1"
+    use "sbn.examples.electricalsymbols::m.c1" named "appearance:sch:sbn.examples.electricalsymbols::m.c1"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.c1"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.c1"
             position
                 x 220
                 y 250
@@ -556,9 +556,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:capacitor"
 
-    use "ddn.examples.electricalsymbols::m.l1" named "appearance:sch:ddn.examples.electricalsymbols::m.l1"
+    use "sbn.examples.electricalsymbols::m.l1" named "appearance:sch:sbn.examples.electricalsymbols::m.l1"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.l1"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.l1"
             position
                 x 60
                 y 250
@@ -572,9 +572,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:inductor"
 
-    use "ddn.examples.electricalsymbols::m.d1" named "appearance:sch:ddn.examples.electricalsymbols::m.d1"
+    use "sbn.examples.electricalsymbols::m.d1" named "appearance:sch:sbn.examples.electricalsymbols::m.d1"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.d1"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.d1"
             position
                 x 380
                 y 250
@@ -588,9 +588,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:diode"
 
-    use "ddn.examples.electricalsymbols::m.led" named "appearance:sch:ddn.examples.electricalsymbols::m.led"
+    use "sbn.examples.electricalsymbols::m.led" named "appearance:sch:sbn.examples.electricalsymbols::m.led"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.led"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.led"
             position
                 x 700
                 y 100
@@ -604,9 +604,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:led"
 
-    use "ddn.examples.electricalsymbols::m.q1" named "appearance:sch:ddn.examples.electricalsymbols::m.q1"
+    use "sbn.examples.electricalsymbols::m.q1" named "appearance:sch:sbn.examples.electricalsymbols::m.q1"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.q1"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.q1"
             position
                 x 540
                 y 250
@@ -620,9 +620,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:transistor-npn"
 
-    use "ddn.examples.electricalsymbols::m.gnd" named "appearance:sch:ddn.examples.electricalsymbols::m.gnd"
+    use "sbn.examples.electricalsymbols::m.gnd" named "appearance:sch:sbn.examples.electricalsymbols::m.gnd"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.gnd"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.gnd"
             position
                 x 920
                 y 250
@@ -636,9 +636,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:ground"
 
-    use "ddn.examples.electricalsymbols::m.u1" named "appearance:sch:ddn.examples.electricalsymbols::m.u1"
+    use "sbn.examples.electricalsymbols::m.u1" named "appearance:sch:sbn.examples.electricalsymbols::m.u1"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.u1"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.u1"
             position
                 x 60
                 y 430
@@ -652,9 +652,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:gate-and"
 
-    use "ddn.examples.electricalsymbols::m.u2" named "appearance:sch:ddn.examples.electricalsymbols::m.u2"
+    use "sbn.examples.electricalsymbols::m.u2" named "appearance:sch:sbn.examples.electricalsymbols::m.u2"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.u2"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.u2"
             position
                 x 300
                 y 430
@@ -668,9 +668,9 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:gate-xor"
 
-    use "ddn.examples.electricalsymbols::m.u3" named "appearance:sch:ddn.examples.electricalsymbols::m.u3"
+    use "sbn.examples.electricalsymbols::m.u3" named "appearance:sch:sbn.examples.electricalsymbols::m.u3"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.u3"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.u3"
             position
                 x 540
                 y 430
@@ -684,37 +684,37 @@ view "sch" as "network.basic@1"
                 image
                     id "artwork::electrical-common@1:op-amp"
 
-    use "ddn.examples.electricalsymbols::m.w1" named "appearance:sch:ddn.examples.electricalsymbols::m.w1"
+    use "sbn.examples.electricalsymbols::m.w1" named "appearance:sch:sbn.examples.electricalsymbols::m.w1"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w1"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w1"
             route
                 source_side "east"
                 target_side "west"
 
-    use "ddn.examples.electricalsymbols::m.w2" named "appearance:sch:ddn.examples.electricalsymbols::m.w2"
+    use "sbn.examples.electricalsymbols::m.w2" named "appearance:sch:sbn.examples.electricalsymbols::m.w2"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w2"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w2"
             route
                 source_side "east"
                 target_side "west"
 
-    use "ddn.examples.electricalsymbols::m.w3" named "appearance:sch:ddn.examples.electricalsymbols::m.w3"
+    use "sbn.examples.electricalsymbols::m.w3" named "appearance:sch:sbn.examples.electricalsymbols::m.w3"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w3"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w3"
             route
                 source_side "east"
                 target_side "west"
 
-    use "ddn.examples.electricalsymbols::m.w4" named "appearance:sch:ddn.examples.electricalsymbols::m.w4"
+    use "sbn.examples.electricalsymbols::m.w4" named "appearance:sch:sbn.examples.electricalsymbols::m.w4"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w4"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w4"
             route
                 source_side "east"
                 target_side "west"
 
-    use "ddn.examples.electricalsymbols::m.w5" named "appearance:sch:ddn.examples.electricalsymbols::m.w5"
+    use "sbn.examples.electricalsymbols::m.w5" named "appearance:sch:sbn.examples.electricalsymbols::m.w5"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w5"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w5"
             route
                 via
                     item
@@ -729,9 +729,9 @@ view "sch" as "network.basic@1"
                 source_side "east"
                 target_side "north"
 
-    use "ddn.examples.electricalsymbols::m.w6" named "appearance:sch:ddn.examples.electricalsymbols::m.w6"
+    use "sbn.examples.electricalsymbols::m.w6" named "appearance:sch:sbn.examples.electricalsymbols::m.w6"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w6"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w6"
             route
                 via
                     item
@@ -746,23 +746,23 @@ view "sch" as "network.basic@1"
                 source_side "east"
                 target_side "north"
 
-    use "ddn.examples.electricalsymbols::m.w7" named "appearance:sch:ddn.examples.electricalsymbols::m.w7"
+    use "sbn.examples.electricalsymbols::m.w7" named "appearance:sch:sbn.examples.electricalsymbols::m.w7"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w7"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w7"
             route
                 source_side "east"
                 target_side "west"
 
-    use "ddn.examples.electricalsymbols::m.w8" named "appearance:sch:ddn.examples.electricalsymbols::m.w8"
+    use "sbn.examples.electricalsymbols::m.w8" named "appearance:sch:sbn.examples.electricalsymbols::m.w8"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w8"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w8"
             route
                 source_side "east"
                 target_side "west"
 
-    use "ddn.examples.electricalsymbols::m.w9" named "appearance:sch:ddn.examples.electricalsymbols::m.w9"
+    use "sbn.examples.electricalsymbols::m.w9" named "appearance:sch:sbn.examples.electricalsymbols::m.w9"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w9"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w9"
             route
                 via
                     item
@@ -780,16 +780,16 @@ view "sch" as "network.basic@1"
                 source_side "south"
                 target_side "north"
 
-    use "ddn.examples.electricalsymbols::m.w10" named "appearance:sch:ddn.examples.electricalsymbols::m.w10"
+    use "sbn.examples.electricalsymbols::m.w10" named "appearance:sch:sbn.examples.electricalsymbols::m.w10"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w10"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w10"
             route
                 source_side "east"
                 target_side "west"
 
-    use "ddn.examples.electricalsymbols::m.w11" named "appearance:sch:ddn.examples.electricalsymbols::m.w11"
+    use "sbn.examples.electricalsymbols::m.w11" named "appearance:sch:sbn.examples.electricalsymbols::m.w11"
         with
-            id "appearance:sch:ddn.examples.electricalsymbols::m.w11"
+            id "appearance:sch:sbn.examples.electricalsymbols::m.w11"
             route
                 source_side "east"
                 target_side "west"

@@ -41,7 +41,7 @@ export interface StakeholderOptions {
     readonly scale_min?: unknown;
     readonly scale_max?: unknown;
 }
-export type StakeholderCode = 'DDN-STAKEHOLDER-KIND' | 'DDN-STAKEHOLDER-NAME' | 'DDN-STAKEHOLDER-VALUE' | 'DDN-STAKEHOLDER-SCALE' | 'DDN-STAKEHOLDER-AXIS' | 'DDN-STAKEHOLDER-DUPLICATE' | 'DDN-STAKEHOLDER-RELATION' | 'DDN-STAKEHOLDER-TYPE' | 'DDN-STAKEHOLDER-DIRECTION' | 'DDN-STAKEHOLDER-LIMIT' | 'DDN-STAKEHOLDER-OUTSIDE' | 'DDN-STAKEHOLDER-EMPTY';
+export type StakeholderCode = 'SBN-STAKEHOLDER-KIND' | 'SBN-STAKEHOLDER-NAME' | 'SBN-STAKEHOLDER-VALUE' | 'SBN-STAKEHOLDER-SCALE' | 'SBN-STAKEHOLDER-AXIS' | 'SBN-STAKEHOLDER-DUPLICATE' | 'SBN-STAKEHOLDER-RELATION' | 'SBN-STAKEHOLDER-TYPE' | 'SBN-STAKEHOLDER-DIRECTION' | 'SBN-STAKEHOLDER-LIMIT' | 'SBN-STAKEHOLDER-OUTSIDE' | 'SBN-STAKEHOLDER-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface StakeholderIssue {
     readonly code: StakeholderCode;

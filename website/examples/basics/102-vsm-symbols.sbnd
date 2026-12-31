@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::vsm-symbols@1:supplier" as resource from "../../assets/icons/vsm-symbols-1/supplier.svg"
     with
@@ -124,9 +124,9 @@ publication "publication:map"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.vsmsymbols::m.sup" as "vsm.customer"
+element "sbn.examples.vsmsymbols::m.sup" as "vsm.customer"
     with
-        id "ddn.examples.vsmsymbols::m.sup"
+        id "sbn.examples.vsmsymbols::m.sup"
         title "Supplier"
         metadata
             x_icon
@@ -134,25 +134,25 @@ element "ddn.examples.vsmsymbols::m.sup" as "vsm.customer"
                 icon "supplier"
 
 
-element "ddn.examples.vsmsymbols::m.ctrl" as "vsm.control"
+element "sbn.examples.vsmsymbols::m.ctrl" as "vsm.control"
     with
-        id "ddn.examples.vsmsymbols::m.ctrl"
+        id "sbn.examples.vsmsymbols::m.ctrl"
         title "Production control"
 
 
-element "ddn.examples.vsmsymbols::m.stamp.co" as "field"
+element "sbn.examples.vsmsymbols::m.stamp.co" as "field"
     with
-        id "ddn.examples.vsmsymbols::m.stamp.co"
+        id "sbn.examples.vsmsymbols::m.stamp.co"
         title "C/O 30 min"
         content
             parent
-                id "ddn.examples.vsmsymbols::m.stamp"
+                id "sbn.examples.vsmsymbols::m.stamp"
             ordinal 0
 
 
-element "ddn.examples.vsmsymbols::m.stamp" as "vsm.process"
+element "sbn.examples.vsmsymbols::m.stamp" as "vsm.process"
     with
-        id "ddn.examples.vsmsymbols::m.stamp"
+        id "sbn.examples.vsmsymbols::m.stamp"
         title "Stamping"
         metadata
             x_vsm
@@ -161,7 +161,7 @@ element "ddn.examples.vsmsymbols::m.stamp" as "vsm.process"
                 unit "d"
         members
             item
-                id "ddn.examples.vsmsymbols::m.stamp.co"
+                id "sbn.examples.vsmsymbols::m.stamp.co"
         data
             columns
                 item
@@ -192,15 +192,15 @@ element "ddn.examples.vsmsymbols::m.stamp" as "vsm.process"
                     item null
 
 
-element "ddn.examples.vsmsymbols::m.inv1" as "vsm.inventory"
+element "sbn.examples.vsmsymbols::m.inv1" as "vsm.inventory"
     with
-        id "ddn.examples.vsmsymbols::m.inv1"
+        id "sbn.examples.vsmsymbols::m.inv1"
         title "inv1"
 
 
-element "ddn.examples.vsmsymbols::m.asm" as "vsm.process"
+element "sbn.examples.vsmsymbols::m.asm" as "vsm.process"
     with
-        id "ddn.examples.vsmsymbols::m.asm"
+        id "sbn.examples.vsmsymbols::m.asm"
         title "Assembly"
         metadata
             x_vsm
@@ -209,21 +209,21 @@ element "ddn.examples.vsmsymbols::m.asm" as "vsm.process"
                 unit "d"
 
 
-element "ddn.examples.vsmsymbols::m.market" as "vsm.supermarket"
+element "sbn.examples.vsmsymbols::m.market" as "vsm.supermarket"
     with
-        id "ddn.examples.vsmsymbols::m.market"
+        id "sbn.examples.vsmsymbols::m.market"
         title "Supermarket"
 
 
-element "ddn.examples.vsmsymbols::m.cust" as "vsm.customer"
+element "sbn.examples.vsmsymbols::m.cust" as "vsm.customer"
     with
-        id "ddn.examples.vsmsymbols::m.cust"
+        id "sbn.examples.vsmsymbols::m.cust"
         title "Customer"
 
 
-element "ddn.examples.vsmsymbols::m.ship" as "vsm.process"
+element "sbn.examples.vsmsymbols::m.ship" as "vsm.process"
     with
-        id "ddn.examples.vsmsymbols::m.ship"
+        id "sbn.examples.vsmsymbols::m.ship"
         title "Weekly shipment"
         metadata
             x_icon
@@ -231,9 +231,9 @@ element "ddn.examples.vsmsymbols::m.ship" as "vsm.process"
                 icon "truck"
 
 
-element "ddn.examples.vsmsymbols::m.lane" as "vsm.process"
+element "sbn.examples.vsmsymbols::m.lane" as "vsm.process"
     with
-        id "ddn.examples.vsmsymbols::m.lane"
+        id "sbn.examples.vsmsymbols::m.lane"
         title "FIFO lane"
         metadata
             x_icon
@@ -241,9 +241,9 @@ element "ddn.examples.vsmsymbols::m.lane" as "vsm.process"
                 icon "fifo-lane"
 
 
-element "ddn.examples.vsmsymbols::m.sched" as "vsm.control"
+element "sbn.examples.vsmsymbols::m.sched" as "vsm.control"
     with
-        id "ddn.examples.vsmsymbols::m.sched"
+        id "sbn.examples.vsmsymbols::m.sched"
         title "ERP schedule"
         metadata
             x_icon
@@ -251,9 +251,9 @@ element "ddn.examples.vsmsymbols::m.sched" as "vsm.control"
                 icon "einfo"
 
 
-element "ddn.examples.vsmsymbols::m.buf" as "vsm.inventory"
+element "sbn.examples.vsmsymbols::m.buf" as "vsm.inventory"
     with
-        id "ddn.examples.vsmsymbols::m.buf"
+        id "sbn.examples.vsmsymbols::m.buf"
         title "Buffer stock"
         metadata
             x_icon
@@ -261,159 +261,159 @@ element "ddn.examples.vsmsymbols::m.buf" as "vsm.inventory"
                 icon "safety-stock"
 
 
-element "ddn.examples.vsmsymbols::m.kz" as "vsm.kaizen"
+element "sbn.examples.vsmsymbols::m.kz" as "vsm.kaizen"
     with
-        id "ddn.examples.vsmsymbols::m.kz"
+        id "sbn.examples.vsmsymbols::m.kz"
         title "kz"
 
 
-element "ddn.examples.vsmsymbols::m.op" as "vsm.operator"
+element "sbn.examples.vsmsymbols::m.op" as "vsm.operator"
     with
-        id "ddn.examples.vsmsymbols::m.op"
+        id "sbn.examples.vsmsymbols::m.op"
         title "Operator"
 
 
-relation "ddn.examples.vsmsymbols::m.m1" as "vsm.material"
+relation "sbn.examples.vsmsymbols::m.m1" as "vsm.material"
     with
-        id "ddn.examples.vsmsymbols::m.m1"
+        id "sbn.examples.vsmsymbols::m.m1"
         title "Material flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.sup"
+                    id "sbn.examples.vsmsymbols::m.sup"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.stamp"
+                    id "sbn.examples.vsmsymbols::m.stamp"
 
 
-relation "ddn.examples.vsmsymbols::m.m2" as "vsm.push"
+relation "sbn.examples.vsmsymbols::m.m2" as "vsm.push"
     with
-        id "ddn.examples.vsmsymbols::m.m2"
+        id "sbn.examples.vsmsymbols::m.m2"
         title "Push"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.stamp"
+                    id "sbn.examples.vsmsymbols::m.stamp"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.inv1"
+                    id "sbn.examples.vsmsymbols::m.inv1"
 
 
-relation "ddn.examples.vsmsymbols::m.m3" as "vsm.material"
+relation "sbn.examples.vsmsymbols::m.m3" as "vsm.material"
     with
-        id "ddn.examples.vsmsymbols::m.m3"
+        id "sbn.examples.vsmsymbols::m.m3"
         title "Material flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.inv1"
+                    id "sbn.examples.vsmsymbols::m.inv1"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.asm"
+                    id "sbn.examples.vsmsymbols::m.asm"
 
 
-relation "ddn.examples.vsmsymbols::m.m4" as "vsm.material"
+relation "sbn.examples.vsmsymbols::m.m4" as "vsm.material"
     with
-        id "ddn.examples.vsmsymbols::m.m4"
+        id "sbn.examples.vsmsymbols::m.m4"
         title "Material flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.asm"
+                    id "sbn.examples.vsmsymbols::m.asm"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.market"
+                    id "sbn.examples.vsmsymbols::m.market"
 
 
-relation "ddn.examples.vsmsymbols::m.m5" as "vsm.pull"
+relation "sbn.examples.vsmsymbols::m.m5" as "vsm.pull"
     with
-        id "ddn.examples.vsmsymbols::m.m5"
+        id "sbn.examples.vsmsymbols::m.m5"
         title "Pull"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.market"
+                    id "sbn.examples.vsmsymbols::m.market"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.cust"
+                    id "sbn.examples.vsmsymbols::m.cust"
 
 
-relation "ddn.examples.vsmsymbols::m.i1" as "vsm.einfo"
+relation "sbn.examples.vsmsymbols::m.i1" as "vsm.einfo"
     with
-        id "ddn.examples.vsmsymbols::m.i1"
+        id "sbn.examples.vsmsymbols::m.i1"
         title "Electronic information"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.ctrl"
+                    id "sbn.examples.vsmsymbols::m.ctrl"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.stamp"
+                    id "sbn.examples.vsmsymbols::m.stamp"
 
 
-relation "ddn.examples.vsmsymbols::m.i2" as "vsm.einfo"
+relation "sbn.examples.vsmsymbols::m.i2" as "vsm.einfo"
     with
-        id "ddn.examples.vsmsymbols::m.i2"
+        id "sbn.examples.vsmsymbols::m.i2"
         title "Electronic information"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.sched"
+                    id "sbn.examples.vsmsymbols::m.sched"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.ctrl"
+                    id "sbn.examples.vsmsymbols::m.ctrl"
 
 
-relation "ddn.examples.vsmsymbols::m.i3" as "vsm.material"
+relation "sbn.examples.vsmsymbols::m.i3" as "vsm.material"
     with
-        id "ddn.examples.vsmsymbols::m.i3"
+        id "sbn.examples.vsmsymbols::m.i3"
         title "Material flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.ship"
+                    id "sbn.examples.vsmsymbols::m.ship"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.cust"
+                    id "sbn.examples.vsmsymbols::m.cust"
 
 
-relation "ddn.examples.vsmsymbols::m.i4" as "vsm.material"
+relation "sbn.examples.vsmsymbols::m.i4" as "vsm.material"
     with
-        id "ddn.examples.vsmsymbols::m.i4"
+        id "sbn.examples.vsmsymbols::m.i4"
         title "Material flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.lane"
+                    id "sbn.examples.vsmsymbols::m.lane"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.asm"
+                    id "sbn.examples.vsmsymbols::m.asm"
 
 
-relation "ddn.examples.vsmsymbols::m.i5" as "vsm.material"
+relation "sbn.examples.vsmsymbols::m.i5" as "vsm.material"
     with
-        id "ddn.examples.vsmsymbols::m.i5"
+        id "sbn.examples.vsmsymbols::m.i5"
         title "Material flow"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.buf"
+                    id "sbn.examples.vsmsymbols::m.buf"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.lane"
+                    id "sbn.examples.vsmsymbols::m.lane"
 
 
-relation "ddn.examples.vsmsymbols::m.o1" as "vsm.minfo"
+relation "sbn.examples.vsmsymbols::m.o1" as "vsm.minfo"
     with
-        id "ddn.examples.vsmsymbols::m.o1"
+        id "sbn.examples.vsmsymbols::m.o1"
         title "Manual information"
         endpoints
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.op"
+                    id "sbn.examples.vsmsymbols::m.op"
             item
                 definition
-                    id "ddn.examples.vsmsymbols::m.asm"
+                    id "sbn.examples.vsmsymbols::m.asm"
 
 
 view "map" as "vsm.basic@1"
@@ -423,53 +423,53 @@ view "map" as "vsm.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.vsmsymbols::m.sup"
+                    id "sbn.examples.vsmsymbols::m.sup"
                 item
-                    id "ddn.examples.vsmsymbols::m.ctrl"
+                    id "sbn.examples.vsmsymbols::m.ctrl"
                 item
-                    id "ddn.examples.vsmsymbols::m.stamp"
+                    id "sbn.examples.vsmsymbols::m.stamp"
                 item
-                    id "ddn.examples.vsmsymbols::m.inv1"
+                    id "sbn.examples.vsmsymbols::m.inv1"
                 item
-                    id "ddn.examples.vsmsymbols::m.asm"
+                    id "sbn.examples.vsmsymbols::m.asm"
                 item
-                    id "ddn.examples.vsmsymbols::m.market"
+                    id "sbn.examples.vsmsymbols::m.market"
                 item
-                    id "ddn.examples.vsmsymbols::m.cust"
+                    id "sbn.examples.vsmsymbols::m.cust"
                 item
-                    id "ddn.examples.vsmsymbols::m.ship"
+                    id "sbn.examples.vsmsymbols::m.ship"
                 item
-                    id "ddn.examples.vsmsymbols::m.lane"
+                    id "sbn.examples.vsmsymbols::m.lane"
                 item
-                    id "ddn.examples.vsmsymbols::m.sched"
+                    id "sbn.examples.vsmsymbols::m.sched"
                 item
-                    id "ddn.examples.vsmsymbols::m.buf"
+                    id "sbn.examples.vsmsymbols::m.buf"
                 item
-                    id "ddn.examples.vsmsymbols::m.kz"
+                    id "sbn.examples.vsmsymbols::m.kz"
                 item
-                    id "ddn.examples.vsmsymbols::m.op"
+                    id "sbn.examples.vsmsymbols::m.op"
                 item
-                    id "ddn.examples.vsmsymbols::m.m1"
+                    id "sbn.examples.vsmsymbols::m.m1"
                 item
-                    id "ddn.examples.vsmsymbols::m.m2"
+                    id "sbn.examples.vsmsymbols::m.m2"
                 item
-                    id "ddn.examples.vsmsymbols::m.m3"
+                    id "sbn.examples.vsmsymbols::m.m3"
                 item
-                    id "ddn.examples.vsmsymbols::m.m4"
+                    id "sbn.examples.vsmsymbols::m.m4"
                 item
-                    id "ddn.examples.vsmsymbols::m.m5"
+                    id "sbn.examples.vsmsymbols::m.m5"
                 item
-                    id "ddn.examples.vsmsymbols::m.i1"
+                    id "sbn.examples.vsmsymbols::m.i1"
                 item
-                    id "ddn.examples.vsmsymbols::m.i2"
+                    id "sbn.examples.vsmsymbols::m.i2"
                 item
-                    id "ddn.examples.vsmsymbols::m.i3"
+                    id "sbn.examples.vsmsymbols::m.i3"
                 item
-                    id "ddn.examples.vsmsymbols::m.i4"
+                    id "sbn.examples.vsmsymbols::m.i4"
                 item
-                    id "ddn.examples.vsmsymbols::m.i5"
+                    id "sbn.examples.vsmsymbols::m.i5"
                 item
-                    id "ddn.examples.vsmsymbols::m.o1"
+                    id "sbn.examples.vsmsymbols::m.o1"
         layout
             algorithm "layered"
             gap 112
@@ -479,23 +479,23 @@ view "map" as "vsm.basic@1"
         publication
             id "publication:map"
 
-    use "ddn.examples.vsmsymbols::m.sup" named "appearance:map:ddn.examples.vsmsymbols::m.sup"
+    use "sbn.examples.vsmsymbols::m.sup" named "appearance:map:sbn.examples.vsmsymbols::m.sup"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.sup"
+            id "appearance:map:sbn.examples.vsmsymbols::m.sup"
             symbol
                 image
                     id "artwork::vsm-symbols@1:supplier"
 
-    use "ddn.examples.vsmsymbols::m.ctrl" named "appearance:map:ddn.examples.vsmsymbols::m.ctrl"
+    use "sbn.examples.vsmsymbols::m.ctrl" named "appearance:map:sbn.examples.vsmsymbols::m.ctrl"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.ctrl"
+            id "appearance:map:sbn.examples.vsmsymbols::m.ctrl"
             symbol
                 image
                     id "artwork::vsm-symbols@1:production-control"
 
-    use "ddn.examples.vsmsymbols::m.stamp" named "appearance:map:ddn.examples.vsmsymbols::m.stamp"
+    use "sbn.examples.vsmsymbols::m.stamp" named "appearance:map:sbn.examples.vsmsymbols::m.stamp"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.stamp"
+            id "appearance:map:sbn.examples.vsmsymbols::m.stamp"
             body "columns"
             column_visibility
                 field "shown"
@@ -510,116 +510,116 @@ view "map" as "vsm.basic@1"
                 image
                     id "artwork::vsm-symbols@1:process"
 
-    use "ddn.examples.vsmsymbols::m.inv1" named "appearance:map:ddn.examples.vsmsymbols::m.inv1"
+    use "sbn.examples.vsmsymbols::m.inv1" named "appearance:map:sbn.examples.vsmsymbols::m.inv1"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.inv1"
+            id "appearance:map:sbn.examples.vsmsymbols::m.inv1"
             symbol
                 image
                     id "artwork::vsm-symbols@1:inventory"
 
-    use "ddn.examples.vsmsymbols::m.asm" named "appearance:map:ddn.examples.vsmsymbols::m.asm"
+    use "sbn.examples.vsmsymbols::m.asm" named "appearance:map:sbn.examples.vsmsymbols::m.asm"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.asm"
+            id "appearance:map:sbn.examples.vsmsymbols::m.asm"
             symbol
                 image
                     id "artwork::vsm-symbols@1:process"
 
-    use "ddn.examples.vsmsymbols::m.market" named "appearance:map:ddn.examples.vsmsymbols::m.market"
+    use "sbn.examples.vsmsymbols::m.market" named "appearance:map:sbn.examples.vsmsymbols::m.market"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.market"
+            id "appearance:map:sbn.examples.vsmsymbols::m.market"
             symbol
                 image
                     id "artwork::vsm-symbols@1:supermarket"
 
-    use "ddn.examples.vsmsymbols::m.cust" named "appearance:map:ddn.examples.vsmsymbols::m.cust"
+    use "sbn.examples.vsmsymbols::m.cust" named "appearance:map:sbn.examples.vsmsymbols::m.cust"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.cust"
+            id "appearance:map:sbn.examples.vsmsymbols::m.cust"
             symbol
                 image
                     id "artwork::vsm-symbols@1:customer"
 
-    use "ddn.examples.vsmsymbols::m.ship" named "appearance:map:ddn.examples.vsmsymbols::m.ship"
+    use "sbn.examples.vsmsymbols::m.ship" named "appearance:map:sbn.examples.vsmsymbols::m.ship"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.ship"
+            id "appearance:map:sbn.examples.vsmsymbols::m.ship"
             symbol
                 image
                     id "artwork::vsm-symbols@1:truck"
 
-    use "ddn.examples.vsmsymbols::m.lane" named "appearance:map:ddn.examples.vsmsymbols::m.lane"
+    use "sbn.examples.vsmsymbols::m.lane" named "appearance:map:sbn.examples.vsmsymbols::m.lane"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.lane"
+            id "appearance:map:sbn.examples.vsmsymbols::m.lane"
             symbol
                 image
                     id "artwork::vsm-symbols@1:fifo-lane"
 
-    use "ddn.examples.vsmsymbols::m.sched" named "appearance:map:ddn.examples.vsmsymbols::m.sched"
+    use "sbn.examples.vsmsymbols::m.sched" named "appearance:map:sbn.examples.vsmsymbols::m.sched"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.sched"
+            id "appearance:map:sbn.examples.vsmsymbols::m.sched"
             symbol
                 image
                     id "artwork::vsm-symbols@1:einfo"
 
-    use "ddn.examples.vsmsymbols::m.buf" named "appearance:map:ddn.examples.vsmsymbols::m.buf"
+    use "sbn.examples.vsmsymbols::m.buf" named "appearance:map:sbn.examples.vsmsymbols::m.buf"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.buf"
+            id "appearance:map:sbn.examples.vsmsymbols::m.buf"
             symbol
                 image
                     id "artwork::vsm-symbols@1:safety-stock"
 
-    use "ddn.examples.vsmsymbols::m.kz" named "appearance:map:ddn.examples.vsmsymbols::m.kz"
+    use "sbn.examples.vsmsymbols::m.kz" named "appearance:map:sbn.examples.vsmsymbols::m.kz"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.kz"
+            id "appearance:map:sbn.examples.vsmsymbols::m.kz"
             symbol
                 image
                     id "artwork::vsm-symbols@1:kaizen"
 
-    use "ddn.examples.vsmsymbols::m.op" named "appearance:map:ddn.examples.vsmsymbols::m.op"
+    use "sbn.examples.vsmsymbols::m.op" named "appearance:map:sbn.examples.vsmsymbols::m.op"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.op"
+            id "appearance:map:sbn.examples.vsmsymbols::m.op"
             symbol
                 image
                     id "artwork::vsm-symbols@1:operator"
 
-    use "ddn.examples.vsmsymbols::m.m1" named "appearance:map:ddn.examples.vsmsymbols::m.m1"
+    use "sbn.examples.vsmsymbols::m.m1" named "appearance:map:sbn.examples.vsmsymbols::m.m1"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.m1"
+            id "appearance:map:sbn.examples.vsmsymbols::m.m1"
 
-    use "ddn.examples.vsmsymbols::m.m2" named "appearance:map:ddn.examples.vsmsymbols::m.m2"
+    use "sbn.examples.vsmsymbols::m.m2" named "appearance:map:sbn.examples.vsmsymbols::m.m2"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.m2"
+            id "appearance:map:sbn.examples.vsmsymbols::m.m2"
 
-    use "ddn.examples.vsmsymbols::m.m3" named "appearance:map:ddn.examples.vsmsymbols::m.m3"
+    use "sbn.examples.vsmsymbols::m.m3" named "appearance:map:sbn.examples.vsmsymbols::m.m3"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.m3"
+            id "appearance:map:sbn.examples.vsmsymbols::m.m3"
 
-    use "ddn.examples.vsmsymbols::m.m4" named "appearance:map:ddn.examples.vsmsymbols::m.m4"
+    use "sbn.examples.vsmsymbols::m.m4" named "appearance:map:sbn.examples.vsmsymbols::m.m4"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.m4"
+            id "appearance:map:sbn.examples.vsmsymbols::m.m4"
 
-    use "ddn.examples.vsmsymbols::m.m5" named "appearance:map:ddn.examples.vsmsymbols::m.m5"
+    use "sbn.examples.vsmsymbols::m.m5" named "appearance:map:sbn.examples.vsmsymbols::m.m5"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.m5"
+            id "appearance:map:sbn.examples.vsmsymbols::m.m5"
 
-    use "ddn.examples.vsmsymbols::m.i1" named "appearance:map:ddn.examples.vsmsymbols::m.i1"
+    use "sbn.examples.vsmsymbols::m.i1" named "appearance:map:sbn.examples.vsmsymbols::m.i1"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.i1"
+            id "appearance:map:sbn.examples.vsmsymbols::m.i1"
 
-    use "ddn.examples.vsmsymbols::m.i2" named "appearance:map:ddn.examples.vsmsymbols::m.i2"
+    use "sbn.examples.vsmsymbols::m.i2" named "appearance:map:sbn.examples.vsmsymbols::m.i2"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.i2"
+            id "appearance:map:sbn.examples.vsmsymbols::m.i2"
 
-    use "ddn.examples.vsmsymbols::m.i3" named "appearance:map:ddn.examples.vsmsymbols::m.i3"
+    use "sbn.examples.vsmsymbols::m.i3" named "appearance:map:sbn.examples.vsmsymbols::m.i3"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.i3"
+            id "appearance:map:sbn.examples.vsmsymbols::m.i3"
 
-    use "ddn.examples.vsmsymbols::m.i4" named "appearance:map:ddn.examples.vsmsymbols::m.i4"
+    use "sbn.examples.vsmsymbols::m.i4" named "appearance:map:sbn.examples.vsmsymbols::m.i4"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.i4"
+            id "appearance:map:sbn.examples.vsmsymbols::m.i4"
 
-    use "ddn.examples.vsmsymbols::m.i5" named "appearance:map:ddn.examples.vsmsymbols::m.i5"
+    use "sbn.examples.vsmsymbols::m.i5" named "appearance:map:sbn.examples.vsmsymbols::m.i5"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.i5"
+            id "appearance:map:sbn.examples.vsmsymbols::m.i5"
 
-    use "ddn.examples.vsmsymbols::m.o1" named "appearance:map:ddn.examples.vsmsymbols::m.o1"
+    use "sbn.examples.vsmsymbols::m.o1" named "appearance:map:sbn.examples.vsmsymbols::m.o1"
         with
-            id "appearance:map:ddn.examples.vsmsymbols::m.o1"
+            id "appearance:map:sbn.examples.vsmsymbols::m.o1"

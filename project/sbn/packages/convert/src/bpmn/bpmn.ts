@@ -1,4 +1,4 @@
-// BPMN 2.0 XML (.bpmn: Camunda, Bizagi, bpmn.io, Signavio, draw.io exports) → DDN. A process or collaboration becomes
+// BPMN 2.0 XML (.bpmn: Camunda, Bizagi, bpmn.io, Signavio, draw.io exports) → SBN. A process or collaboration becomes
 // bpmn.process@1, a choreography bpmn.choreography@1, a conversation bpmn.conversation@1. Meaning is carried; styling and
 // vendor extensions are reported; positions from the diagram interchange (BPMNShape bounds) are kept as pinned.
 import { Names, Notes, q, Writer, type ConversionResult } from '../common.js';
@@ -33,7 +33,7 @@ const NO_END = new Set(['timer', 'conditional', 'link', 'parallel_multiple']);
 /** Top-level declarations that are not diagrams and are not drawn. */
 const DECLARATIONS = new Set(['message', 'itemDefinition', 'error', 'escalation', 'signal', 'dataStore', 'category', 'resource', 'import', 'extension', 'endPoint', 'interface', 'partnerRole', 'partnerEntity', 'expression', 'correlationProperty', 'relationship', 'extensionElements', 'documentation', 'BPMNDiagram', 'messageEventDefinition', 'timerEventDefinition', 'errorEventDefinition', 'escalationEventDefinition', 'signalEventDefinition', 'conditionalEventDefinition', 'linkEventDefinition', 'compensateEventDefinition', 'cancelEventDefinition', 'terminateEventDefinition', 'eventDefinition', 'process', 'collaboration', 'choreography', 'globalConversation']);
 
-/** DDN's own sizes for symbols whose label sits outside the shape (presentation/src/node-dimensions.ts). */
+/** SBN's own sizes for symbols whose label sits outside the shape (presentation/src/node-dimensions.ts). */
 const DEFAULT_SIZE: Record<string, { width: number; height: number }> = { 'flow.start': { width: 54, height: 54 }, 'flow.end': { width: 54, height: 54 }, 'flow.intermediate': { width: 54, height: 54 }, 'flow.gateway': { width: 88, height: 80 } };
 const DATA_ROLES = new Set(['flow.dataobject', 'flow.datainput', 'flow.dataoutput', 'flow.datastore']);
 const round = (value: number): number => Math.round(value * 100) / 100;
@@ -50,9 +50,9 @@ const clean = (value: string | undefined): string => {
     capped = true;
     return text.slice(0, MAX_TEXT);
 };
-const failure = (note: string, line = 1): ConversionResult => ({ ddn: '', diagram: 'bpmn', report: [{ line, kind: 'unsupported', message: note }] });
+const failure = (note: string, line = 1): ConversionResult => ({ sbn: '', diagram: 'bpmn', report: [{ line, kind: 'unsupported', message: note }] });
 
-/** Convert BPMN 2.0 XML to DDN. Never throws; what cannot be converted is in the report. */
+/** Convert BPMN 2.0 XML to SBN. Never throws; what cannot be converted is in the report. */
 export function fromBpmn(text: string, options: BpmnOptions = {}): ConversionResult {
     try {
         return convert(String(text ?? ''), options);
@@ -73,8 +73,8 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
     const xml = parseXml(text);
     for (const p of xml.problems) { if (/^A DOCTYPE/.test(p.message)) notes.dropped(p.line, p.message); else notes.unsupported(p.line, p.message); }
     const root = xml.root;
-    if (!root) return { ddn: '', diagram: 'bpmn', report: [...notes.list, ...(text.trim() ? [] : [{ line: 1, kind: 'unsupported' as const, message: 'The file is empty' }]), ...(text.trim() && !notes.list.length ? [{ line: 1, kind: 'unsupported' as const, message: 'No XML element was found' }] : [])] };
-    if (root.local !== 'definitions') return { ddn: '', diagram: 'bpmn', report: [...notes.list, { line: root.line, kind: 'unsupported', message: `Not a BPMN 2.0 file: the root element is <${root.name}>, not <definitions>` }] };
+    if (!root) return { sbn: '', diagram: 'bpmn', report: [...notes.list, ...(text.trim() ? [] : [{ line: 1, kind: 'unsupported' as const, message: 'The file is empty' }]), ...(text.trim() && !notes.list.length ? [{ line: 1, kind: 'unsupported' as const, message: 'No XML element was found' }] : [])] };
+    if (root.local !== 'definitions') return { sbn: '', diagram: 'bpmn', report: [...notes.list, { line: root.line, kind: 'unsupported', message: `Not a BPMN 2.0 file: the root element is <${root.name}>, not <definitions>` }] };
 
     // ----- Index ids, diagram interchange, styling and vendor extensions -----
     const byId = new Map<string, XNode>();
@@ -93,11 +93,11 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
             if (colon < 0 || key.startsWith('xmlns')) continue;
             const prefix = key.slice(0, colon), uri = namespaces.get(prefix) ?? '';
             if (STANDARD_PREFIXES.has(prefix)) continue;
-            if (prefix === 'bioc' || prefix === 'color' || /biocolor|\/color\//i.test(uri)) once('dropped', 'style:colour', node.line, 'Colours (' + prefix + ': attributes) are not carried; DDN themes its own colours');
+            if (prefix === 'bioc' || prefix === 'color' || /biocolor|\/color\//i.test(uri)) once('dropped', 'style:colour', node.line, 'Colours (' + prefix + ': attributes) are not carried; SBN themes its own colours');
             else if (!/omg\.org|w3\.org/i.test(uri) || /camunda|zeebe|signavio|modeler/i.test(prefix)) once('dropped', 'vendor:' + prefix, node.line, `Vendor attributes (${prefix}:) are not carried`);
         }
         if (node.local === 'extensionElements') once('dropped', 'extensionElements', node.line, 'Extension elements (vendor content such as listeners, forms, properties, input/output mappings) are not carried');
-        if (node.local === 'BPMNLabel' || node.local === 'BPMNLabelStyle') once('dropped', 'labelstyle', node.line, 'Label positions and fonts are not carried; DDN places and styles its own labels');
+        if (node.local === 'BPMNLabel' || node.local === 'BPMNLabelStyle') once('dropped', 'labelstyle', node.line, 'Label positions and fonts are not carried; SBN places and styles its own labels');
         if (node.local === 'BPMNPlane') plane = attr(node, 'bpmnElement') ?? '';
         if (node.local === 'BPMNShape') {
             const ref = attr(node, 'bpmnElement'), box = kid(node, 'Bounds');
@@ -134,13 +134,13 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         else if (child.local === 'globalConversation') once('unsupported', 'globalConversation', child.line, 'A globalConversation is not converted');
         else if (!DECLARATIONS.has(child.local) && !['globalTask', 'globalUserTask', 'globalScriptTask', 'globalManualTask', 'globalBusinessRuleTask', 'globalChoreographyTask', 'callableElement'].includes(child.local)) once('unsupported', 'top:' + child.local, child.line, `Top-level element <${child.name}> is not understood and was ignored`);
     }
-    if (!diagrams.length) return { ddn: '', diagram: 'bpmn', report: [...notes.list, { line: root.line, kind: 'unsupported', message: 'The file has no process, collaboration, choreography or conversation to convert' }] };
+    if (!diagrams.length) return { sbn: '', diagram: 'bpmn', report: [...notes.list, { line: root.line, kind: 'unsupported', message: 'The file has no process, collaboration, choreography or conversation to convert' }] };
     let chosen = 0;
     const want = options.diagram;
     if (typeof want === 'number') chosen = Number.isInteger(want) ? want - 1 : -1;
     else if (typeof want === 'string' && want !== '') { const byIdIndex = diagrams.findIndex(d => d.id === want); chosen = byIdIndex >= 0 ? byIdIndex : /^\d+$/.test(want) ? Number(want) - 1 : -1; }
     const diagram = diagrams[chosen];
-    if (!diagram) return { ddn: '', diagram: 'bpmn', report: [...notes.list, { line: root.line, kind: 'unsupported', message: `Diagram ${String(want)} does not exist; the file has ${diagrams.length}: ${diagrams.map((d, i) => `${i + 1} = ${d.kind} ${d.id || '(no id)'}`).join(', ')}` }] };
+    if (!diagram) return { sbn: '', diagram: 'bpmn', report: [...notes.list, { line: root.line, kind: 'unsupported', message: `Diagram ${String(want)} does not exist; the file has ${diagrams.length}: ${diagrams.map((d, i) => `${i + 1} = ${d.kind} ${d.id || '(no id)'}`).join(', ')}` }] };
     diagrams.forEach((d, i) => { if (i !== chosen) notes.dropped(d.el.line, `The ${d.kind} ${d.title ? `"${d.title}" ` : ''}${d.id ? `(${d.id}) ` : ''}was not converted; choose it with the diagram option (${i + 1})`); });
 
     // Shapes of the chosen diagram: planes naming the diagram or one of its processes. Planes of collapsed sub-processes
@@ -314,11 +314,11 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         const node = addNode(el, role, title, region, {});
         if (!node) return;
         const position = local === 'boundaryEvent' ? 'boundary' : local === 'startEvent' ? 'start' : local === 'endEvent' ? 'end' : 'intermediate';
-        // BPMN allows error and compensation start events inside an event subprocess, and DDN accepts them there (the region that holds the subprocess's contents is scoped to it).
+        // BPMN allows error and compensation start events inside an event subprocess, and SBN accepts them there (the region that holds the subprocess's contents is scoped to it).
         const host = region ? regions.get(region)?.parentNode : undefined;
         const inEventSubprocess = !!host && (nodes.get(host)?.meta?.x_activity as Record<string, unknown> | undefined)?.event_subprocess === true;
         if (position === 'start' && NO_START.has(type) && !(inEventSubprocess && (type === 'error' || type === 'compensation')) || position === 'end' && NO_END.has(type)) {
-            notes.approximated(el.line, `${titleOf(node)}: DDN does not allow a ${type} trigger on a ${position} event; the event is drawn without its trigger and the trigger is named in its description`);
+            notes.approximated(el.line, `${titleOf(node)}: SBN does not allow a ${type} trigger on a ${position} event; the event is drawn without its trigger and the trigger is named in its description`);
             description = (description ?? type[0]!.toUpperCase() + type.slice(1)) + ` (${position} event trigger not drawn)`;
             type = 'none';
         }
@@ -351,7 +351,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
             while (used.has(candidate)) candidate = `${band} (${i++})`;
             used.add(candidate); bands.push(candidate);
         }
-        if (bands.length > 6) { notes.approximated(el.line, `Choreography task "${title ?? el.local}" has ${bands.length} participants; DDN allows six, the rest were left out`); bands.length = 6; }
+        if (bands.length > 6) { notes.approximated(el.line, `Choreography task "${title ?? el.local}" has ${bands.length} participants; SBN allows six, the rest were left out`); bands.length = 6; }
         const node = addNode(el, 'flow.choreotask', title, region);
         if (!node) return;
         node.meta = { x_bands: bands, ...activityMeta(attr(el, 'loopType') ? loopTypeEl(el) : el, el.local === 'callChoreography' ? { call: true } : el.local === 'subChoreography' ? { collapsed: !el.children.some(c => Object.hasOwn(TASKS, c.local) || c.local === 'choreographyTask') } : {}) };
@@ -392,7 +392,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         const hasLanes = laneSets.some(l => kids(l, 'lane').length);
         if (!wrapper && hasLanes) {
             wrapper = addRegion(process, undefined, ' pool', 'pool:' + (attr(process, 'id') ?? process.line));
-            notes.approximated(process.line, 'This process has lanes but no pool; its lanes are drawn inside a pool frame (DDN checks that flows do not cross pools)');
+            notes.approximated(process.line, 'This process has lanes but no pool; its lanes are drawn inside a pool frame (SBN checks that flows do not cross pools)');
         }
         const startAt = order.length;
         readFlowElements(process, wrapper?.key);
@@ -469,7 +469,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
     for (const { el } of flows) {
         const from = attr(el, 'sourceRef') ?? '', to = attr(el, 'targetRef') ?? '', id = attr(el, 'id') ?? '';
         if (!nodes.has(from) || !nodes.has(to)) { notes.unsupported(el.line, `Sequence flow "${id}" refers to ${!nodes.has(from) ? `a missing source "${from}"` : `a missing target "${to}"`}; not drawn`); continue; }
-        if (!SEQ_OK.has(roleOf(from)!) || !SEQ_OK.has(roleOf(to)!)) { notes.unsupported(el.line, `Sequence flow "${id}" connects ${describeRole(roleOf(from))} and ${describeRole(roleOf(to))}, which DDN does not allow; not drawn`); continue; }
+        if (!SEQ_OK.has(roleOf(from)!) || !SEQ_OK.has(roleOf(to)!)) { notes.unsupported(el.line, `Sequence flow "${id}" connects ${describeRole(roleOf(from))} and ${describeRole(roleOf(to))}, which SBN does not allow; not drawn`); continue; }
         if (from === to) { notes.unsupported(el.line, `Sequence flow "${id}" leads from "${idOf(from)}" to itself; not drawn`); continue; }
         const pa = poolOf(nodes.get(from)), pb = poolOf(nodes.get(to));
         if (pa && pb && pa !== pb) { notes.unsupported(el.line, `Sequence flow "${id}" crosses from the pool of "${idOf(from)}" to another pool; sequence flow cannot cross pools, not drawn`); continue; }
@@ -512,9 +512,9 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         const sref = attr(el, 'sourceRef') ?? '', tref = attr(el, 'targetRef') ?? '', id = attr(el, 'id') ?? '';
         const from = endpointFor(sref, el.line), to = endpointFor(tref, el.line);
         if (!from || !to) { notes.unsupported(el.line, `Message flow "${id}" refers to ${!from ? `a missing source "${sref}"` : `a missing target "${tref}"`}; not drawn`); continue; }
-        if (!MSG_OK.has(roleOf(from)!) || !MSG_OK.has(roleOf(to)!)) { notes.unsupported(el.line, `Message flow "${id}" connects ${describeRole(roleOf(from))} "${idOf(from)}" and ${describeRole(roleOf(to))} "${idOf(to)}"; DDN message flows end only at events, activities and gateways, so it is not drawn`); continue; }
+        if (!MSG_OK.has(roleOf(from)!) || !MSG_OK.has(roleOf(to)!)) { notes.unsupported(el.line, `Message flow "${id}" connects ${describeRole(roleOf(from))} "${idOf(from)}" and ${describeRole(roleOf(to))} "${idOf(to)}"; SBN message flows end only at events, activities and gateways, so it is not drawn`); continue; }
         const pa = poolOf(nodes.get(from)), pb = poolOf(nodes.get(to));
-        if (pa && pa === pb) { notes.unsupported(el.line, `Message flow "${id}" stays inside one pool; DDN message flows must cross pools, not drawn`); continue; }
+        if (pa && pa === pb) { notes.unsupported(el.line, `Message flow "${id}" stays inside one pool; SBN message flows must cross pools, not drawn`); continue; }
         const edge: BEdge = { role: 'bpmn.messageflow', from, to, line: el.line };
         const title = messageFlowTitle(el);
         if (title) edge.title = title;
@@ -535,7 +535,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         }
         const a = nodes.get(sref), b = nodes.get(tref);
         if (!a || !b) { notes.unsupported(el.line, `Association "${id}" refers to a missing element; not drawn`); continue; }
-        if (!ASSOC_OK.has(a.role) || !ASSOC_OK.has(b.role)) { notes.dropped(el.line, `The association line between ${describeRole(a.role)} "${idOf(a.key)}" and ${describeRole(b.role)} "${idOf(b.key)}" is not drawn (DDN associations do not end at groups); the elements stay where they are`); continue; }
+        if (!ASSOC_OK.has(a.role) || !ASSOC_OK.has(b.role)) { notes.dropped(el.line, `The association line between ${describeRole(a.role)} "${idOf(a.key)}" and ${describeRole(b.role)} "${idOf(b.key)}" is not drawn (SBN associations do not end at groups); the elements stay where they are`); continue; }
         if (a.key === b.key) continue;
         if (attr(el, 'associationDirection') && attr(el, 'associationDirection') !== 'None' && !associationDirectionLine) associationDirectionLine = el.line;
         edges.push({ role: 'bpmn.association', from: a.key, to: b.key, line: el.line });
@@ -552,7 +552,7 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         edges.push(input ? { role: 'bpmn.association', from: data.key, to: owner, line: el.line } : { role: 'bpmn.association', from: owner, to: data.key, line: el.line });
     }
 
-    // ----- Make it verify: repair or omit what the DDN rules forbid -----
+    // ----- Make it verify: repair or omit what the SBN rules forbid -----
     const omitNode = (node: BNode, why: string, kind: 'unsupported' | 'approximated' = 'unsupported'): void => {
         notes[kind](node.line, `${titleOf(node)}: ${why}`);
         nodes.delete(node.key);
@@ -585,16 +585,16 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
                 again = true; break;
             }
             if (!ins.length || !outs.length) { omitNode(node, `a gateway needs flow coming in and going out to split or join; this one has ${ins.length} in and ${outs.length} out, so it is left out`); again = true; break; }
-            if (eventBased && (ins.length > 1 || outs.length < 2)) { omitNode(node, `DDN requires an event-based gateway to have one incoming and at least two outgoing flows; this one has ${ins.length} and ${outs.length}, so it is left out`); again = true; break; }
+            if (eventBased && (ins.length > 1 || outs.length < 2)) { omitNode(node, `SBN requires an event-based gateway to have one incoming and at least two outgoing flows; this one has ${ins.length} and ${outs.length}, so it is left out`); again = true; break; }
         }
     }
     for (const node of [...order]) if (node.role === 'flow.choreotask') {
         const bands = (node.meta.x_bands as string[] | undefined) ?? [];
         if (bands.length < 2) { omitNode(node, `a choreography task needs at least two participants; this one has ${bands.length}, so it is left out`); }
     }
-    if (throwLine) notes.approximated(throwLine, 'Intermediate throw events with a trigger are drawn like catching events (DDN has no filled glyph for them)');
+    if (throwLine) notes.approximated(throwLine, 'Intermediate throw events with a trigger are drawn like catching events (SBN has no filled glyph for them)');
 
-    // ----- Write DDN -----
+    // ----- Write SBN -----
     const out = new Writer();
     const title = diagram.title || ({ process: 'Process', collaboration: 'Collaboration', choreography: 'Choreography', conversation: 'Conversation' } as Record<Kind, string>)[diagram.kind];
     const viewName = names.fresh(title);
@@ -640,8 +640,8 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
         // Position, size and pinned written on the element itself belong to its one appearance in this view; a separate `use`
         // would add a second occurrence next to the automatically placed one.
         if (usePositions && node.bounds) {
-            // DDN clips the label of a pinned event or gateway to the pinned size (the label sits outside the shape), so these keep
-            // their centre and take DDN's own size; every other element keeps its exact position and size.
+            // SBN clips the label of a pinned event or gateway to the pinned size (the label sits outside the shape), so these keep
+            // their centre and take SBN's own size; every other element keeps its exact position and size.
             const own = DEFAULT_SIZE[node.role];
             const b = node.bounds;
             if (own) Object.assign(body, { position: { x: round(b.x + (b.width - own.width) / 2), y: round(b.y + (b.height - own.height) / 2) }, pinned: true });
@@ -666,14 +666,14 @@ function convert(text: string, options: BpmnOptions): ConversionResult {
     if (usePositions) {
         if (widened) notes.approximated(widened, 'Data objects and stores are widened (same centre) where their name would be clipped at the pinned width');
         const resized = finalNodes.find(n => n.bounds && DEFAULT_SIZE[n.role] && (n.bounds.width !== DEFAULT_SIZE[n.role]!.width || n.bounds.height !== DEFAULT_SIZE[n.role]!.height));
-        if (resized) notes.approximated(resized.line, 'Events and gateways are drawn at DDN\'s own size, centred where the source has them (a pinned size would clip their labels); all other elements keep their exact position and size');
+        if (resized) notes.approximated(resized.line, 'Events and gateways are drawn at SBN\'s own size, centred where the source has them (a pinned size would clip their labels); all other elements keep their exact position and size');
         const missing = finalNodes.filter(n => !n.bounds).length;
-        if (positioned && missing) notes.approximated(finalNodes.find(n => !n.bounds)!.line, `${missing} element${missing === 1 ? ' has' : 's have'} no position in the file; DDN places ${missing === 1 ? 'it' : 'them'} itself while the others keep their pinned positions (the automatic placement does not know the pinned layout and can overlap it)`);
-        if (waypointLine) notes.approximated(waypointLine, 'Connection routes (waypoints) are not carried; DDN routes connections itself');
-    } else if (waypointLine) notes.approximated(waypointLine, 'Connection routes (waypoints) are not carried; DDN routes connections itself');
+        if (positioned && missing) notes.approximated(finalNodes.find(n => !n.bounds)!.line, `${missing} element${missing === 1 ? ' has' : 's have'} no position in the file; SBN places ${missing === 1 ? 'it' : 'them'} itself while the others keep their pinned positions (the automatic placement does not know the pinned layout and can overlap it)`);
+        if (waypointLine) notes.approximated(waypointLine, 'Connection routes (waypoints) are not carried; SBN routes connections itself');
+    } else if (waypointLine) notes.approximated(waypointLine, 'Connection routes (waypoints) are not carried; SBN routes connections itself');
     if (capped) notes.approximated(diagram.el.line, `Names and text longer than ${MAX_TEXT} characters were shortened`);
-    if (!finalNodes.length) return { ddn: '', diagram: diagram.kind, report: [...notes.list, { line: diagram.el.line, kind: 'unsupported', message: 'The diagram has no elements that could be converted' }] };
-    return { ddn: out.toString(), diagram: diagram.kind, profile: PROFILES[diagram.kind], report: notes.list };
+    if (!finalNodes.length) return { sbn: '', diagram: diagram.kind, report: [...notes.list, { line: diagram.el.line, kind: 'unsupported', message: 'The diagram has no elements that could be converted' }] };
+    return { sbn: out.toString(), diagram: diagram.kind, profile: PROFILES[diagram.kind], report: notes.list };
 }
 
 function isInside(node: XNode, ancestor: XNode): boolean {

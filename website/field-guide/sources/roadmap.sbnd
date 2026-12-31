@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:roadmap"
     with
@@ -16,9 +16,9 @@ publication "publication:roadmap"
             minimum_text 10.666666666666666
 
 
-element "ddn.fieldguide.roadmap::phases.discover" as "flow.process"
+element "sbn.fieldguide.roadmap::phases.discover" as "flow.process"
     with
-        id "ddn.fieldguide.roadmap::phases.discover"
+        id "sbn.fieldguide.roadmap::phases.discover"
         title "Discover"
         metadata
             x_record
@@ -27,9 +27,9 @@ element "ddn.fieldguide.roadmap::phases.discover" as "flow.process"
                 status "Complete"
 
 
-element "ddn.fieldguide.roadmap::phases.foundation" as "flow.process"
+element "sbn.fieldguide.roadmap::phases.foundation" as "flow.process"
     with
-        id "ddn.fieldguide.roadmap::phases.foundation"
+        id "sbn.fieldguide.roadmap::phases.foundation"
         title "Foundation"
         metadata
             x_record
@@ -38,9 +38,9 @@ element "ddn.fieldguide.roadmap::phases.foundation" as "flow.process"
                 status "Complete"
 
 
-element "ddn.fieldguide.roadmap::phases.build" as "flow.process"
+element "sbn.fieldguide.roadmap::phases.build" as "flow.process"
     with
-        id "ddn.fieldguide.roadmap::phases.build"
+        id "sbn.fieldguide.roadmap::phases.build"
         title "Build out"
         metadata
             x_record
@@ -49,9 +49,9 @@ element "ddn.fieldguide.roadmap::phases.build" as "flow.process"
                 status "In progress"
 
 
-element "ddn.fieldguide.roadmap::phases.harden" as "flow.process"
+element "sbn.fieldguide.roadmap::phases.harden" as "flow.process"
     with
-        id "ddn.fieldguide.roadmap::phases.harden"
+        id "sbn.fieldguide.roadmap::phases.harden"
         title "Harden and launch"
         metadata
             x_record
@@ -60,43 +60,43 @@ element "ddn.fieldguide.roadmap::phases.harden" as "flow.process"
                 status "Planned"
 
 
-relation "ddn.fieldguide.roadmap::sequence.d_then_f" as "analysis.precedes"
+relation "sbn.fieldguide.roadmap::sequence.d_then_f" as "analysis.precedes"
     with
-        id "ddn.fieldguide.roadmap::sequence.d_then_f"
+        id "sbn.fieldguide.roadmap::sequence.d_then_f"
         title "Discovery gates foundation"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.roadmap::phases.discover"
+                    id "sbn.fieldguide.roadmap::phases.discover"
             item
                 definition
-                    id "ddn.fieldguide.roadmap::phases.foundation"
+                    id "sbn.fieldguide.roadmap::phases.foundation"
 
 
-relation "ddn.fieldguide.roadmap::sequence.f_then_b" as "analysis.precedes"
+relation "sbn.fieldguide.roadmap::sequence.f_then_b" as "analysis.precedes"
     with
-        id "ddn.fieldguide.roadmap::sequence.f_then_b"
+        id "sbn.fieldguide.roadmap::sequence.f_then_b"
         title "Foundation gates build"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.roadmap::phases.foundation"
+                    id "sbn.fieldguide.roadmap::phases.foundation"
             item
                 definition
-                    id "ddn.fieldguide.roadmap::phases.build"
+                    id "sbn.fieldguide.roadmap::phases.build"
 
 
-relation "ddn.fieldguide.roadmap::sequence.b_then_h" as "analysis.precedes"
+relation "sbn.fieldguide.roadmap::sequence.b_then_h" as "analysis.precedes"
     with
-        id "ddn.fieldguide.roadmap::sequence.b_then_h"
+        id "sbn.fieldguide.roadmap::sequence.b_then_h"
         title "Build gates hardening"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.roadmap::phases.build"
+                    id "sbn.fieldguide.roadmap::phases.build"
             item
                 definition
-                    id "ddn.fieldguide.roadmap::phases.harden"
+                    id "sbn.fieldguide.roadmap::phases.harden"
 
 
 view "roadmap" as "timeline.basic@1"
@@ -114,21 +114,21 @@ view "roadmap" as "timeline.basic@1"
             options
                 records
                     item
-                        id "ddn.fieldguide.roadmap::phases.discover"
+                        id "sbn.fieldguide.roadmap::phases.discover"
                     item
-                        id "ddn.fieldguide.roadmap::phases.foundation"
+                        id "sbn.fieldguide.roadmap::phases.foundation"
                     item
-                        id "ddn.fieldguide.roadmap::phases.build"
+                        id "sbn.fieldguide.roadmap::phases.build"
                     item
-                        id "ddn.fieldguide.roadmap::phases.harden"
+                        id "sbn.fieldguide.roadmap::phases.harden"
                 start "metadata.x_record.start"
                 end "metadata.x_record.end"
                 dependencies
                     item
-                        id "ddn.fieldguide.roadmap::sequence.d_then_f"
+                        id "sbn.fieldguide.roadmap::sequence.d_then_f"
                     item
-                        id "ddn.fieldguide.roadmap::sequence.f_then_b"
+                        id "sbn.fieldguide.roadmap::sequence.f_then_b"
                     item
-                        id "ddn.fieldguide.roadmap::sequence.b_then_h"
+                        id "sbn.fieldguide.roadmap::sequence.b_then_h"
                 width 1250
                 label "title"

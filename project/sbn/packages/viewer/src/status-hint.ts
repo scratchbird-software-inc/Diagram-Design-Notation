@@ -14,7 +14,7 @@ export function statusHint(state: string): string {
 export function installStatusHint(surface: SVGSVGElement, overlays: HTMLElement, id: string) {
     const document = surface.ownerDocument, tooltip = document.createElement('div');
     tooltip.id = id; tooltip.setAttribute('role', 'tooltip'); tooltip.hidden = true;
-    tooltip.style.cssText = 'position:absolute;z-index:20;pointer-events:none;max-width:min(300px,calc(100% - 16px));box-sizing:border-box;padding:8px 10px;border:1px solid var(--ddn-ui-border);border-radius:8px;background:var(--ddn-ui-surface);color:var(--ddn-ui-text);box-shadow:0 4px 14px #0003;font:12px/1.45 Inter,system-ui,sans-serif;overflow-wrap:anywhere';
+    tooltip.style.cssText = 'position:absolute;z-index:20;pointer-events:none;max-width:min(300px,calc(100% - 16px));box-sizing:border-box;padding:8px 10px;border:1px solid var(--sbn-ui-border);border-radius:8px;background:var(--sbn-ui-surface);color:var(--sbn-ui-text);box-shadow:0 4px 14px #0003;font:12px/1.45 Inter,system-ui,sans-serif;overflow-wrap:anywhere';
     overlays.append(tooltip);
     let hovered: Element | undefined, focused: Element | undefined, described: Element | undefined;
     const dot = (target: EventTarget | null): Element | undefined => (target as Element | null)?.closest?.('[data-status-dot]') ?? undefined;

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:overview"
     with
@@ -103,46 +103,46 @@ publication "publication:embedded"
             overflow "report"
 
 
-element "ddn.examples.customer-data::model.customer.customer_id" as "field"
+element "sbn.examples.customer-data::model.customer.customer_id" as "field"
     with
-        id "ddn.examples.customer-data::model.customer.customer_id"
+        id "sbn.examples.customer-data::model.customer.customer_id"
         title "customer_id"
         properties
             key "primary"
             domain
-                id "ddn.examples.customer-data::model.customer_identifier"
+                id "sbn.examples.customer-data::model.customer_identifier"
         content
             parent
-                id "urn:ddn:example:customer"
+                id "urn:sbn:example:customer"
             ordinal 0
             domain
-                id "ddn.examples.customer-data::model.customer_identifier"
+                id "sbn.examples.customer-data::model.customer_identifier"
             key "primary"
 
 
-element "ddn.examples.customer-data::model.customer.display_name" as "field"
+element "sbn.examples.customer-data::model.customer.display_name" as "field"
     with
-        id "ddn.examples.customer-data::model.customer.display_name"
+        id "sbn.examples.customer-data::model.customer.display_name"
         title "display_name"
         content
             parent
-                id "urn:ddn:example:customer"
+                id "urn:sbn:example:customer"
             ordinal 1
 
 
-element "ddn.examples.customer-data::model.customer.status" as "field"
+element "sbn.examples.customer-data::model.customer.status" as "field"
     with
-        id "ddn.examples.customer-data::model.customer.status"
+        id "sbn.examples.customer-data::model.customer.status"
         title "status"
         content
             parent
-                id "urn:ddn:example:customer"
+                id "urn:sbn:example:customer"
             ordinal 2
 
 
-element "urn:ddn:example:customer" as "table"
+element "urn:sbn:example:customer" as "table"
     with
-        id "urn:ddn:example:customer"
+        id "urn:sbn:example:customer"
         title "Customer"
         facets
             maturity
@@ -160,11 +160,11 @@ element "urn:ddn:example:customer" as "table"
                 layout_group "authoritative"
         members
             item
-                id "ddn.examples.customer-data::model.customer.customer_id"
+                id "sbn.examples.customer-data::model.customer.customer_id"
             item
-                id "ddn.examples.customer-data::model.customer.display_name"
+                id "sbn.examples.customer-data::model.customer.display_name"
             item
-                id "ddn.examples.customer-data::model.customer.status"
+                id "sbn.examples.customer-data::model.customer.status"
         data
             columns
                 item
@@ -190,7 +190,7 @@ element "urn:ddn:example:customer" as "table"
                     item "customer_id"
                     item null
                     item
-                        id "ddn.examples.customer-data::model.customer_identifier"
+                        id "sbn.examples.customer-data::model.customer_identifier"
                     item null
                     item "primary"
                     item null
@@ -210,47 +210,47 @@ element "urn:ddn:example:customer" as "table"
                     item null
 
 
-element "ddn.examples.customer-data::model.order.order_id" as "field"
+element "sbn.examples.customer-data::model.order.order_id" as "field"
     with
-        id "ddn.examples.customer-data::model.order.order_id"
+        id "sbn.examples.customer-data::model.order.order_id"
         title "order_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.customer-data::model.order"
+                id "sbn.examples.customer-data::model.order"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.customer-data::model.order.customer_id" as "field"
+element "sbn.examples.customer-data::model.order.customer_id" as "field"
     with
-        id "ddn.examples.customer-data::model.order.customer_id"
+        id "sbn.examples.customer-data::model.order.customer_id"
         title "customer_id"
         properties
             domain
-                id "ddn.examples.customer-data::model.customer_identifier"
+                id "sbn.examples.customer-data::model.customer_identifier"
         content
             parent
-                id "ddn.examples.customer-data::model.order"
+                id "sbn.examples.customer-data::model.order"
             ordinal 1
             domain
-                id "ddn.examples.customer-data::model.customer_identifier"
+                id "sbn.examples.customer-data::model.customer_identifier"
 
 
-element "ddn.examples.customer-data::model.order.ordered_at" as "field"
+element "sbn.examples.customer-data::model.order.ordered_at" as "field"
     with
-        id "ddn.examples.customer-data::model.order.ordered_at"
+        id "sbn.examples.customer-data::model.order.ordered_at"
         title "ordered_at"
         content
             parent
-                id "ddn.examples.customer-data::model.order"
+                id "sbn.examples.customer-data::model.order"
             ordinal 2
 
 
-element "ddn.examples.customer-data::model.order" as "table"
+element "sbn.examples.customer-data::model.order" as "table"
     with
-        id "ddn.examples.customer-data::model.order"
+        id "sbn.examples.customer-data::model.order"
         title "Order"
         facets
             maturity
@@ -262,11 +262,11 @@ element "ddn.examples.customer-data::model.order" as "table"
                 item "oltp"
         members
             item
-                id "ddn.examples.customer-data::model.order.order_id"
+                id "sbn.examples.customer-data::model.order.order_id"
             item
-                id "ddn.examples.customer-data::model.order.customer_id"
+                id "sbn.examples.customer-data::model.order.customer_id"
             item
-                id "ddn.examples.customer-data::model.order.ordered_at"
+                id "sbn.examples.customer-data::model.order.ordered_at"
         data
             columns
                 item
@@ -299,7 +299,7 @@ element "ddn.examples.customer-data::model.order" as "table"
                     item "customer_id"
                     item null
                     item
-                        id "ddn.examples.customer-data::model.customer_identifier"
+                        id "sbn.examples.customer-data::model.customer_identifier"
                     item null
                     item null
                     item null
@@ -312,9 +312,9 @@ element "ddn.examples.customer-data::model.order" as "table"
                     item null
 
 
-element "ddn.examples.customer-data::model.customer_identifier" as "domain"
+element "sbn.examples.customer-data::model.customer_identifier" as "domain"
     with
-        id "ddn.examples.customer-data::model.customer_identifier"
+        id "sbn.examples.customer-data::model.customer_identifier"
         title "Customer identifier"
         content
             meaning "Identifies a customer in the registry"
@@ -328,19 +328,19 @@ element "ddn.examples.customer-data::model.customer_identifier" as "domain"
                 format "plain"
 
 
-element "ddn.examples.customer-data::model.customers" as "sample"
+element "sbn.examples.customer-data::model.customers" as "sample"
     with
-        id "ddn.examples.customer-data::model.customers"
+        id "sbn.examples.customer-data::model.customers"
         title "Synthetic customer records"
         properties
             mode "synthetic"
             columns
                 item
-                    id "ddn.examples.customer-data::model.customer.customer_id"
+                    id "sbn.examples.customer-data::model.customer.customer_id"
                 item
-                    id "ddn.examples.customer-data::model.customer.display_name"
+                    id "sbn.examples.customer-data::model.customer.display_name"
                 item
-                    id "ddn.examples.customer-data::model.customer.status"
+                    id "sbn.examples.customer-data::model.customer.status"
             rows
                 item
                     item "C001"
@@ -372,9 +372,9 @@ element "ddn.examples.customer-data::model.customers" as "sample"
                     item "Suspended"
 
 
-relation "ddn.examples.customer-data::model.order_customer" as "ref"
+relation "sbn.examples.customer-data::model.order_customer" as "ref"
     with
-        id "ddn.examples.customer-data::model.order_customer"
+        id "sbn.examples.customer-data::model.order_customer"
         title "references"
         properties
             source_mark "zeromany"
@@ -382,66 +382,66 @@ relation "ddn.examples.customer-data::model.order_customer" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.examples.customer-data::model.order"
+                    id "sbn.examples.customer-data::model.order"
                 member
-                    id "ddn.examples.customer-data::model.order.customer_id"
+                    id "sbn.examples.customer-data::model.order.customer_id"
             item
                 definition
-                    id "urn:ddn:example:customer"
+                    id "urn:sbn:example:customer"
                 member
-                    id "ddn.examples.customer-data::model.customer.customer_id"
+                    id "sbn.examples.customer-data::model.customer.customer_id"
 
 
-relation "ddn.examples.customer-data::model.customer_domain" as "domain"
+relation "sbn.examples.customer-data::model.customer_domain" as "domain"
     with
-        id "ddn.examples.customer-data::model.customer_domain"
+        id "sbn.examples.customer-data::model.customer_domain"
         title "uses semantic domain"
         endpoints
             item
                 definition
-                    id "urn:ddn:example:customer"
+                    id "urn:sbn:example:customer"
                 member
-                    id "ddn.examples.customer-data::model.customer.customer_id"
+                    id "sbn.examples.customer-data::model.customer.customer_id"
             item
                 definition
-                    id "ddn.examples.customer-data::model.customer_identifier"
+                    id "sbn.examples.customer-data::model.customer_identifier"
 
 
-relation "ddn.examples.customer-data::model.order_domain" as "domain"
+relation "sbn.examples.customer-data::model.order_domain" as "domain"
     with
-        id "ddn.examples.customer-data::model.order_domain"
+        id "sbn.examples.customer-data::model.order_domain"
         title "uses semantic domain"
         endpoints
             item
                 definition
-                    id "ddn.examples.customer-data::model.order"
+                    id "sbn.examples.customer-data::model.order"
                 member
-                    id "ddn.examples.customer-data::model.order.customer_id"
+                    id "sbn.examples.customer-data::model.order.customer_id"
             item
                 definition
-                    id "ddn.examples.customer-data::model.customer_identifier"
+                    id "sbn.examples.customer-data::model.customer_identifier"
 
 
-view "overview" as "ddn@1"
+view "overview" as "sbn@1"
     with
         id "overview"
         title "Customer data / a shared model"
         selection
             include
                 item
-                    id "urn:ddn:example:customer"
+                    id "urn:sbn:example:customer"
                 item
-                    id "ddn.examples.customer-data::model.order"
+                    id "sbn.examples.customer-data::model.order"
                 item
-                    id "ddn.examples.customer-data::model.customer_identifier"
+                    id "sbn.examples.customer-data::model.customer_identifier"
                 item
-                    id "ddn.examples.customer-data::model.customers"
+                    id "sbn.examples.customer-data::model.customers"
                 item
-                    id "ddn.examples.customer-data::model.order_customer"
+                    id "sbn.examples.customer-data::model.order_customer"
                 item
-                    id "ddn.examples.customer-data::model.customer_domain"
+                    id "sbn.examples.customer-data::model.customer_domain"
                 item
-                    id "ddn.examples.customer-data::model.order_domain"
+                    id "sbn.examples.customer-data::model.order_domain"
         layout
             algorithm "grid"
             gap 80
@@ -457,9 +457,9 @@ view "overview" as "ddn@1"
         publication
             id "publication:overview"
 
-    use "urn:ddn:example:customer" named "appearance:overview:urn:ddn:example:customer"
+    use "urn:sbn:example:customer" named "appearance:overview:urn:sbn:example:customer"
         with
-            id "appearance:overview:urn:ddn:example:customer"
+            id "appearance:overview:urn:sbn:example:customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -471,9 +471,9 @@ view "overview" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.customer-data::model.order" named "appearance:overview:ddn.examples.customer-data::model.order"
+    use "sbn.examples.customer-data::model.order" named "appearance:overview:sbn.examples.customer-data::model.order"
         with
-            id "appearance:overview:ddn.examples.customer-data::model.order"
+            id "appearance:overview:sbn.examples.customer-data::model.order"
             body "columns"
             column_visibility
                 field "shown"
@@ -485,46 +485,46 @@ view "overview" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.customer-data::model.customer_identifier" named "appearance:overview:ddn.examples.customer-data::model.customer_identifier"
+    use "sbn.examples.customer-data::model.customer_identifier" named "appearance:overview:sbn.examples.customer-data::model.customer_identifier"
         with
-            id "appearance:overview:ddn.examples.customer-data::model.customer_identifier"
+            id "appearance:overview:sbn.examples.customer-data::model.customer_identifier"
             body "notes"
 
-    use "ddn.examples.customer-data::model.customers" named "appearance:overview:ddn.examples.customer-data::model.customers"
+    use "sbn.examples.customer-data::model.customers" named "appearance:overview:sbn.examples.customer-data::model.customers"
         with
-            id "appearance:overview:ddn.examples.customer-data::model.customers"
+            id "appearance:overview:sbn.examples.customer-data::model.customers"
             body "columns"
 
-    use "ddn.examples.customer-data::model.order_customer" named "appearance:overview:ddn.examples.customer-data::model.order_customer"
+    use "sbn.examples.customer-data::model.order_customer" named "appearance:overview:sbn.examples.customer-data::model.order_customer"
         with
-            id "appearance:overview:ddn.examples.customer-data::model.order_customer"
+            id "appearance:overview:sbn.examples.customer-data::model.order_customer"
 
-    use "ddn.examples.customer-data::model.customer_domain" named "appearance:overview:ddn.examples.customer-data::model.customer_domain"
+    use "sbn.examples.customer-data::model.customer_domain" named "appearance:overview:sbn.examples.customer-data::model.customer_domain"
         with
-            id "appearance:overview:ddn.examples.customer-data::model.customer_domain"
+            id "appearance:overview:sbn.examples.customer-data::model.customer_domain"
 
-    use "ddn.examples.customer-data::model.order_domain" named "appearance:overview:ddn.examples.customer-data::model.order_domain"
+    use "sbn.examples.customer-data::model.order_domain" named "appearance:overview:sbn.examples.customer-data::model.order_domain"
         with
-            id "appearance:overview:ddn.examples.customer-data::model.order_domain"
+            id "appearance:overview:sbn.examples.customer-data::model.order_domain"
 
 
-view "compact" as "ddn@1"
+view "compact" as "sbn@1"
     with
         id "compact"
         title "Customer data / compact view"
         selection
             include
                 item
-                    id "ddn.examples.customer-data::model.order"
+                    id "sbn.examples.customer-data::model.order"
                 item
-                    id "urn:ddn:example:customer"
+                    id "urn:sbn:example:customer"
                 item
-                    id "ddn.examples.customer-data::model.order_customer"
+                    id "sbn.examples.customer-data::model.order_customer"
             exclude
                 item
-                    id "ddn.examples.customer-data::model.customer_domain"
+                    id "sbn.examples.customer-data::model.customer_domain"
                 item
-                    id "ddn.examples.customer-data::model.order_domain"
+                    id "sbn.examples.customer-data::model.order_domain"
         layout
             algorithm "grid"
             gap 80
@@ -539,9 +539,9 @@ view "compact" as "ddn@1"
         publication
             id "publication:compact"
 
-    use "ddn.examples.customer-data::model.order" named "appearance:compact:ddn.examples.customer-data::model.order"
+    use "sbn.examples.customer-data::model.order" named "appearance:compact:sbn.examples.customer-data::model.order"
         with
-            id "appearance:compact:ddn.examples.customer-data::model.order"
+            id "appearance:compact:sbn.examples.customer-data::model.order"
             body "title"
             column_visibility
                 field "shown"
@@ -553,9 +553,9 @@ view "compact" as "ddn@1"
             table
                 header false
 
-    use "urn:ddn:example:customer" named "appearance:compact:urn:ddn:example:customer"
+    use "urn:sbn:example:customer" named "appearance:compact:urn:sbn:example:customer"
         with
-            id "appearance:compact:urn:ddn:example:customer"
+            id "appearance:compact:urn:sbn:example:customer"
             body "title"
             column_visibility
                 field "shown"
@@ -567,28 +567,28 @@ view "compact" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.customer-data::model.order_customer" named "appearance:compact:ddn.examples.customer-data::model.order_customer"
+    use "sbn.examples.customer-data::model.order_customer" named "appearance:compact:sbn.examples.customer-data::model.order_customer"
         with
-            id "appearance:compact:ddn.examples.customer-data::model.order_customer"
+            id "appearance:compact:sbn.examples.customer-data::model.order_customer"
 
 
-view "print" as "ddn@1"
+view "print" as "sbn@1"
     with
         id "print"
         title "Customer data / print rendition"
         selection
             include
                 item
-                    id "ddn.examples.customer-data::model.order"
+                    id "sbn.examples.customer-data::model.order"
                 item
-                    id "urn:ddn:example:customer"
+                    id "urn:sbn:example:customer"
                 item
-                    id "ddn.examples.customer-data::model.order_customer"
+                    id "sbn.examples.customer-data::model.order_customer"
             exclude
                 item
-                    id "ddn.examples.customer-data::model.customer_domain"
+                    id "sbn.examples.customer-data::model.customer_domain"
                 item
-                    id "ddn.examples.customer-data::model.order_domain"
+                    id "sbn.examples.customer-data::model.order_domain"
         style
             theme "neutral"
             font "mono"
@@ -600,9 +600,9 @@ view "print" as "ddn@1"
         publication
             id "publication:print"
 
-    use "ddn.examples.customer-data::model.order" named "appearance:print:ddn.examples.customer-data::model.order"
+    use "sbn.examples.customer-data::model.order" named "appearance:print:sbn.examples.customer-data::model.order"
         with
-            id "appearance:print:ddn.examples.customer-data::model.order"
+            id "appearance:print:sbn.examples.customer-data::model.order"
             body "columns"
             column_visibility
                 field "shown"
@@ -614,9 +614,9 @@ view "print" as "ddn@1"
             table
                 header false
 
-    use "urn:ddn:example:customer" named "appearance:print:urn:ddn:example:customer"
+    use "urn:sbn:example:customer" named "appearance:print:urn:sbn:example:customer"
         with
-            id "appearance:print:urn:ddn:example:customer"
+            id "appearance:print:urn:sbn:example:customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -628,28 +628,28 @@ view "print" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.customer-data::model.order_customer" named "appearance:print:ddn.examples.customer-data::model.order_customer"
+    use "sbn.examples.customer-data::model.order_customer" named "appearance:print:sbn.examples.customer-data::model.order_customer"
         with
-            id "appearance:print:ddn.examples.customer-data::model.order_customer"
+            id "appearance:print:sbn.examples.customer-data::model.order_customer"
 
 
-view "embedded" as "ddn@1"
+view "embedded" as "sbn@1"
     with
         id "embedded"
         title "Customer data / minimal chrome for embedding"
         selection
             include
                 item
-                    id "ddn.examples.customer-data::model.order"
+                    id "sbn.examples.customer-data::model.order"
                 item
-                    id "urn:ddn:example:customer"
+                    id "urn:sbn:example:customer"
                 item
-                    id "ddn.examples.customer-data::model.order_customer"
+                    id "sbn.examples.customer-data::model.order_customer"
             exclude
                 item
-                    id "ddn.examples.customer-data::model.customer_domain"
+                    id "sbn.examples.customer-data::model.customer_domain"
                 item
-                    id "ddn.examples.customer-data::model.order_domain"
+                    id "sbn.examples.customer-data::model.order_domain"
         layout
             algorithm "grid"
             gap 80
@@ -663,9 +663,9 @@ view "embedded" as "ddn@1"
         publication
             id "publication:embedded"
 
-    use "ddn.examples.customer-data::model.order" named "appearance:embedded:ddn.examples.customer-data::model.order"
+    use "sbn.examples.customer-data::model.order" named "appearance:embedded:sbn.examples.customer-data::model.order"
         with
-            id "appearance:embedded:ddn.examples.customer-data::model.order"
+            id "appearance:embedded:sbn.examples.customer-data::model.order"
             body "columns"
             column_visibility
                 field "shown"
@@ -677,9 +677,9 @@ view "embedded" as "ddn@1"
             table
                 header false
 
-    use "urn:ddn:example:customer" named "appearance:embedded:urn:ddn:example:customer"
+    use "urn:sbn:example:customer" named "appearance:embedded:urn:sbn:example:customer"
         with
-            id "appearance:embedded:urn:ddn:example:customer"
+            id "appearance:embedded:urn:sbn:example:customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -691,6 +691,6 @@ view "embedded" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.customer-data::model.order_customer" named "appearance:embedded:ddn.examples.customer-data::model.order_customer"
+    use "sbn.examples.customer-data::model.order_customer" named "appearance:embedded:sbn.examples.customer-data::model.order_customer"
         with
-            id "appearance:embedded:ddn.examples.customer-data::model.order_customer"
+            id "appearance:embedded:sbn.examples.customer-data::model.order_customer"

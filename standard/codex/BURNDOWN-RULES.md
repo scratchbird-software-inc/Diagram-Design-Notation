@@ -32,7 +32,7 @@ On a day (`metadata.x_burndown`):
 | `ideal` | Optional. A number that is not negative: the author's own ideal-line value for that day. It is never derived |
 
 The days are plotted **in the order written**, evenly spaced. The schema accepts a number or text in each field so that a wrong value is the diagnostic
-`DDN-BURNDOWN-NUMBER` and not a schema error.
+`SBN-BURNDOWN-NUMBER` and not a schema error.
 
 ## The axis
 
@@ -57,11 +57,11 @@ The drawing arithmetic is in `standard/presentation/rendering-burndown.md`. Exis
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-BURNDOWN-DAY` | missing: error in a review, warning while drafting | a day element has no `day` |
-| `DDN-BURNDOWN-NUMBER` | error | `remaining` or `ideal` is present but is not a finite number, or is negative |
-| `DDN-BURNDOWN-EMPTY` | warning | the chart has no day elements |
-| `DDN-BURNDOWN-DUPLICATE` | warning | two day elements have the same `day` text |
-| `DDN-BURNDOWN-IDEAL` | warning | some days have an `ideal` and others do not, so the dashed line would have gaps |
+| `SBN-BURNDOWN-DAY` | missing: error in a review, warning while drafting | a day element has no `day` |
+| `SBN-BURNDOWN-NUMBER` | error | `remaining` or `ideal` is present but is not a finite number, or is negative |
+| `SBN-BURNDOWN-EMPTY` | warning | the chart has no day elements |
+| `SBN-BURNDOWN-DUPLICATE` | warning | two day elements have the same `day` text |
+| `SBN-BURNDOWN-IDEAL` | warning | some days have an `ideal` and others do not, so the dashed line would have gaps |
 
 There is **deliberately no diagnostic about whether the sprint is on track**, and none about a remaining number that goes up.
 
@@ -73,4 +73,4 @@ There is **deliberately no diagnostic about whether the sprint is on track**, an
 - **Several sprints on one chart.**
 - **Dates parsed from labels.**
 
-Gallery example: `website/examples/basics/169-burndown.ddn`.
+Gallery example: `website/examples/basics/169-burndown.sbnd`.

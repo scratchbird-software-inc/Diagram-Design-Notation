@@ -24,7 +24,7 @@ export interface LoadMode {
 }
 /** `incomplete` marks something that is only missing (a capacity, a date, an amount, a resource): a warning while the file is a draft, an error in a review. */
 export interface LoadIssue {
-    readonly code: 'DDN-LOAD-OVER' | 'DDN-LOAD-DATES' | 'DDN-LOAD-RANGE';
+    readonly code: 'SBN-LOAD-OVER' | 'SBN-LOAD-DATES' | 'SBN-LOAD-RANGE';
     readonly message: string;
     readonly key?: string;
     readonly incomplete?: boolean;

@@ -26,7 +26,7 @@ hand-offs between agents. It is a drawn workflow only: nothing runs.
 | `agent.handoff` | an agent → another agent | bold arrow |
 
 The `agent.*` roles are namespaced like other method roles (`bpmn.*`, `c4.*`) and are also known to
-`ddn@1`, so they may be declared at file level.
+`sbn@1`, so they may be declared at file level.
 
 ## Placement
 
@@ -40,9 +40,9 @@ otherwise over a channel above the steps; captions avoid elements and other arro
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-AGENT-START` | error | more than one start |
-| `DDN-AGENT-END` | warning | no end reachable from the start along flows and hand-offs |
-| `DDN-AGENT-DECISION` | warning | a decision with fewer than two outgoing flows |
+| `SBN-AGENT-START` | error | more than one start |
+| `SBN-AGENT-END` | warning | no end reachable from the start along flows and hand-offs |
+| `SBN-AGENT-DECISION` | warning | a decision with fewer than two outgoing flows |
 
 Calls and hand-offs follow the endpoint rules above (anything else is an error). Starts and ends are
 events, so a complete model states `content form "definition"`, as in the example.
@@ -51,4 +51,4 @@ events, so a complete model states `content form "definition"`, as in the exampl
 
 Running agents or tools, prompts and model parameters, cost and timing.
 
-Gallery example: `website/examples/basics/124-agent-flow.ddn`.
+Gallery example: `website/examples/basics/124-agent-flow.sbnd`.

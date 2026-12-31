@@ -1,4 +1,4 @@
-// Builds the DDN text of a matrix for tests and for the examples of website/examples/basics/129 to 131.
+// Builds the SBN text of a matrix for tests and for the examples of website/examples/basics/129 to 131.
 const quote = value => JSON.stringify(value);
 const pad = n => '    '.repeat(n);
 function emit(key, value, indent, lines) {
@@ -12,7 +12,7 @@ const AXES = { bcg: ['growth', 'share'], ansoff: ['market', 'product'], tows: ['
 /** cells: [row, column, metadata, title, 'reversed'?]; levels: [[row levels], [column levels]] for the strategy matrices. */
 export function matrixSource({ kind, title = 'Matrix', rows, columns, cells, options = {}, levels, extra = [] }) {
     const [rowRole, colRole, relRole] = ROLES[kind] ?? ['record', 'record', 'assoc'];
-    const lines = ['version ddn-next-1', ''];
+    const lines = ['version sbnd_v1.00', ''];
     const element = (id, role, text, metadata) => { lines.push(`element ${quote(id)} as ${quote(role)}`, '    with', `        id ${quote(id)}`, `        title ${quote(text)}`); if (metadata) emit('metadata', metadata, 2, lines); lines.push(''); };
     rows.forEach((t, i) => element('row' + (i + 1), rowRole, t, AXES[kind] && { x_category: { axis: AXES[kind][0], level: levels?.[0]?.[i] } }));
     columns.forEach((t, i) => element('col' + (i + 1), colRole, t, AXES[kind] && { x_category: { axis: AXES[kind][1], level: levels?.[1]?.[i] } }));

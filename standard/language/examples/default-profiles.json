@@ -24,9 +24,9 @@
   ],
   "contexts": [
     {
-      "id": "ddn::mindmap/defaults@proposal-1",
-      "method": "ddn",
-      "subtype_spelling": "candidate only: ddn::mindmap",
+      "id": "sbn::mindmap/defaults@proposal-1",
+      "method": "sbn",
+      "subtype_spelling": "candidate only: sbn::mindmap",
       "profile": "mindmap.basic@1",
       "catalogue_uses": [
         "C093",
@@ -37,7 +37,7 @@
       "inherits": "The referenced shared owner standards and selected retained profile/role contracts, followed by these proposed context overrides.",
       "standard_overrides": {
         "workarea": {
-          "method": "ddn",
+          "method": "sbn",
           "background.color": "#f2f4f7",
           "grid.visible": false,
           "grid.spacing": 32,
@@ -128,10 +128,10 @@
       ]
     },
     {
-      "id": "ddn::erd/defaults@proposal-1",
-      "method": "ddn",
-      "subtype_spelling": "candidate only: ddn::erd",
-      "profile": "ddn@1",
+      "id": "sbn::erd/defaults@proposal-1",
+      "method": "sbn",
+      "subtype_spelling": "candidate only: sbn::erd",
+      "profile": "sbn@1",
       "catalogue_uses": [
         "C088",
         "BF100"
@@ -140,7 +140,7 @@
       "inherits": "The referenced shared owner standards and selected retained profile/role contracts, followed by these proposed context overrides.",
       "standard_overrides": {
         "workarea": {
-          "method": "ddn",
+          "method": "sbn",
           "background.color": "#f2f4f7",
           "grid.visible": false,
           "grid.spacing": 32,
@@ -155,7 +155,7 @@
           "layout.auto_place": true,
           "layout.gap": 64,
           "layout.row_gap": 64,
-          "profile": "ddn@1",
+          "profile": "sbn@1",
           "layout.algorithm": "grid",
           "layout.routing": "orthogonal"
         },
@@ -220,7 +220,7 @@
         "no_fields_required_for_title_body": true
       },
       "fixed_profile_constraints": [
-        "Native DDN role/endpoint integrity",
+        "Native SBN role/endpoint integrity",
         "No inherited crow-foot/Chen completion requirement"
       ],
       "new_proposals": [

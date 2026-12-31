@@ -1,5 +1,5 @@
 import { routeConnectors, type RouterConnector, type RouterEnd, type Side as RouterSide } from './connector-router.js';
-import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive } from '@ddn/types';
+import type { Bounds, Diagnostic, Json, ModelSnapshot, Primitive } from '@sbn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { roleDescriptor, knownSelectionKey } from '../../profiles/src/core.js';
 import { ruleItems } from '../../profiles/src/selection.js';
@@ -149,7 +149,7 @@ export function endpoint(edge: ProjectedRecord, at: number, entry: ProjectedReco
 export function resolvedText(entries: readonly ProjectedRecord[], profile: string): ProjectedRecord[] {
     return entries.map(entry => {
         if (entry.standalone) return entry;
-        if (['ddn@1','mindmap.basic@1','concept.map@1'].includes(profile) && entry.definition.record.category !== 'relation') return entry;
+        if (['sbn@1','mindmap.basic@1','concept.map@1'].includes(profile) && entry.definition.record.category !== 'relation') return entry;
         if (profile === 'erd.crowfoot@1' && ['columns', 'draft', 'notes'].includes(str(entry.appearance?.record.body, str(entry.effective.body))))
             return entry;
         const font = str(pathValue(entry.effective, 'style.font')), size = num(pathValue(entry.effective, 'style.font_size'), 16), color = str(pathValue(entry.effective, 'text.color'));

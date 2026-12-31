@@ -59,21 +59,21 @@ A fact that has an error is **left out** of every cell and written under the pic
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-OLAP-DIMENSION` | error | a kind other than `dimension` on a container |
-| `DDN-OLAP-DIMENSION` | warning | two dimensions with the same title ignoring capital letters (the second is left out); a dimension with no member |
-| `DDN-OLAP-DIMENSION` | draft warning, review error | a dimension with no title |
-| `DDN-OLAP-MEMBER` | error | a `parent` that is not a member of the same dimension; a parent cycle; two members of one dimension with the same title; a member outside every dimension; a kind other than `member` inside a dimension |
-| `DDN-OLAP-MEMBER` | draft warning, review error | a member with no title |
-| `DDN-OLAP-MEASURE` | error | an aggregation word that is not one of the five; an object outside every dimension with a kind that is not `member`, `measure` or `fact` |
-| `DDN-OLAP-MEASURE` | warning | two measures with the same title (the second is left out); no measure at all |
-| `DDN-OLAP-MEASURE` | draft warning, review error | a measure with no aggregation or no title; an object outside every dimension with no kind |
-| `DDN-OLAP-FACT` | error | an `at` or `values` that does not read; an unknown dimension, member or measure in them; a dimension twice in `at` or a measure twice in `values`; a value that is not a number; two facts at the same coordinates writing the same measure |
-| `DDN-OLAP-FACT` | warning | a fact naming a member that has children; a fact that does not name every dimension that is in the rows, the columns or the slice |
-| `DDN-OLAP-FACT` | draft warning, review error | a fact with no `at` or no `values` |
-| `DDN-OLAP-VIEW` | error | `rows` or `columns` that is not a dimension; the same dimension in both; a `slice` that does not read, names an unknown dimension or member, or a dimension already in the rows, the columns or the slice; a `measures` that names an unknown measure or lists one twice; a `show_totals` that is not `true` or `false` |
-| `DDN-OLAP-VIEW` | draft warning, review error | `rows` or `columns` not written |
-| `DDN-OLAP-OUTSIDE` | error | a dimension inside a dimension; an object inside an object; a fact or a measure inside a dimension |
-| `DDN-OLAP-EMPTY` | warning | no dimension; no fact |
+| `SBN-OLAP-DIMENSION` | error | a kind other than `dimension` on a container |
+| `SBN-OLAP-DIMENSION` | warning | two dimensions with the same title ignoring capital letters (the second is left out); a dimension with no member |
+| `SBN-OLAP-DIMENSION` | draft warning, review error | a dimension with no title |
+| `SBN-OLAP-MEMBER` | error | a `parent` that is not a member of the same dimension; a parent cycle; two members of one dimension with the same title; a member outside every dimension; a kind other than `member` inside a dimension |
+| `SBN-OLAP-MEMBER` | draft warning, review error | a member with no title |
+| `SBN-OLAP-MEASURE` | error | an aggregation word that is not one of the five; an object outside every dimension with a kind that is not `member`, `measure` or `fact` |
+| `SBN-OLAP-MEASURE` | warning | two measures with the same title (the second is left out); no measure at all |
+| `SBN-OLAP-MEASURE` | draft warning, review error | a measure with no aggregation or no title; an object outside every dimension with no kind |
+| `SBN-OLAP-FACT` | error | an `at` or `values` that does not read; an unknown dimension, member or measure in them; a dimension twice in `at` or a measure twice in `values`; a value that is not a number; two facts at the same coordinates writing the same measure |
+| `SBN-OLAP-FACT` | warning | a fact naming a member that has children; a fact that does not name every dimension that is in the rows, the columns or the slice |
+| `SBN-OLAP-FACT` | draft warning, review error | a fact with no `at` or no `values` |
+| `SBN-OLAP-VIEW` | error | `rows` or `columns` that is not a dimension; the same dimension in both; a `slice` that does not read, names an unknown dimension or member, or a dimension already in the rows, the columns or the slice; a `measures` that names an unknown measure or lists one twice; a `show_totals` that is not `true` or `false` |
+| `SBN-OLAP-VIEW` | draft warning, review error | `rows` or `columns` not written |
+| `SBN-OLAP-OUTSIDE` | error | a dimension inside a dimension; an object inside an object; a fact or a measure inside a dimension |
+| `SBN-OLAP-EMPTY` | warning | no dimension; no fact |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about the size of a cube, its sparsity or the quality of its design.
 

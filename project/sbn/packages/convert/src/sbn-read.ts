@@ -1,8 +1,8 @@
-// Reading DDN text for the exporters (DDN to another file format): ONE shared reader for IDS, CSV events, XES and BCF
+// Reading SBN text for the exporters (SBN to another file format): ONE shared reader for IDS, CSV events, XES and BCF
 // (decided by the owner, 2026-12-29: one shared reader, not two copies).
-// This is NOT the DDN parser. The language package's decoder is the parser, but bundling it into the converter pack added about
+// This is NOT the SBN parser. The language package's decoder is the parser, but bundling it into the converter pack added about
 // 540 KB raw and 130 KB gzip (the page then measured 257,332 gzip against its 196,608 limit), so the exporters use this small reader of
-// the part of the language the DDN they export is written in: `view`, `element` (nested, in the compact form `element "name" as role : "title"`
+// the part of the language the SBN they export is written in: `view`, `element` (nested, in the compact form `element "name" as role : "title"`
 // or the long form `element "name" as "role"` with `members` lists and a view's `selection.include`), `connect` (counted), `with` property
 // blocks (nested keys or dotted paths, `item` lists, quoted or plain values) and `//` comments.
 // A line it does not understand is reported, never guessed. Tests compare it with the real decoder on the samples of every exporter.
@@ -14,13 +14,13 @@ export interface TextExport {
     readonly text: string;
     /** The target format, for example "ids" or "xes". */
     readonly format: string;
-    /** The DDN diagram type the export read, for example "bim.requirements@1". */
+    /** The SBN diagram type the export read, for example "bim.requirements@1". */
     readonly profile?: string;
-    /** `line` is the line of the DDN text the note is about (0 when it is about the whole file). */
+    /** `line` is the line of the SBN text the note is about (0 when it is about the whole file). */
     readonly report: readonly ConversionNote[];
 }
 
-export interface DdnItem {
+export interface SbnItem {
     /** The name written after `element`. */
     readonly name: string;
     /** `with id`, else the name. */
@@ -34,24 +34,24 @@ export interface DdnItem {
     /** `props.metadata` when it is an object. */
     readonly meta: Readonly<Record<string, unknown>>;
     /** Elements written nested in this one. */
-    readonly children: DdnItem[];
+    readonly children: SbnItem[];
     /** The ids of the nested elements, then the ids listed in `with members`. */
     readonly members: readonly string[];
     readonly line: number;
 }
-export interface DdnViewRead {
+export interface SbnViewRead {
     readonly profile: string;
     readonly name: string;
     readonly title?: string;
     /** The elements written directly in the view, in the order written (an element inside a container is in `children`). */
-    readonly items: DdnItem[];
+    readonly items: SbnItem[];
     /** Connectors and the like in the view. */
     readonly relations: number;
 }
-/** What `readDdn` returns for the exporters that need every view and the long form. */
-export interface DdnElement { readonly id: string; readonly name: string; readonly role: string; readonly title: string; readonly line: number; readonly props: Record<string, unknown>; readonly members: readonly string[] }
-export interface DdnView { readonly id: string; readonly name: string; readonly profile: string; readonly title: string; readonly line: number; readonly props: Record<string, unknown>; readonly elements: readonly DdnElement[] }
-export interface DdnRead { readonly views: readonly DdnView[]; readonly problems: readonly { line: number; message: string }[] }
+/** What `readSbn` returns for the exporters that need every view and the long form. */
+export interface SbnElement { readonly id: string; readonly name: string; readonly role: string; readonly title: string; readonly line: number; readonly props: Record<string, unknown>; readonly members: readonly string[] }
+export interface SbnView { readonly id: string; readonly name: string; readonly profile: string; readonly title: string; readonly line: number; readonly props: Record<string, unknown>; readonly elements: readonly SbnElement[] }
+export interface SbnRead { readonly views: readonly SbnView[]; readonly problems: readonly { line: number; message: string }[] }
 
 type Problem = (line: number, message: string) => void;
 interface Row { readonly n: number; readonly indent: number; readonly text: string; readonly children: Row[] }
@@ -138,14 +138,14 @@ function readProps(rows: readonly Row[], into: Record<string, unknown>, problem:
 const isConnector = (text: string): boolean => /^(connect|relation)\b/.test(text);
 
 /** Read one `element` row (and the elements nested in it). */
-function readElement(row: Row, problem: Problem, count: { relations: number }): DdnItem | undefined {
+function readElement(row: Row, problem: Problem, count: { relations: number }): SbnItem | undefined {
     const t = token(row.text.replace(/^element\s+/, ''));
     if (!t) { problem(row.n, 'An element line is not understood and is ignored'); return undefined; }
     const split = splitTitle(t.rest);
     const asMatch = /^\s*as\s+(.*)$/s.exec(split.head);
     const word = asMatch ? token(asMatch[1]!)?.value : undefined;
     const props: Record<string, unknown> = {};
-    const children: DdnItem[] = [];
+    const children: SbnItem[] = [];
     for (const c of row.children) {
         if (c.text === 'with') readProps(c.children, props, problem);
         else if (/^element\s/.test(c.text)) { const child = readElement(c, problem, count); if (child) children.push(child); }
@@ -176,15 +176,15 @@ function selectOwned<T extends { id: string }>(props: Record<string, unknown>, o
 }
 
 /**
- * Read the first view of one of the given diagram types from DDN text. Problems with the text, and any other views, are written to
+ * Read the first view of one of the given diagram types from SBN text. Problems with the text, and any other views, are written to
  * `notes`; undefined when the text has no such view.
  */
-export function readDdnView(text: string, profiles: readonly string[], notes: { problem(line: number, message: string): void }): DdnViewRead | undefined {
+export function readSbnView(text: string, profiles: readonly string[], notes: { problem(line: number, message: string): void }): SbnViewRead | undefined {
     const source = String(text ?? '');
-    if (!source.trim()) { notes.problem(0, 'There is no DDN text'); return undefined; }
+    if (!source.trim()) { notes.problem(0, 'There is no SBN text'); return undefined; }
     const rows = rowsOf(source);
     const views = rows.filter(r => /^view\s/.test(r.text));
-    if (!views.length) { notes.problem(0, 'The DDN text has no view'); return undefined; }
+    if (!views.length) { notes.problem(0, 'The SBN text has no view'); return undefined; }
     let chosen: Row | undefined, header: ReturnType<typeof viewHeader> | undefined;
     for (const v of views) {
         const h = viewHeader(v);
@@ -192,12 +192,12 @@ export function readDdnView(text: string, profiles: readonly string[], notes: { 
         else notes.problem(v.n, `The view "${h.name}" (${h.profile || 'no diagram type'}) is not exported: one view is exported at a time (the first of the right type is used)`);
     }
     if (!chosen || !header) {
-        notes.problem(0, `The DDN text has no ${profiles.join(' or ')} view`);
+        notes.problem(0, `The SBN text has no ${profiles.join(' or ')} view`);
         return undefined;
     }
     const props: Record<string, unknown> = {};
     const count = { relations: 0 };
-    const items: DdnItem[] = [];
+    const items: SbnItem[] = [];
     for (const c of chosen.children) {
         if (c.text === 'with') readProps(c.children, props, notes.problem);
         else if (/^element\s/.test(c.text)) { const item = readElement(c, notes.problem, count); if (item) items.push(item); }
@@ -206,26 +206,26 @@ export function readDdnView(text: string, profiles: readonly string[], notes: { 
     }
     // A long-form view lists its elements in `selection.include`, written outside the view.
     if (Array.isArray((props.selection as { include?: unknown } | undefined)?.include)) {
-        const outside: DdnItem[] = [];
+        const outside: SbnItem[] = [];
         for (const r of rows) if (/^element\s/.test(r.text)) { const item = readElement(r, () => {}, { relations: 0 }); if (item) outside.push(item); }
         items.splice(0, items.length, ...selectOwned(props, items, outside));
     }
     return { profile: header.profile, name: header.name, ...(typeof props.title === 'string' ? { title: props.title } : header.title !== undefined ? { title: header.title } : {}), items, relations: count.relations };
 }
 
-/** Every view of the DDN text, with the elements of each (a long-form view lists them in `selection.include`), for the exporters that choose among views. */
-export function readDdn(text: string): DdnRead {
+/** Every view of the SBN text, with the elements of each (a long-form view lists them in `selection.include`), for the exporters that choose among views. */
+export function readSbn(text: string): SbnRead {
     const problems: { line: number; message: string }[] = [];
     const problem: Problem = (line, message) => { problems.push({ line, message }); };
     const count = { relations: 0 };
-    const flat = (items: readonly DdnItem[]): DdnElement[] => items.flatMap(i => [{ id: i.id, name: i.name, role: i.role, title: i.title ?? '', line: i.line, props: i.props, members: i.members }, ...flat(i.children)]);
-    const topElements: DdnElement[] = [];
-    const views: DdnView[] = [];
+    const flat = (items: readonly SbnItem[]): SbnElement[] => items.flatMap(i => [{ id: i.id, name: i.name, role: i.role, title: i.title ?? '', line: i.line, props: i.props, members: i.members }, ...flat(i.children)]);
+    const topElements: SbnElement[] = [];
+    const views: SbnView[] = [];
     for (const row of rowsOf(String(text ?? ''))) {
         if (/^view\s/.test(row.text)) {
             const h = viewHeader(row);
             const props: Record<string, unknown> = {};
-            const own: DdnItem[] = [];
+            const own: SbnItem[] = [];
             for (const c of row.children) {
                 if (c.text === 'with') readProps(c.children, props, problem);
                 else if (/^element\s/.test(c.text)) { const item = readElement(c, problem, count); if (item) own.push(item); }
@@ -237,7 +237,7 @@ export function readDdn(text: string): DdnRead {
 }
 
 /** A metadata value (in the bag of the diagram type) as text: strings as written, numbers and words as written; undefined when not written. */
-export function field(item: DdnItem, bagName: string, key: string): string | undefined {
+export function field(item: SbnItem, bagName: string, key: string): string | undefined {
     const b = item.meta[bagName];
     if (typeof b !== 'object' || b === null) return undefined;
     const v = (b as Record<string, unknown>)[key];

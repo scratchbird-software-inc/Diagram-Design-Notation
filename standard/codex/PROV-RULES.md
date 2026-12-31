@@ -1,6 +1,6 @@
 # Provenance record (`prov.record@1`)
 
-Catalogue entry C092, "Provenance graphs". C092 already existed; this profile is the first to draw it, and no catalogue entry was added or renumbered. `prov.record@1` draws **one provenance record** in the PROV style: the **entities** (things), the **activities** (things that happened) and the **agents** (who or what was responsible) an author lists, and the **relations** the author states between them. It records **what the author wrote**. Nothing in DDN checks that anything really happened, nothing infers a relation, nothing applies a PROV constraint or reasoning, and nothing says that the supplied provenance is true or complete.
+Catalogue entry C092, "Provenance graphs". C092 already existed; this profile is the first to draw it, and no catalogue entry was added or renumbered. `prov.record@1` draws **one provenance record** in the PROV style: the **entities** (things), the **activities** (things that happened) and the **agents** (who or what was responsible) an author lists, and the **relations** the author states between them. It records **what the author wrote**. Nothing in SBN checks that anything really happened, nothing infers a relation, nothing applies a PROV constraint or reasoning, and nothing says that the supplied provenance is true or complete.
 
 `lineage.dataset@1` (C090, [LINEAGE-RULES.md](LINEAGE-RULES.md)) and `runlin.record@1` (C091, [RUNLIN-RULES.md](RUNLIN-RULES.md)) are the neighbouring types: they draw which dataset was derived from which, and the jobs and runs that read and wrote datasets. This type draws the three PROV kinds of thing and six of the links between them. The three profiles are separate; none changes another.
 
@@ -26,7 +26,7 @@ No role was added and the profile has no relation role. A missing kind is a warn
 
 ## Settings
 
-The view options, written under `projection.options` of the view. **Option names:** `prov_record` and `prov_note` are prefixed; no existing option has either name, and neither the metadata family `x_prov` nor the diagnostic prefix `DDN-PROV-` was in use.
+The view options, written under `projection.options` of the view. **Option names:** `prov_record` and `prov_note` are prefixed; no existing option has either name, and neither the metadata family `x_prov` nor the diagnostic prefix `SBN-PROV-` was in use.
 
 | Option | Type | Meaning |
 |---|---|---|
@@ -51,7 +51,7 @@ The six relation words and what they mean, **as drawn words only**:
 | `associated` | activity, then agent | the activity was associated with the agent |
 | `delegated` | agent, then agent | the first agent acted on behalf of the second |
 
-A relation whose matched ends are of the wrong kinds for its type is **kept and drawn as written**, with a warning (`DDN-PROV-KINDS`): nothing is corrected or turned round.
+A relation whose matched ends are of the wrong kinds for its type is **kept and drawn as written**, with a warning (`SBN-PROV-KINDS`): nothing is corrected or turned round.
 
 ## Matches
 
@@ -73,16 +73,16 @@ The **matches**, the **numbers** E1, T1, A1 and R1 (the place in the order writt
 
 | Code | When |
 |---|---|
-| `DDN-PROV-RECORD` | No `prov_record`: a warning while drafting, an error in a review |
-| `DDN-PROV-KIND` | A kind that is not `entity`, `activity`, `agent` or `relation`: an error. A missing kind: a warning while drafting, an error in a review |
-| `DDN-PROV-TYPE` | A relation type that is not one of the six words (also `Used` with a capital): an error. A missing type: a warning |
-| `DDN-PROV-END` | A relation end that names no element or matches none: a warning (for each end) |
-| `DDN-PROV-KINDS` | The two ends are of the wrong kinds for the type, for example "type used expects activity then entity": a warning |
-| `DDN-PROV-SELF` | A relation from an element to itself: a warning |
-| `DDN-PROV-CYCLE` | The `derived` relations form a cycle: a warning, reported once for the record |
-| `DDN-PROV-DUPLICATE` | Two elements with the same title (ignoring capital letters and spaces at both ends), or two relations with the same type, from and to: a warning |
-| `DDN-PROV-UNUSED` | An element named by no relation: a warning |
-| `DDN-PROV-EMPTY` | No entity, activity or agent: a warning |
+| `SBN-PROV-RECORD` | No `prov_record`: a warning while drafting, an error in a review |
+| `SBN-PROV-KIND` | A kind that is not `entity`, `activity`, `agent` or `relation`: an error. A missing kind: a warning while drafting, an error in a review |
+| `SBN-PROV-TYPE` | A relation type that is not one of the six words (also `Used` with a capital): an error. A missing type: a warning |
+| `SBN-PROV-END` | A relation end that names no element or matches none: a warning (for each end) |
+| `SBN-PROV-KINDS` | The two ends are of the wrong kinds for the type, for example "type used expects activity then entity": a warning |
+| `SBN-PROV-SELF` | A relation from an element to itself: a warning |
+| `SBN-PROV-CYCLE` | The `derived` relations form a cycle: a warning, reported once for the record |
+| `SBN-PROV-DUPLICATE` | Two elements with the same title (ignoring capital letters and spaces at both ends), or two relations with the same type, from and to: a warning |
+| `SBN-PROV-UNUSED` | An element named by no relation: a warning |
+| `SBN-PROV-EMPTY` | No entity, activity or agent: a warning |
 
 There is deliberately **no diagnostic about completeness or about timing**. The warnings are never errors, also in a review.
 
@@ -90,4 +90,4 @@ There is deliberately **no diagnostic about completeness or about timing**. The 
 
 The band names (`Agents`, `Activities`, `Entities`), `none written`, the kind words and numbers, the key words, `Relations`, the column headings, `started:`, `ended:`, `no element`, `no element written`, `no type written`, `line not drawn`, `Kind missing or unknown` and the caption words are drawn in English and cannot yet be translated (the same open point as the earlier types).
 
-Gallery example: `website/examples/basics/205-provenance-record.ddn`.
+Gallery example: `website/examples/basics/205-provenance-record.sbnd`.

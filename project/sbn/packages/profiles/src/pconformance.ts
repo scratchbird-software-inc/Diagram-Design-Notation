@@ -13,7 +13,7 @@ export interface PconfNodeInput {
     readonly initial?: unknown; readonly final?: unknown; readonly note?: unknown; readonly members?: readonly string[];
 }
 export interface PconfLinkInput { readonly key: string; readonly from: string; readonly to: string; readonly kind?: unknown; readonly activity?: unknown; readonly note?: unknown }
-export type PconfCode = 'DDN-PCONFORMANCE-TITLE' | 'DDN-PCONFORMANCE-KIND' | 'DDN-PCONFORMANCE-EVENT' | 'DDN-PCONFORMANCE-STATE' | 'DDN-PCONFORMANCE-MODEL' | 'DDN-PCONFORMANCE-STEP' | 'DDN-PCONFORMANCE-OUTSIDE' | 'DDN-PCONFORMANCE-EMPTY';
+export type PconfCode = 'SBN-PCONFORMANCE-TITLE' | 'SBN-PCONFORMANCE-KIND' | 'SBN-PCONFORMANCE-EVENT' | 'SBN-PCONFORMANCE-STATE' | 'SBN-PCONFORMANCE-MODEL' | 'SBN-PCONFORMANCE-STEP' | 'SBN-PCONFORMANCE-OUTSIDE' | 'SBN-PCONFORMANCE-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface PconfIssue { readonly code: PconfCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface PconfState { readonly key: string; readonly title: string; readonly initial: boolean; readonly final: boolean; readonly note: string }
@@ -49,29 +49,29 @@ export function computePconformance(nodesIn: readonly PconfNodeInput[], linksIn:
     const issues: PconfIssue[] = [], add = (code: PconfCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const notDrawn: string[] = [], notes: string[] = [], missing = (v: unknown) => text(v) === '';
     const title = text(viewTitle);
-    if (!title) add('DDN-PCONFORMANCE-TITLE', 'The view has no title', undefined, false, true);
+    if (!title) add('SBN-PCONFORMANCE-TITLE', 'The view has no title', undefined, false, true);
     const keys = new Set(nodesIn.map(n => n.key)), flagged = new Set<string>();
-    for (const n of nodesIn) for (const m of n.members ?? []) if (keys.has(m) && !flagged.has(m)) { flagged.add(m); add('DDN-PCONFORMANCE-OUTSIDE', 'No element inside an element', m, true); }
+    for (const n of nodesIn) for (const m of n.members ?? []) if (keys.has(m) && !flagged.has(m)) { flagged.add(m); add('SBN-PCONFORMANCE-OUTSIDE', 'No element inside an element', m, true); }
     const kindOf = new Map<string, PconfKind>();
     const tail = (n: PconfNodeInput) => [['case', n.case], ['activity', n.activity], ['at', n.at], ['start', n.start], ['initial', n.initial], ['final', n.final], ['note', n.note]].filter(([, v]) => text(v) !== '').map(([k, v]) => `${k} ${text(v)}`).join(', ');
     for (const n of nodesIn) {
         const kind = text(n.kind), label = text(n.title) || 'Untitled';
-        if (!kind) { add('DDN-PCONFORMANCE-KIND', 'This element needs a kind (event or state)', n.key, false, true); notDrawn.push(`No kind written: ${label}${tail(n) ? ` (${tail(n)})` : ''}`); continue; }
-        if (!(PCONF_KINDS as readonly string[]).includes(kind)) { add('DDN-PCONFORMANCE-KIND', `Unknown kind: ${kind}`, n.key, true); notDrawn.push(`${label} (kind written: ${kind}${tail(n) ? ', ' + tail(n) : ''})`); continue; }
+        if (!kind) { add('SBN-PCONFORMANCE-KIND', 'This element needs a kind (event or state)', n.key, false, true); notDrawn.push(`No kind written: ${label}${tail(n) ? ` (${tail(n)})` : ''}`); continue; }
+        if (!(PCONF_KINDS as readonly string[]).includes(kind)) { add('SBN-PCONFORMANCE-KIND', `Unknown kind: ${kind}`, n.key, true); notDrawn.push(`${label} (kind written: ${kind}${tail(n) ? ', ' + tail(n) : ''})`); continue; }
         const k = kind as PconfKind;
         kindOf.set(n.key, k);
         const written: [string, unknown][] = [['case', n.case], ['activity', n.activity], ['at', n.at], ['start', n.start], ['initial', n.initial], ['final', n.final]];
-        for (const [name, v] of written) if (!missing(v) && !USED[k].includes(name)) { add('DDN-PCONFORMANCE-KIND', `${name} is not used by ${k === 'event' ? 'an' : 'a'} ${k} and is not drawn`, n.key); notDrawn.push(`${label}: ${name} ${text(v)} (not used by ${k === 'event' ? 'an' : 'a'} ${k})`); }
+        for (const [name, v] of written) if (!missing(v) && !USED[k].includes(name)) { add('SBN-PCONFORMANCE-KIND', `${name} is not used by ${k === 'event' ? 'an' : 'a'} ${k} and is not drawn`, n.key); notDrawn.push(`${label}: ${name} ${text(v)} (not used by ${k === 'event' ? 'an' : 'a'} ${k})`); }
     }
     // The states: a title (one for each state), the flags, the limit.
     const states: { key: string; title: string; initial: boolean; final: boolean; note: string }[] = [], stateAt = new Map<string, number>(), titles = new Set<string>();
     for (const n of nodesIn) {
         if (kindOf.get(n.key) !== 'state') continue;
         const t = text(n.title);
-        if (!t) { add('DDN-PCONFORMANCE-STATE', 'This state has no title', n.key, false, true); notDrawn.push(`A state with no title${tail(n) ? ` (${tail(n)})` : ''}`); continue; }
-        if (titles.has(fold(t))) { add('DDN-PCONFORMANCE-STATE', `Two states have the same title: ${t}`, n.key, true); notDrawn.push(`State left out (same title as another): ${t}`); continue; }
-        if (states.length >= PCONF_MAX_STATES) { add('DDN-PCONFORMANCE-STATE', `A model is read up to ${PCONF_MAX_STATES} states; the state ${t} is not read`, n.key, true); notDrawn.push(`State not read (more than ${PCONF_MAX_STATES} states): ${t}`); continue; }
-        const flag = (name: string, v: unknown): boolean => { if (missing(v)) return false; if (text(v) === 'yes') return true; add('DDN-PCONFORMANCE-STATE', `The state ${t}: ${name} is written as ${text(v)}; write yes, or leave it out`, n.key, true); return false; };
+        if (!t) { add('SBN-PCONFORMANCE-STATE', 'This state has no title', n.key, false, true); notDrawn.push(`A state with no title${tail(n) ? ` (${tail(n)})` : ''}`); continue; }
+        if (titles.has(fold(t))) { add('SBN-PCONFORMANCE-STATE', `Two states have the same title: ${t}`, n.key, true); notDrawn.push(`State left out (same title as another): ${t}`); continue; }
+        if (states.length >= PCONF_MAX_STATES) { add('SBN-PCONFORMANCE-STATE', `A model is read up to ${PCONF_MAX_STATES} states; the state ${t} is not read`, n.key, true); notDrawn.push(`State not read (more than ${PCONF_MAX_STATES} states): ${t}`); continue; }
+        const flag = (name: string, v: unknown): boolean => { if (missing(v)) return false; if (text(v) === 'yes') return true; add('SBN-PCONFORMANCE-STATE', `The state ${t}: ${name} is written as ${text(v)}; write yes, or leave it out`, n.key, true); return false; };
         titles.add(fold(t)); stateAt.set(n.key, states.length);
         states.push({ key: n.key, title: t, initial: flag('initial', n.initial), final: flag('final', n.final), note: text(n.note) });
         if (text(n.note)) notes.push(`State ${t}: ${text(n.note)}`);
@@ -82,22 +82,22 @@ export function computePconformance(nodesIn: readonly PconfNodeInput[], linksIn:
     for (const l of linksIn) {
         const a = stateAt.get(l.from), z = stateAt.get(l.to), act = text(l.activity), kind = text(l.kind), label = `${stateName(l.from)} to ${stateName(l.to)}`, tailText = act ? ` (activity ${act})` : '';
         let bad = false;
-        if (kind && kind !== 'step') { add('DDN-PCONFORMANCE-STEP', `A connector kind must be step, not ${kind}`, l.key, true); bad = true; }
-        if (a === undefined || z === undefined) { add('DDN-PCONFORMANCE-STEP', `A step goes from a state to a state: ${label}`, l.key, true); bad = true; }
-        else if (!act) { add('DDN-PCONFORMANCE-STEP', `The step from ${states[a]!.title} to ${states[z]!.title} needs an activity`, l.key, false, true); bad = true; }
-        else if (seenStep.has(a + '\0' + act)) { add('DDN-PCONFORMANCE-STEP', `The model is not deterministic: two steps from ${states[a]!.title} have the activity ${act}`, l.key, true); bad = true; }
-        else if (steps.length >= PCONF_MAX_STEPS) { add('DDN-PCONFORMANCE-STEP', `A model is read up to ${PCONF_MAX_STEPS} steps; the step from ${states[a]!.title} to ${states[z]!.title} is not read`, l.key, true); bad = true; }
+        if (kind && kind !== 'step') { add('SBN-PCONFORMANCE-STEP', `A connector kind must be step, not ${kind}`, l.key, true); bad = true; }
+        if (a === undefined || z === undefined) { add('SBN-PCONFORMANCE-STEP', `A step goes from a state to a state: ${label}`, l.key, true); bad = true; }
+        else if (!act) { add('SBN-PCONFORMANCE-STEP', `The step from ${states[a]!.title} to ${states[z]!.title} needs an activity`, l.key, false, true); bad = true; }
+        else if (seenStep.has(a + '\0' + act)) { add('SBN-PCONFORMANCE-STEP', `The model is not deterministic: two steps from ${states[a]!.title} have the activity ${act}`, l.key, true); bad = true; }
+        else if (steps.length >= PCONF_MAX_STEPS) { add('SBN-PCONFORMANCE-STEP', `A model is read up to ${PCONF_MAX_STEPS} steps; the step from ${states[a]!.title} to ${states[z]!.title} is not read`, l.key, true); bad = true; }
         if (bad || a === undefined || z === undefined) { notDrawn.push(`Step not read: ${label}${tailText}${text(l.note) ? ': ' + text(l.note) : ''}`); continue; }
         seenStep.add(a + '\0' + act); steps.push({ key: l.key, from: a, to: z, activity: act, note: text(l.note) });
         if (text(l.note)) notes.push(`Step ${act} from ${states[a]!.title} to ${states[z]!.title}: ${text(l.note)}`);
     }
     // The model: exactly one initial state; at least one final state.
     const initials = states.map((s, i) => s.initial ? i : -1).filter(i => i >= 0);
-    if (!states.length && log0(nodesIn, kindOf)) add('DDN-PCONFORMANCE-MODEL', 'The model has no state; no case is replayed', undefined, false, true);
+    if (!states.length && log0(nodesIn, kindOf)) add('SBN-PCONFORMANCE-MODEL', 'The model has no state; no case is replayed', undefined, false, true);
     if (states.length) {
-        if (!initials.length) add('DDN-PCONFORMANCE-MODEL', 'The model has no initial state (write initial yes on one state); no case is replayed', undefined, false, true);
-        else if (initials.length > 1) add('DDN-PCONFORMANCE-MODEL', `The model has ${initials.length} initial states (${initials.map(i => states[i]!.title).join(', ')}); it needs exactly one, so no case is replayed`, states[initials[1]!]!.key, true);
-        if (!states.some(s => s.final)) add('DDN-PCONFORMANCE-MODEL', 'The model has no final state (write final yes on at least one state); every case that is replayed ends incomplete', undefined, false, true);
+        if (!initials.length) add('SBN-PCONFORMANCE-MODEL', 'The model has no initial state (write initial yes on one state); no case is replayed', undefined, false, true);
+        else if (initials.length > 1) add('SBN-PCONFORMANCE-MODEL', `The model has ${initials.length} initial states (${initials.map(i => states[i]!.title).join(', ')}); it needs exactly one, so no case is replayed`, states[initials[1]!]!.key, true);
+        if (!states.some(s => s.final)) add('SBN-PCONFORMANCE-MODEL', 'The model has no final state (write final yes on at least one state); every case that is replayed ends incomplete', undefined, false, true);
     }
     const initial = initials.length === 1 ? initials[0]! : -1;
     // The events: a case, an activity and a finish time; the reading itself is eventlog.ts.
@@ -105,18 +105,18 @@ export function computePconformance(nodesIn: readonly PconfNodeInput[], linksIn:
     eventNodes.forEach((n, order) => {
         const label = `${text(n.case) || 'no case'} / ${text(n.activity) || 'no activity'}`;
         let ok = true;
-        if (missing(n.case)) { add('DDN-PCONFORMANCE-EVENT', 'The event needs a case', n.key, false, true); ok = false; }
-        if (missing(n.activity)) { add('DDN-PCONFORMANCE-EVENT', `The event ${label} needs an activity`, n.key, false, true); ok = false; }
-        if (missing(n.at)) { add('DDN-PCONFORMANCE-EVENT', `The event ${label} needs a finish time (at)`, n.key, false, true); ok = false; }
+        if (missing(n.case)) { add('SBN-PCONFORMANCE-EVENT', 'The event needs a case', n.key, false, true); ok = false; }
+        if (missing(n.activity)) { add('SBN-PCONFORMANCE-EVENT', `The event ${label} needs an activity`, n.key, false, true); ok = false; }
+        if (missing(n.at)) { add('SBN-PCONFORMANCE-EVENT', `The event ${label} needs a finish time (at)`, n.key, false, true); ok = false; }
         if (!ok) { notDrawn.push(`Event not read (something is not written): ${label}${text(n.at) ? ' at ' + text(n.at) : ''}`); return; }
-        if (title_(n)) { add('DDN-PCONFORMANCE-EVENT', `The title of the event ${label} is not used and is not drawn`, n.key); notDrawn.push(`Event title not drawn: ${title_(n)} (event ${label})`); }
+        if (title_(n)) { add('SBN-PCONFORMANCE-EVENT', `The title of the event ${label} is not used and is not drawn`, n.key); notDrawn.push(`Event title not drawn: ${title_(n)} (event ${label})`); }
         if (text(n.note)) notes.push(`Event ${label} at ${text(n.at)}: ${text(n.note)}`);
         inputs.push({ id: n.key, caseId: text(n.case), activity: text(n.activity), at: text(n.at), ...(missing(n.start) ? {} : { start: text(n.start) }), order });
     });
     const log = buildEventLog(inputs), byKey = new Map(inputs.map(i => [i.id, i]));
     for (const e of log.errors) {
         const i = byKey.get(e.eventId), label = i ? `${i.caseId} / ${i.activity}` : 'an event';
-        add('DDN-PCONFORMANCE-EVENT', `${e.message} (${label})`, e.eventId, true);
+        add('SBN-PCONFORMANCE-EVENT', `${e.message} (${label})`, e.eventId, true);
         notDrawn.push(`Event not read: ${label}${i ? ' at ' + i.at : ''}: ${e.message}`);
     }
     // The replay of each case, one event after the other. The activity is compared exactly (after trimming), capital letters included.
@@ -136,6 +136,6 @@ export function computePconformance(nodesIn: readonly PconfNodeInput[], linksIn:
     });
     const order: PconfVerdict[] = ['conforms', 'invalid', 'incomplete', 'not-replayed'];
     const counts = order.map(v => cases.filter(c => c.verdict === v).length);
-    if (!states.length && !steps.length && !log.cases.length && !kindOf.size && !nodesIn.length) add('DDN-PCONFORMANCE-EMPTY', 'Nothing is written: no state, step or event');
+    if (!states.length && !steps.length && !log.cases.length && !kindOf.size && !nodesIn.length) add('SBN-PCONFORMANCE-EMPTY', 'Nothing is written: no state, step or event');
     return { title, states, steps, cases, events: log.eventCount, initial, counts, log, notes, notDrawn, issues };
 }

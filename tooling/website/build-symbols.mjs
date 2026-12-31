@@ -1,4 +1,4 @@
-/** Generate catalogue contour previews with the new DDN presentation module. */
+/** Generate catalogue contour previews with the new SBN presentation module. */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const option = process.argv.indexOf('--compiled');
-const compiled = option >= 0 ? resolve(process.argv[option + 1]) : resolve(root, '.work/builds/ddn/ddn/packages');
+const compiled = option >= 0 ? resolve(process.argv[option + 1]) : resolve(root, '.work/builds/sbn/sbn/packages');
 const { nodeGlyph, arrowMarker, line } = await import(pathToFileURL(join(compiled, 'presentation/src/graph-glyphs.js')));
 const { roleIcon, loadRoleIcons } = await import(pathToFileURL(join(compiled, 'presentation/src/role-icon-draw.js')));
 await loadRoleIcons();
@@ -28,9 +28,9 @@ function primitive(item) {
     if (item.kind === 'text') return item.runs.map(run => `<text x="${run.x}" y="${run.y}" font-family="Arial,sans-serif"${attributes(run.style)}>${escape(run.text)}</text>`).join('');
     throw new Error('Unsupported contour primitive: ' + item.kind);
 }
-const manifest = { contract: 'ddn-next-1', description: 'Base role contours and default relation endpoint marks produced by the new presentation module. These omit instance metadata, compartments and optional illustrations; the complete profile example supplies those contexts.', symbols: {} };
+const manifest = { contract: 'sbnd_v1.00', description: 'Base role contours and default relation endpoint marks produced by the new presentation module. These omit instance metadata, compartments and optional illustrations; the complete profile example supplies those contexts.', symbols: {} };
 for (const [key, role] of Object.entries(roles)) {
-    const profile = Object.values(profiles).find(profile => role.category === 'element' && profile.primary_palette?.includes(role.role))?.id || 'ddn@1';
+    const profile = Object.values(profiles).find(profile => role.category === 'element' && profile.primary_palette?.includes(role.role))?.id || 'sbn@1';
     const style = role.standard || {};
     let primitives;
     if (role.category === 'relation') {
@@ -51,4 +51,4 @@ for (const [key, role] of Object.entries(roles)) {
     manifest.symbols[key] = { file: 'assets/symbols/' + file, role: role.role, category: role.category, profile, sha256: createHash('sha256').update(svg).digest('hex') };
 }
 writeFileSync(join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-console.log(`Generated ${Object.keys(manifest.symbols).length} current DDN contour previews`);
+console.log(`Generated ${Object.keys(manifest.symbols).length} current SBN contour previews`);

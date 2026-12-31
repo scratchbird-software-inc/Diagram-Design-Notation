@@ -9,7 +9,7 @@ erd Sales
     connect Customer to Order
 ```
 
-This supplies native ERD context, `entity` roles and the `assoc` default connector. The file's implicit workarea is DDN. Status is Draft; look is classic; font is sans at 16 local pixels. The native entity body is title-only. Missing fields, types, keys, domains and cardinality remain absent.
+This supplies native ERD context, `entity` roles and the `assoc` default connector. The file's implicit workarea is SBN. Status is Draft; look is classic; font is sans at 16 local pixels. The native entity body is title-only. Missing fields, types, keys, domains and cardinality remain absent.
 
 ```text
 mindmap Ideas

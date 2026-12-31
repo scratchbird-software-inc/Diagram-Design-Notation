@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:erd"
     with
@@ -27,38 +27,38 @@ publication "publication:erd"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.crows-foot::sales.customer.customer_id" as "field"
+element "sbn.examples.crows-foot::sales.customer.customer_id" as "field"
     with
-        id "ddn.examples.crows-foot::sales.customer.customer_id"
+        id "sbn.examples.crows-foot::sales.customer.customer_id"
         title "customer_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.crows-foot::sales.customer"
+                id "sbn.examples.crows-foot::sales.customer"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.crows-foot::sales.customer.display_name" as "field"
+element "sbn.examples.crows-foot::sales.customer.display_name" as "field"
     with
-        id "ddn.examples.crows-foot::sales.customer.display_name"
+        id "sbn.examples.crows-foot::sales.customer.display_name"
         title "display_name"
         content
             parent
-                id "ddn.examples.crows-foot::sales.customer"
+                id "sbn.examples.crows-foot::sales.customer"
             ordinal 1
 
 
-element "ddn.examples.crows-foot::sales.customer" as "table"
+element "sbn.examples.crows-foot::sales.customer" as "table"
     with
-        id "ddn.examples.crows-foot::sales.customer"
+        id "sbn.examples.crows-foot::sales.customer"
         title "Customer"
         members
             item
-                id "ddn.examples.crows-foot::sales.customer.customer_id"
+                id "sbn.examples.crows-foot::sales.customer.customer_id"
             item
-                id "ddn.examples.crows-foot::sales.customer.display_name"
+                id "sbn.examples.crows-foot::sales.customer.display_name"
         data
             columns
                 item
@@ -96,38 +96,38 @@ element "ddn.examples.crows-foot::sales.customer" as "table"
                     item null
 
 
-element "ddn.examples.crows-foot::sales.purchase.purchase_id" as "field"
+element "sbn.examples.crows-foot::sales.purchase.purchase_id" as "field"
     with
-        id "ddn.examples.crows-foot::sales.purchase.purchase_id"
+        id "sbn.examples.crows-foot::sales.purchase.purchase_id"
         title "purchase_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.crows-foot::sales.purchase"
+                id "sbn.examples.crows-foot::sales.purchase"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.crows-foot::sales.purchase.customer_id" as "field"
+element "sbn.examples.crows-foot::sales.purchase.customer_id" as "field"
     with
-        id "ddn.examples.crows-foot::sales.purchase.customer_id"
+        id "sbn.examples.crows-foot::sales.purchase.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.examples.crows-foot::sales.purchase"
+                id "sbn.examples.crows-foot::sales.purchase"
             ordinal 1
 
 
-element "ddn.examples.crows-foot::sales.purchase" as "table"
+element "sbn.examples.crows-foot::sales.purchase" as "table"
     with
-        id "ddn.examples.crows-foot::sales.purchase"
+        id "sbn.examples.crows-foot::sales.purchase"
         title "Purchase"
         members
             item
-                id "ddn.examples.crows-foot::sales.purchase.purchase_id"
+                id "sbn.examples.crows-foot::sales.purchase.purchase_id"
             item
-                id "ddn.examples.crows-foot::sales.purchase.customer_id"
+                id "sbn.examples.crows-foot::sales.purchase.customer_id"
         data
             columns
                 item
@@ -165,38 +165,38 @@ element "ddn.examples.crows-foot::sales.purchase" as "table"
                     item null
 
 
-element "ddn.examples.crows-foot::sales.invoice.invoice_id" as "field"
+element "sbn.examples.crows-foot::sales.invoice.invoice_id" as "field"
     with
-        id "ddn.examples.crows-foot::sales.invoice.invoice_id"
+        id "sbn.examples.crows-foot::sales.invoice.invoice_id"
         title "invoice_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.crows-foot::sales.invoice"
+                id "sbn.examples.crows-foot::sales.invoice"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.crows-foot::sales.invoice.purchase_id" as "field"
+element "sbn.examples.crows-foot::sales.invoice.purchase_id" as "field"
     with
-        id "ddn.examples.crows-foot::sales.invoice.purchase_id"
+        id "sbn.examples.crows-foot::sales.invoice.purchase_id"
         title "purchase_id"
         content
             parent
-                id "ddn.examples.crows-foot::sales.invoice"
+                id "sbn.examples.crows-foot::sales.invoice"
             ordinal 1
 
 
-element "ddn.examples.crows-foot::sales.invoice" as "table"
+element "sbn.examples.crows-foot::sales.invoice" as "table"
     with
-        id "ddn.examples.crows-foot::sales.invoice"
+        id "sbn.examples.crows-foot::sales.invoice"
         title "Invoice"
         members
             item
-                id "ddn.examples.crows-foot::sales.invoice.invoice_id"
+                id "sbn.examples.crows-foot::sales.invoice.invoice_id"
             item
-                id "ddn.examples.crows-foot::sales.invoice.purchase_id"
+                id "sbn.examples.crows-foot::sales.invoice.purchase_id"
         data
             columns
                 item
@@ -234,38 +234,38 @@ element "ddn.examples.crows-foot::sales.invoice" as "table"
                     item null
 
 
-element "ddn.examples.crows-foot::sales.line.line_id" as "field"
+element "sbn.examples.crows-foot::sales.line.line_id" as "field"
     with
-        id "ddn.examples.crows-foot::sales.line.line_id"
+        id "sbn.examples.crows-foot::sales.line.line_id"
         title "line_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.crows-foot::sales.line"
+                id "sbn.examples.crows-foot::sales.line"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.crows-foot::sales.line.invoice_id" as "field"
+element "sbn.examples.crows-foot::sales.line.invoice_id" as "field"
     with
-        id "ddn.examples.crows-foot::sales.line.invoice_id"
+        id "sbn.examples.crows-foot::sales.line.invoice_id"
         title "invoice_id"
         content
             parent
-                id "ddn.examples.crows-foot::sales.line"
+                id "sbn.examples.crows-foot::sales.line"
             ordinal 1
 
 
-element "ddn.examples.crows-foot::sales.line" as "table"
+element "sbn.examples.crows-foot::sales.line" as "table"
     with
-        id "ddn.examples.crows-foot::sales.line"
+        id "sbn.examples.crows-foot::sales.line"
         title "Invoice line"
         members
             item
-                id "ddn.examples.crows-foot::sales.line.line_id"
+                id "sbn.examples.crows-foot::sales.line.line_id"
             item
-                id "ddn.examples.crows-foot::sales.line.invoice_id"
+                id "sbn.examples.crows-foot::sales.line.invoice_id"
         data
             columns
                 item
@@ -303,9 +303,9 @@ element "ddn.examples.crows-foot::sales.line" as "table"
                     item null
 
 
-relation "ddn.examples.crows-foot::sales.r_places" as "ref"
+relation "sbn.examples.crows-foot::sales.r_places" as "ref"
     with
-        id "ddn.examples.crows-foot::sales.r_places"
+        id "sbn.examples.crows-foot::sales.r_places"
         title "places"
         properties
             source_mark "one"
@@ -314,15 +314,15 @@ relation "ddn.examples.crows-foot::sales.r_places" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.customer"
+                    id "sbn.examples.crows-foot::sales.customer"
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.purchase"
+                    id "sbn.examples.crows-foot::sales.purchase"
 
 
-relation "ddn.examples.crows-foot::sales.r_billed" as "ref"
+relation "sbn.examples.crows-foot::sales.r_billed" as "ref"
     with
-        id "ddn.examples.crows-foot::sales.r_billed"
+        id "sbn.examples.crows-foot::sales.r_billed"
         title "billed as"
         properties
             source_mark "one"
@@ -331,15 +331,15 @@ relation "ddn.examples.crows-foot::sales.r_billed" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.purchase"
+                    id "sbn.examples.crows-foot::sales.purchase"
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.invoice"
+                    id "sbn.examples.crows-foot::sales.invoice"
 
 
-relation "ddn.examples.crows-foot::sales.r_lists" as "ref"
+relation "sbn.examples.crows-foot::sales.r_lists" as "ref"
     with
-        id "ddn.examples.crows-foot::sales.r_lists"
+        id "sbn.examples.crows-foot::sales.r_lists"
         title "lists"
         properties
             source_mark "one"
@@ -348,15 +348,15 @@ relation "ddn.examples.crows-foot::sales.r_lists" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.invoice"
+                    id "sbn.examples.crows-foot::sales.invoice"
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.line"
+                    id "sbn.examples.crows-foot::sales.line"
 
 
-relation "ddn.examples.crows-foot::sales.r_customer_fk" as "ref"
+relation "sbn.examples.crows-foot::sales.r_customer_fk" as "ref"
     with
-        id "ddn.examples.crows-foot::sales.r_customer_fk"
+        id "sbn.examples.crows-foot::sales.r_customer_fk"
         title "purchase customer"
         properties
             source_mark "zeromany"
@@ -365,14 +365,14 @@ relation "ddn.examples.crows-foot::sales.r_customer_fk" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.purchase"
+                    id "sbn.examples.crows-foot::sales.purchase"
                 member
-                    id "ddn.examples.crows-foot::sales.purchase.customer_id"
+                    id "sbn.examples.crows-foot::sales.purchase.customer_id"
             item
                 definition
-                    id "ddn.examples.crows-foot::sales.customer"
+                    id "sbn.examples.crows-foot::sales.customer"
                 member
-                    id "ddn.examples.crows-foot::sales.customer.customer_id"
+                    id "sbn.examples.crows-foot::sales.customer.customer_id"
 
 
 view "erd" as "erd.crowfoot@1"
@@ -382,21 +382,21 @@ view "erd" as "erd.crowfoot@1"
         selection
             include
                 item
-                    id "ddn.examples.crows-foot::sales.customer"
+                    id "sbn.examples.crows-foot::sales.customer"
                 item
-                    id "ddn.examples.crows-foot::sales.purchase"
+                    id "sbn.examples.crows-foot::sales.purchase"
                 item
-                    id "ddn.examples.crows-foot::sales.invoice"
+                    id "sbn.examples.crows-foot::sales.invoice"
                 item
-                    id "ddn.examples.crows-foot::sales.line"
+                    id "sbn.examples.crows-foot::sales.line"
                 item
-                    id "ddn.examples.crows-foot::sales.r_places"
+                    id "sbn.examples.crows-foot::sales.r_places"
                 item
-                    id "ddn.examples.crows-foot::sales.r_billed"
+                    id "sbn.examples.crows-foot::sales.r_billed"
                 item
-                    id "ddn.examples.crows-foot::sales.r_lists"
+                    id "sbn.examples.crows-foot::sales.r_lists"
                 item
-                    id "ddn.examples.crows-foot::sales.r_customer_fk"
+                    id "sbn.examples.crows-foot::sales.r_customer_fk"
         layout
             algorithm "organic"
             center "pins"
@@ -410,9 +410,9 @@ view "erd" as "erd.crowfoot@1"
         publication
             id "publication:erd"
 
-    use "ddn.examples.crows-foot::sales.customer" named "appearance:erd:ddn.examples.crows-foot::sales.customer"
+    use "sbn.examples.crows-foot::sales.customer" named "appearance:erd:sbn.examples.crows-foot::sales.customer"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.customer"
+            id "appearance:erd:sbn.examples.crows-foot::sales.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -424,9 +424,9 @@ view "erd" as "erd.crowfoot@1"
             table
                 header false
 
-    use "ddn.examples.crows-foot::sales.purchase" named "appearance:erd:ddn.examples.crows-foot::sales.purchase"
+    use "sbn.examples.crows-foot::sales.purchase" named "appearance:erd:sbn.examples.crows-foot::sales.purchase"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.purchase"
+            id "appearance:erd:sbn.examples.crows-foot::sales.purchase"
             body "columns"
             column_visibility
                 field "shown"
@@ -438,9 +438,9 @@ view "erd" as "erd.crowfoot@1"
             table
                 header false
 
-    use "ddn.examples.crows-foot::sales.invoice" named "appearance:erd:ddn.examples.crows-foot::sales.invoice"
+    use "sbn.examples.crows-foot::sales.invoice" named "appearance:erd:sbn.examples.crows-foot::sales.invoice"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.invoice"
+            id "appearance:erd:sbn.examples.crows-foot::sales.invoice"
             body "columns"
             column_visibility
                 field "shown"
@@ -452,9 +452,9 @@ view "erd" as "erd.crowfoot@1"
             table
                 header false
 
-    use "ddn.examples.crows-foot::sales.line" named "appearance:erd:ddn.examples.crows-foot::sales.line"
+    use "sbn.examples.crows-foot::sales.line" named "appearance:erd:sbn.examples.crows-foot::sales.line"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.line"
+            id "appearance:erd:sbn.examples.crows-foot::sales.line"
             body "columns"
             column_visibility
                 field "shown"
@@ -466,18 +466,18 @@ view "erd" as "erd.crowfoot@1"
             table
                 header false
 
-    use "ddn.examples.crows-foot::sales.r_places" named "appearance:erd:ddn.examples.crows-foot::sales.r_places"
+    use "sbn.examples.crows-foot::sales.r_places" named "appearance:erd:sbn.examples.crows-foot::sales.r_places"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.r_places"
+            id "appearance:erd:sbn.examples.crows-foot::sales.r_places"
 
-    use "ddn.examples.crows-foot::sales.r_billed" named "appearance:erd:ddn.examples.crows-foot::sales.r_billed"
+    use "sbn.examples.crows-foot::sales.r_billed" named "appearance:erd:sbn.examples.crows-foot::sales.r_billed"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.r_billed"
+            id "appearance:erd:sbn.examples.crows-foot::sales.r_billed"
 
-    use "ddn.examples.crows-foot::sales.r_lists" named "appearance:erd:ddn.examples.crows-foot::sales.r_lists"
+    use "sbn.examples.crows-foot::sales.r_lists" named "appearance:erd:sbn.examples.crows-foot::sales.r_lists"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.r_lists"
+            id "appearance:erd:sbn.examples.crows-foot::sales.r_lists"
 
-    use "ddn.examples.crows-foot::sales.r_customer_fk" named "appearance:erd:ddn.examples.crows-foot::sales.r_customer_fk"
+    use "sbn.examples.crows-foot::sales.r_customer_fk" named "appearance:erd:sbn.examples.crows-foot::sales.r_customer_fk"
         with
-            id "appearance:erd:ddn.examples.crows-foot::sales.r_customer_fk"
+            id "appearance:erd:sbn.examples.crows-foot::sales.r_customer_fk"

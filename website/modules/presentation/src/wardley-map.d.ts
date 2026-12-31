@@ -1,4 +1,4 @@
-import type { Bounds } from '@ddn/types';
+import type { Bounds } from '@sbn/types';
 import { type LocatedRecord, type DataRecord } from './model.js';
 import type { ProjectedRecord } from './project-core.js';
 /**

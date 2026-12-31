@@ -1,10 +1,10 @@
-# ddn-next-1 public migration — 2026-10-28
+# sbnd_v1.00 public migration — 2026-10-28
 
-The public DDN project now uses the new standalone open-source DDN implementation and website. The source intake was captured from DDN materials at development commit `422b7e5977c2c47c9e97d760e943af7d3bdc3ad9`; all captured inputs remained unchanged during qualification. The commercial repository itself and its platform implementation are excluded. [Intake scope](SOURCE-INTAKE.json) records the public boundary and adaptations.
+The public SBN project now uses the new standalone open-source SBN implementation and website. The source intake was captured from SBN materials at development commit `422b7e5977c2c47c9e97d760e943af7d3bdc3ad9`; all captured inputs remained unchanged during qualification. The commercial repository itself and its platform implementation are excluded. [Intake scope](SOURCE-INTAKE.json) records the public boundary and adaptations.
 
 ## Replaced surfaces
 
-- `project/ddn`: standalone language/model/defaults/rules/runtime/presentation packages, viewer, visual designer, verifier and adopted API declarations.
+- `project/sbn`: standalone language/model/defaults/rules/runtime/presentation packages, viewer, visual designer, verifier and adopted API declarations.
 - `standard`: current language, property/default codex, schemas and utility contracts. Superseded draft schemas, old parser sources and legacy profile examples are excluded.
 - `website`: current offline site, 160 field-guide lessons, all 151 profile references, 560 role previews, complete downloads, modular tools, fonts and converted examples.
 - `docs`: current build, embedding, appearance, font, implementation and bounded coverage guides.
@@ -32,4 +32,4 @@ The gallery preserves the original 163 converted files and 466 views. Tests and 
 
 Native single-file viewer, designer and verifier bundles exceed their gzip targets; the verifier also exceeds its raw size target. Build manifests retain those failures. The complete edition records sizes as observations. The migration does not claim the bundle-size release gate, full cross-browser/OS/accessibility matrix, lower-resource performance or prolonged leak tests are qualified. The exact bootstrap's bundled Node artifact currently supports Linux x64; distributed browser utilities do not require that build toolchain.
 
-Optional PDF/DOCX/ODT adapters and commercial server/collaboration/media services are outside this standalone implementation. Bounded profile support does not assert full external-standard execution or certification. See [implementation limits](DDN/IMPLEMENTATION.md).
+Optional PDF/DOCX/ODT adapters and commercial server/collaboration/media services are outside this standalone implementation. Bounded profile support does not assert full external-standard execution or certification. See [implementation limits](SBN/IMPLEMENTATION.md).

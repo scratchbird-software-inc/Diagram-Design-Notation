@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:d"
     with
@@ -16,83 +16,83 @@ publication "publication:d"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.fbd::m.start_btn" as "fbd.variable"
+element "sbn.examples.fbd::m.start_btn" as "fbd.variable"
     with
-        id "ddn.examples.fbd::m.start_btn"
+        id "sbn.examples.fbd::m.start_btn"
         title "START"
 
 
-element "ddn.examples.fbd::m.stop_btn" as "fbd.variable"
+element "sbn.examples.fbd::m.stop_btn" as "fbd.variable"
     with
-        id "ddn.examples.fbd::m.stop_btn"
+        id "sbn.examples.fbd::m.stop_btn"
         title "STOP"
 
 
-element "ddn.examples.fbd::m.t1.in1" as "core::Port"
+element "sbn.examples.fbd::m.t1.in1" as "core::Port"
     with
-        id "ddn.examples.fbd::m.t1.in1"
+        id "sbn.examples.fbd::m.t1.in1"
         title "in1"
         metadata
             x_fbd
                 type "BOOL"
         content
             owner
-                id "ddn.examples.fbd::m.t1"
+                id "sbn.examples.fbd::m.t1"
             direction "input"
 
 
-element "ddn.examples.fbd::m.t1.pt" as "core::Port"
+element "sbn.examples.fbd::m.t1.pt" as "core::Port"
     with
-        id "ddn.examples.fbd::m.t1.pt"
+        id "sbn.examples.fbd::m.t1.pt"
         title "pt"
         metadata
             x_fbd
                 type "TIME"
         content
             owner
-                id "ddn.examples.fbd::m.t1"
+                id "sbn.examples.fbd::m.t1"
             direction "input"
 
 
-element "ddn.examples.fbd::m.t1.q" as "core::Port"
+element "sbn.examples.fbd::m.t1.q" as "core::Port"
     with
-        id "ddn.examples.fbd::m.t1.q"
+        id "sbn.examples.fbd::m.t1.q"
         title "q"
         metadata
             x_fbd
                 type "BOOL"
         content
             owner
-                id "ddn.examples.fbd::m.t1"
+                id "sbn.examples.fbd::m.t1"
             direction "output"
 
 
-element "ddn.examples.fbd::m.t1.et" as "core::Port"
+element "sbn.examples.fbd::m.t1.et" as "core::Port"
     with
-        id "ddn.examples.fbd::m.t1.et"
+        id "sbn.examples.fbd::m.t1.et"
         title "et"
         metadata
             x_fbd
                 type "TIME"
         content
             owner
-                id "ddn.examples.fbd::m.t1"
+                id "sbn.examples.fbd::m.t1"
             direction "output"
 
 
-element "ddn.examples.fbd::m.t1" as "fbd.block"
+element "sbn.examples.fbd::m.t1" as "fbd.block"
     with
-        id "ddn.examples.fbd::m.t1"
+        id "sbn.examples.fbd::m.t1"
         title "T1"
         members
             item
-                id "ddn.examples.fbd::m.t1.in1"
+                id "sbn.examples.fbd::m.t1.in1"
             item
-                id "ddn.examples.fbd::m.t1.pt"
+                id "sbn.examples.fbd::m.t1.pt"
             item
-                id "ddn.examples.fbd::m.t1.q"
+                id "sbn.examples.fbd::m.t1.q"
             item
-                id "ddn.examples.fbd::m.t1.et"
+                id "sbn.examples.fbd::m.t1.et"
         metadata
             x_record
                 block_type "TON"
@@ -106,22 +106,22 @@ element "ddn.examples.fbd::m.t1" as "fbd.block"
                 format "plain"
 
 
-element "ddn.examples.fbd::m.a1.ina" as "core::Port"
+element "sbn.examples.fbd::m.a1.ina" as "core::Port"
     with
-        id "ddn.examples.fbd::m.a1.ina"
+        id "sbn.examples.fbd::m.a1.ina"
         title "ina"
         metadata
             x_fbd
                 type "BOOL"
         content
             owner
-                id "ddn.examples.fbd::m.a1"
+                id "sbn.examples.fbd::m.a1"
             direction "input"
 
 
-element "ddn.examples.fbd::m.a1.inb" as "core::Port"
+element "sbn.examples.fbd::m.a1.inb" as "core::Port"
     with
-        id "ddn.examples.fbd::m.a1.inb"
+        id "sbn.examples.fbd::m.a1.inb"
         title "inb"
         metadata
             x_fbd
@@ -129,34 +129,34 @@ element "ddn.examples.fbd::m.a1.inb" as "core::Port"
                 negated true
         content
             owner
-                id "ddn.examples.fbd::m.a1"
+                id "sbn.examples.fbd::m.a1"
             direction "input"
 
 
-element "ddn.examples.fbd::m.a1.out1" as "core::Port"
+element "sbn.examples.fbd::m.a1.out1" as "core::Port"
     with
-        id "ddn.examples.fbd::m.a1.out1"
+        id "sbn.examples.fbd::m.a1.out1"
         title "out1"
         metadata
             x_fbd
                 type "BOOL"
         content
             owner
-                id "ddn.examples.fbd::m.a1"
+                id "sbn.examples.fbd::m.a1"
             direction "output"
 
 
-element "ddn.examples.fbd::m.a1" as "fbd.block"
+element "sbn.examples.fbd::m.a1" as "fbd.block"
     with
-        id "ddn.examples.fbd::m.a1"
+        id "sbn.examples.fbd::m.a1"
         title "A1"
         members
             item
-                id "ddn.examples.fbd::m.a1.ina"
+                id "sbn.examples.fbd::m.a1.ina"
             item
-                id "ddn.examples.fbd::m.a1.inb"
+                id "sbn.examples.fbd::m.a1.inb"
             item
-                id "ddn.examples.fbd::m.a1.out1"
+                id "sbn.examples.fbd::m.a1.out1"
         metadata
             x_record
                 block_type "AND"
@@ -170,89 +170,89 @@ element "ddn.examples.fbd::m.a1" as "fbd.block"
                 format "plain"
 
 
-element "ddn.examples.fbd::m.motor" as "fbd.variable"
+element "sbn.examples.fbd::m.motor" as "fbd.variable"
     with
-        id "ddn.examples.fbd::m.motor"
+        id "sbn.examples.fbd::m.motor"
         title "MOTOR"
 
 
-relation "ddn.examples.fbd::m.w1" as "fbd.wire"
+relation "sbn.examples.fbd::m.w1" as "fbd.wire"
     with
-        id "ddn.examples.fbd::m.w1"
+        id "sbn.examples.fbd::m.w1"
         title "Wire"
         endpoints
             item
                 definition
-                    id "ddn.examples.fbd::m.start_btn"
+                    id "sbn.examples.fbd::m.start_btn"
             item
                 definition
-                    id "ddn.examples.fbd::m.a1"
+                    id "sbn.examples.fbd::m.a1"
                 member
-                    id "ddn.examples.fbd::m.a1.ina"
+                    id "sbn.examples.fbd::m.a1.ina"
 
 
-relation "ddn.examples.fbd::m.w2" as "fbd.wire"
+relation "sbn.examples.fbd::m.w2" as "fbd.wire"
     with
-        id "ddn.examples.fbd::m.w2"
+        id "sbn.examples.fbd::m.w2"
         title "Wire"
         endpoints
             item
                 definition
-                    id "ddn.examples.fbd::m.stop_btn"
+                    id "sbn.examples.fbd::m.stop_btn"
             item
                 definition
-                    id "ddn.examples.fbd::m.a1"
+                    id "sbn.examples.fbd::m.a1"
                 member
-                    id "ddn.examples.fbd::m.a1.inb"
+                    id "sbn.examples.fbd::m.a1.inb"
 
 
-relation "ddn.examples.fbd::m.w3" as "fbd.wire"
+relation "sbn.examples.fbd::m.w3" as "fbd.wire"
     with
-        id "ddn.examples.fbd::m.w3"
+        id "sbn.examples.fbd::m.w3"
         title "Wire"
         endpoints
             item
                 definition
-                    id "ddn.examples.fbd::m.a1"
+                    id "sbn.examples.fbd::m.a1"
                 member
-                    id "ddn.examples.fbd::m.a1.out1"
+                    id "sbn.examples.fbd::m.a1.out1"
             item
                 definition
-                    id "ddn.examples.fbd::m.t1"
+                    id "sbn.examples.fbd::m.t1"
                 member
-                    id "ddn.examples.fbd::m.t1.in1"
+                    id "sbn.examples.fbd::m.t1.in1"
 
 
-relation "ddn.examples.fbd::m.w4" as "fbd.wire"
+relation "sbn.examples.fbd::m.w4" as "fbd.wire"
     with
-        id "ddn.examples.fbd::m.w4"
+        id "sbn.examples.fbd::m.w4"
         title "Wire"
         endpoints
             item
                 definition
-                    id "ddn.examples.fbd::m.t1"
+                    id "sbn.examples.fbd::m.t1"
                 member
-                    id "ddn.examples.fbd::m.t1.q"
+                    id "sbn.examples.fbd::m.t1.q"
             item
                 definition
-                    id "ddn.examples.fbd::m.motor"
+                    id "sbn.examples.fbd::m.motor"
 
 
-relation "ddn.examples.fbd::m.fb" as "fbd.wire"
+relation "sbn.examples.fbd::m.fb" as "fbd.wire"
     with
-        id "ddn.examples.fbd::m.fb"
+        id "sbn.examples.fbd::m.fb"
         title "Wire"
         endpoints
             item
                 definition
-                    id "ddn.examples.fbd::m.t1"
+                    id "sbn.examples.fbd::m.t1"
                 member
-                    id "ddn.examples.fbd::m.t1.q"
+                    id "sbn.examples.fbd::m.t1.q"
             item
                 definition
-                    id "ddn.examples.fbd::m.a1"
+                    id "sbn.examples.fbd::m.a1"
                 member
-                    id "ddn.examples.fbd::m.a1.ina"
+                    id "sbn.examples.fbd::m.a1.ina"
 
 
 view "d" as "fbd.basic@1"
@@ -262,25 +262,25 @@ view "d" as "fbd.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.fbd::m.start_btn"
+                    id "sbn.examples.fbd::m.start_btn"
                 item
-                    id "ddn.examples.fbd::m.stop_btn"
+                    id "sbn.examples.fbd::m.stop_btn"
                 item
-                    id "ddn.examples.fbd::m.t1"
+                    id "sbn.examples.fbd::m.t1"
                 item
-                    id "ddn.examples.fbd::m.a1"
+                    id "sbn.examples.fbd::m.a1"
                 item
-                    id "ddn.examples.fbd::m.motor"
+                    id "sbn.examples.fbd::m.motor"
                 item
-                    id "ddn.examples.fbd::m.w1"
+                    id "sbn.examples.fbd::m.w1"
                 item
-                    id "ddn.examples.fbd::m.w2"
+                    id "sbn.examples.fbd::m.w2"
                 item
-                    id "ddn.examples.fbd::m.w3"
+                    id "sbn.examples.fbd::m.w3"
                 item
-                    id "ddn.examples.fbd::m.w4"
+                    id "sbn.examples.fbd::m.w4"
                 item
-                    id "ddn.examples.fbd::m.fb"
+                    id "sbn.examples.fbd::m.fb"
         layout
             algorithm "layered"
             gap 112
@@ -290,42 +290,42 @@ view "d" as "fbd.basic@1"
         publication
             id "publication:d"
 
-    use "ddn.examples.fbd::m.start_btn" named "appearance:d:ddn.examples.fbd::m.start_btn"
+    use "sbn.examples.fbd::m.start_btn" named "appearance:d:sbn.examples.fbd::m.start_btn"
         with
-            id "appearance:d:ddn.examples.fbd::m.start_btn"
+            id "appearance:d:sbn.examples.fbd::m.start_btn"
 
-    use "ddn.examples.fbd::m.stop_btn" named "appearance:d:ddn.examples.fbd::m.stop_btn"
+    use "sbn.examples.fbd::m.stop_btn" named "appearance:d:sbn.examples.fbd::m.stop_btn"
         with
-            id "appearance:d:ddn.examples.fbd::m.stop_btn"
+            id "appearance:d:sbn.examples.fbd::m.stop_btn"
 
-    use "ddn.examples.fbd::m.t1" named "appearance:d:ddn.examples.fbd::m.t1"
+    use "sbn.examples.fbd::m.t1" named "appearance:d:sbn.examples.fbd::m.t1"
         with
-            id "appearance:d:ddn.examples.fbd::m.t1"
+            id "appearance:d:sbn.examples.fbd::m.t1"
 
-    use "ddn.examples.fbd::m.a1" named "appearance:d:ddn.examples.fbd::m.a1"
+    use "sbn.examples.fbd::m.a1" named "appearance:d:sbn.examples.fbd::m.a1"
         with
-            id "appearance:d:ddn.examples.fbd::m.a1"
+            id "appearance:d:sbn.examples.fbd::m.a1"
 
-    use "ddn.examples.fbd::m.motor" named "appearance:d:ddn.examples.fbd::m.motor"
+    use "sbn.examples.fbd::m.motor" named "appearance:d:sbn.examples.fbd::m.motor"
         with
-            id "appearance:d:ddn.examples.fbd::m.motor"
+            id "appearance:d:sbn.examples.fbd::m.motor"
 
-    use "ddn.examples.fbd::m.w1" named "appearance:d:ddn.examples.fbd::m.w1"
+    use "sbn.examples.fbd::m.w1" named "appearance:d:sbn.examples.fbd::m.w1"
         with
-            id "appearance:d:ddn.examples.fbd::m.w1"
+            id "appearance:d:sbn.examples.fbd::m.w1"
 
-    use "ddn.examples.fbd::m.w2" named "appearance:d:ddn.examples.fbd::m.w2"
+    use "sbn.examples.fbd::m.w2" named "appearance:d:sbn.examples.fbd::m.w2"
         with
-            id "appearance:d:ddn.examples.fbd::m.w2"
+            id "appearance:d:sbn.examples.fbd::m.w2"
 
-    use "ddn.examples.fbd::m.w3" named "appearance:d:ddn.examples.fbd::m.w3"
+    use "sbn.examples.fbd::m.w3" named "appearance:d:sbn.examples.fbd::m.w3"
         with
-            id "appearance:d:ddn.examples.fbd::m.w3"
+            id "appearance:d:sbn.examples.fbd::m.w3"
 
-    use "ddn.examples.fbd::m.w4" named "appearance:d:ddn.examples.fbd::m.w4"
+    use "sbn.examples.fbd::m.w4" named "appearance:d:sbn.examples.fbd::m.w4"
         with
-            id "appearance:d:ddn.examples.fbd::m.w4"
+            id "appearance:d:sbn.examples.fbd::m.w4"
 
-    use "ddn.examples.fbd::m.fb" named "appearance:d:ddn.examples.fbd::m.fb"
+    use "sbn.examples.fbd::m.fb" named "appearance:d:sbn.examples.fbd::m.fb"
         with
-            id "appearance:d:ddn.examples.fbd::m.fb"
+            id "appearance:d:sbn.examples.fbd::m.fb"

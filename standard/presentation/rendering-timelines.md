@@ -118,7 +118,7 @@ Intervals are end-exclusive: `Review` from Monday 01-05 to Friday 01-09 is four 
 
 ## 8. Dependencies
 
-`dependencies` lists relations (the profile admits the roles `depends`, `analysis.precedes` and `flow.next`; the drawing takes whatever relations are named, and the verifier reports another role as `DDN-PROFILE-RELATION`); each joins the **first** endpoint's bar to the **second**'s. For a relation whose two endpoints each have **exactly one** bar:
+`dependencies` lists relations (the profile admits the roles `depends`, `analysis.precedes` and `flow.next`; the drawing takes whatever relations are named, and the verifier reports another role as `SBN-PROFILE-RELATION`); each joins the **first** endpoint's bar to the **second**'s. For a relation whose two endpoints each have **exactly one** bar:
 
 - the **link** is the path `M xa,ya h 8 V yb H xb`, with `(xa, ya)` the **right edge, middle** of the first bar and `(xb, yb)` the **left edge, middle** of the second (`#64748b`, 1.5 wide), and an
   **arrowhead**, the closed path `M xb−6,yb−4 L xb,yb L xb−6,yb+4 Z`, filled and stroked `#64748b`;
@@ -129,10 +129,10 @@ drawn). A reference that does not resolve is the error `Timeline dependency does
 
 ## 9. What the verifier checks
 
-The verifier (the timeline rules of `projection-rules.ts`) reports: `DDN-TIMELINE-DATE` (a start that is not an ISO date or zoned timestamp, or an end that is neither
-absent nor one), `DDN-TIMELINE-ORDER` (end before start, compared with `Date.parse`), `DDN-TIMELINE-HOLIDAYS`, `DDN-TIMELINE-RANGE` (a business span over 366,000 days),
-`DDN-TIMELINE-DEPENDENCY` (a reference that is not a relation, or an endpoint that is not one of the records), `DDN-TIMELINE-CALENDAR` (an unknown calendar) and, as a **warning only**,
-`DDN-TIMEZONE-UNKNOWN` (a zone the host does not know). The drawing refuses all of these, including the unknown zone. The grid settings of the label column are checked as in `rendering-grid.md`, section 9: `DDN-GRID-SIZE`, `DDN-GRID-COLUMN` (only index 0, no field), `DDN-GRID-ROW`, `DDN-GRID-CELL` and, for a span above 1, `DDN-GRID-MERGE` (`The rows of a timeline cannot be merged.`); a cell row beyond the rows is found only by the drawing (the verifier does not count the rows after `filter`).
+The verifier (the timeline rules of `projection-rules.ts`) reports: `SBN-TIMELINE-DATE` (a start that is not an ISO date or zoned timestamp, or an end that is neither
+absent nor one), `SBN-TIMELINE-ORDER` (end before start, compared with `Date.parse`), `SBN-TIMELINE-HOLIDAYS`, `SBN-TIMELINE-RANGE` (a business span over 366,000 days),
+`SBN-TIMELINE-DEPENDENCY` (a reference that is not a relation, or an endpoint that is not one of the records), `SBN-TIMELINE-CALENDAR` (an unknown calendar) and, as a **warning only**,
+`SBN-TIMEZONE-UNKNOWN` (a zone the host does not know). The drawing refuses all of these, including the unknown zone. The grid settings of the label column are checked as in `rendering-grid.md`, section 9: `SBN-GRID-SIZE`, `SBN-GRID-COLUMN` (only index 0, no field), `SBN-GRID-ROW`, `SBN-GRID-CELL` and, for a span above 1, `SBN-GRID-MERGE` (`The rows of a timeline cannot be merged.`); a cell row beyond the rows is found only by the drawing (the verifier does not count the rows after `filter`).
 
 **Examples in the gallery** (`examples/basics`): `132-timeline-releases` (bars, a milestone and `depends` links that point forward), `133-timeline-zones` (dates and timestamps in `America/New_York` across the change to summer time),
 `134-timeline-business` (the business calendar with two holidays) and `135-timeline-fiscal` (a fiscal year starting in July). Each verifies without a problem. The test `timeline-diagnostics.test.mjs` runs the verifier and the

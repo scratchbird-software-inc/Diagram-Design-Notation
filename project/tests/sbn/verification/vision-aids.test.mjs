@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const mod = name => import(pathToFileURL(path.join(build, 'ddn/packages', name, 'src/index.js')));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const mod = name => import(pathToFileURL(path.join(build, 'sbn/packages', name, 'src/index.js')));
 const {resolveProperties, themeInfo, contrastRatio, themeNames} = await mod('defaults');
 const {indexRecords} = await mod('profiles');
 const {createRuntime, createCompleteRuntimeOptions} = await mod('runtime');
-const {highContrast, seriesDashes} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/vision-aids.js')));
-const {colors} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/data-common.js')));
-const sources = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true}]});
+const {highContrast, seriesDashes} = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/vision-aids.js')));
+const {colors} = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/data-common.js')));
+const sources = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true}]});
 async function open(text) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     const opened = await runtime.open(sources(text));
@@ -35,14 +35,14 @@ test('the high-contrast themes are registered, parse unquoted, and every colour 
     }
 });
 
-test('text below 4.5:1 against its own fill is repaired, and authored colours get DDN-CONTRAST-LOW', async () => {
+test('text below 4.5:1 against its own fill is repaired, and authored colours get SBN-CONTRAST-LOW', async () => {
     const {runtime, snapshot, named} = await open('element Pale as entity\n    with\n        background.color "#ffffff"\n        text.color "#dddddd"\n');
     try {
         const resolved = resolveProperties(snapshot, named('Pale').ref);
         assert.ok(contrastRatio(value(resolved.values, 'text.color'), '#ffffff') >= 4.5, value(resolved.values, 'text.color'));
-        assert.ok(resolved.diagnostics.some(d => d.code === 'DDN-CONTRAST-LOW' && d.severity === 'warning'), JSON.stringify(resolved.diagnostics));
+        assert.ok(resolved.diagnostics.some(d => d.code === 'SBN-CONTRAST-LOW' && d.severity === 'warning'), JSON.stringify(resolved.diagnostics));
         const report = await runtime.verifier.verifyModel(snapshot, {scope: {kind: 'workarea'}, purpose: 'design', level: 'structural'});
-        assert.ok(report.diagnostics.some(d => d.code === 'DDN-CONTRAST-LOW'), 'the verifier reports it');
+        assert.ok(report.diagnostics.some(d => d.code === 'SBN-CONTRAST-LOW'), 'the verifier reports it');
     } finally { runtime.destroy(); }
 });
 
@@ -51,7 +51,7 @@ test('a readable pair is left alone and raises no warning', async () => {
     try {
         const resolved = resolveProperties(snapshot, named('Fine').ref);
         assert.equal(value(resolved.values, 'text.color'), '#aa1100');
-        assert.ok(!resolved.diagnostics.some(d => d.code === 'DDN-CONTRAST-LOW'));
+        assert.ok(!resolved.diagnostics.some(d => d.code === 'SBN-CONTRAST-LOW'));
     } finally { runtime.destroy(); }
 });
 
@@ -86,10 +86,10 @@ test('high contrast: chart series get the safe colours, a dash style per line se
 });
 
 test('a rendered gallery SVG has a title and a summary for screen readers', () => {
-    const svg = readFileSync('website/gallery/views/examples-basics-45-activity-diagram.ddn--fulfilment.svg', 'utf8');
-    assert.match(svg, /<svg[^>]*aria-labelledby="ddn-title"[^>]*aria-describedby="ddn-desc"/);
-    assert.match(svg, /<title id="ddn-title">[^<]*Order fulfilment activity[^<]*<\/title>/);
-    const desc = /<desc id="ddn-desc">([^<]*)<\/desc>/.exec(svg)?.[1] ?? '';
+    const svg = readFileSync('website/gallery/views/examples-basics-45-activity-diagram.sbn--fulfilment.svg', 'utf8');
+    assert.match(svg, /<svg[^>]*aria-labelledby="sbn-title"[^>]*aria-describedby="sbn-desc"/);
+    assert.match(svg, /<title id="sbn-title">[^<]*Order fulfilment activity[^<]*<\/title>/);
+    const desc = /<desc id="sbn-desc">([^<]*)<\/desc>/.exec(svg)?.[1] ?? '';
     assert.match(desc, /^\d+ items and \d+ connections\. Items: /);
     assert.match(desc, /Take payment/);
 });

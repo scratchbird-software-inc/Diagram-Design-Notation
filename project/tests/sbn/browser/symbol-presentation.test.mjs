@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = file => import(pathToFileURL(resolve(output, 'ddn/packages/presentation/src', file)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = file => import(pathToFileURL(resolve(output, 'sbn/packages/presentation/src', file)));
 const { projectSnapshot } = await load('project.js');
 const { records, refKey } = await load('model.js');
 const { standaloneNode, symbolTerminals } = await load('symbol-presentation.js');
 const { endpoint } = await load('graph-common.js');
-const ref = id => ({ file: 'main.ddn', id });
+const ref = id => ({ file: 'main.sbnd', id });
 const measure = (value, size) => value.length * size * .6;
 const merge = (a, b) => {
  const out = { ...a };
@@ -16,12 +16,12 @@ const merge = (a, b) => {
  return out;
 };
 function fixture(profile = 'network.basic@1', properties = {}, { electrical = true, intrinsic, style = {}, caption = 'Customer computer' } = {}) {
- const definition = { id: 'node', name: caption, category: 'element', role: profile === 'ddn@1' ? 'object' : 'network.server', ...(electrical ? { metadata: { x_icon: { library: 'electrical-common@1', icon: 'resistor' } } } : {}) };
+ const definition = { id: 'node', name: caption, category: 'element', role: profile === 'sbn@1' ? 'object' : 'network.server', ...(electrical ? { metadata: { x_icon: { library: 'electrical-common@1', icon: 'resistor' } } } : {}) };
  const view = { id: 'view', name: 'Symbols', profile, selection: { include: [ref('node')] }, layout: { algorithm: 'manual' }, ...style };
  const appearance = { id: 'appearance', target: ref('node'), parent: ref('view'), position: { x: 300, y: 250 }, ...properties };
  const asset = { id: 'image', name: 'image', media_type: 'image/svg+xml', path: 'image.svg', ...(intrinsic ? { intrinsic_size: intrinsic } : {}) };
  const document = { definitions: [definition], views: [view], appearances: [appearance], assets: [asset] };
- const snapshot = { contract: 'ddn-next-1', rootFile: 'main.ddn', revision: { model: '1', sources: { 'main.ddn': '1' }, data: {} }, versions: { api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {} }, semanticFingerprint: 'symbols', coverage: { scope: { kind: 'workarea' }, complete: true, checked: [], unavailable: [] }, normalized: { version: 'ddn-next-1', entry: 'main.ddn', files: [{ location: 'main.ddn', document }] } };
+ const snapshot = { contract: 'sbnd_v1.00', rootFile: 'main.sbnd', revision: { model: '1', sources: { 'main.sbnd': '1' }, data: {} }, versions: { api: '1.0', language: 'sbnd_v1.00', defaults: 'sbnd_v1.00', packs: {} }, semanticFingerprint: 'symbols', coverage: { scope: { kind: 'workarea' }, complete: true, checked: [], unavailable: [] }, normalized: { version: 'sbnd_v1.00', entry: 'main.sbnd', files: [{ location: 'main.sbnd', document }] } };
  return { snapshot, document, definition, appearance, asset, view };
 }
 function render(f, options = {}) {
@@ -57,7 +57,7 @@ test('electrical artwork is full standalone image with no server/card/status/nam
  assert.equal(entry.item.status, 'draft');
 });
 test('standalone images use the same presentation in native and supported method graphs', () => {
- for (const profile of ['ddn@1', 'network.basic@1', 'uml.structure@2', 'chen.binary@2']) {
+ for (const profile of ['sbn@1', 'network.basic@1', 'uml.structure@2', 'chen.binary@2']) {
   const f = fixture(profile, { symbol: { image: ref('image'), label: 'none' } }, { electrical: false });
   if (profile.startsWith('uml')) f.definition.role = 'uml.class';
   if (profile.startsWith('chen')) f.definition.role = 'entity';
@@ -67,7 +67,7 @@ test('standalone images use the same presentation in native and supported method
  }
 });
 test('decorative backgrounds and explicit card mode retain ordinary diagrams', () => {
- const decorated = fixture('ddn@1', { background: { image: ref('image') } }, { electrical: false });
+ const decorated = fixture('sbn@1', { background: { image: ref('image') } }, { electrical: false });
  const entry = node(render(decorated));
  assert.equal(entry.standalone, undefined);
  // An ordinary card is still drawn (its icon is now a role icon, drawn as paths, where it used to be an empty square).
@@ -107,7 +107,7 @@ test('intrinsic aspect and browser-discovered size contain the image within expl
  assert.equal(body(measured).x, 375);
 });
 test('standalone image anchors ignore external captions and honor explicit side', () => {
- const f = fixture('ddn@1', { symbol: { image: ref('image'), label: 'right' }, size: { width: 100, height: 100 } }, { electrical: false }); second(f);
+ const f = fixture('sbn@1', { symbol: { image: ref('image'), label: 'right' }, size: { width: 100, height: 100 } }, { electrical: false }); second(f);
  const result = render(f), from = node(result), to = node(result, 'other'), edge = node(result, 'wire');
  assert.ok(from.item.bounds.width > body(from).width);
  assert.deepEqual(endpoint(edge, 0, from, to, records(f.snapshot), true), [body(from).x + body(from).width, body(from).y + body(from).height / 2]);
@@ -128,13 +128,13 @@ test('electrical wires meet bundled SVG leads, suppress generic labels and prese
  }
 });
 test('native relationship legends omit generic electrical wires', () => {
- const f = fixture('ddn@1', { symbol: { image: ref('image') } }, { style: { legend: { mode: 'numbers', placement: 'right' } } }); second(f);
+ const f = fixture('sbn@1', { symbol: { image: ref('image') } }, { style: { legend: { mode: 'numbers', placement: 'right' } } }); second(f);
  const result = render(f);
  assert.equal(texts(node(result, 'wire')).length, 0);
  assert.ok(!result.items.flatMap(item => item.primitives).filter(p => p.kind === 'text').flatMap(p => p.runs).some(r => r.text === 'RELATIONSHIP KEY'));
 });
 test('text notes remain transparent Markdown and can be related to image elements', () => {
- const f = fixture('ddn@1', { symbol: { mode: 'text', label: 'none' }, size: { width: 260 } }, { electrical: false });
+ const f = fixture('sbn@1', { symbol: { mode: 'text', label: 'none' }, size: { width: 260 } }, { electrical: false });
  f.definition.content = { text: '# Supply\n\nUse **isolated** power and ++ground++.' };
  second(f); f.document.appearances[1].symbol = { mode: 'image', image: ref('image'), label: 'bottom' };
  const result = render(f), note = node(result);
@@ -145,7 +145,7 @@ test('text notes remain transparent Markdown and can be related to image element
  assert.ok(node(result, 'wire').item.primitives.some(p => p.kind === 'path'));
 });
 test('missing image asset produces visible diagnostic and incomplete projection coverage', () => {
- const f = fixture('ddn@1', { symbol: { mode: 'image', image: ref('missing'), label: 'none' } });
+ const f = fixture('sbn@1', { symbol: { mode: 'image', image: ref('missing'), label: 'none' } });
  const result = render(f), entry = node(result);
  assert.equal(result.coverage.complete, false);
  assert.ok(result.diagnostics.some(d => d.code === 'symbol-image-unavailable'));
@@ -154,7 +154,7 @@ test('missing image asset produces visible diagnostic and incomplete projection 
  assert.ok(texts(entry).some(r => r.text === 'Image unavailable'));
 });
 test('authored null suppresses artwork inference while standard null leaves it available', () => {
- const f = fixture('ddn@1', { symbol: { image: null }, background: { image: ref('image') } });
+ const f = fixture('sbn@1', { symbol: { image: null }, background: { image: ref('image') } });
  assert.equal(node(render(f)).standalone, undefined);
  const all = records(f.snapshot), definition = all.find(r => r.owner === 'definition');
  const input = { definition, effective: f.appearance, all, x: 0, y: 0, measure };
@@ -162,7 +162,7 @@ test('authored null suppresses artwork inference while standard null leaves it a
  assert.equal(standaloneNode({ ...input, origins: { 'symbol.image': 'css' } }), undefined);
 });
 test('text notes can position a separate title outside their transparent body', () => {
- const f = fixture('ddn@1', { symbol: { mode: 'text', label: 'right' }, size: { width: 140 } }, { electrical: false, caption: 'Supply note' });
+ const f = fixture('sbn@1', { symbol: { mode: 'text', label: 'right' }, size: { width: 140 } }, { electrical: false, caption: 'Supply note' });
  f.definition.content = { text: 'Keep the return wire isolated.' };
  const entry = node(render(f)), b = body(entry), title = texts(entry).find(r => r.text === 'Supply note');
  assert.ok(entry.item.primitives.every(p => p.kind === 'text'));
@@ -170,10 +170,10 @@ test('text notes can position a separate title outside their transparent body', 
  assert.ok(entry.item.bounds.width > b.width);
 });
 test('included-file occurrences resolve unqualified image references in their own file', () => {
- const f = fixture('ddn@1', {}, { electrical: false });
+ const f = fixture('sbn@1', {}, { electrical: false });
  const all = records(f.snapshot), definition = all.find(r => r.owner === 'definition');
- const appearance = { file: 'included.ddn', owner: 'appearance', ref: { file: 'included.ddn', id: 'occurrence' }, record: { symbol: { image: { id: 'local-image' }, label: 'none' } } };
- const asset = { file: 'included.ddn', owner: 'asset', ref: { file: 'included.ddn', id: 'local-image' }, record: { id: 'local-image', intrinsic_size: { width: 200, height: 100 } } };
+ const appearance = { file: 'included.sbnd', owner: 'appearance', ref: { file: 'included.sbnd', id: 'occurrence' }, record: { symbol: { image: { id: 'local-image' }, label: 'none' } } };
+ const asset = { file: 'included.sbnd', owner: 'asset', ref: { file: 'included.sbnd', id: 'local-image' }, record: { id: 'local-image', intrinsic_size: { width: 200, height: 100 } } };
  const projected = standaloneNode({ definition, appearance, effective: appearance.record, origins: { 'symbol.image': 'file:appearance' }, all: [...all, appearance, asset], x: 0, y: 0, measure });
  assert.equal(projected.unavailable.length, 0);
  assert.equal(projected.primitives[0].assetId, refKey(asset.ref));

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 element ShadowOffset as note
     with
@@ -40,7 +40,7 @@ element ShadowCorner as note
         shadow.blur 3.5
         shadow.lift 24
 
-view Shadows as ddn@1
+view Shadows as sbn@1
     with
         id Shadows
         title "Four paper shadow silhouettes"
@@ -74,25 +74,25 @@ view Shadows as ddn@1
 element Sheet as note
     with
         title "Plain paper"
-        content.text "Editable text remains ordinary DDN content."
+        content.text "Editable text remains ordinary SBN content."
         paper "plain"
         shadow "offset"
 
 element Sticky as note
     with
         title "Post-it note"
-        content.text "Editable text remains ordinary DDN content."
+        content.text "Editable text remains ordinary SBN content."
         paper "note"
         shadow "offset"
 
 element Pad as note
     with
         title "Post-it pad"
-        content.text "Editable text remains ordinary DDN content."
+        content.text "Editable text remains ordinary SBN content."
         paper "pad"
         shadow "corner"
 
-view Papers as ddn@1
+view Papers as sbn@1
     with
         id Papers
         title "Paper, post-it notes and pads"
@@ -177,7 +177,7 @@ element Tape as note
                 size 44
                 rotation -5
 
-view Attachments as ddn@1
+view Attachments as sbn@1
     with
         id Attachments
         title "Pins, paper clips, binder clips and tape"
@@ -286,7 +286,7 @@ element Lilac as note
                 position rt
                 rotation 18
 
-view Colours as ddn@1
+view Colours as sbn@1
     with
         id Colours
         title "Configurable paper, attachment and shadow colours"
@@ -383,7 +383,7 @@ element BoardDecision as note
                 size 42
                 rotation 18
 
-view Board as ddn@1
+view Board as sbn@1
     with
         id Board
         title "A connected design board"

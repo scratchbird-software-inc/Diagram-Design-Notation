@@ -1,4 +1,4 @@
-import type { Bounds, Json, Primitive } from '@ddn/types';
+import type { Bounds, Json, Primitive } from '@sbn/types';
 import { roleDescriptor } from '../../profiles/src/core.js';
 import { array, object, pathValue, str, num, type DataRecord } from './model.js';
 import { box, line, oval, path, rounded, label, nodeGlyph } from './graph-glyphs.js';

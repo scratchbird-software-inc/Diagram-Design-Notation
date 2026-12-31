@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { computeStakeholders, stakeholderCaption } from '../../profiles/src/stakeholder.js';
 import { themeInfo } from '../../defaults/src/index.js';
 import { changed, endEntry, graphLabelBounds, mark, memberRecords } from './graph-common.js';

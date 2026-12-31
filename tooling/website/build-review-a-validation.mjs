@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Run the real verifier on a few small flowchart files and record what it says, so the website's Features page quotes real output.
-// Writes tooling/website/content/review-a-validation.json. Needs the built packages (bash tooling/run.sh build:ddn).
+// Writes tooling/website/content/review-a-validation.json. Needs the built packages (bash tooling/run.sh build:sbn).
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {verifySource} from './verify-ddn.mjs';
+import {verifySource} from './verify-sbn.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const head = 'view "Orders" as flow.documented@2\n';
 const cases = [
@@ -16,13 +16,13 @@ const cases = [
 ];
 for (const c of cases) {
     const r = await verifySource(c.source);
-    c.output = `orders.ddn: ${r.ok ? 'valid' : 'NOT valid'} (${r.stage})` + (r.diagnostics ?? []).map(d => `\n  ${d.severity} ${d.code}: ${d.message}`).join('');
+    c.output = `orders.sbnd: ${r.ok ? 'valid' : 'NOT valid'} (${r.stage})` + (r.diagnostics ?? []).map(d => `\n  ${d.severity} ${d.code}: ${d.message}`).join('');
     c.ok = r.ok;
 }
 // The home page's broken kanban file with its one wrong value put right: what the verifier says about the fixed file.
-const broken = readFileSync(join(root, 'tooling/website/content/home-broken.ddn'), 'utf8');
-if (!broken.includes('wip "three"')) throw new Error('home-broken.ddn no longer has the wrong value this script fixes');
+const broken = readFileSync(join(root, 'tooling/website/content/home-broken.sbnd'), 'utf8');
+if (!broken.includes('wip "three"')) throw new Error('home-broken.sbnd no longer has the wrong value this script fixes');
 const fixed = await verifySource(broken.replace('wip "three"', 'wip 3'));
-const kanbanFixed = `home-fixed.ddn: ${fixed.ok ? 'valid' : 'NOT valid'} (${fixed.stage})` + (fixed.diagnostics ?? []).map(d => `\n  ${d.severity} ${d.code}: ${d.message}`).join('');
+const kanbanFixed = `home-fixed.sbnd: ${fixed.ok ? 'valid' : 'NOT valid'} (${fixed.stage})` + (fixed.diagnostics ?? []).map(d => `\n  ${d.severity} ${d.code}: ${d.message}`).join('');
 writeFileSync(join(root, 'tooling/website/content/review-a-validation.json'), JSON.stringify({note: 'Recorded from the real verifier by tooling/website/build-review-a-validation.mjs; do not edit.', kanbanFixed, cases}, null, 1) + '\n');
 console.log('recorded ' + cases.length + ' cases');

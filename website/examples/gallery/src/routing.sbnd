@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:orthogonal_classic"
     with
@@ -192,248 +192,248 @@ publication "publication:rounded_neo"
             minimum_text 10.666666666666666
 
 
-element "ddn.gallery.routing::model.manuscript" as "flow.process"
+element "sbn.gallery.routing::model.manuscript" as "flow.process"
     with
-        id "ddn.gallery.routing::model.manuscript"
+        id "sbn.gallery.routing::model.manuscript"
         title "Manuscript intake"
 
 
-element "ddn.gallery.routing::model.review" as "flow.process"
+element "sbn.gallery.routing::model.review" as "flow.process"
     with
-        id "ddn.gallery.routing::model.review"
+        id "sbn.gallery.routing::model.review"
         title "Peer review"
 
 
-element "ddn.gallery.routing::model.edit" as "flow.process"
+element "sbn.gallery.routing::model.edit" as "flow.process"
     with
-        id "ddn.gallery.routing::model.edit"
+        id "sbn.gallery.routing::model.edit"
         title "Copy editing"
 
 
-element "ddn.gallery.routing::model.typeset" as "flow.process"
+element "sbn.gallery.routing::model.typeset" as "flow.process"
     with
-        id "ddn.gallery.routing::model.typeset"
+        id "sbn.gallery.routing::model.typeset"
         title "Typesetting"
 
 
-element "ddn.gallery.routing::model.archive" as "table"
+element "sbn.gallery.routing::model.archive" as "table"
     with
-        id "ddn.gallery.routing::model.archive"
+        id "sbn.gallery.routing::model.archive"
         title "Digital archive"
 
 
-relation "ddn.gallery.routing::model.submit" as "assoc"
+relation "sbn.gallery.routing::model.submit" as "assoc"
     with
-        id "ddn.gallery.routing::model.submit"
+        id "sbn.gallery.routing::model.submit"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
             item
                 definition
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
 
 
-relation "ddn.gallery.routing::model.revise" as "assoc"
+relation "sbn.gallery.routing::model.revise" as "assoc"
     with
-        id "ddn.gallery.routing::model.revise"
+        id "sbn.gallery.routing::model.revise"
         title "returns for revision"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
             item
                 definition
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
 
 
-relation "ddn.gallery.routing::model.accept" as "assoc"
+relation "sbn.gallery.routing::model.accept" as "assoc"
     with
-        id "ddn.gallery.routing::model.accept"
+        id "sbn.gallery.routing::model.accept"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
             item
                 definition
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
 
 
-relation "ddn.gallery.routing::model.compose" as "assoc"
+relation "sbn.gallery.routing::model.compose" as "assoc"
     with
-        id "ddn.gallery.routing::model.compose"
+        id "sbn.gallery.routing::model.compose"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
             item
                 definition
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
 
 
-relation "ddn.gallery.routing::model.publish" as "assoc"
+relation "sbn.gallery.routing::model.publish" as "assoc"
     with
-        id "ddn.gallery.routing::model.publish"
+        id "sbn.gallery.routing::model.publish"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
             item
                 definition
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
 
 
-relation "ddn.gallery.routing::model.reference" as "assoc"
+relation "sbn.gallery.routing::model.reference" as "assoc"
     with
-        id "ddn.gallery.routing::model.reference"
+        id "sbn.gallery.routing::model.reference"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
             item
                 definition
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
 
 
-element "ddn.gallery.routing::model_straight.manuscript" as "flow.process"
+element "sbn.gallery.routing::model_straight.manuscript" as "flow.process"
     with
-        id "ddn.gallery.routing::model_straight.manuscript"
+        id "sbn.gallery.routing::model_straight.manuscript"
         title "Manuscript intake"
 
 
-element "ddn.gallery.routing::model_straight.review" as "flow.process"
+element "sbn.gallery.routing::model_straight.review" as "flow.process"
     with
-        id "ddn.gallery.routing::model_straight.review"
+        id "sbn.gallery.routing::model_straight.review"
         title "Peer review"
 
 
-element "ddn.gallery.routing::model_straight.edit" as "flow.process"
+element "sbn.gallery.routing::model_straight.edit" as "flow.process"
     with
-        id "ddn.gallery.routing::model_straight.edit"
+        id "sbn.gallery.routing::model_straight.edit"
         title "Copy editing"
 
 
-element "ddn.gallery.routing::model_straight.typeset" as "flow.process"
+element "sbn.gallery.routing::model_straight.typeset" as "flow.process"
     with
-        id "ddn.gallery.routing::model_straight.typeset"
+        id "sbn.gallery.routing::model_straight.typeset"
         title "Typesetting"
 
 
-element "ddn.gallery.routing::model_straight.archive" as "table"
+element "sbn.gallery.routing::model_straight.archive" as "table"
     with
-        id "ddn.gallery.routing::model_straight.archive"
+        id "sbn.gallery.routing::model_straight.archive"
         title "Digital archive"
 
 
-relation "ddn.gallery.routing::model_straight.submit" as "assoc"
+relation "sbn.gallery.routing::model_straight.submit" as "assoc"
     with
-        id "ddn.gallery.routing::model_straight.submit"
+        id "sbn.gallery.routing::model_straight.submit"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.manuscript"
+                    id "sbn.gallery.routing::model_straight.manuscript"
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.review"
+                    id "sbn.gallery.routing::model_straight.review"
 
 
-relation "ddn.gallery.routing::model_straight.revise" as "assoc"
+relation "sbn.gallery.routing::model_straight.revise" as "assoc"
     with
-        id "ddn.gallery.routing::model_straight.revise"
+        id "sbn.gallery.routing::model_straight.revise"
         title "returns for revision"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.review"
+                    id "sbn.gallery.routing::model_straight.review"
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.manuscript"
+                    id "sbn.gallery.routing::model_straight.manuscript"
 
 
-relation "ddn.gallery.routing::model_straight.accept" as "assoc"
+relation "sbn.gallery.routing::model_straight.accept" as "assoc"
     with
-        id "ddn.gallery.routing::model_straight.accept"
+        id "sbn.gallery.routing::model_straight.accept"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.review"
+                    id "sbn.gallery.routing::model_straight.review"
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.edit"
+                    id "sbn.gallery.routing::model_straight.edit"
 
 
-relation "ddn.gallery.routing::model_straight.compose" as "assoc"
+relation "sbn.gallery.routing::model_straight.compose" as "assoc"
     with
-        id "ddn.gallery.routing::model_straight.compose"
+        id "sbn.gallery.routing::model_straight.compose"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.edit"
+                    id "sbn.gallery.routing::model_straight.edit"
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.typeset"
+                    id "sbn.gallery.routing::model_straight.typeset"
 
 
-relation "ddn.gallery.routing::model_straight.publish" as "assoc"
+relation "sbn.gallery.routing::model_straight.publish" as "assoc"
     with
-        id "ddn.gallery.routing::model_straight.publish"
+        id "sbn.gallery.routing::model_straight.publish"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.typeset"
+                    id "sbn.gallery.routing::model_straight.typeset"
             item
                 definition
-                    id "ddn.gallery.routing::model_straight.archive"
+                    id "sbn.gallery.routing::model_straight.archive"
 
 
-view "orthogonal_classic" as "ddn@1"
+view "orthogonal_classic" as "sbn@1"
     with
         id "orthogonal_classic"
         title "Routing / orthogonal × classic"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         layout
             algorithm "layered"
             gap 150
@@ -449,90 +449,90 @@ view "orthogonal_classic" as "ddn@1"
         publication
             id "publication:orthogonal_classic"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:orthogonal_classic:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:orthogonal_classic:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.manuscript"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:orthogonal_classic:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:orthogonal_classic:sbn.gallery.routing::model.review"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.review"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:orthogonal_classic:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:orthogonal_classic:sbn.gallery.routing::model.edit"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.edit"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:orthogonal_classic:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:orthogonal_classic:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.typeset"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:orthogonal_classic:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:orthogonal_classic:sbn.gallery.routing::model.archive"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.archive"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:orthogonal_classic:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:orthogonal_classic:sbn.gallery.routing::model.submit"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.submit"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:orthogonal_classic:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:orthogonal_classic:sbn.gallery.routing::model.revise"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.revise"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:orthogonal_classic:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:orthogonal_classic:sbn.gallery.routing::model.accept"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.accept"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:orthogonal_classic:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:orthogonal_classic:sbn.gallery.routing::model.compose"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.compose"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:orthogonal_classic:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:orthogonal_classic:sbn.gallery.routing::model.publish"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.publish"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:orthogonal_classic:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:orthogonal_classic:sbn.gallery.routing::model.reference"
         with
-            id "appearance:orthogonal_classic:ddn.gallery.routing::model.reference"
+            id "appearance:orthogonal_classic:sbn.gallery.routing::model.reference"
 
 
-view "straight_classic" as "ddn@1"
+view "straight_classic" as "sbn@1"
     with
         id "straight_classic"
         title "Routing / straight × classic"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model_straight.manuscript"
+                    id "sbn.gallery.routing::model_straight.manuscript"
                 item
-                    id "ddn.gallery.routing::model_straight.review"
+                    id "sbn.gallery.routing::model_straight.review"
                 item
-                    id "ddn.gallery.routing::model_straight.edit"
+                    id "sbn.gallery.routing::model_straight.edit"
                 item
-                    id "ddn.gallery.routing::model_straight.typeset"
+                    id "sbn.gallery.routing::model_straight.typeset"
                 item
-                    id "ddn.gallery.routing::model_straight.archive"
+                    id "sbn.gallery.routing::model_straight.archive"
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
             exclude
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
         layout
             algorithm "layered"
             routing "straight"
@@ -549,86 +549,86 @@ view "straight_classic" as "ddn@1"
         publication
             id "publication:straight_classic"
 
-    use "ddn.gallery.routing::model_straight.manuscript" named "appearance:straight_classic:ddn.gallery.routing::model_straight.manuscript"
+    use "sbn.gallery.routing::model_straight.manuscript" named "appearance:straight_classic:sbn.gallery.routing::model_straight.manuscript"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.manuscript"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.manuscript"
 
-    use "ddn.gallery.routing::model_straight.review" named "appearance:straight_classic:ddn.gallery.routing::model_straight.review"
+    use "sbn.gallery.routing::model_straight.review" named "appearance:straight_classic:sbn.gallery.routing::model_straight.review"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.review"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.review"
 
-    use "ddn.gallery.routing::model_straight.edit" named "appearance:straight_classic:ddn.gallery.routing::model_straight.edit"
+    use "sbn.gallery.routing::model_straight.edit" named "appearance:straight_classic:sbn.gallery.routing::model_straight.edit"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.edit"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.edit"
 
-    use "ddn.gallery.routing::model_straight.typeset" named "appearance:straight_classic:ddn.gallery.routing::model_straight.typeset"
+    use "sbn.gallery.routing::model_straight.typeset" named "appearance:straight_classic:sbn.gallery.routing::model_straight.typeset"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.typeset"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.typeset"
 
-    use "ddn.gallery.routing::model_straight.archive" named "appearance:straight_classic:ddn.gallery.routing::model_straight.archive"
+    use "sbn.gallery.routing::model_straight.archive" named "appearance:straight_classic:sbn.gallery.routing::model_straight.archive"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.archive"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.archive"
 
-    use "ddn.gallery.routing::model_straight.submit" named "appearance:straight_classic:ddn.gallery.routing::model_straight.submit"
+    use "sbn.gallery.routing::model_straight.submit" named "appearance:straight_classic:sbn.gallery.routing::model_straight.submit"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.submit"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.submit"
 
-    use "ddn.gallery.routing::model_straight.revise" named "appearance:straight_classic:ddn.gallery.routing::model_straight.revise"
+    use "sbn.gallery.routing::model_straight.revise" named "appearance:straight_classic:sbn.gallery.routing::model_straight.revise"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.revise"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.revise"
 
-    use "ddn.gallery.routing::model_straight.accept" named "appearance:straight_classic:ddn.gallery.routing::model_straight.accept"
+    use "sbn.gallery.routing::model_straight.accept" named "appearance:straight_classic:sbn.gallery.routing::model_straight.accept"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.accept"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.accept"
 
-    use "ddn.gallery.routing::model_straight.compose" named "appearance:straight_classic:ddn.gallery.routing::model_straight.compose"
+    use "sbn.gallery.routing::model_straight.compose" named "appearance:straight_classic:sbn.gallery.routing::model_straight.compose"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.compose"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.compose"
 
-    use "ddn.gallery.routing::model_straight.publish" named "appearance:straight_classic:ddn.gallery.routing::model_straight.publish"
+    use "sbn.gallery.routing::model_straight.publish" named "appearance:straight_classic:sbn.gallery.routing::model_straight.publish"
         with
-            id "appearance:straight_classic:ddn.gallery.routing::model_straight.publish"
+            id "appearance:straight_classic:sbn.gallery.routing::model_straight.publish"
 
 
-view "curved_classic" as "ddn@1"
+view "curved_classic" as "sbn@1"
     with
         id "curved_classic"
         title "Routing / curved bezier × classic"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         layout
             algorithm "layered"
             routing "curved"
@@ -645,90 +645,90 @@ view "curved_classic" as "ddn@1"
         publication
             id "publication:curved_classic"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:curved_classic:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:curved_classic:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.manuscript"
+            id "appearance:curved_classic:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:curved_classic:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:curved_classic:sbn.gallery.routing::model.review"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.review"
+            id "appearance:curved_classic:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:curved_classic:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:curved_classic:sbn.gallery.routing::model.edit"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.edit"
+            id "appearance:curved_classic:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:curved_classic:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:curved_classic:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.typeset"
+            id "appearance:curved_classic:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:curved_classic:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:curved_classic:sbn.gallery.routing::model.archive"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.archive"
+            id "appearance:curved_classic:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:curved_classic:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:curved_classic:sbn.gallery.routing::model.submit"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.submit"
+            id "appearance:curved_classic:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:curved_classic:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:curved_classic:sbn.gallery.routing::model.revise"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.revise"
+            id "appearance:curved_classic:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:curved_classic:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:curved_classic:sbn.gallery.routing::model.accept"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.accept"
+            id "appearance:curved_classic:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:curved_classic:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:curved_classic:sbn.gallery.routing::model.compose"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.compose"
+            id "appearance:curved_classic:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:curved_classic:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:curved_classic:sbn.gallery.routing::model.publish"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.publish"
+            id "appearance:curved_classic:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:curved_classic:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:curved_classic:sbn.gallery.routing::model.reference"
         with
-            id "appearance:curved_classic:ddn.gallery.routing::model.reference"
+            id "appearance:curved_classic:sbn.gallery.routing::model.reference"
 
 
-view "rounded_classic" as "ddn@1"
+view "rounded_classic" as "sbn@1"
     with
         id "rounded_classic"
         title "Routing / rounded × classic"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         layout
             algorithm "layered"
             routing "curved"
@@ -746,90 +746,90 @@ view "rounded_classic" as "ddn@1"
         publication
             id "publication:rounded_classic"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:rounded_classic:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:rounded_classic:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.manuscript"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:rounded_classic:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:rounded_classic:sbn.gallery.routing::model.review"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.review"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:rounded_classic:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:rounded_classic:sbn.gallery.routing::model.edit"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.edit"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:rounded_classic:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:rounded_classic:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.typeset"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:rounded_classic:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:rounded_classic:sbn.gallery.routing::model.archive"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.archive"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:rounded_classic:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:rounded_classic:sbn.gallery.routing::model.submit"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.submit"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:rounded_classic:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:rounded_classic:sbn.gallery.routing::model.revise"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.revise"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:rounded_classic:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:rounded_classic:sbn.gallery.routing::model.accept"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.accept"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:rounded_classic:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:rounded_classic:sbn.gallery.routing::model.compose"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.compose"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:rounded_classic:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:rounded_classic:sbn.gallery.routing::model.publish"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.publish"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:rounded_classic:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:rounded_classic:sbn.gallery.routing::model.reference"
         with
-            id "appearance:rounded_classic:ddn.gallery.routing::model.reference"
+            id "appearance:rounded_classic:sbn.gallery.routing::model.reference"
 
 
-view "orthogonal_handdrawn" as "ddn@1"
+view "orthogonal_handdrawn" as "sbn@1"
     with
         id "orthogonal_handdrawn"
         title "Routing / orthogonal × handDrawn"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         style
             look "handdrawn"
         layout
@@ -847,90 +847,90 @@ view "orthogonal_handdrawn" as "ddn@1"
         publication
             id "publication:orthogonal_handdrawn"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.manuscript"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.review"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.review"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.edit"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.edit"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.typeset"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.archive"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.archive"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.submit"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.submit"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.revise"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.revise"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.accept"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.accept"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.compose"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.compose"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.publish"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.publish"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.reference"
         with
-            id "appearance:orthogonal_handdrawn:ddn.gallery.routing::model.reference"
+            id "appearance:orthogonal_handdrawn:sbn.gallery.routing::model.reference"
 
 
-view "straight_handdrawn" as "ddn@1"
+view "straight_handdrawn" as "sbn@1"
     with
         id "straight_handdrawn"
         title "Routing / straight × handDrawn"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model_straight.manuscript"
+                    id "sbn.gallery.routing::model_straight.manuscript"
                 item
-                    id "ddn.gallery.routing::model_straight.review"
+                    id "sbn.gallery.routing::model_straight.review"
                 item
-                    id "ddn.gallery.routing::model_straight.edit"
+                    id "sbn.gallery.routing::model_straight.edit"
                 item
-                    id "ddn.gallery.routing::model_straight.typeset"
+                    id "sbn.gallery.routing::model_straight.typeset"
                 item
-                    id "ddn.gallery.routing::model_straight.archive"
+                    id "sbn.gallery.routing::model_straight.archive"
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
             exclude
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
         style
             look "handdrawn"
         layout
@@ -949,86 +949,86 @@ view "straight_handdrawn" as "ddn@1"
         publication
             id "publication:straight_handdrawn"
 
-    use "ddn.gallery.routing::model_straight.manuscript" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.manuscript"
+    use "sbn.gallery.routing::model_straight.manuscript" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.manuscript"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.manuscript"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.manuscript"
 
-    use "ddn.gallery.routing::model_straight.review" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.review"
+    use "sbn.gallery.routing::model_straight.review" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.review"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.review"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.review"
 
-    use "ddn.gallery.routing::model_straight.edit" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.edit"
+    use "sbn.gallery.routing::model_straight.edit" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.edit"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.edit"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.edit"
 
-    use "ddn.gallery.routing::model_straight.typeset" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.typeset"
+    use "sbn.gallery.routing::model_straight.typeset" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.typeset"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.typeset"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.typeset"
 
-    use "ddn.gallery.routing::model_straight.archive" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.archive"
+    use "sbn.gallery.routing::model_straight.archive" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.archive"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.archive"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.archive"
 
-    use "ddn.gallery.routing::model_straight.submit" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.submit"
+    use "sbn.gallery.routing::model_straight.submit" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.submit"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.submit"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.submit"
 
-    use "ddn.gallery.routing::model_straight.revise" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.revise"
+    use "sbn.gallery.routing::model_straight.revise" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.revise"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.revise"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.revise"
 
-    use "ddn.gallery.routing::model_straight.accept" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.accept"
+    use "sbn.gallery.routing::model_straight.accept" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.accept"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.accept"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.accept"
 
-    use "ddn.gallery.routing::model_straight.compose" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.compose"
+    use "sbn.gallery.routing::model_straight.compose" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.compose"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.compose"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.compose"
 
-    use "ddn.gallery.routing::model_straight.publish" named "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.publish"
+    use "sbn.gallery.routing::model_straight.publish" named "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.publish"
         with
-            id "appearance:straight_handdrawn:ddn.gallery.routing::model_straight.publish"
+            id "appearance:straight_handdrawn:sbn.gallery.routing::model_straight.publish"
 
 
-view "curved_handdrawn" as "ddn@1"
+view "curved_handdrawn" as "sbn@1"
     with
         id "curved_handdrawn"
         title "Routing / curved bezier × handDrawn"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         style
             look "handdrawn"
         layout
@@ -1047,90 +1047,90 @@ view "curved_handdrawn" as "ddn@1"
         publication
             id "publication:curved_handdrawn"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:curved_handdrawn:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:curved_handdrawn:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.manuscript"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:curved_handdrawn:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:curved_handdrawn:sbn.gallery.routing::model.review"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.review"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:curved_handdrawn:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:curved_handdrawn:sbn.gallery.routing::model.edit"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.edit"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:curved_handdrawn:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:curved_handdrawn:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.typeset"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:curved_handdrawn:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:curved_handdrawn:sbn.gallery.routing::model.archive"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.archive"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:curved_handdrawn:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:curved_handdrawn:sbn.gallery.routing::model.submit"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.submit"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:curved_handdrawn:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:curved_handdrawn:sbn.gallery.routing::model.revise"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.revise"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:curved_handdrawn:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:curved_handdrawn:sbn.gallery.routing::model.accept"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.accept"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:curved_handdrawn:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:curved_handdrawn:sbn.gallery.routing::model.compose"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.compose"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:curved_handdrawn:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:curved_handdrawn:sbn.gallery.routing::model.publish"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.publish"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:curved_handdrawn:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:curved_handdrawn:sbn.gallery.routing::model.reference"
         with
-            id "appearance:curved_handdrawn:ddn.gallery.routing::model.reference"
+            id "appearance:curved_handdrawn:sbn.gallery.routing::model.reference"
 
 
-view "rounded_handdrawn" as "ddn@1"
+view "rounded_handdrawn" as "sbn@1"
     with
         id "rounded_handdrawn"
         title "Routing / rounded × handDrawn"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         style
             look "handdrawn"
         layout
@@ -1150,90 +1150,90 @@ view "rounded_handdrawn" as "ddn@1"
         publication
             id "publication:rounded_handdrawn"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.manuscript"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.review"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.review"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.edit"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.edit"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.typeset"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.archive"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.archive"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.submit"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.submit"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.revise"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.revise"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.accept"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.accept"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.compose"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.compose"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.publish"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.publish"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:rounded_handdrawn:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:rounded_handdrawn:sbn.gallery.routing::model.reference"
         with
-            id "appearance:rounded_handdrawn:ddn.gallery.routing::model.reference"
+            id "appearance:rounded_handdrawn:sbn.gallery.routing::model.reference"
 
 
-view "orthogonal_neo" as "ddn@1"
+view "orthogonal_neo" as "sbn@1"
     with
         id "orthogonal_neo"
         title "Routing / orthogonal × neo"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         style
             look "neo"
         layout
@@ -1251,90 +1251,90 @@ view "orthogonal_neo" as "ddn@1"
         publication
             id "publication:orthogonal_neo"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:orthogonal_neo:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:orthogonal_neo:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.manuscript"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:orthogonal_neo:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:orthogonal_neo:sbn.gallery.routing::model.review"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.review"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:orthogonal_neo:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:orthogonal_neo:sbn.gallery.routing::model.edit"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.edit"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:orthogonal_neo:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:orthogonal_neo:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.typeset"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:orthogonal_neo:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:orthogonal_neo:sbn.gallery.routing::model.archive"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.archive"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:orthogonal_neo:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:orthogonal_neo:sbn.gallery.routing::model.submit"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.submit"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:orthogonal_neo:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:orthogonal_neo:sbn.gallery.routing::model.revise"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.revise"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:orthogonal_neo:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:orthogonal_neo:sbn.gallery.routing::model.accept"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.accept"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:orthogonal_neo:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:orthogonal_neo:sbn.gallery.routing::model.compose"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.compose"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:orthogonal_neo:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:orthogonal_neo:sbn.gallery.routing::model.publish"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.publish"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:orthogonal_neo:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:orthogonal_neo:sbn.gallery.routing::model.reference"
         with
-            id "appearance:orthogonal_neo:ddn.gallery.routing::model.reference"
+            id "appearance:orthogonal_neo:sbn.gallery.routing::model.reference"
 
 
-view "straight_neo" as "ddn@1"
+view "straight_neo" as "sbn@1"
     with
         id "straight_neo"
         title "Routing / straight × neo"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model_straight.manuscript"
+                    id "sbn.gallery.routing::model_straight.manuscript"
                 item
-                    id "ddn.gallery.routing::model_straight.review"
+                    id "sbn.gallery.routing::model_straight.review"
                 item
-                    id "ddn.gallery.routing::model_straight.edit"
+                    id "sbn.gallery.routing::model_straight.edit"
                 item
-                    id "ddn.gallery.routing::model_straight.typeset"
+                    id "sbn.gallery.routing::model_straight.typeset"
                 item
-                    id "ddn.gallery.routing::model_straight.archive"
+                    id "sbn.gallery.routing::model_straight.archive"
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
             exclude
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
         style
             look "neo"
         layout
@@ -1353,86 +1353,86 @@ view "straight_neo" as "ddn@1"
         publication
             id "publication:straight_neo"
 
-    use "ddn.gallery.routing::model_straight.manuscript" named "appearance:straight_neo:ddn.gallery.routing::model_straight.manuscript"
+    use "sbn.gallery.routing::model_straight.manuscript" named "appearance:straight_neo:sbn.gallery.routing::model_straight.manuscript"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.manuscript"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.manuscript"
 
-    use "ddn.gallery.routing::model_straight.review" named "appearance:straight_neo:ddn.gallery.routing::model_straight.review"
+    use "sbn.gallery.routing::model_straight.review" named "appearance:straight_neo:sbn.gallery.routing::model_straight.review"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.review"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.review"
 
-    use "ddn.gallery.routing::model_straight.edit" named "appearance:straight_neo:ddn.gallery.routing::model_straight.edit"
+    use "sbn.gallery.routing::model_straight.edit" named "appearance:straight_neo:sbn.gallery.routing::model_straight.edit"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.edit"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.edit"
 
-    use "ddn.gallery.routing::model_straight.typeset" named "appearance:straight_neo:ddn.gallery.routing::model_straight.typeset"
+    use "sbn.gallery.routing::model_straight.typeset" named "appearance:straight_neo:sbn.gallery.routing::model_straight.typeset"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.typeset"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.typeset"
 
-    use "ddn.gallery.routing::model_straight.archive" named "appearance:straight_neo:ddn.gallery.routing::model_straight.archive"
+    use "sbn.gallery.routing::model_straight.archive" named "appearance:straight_neo:sbn.gallery.routing::model_straight.archive"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.archive"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.archive"
 
-    use "ddn.gallery.routing::model_straight.submit" named "appearance:straight_neo:ddn.gallery.routing::model_straight.submit"
+    use "sbn.gallery.routing::model_straight.submit" named "appearance:straight_neo:sbn.gallery.routing::model_straight.submit"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.submit"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.submit"
 
-    use "ddn.gallery.routing::model_straight.revise" named "appearance:straight_neo:ddn.gallery.routing::model_straight.revise"
+    use "sbn.gallery.routing::model_straight.revise" named "appearance:straight_neo:sbn.gallery.routing::model_straight.revise"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.revise"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.revise"
 
-    use "ddn.gallery.routing::model_straight.accept" named "appearance:straight_neo:ddn.gallery.routing::model_straight.accept"
+    use "sbn.gallery.routing::model_straight.accept" named "appearance:straight_neo:sbn.gallery.routing::model_straight.accept"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.accept"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.accept"
 
-    use "ddn.gallery.routing::model_straight.compose" named "appearance:straight_neo:ddn.gallery.routing::model_straight.compose"
+    use "sbn.gallery.routing::model_straight.compose" named "appearance:straight_neo:sbn.gallery.routing::model_straight.compose"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.compose"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.compose"
 
-    use "ddn.gallery.routing::model_straight.publish" named "appearance:straight_neo:ddn.gallery.routing::model_straight.publish"
+    use "sbn.gallery.routing::model_straight.publish" named "appearance:straight_neo:sbn.gallery.routing::model_straight.publish"
         with
-            id "appearance:straight_neo:ddn.gallery.routing::model_straight.publish"
+            id "appearance:straight_neo:sbn.gallery.routing::model_straight.publish"
 
 
-view "curved_neo" as "ddn@1"
+view "curved_neo" as "sbn@1"
     with
         id "curved_neo"
         title "Routing / curved bezier × neo"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         style
             look "neo"
         layout
@@ -1451,90 +1451,90 @@ view "curved_neo" as "ddn@1"
         publication
             id "publication:curved_neo"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:curved_neo:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:curved_neo:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.manuscript"
+            id "appearance:curved_neo:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:curved_neo:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:curved_neo:sbn.gallery.routing::model.review"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.review"
+            id "appearance:curved_neo:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:curved_neo:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:curved_neo:sbn.gallery.routing::model.edit"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.edit"
+            id "appearance:curved_neo:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:curved_neo:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:curved_neo:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.typeset"
+            id "appearance:curved_neo:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:curved_neo:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:curved_neo:sbn.gallery.routing::model.archive"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.archive"
+            id "appearance:curved_neo:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:curved_neo:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:curved_neo:sbn.gallery.routing::model.submit"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.submit"
+            id "appearance:curved_neo:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:curved_neo:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:curved_neo:sbn.gallery.routing::model.revise"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.revise"
+            id "appearance:curved_neo:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:curved_neo:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:curved_neo:sbn.gallery.routing::model.accept"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.accept"
+            id "appearance:curved_neo:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:curved_neo:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:curved_neo:sbn.gallery.routing::model.compose"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.compose"
+            id "appearance:curved_neo:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:curved_neo:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:curved_neo:sbn.gallery.routing::model.publish"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.publish"
+            id "appearance:curved_neo:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:curved_neo:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:curved_neo:sbn.gallery.routing::model.reference"
         with
-            id "appearance:curved_neo:ddn.gallery.routing::model.reference"
+            id "appearance:curved_neo:sbn.gallery.routing::model.reference"
 
 
-view "rounded_neo" as "ddn@1"
+view "rounded_neo" as "sbn@1"
     with
         id "rounded_neo"
         title "Routing / rounded × neo"
         selection
             include
                 item
-                    id "ddn.gallery.routing::model.manuscript"
+                    id "sbn.gallery.routing::model.manuscript"
                 item
-                    id "ddn.gallery.routing::model.review"
+                    id "sbn.gallery.routing::model.review"
                 item
-                    id "ddn.gallery.routing::model.edit"
+                    id "sbn.gallery.routing::model.edit"
                 item
-                    id "ddn.gallery.routing::model.typeset"
+                    id "sbn.gallery.routing::model.typeset"
                 item
-                    id "ddn.gallery.routing::model.archive"
+                    id "sbn.gallery.routing::model.archive"
                 item
-                    id "ddn.gallery.routing::model.submit"
+                    id "sbn.gallery.routing::model.submit"
                 item
-                    id "ddn.gallery.routing::model.revise"
+                    id "sbn.gallery.routing::model.revise"
                 item
-                    id "ddn.gallery.routing::model.accept"
+                    id "sbn.gallery.routing::model.accept"
                 item
-                    id "ddn.gallery.routing::model.compose"
+                    id "sbn.gallery.routing::model.compose"
                 item
-                    id "ddn.gallery.routing::model.publish"
+                    id "sbn.gallery.routing::model.publish"
                 item
-                    id "ddn.gallery.routing::model.reference"
+                    id "sbn.gallery.routing::model.reference"
             exclude
                 item
-                    id "ddn.gallery.routing::model_straight.submit"
+                    id "sbn.gallery.routing::model_straight.submit"
                 item
-                    id "ddn.gallery.routing::model_straight.revise"
+                    id "sbn.gallery.routing::model_straight.revise"
                 item
-                    id "ddn.gallery.routing::model_straight.accept"
+                    id "sbn.gallery.routing::model_straight.accept"
                 item
-                    id "ddn.gallery.routing::model_straight.compose"
+                    id "sbn.gallery.routing::model_straight.compose"
                 item
-                    id "ddn.gallery.routing::model_straight.publish"
+                    id "sbn.gallery.routing::model_straight.publish"
         style
             look "neo"
         layout
@@ -1554,46 +1554,46 @@ view "rounded_neo" as "ddn@1"
         publication
             id "publication:rounded_neo"
 
-    use "ddn.gallery.routing::model.manuscript" named "appearance:rounded_neo:ddn.gallery.routing::model.manuscript"
+    use "sbn.gallery.routing::model.manuscript" named "appearance:rounded_neo:sbn.gallery.routing::model.manuscript"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.manuscript"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.manuscript"
 
-    use "ddn.gallery.routing::model.review" named "appearance:rounded_neo:ddn.gallery.routing::model.review"
+    use "sbn.gallery.routing::model.review" named "appearance:rounded_neo:sbn.gallery.routing::model.review"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.review"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.review"
 
-    use "ddn.gallery.routing::model.edit" named "appearance:rounded_neo:ddn.gallery.routing::model.edit"
+    use "sbn.gallery.routing::model.edit" named "appearance:rounded_neo:sbn.gallery.routing::model.edit"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.edit"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.edit"
 
-    use "ddn.gallery.routing::model.typeset" named "appearance:rounded_neo:ddn.gallery.routing::model.typeset"
+    use "sbn.gallery.routing::model.typeset" named "appearance:rounded_neo:sbn.gallery.routing::model.typeset"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.typeset"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.typeset"
 
-    use "ddn.gallery.routing::model.archive" named "appearance:rounded_neo:ddn.gallery.routing::model.archive"
+    use "sbn.gallery.routing::model.archive" named "appearance:rounded_neo:sbn.gallery.routing::model.archive"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.archive"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.archive"
 
-    use "ddn.gallery.routing::model.submit" named "appearance:rounded_neo:ddn.gallery.routing::model.submit"
+    use "sbn.gallery.routing::model.submit" named "appearance:rounded_neo:sbn.gallery.routing::model.submit"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.submit"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.submit"
 
-    use "ddn.gallery.routing::model.revise" named "appearance:rounded_neo:ddn.gallery.routing::model.revise"
+    use "sbn.gallery.routing::model.revise" named "appearance:rounded_neo:sbn.gallery.routing::model.revise"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.revise"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.revise"
 
-    use "ddn.gallery.routing::model.accept" named "appearance:rounded_neo:ddn.gallery.routing::model.accept"
+    use "sbn.gallery.routing::model.accept" named "appearance:rounded_neo:sbn.gallery.routing::model.accept"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.accept"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.accept"
 
-    use "ddn.gallery.routing::model.compose" named "appearance:rounded_neo:ddn.gallery.routing::model.compose"
+    use "sbn.gallery.routing::model.compose" named "appearance:rounded_neo:sbn.gallery.routing::model.compose"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.compose"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.compose"
 
-    use "ddn.gallery.routing::model.publish" named "appearance:rounded_neo:ddn.gallery.routing::model.publish"
+    use "sbn.gallery.routing::model.publish" named "appearance:rounded_neo:sbn.gallery.routing::model.publish"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.publish"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.publish"
 
-    use "ddn.gallery.routing::model.reference" named "appearance:rounded_neo:ddn.gallery.routing::model.reference"
+    use "sbn.gallery.routing::model.reference" named "appearance:rounded_neo:sbn.gallery.routing::model.reference"
         with
-            id "appearance:rounded_neo:ddn.gallery.routing::model.reference"
+            id "appearance:rounded_neo:sbn.gallery.routing::model.reference"

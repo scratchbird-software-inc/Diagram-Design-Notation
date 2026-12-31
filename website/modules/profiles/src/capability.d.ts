@@ -27,7 +27,7 @@ export interface CapabilityObjectInput {
     readonly note?: unknown;
     readonly members?: readonly string[];
 }
-export type CapabilityCode = 'DDN-CAPABILITY-LEVELS' | 'DDN-CAPABILITY-CAPABILITY' | 'DDN-CAPABILITY-KIND' | 'DDN-CAPABILITY-EVIDENCE' | 'DDN-CAPABILITY-ACTION' | 'DDN-CAPABILITY-OUTSIDE' | 'DDN-CAPABILITY-EMPTY';
+export type CapabilityCode = 'SBN-CAPABILITY-LEVELS' | 'SBN-CAPABILITY-CAPABILITY' | 'SBN-CAPABILITY-KIND' | 'SBN-CAPABILITY-EVIDENCE' | 'SBN-CAPABILITY-ACTION' | 'SBN-CAPABILITY-OUTSIDE' | 'SBN-CAPABILITY-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface CapabilityIssue {
     readonly code: CapabilityCode;

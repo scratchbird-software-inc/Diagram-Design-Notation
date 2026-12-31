@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:sankey"
     with
@@ -27,9 +27,9 @@ publication "publication:sankey"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.sankey::energy.f1" as "record"
+element "sbn.examples.sankey::energy.f1" as "record"
     with
-        id "ddn.examples.sankey::energy.f1"
+        id "sbn.examples.sankey::energy.f1"
         title "grid → heating"
         metadata
             x_record
@@ -39,9 +39,9 @@ element "ddn.examples.sankey::energy.f1" as "record"
                 unit "MWh"
 
 
-element "ddn.examples.sankey::energy.f2" as "record"
+element "sbn.examples.sankey::energy.f2" as "record"
     with
-        id "ddn.examples.sankey::energy.f2"
+        id "sbn.examples.sankey::energy.f2"
         title "grid → it"
         metadata
             x_record
@@ -51,9 +51,9 @@ element "ddn.examples.sankey::energy.f2" as "record"
                 unit "MWh"
 
 
-element "ddn.examples.sankey::energy.f3" as "record"
+element "sbn.examples.sankey::energy.f3" as "record"
     with
-        id "ddn.examples.sankey::energy.f3"
+        id "sbn.examples.sankey::energy.f3"
         title "gas → heating"
         metadata
             x_record
@@ -63,9 +63,9 @@ element "ddn.examples.sankey::energy.f3" as "record"
                 unit "MWh"
 
 
-element "ddn.examples.sankey::energy.f4" as "record"
+element "sbn.examples.sankey::energy.f4" as "record"
     with
-        id "ddn.examples.sankey::energy.f4"
+        id "sbn.examples.sankey::energy.f4"
         title "solar → it"
         metadata
             x_record
@@ -75,9 +75,9 @@ element "ddn.examples.sankey::energy.f4" as "record"
                 unit "MWh"
 
 
-element "ddn.examples.sankey::energy.f5" as "record"
+element "sbn.examples.sankey::energy.f5" as "record"
     with
-        id "ddn.examples.sankey::energy.f5"
+        id "sbn.examples.sankey::energy.f5"
         title "heating → building_a"
         metadata
             x_record
@@ -87,9 +87,9 @@ element "ddn.examples.sankey::energy.f5" as "record"
                 unit "MWh"
 
 
-element "ddn.examples.sankey::energy.f6" as "record"
+element "sbn.examples.sankey::energy.f6" as "record"
     with
-        id "ddn.examples.sankey::energy.f6"
+        id "sbn.examples.sankey::energy.f6"
         title "heating → building_b"
         metadata
             x_record
@@ -99,9 +99,9 @@ element "ddn.examples.sankey::energy.f6" as "record"
                 unit "MWh"
 
 
-element "ddn.examples.sankey::energy.f7" as "record"
+element "sbn.examples.sankey::energy.f7" as "record"
     with
-        id "ddn.examples.sankey::energy.f7"
+        id "sbn.examples.sankey::energy.f7"
         title "it → building_a"
         metadata
             x_record
@@ -128,19 +128,19 @@ view "sankey" as "chart.sankey@1"
             options
                 records
                     item
-                        id "ddn.examples.sankey::energy.f1"
+                        id "sbn.examples.sankey::energy.f1"
                     item
-                        id "ddn.examples.sankey::energy.f2"
+                        id "sbn.examples.sankey::energy.f2"
                     item
-                        id "ddn.examples.sankey::energy.f3"
+                        id "sbn.examples.sankey::energy.f3"
                     item
-                        id "ddn.examples.sankey::energy.f4"
+                        id "sbn.examples.sankey::energy.f4"
                     item
-                        id "ddn.examples.sankey::energy.f5"
+                        id "sbn.examples.sankey::energy.f5"
                     item
-                        id "ddn.examples.sankey::energy.f6"
+                        id "sbn.examples.sankey::energy.f6"
                     item
-                        id "ddn.examples.sankey::energy.f7"
+                        id "sbn.examples.sankey::energy.f7"
                 mark "sankey"
                 x "metadata.x_record.source"
                 target "metadata.x_record.target"

@@ -1,12 +1,12 @@
 // BCF (buildingSMART BIM Collaboration Format) <-> bim.issues@1. A .bcfzip package (a zip with one folder per topic, each holding
 // markup.bcf, plus bcf.version and project.bcfp) is read into one bim.issues@1 view, and such a view is written back as a BCF 3.0
-// package. DDN holds what the rules of bim.issues@1 hold (standard/codex/BIM-ISSUES-RULES.md): topics, comments, referenced
+// package. SBN holds what the rules of bim.issues@1 hold (standard/codex/BIM-ISSUES-RULES.md): topics, comments, referenced
 // components, viewpoints and attachments as names and words. Camera data, snapshot images, labels, descriptions and the like are
 // not held: on import each is reported as left out, with the file names; on export no viewpoint is written. Never throws.
 import { Notes, Writer, q, type ConversionNote, type ConversionResult } from '../common.js';
 import { attr, kid, kids, parseXml, textOf, type XNode } from '../bpmn/xml.js';
 import { readZip, writeZip, type ZipEntry, type ZipItem } from '../zip.js';
-import { readDdn, type DdnElement } from '../ddn-read.js';
+import { readSbn, type SbnElement } from '../sbn-read.js';
 import { computeBcf, isBcfGuid, parseBcfTime, type BcfObjectInput, type BcfTopicInput } from '../../../profiles/src/bcf.js';
 
 type Rec = Record<string, unknown>;
@@ -39,10 +39,10 @@ class Tally {
 
 // ----- Time -----
 /**
- * A BCF time (an xs:dateTime: a zone, a fraction of a second) as a DDN time (no zone: `YYYY-MM-DD`, `YYYY-MM-DDThh:mm` or `...:ss`).
+ * A BCF time (an xs:dateTime: a zone, a fraction of a second) as a SBN time (no zone: `YYYY-MM-DD`, `YYYY-MM-DDThh:mm` or `...:ss`).
  * A zone is applied and dropped, so the time is UTC; a fraction is dropped; `:00` seconds are left out; a time of exactly 00:00 is a date alone. Undefined when it does not read.
  */
-function ddnTime(raw: string, flags: { zone: boolean; fraction: boolean }): string | undefined {
+function sbnTime(raw: string, flags: { zone: boolean; fraction: boolean }): string | undefined {
     const m = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:[.,](\d+))?)?)?\s*(Z|z|[+-]\d{2}(?::?\d{2})?)?$/.exec(raw.trim());
     if (!m) return undefined;
     let y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]), h = Number(m[4] ?? 0), mi = Number(m[5] ?? 0);
@@ -65,9 +65,9 @@ function ddnTime(raw: string, flags: { zone: boolean; fraction: boolean }): stri
 interface Comment { guid: string; text: string; author: string; at: string }
 interface Held { guid: string; title: string; status: string; priority: string; type: string; assigned: string; creator: string; created: string; due: string; comments: Comment[]; components: { guid: string }[]; viewpoints: { guid: string; snapshot: string }[]; attachments: { guid: string; file: string; title: string }[] }
 
-const bad = (message: string, notes: Notes = new Notes()): ConversionResult => ({ ddn: '', diagram: 'bcf', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
+const bad = (message: string, notes: Notes = new Notes()): ConversionResult => ({ sbn: '', diagram: 'bcf', report: [...notes.list, { line: 0, kind: 'unsupported', message }] });
 
-/** Read a BCF package (3.0; 2.0 and 2.1 too, reported) into DDN text. `input` is the bytes of the .bcfzip file. Never throws. */
+/** Read a BCF package (3.0; 2.0 and 2.1 too, reported) into SBN text. `input` is the bytes of the .bcfzip file. Never throws. */
 export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
     const notes = new Notes(), tally = new Tally();
     try {
@@ -91,7 +91,7 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
         let two1 = false;
         if (!versionFile) notes.approximated(0, 'The package has no bcf.version file; it is read as BCF 3.0');
         else if (versionId && /^3(\.|$)/.test(versionId)) { /* 3.x */ }
-        else if (versionId && /^2\.[01](\.|$)/.test(versionId)) { two1 = true; notes.approximated(versionFile.line, `This is a BCF ${versionId} package. It is read as far as it matches BCF 3.0 (topics, comments, viewpoints, document references); anything else is reported. DDN writes BCF 3.0 only`); }
+        else if (versionId && /^2\.[01](\.|$)/.test(versionId)) { two1 = true; notes.approximated(versionFile.line, `This is a BCF ${versionId} package. It is read as far as it matches BCF 3.0 (topics, comments, viewpoints, document references); anything else is reported. SBN writes BCF 3.0 only`); }
         else return bad(`BCF version "${versionId ?? ''}" is not supported (BCF 3.0 is read, and 2.0 and 2.1 with a note)`, notes);
         // The project's name becomes the title of the view.
         const projectRoot = xml('project.bcfp').root, projectName = projectRoot ? textOf(kid(kid(projectRoot, 'Project') ?? projectRoot, 'Name')) : '';
@@ -119,17 +119,17 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
             guidKey.add(t.guid);
             const time = (node: XNode | undefined, what: string): string => {
                 if (!node || !node.text.trim()) return '';
-                const out = ddnTime(node.text, flags);
-                if (out === undefined) { notes.dropped(node.line, `${path}: ${what} "${node.text.trim().slice(0, 40)}" is not a time DDN can read (it is left out)`); return ''; }
+                const out = sbnTime(node.text, flags);
+                if (out === undefined) { notes.dropped(node.line, `${path}: ${what} "${node.text.trim().slice(0, 40)}" is not a time SBN can read (it is left out)`); return ''; }
                 return out;
             };
             t.created = time(kid(topic, 'CreationDate'), 'CreationDate');
             t.due = time(kid(topic, 'DueDate'), 'DueDate');
-            // What DDN does not hold, once for each kind.
+            // What SBN does not hold, once for each kind.
             const drop = (local: string, label: string): void => { for (const n of kids(topic, local)) if (n.children.length || n.text.trim() || Object.keys(n.attrs).length) tally.add(label, path, n.line); };
-            drop('Description', 'Topic descriptions are not carried (DDN topics hold no description)');
-            drop('Labels', 'Topic labels are not carried (DDN topics hold none)');
-            drop('Label', 'Topic labels are not carried (DDN topics hold none)');
+            drop('Description', 'Topic descriptions are not carried (SBN topics hold no description)');
+            drop('Labels', 'Topic labels are not carried (SBN topics hold none)');
+            drop('Label', 'Topic labels are not carried (SBN topics hold none)');
             drop('Stage', 'Topic stages are not carried'); drop('Index', 'Topic indexes are not carried'); drop('ReferenceLinks', 'Topic reference links are not carried'); drop('ReferenceLink', 'Topic reference links are not carried');
             drop('ModifiedDate', 'Modified dates and authors are not carried'); drop('ModifiedAuthor', 'Modified dates and authors are not carried');
             drop('BimSnippet', 'BIM snippets are not carried'); drop('RelatedTopics', 'Related topics are not carried'); drop('RelatedTopic', 'Related topics are not carried');
@@ -154,7 +154,7 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
                     t.viewpoints.push({ guid: vguid, snapshot });
                     used.add(`${folder}/${snapshot}`);
                     tally.add('Snapshot images are not read; the viewpoint keeps only the file name', path, v.line, `${folder}/${snapshot}`);
-                } else tally.add('Viewpoints with no snapshot are left out (DDN lists a viewpoint by its snapshot file)', path, v.line, file ? `${folder}/${file}` : vguid);
+                } else tally.add('Viewpoints with no snapshot are left out (SBN lists a viewpoint by its snapshot file)', path, v.line, file ? `${folder}/${file}` : vguid);
                 if (file) {
                     const entry = files.get(`${folder}/${file}`);
                     if (!entry) { notes.dropped(v.line, `${path}: the viewpoint file ${folder}/${file} is listed but is not in the package`); continue; }
@@ -165,7 +165,7 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
                     const selected = components.flatMap(c => c.local === 'Selection' ? kids(c, 'Component') : c.local === 'Component' && two1 && /^true$/i.test(attr(c, 'Selected') ?? '') ? [c] : []);
                     for (const c of selected) {
                         const guid = attr(c, 'IfcGuid') ?? '';
-                        if (!isBcfGuid(guid)) { tally.add('A selected component with no valid IfcGuid is left out (DDN identifies components by IfcGuid)', entry.name, c.line); continue; }
+                        if (!isBcfGuid(guid)) { tally.add('A selected component with no valid IfcGuid is left out (SBN identifies components by IfcGuid)', entry.name, c.line); continue; }
                         if (seenComponent.has(guid)) { tally.add('A component selected in more than one viewpoint of a topic is kept once', entry.name, c.line); continue; }
                         seenComponent.add(guid); t.components.push({ guid });
                     }
@@ -193,13 +193,13 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
         if (images.length) notes.dropped(0, `Snapshot images not read (${images.length}): ${list(images)}`);
         if (others.length) notes.dropped(0, `Other files in the package not read (${others.length}): ${list(others)}`);
         tally.flush(notes);
-        if (flags.zone) notes.approximated(0, 'BCF times carry a time zone and DDN times do not: a time with an offset is converted to UTC and written without the zone, and a time ending in Z is written as is');
+        if (flags.zone) notes.approximated(0, 'BCF times carry a time zone and SBN times do not: a time with an offset is converted to UTC and written without the zone, and a time ending in Z is written as is');
         if (flags.fraction) notes.approximated(0, 'Fractions of a second are dropped');
-        if (flattened) notes.approximated(0, 'Text over several lines is joined into one line (a DDN title is one line)');
-        if (topics.length > 40) notes.approximated(0, `The package has ${topics.length} topics. DDN draws at most 40 as cards and lists the rest under the picture (the verifier warns); all are kept`);
-        // Write the DDN.
+        if (flattened) notes.approximated(0, 'Text over several lines is joined into one line (a SBN title is one line)');
+        if (topics.length > 40) notes.approximated(0, `The package has ${topics.length} topics. SBN draws at most 40 as cards and lists the rest under the picture (the verifier warns); all are kept`);
+        // Write the SBN.
         const w = new Writer();
-        w.line(0, 'version ddn-next-1').blank();
+        w.line(0, 'version sbnd_v1.00').blank();
         w.line(0, `view ${q('Issues')} as ${PROFILE}`).line(1, 'with').line(2, 'id "issues"').line(2, 'title ' + q(flat(projectName) || 'BCF issues'));
         const used2 = new Set<string>();
         const unique = (name: string): string => { let n = name || 'item', i = 2; while (used2.has(n)) n = `${name} ${i++}`; used2.add(n); return n; };
@@ -214,11 +214,11 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
             for (const v of t.viewpoints) { head(2, v.guid || `${t.guid}/v`, 'object', ''); meta(4, 'kind', 'viewpoint'); meta(4, 'snapshot', v.snapshot); }
             for (const a of t.attachments) {
                 head(2, a.guid, 'object', a.title); meta(4, 'kind', 'attachment'); meta(4, 'file', a.file); meta(4, 'supported', 'no');
-                meta(4, 'reason', 'A BCF document is not read or kept by DDN; only its name is listed.');
+                meta(4, 'reason', 'A BCF document is not read or kept by SBN; only its name is listed.');
             }
         }
-        if (topics.some(t => t.attachments.length)) notes.approximated(0, 'Documents are listed as attachments marked not supported (DDN keeps the name and the reason, not the file)');
-        return { ddn: w.toString(), diagram: 'bcf', profile: PROFILE, report: notes.list as ConversionNote[] };
+        if (topics.some(t => t.attachments.length)) notes.approximated(0, 'Documents are listed as attachments marked not supported (SBN keeps the name and the reason, not the file)');
+        return { sbn: w.toString(), diagram: 'bcf', profile: PROFILE, report: notes.list as ConversionNote[] };
     } catch (error) {
         return bad('The package could not be read: ' + (error instanceof Error ? error.message : String(error)), notes);
     }
@@ -226,7 +226,7 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
 
 // ----- Export -----
 export interface BcfExportOptions {
-    /** Which bim.issues@1 view of the DDN to write, counting from 1, or its id or name (default: the first). */
+    /** Which bim.issues@1 view of the SBN to write, counting from 1, or its id or name (default: the first). */
     readonly view?: number | string;
 }
 export interface BcfExportResult {
@@ -237,7 +237,7 @@ export interface BcfExportResult {
 }
 
 const FNV = (text: string, seed: number): number => { let h = seed >>> 0; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; };
-/** A GUID that depends only on the text given (so exporting the same DDN twice gives the same bytes); it is shaped like a version 4 UUID but is not random. */
+/** A GUID that depends only on the text given (so exporting the same SBN twice gives the same bytes); it is shaped like a version 4 UUID but is not random. */
 export function derivedGuid(text: string): string {
     const hex = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35].map(seed => FNV(text, seed).toString(16).padStart(8, '0')).join('');
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${'89ab'[parseInt(hex[16]!, 16) & 3]}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
@@ -246,33 +246,33 @@ const esc = (value: string): string => value.replace(/[\u0000-\u0008\u000b\u000c
 const bcfDate = (written: string, fallback: string): string => { const t = parseBcfTime(written); return t ? (/T/.test(written) ? written.length === 16 ? written + ':00' : written : written + 'T00:00:00') + 'Z' : fallback; };
 const EPOCH = '1970-01-01T00:00:00Z';
 
-/** Write one bim.issues@1 view of DDN text as a BCF 3.0 package (a .bcfzip, stored entries). Never throws. */
-export function toBcf(ddn: string, options: BcfExportOptions = {}): BcfExportResult {
+/** Write one bim.issues@1 view of SBN text as a BCF 3.0 package (a .bcfzip, stored entries). Never throws. */
+export function toBcf(sbn: string, options: BcfExportOptions = {}): BcfExportResult {
     const notes = new Notes();
     const none = (message: string): BcfExportResult => ({ bytes: new Uint8Array(0), report: [...notes.list, { line: 0, kind: 'unsupported', message }], topics: 0 });
     try {
-        const text = String(ddn ?? '');
-        if (!text.trim()) return none('No DDN text to export');
-        const read = readDdn(text);
+        const text = String(sbn ?? '');
+        if (!text.trim()) return none('No SBN text to export');
+        const read = readSbn(text);
         for (const p of read.problems.slice(0, 5)) notes.approximated(p.line, p.message + ' (this exporter reads only the lines a bim.issues@1 view uses)');
         const views = read.views.filter(v => v.profile === PROFILE);
-        if (!views.length) return none('The DDN has no ' + PROFILE + ' view to export (BCF holds BIM issues)');
+        if (!views.length) return none('The SBN has no ' + PROFILE + ' view to export (BCF holds BIM issues)');
         const wanted = options.view ?? 1;
         let index = typeof wanted === 'number' ? wanted - 1 : views.findIndex(v => v.id === wanted || v.name === wanted);
         if (typeof wanted === 'string' && index < 0 && /^\d+$/.test(wanted)) index = Number(wanted) - 1;
         const view = views[index];
-        if (!view) return none(`The DDN has ${views.length} ${PROFILE} view${views.length === 1 ? '' : 's'}; there is no view ${String(wanted)}`);
-        if (views.length > 1) notes.approximated(0, `The DDN has ${views.length} ${PROFILE} views; only view ${index + 1} is written (a BCF package is one project)`);
+        if (!view) return none(`The SBN has ${views.length} ${PROFILE} view${views.length === 1 ? '' : 's'}; there is no view ${String(wanted)}`);
+        if (views.length > 1) notes.approximated(0, `The SBN has ${views.length} ${PROFILE} views; only view ${index + 1} is written (a BCF package is one project)`);
         const nodes = view.elements;
-        const key = (n: DdnElement): string => n.id;
-        const meta = (n: DdnElement): Rec => Object.fromEntries(Object.entries(asRec(asRec(n.props.metadata).x_bcf)).map(([k, v]) => [k, typeof v === 'number' || typeof v === 'boolean' ? String(v) : v]));
-        const members = (n: DdnElement): string[] => [...n.members];
-        const title = (n: DdnElement): string => n.title;
+        const key = (n: SbnElement): string => n.id;
+        const meta = (n: SbnElement): Rec => Object.fromEntries(Object.entries(asRec(asRec(n.props.metadata).x_bcf)).map(([k, v]) => [k, typeof v === 'number' || typeof v === 'boolean' ? String(v) : v]));
+        const members = (n: SbnElement): string[] => [...n.members];
+        const title = (n: SbnElement): string => n.title;
         const byKey = new Map(nodes.map(n => [key(n), n] as const));
         const topicsIn: BcfTopicInput[] = nodes.filter(n => n.role === 'container').map(c => { const x = meta(c); return { key: key(c), title: title(c) || c.name, kind: x.kind, status: x.status, priority: x.priority, topicType: x.topic_type, assignedTo: x.assigned_to, due: x.due, creator: x.creator, created: x.created, members: members(c) }; });
         const objectsIn: BcfObjectInput[] = nodes.filter(n => n.role === 'object').map(n => { const x = meta(n); return { key: key(n), title: title(n), kind: x.kind, author: x.author, at: x.at, ifcGuid: x.ifc_guid, snapshot: x.snapshot, note: x.note, file: x.file, supported: x.supported, reason: x.reason, members: members(n) }; });
         const result = computeBcf(topicsIn, objectsIn);
-        for (const issue of result.issues) notes.approximated(0, `The DDN has a problem (${issue.code}): ${issue.message}. It is written as it stands`);
+        for (const issue of result.issues) notes.approximated(0, `The SBN has a problem (${issue.code}): ${issue.message}. It is written as it stands`);
         if (!result.topics.length) return none('The view has no topic to export');
         const guidOf = (k: string, what: string, extra: string): string => { const name = byKey.get(k)?.name ?? ''; return UUID.test(name) ? name : derivedGuid(`${what}\0${name}\0${extra}`); };
         const tally = new Tally();
@@ -282,7 +282,7 @@ export function toBcf(ddn: string, options: BcfExportOptions = {}): BcfExportRes
         const head = '<?xml version="1.0" encoding="UTF-8"?>\n';
         const viewTitle = view.title || view.name;
         put('bcf.version', head + '<Version VersionId="3.0"/>\n');
-        put('project.bcfp', head + `<ProjectInfo>\n  <Project ProjectId="${derivedGuid('project\0' + view.id + '\0' + viewTitle)}">\n    <Name>${esc(viewTitle || 'DDN issues')}</Name>\n  </Project>\n</ProjectInfo>\n`);
+        put('project.bcfp', head + `<ProjectInfo>\n  <Project ProjectId="${derivedGuid('project\0' + view.id + '\0' + viewTitle)}">\n    <Name>${esc(viewTitle || 'SBN issues')}</Name>\n  </Project>\n</ProjectInfo>\n`);
         let comments = 0, components = 0, viewpoints = 0, attachments = 0;
         const used = new Set<string>();
         const unique = (guid: string, what: string): string => { let g = guid, i = 2; while (used.has(g)) g = derivedGuid(`${what}\0${guid}\0${i++}`); used.add(g); return g; };
@@ -318,14 +318,14 @@ export function toBcf(ddn: string, options: BcfExportOptions = {}): BcfExportRes
             put(`${guid}/markup.bcf`, head + `<Markup>\n  <Topic Guid="${guid}" TopicType="${esc(t.topicType)}" TopicStatus="${esc(t.status)}">\n${x.join('\n')}\n  </Topic>\n</Markup>\n`);
         }
         tally.flush(notes);
-        if (result.topics.some(t => t.created || t.due || t.comments.some(c => c.at))) notes.approximated(0, 'DDN times have no zone. They are written as UTC (a trailing Z), a date alone as midnight (Open: owner decision)');
-        if (viewpoints) notes.dropped(0, `${viewpoints} viewpoint${viewpoints === 1 ? '' : 's'} not written: a BCF viewpoint needs camera data DDN does not hold, so no viewpoints are written and the snapshot file names are not carried`);
+        if (result.topics.some(t => t.created || t.due || t.comments.some(c => c.at))) notes.approximated(0, 'SBN times have no zone. They are written as UTC (a trailing Z), a date alone as midnight (Open: owner decision)');
+        if (viewpoints) notes.dropped(0, `${viewpoints} viewpoint${viewpoints === 1 ? '' : 's'} not written: a BCF viewpoint needs camera data SBN does not hold, so no viewpoints are written and the snapshot file names are not carried`);
         if (components) notes.dropped(0, `${components} referenced component${components === 1 ? '' : 's'} not written: BCF keeps components inside viewpoints, and no viewpoint is written (Open: owner decision)`);
         if (attachments) notes.approximated(0, `${attachments} attachment${attachments === 1 ? '' : 's'} written as document references that name the file (the Url); the supported word and the reason are not carried`);
-        notes.approximated(0, 'DDN holds no GUIDs: a topic, comment or attachment whose name is a GUID keeps it, and every other gets a GUID worked out from its name and text (the same DDN gives the same package)');
-        notes.dropped(0, 'DDN holds no labels, descriptions, stages, modified dates or related topics, so none is written; no extensions.xml is written');
+        notes.approximated(0, 'SBN holds no GUIDs: a topic, comment or attachment whose name is a GUID keeps it, and every other gets a GUID worked out from its name and text (the same SBN gives the same package)');
+        notes.dropped(0, 'SBN holds no labels, descriptions, stages, modified dates or related topics, so none is written; no extensions.xml is written');
         return { bytes: writeZip(zipItems), report: notes.list as ConversionNote[], topics: result.topics.length };
     } catch (error) {
-        return none('The DDN could not be exported: ' + (error instanceof Error ? error.message : String(error)));
+        return none('The SBN could not be exported: ' + (error instanceof Error ? error.message : String(error)));
     }
 }

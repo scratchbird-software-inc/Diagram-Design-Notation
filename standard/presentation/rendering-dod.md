@@ -86,7 +86,7 @@ height of the middle of each card: when the start is further right than the end 
 right edge; when it is further left, from the start's right edge to the end's left edge; when both stand in one column, from the middle of the start to
 the middle of the end (`x + 104` for both). The line is drawn under the cards. Lines may cross each other and are not routed round cards. The
 pairs allowed are evidence to criterion and scope to criterion. A link between any other pair, or in the other direction
-(`DDN-DOD-LINK`), is drawn the same way, dashed `4 3` and `#b91c1c`.
+(`SBN-DOD-LINK`), is drawn the same way, dashed `4 3` and `#b91c1c`.
 
 ## 7. The caption
 
@@ -131,7 +131,7 @@ All come from the conformance cases `dod-*`, tested by `rendering-dod.test.mjs`,
 ## Open points for the owner
 
 1. **Words in other languages.** `Definition of Done`, `Scope`, `Criteria`, `Evidence`, `Unsorted`, `Source:`, `n entries`, `No entries written`
-   and the words of the caption are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open
+   and the words of the caption are fixed English words in the drawing. A reader's language is not yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open
    point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Eight Disciplines panel names, the Five whys words, the A3 section names, the force-field words, the interrelationship words,
    the PDPC words, the backlog words, the daily board words, the sprint review words and the retrospective words).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.

@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { convertData, finalizeDataDocument } from '../../../../tooling/website/migrate-data.mjs';
 
-const source = (profile, projection, elements = []) => ({ entry: 'examples/input.ddn', view: 'review', resolved: { view: { id: 'example::review', local: 'review', name: 'Review', selected: elements.map(element => element.id), relations: [], profiles: { projection: { kind: profile.split('.')[0], profile, ...projection } } }, elements, relations: [] } });
+const source = (profile, projection, elements = []) => ({ entry: 'examples/input.sbnd', view: 'review', resolved: { view: { id: 'example::review', local: 'review', name: 'Review', selected: elements.map(element => element.id), relations: [], profiles: { projection: { kind: profile.split('.')[0], profile, ...projection } } }, elements, relations: [] } });
 const record = (id, values) => ({ id, name: 'Label ' + id, kind: 'record', properties: { x_record: values } });
-const context = { file: 'examples/input.ddn' };
+const context = { file: 'examples/input.sbnd' };
 
 test('chart migration preserves measured values and binds extension channels through metadata', () => {
     const input = source('chart.basic@1', { mark: 'bar', records: [{ $ref: 'one' }], x: 'x_record.region', y: 'x_record.sales', aggregate: 'mean', width: { $quantity: 640, unit: 'px' } }, [record('one', { region: 'North', sales: 23.5 })]);

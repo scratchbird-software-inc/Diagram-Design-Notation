@@ -1,12 +1,12 @@
 # Change enablement (`chg.log@1`)
 
-Catalogue entry C114, "Change enablement". `chg.log@1` draws **one change record log**: each **change** with its type, the objects it affects, the plan, the criteria the review will use, the **approvals as records** (who recorded what decision), the status and the observed outcome. It records **what the author wrote**. An approval here is **only a written record of someone's decision, never an authorisation**: nothing in DDN approves or blocks a change, nothing performs or schedules a change, and nothing judges whether a change was good.
+Catalogue entry C114, "Change enablement". `chg.log@1` draws **one change record log**: each **change** with its type, the objects it affects, the plan, the criteria the review will use, the **approvals as records** (who recorded what decision), the status and the observed outcome. It records **what the author wrote**. An approval here is **only a written record of someone's decision, never an authorisation**: nothing in SBN approves or blocks a change, nothing performs or schedules a change, and nothing judges whether a change was good.
 
 ## What this version covers, and what it does not
 
-The catalogue entry includes "Change records with affected objects, plan, review criteria, approvals as records and observed outcome" and excludes "Authoritative approvals in disconnected local mode or automatic infrastructure changes". DDN is a notation, so **this profile writes changes down; it approves, schedules and performs nothing**. All names, texts, dates and words are **text the author writes, drawn as written**.
+The catalogue entry includes "Change records with affected objects, plan, review criteria, approvals as records and observed outcome" and excludes "Authoritative approvals in disconnected local mode or automatic infrastructure changes". SBN is a notation, so **this profile writes changes down; it approves, schedules and performs nothing**. All names, texts, dates and words are **text the author writes, drawn as written**.
 
-**Not in version 1:** authorisation or workflow enforcement, change calendars and collision detection, risk scoring, rollback automation, links to configuration items, emergency-change policy, and any approval counting rule (how many approvals a status needs is the organisation's rule, not DDN's). There is no percentage, no success rate and no risk rating.
+**Not in version 1:** authorisation or workflow enforcement, change calendars and collision detection, risk scoring, rollback automation, links to configuration items, emergency-change policy, and any approval counting rule (how many approvals a status needs is the organisation's rule, not SBN's). There is no percentage, no success rate and no risk rating.
 
 ## The elements
 
@@ -47,20 +47,20 @@ The **row numbers**, the **tally** of each change and the **caption** `n changes
 
 | Code | When |
 |---|---|
-| `DDN-CHG-LOG` | No `chg_log`: a warning while drafting, an error in a review |
-| `DDN-CHG-KIND` | A kind that is not `change`: an error. A missing kind is accepted |
-| `DDN-CHG-STATUS` | A status that is not one of the six words: an error |
-| `DDN-CHG-OUTCOME` | An outcome that is not one of the four words: an error |
-| `DDN-CHG-APPROVAL` | An approval record that does not parse, or a decision that is not `approved`, `rejected` or `deferred`: an error |
-| `DDN-CHG-MET` | A `met` item that matches no `criteria` item: a warning |
-| `DDN-CHG-NOAPPROVAL` | Status `scheduled`, `implemented` or `closed` with no `approved` record: a warning ("status without a recorded approval"; it is about the record only) |
-| `DDN-CHG-REJECTED` | A `rejected` record on a change whose status is `scheduled`, `implemented` or `closed`: a warning |
-| `DDN-CHG-OUTCOMEEARLY` | An outcome on a change whose status is `proposed`, `approved`, `scheduled` or `cancelled`: a warning |
-| `DDN-CHG-CLOSED` | Status `closed` with no outcome: a warning |
-| `DDN-CHG-PLAN` | A change with no plan: a warning |
-| `DDN-CHG-AFFECTED` | A change with no affected objects: a warning |
-| `DDN-CHG-DUPLICATE` | Two changes with the same `id` text (ignoring capital letters and spaces at both ends): a warning |
-| `DDN-CHG-EMPTY` | No change: a warning |
+| `SBN-CHG-LOG` | No `chg_log`: a warning while drafting, an error in a review |
+| `SBN-CHG-KIND` | A kind that is not `change`: an error. A missing kind is accepted |
+| `SBN-CHG-STATUS` | A status that is not one of the six words: an error |
+| `SBN-CHG-OUTCOME` | An outcome that is not one of the four words: an error |
+| `SBN-CHG-APPROVAL` | An approval record that does not parse, or a decision that is not `approved`, `rejected` or `deferred`: an error |
+| `SBN-CHG-MET` | A `met` item that matches no `criteria` item: a warning |
+| `SBN-CHG-NOAPPROVAL` | Status `scheduled`, `implemented` or `closed` with no `approved` record: a warning ("status without a recorded approval"; it is about the record only) |
+| `SBN-CHG-REJECTED` | A `rejected` record on a change whose status is `scheduled`, `implemented` or `closed`: a warning |
+| `SBN-CHG-OUTCOMEEARLY` | An outcome on a change whose status is `proposed`, `approved`, `scheduled` or `cancelled`: a warning |
+| `SBN-CHG-CLOSED` | Status `closed` with no outcome: a warning |
+| `SBN-CHG-PLAN` | A change with no plan: a warning |
+| `SBN-CHG-AFFECTED` | A change with no affected objects: a warning |
+| `SBN-CHG-DUPLICATE` | Two changes with the same `id` text (ignoring capital letters and spaces at both ends): a warning |
+| `SBN-CHG-EMPTY` | No change: a warning |
 
 There is deliberately **no diagnostic about how many changes there are, about timing, about collisions between changes or about risk**.
 

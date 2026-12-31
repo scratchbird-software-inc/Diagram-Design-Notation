@@ -1,4 +1,4 @@
-import type { Bounds, ModelSnapshot, Json, Ref } from '@ddn/types';
+import type { Bounds, ModelSnapshot, Json, Ref } from '@sbn/types';
 import type { LocatedRecord, DataRecord } from './model.js';
 import type { ProjectedRecord } from './project-core.js';
 import type { GraphProjectionOptions, GraphProjectionResult } from './graph-common.js';
@@ -14,7 +14,7 @@ export type ProfileAnalyzer = (normalized: Json, target: Ref, values?: Record<st
 export interface PresentationFamily {
     readonly id: PresentationFamilyId;
     readonly version: '1.0.0';
-    readonly language: 'ddn-next-1';
+    readonly language: 'sbnd_v1.00';
     readonly profiles: readonly string[];
     readonly kind: 'graph' | 'data';
     readonly graph?: GraphProjector;
@@ -23,14 +23,14 @@ export interface PresentationFamily {
 }
 const installed = new Map<PresentationFamilyId, PresentationFamily>();
 const owners = new Map<string, PresentationFamily>();
-const nativeProfiles = ['ddn@1', 'mindmap.basic@1', 'concept.map@1', 'table.records@1'];
+const nativeProfiles = ['sbn@1', 'mindmap.basic@1', 'concept.map@1', 'table.records@1'];
 /** A live read-only view of installed implementations, not catalogue promises. */
 const available = new Set(nativeProfiles);
 export const availableProjectionProfiles: ReadonlySet<string> = available;
 /** Trusted local code registration. Assets are authenticated/version-selected by the host loader. */
 export function installPresentationFamily(family: PresentationFamily): void {
     const expected=manifests[family.id];
-    if (!expected || expected.profiles.length!==family.profiles.length || family.profiles.some(profile=>!expected.profiles.includes(profile)) || family.version !== '1.0.0' || family.language !== 'ddn-next-1' || !family.profiles.length || new Set(family.profiles).size !== family.profiles.length || (family.kind === 'graph' ? typeof family.graph !== 'function' || !!family.data : family.kind === 'data' ? typeof family.data !== 'function' || !!family.graph : true))
+    if (!expected || expected.profiles.length!==family.profiles.length || family.profiles.some(profile=>!expected.profiles.includes(profile)) || family.version !== '1.0.0' || family.language !== 'sbnd_v1.00' || !family.profiles.length || new Set(family.profiles).size !== family.profiles.length || (family.kind === 'graph' ? typeof family.graph !== 'function' || !!family.data : family.kind === 'data' ? typeof family.data !== 'function' || !!family.graph : true))
         throw new TypeError('Unsupported presentation family: ' + family.id);
     const previous = installed.get(family.id);
     if (previous) {
@@ -50,7 +50,7 @@ export const graphProjector = (profile: string): GraphProjector | undefined => o
 export const dataProjector = (profile: string): DataProjector | undefined => owners.get(profile)?.data;
 export function analyzePresentedProfile(normalized: Json, target: Ref, values?: Record<string,Json>): Json {
     // Each optional family may share the bounded analyser. No analyser is loaded
-    // merely to draw an ordinary native DDN card.
+    // merely to draw an ordinary native SBN card.
     const analyzer = [...installed.values()].find(family => family.analyze)?.analyze;
     return analyzer ? analyzer(normalized, target, values) : {kind:'none',outcome:'not-applicable'};
 }

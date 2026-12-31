@@ -4,12 +4,12 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dataProfileFixture } from './data-profile-fixtures.mjs';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const output = process.env.DDN_BUILD_ROOT ?? resolve(root, '.work/builds/typescript');
-const { projectDataProfile } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/data-profiles.js')));
+const output = process.env.SBN_BUILD_ROOT ?? resolve(root, '.work/builds/typescript');
+const { projectDataProfile } = await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/data-profiles.js')));
 const textRuns = result => result.entries.flatMap(entry => entry.item.primitives.flatMap(p => p.kind === 'text' ? p.runs : []));
 const visible = result => textRuns(result).map(run => run.text).join('\n');
 const project = (f, extra = {}) => projectDataProfile(f.snapshot, f.view, f.bounds, f.effective, { projectChild(view, bounds) { return projectDataProfile(f.snapshot, view, bounds, view.record); }, ...extra });
-const ref = id => ({ file: 'main.ddn', id });
+const ref = id => ({ file: 'main.sbnd', id });
 
 for (const type of ['raci', 'crud', 'relations', 'heatmap', 'bcg', 'ansoff', 'tows', 'storymap']) {
     test(`${type} matrix keeps readable cell alignment, source links and compact content`, () => {

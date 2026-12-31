@@ -51,7 +51,7 @@ view, then the diagram type, then the standard default. The diagram types carry 
 titles: declaring the type gives its look. For example a type may default `display.kind none` and `tile.frame off`.
 
 ```text
-view Overview as ddn@1
+view Overview as sbn@1
     with
         display.detail auto
         display.kind none

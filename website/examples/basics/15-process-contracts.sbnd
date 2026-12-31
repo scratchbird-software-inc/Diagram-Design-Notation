@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:balanced"
     with
@@ -27,47 +27,47 @@ publication "publication:balanced"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.process::model.request.command_id" as "field"
+element "sbn.examples.process::model.request.command_id" as "field"
     with
-        id "ddn.examples.process::model.request.command_id"
+        id "sbn.examples.process::model.request.command_id"
         title "command_id"
         content
             parent
-                id "ddn.examples.process::model.request"
+                id "sbn.examples.process::model.request"
             ordinal 0
 
 
-element "ddn.examples.process::model.request.source_id" as "field"
+element "sbn.examples.process::model.request.source_id" as "field"
     with
-        id "ddn.examples.process::model.request.source_id"
+        id "sbn.examples.process::model.request.source_id"
         title "source_id"
         content
             parent
-                id "ddn.examples.process::model.request"
+                id "sbn.examples.process::model.request"
             ordinal 1
 
 
-element "ddn.examples.process::model.request.target_id" as "field"
+element "sbn.examples.process::model.request.target_id" as "field"
     with
-        id "ddn.examples.process::model.request.target_id"
+        id "sbn.examples.process::model.request.target_id"
         title "target_id"
         content
             parent
-                id "ddn.examples.process::model.request"
+                id "sbn.examples.process::model.request"
             ordinal 2
 
 
-element "ddn.examples.process::model.request" as "message"
+element "sbn.examples.process::model.request" as "message"
     with
-        id "ddn.examples.process::model.request"
+        id "sbn.examples.process::model.request"
         title "Stock-transfer command"
         members
             item
-                id "ddn.examples.process::model.request.command_id"
+                id "sbn.examples.process::model.request.command_id"
             item
-                id "ddn.examples.process::model.request.source_id"
+                id "sbn.examples.process::model.request.source_id"
             item
-                id "ddn.examples.process::model.request.target_id"
+                id "sbn.examples.process::model.request.target_id"
         data
             columns
                 item
@@ -112,35 +112,35 @@ element "ddn.examples.process::model.request" as "message"
                     item null
 
 
-element "ddn.examples.process::model.result.command_id" as "field"
+element "sbn.examples.process::model.result.command_id" as "field"
     with
-        id "ddn.examples.process::model.result.command_id"
+        id "sbn.examples.process::model.result.command_id"
         title "command_id"
         content
             parent
-                id "ddn.examples.process::model.result"
+                id "sbn.examples.process::model.result"
             ordinal 0
 
 
-element "ddn.examples.process::model.result.state" as "field"
+element "sbn.examples.process::model.result.state" as "field"
     with
-        id "ddn.examples.process::model.result.state"
+        id "sbn.examples.process::model.result.state"
         title "state"
         content
             parent
-                id "ddn.examples.process::model.result"
+                id "sbn.examples.process::model.result"
             ordinal 1
 
 
-element "ddn.examples.process::model.result" as "message"
+element "sbn.examples.process::model.result" as "message"
     with
-        id "ddn.examples.process::model.result"
+        id "sbn.examples.process::model.result"
         title "Transfer decision"
         members
             item
-                id "ddn.examples.process::model.result.command_id"
+                id "sbn.examples.process::model.result.command_id"
             item
-                id "ddn.examples.process::model.result.state"
+                id "sbn.examples.process::model.result.state"
         data
             columns
                 item
@@ -178,33 +178,33 @@ element "ddn.examples.process::model.result" as "message"
                     item null
 
 
-element "ddn.examples.process::model.transfer.input" as "core::Port"
+element "sbn.examples.process::model.transfer.input" as "core::Port"
     with
-        id "ddn.examples.process::model.transfer.input"
+        id "sbn.examples.process::model.transfer.input"
         title "input"
         content
             owner
-                id "ddn.examples.process::model.transfer"
+                id "sbn.examples.process::model.transfer"
             direction "input"
             schema
-                id "ddn.examples.process::model.request"
+                id "sbn.examples.process::model.request"
 
 
-element "ddn.examples.process::model.transfer.output" as "core::Port"
+element "sbn.examples.process::model.transfer.output" as "core::Port"
     with
-        id "ddn.examples.process::model.transfer.output"
+        id "sbn.examples.process::model.transfer.output"
         title "output"
         content
             owner
-                id "ddn.examples.process::model.transfer"
+                id "sbn.examples.process::model.transfer"
             direction "output"
             schema
-                id "ddn.examples.process::model.result"
+                id "sbn.examples.process::model.result"
 
 
-element "ddn.examples.process::model.transfer" as "pipeline"
+element "sbn.examples.process::model.transfer" as "pipeline"
     with
-        id "ddn.examples.process::model.transfer"
+        id "sbn.examples.process::model.transfer"
         title "Transfer boundary"
         notes
             item
@@ -212,38 +212,38 @@ element "ddn.examples.process::model.transfer" as "pipeline"
                 text "transfer.input is bound to validate.input; transfer.output is bound to validate.output."
         members
             item
-                id "ddn.examples.process::model.transfer.input"
+                id "sbn.examples.process::model.transfer.input"
             item
-                id "ddn.examples.process::model.transfer.output"
+                id "sbn.examples.process::model.transfer.output"
 
 
-element "ddn.examples.process::model.validate.input" as "core::Port"
+element "sbn.examples.process::model.validate.input" as "core::Port"
     with
-        id "ddn.examples.process::model.validate.input"
+        id "sbn.examples.process::model.validate.input"
         title "input"
         content
             owner
-                id "ddn.examples.process::model.validate"
+                id "sbn.examples.process::model.validate"
             direction "input"
             schema
-                id "ddn.examples.process::model.request"
+                id "sbn.examples.process::model.request"
 
 
-element "ddn.examples.process::model.validate.output" as "core::Port"
+element "sbn.examples.process::model.validate.output" as "core::Port"
     with
-        id "ddn.examples.process::model.validate.output"
+        id "sbn.examples.process::model.validate.output"
         title "output"
         content
             owner
-                id "ddn.examples.process::model.validate"
+                id "sbn.examples.process::model.validate"
             direction "output"
             schema
-                id "ddn.examples.process::model.result"
+                id "sbn.examples.process::model.result"
 
 
-element "ddn.examples.process::model.validate" as "activity"
+element "sbn.examples.process::model.validate" as "activity"
     with
-        id "ddn.examples.process::model.validate"
+        id "sbn.examples.process::model.validate"
         title "Validate and reserve"
         notes
             item
@@ -254,14 +254,14 @@ element "ddn.examples.process::model.validate" as "activity"
                 text "Owner: Inventory command service. Idempotency key: command_id. Timeout: 5 min. Compensation: release allocation once. Evidence: durable decision and recovery checkpoint."
         members
             item
-                id "ddn.examples.process::model.validate.input"
+                id "sbn.examples.process::model.validate.input"
             item
-                id "ddn.examples.process::model.validate.output"
+                id "sbn.examples.process::model.validate.output"
 
 
-element "ddn.examples.process::model.deployment_gate" as "rule"
+element "sbn.examples.process::model.deployment_gate" as "rule"
     with
-        id "ddn.examples.process::model.deployment_gate"
+        id "sbn.examples.process::model.deployment_gate"
         title "Operational verification pending"
         metadata
             x_requirement
@@ -271,86 +271,86 @@ element "ddn.examples.process::model.deployment_gate" as "rule"
                 state "required"
 
 
-relation "ddn.examples.process::model.input" as "flow"
+relation "sbn.examples.process::model.input" as "flow"
     with
-        id "ddn.examples.process::model.input"
+        id "sbn.examples.process::model.input"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.examples.process::model.request"
+                    id "sbn.examples.process::model.request"
             item
                 definition
-                    id "ddn.examples.process::model.transfer"
+                    id "sbn.examples.process::model.transfer"
                 member
-                    id "ddn.examples.process::model.transfer.input"
+                    id "sbn.examples.process::model.transfer.input"
 
 
-relation "ddn.examples.process::model.internal" as "depends"
+relation "sbn.examples.process::model.internal" as "depends"
     with
-        id "ddn.examples.process::model.internal"
+        id "sbn.examples.process::model.internal"
         title "depends on"
         endpoints
             item
                 definition
-                    id "ddn.examples.process::model.transfer"
+                    id "sbn.examples.process::model.transfer"
             item
                 definition
-                    id "ddn.examples.process::model.validate"
+                    id "sbn.examples.process::model.validate"
 
 
-relation "ddn.examples.process::model.output" as "flow"
+relation "sbn.examples.process::model.output" as "flow"
     with
-        id "ddn.examples.process::model.output"
+        id "sbn.examples.process::model.output"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.examples.process::model.transfer"
+                    id "sbn.examples.process::model.transfer"
                 member
-                    id "ddn.examples.process::model.transfer.output"
+                    id "sbn.examples.process::model.transfer.output"
             item
                 definition
-                    id "ddn.examples.process::model.result"
+                    id "sbn.examples.process::model.result"
 
 
-relation "ddn.examples.process::model.gate" as "depends"
+relation "sbn.examples.process::model.gate" as "depends"
     with
-        id "ddn.examples.process::model.gate"
+        id "sbn.examples.process::model.gate"
         title "depends on"
         endpoints
             item
                 definition
-                    id "ddn.examples.process::model.validate"
+                    id "sbn.examples.process::model.validate"
             item
                 definition
-                    id "ddn.examples.process::model.deployment_gate"
+                    id "sbn.examples.process::model.deployment_gate"
 
 
-view "balanced" as "ddn@1"
+view "balanced" as "sbn@1"
     with
         id "balanced"
         title "Balanced interfaces / declared state and verification"
         selection
             include
                 item
-                    id "ddn.examples.process::model.request"
+                    id "sbn.examples.process::model.request"
                 item
-                    id "ddn.examples.process::model.result"
+                    id "sbn.examples.process::model.result"
                 item
-                    id "ddn.examples.process::model.transfer"
+                    id "sbn.examples.process::model.transfer"
                 item
-                    id "ddn.examples.process::model.validate"
+                    id "sbn.examples.process::model.validate"
                 item
-                    id "ddn.examples.process::model.deployment_gate"
+                    id "sbn.examples.process::model.deployment_gate"
                 item
-                    id "ddn.examples.process::model.input"
+                    id "sbn.examples.process::model.input"
                 item
-                    id "ddn.examples.process::model.internal"
+                    id "sbn.examples.process::model.internal"
                 item
-                    id "ddn.examples.process::model.output"
+                    id "sbn.examples.process::model.output"
                 item
-                    id "ddn.examples.process::model.gate"
+                    id "sbn.examples.process::model.gate"
         layout
             algorithm "layered"
             gap 80
@@ -367,9 +367,9 @@ view "balanced" as "ddn@1"
         publication
             id "publication:balanced"
 
-    use "ddn.examples.process::model.request" named "appearance:balanced:ddn.examples.process::model.request"
+    use "sbn.examples.process::model.request" named "appearance:balanced:sbn.examples.process::model.request"
         with
-            id "appearance:balanced:ddn.examples.process::model.request"
+            id "appearance:balanced:sbn.examples.process::model.request"
             body "columns"
             column_visibility
                 field "shown"
@@ -381,9 +381,9 @@ view "balanced" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.process::model.result" named "appearance:balanced:ddn.examples.process::model.result"
+    use "sbn.examples.process::model.result" named "appearance:balanced:sbn.examples.process::model.result"
         with
-            id "appearance:balanced:ddn.examples.process::model.result"
+            id "appearance:balanced:sbn.examples.process::model.result"
             body "columns"
             column_visibility
                 field "shown"
@@ -395,30 +395,30 @@ view "balanced" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.process::model.transfer" named "appearance:balanced:ddn.examples.process::model.transfer"
+    use "sbn.examples.process::model.transfer" named "appearance:balanced:sbn.examples.process::model.transfer"
         with
-            id "appearance:balanced:ddn.examples.process::model.transfer"
+            id "appearance:balanced:sbn.examples.process::model.transfer"
 
-    use "ddn.examples.process::model.validate" named "appearance:balanced:ddn.examples.process::model.validate"
+    use "sbn.examples.process::model.validate" named "appearance:balanced:sbn.examples.process::model.validate"
         with
-            id "appearance:balanced:ddn.examples.process::model.validate"
+            id "appearance:balanced:sbn.examples.process::model.validate"
 
-    use "ddn.examples.process::model.deployment_gate" named "appearance:balanced:ddn.examples.process::model.deployment_gate"
+    use "sbn.examples.process::model.deployment_gate" named "appearance:balanced:sbn.examples.process::model.deployment_gate"
         with
-            id "appearance:balanced:ddn.examples.process::model.deployment_gate"
+            id "appearance:balanced:sbn.examples.process::model.deployment_gate"
 
-    use "ddn.examples.process::model.input" named "appearance:balanced:ddn.examples.process::model.input"
+    use "sbn.examples.process::model.input" named "appearance:balanced:sbn.examples.process::model.input"
         with
-            id "appearance:balanced:ddn.examples.process::model.input"
+            id "appearance:balanced:sbn.examples.process::model.input"
 
-    use "ddn.examples.process::model.internal" named "appearance:balanced:ddn.examples.process::model.internal"
+    use "sbn.examples.process::model.internal" named "appearance:balanced:sbn.examples.process::model.internal"
         with
-            id "appearance:balanced:ddn.examples.process::model.internal"
+            id "appearance:balanced:sbn.examples.process::model.internal"
 
-    use "ddn.examples.process::model.output" named "appearance:balanced:ddn.examples.process::model.output"
+    use "sbn.examples.process::model.output" named "appearance:balanced:sbn.examples.process::model.output"
         with
-            id "appearance:balanced:ddn.examples.process::model.output"
+            id "appearance:balanced:sbn.examples.process::model.output"
 
-    use "ddn.examples.process::model.gate" named "appearance:balanced:ddn.examples.process::model.gate"
+    use "sbn.examples.process::model.gate" named "appearance:balanced:sbn.examples.process::model.gate"
         with
-            id "appearance:balanced:ddn.examples.process::model.gate"
+            id "appearance:balanced:sbn.examples.process::model.gate"

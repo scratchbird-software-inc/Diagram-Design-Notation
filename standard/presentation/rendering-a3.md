@@ -185,7 +185,7 @@ from the code.
 ## Open points for the owner
 
 1. **Words in other languages.** The section names and descriptions, the kind words, `Owner:`, `Due:`, `Date:`, `None written` and the owner count are fixed
-   English words in the drawing. A reader's language is not yet applied to them. DDN has no general way to translate words drawn inside a picture (only the gantt chart's month
+   English words in the drawing. A reader's language is not yet applied to them. SBN has no general way to translate words drawn inside a picture (only the gantt chart's month
    names follow a `language` option, from a table of the standard); this is the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the eight disciplines names and the why-tree captions.
 2. **The title.** The sheet's title is the view's own title, drawn by the title band above the sheet; the header strip holds only the owner and the date.
 3. **Long owner and date.** The owner and the date in the header strip are one line each and are not wrapped; a long owner can run into the date. Say if the strip should wrap.

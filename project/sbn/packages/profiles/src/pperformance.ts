@@ -6,7 +6,7 @@ import { buildEventLog, EVENTLOG_MAX_ACTIVITIES, EVENTLOG_MAX_CASES, EVENTLOG_MA
  * or service time is inferred from events that only record a completion, and no bottleneck is named. Reading the log is the shared eventlog.ts. The rules are in standard/codex/PROCESS-PERFORMANCE-RULES.md.
  */
 export const PPERF_KIND = 'event';
-export type PPerfCode = 'DDN-PPERF-KIND' | 'DDN-PPERF-OUTSIDE' | 'DDN-PPERF-CASE' | 'DDN-PPERF-ACTIVITY' | 'DDN-PPERF-TIME' | 'DDN-PPERF-TIE' | 'DDN-PPERF-LIMIT' | 'DDN-PPERF-EMPTY';
+export type PPerfCode = 'SBN-PPERF-KIND' | 'SBN-PPERF-OUTSIDE' | 'SBN-PPERF-CASE' | 'SBN-PPERF-ACTIVITY' | 'SBN-PPERF-TIME' | 'SBN-PPERF-TIE' | 'SBN-PPERF-LIMIT' | 'SBN-PPERF-EMPTY';
 export interface PPerfInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly case?: unknown; readonly activity?: unknown; readonly at?: unknown; readonly start?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface PPerfIssue { readonly code: PPerfCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
@@ -27,19 +27,19 @@ const LIMIT_TEXT: Partial<Record<EventLogErrorCode, string>> = { 'limit-events':
 export function computePerformance(inputs: readonly PPerfInput[]): PPerfResult {
     const issues: PPerfIssue[] = [], add = (code: PPerfCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const keys = new Set(inputs.map(o => o.key)), flagged = new Set<string>();
-    for (const o of inputs) for (const m of o.members ?? []) if (keys.has(m) && !flagged.has(m)) { flagged.add(m); add('DDN-PPERF-OUTSIDE', 'No object inside an object', m, true); }
+    for (const o of inputs) for (const m of o.members ?? []) if (keys.has(m) && !flagged.has(m)) { flagged.add(m); add('SBN-PPERF-OUTSIDE', 'No object inside an object', m, true); }
     // What is not read, by authored position (so that the lines under the picture stand in the order written).
     const rejected = new Map<number, string>(), label = (o: PPerfInput) => [text(o.title), text(o.case), text(o.activity)].filter(Boolean).join(', ') || 'an event with nothing written';
     const reject = (i: number, o: PPerfInput, why: string) => rejected.set(i, `Event not read (${why}): ${label(o)}${text(o.note) ? ': ' + text(o.note) : ''}`);
     const ready: { o: PPerfInput; i: number; input: LogEventInput }[] = [];
     inputs.forEach((o, i) => {
         const kind = text(o.kind);
-        if (kind === '') { add('DDN-PPERF-KIND', 'This element needs a kind (event)', o.key, false, true); reject(i, o, 'no kind written'); return; }
-        if (kind !== PPERF_KIND) { add('DDN-PPERF-KIND', `An element kind must be event: ${kind}`, o.key, true); reject(i, o, `kind written: ${kind}`); return; }
+        if (kind === '') { add('SBN-PPERF-KIND', 'This element needs a kind (event)', o.key, false, true); reject(i, o, 'no kind written'); return; }
+        if (kind !== PPERF_KIND) { add('SBN-PPERF-KIND', `An element kind must be event: ${kind}`, o.key, true); reject(i, o, `kind written: ${kind}`); return; }
         const why: string[] = [];
-        if (!text(o.case)) { add('DDN-PPERF-CASE', 'An event needs its case', o.key, false, true); why.push('case not written'); }
-        if (!text(o.activity)) { add('DDN-PPERF-ACTIVITY', 'An event needs its activity', o.key, false, true); why.push('activity not written'); }
-        if (!text(o.at)) { add('DDN-PPERF-TIME', 'An event needs its finish time (at)', o.key, false, true); why.push('finish time not written'); }
+        if (!text(o.case)) { add('SBN-PPERF-CASE', 'An event needs its case', o.key, false, true); why.push('case not written'); }
+        if (!text(o.activity)) { add('SBN-PPERF-ACTIVITY', 'An event needs its activity', o.key, false, true); why.push('activity not written'); }
+        if (!text(o.at)) { add('SBN-PPERF-TIME', 'An event needs its finish time (at)', o.key, false, true); why.push('finish time not written'); }
         if (why.length) { reject(i, o, why.join(', ')); return; }
         ready.push({ o, i, input: { id: o.key, caseId: text(o.case), activity: text(o.activity), at: text(o.at), ...(text(o.start) ? { start: text(o.start) } : {}), order: i } });
     });
@@ -47,15 +47,15 @@ export function computePerformance(inputs: readonly PPerfInput[]): PPerfResult {
     for (const e of log.errors) {
         const r = byKey.get(e.eventId)!;
         const why = e.code === 'bad-time' ? `finish time not read: ${text(r.o.at)}` : e.code === 'bad-start' ? `start time not read: ${text(r.o.start)}` : e.code === 'start-after-finish' ? 'start is after finish' : LIMIT_TEXT[e.code] ?? e.message;
-        if (e.code.startsWith('limit-')) add('DDN-PPERF-LIMIT', `${LIMIT_TEXT[e.code]}: this event is not read`, e.eventId);
-        else add('DDN-PPERF-TIME', e.code === 'bad-time' ? `The finish time cannot be read: ${text(r.o.at)}` : e.code === 'bad-start' ? `The start time cannot be read: ${text(r.o.start)}` : 'The start time is after the finish time', e.eventId, true);
+        if (e.code.startsWith('limit-')) add('SBN-PPERF-LIMIT', `${LIMIT_TEXT[e.code]}: this event is not read`, e.eventId);
+        else add('SBN-PPERF-TIME', e.code === 'bad-time' ? `The finish time cannot be read: ${text(r.o.at)}` : e.code === 'bad-start' ? `The start time cannot be read: ${text(r.o.start)}` : 'The start time is after the finish time', e.eventId, true);
         reject(r.i, r.o, why);
     }
-    if (!inputs.length) add('DDN-PPERF-EMPTY', 'No event is written');
+    if (!inputs.length) add('SBN-PPERF-EMPTY', 'No event is written');
     const variantOf = new Map<string, number>(log.variants.flatMap((v, i) => v.cases.map(c => [c, i] as const)));
     const cases: PPerfCase[] = log.cases.map(c => {
         const firstEvent = c.events.find(e => (e.start ?? e.at) === c.first)!;
-        for (let k = 1; k < c.events.length; k++) if (c.events[k]!.at === c.events[k - 1]!.at) add('DDN-PPERF-TIE', `Two events of the case ${c.id} have the same finish time (${c.events[k]!.atText}); they stand in the order written`, c.events[k]!.id);
+        for (let k = 1; k < c.events.length; k++) if (c.events[k]!.at === c.events[k - 1]!.at) add('SBN-PPERF-TIE', `Two events of the case ${c.id} have the same finish time (${c.events[k]!.atText}); they stand in the order written`, c.events[k]!.id);
         return { id: c.id, variant: variantOf.get(c.id)!, events: c.events.length, from: firstEvent.startText ?? firstEvent.atText, to: c.events[c.events.length - 1]!.atText, elapsed: c.elapsed };
     });
     const stats = (xs: readonly number[]) => ({ min: Math.min(...xs), mean: xs.reduce((a, b) => a + b, 0) / xs.length, max: Math.max(...xs) });

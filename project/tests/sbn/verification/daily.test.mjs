@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const daily=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/daily.js')));
-const example=readFileSync('website/examples/basics/165-daily.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const daily=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/daily.js')));
+const example=readFileSync('website/examples/basics/165-daily.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='daily'){
@@ -18,7 +18,7 @@ async function scene(text,id='daily'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('daily.board@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -29,7 +29,7 @@ const codes=report=>diagnostics(report).map(d=>d.code);
 const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severity;
 const item=(id,title,x={})=>`    element ${id} as object : ${title}\n${Object.keys(x).length?`        with\n${Object.entries(x).map(([k,v])=>`            metadata.x_daily.${k} ${/^[a-z0-9]+$/.test(String(v))?v:JSON.stringify(String(v))}\n`).join('')}`:''}`;
 const link=(a,b)=>`    connect ${a} to ${b} as assoc\n`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview daily as daily.board@1\n    with\n        id "daily"\n${options===null?'':`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview daily as daily.board@1\n    with\n        id "daily"\n${options===null?'':`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`}${parts.join('')}`;
 const GOAL={sprint_goal:'Customers can pay with a saved card'};
 const find=(items,word)=>items.find(i=>texts(i).includes(word));
 
@@ -68,37 +68,37 @@ test('an empty column is drawn and is not a diagnostic: there is no check for no
 test('no sprint goal is a warning in a draft and an error in a review',async()=>{
  const text=view(null,item('A','Do it',{kind:'work'}));
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'DDN-DAILY-GOAL'),'warning');
- assert.equal(review.outcome,'invalid');assert.equal(severity(review,'DDN-DAILY-GOAL'),'error');
+ assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'SBN-DAILY-GOAL'),'warning');
+ assert.equal(review.outcome,'invalid');assert.equal(severity(review,'SBN-DAILY-GOAL'),'error');
  assert.ok((await scene(text)).upsert.flatMap(texts).includes('No sprint goal written'));
 });
 test('a missing kind is a warning in a draft and an error in a review; an unknown kind is always an error; both are drawn in the column Unsorted',async()=>{
  const missing=view(GOAL,item('A','No kind'));
  const draft=await verify(missing,'semantic'),review=await verify(missing,'review');
- assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'DDN-DAILY-KIND'),'warning');assert.equal(review.outcome,'invalid');assert.equal(severity(review,'DDN-DAILY-KIND'),'error');
+ assert.equal(draft.outcome,'valid');assert.equal(severity(draft,'SBN-DAILY-KIND'),'warning');assert.equal(review.outcome,'invalid');assert.equal(severity(review,'SBN-DAILY-KIND'),'error');
  const unknown=view(GOAL,item('A','Odd kind',{kind:'standup'}));
- for(const level of ['semantic','review']){const r=await verify(unknown,level);assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-DAILY-KIND'),'error');}
+ for(const level of ['semantic','review']){const r=await verify(unknown,level);assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-DAILY-KIND'),'error');}
  const items=(await scene(unknown)).upsert;
  assert.ok(items.flatMap(texts).includes('Unsorted'));
  assert.ok(find(items,'Odd kind').bounds.x>find(items,'Updates').bounds.x,'the fourth column stands after the three');
 });
-test('a status on something that is not an impediment, or a status that is not open or resolved, is the warning DDN-DAILY-STATUS',async()=>{
+test('a status on something that is not an impediment, or a status that is not open or resolved, is the warning SBN-DAILY-STATUS',async()=>{
  for(const parts of [[item('A','Work',{kind:'work',status:'open'})],[item('A','Block',{kind:'impediment',status:'stuck',raised:'Day 1'})]]){
-  const r=await verify(view(GOAL,...parts));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-DAILY-STATUS']);assert.equal(severity(r,'DDN-DAILY-STATUS'),'warning');
+  const r=await verify(view(GOAL,...parts));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-DAILY-STATUS']);assert.equal(severity(r,'SBN-DAILY-STATUS'),'warning');
  }
  const bad=await scene(view(GOAL,item('A','Block',{kind:'impediment',status:'stuck'})));
  assert.ok(!find(bad.upsert,'Block').primitives.some(p=>p.kind==='ellipse'),'no mark for a wrong word');
 });
-test('a link that does not start at an impediment and end at a work item is the error DDN-DAILY-LINK and is drawn dashed and red',async()=>{
+test('a link that does not start at an impediment and end at a work item is the error SBN-DAILY-LINK and is drawn dashed and red',async()=>{
  for(const [a,b] of [['A','B'],['A','C'],['C','B']]){
   const text=view(GOAL,item('A','Work',{kind:'work'}),item('B','Update',{kind:'update'}),item('C','Block',{kind:'impediment',status:'resolved'}),link(a,b));
-  const r=await verify(text);assert.equal(r.outcome,'invalid',a+b);assert.ok(codes(r).includes('DDN-DAILY-LINK'));assert.equal(severity(r,'DDN-DAILY-LINK'),'error');
+  const r=await verify(text);assert.equal(r.outcome,'invalid',a+b);assert.ok(codes(r).includes('SBN-DAILY-LINK'));assert.equal(severity(r,'SBN-DAILY-LINK'),'error');
   assert.ok((await scene(text)).upsert.some(x=>x.primitives?.some(p=>p.kind==='path'&&p.paint['stroke-dasharray']==='4 3'&&p.paint.stroke==='#b91c1c'&&x.bounds.height<400&&!['rect','ellipse'].includes(p.kind))));
  }
 });
-test('an open impediment with no raised text is the warning DDN-DAILY-STALE; resolved ones and written dates are fine',async()=>{
+test('an open impediment with no raised text is the warning SBN-DAILY-STALE; resolved ones and written dates are fine',async()=>{
  const r=await verify(view(GOAL,item('A','Block',{kind:'impediment',status:'open'})));
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-DAILY-STALE']);assert.equal(severity(r,'DDN-DAILY-STALE'),'warning');
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-DAILY-STALE']);assert.equal(severity(r,'SBN-DAILY-STALE'),'warning');
  assert.deepEqual(codes(await verify(view(GOAL,item('A','Block',{kind:'impediment',status:'resolved'}),item('B','Block two',{kind:'impediment',status:'open',raised:'Monday'})))),[]);
 });
 test('owner and note are drawn as written, never assigned; long titles wrap and the card grows; many entries stack',async()=>{
@@ -121,7 +121,7 @@ test('the calculation: columns, counts, trimming and the checks',()=>{
  assert.deepEqual(r.entries.map(e=>[e.kind,e.status,e.state,e.owner,e.raised]),[['work','','going','Dana',''],['impediment','open','','','D1'],['impediment','resolved','','',''],['update','','','',''],['','','','',''],['','','','','']]);
  assert.deepEqual(r.columns.map(c=>[c.heading,c.entries.map(e=>e.key)]),[['Work in progress',['a']],['Impediments',['b','c']],['Updates',['d']],['Unsorted',['e','f']]]);
  assert.deepEqual([r.work,r.impediments,r.open,r.updates],[1,2,1,1]);
- assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.incomplete,!!i.error]),[['DDN-DAILY-KIND','e',false,true],['DDN-DAILY-KIND','f',true,false],['DDN-DAILY-LINK','a',false,true],['DDN-DAILY-LINK','d',false,true]]);
- assert.deepEqual(computeDaily([],[],'',undefined).issues.map(i=>[i.code,!!i.incomplete]),[['DDN-DAILY-GOAL',true]]);
+ assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.incomplete,!!i.error]),[['SBN-DAILY-KIND','e',false,true],['SBN-DAILY-KIND','f',true,false],['SBN-DAILY-LINK','a',false,true],['SBN-DAILY-LINK','d',false,true]]);
+ assert.deepEqual(computeDaily([],[],'',undefined).issues.map(i=>[i.code,!!i.incomplete]),[['SBN-DAILY-GOAL',true]]);
  assert.equal(computeDaily([],[],'g',undefined).columns.length,3,'the three columns stand even when empty');
 });

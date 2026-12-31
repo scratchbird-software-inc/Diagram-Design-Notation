@@ -81,13 +81,13 @@ Every authored text is drawn. What has no place in the picture is written under 
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-SPAG-SCALE` | error | `spag_scale` is written but is not a finite number above 0 |
-| `DDN-SPAG-SCALE` | warning | `spag_scale` is written with no `spag_unit`, or `spag_unit` with no `spag_scale` |
-| `DDN-SPAG-KIND` | error | an object with a kind other than `place`, or a step with a kind other than `step` |
-| `DDN-SPAG-STEP` | error | an `order` that is not a whole number, a step whose end is not a place, a step from a place to itself |
-| `DDN-SPAG-ORDER` | warning | two steps of one alternative with the same written `order`, or a broken path: one step ends at a place and the next step in order does not start there ("path is broken between steps n and n+1") |
-| `DDN-SPAG-DUPLICATE` | warning | two places with the same title, ignoring capital letters, or the same step twice (the same alternative, the same two places and the same order, next to each other in order) |
-| `DDN-SPAG-EMPTY` | warning | no place at all, or places but no step |
+| `SBN-SPAG-SCALE` | error | `spag_scale` is written but is not a finite number above 0 |
+| `SBN-SPAG-SCALE` | warning | `spag_scale` is written with no `spag_unit`, or `spag_unit` with no `spag_scale` |
+| `SBN-SPAG-KIND` | error | an object with a kind other than `place`, or a step with a kind other than `step` |
+| `SBN-SPAG-STEP` | error | an `order` that is not a whole number, a step whose end is not a place, a step from a place to itself |
+| `SBN-SPAG-ORDER` | warning | two steps of one alternative with the same written `order`, or a broken path: one step ends at a place and the next step in order does not start there ("path is broken between steps n and n+1") |
+| `SBN-SPAG-DUPLICATE` | warning | two places with the same title, ignoring capital letters, or the same step twice (the same alternative, the same two places and the same order, next to each other in order) |
+| `SBN-SPAG-EMPTY` | warning | no place at all, or places but no step |
 
 A step with a wrong `kind`, an end that is not a place or the same place at both ends is **not drawn and not counted**; it is written under the table. A step whose `order` is not a whole number is still drawn and counted, as if it had no order.
 

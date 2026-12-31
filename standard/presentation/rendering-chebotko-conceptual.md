@@ -73,4 +73,4 @@ No line passes through Video and no text meets a line.
 6. **The drawn words** of the diagram are fixed English; the texts of a model are drawn as written.
 7. `max many` may be written bare or in quotes: the language reads both as the same text, and any other text is an error. No Chebotko code reads the value differently.
 
-`standard/conformance/cases.json` holds every case of this chapter (`chebcon-`, cases 1727 to 1738); `project/tests/ddn/verification/rendering-chebotko.test.mjs` recomputes the order, the row and the arcs from the text above.
+`standard/conformance/cases.json` holds every case of this chapter (`chebcon-`, cases 1727 to 1738); `project/tests/sbn/verification/rendering-chebotko.test.mjs` recomputes the order, the row and the arcs from the text above.

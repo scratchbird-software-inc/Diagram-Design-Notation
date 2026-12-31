@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const moduleAt = name => import(pathToFileURL(resolve(output, 'ddn/packages/' + name)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const moduleAt = name => import(pathToFileURL(resolve(output, 'sbn/packages/' + name)));
 const { createRuntime, createNativeRuntimeOptions } = await moduleAt('runtime/src/index.js');
 const { listRecords } = await moduleAt('model/src/index.js');
 const { resolveProperties } = await moduleAt('defaults/src/index.js');
@@ -21,7 +21,7 @@ publication Print
         page.size a4
         page.orientation landscape
 `;
-const sources = text => ({ entry: 'publication.ddn', files: [{ id: 'publication.ddn', text, revision: 'one', encoding: 'utf-8', writable: true }] });
+const sources = text => ({ entry: 'publication.sbnd', files: [{ id: 'publication.sbnd', text, revision: 'one', encoding: 'utf-8', writable: true }] });
 
 test('named publications open, resolve defaults and participate in semantic verification', async () => {
     const runtime = createRuntime(createNativeRuntimeOptions());
@@ -46,6 +46,6 @@ test('publication target references are verified instead of being ignored collec
     try {
         const opened = await runtime.open(sources(text.replace('target Sales', 'target Missing')));
         assert.equal(opened.snapshot, undefined);
-        assert.ok(opened.diagnostics.some(d => d.code === 'DDN-REFERENCE'), JSON.stringify(opened.diagnostics));
+        assert.ok(opened.diagnostics.some(d => d.code === 'SBN-REFERENCE'), JSON.stringify(opened.diagnostics));
     } finally { runtime.destroy(); }
 });

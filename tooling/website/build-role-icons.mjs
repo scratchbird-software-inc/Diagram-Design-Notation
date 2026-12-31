@@ -1,6 +1,6 @@
 /** Generate the element-role icon data: node tooling/website/build-role-icons.mjs <path to an unpacked @tabler/icons package>.
  *  Reads standard/codex/role-icons.json (role -> Tabler outline icon) and writes the path data of the icons it names into
- *  project/ddn/packages/presentation/src/role-icons.ts. Tabler Icons are MIT licensed (see website/assets/icons/tabler-roles/NOTICE.txt). */
+ *  project/sbn/packages/presentation/src/role-icons.ts. Tabler Icons are MIT licensed (see website/assets/icons/tabler-roles/NOTICE.txt). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +26,7 @@ const BIG = ['native', 'flow', 'uaf', 'ui', 'uml', 'sdl', 'state', 'cmmn'];
 const groupOf = family => BIG.includes(family) ? family : 'misc';
 const families = {}, groups = {};
 for (const [role, name] of Object.entries(sorted)) { const f = familyOf(role), g = groupOf(f); (families[f] ??= new Set()).add(name); (groups[g] ??= new Set()).add(name); }
-const src = join(root, 'project/ddn/packages/presentation/src');
+const src = join(root, 'project/sbn/packages/presentation/src');
 const notice = `// Icon artwork: Tabler Icons (outline), MIT licence, Copyright (c) 2020-2026 Pawel Kuna: https://tabler.io (notice: website/assets/icons/tabler-roles/NOTICE.txt).\n`;
 const names = Object.keys(families).sort(), modules = Object.keys(groups).sort();
 for (const group of modules) {

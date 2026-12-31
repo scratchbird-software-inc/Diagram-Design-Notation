@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/ddn');
-const mod=async name=>import(pathToFileURL(path.join(build,'ddn/packages',name,'src/index.js')));
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/sbn');
+const mod=async name=>import(pathToFileURL(path.join(build,'sbn/packages',name,'src/index.js')));
 const {decodeSources,encodeDefinition,patchProperty,applySourcePatches}=await mod('language');
 const {indexRecords}=await mod('profiles');
 const {resolve,resolveProperties,validateProperty,parseStylesheet}=await mod('defaults');
 const {createRuntime,createCompleteRuntimeOptions}=await mod('runtime');
-const sources=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const sources=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const named=(decoded,name)=>indexRecords(decoded.normalized).find(r=>r.record.name===name);
 const decode=text=>{const result=decodeSources(sources(text));assert.equal(result.syntaxValid,true,JSON.stringify(result.diagnostics));assert.deepEqual(result.diagnostics,[]);return result;};
 
@@ -31,7 +31,7 @@ test('paper and shadow words preserve quoted notation and ordered typed attachme
                 offset
                     x -4
                     y 6
-view Workshop as ddn@1
+view Workshop as sbn@1
     use Idea
 `;
  const value=named(decode(text),'Idea').record;
@@ -63,9 +63,9 @@ test('paper and attachments reject invalid bounds and unknown shapes for every s
 });
 
 test('standard, scoped CSS, file defaults and explicit occurrence presentation retain priority',()=>{
- const css=parseStylesheet('.method-ddn.subtype-discussion.role-note { --ddn-style-paper: note; --ddn-shadow: {"kind":"centre","color":"#112233"}; --ddn-decorations: [{"kind":"push-pin","color":"#ff2222"}]; }');
+ const css=parseStylesheet('.method-sbn.subtype-discussion.role-note { --sbn-style-paper: note; --sbn-shadow: {"kind":"centre","color":"#112233"}; --sbn-decorations: [{"kind":"push-pin","color":"#ff2222"}]; }');
  assert.deepEqual(css.diagnostics,[]);
- const context={method:'ddn',subtype:['discussion'],role:'note',styles:css.rules};
+ const context={method:'sbn',subtype:['discussion'],role:'note',styles:css.rules};
  const standard=resolve({},'definition');assert.equal(standard.values.style.paper,'plain');assert.equal(standard.values.shadow,null);assert.deepEqual(standard.values.decorations,[]);
  const styled=resolve({},'definition',context);assert.deepEqual(styled.diagnostics,[]);assert.equal(styled.values.style.paper,'note');assert.deepEqual(styled.values.shadow,{kind:'centre',color:'#112233'});
  const local={...context,fileDefaults:[{selector:{owner:'definition',role:'note'},declarations:{'style.paper':'pad','shadow.kind':'corners',decorations:[{kind:'paper-clip',color:'#445566'}]}}]};
@@ -80,7 +80,7 @@ test('short shadow default rules and named document presentation verify through 
     paper note
     shadow centre
 element Idea as note
-view Workshop as ddn@1
+view Workshop as sbn@1
     with
         paper pad
         shadow corners
@@ -105,7 +105,7 @@ test('placed view inherits authored view presentation above CSS and preserves ex
   const opened=await runtime.open(sources('erd Board\n    with\n        paper pad\n        shadow centre\n        background.color "#fff2ab"\n    Idea\n'));
   assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
   const snapshot=structuredClone(opened.snapshot),all=indexRecords(snapshot.normalized),view=all.find(r=>r.owner==='view_definition'),placement=all.find(r=>r.owner==='view_placement');
-  const css=parseStylesheet('.method-ddn.subtype-erd { --ddn-style-paper: plain; --ddn-background-color: "#101010"; --ddn-shadow: {"kind":"offset","color":"#123456"}; --ddn-decorations: [{"kind":"push-pin"}]; }');assert.deepEqual(css.diagnostics,[]);
+  const css=parseStylesheet('.method-sbn.subtype-erd { --sbn-style-paper: plain; --sbn-background-color: "#101010"; --sbn-shadow: {"kind":"offset","color":"#123456"}; --sbn-decorations: [{"kind":"push-pin"}]; }');assert.deepEqual(css.diagnostics,[]);
   const base=resolveProperties(snapshot,placement.ref,{styles:css.rules});assert.deepEqual(base.diagnostics,[]);assert.equal(base.values.style.paper,'pad');assert.equal(base.values.background.color,'#fff2ab');assert.deepEqual(base.values.shadow,{kind:'centre',color:'#123456'});assert.deepEqual(base.values.decorations,[{kind:'push-pin'}]);
   assert.equal(base.properties.find(p=>p.path==='style.paper').origin,'file:definition');
   assert.equal(base.properties.find(p=>p.path==='decorations').origin,'css');
@@ -119,13 +119,13 @@ test('placed view inherits authored view presentation above CSS and preserves ex
 test('placement resolves target view profile and scoped view defaults without inheriting unrelated semantic settings',async()=>{
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{
-  const opened=await runtime.open(sources('view Board as ddn@1\nelement Idea as note\n'));
+  const opened=await runtime.open(sources('view Board as sbn@1\nelement Idea as note\n'));
   assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
   const snapshot=structuredClone(opened.snapshot),all=indexRecords(snapshot.normalized),view=all.find(r=>r.owner==='view_definition'),placement=all.find(r=>r.owner==='view_placement');
-  view.record.defaults=[{selector:{owner:'view_placement',profile:'ddn@1'},declarations:{'style.paper':'pad','shadow.kind':'centre'}}];
-  view.record.role_defaults=[{selector:{owner:'view_placement',profile:'ddn@1'},declarations:{decorations:[{kind:'paper-clip',color:'#234567'}]}}];
+  view.record.defaults=[{selector:{owner:'view_placement',profile:'sbn@1'},declarations:{'style.paper':'pad','shadow.kind':'centre'}}];
+  view.record.role_defaults=[{selector:{owner:'view_placement',profile:'sbn@1'},declarations:{decorations:[{kind:'paper-clip',color:'#234567'}]}}];
   view.record.design={state:'accepted'};
-  const css=parseStylesheet('[profile="ddn@1"] { --ddn-style-paper: note; }');assert.deepEqual(css.diagnostics,[]);
+  const css=parseStylesheet('[profile="sbn@1"] { --sbn-style-paper: note; }');assert.deepEqual(css.diagnostics,[]);
   const inherited=resolveProperties(snapshot,placement.ref,{styles:css.rules});assert.deepEqual(inherited.diagnostics,[]);assert.equal(inherited.values.style.paper,'pad');assert.equal(inherited.values.shadow.kind,'centre');assert.deepEqual(inherited.values.decorations,[{kind:'paper-clip',color:'#234567'}]);assert.equal(inherited.values.design,undefined);
   assert.equal(inherited.properties.find(p=>p.path==='style.paper').origin,'file:view defaults');
   view.record.defaults=[];view.record.role_defaults=[];

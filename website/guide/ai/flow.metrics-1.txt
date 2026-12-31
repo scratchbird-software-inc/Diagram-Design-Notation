@@ -1,8 +1,8 @@
-DDN RECIPE flow.metrics@1: Flow metrics
+SBN RECIPE flow.metrics@1: Flow metrics
 USE FOR: How fast is work moving, how much is under way, and what has been waiting longest?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 element Fix the login link as object
     with
@@ -40,4 +40,4 @@ NOTES:
 - Status comes from the dates only. Never write finished without started, never two finish dates, and no date after the cutoff.
 - Left out on purpose: forecasts, queue time, reopened items.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

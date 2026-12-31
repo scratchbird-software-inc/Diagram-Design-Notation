@@ -1,8 +1,8 @@
-DDN RECIPE doc.explain@1: Explanation
+SBN RECIPE doc.explain@1: Explanation
 USE FOR: Why was this chosen, what else was possible, and what evidence backs each reason?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Cache as doc.explain@1
     element Q as object : Why keep a copy of each page near the customer?
@@ -31,4 +31,4 @@ NOTES:
 - The picture counts links and lists what is unlinked. It does not judge whether anything is true. Missing id, source or text: warning in a draft, error in a review.
 - Left out: grading, links that refute, opening the named diagram.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

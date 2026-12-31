@@ -6,7 +6,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 A non-technical author must be able to describe a useful diagram or chart with a few readable lines. The ordinary path should require a diagram type, names, explicit relationships where needed, and data where the chart needs it. Layout, symbols, typography, colors and other optional choices come from the selected default profile.
 
-This is a confirmed usability requirement. The short forms below are a concrete grammar proposal for review, not the current parser's syntax or a completed grammar for the whole language. They refine the earlier examples that repeated `view`, `ddn::` and `topic` for every small diagram.
+This is a confirmed usability requirement. The short forms below are a concrete grammar proposal for review, not the current parser's syntax or a completed grammar for the whole language. They refine the earlier examples that repeated `view`, `sbn::` and `topic` for every small diagram.
 
 ## Proposed short forms
 
@@ -97,7 +97,7 @@ The same language must allow later addition of field details, domain references,
 
 | Concern | Required behavior |
 | --- | --- |
-| Type selection | One registered leading word selects a subtype/recipe in the declared method context, defaulting to native DDN in a standalone short file; explicit method qualification such as `chen::erd` is available where needed |
+| Type selection | One registered leading word selects a subtype/recipe in the declared method context, defaulting to native SBN in a standalone short file; explicit method qualification such as `chen::erd` is available where needed |
 | Ordinary labels | The remainder of a label line is text; spaces, ordinary words and case are preserved |
 | Repeated type words | Omit them where the selected recipe supplies one unambiguous default role; use explicit roles for mixed or specialized content |
 | Indentation | Express hierarchy or ownership according to the enclosing declaration; recommended four spaces, no closing delimiters; exact indentation/token rules belong to the full grammar |

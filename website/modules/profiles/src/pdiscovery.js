@@ -66,7 +66,7 @@ export function computeDiscovery(eventsIn, strays = []) {
         return (parts.length ? parts.join(', ') : 'nothing else written') + (text(e.note) ? `: ${text(e.note)}` : '');
     };
     for (const s of strays) {
-        add('DDN-PDISCOVERY-OUTSIDE', s.what === 'container' ? 'A process-discovery view reads events only: a container is not read' : 'A process-discovery view reads events only: a relation is not read', s.key, true);
+        add('SBN-PDISCOVERY-OUTSIDE', s.what === 'container' ? 'A process-discovery view reads events only: a container is not read' : 'A process-discovery view reads events only: a relation is not read', s.key, true);
         notDrawn.push(`Not read (${s.what === 'container' ? 'a container' : 'a relation'}): ${s.title || 'no title'}`);
     }
     // The events: the kind, then the case, the activity and the finish time, then the readings of eventlog.ts.
@@ -74,18 +74,18 @@ export function computeDiscovery(eventsIn, strays = []) {
     eventsIn.forEach((e, order) => {
         const kind = text(e.kind);
         if (kind === '') {
-            add('DDN-PDISCOVERY-KIND', 'This element needs a kind (event)', e.key, false, true);
+            add('SBN-PDISCOVERY-KIND', 'This element needs a kind (event)', e.key, false, true);
             notDrawn.push(`Not read (no kind written): ${written(e)}`);
             return;
         }
         if (kind !== PDISCOVERY_KIND) {
-            add('DDN-PDISCOVERY-KIND', `An element kind must be event: ${kind}`, e.key, true);
+            add('SBN-PDISCOVERY-KIND', `An element kind must be event: ${kind}`, e.key, true);
             notDrawn.push(`Not read (kind written: ${kind}): ${written(e)}`);
             return;
         }
         const missing = [text(e.case) === '' && 'case', text(e.activity) === '' && 'activity', text(e.at) === '' && 'at'].filter(Boolean);
         if (missing.length) {
-            add('DDN-PDISCOVERY-EVENT', `An event needs ${missing.map(m => m === 'at' ? 'its finish time (at)' : 'its ' + m).join(', ')}`, e.key, false, true);
+            add('SBN-PDISCOVERY-EVENT', `An event needs ${missing.map(m => m === 'at' ? 'its finish time (at)' : 'its ' + m).join(', ')}`, e.key, false, true);
             notDrawn.push(`Event not read (${missing.map(m => m === 'at' ? 'no finish time written' : 'no ' + m + ' written').join(', ')}): ${written(e)}`);
             return;
         }
@@ -95,7 +95,7 @@ export function computeDiscovery(eventsIn, strays = []) {
     const log = buildEventLog(inputs);
     for (const err of log.errors) {
         const e = byId.get(err.eventId), limit = err.code.startsWith('limit-');
-        add(limit ? 'DDN-PDISCOVERY-LIMIT' : 'DDN-PDISCOVERY-EVENT', err.message, e.key, true);
+        add(limit ? 'SBN-PDISCOVERY-LIMIT' : 'SBN-PDISCOVERY-EVENT', err.message, e.key, true);
         notDrawn.push(`Event not read (${FATAL[err.code]}): ${written(e)}`);
     }
     const readIds = new Set(log.cases.flatMap(c => c.events.map(e => e.id)));
@@ -132,7 +132,7 @@ export function computeDiscovery(eventsIn, strays = []) {
         for (const name of list) {
             const f = fold(name), prior = seen.get(f);
             if (prior !== undefined)
-                add('DDN-PDISCOVERY-SIMILAR', `Two ${what} differ only in capital letters or spacing and are counted as two: ${prior} and ${name}`);
+                add('SBN-PDISCOVERY-SIMILAR', `Two ${what} differ only in capital letters or spacing and are counted as two: ${prior} and ${name}`);
             else
                 seen.set(f, name);
         }
@@ -153,11 +153,11 @@ export function computeDiscovery(eventsIn, strays = []) {
             let tied = false;
             for (const e of g) {
                 if (seenActivity.has(e.activity))
-                    add('DDN-PDISCOVERY-DUPLICATE', `Case ${c.id} has the activity ${e.activity} twice at ${e.atText}; both are counted`, e.id);
+                    add('SBN-PDISCOVERY-DUPLICATE', `Case ${c.id} has the activity ${e.activity} twice at ${e.atText}; both are counted`, e.id);
                 else {
                     if (seenActivity.size > 0 && !tied) {
                         tied = true;
-                        add('DDN-PDISCOVERY-TIE', `Case ${c.id}: ${g.map(x => x.activity).join(' and ')} have the same finish time ${e.atText}; the order written is used`, e.id);
+                        add('SBN-PDISCOVERY-TIE', `Case ${c.id}: ${g.map(x => x.activity).join(' and ')} have the same finish time ${e.atText}; the order written is used`, e.id);
                     }
                     seenActivity.add(e.activity);
                 }
@@ -165,7 +165,7 @@ export function computeDiscovery(eventsIn, strays = []) {
         }
     }
     if (log.eventCount === 0)
-        add('DDN-PDISCOVERY-EMPTY', 'No event is read');
+        add('SBN-PDISCOVERY-EMPTY', 'No event is read');
     // The notes of the events read, in the order written, and the two lines about what an event carries that this view does not draw.
     let titled = 0, started = 0;
     for (const e of eventsIn) {

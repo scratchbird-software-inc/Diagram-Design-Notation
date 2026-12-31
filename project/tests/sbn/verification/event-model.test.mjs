@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions,createCommandService}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const example=readFileSync('website/examples/basics/125-event-model.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/125-event-model.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}finally{r.destroy();}}
 async function scene(text){
@@ -17,7 +17,7 @@ async function scene(text){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('event.model@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id:'shop'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id:'shop'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -26,7 +26,7 @@ const texts=item=>(item.primitives??[]).filter(p=>p.kind==='text').flatMap(p=>p.
 const find=(all,t)=>all.find(i=>i.layer!=='relations'&&texts(i).includes(t));
 const codes=report=>report.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const points=d=>[...d.matchAll(/([ML])([-\d.]+),([-\d.]+)/g)].reduce((runs,[,c,x,y])=>{if(c==='M')runs.push([]);runs.at(-1).push([+x,+y]);return runs;},[]);
-const view=body=>`version ddn-next-1\n\nview "shop" as "event.model@1"\n    with\n        id "shop"\n${body}`;
+const view=body=>`version sbnd_v1.00\n\nview "shop" as "event.model@1"\n    with\n        id "shop"\n${body}`;
 
 test('the example verifies without warnings',async()=>{
  const report=await verify(example);
@@ -54,8 +54,8 @@ test('arrows pass over no element and do not loop',async()=>{
  }
 });
 test('arrow pairs follow the method; commands produce events; read models are fed; a first element alone is clean',async()=>{
- assert.ok(codes(await verify(view('    element "S" as em.screen\n    element "E" as em.event\n    connect "S" to "E"\n'))).includes('DDN-EM-FLOW'));
- assert.ok(codes(await verify(view('    element "C" as em.command\n'))).includes('DDN-EM-COMMAND'));
- assert.ok(codes(await verify(view('    element "V" as em.view\n'))).includes('DDN-EM-VIEW'));
+ assert.ok(codes(await verify(view('    element "S" as em.screen\n    element "E" as em.event\n    connect "S" to "E"\n'))).includes('SBN-EM-FLOW'));
+ assert.ok(codes(await verify(view('    element "C" as em.command\n'))).includes('SBN-EM-COMMAND'));
+ assert.ok(codes(await verify(view('    element "V" as em.view\n'))).includes('SBN-EM-VIEW'));
  assert.deepEqual(codes(await verify(view('    element "First" as em.screen\n'))),[]);
 });

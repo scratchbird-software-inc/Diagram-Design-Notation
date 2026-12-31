@@ -1,4 +1,4 @@
-import type { Bounds, Matrix, Primitive } from '@ddn/types';
+import type { Bounds, Matrix, Primitive } from '@sbn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { num, object, type DataRecord } from './model.js';
 

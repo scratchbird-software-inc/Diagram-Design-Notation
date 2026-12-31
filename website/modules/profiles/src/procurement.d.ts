@@ -28,7 +28,7 @@ export interface ProcObjectInput {
     readonly note?: unknown;
     readonly members?: readonly string[];
 }
-export type ProcCode = 'DDN-PROCUREMENT-KIND' | 'DDN-PROCUREMENT-OUTSIDE' | 'DDN-PROCUREMENT-TITLE' | 'DDN-PROCUREMENT-DUPLICATE' | 'DDN-PROCUREMENT-LINK' | 'DDN-PROCUREMENT-WEIGHT' | 'DDN-PROCUREMENT-SCORE' | 'DDN-PROCUREMENT-STATUS' | 'DDN-PROCUREMENT-ASOF' | 'DDN-PROCUREMENT-EMPTY';
+export type ProcCode = 'SBN-PROCUREMENT-KIND' | 'SBN-PROCUREMENT-OUTSIDE' | 'SBN-PROCUREMENT-TITLE' | 'SBN-PROCUREMENT-DUPLICATE' | 'SBN-PROCUREMENT-LINK' | 'SBN-PROCUREMENT-WEIGHT' | 'SBN-PROCUREMENT-SCORE' | 'SBN-PROCUREMENT-STATUS' | 'SBN-PROCUREMENT-ASOF' | 'SBN-PROCUREMENT-EMPTY';
 /** `error` marks a wrong value; `incomplete` a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface ProcIssue {
     readonly code: ProcCode;

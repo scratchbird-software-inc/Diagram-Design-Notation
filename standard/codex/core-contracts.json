@@ -6,7 +6,7 @@
     "creation_and_use": "Create by choosing method, then add views and navigate beyond the viewport",
     "stored_content": "method reference; view placements; local origin; scope references",
     "completion_rule": "A method must resolve; extent grows with content; server paging is optional commercial infrastructure",
-    "default_and_example": "DDN method; automatic extent; workarea Product",
+    "default_and_example": "SBN method; automatic extent; workarea Product",
     "used_by_processes": [],
     "used_by_technical": [
       "K02",
@@ -190,7 +190,7 @@
     "creation_and_use": "Place in a workarea; choose allowed subtype; select content; expand or resize",
     "stored_content": "method subtype; selection; projection settings; appearance references; scope status",
     "completion_rule": "Subtype must be allowed by workarea; visible objects obey that subtype; empty views are valid",
-    "default_and_example": "Inherited defaults; view Design uses ddn::erd",
+    "default_and_example": "Inherited defaults; view Design uses sbn::erd",
     "used_by_processes": [
       "C123",
       "C124",
@@ -4417,7 +4417,7 @@
   "EL30": {
     "id": "EL30",
     "name": "Text",
-    "purpose": "An inert textual fragment, draft body, comment or DDNN text entry",
+    "purpose": "An inert textual fragment, draft body, comment or SBNN text entry",
     "creation_and_use": "Type text or load a named fragment; display or compose it in documents",
     "stored_content": "content; format plain/markdown/code; optional language; external reference",
     "completion_rule": "Code/text remains inert; markup rendering follows the content profile",
@@ -4910,7 +4910,7 @@
   "EL35": {
     "id": "EL35",
     "name": "Automation",
-    "purpose": "A DDN automation: a computation, check, transform or orchestration definition",
+    "purpose": "A SBN automation: a computation, check, transform or orchestration definition",
     "creation_and_use": "Choose a supported engine/profile; declare inputs, rules and outputs",
     "stored_content": "engine profile; inputs; steps/rules; limits; output schema",
     "completion_rule": "No implicit arbitrary code; unsupported engines remain descriptive contracts",
@@ -6477,7 +6477,7 @@
     "creation_and_use": "Install/register a trusted pack; choose family and subtype in workarea/view creation",
     "stored_content": "parent; vocabulary; relation contracts; projections; editing actions; verification/defaults",
     "completion_rule": "Inheritance may refine rules; overlapping names are qualified; pack installation does not change existing versions",
-    "default_and_example": "ddn family for new native workareas; method ddn::erd",
+    "default_and_example": "sbn family for new native workareas; method sbn::erd",
     "used_by_processes": [],
     "used_by_technical": [
       "K03",

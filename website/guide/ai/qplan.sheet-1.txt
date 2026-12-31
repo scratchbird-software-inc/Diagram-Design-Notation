@@ -1,8 +1,8 @@
-DDN RECIPE qplan.sheet@1: Quality plan
+SBN RECIPE qplan.sheet@1: Quality plan
 USE FOR: What is checked at each step of a process, how, to what limit, by whom, and what proof is kept?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Plan as qplan.sheet@1
     with
@@ -34,4 +34,4 @@ NOTES:
 - `connect A to B as sysml.trace` says A feeds a LATER step B; it is optional (the order already is the sequence).
 - Warnings: no plan name, a characteristic with no criterion or method, controls with no owner. Nothing here says a check passed.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

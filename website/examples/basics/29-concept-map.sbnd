@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:concepts"
     with
@@ -27,99 +27,99 @@ publication "publication:concepts"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.concept-map::domain.order" as "entity"
+element "sbn.examples.concept-map::domain.order" as "entity"
     with
-        id "ddn.examples.concept-map::domain.order"
+        id "sbn.examples.concept-map::domain.order"
         title "Order"
 
 
-element "ddn.examples.concept-map::domain.invoice" as "entity"
+element "sbn.examples.concept-map::domain.invoice" as "entity"
     with
-        id "ddn.examples.concept-map::domain.invoice"
+        id "sbn.examples.concept-map::domain.invoice"
         title "Invoice"
 
 
-element "ddn.examples.concept-map::domain.payment" as "entity"
+element "sbn.examples.concept-map::domain.payment" as "entity"
     with
-        id "ddn.examples.concept-map::domain.payment"
+        id "sbn.examples.concept-map::domain.payment"
         title "Payment"
 
 
-element "ddn.examples.concept-map::domain.ledger" as "entity"
+element "sbn.examples.concept-map::domain.ledger" as "entity"
     with
-        id "ddn.examples.concept-map::domain.ledger"
+        id "sbn.examples.concept-map::domain.ledger"
         title "Ledger"
 
 
-element "ddn.examples.concept-map::domain.shipment" as "entity"
+element "sbn.examples.concept-map::domain.shipment" as "entity"
     with
-        id "ddn.examples.concept-map::domain.shipment"
+        id "sbn.examples.concept-map::domain.shipment"
         title "Shipment"
 
 
-relation "ddn.examples.concept-map::domain.r1" as "assoc"
+relation "sbn.examples.concept-map::domain.r1" as "assoc"
     with
-        id "ddn.examples.concept-map::domain.r1"
+        id "sbn.examples.concept-map::domain.r1"
         title "bills"
         endpoints
             item
                 definition
-                    id "ddn.examples.concept-map::domain.order"
+                    id "sbn.examples.concept-map::domain.order"
             item
                 definition
-                    id "ddn.examples.concept-map::domain.invoice"
+                    id "sbn.examples.concept-map::domain.invoice"
 
 
-relation "ddn.examples.concept-map::domain.r2" as "assoc"
+relation "sbn.examples.concept-map::domain.r2" as "assoc"
     with
-        id "ddn.examples.concept-map::domain.r2"
+        id "sbn.examples.concept-map::domain.r2"
         title "settles"
         endpoints
             item
                 definition
-                    id "ddn.examples.concept-map::domain.payment"
+                    id "sbn.examples.concept-map::domain.payment"
             item
                 definition
-                    id "ddn.examples.concept-map::domain.invoice"
+                    id "sbn.examples.concept-map::domain.invoice"
 
 
-relation "ddn.examples.concept-map::domain.r3" as "assoc"
+relation "sbn.examples.concept-map::domain.r3" as "assoc"
     with
-        id "ddn.examples.concept-map::domain.r3"
+        id "sbn.examples.concept-map::domain.r3"
         title "posts to"
         endpoints
             item
                 definition
-                    id "ddn.examples.concept-map::domain.invoice"
+                    id "sbn.examples.concept-map::domain.invoice"
             item
                 definition
-                    id "ddn.examples.concept-map::domain.ledger"
+                    id "sbn.examples.concept-map::domain.ledger"
 
 
-relation "ddn.examples.concept-map::domain.r4" as "assoc"
+relation "sbn.examples.concept-map::domain.r4" as "assoc"
     with
-        id "ddn.examples.concept-map::domain.r4"
+        id "sbn.examples.concept-map::domain.r4"
         title "fulfilled by"
         endpoints
             item
                 definition
-                    id "ddn.examples.concept-map::domain.order"
+                    id "sbn.examples.concept-map::domain.order"
             item
                 definition
-                    id "ddn.examples.concept-map::domain.shipment"
+                    id "sbn.examples.concept-map::domain.shipment"
 
 
-relation "ddn.examples.concept-map::domain.r5" as "assoc"
+relation "sbn.examples.concept-map::domain.r5" as "assoc"
     with
-        id "ddn.examples.concept-map::domain.r5"
+        id "sbn.examples.concept-map::domain.r5"
         title "books freight to"
         endpoints
             item
                 definition
-                    id "ddn.examples.concept-map::domain.shipment"
+                    id "sbn.examples.concept-map::domain.shipment"
             item
                 definition
-                    id "ddn.examples.concept-map::domain.ledger"
+                    id "sbn.examples.concept-map::domain.ledger"
 
 
 view "concepts" as "concept.map@1"
@@ -129,25 +129,25 @@ view "concepts" as "concept.map@1"
         selection
             include
                 item
-                    id "ddn.examples.concept-map::domain.order"
+                    id "sbn.examples.concept-map::domain.order"
                 item
-                    id "ddn.examples.concept-map::domain.invoice"
+                    id "sbn.examples.concept-map::domain.invoice"
                 item
-                    id "ddn.examples.concept-map::domain.payment"
+                    id "sbn.examples.concept-map::domain.payment"
                 item
-                    id "ddn.examples.concept-map::domain.ledger"
+                    id "sbn.examples.concept-map::domain.ledger"
                 item
-                    id "ddn.examples.concept-map::domain.shipment"
+                    id "sbn.examples.concept-map::domain.shipment"
                 item
-                    id "ddn.examples.concept-map::domain.r1"
+                    id "sbn.examples.concept-map::domain.r1"
                 item
-                    id "ddn.examples.concept-map::domain.r2"
+                    id "sbn.examples.concept-map::domain.r2"
                 item
-                    id "ddn.examples.concept-map::domain.r3"
+                    id "sbn.examples.concept-map::domain.r3"
                 item
-                    id "ddn.examples.concept-map::domain.r4"
+                    id "sbn.examples.concept-map::domain.r4"
                 item
-                    id "ddn.examples.concept-map::domain.r5"
+                    id "sbn.examples.concept-map::domain.r5"
         layout
             algorithm "layered"
             routing "curved"
@@ -160,42 +160,42 @@ view "concepts" as "concept.map@1"
         publication
             id "publication:concepts"
 
-    use "ddn.examples.concept-map::domain.order" named "appearance:concepts:ddn.examples.concept-map::domain.order"
+    use "sbn.examples.concept-map::domain.order" named "appearance:concepts:sbn.examples.concept-map::domain.order"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.order"
+            id "appearance:concepts:sbn.examples.concept-map::domain.order"
 
-    use "ddn.examples.concept-map::domain.invoice" named "appearance:concepts:ddn.examples.concept-map::domain.invoice"
+    use "sbn.examples.concept-map::domain.invoice" named "appearance:concepts:sbn.examples.concept-map::domain.invoice"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.invoice"
+            id "appearance:concepts:sbn.examples.concept-map::domain.invoice"
 
-    use "ddn.examples.concept-map::domain.payment" named "appearance:concepts:ddn.examples.concept-map::domain.payment"
+    use "sbn.examples.concept-map::domain.payment" named "appearance:concepts:sbn.examples.concept-map::domain.payment"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.payment"
+            id "appearance:concepts:sbn.examples.concept-map::domain.payment"
 
-    use "ddn.examples.concept-map::domain.ledger" named "appearance:concepts:ddn.examples.concept-map::domain.ledger"
+    use "sbn.examples.concept-map::domain.ledger" named "appearance:concepts:sbn.examples.concept-map::domain.ledger"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.ledger"
+            id "appearance:concepts:sbn.examples.concept-map::domain.ledger"
 
-    use "ddn.examples.concept-map::domain.shipment" named "appearance:concepts:ddn.examples.concept-map::domain.shipment"
+    use "sbn.examples.concept-map::domain.shipment" named "appearance:concepts:sbn.examples.concept-map::domain.shipment"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.shipment"
+            id "appearance:concepts:sbn.examples.concept-map::domain.shipment"
 
-    use "ddn.examples.concept-map::domain.r1" named "appearance:concepts:ddn.examples.concept-map::domain.r1"
+    use "sbn.examples.concept-map::domain.r1" named "appearance:concepts:sbn.examples.concept-map::domain.r1"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.r1"
+            id "appearance:concepts:sbn.examples.concept-map::domain.r1"
 
-    use "ddn.examples.concept-map::domain.r2" named "appearance:concepts:ddn.examples.concept-map::domain.r2"
+    use "sbn.examples.concept-map::domain.r2" named "appearance:concepts:sbn.examples.concept-map::domain.r2"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.r2"
+            id "appearance:concepts:sbn.examples.concept-map::domain.r2"
 
-    use "ddn.examples.concept-map::domain.r3" named "appearance:concepts:ddn.examples.concept-map::domain.r3"
+    use "sbn.examples.concept-map::domain.r3" named "appearance:concepts:sbn.examples.concept-map::domain.r3"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.r3"
+            id "appearance:concepts:sbn.examples.concept-map::domain.r3"
 
-    use "ddn.examples.concept-map::domain.r4" named "appearance:concepts:ddn.examples.concept-map::domain.r4"
+    use "sbn.examples.concept-map::domain.r4" named "appearance:concepts:sbn.examples.concept-map::domain.r4"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.r4"
+            id "appearance:concepts:sbn.examples.concept-map::domain.r4"
 
-    use "ddn.examples.concept-map::domain.r5" named "appearance:concepts:ddn.examples.concept-map::domain.r5"
+    use "sbn.examples.concept-map::domain.r5" named "appearance:concepts:sbn.examples.concept-map::domain.r5"
         with
-            id "appearance:concepts:ddn.examples.concept-map::domain.r5"
+            id "appearance:concepts:sbn.examples.concept-map::domain.r5"

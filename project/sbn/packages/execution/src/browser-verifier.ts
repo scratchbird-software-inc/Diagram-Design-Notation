@@ -36,7 +36,7 @@ export function createBrowserVerifier(inputOptions: RuntimeOptions): Verifier {
     const options: RuntimeOptions = { ...inputOptions, versions: freeze(clone(inputOptions.versions)), ...(inputOptions.limits ? { limits: freeze(clone(inputOptions.limits)) } : {}) };
     const { executor: provided, ...localOptions } = options;
     const executor = provided ?? createComputeExecutor(localOptions), local = createVerifier(localOptions);
-    const sessionId = 'ddn-verifier-' + (++sessions);
+    const sessionId = 'sbn-verifier-' + (++sessions);
     let serial = 0, destroyed = false;
     const task = (value: TaskOptions): TaskOptions => ({ ...(options.limits ? { budget: options.limits } : {}), ...value });
     const request = (kind: ComputeRequest['kind'], payload: Json, revision: ComputeRequest['revision'], dependencyFingerprint: string): ComputeRequest => ({ protocol: 1, sessionId, jobId: String(++serial), kind, payload, revision, versions: options.versions, dependencyFingerprint, fontGeneration: '0', styleGeneration: '0' });
@@ -69,7 +69,7 @@ export function createBrowserVerifier(inputOptions: RuntimeOptions): Verifier {
         const payload = result.payload as unknown as DecodedPayload | null;
         if (!payload?.decoded)
             return { report: interrupted(result, verifyOptions, revision, result.request.dependencyFingerprint) };
-        const snapshot: ModelSnapshot = { contract: 'ddn-next-1', rootFile: input.entry, revision: { ...revision, model: payload.fingerprint }, versions: options.versions, semanticFingerprint: payload.fingerprint, normalized: payload.decoded.normalized as unknown as Json, coverage: payload.decoded.coverage };
+        const snapshot: ModelSnapshot = { contract: 'sbnd_v1.00', rootFile: input.entry, revision: { ...revision, model: payload.fingerprint }, versions: options.versions, semanticFingerprint: payload.fingerprint, normalized: payload.decoded.normalized as unknown as Json, coverage: payload.decoded.coverage };
         const remaining = sourceTask.budget ? { ...sourceTask.budget, elapsedMs: Math.max(0, sourceTask.budget.elapsedMs - (Date.now() - started)), workUnits: Math.max(0, sourceTask.budget.workUnits - sourceUnits) } : undefined;
         const report = await verifyModel(snapshot, { ...verifyOptions, ...(remaining ? { budget: remaining } : {}) }, payload.decoded.diagnostics);
         const spans = new Map<string, import('../../types/src/core.js').Span>();

@@ -13,17 +13,17 @@ interface DistributionLoader {
     prepareEntry(alias:string):Promise<unknown>;
     worker(alias: string, initializers?: readonly string[]): Worker;
 }
-type Host = typeof globalThis & { DDN_LOADER?: DistributionLoader; __ddnCreateWorker?: (options?: RuntimeOptions) => Worker };
+type Host = typeof globalThis & { SBN_LOADER?: DistributionLoader; __sbnCreateWorker?: (options?: RuntimeOptions) => Worker };
 const loader = (): DistributionLoader => {
-    const value = (globalThis as Host).DDN_LOADER;
-    if (!value) throw new Error('The local DDN pack loader is unavailable.');
+    const value = (globalThis as Host).SBN_LOADER;
+    if (!value) throw new Error('The local SBN pack loader is unavailable.');
     return value;
 };
 export function requiredProfiles(input: SourceSet | ModelSnapshot | readonly string[], task: TaskOptions = {}): readonly string[] {
     if (Array.isArray(input)) return [...new Set(input)];
     const value = input as SourceSet | ModelSnapshot;
     const normalized = 'normalized' in value ? value.normalized : decodeSources(value, task).normalized;
-    return [...new Set(indexRecords(normalized as ModelSnapshot['normalized']).filter(record => record.owner === 'view_definition' || record.owner === 'document').map(record => typeof record.record.profile === 'string' ? record.record.profile : 'ddn@1'))];
+    return [...new Set(indexRecords(normalized as ModelSnapshot['normalized']).filter(record => record.owner === 'view_definition' || record.owner === 'document').map(record => typeof record.record.profile === 'string' ? record.record.profile : 'sbn@1'))];
 }
 export const scanUnits = (input: SourceSet | ModelSnapshot | readonly string[]): number => Array.isArray(input) ? input.length : 'files' in input ? input.files.reduce((total, file) => total + file.text.length, 0) : indexRecords((input as ModelSnapshot).normalized).length;
 export function remainingTask(task: TaskOptions, started: number, units: number): TaskOptions {
@@ -69,7 +69,7 @@ export async function ensureProfileInput(input: SourceSet | ModelSnapshot | read
             }
         } catch (error) {
             if (error instanceof ComputationStopped) throw error;
-            throw new Error('Unable to load the local DDN ' + family + ' pack: ' + (error instanceof Error ? error.message : String(error)));
+            throw new Error('Unable to load the local SBN ' + family + ' pack: ' + (error instanceof Error ? error.message : String(error)));
         }
     }));
     context.check();
@@ -77,9 +77,9 @@ export async function ensureProfileInput(input: SourceSet | ModelSnapshot | read
 export function createModularRuntimeOptions(): RuntimeOptions { return { versions: STANDARD_VERSIONS, packs: loadedProfilePacks() }; }
 export function createModularBrowserOptions(): RuntimeOptions { return withBrowserExecutor(createModularRuntimeOptions()); }
 export function installModularWorkerFactory(): void {
-    Object.defineProperty(globalThis, '__ddnCreateWorker', { configurable: true, value: (options?: RuntimeOptions) => {
+    Object.defineProperty(globalThis, '__sbnCreateWorker', { configurable: true, value: (options?: RuntimeOptions) => {
         const packs = options?.packs ?? loadedProfilePacks();
-        const initializers = packs.filter(pack => pack.manifest.id !== 'ddn-native' && !pack.manifest.id.endsWith('-commands')).map(pack => {
+        const initializers = packs.filter(pack => pack.manifest.id !== 'sbn-native' && !pack.manifest.id.endsWith('-commands')).map(pack => {
             const family = pack.manifest.id.slice(4);
             if (!Object.hasOwn(catalogueShards,family)) throw new Error('No local compute initializer for pack ' + pack.manifest.id);
             return 'verify:' + family;
@@ -102,7 +102,7 @@ export function verificationFailure(input: SourceSet | ModelSnapshot, task: Veri
         revision: model ? input.revision : { model: '0', sources: Object.fromEntries(input.files.map(file => [file.id, file.revision])), data: {} }, versions,
         dependencyFingerprint: model ? input.semanticFingerprint : fingerprint(input.files.map(file => [file.id, file.revision, file.text])),
         scope: task.scope, purpose: task.purpose, level: task.level, coverage: { scope: task.scope, complete: false, checked: [], unavailable: ['profile-loading'] },
-        diagnostics: [loadingDiagnostic(error, 'DDN-PROFILE-LOAD')], missing: ['profile-loading'], ruleVersions: {}, reviewEligible: false,
+        diagnostics: [loadingDiagnostic(error, 'SBN-PROFILE-LOAD')], missing: ['profile-loading'], ruleVersions: {}, reviewEligible: false,
         stats: { elapsedMs: Date.now() - started, workUnits: 0, cacheHits: 0 },
     };
 }

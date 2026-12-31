@@ -47,20 +47,20 @@ Results are **supplied, never computed**: the author or a checker wrote them. A 
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-IDS-KIND` | error | a kind on a container that is not `spec`; an element inside a specification with a kind that is not `facet`; an element outside every specification with a kind that is not `result` |
-| `DDN-IDS-KIND` | draft warning, review error | an element with no kind (inside a specification: facet needed; outside: result needed). The element is not read and is written under the picture |
-| `DDN-IDS-SPEC` | error | an `ifc_version` that is not one of the three words; a second specification with the same `identifier` |
-| `DDN-IDS-SPEC` | warning | two specifications with the same title ignoring capital letters (the second is left out); a specification with no requirement facet |
-| `DDN-IDS-SPEC` | draft warning, review error | a specification with no title (left out), no `ifc_version`, or no applicability facet |
-| `DDN-IDS-FACET` | error | a `side` or `facet_type` that is not one of the words (the facet is left out); a parameter the facet type does not use |
-| `DDN-IDS-FACET` | draft warning, review error | a facet with no `side` or no `facet_type` (left out); a required parameter that is not written (drawn as `not written`) |
-| `DDN-IDS-CARDINALITY` | error | a `cardinality` that is not one of the three words; any cardinality on an applicability facet (not drawn) |
-| `DDN-IDS-CARDINALITY` | draft warning, review error | a requirement facet with no cardinality |
-| `DDN-IDS-RESULT` | error | a `spec` that is not a specification drawn; a `checked` or `failed` that is not a whole number that is not negative; `failed` more than `checked` (each such result is left out and written under the picture) |
-| `DDN-IDS-RESULT` | draft warning, review error | a result with no `spec`, no `checked` or no `failed` (left out); a result with no `checker` (drawn with `not written`) |
-| `DDN-IDS-OUTSIDE` | error | a specification inside a specification; an object inside an object; a facet outside every specification; a result inside a specification |
-| `DDN-IDS-LIMIT` | error | more than 20 specifications, more than 12 facets on one side of one specification, more than 60 results (the rest is written under the picture, never dropped silently) |
-| `DDN-IDS-EMPTY` | warning | no specification |
+| `SBN-IDS-KIND` | error | a kind on a container that is not `spec`; an element inside a specification with a kind that is not `facet`; an element outside every specification with a kind that is not `result` |
+| `SBN-IDS-KIND` | draft warning, review error | an element with no kind (inside a specification: facet needed; outside: result needed). The element is not read and is written under the picture |
+| `SBN-IDS-SPEC` | error | an `ifc_version` that is not one of the three words; a second specification with the same `identifier` |
+| `SBN-IDS-SPEC` | warning | two specifications with the same title ignoring capital letters (the second is left out); a specification with no requirement facet |
+| `SBN-IDS-SPEC` | draft warning, review error | a specification with no title (left out), no `ifc_version`, or no applicability facet |
+| `SBN-IDS-FACET` | error | a `side` or `facet_type` that is not one of the words (the facet is left out); a parameter the facet type does not use |
+| `SBN-IDS-FACET` | draft warning, review error | a facet with no `side` or no `facet_type` (left out); a required parameter that is not written (drawn as `not written`) |
+| `SBN-IDS-CARDINALITY` | error | a `cardinality` that is not one of the three words; any cardinality on an applicability facet (not drawn) |
+| `SBN-IDS-CARDINALITY` | draft warning, review error | a requirement facet with no cardinality |
+| `SBN-IDS-RESULT` | error | a `spec` that is not a specification drawn; a `checked` or `failed` that is not a whole number that is not negative; `failed` more than `checked` (each such result is left out and written under the picture) |
+| `SBN-IDS-RESULT` | draft warning, review error | a result with no `spec`, no `checked` or no `failed` (left out); a result with no `checker` (drawn with `not written`) |
+| `SBN-IDS-OUTSIDE` | error | a specification inside a specification; an object inside an object; a facet outside every specification; a result inside a specification |
+| `SBN-IDS-LIMIT` | error | more than 20 specifications, more than 12 facets on one side of one specification, more than 60 results (the rest is written under the picture, never dropped silently) |
+| `SBN-IDS-EMPTY` | warning | no specification |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about whether a requirement is sensible, whether a model passes, or how many results there are.
 

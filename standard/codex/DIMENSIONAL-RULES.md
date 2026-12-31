@@ -34,7 +34,7 @@ the path a report follows when it rolls figures up.
 | `dimension` | A box: title; its **keys**, its hierarchy **levels** (fine to coarse) with the level tree in lanes at the right edge, then other **attributes** |
 | `bridge` | A box between a fact and a many-valued dimension |
 | `field` | A row in its owner's box (declared as the owner's member) |
-| `metric`, `aggregate`, `cube`, `materialized_view`, `semantic_model` | Context items, drawn as in native DDN |
+| `metric`, `aggregate`, `cube`, `materialized_view`, `semantic_model` | Context items, drawn as in native SBN |
 | `ref` | Fact → dimension, dimension → snowflaked dimension, or through a bridge. Drawn with crow's-foot marks: **many** at the source and **one** at the target unless `properties.source_mark` / `properties.target_mark` say otherwise. A connector title names a role-playing dimension (for example two connectors from Sales to Date titled "order date" and "ship date") |
 | `part` | From a level field to the coarser level field it rolls up to, both inside one dimension (`connect DateDim at day to DateDim at month as part`). Drawn inside the dimension's box as the level tree, not as an arrow across the diagram. A hierarchy may branch (day → week → year and day → month → quarter → year) |
 | `assoc` | Any other drawn association |
@@ -69,14 +69,14 @@ The default layout is `star`, a layout value available to any graph view:
 
 | Code | When | Result |
 |---|---|---|
-| `DDN-DIM-LEVEL` (warning) | A `part` connector does not join two fields of the same dimension, or hierarchy levels form a cycle | The connectors are drawn as ordinary arrows instead of a level tree |
+| `SBN-DIM-LEVEL` (warning) | A `part` connector does not join two fields of the same dimension, or hierarchy levels form a cycle | The connectors are drawn as ordinary arrows instead of a level tree |
 
 Endpoint rules: `ref` joins facts, dimensions, bridges and their fields; `part`
 joins two fields; `assoc` joins any palette items.
 
 ## Example
 
-`website/examples/basics/116-dimensional-star.ddn` has two views: a sales star
+`website/examples/basics/116-dimensional-star.sbnd` has two views: a sales star
 with a snowflaked category and a role-playing date, and a constellation where
 sales and inventory share conformed date, product and store dimensions.
 

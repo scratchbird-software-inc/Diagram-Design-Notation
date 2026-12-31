@@ -32,7 +32,7 @@ nowhere, so the board claims no cause and no flow.
 | `contribution` | `theme` | the theme the contribution was grouped into |
 | `theme` | `action` | the action the theme led to |
 
-Any other pair, in any direction, is `DDN-RETRO-LINK`. In particular a link from an `action` to a `contribution`, or from a prompt to a
+Any other pair, in any direction, is `SBN-RETRO-LINK`. In particular a link from an `action` to a `contribution`, or from a prompt to a
 contribution, is not allowed: write the link from the contribution.
 
 ## Settings
@@ -47,7 +47,7 @@ On an entry (`metadata.x_retro`), all text and all optional except `kind`:
 
 | Field | Meaning |
 |---|---|
-| `kind` | `prompt`, `contribution`, `theme` or `action`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`DDN-RETRO-KIND`) |
+| `kind` | `prompt`, `contribution`, `theme` or `action`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`SBN-RETRO-KIND`) |
 | `note` | A short note, drawn in small type |
 | `author` | Read on a contribution: who wrote it, as written, for example `Priya`. The word `anonymous` is drawn as `Author: anonymous` and nothing more |
 | `owner` | Read on an action: who owns it, as written |
@@ -80,12 +80,12 @@ The drawing arithmetic is in `standard/presentation/rendering-retro.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-RETRO-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `prompt`, `contribution`, `theme` or `action` |
-| `DDN-RETRO-STATUS` | warning | a `status` is written on an entry that is not an action, or is not `open`, `done` or `dropped` |
-| `DDN-RETRO-LINK` | error | a link joins a pair of kinds that is not allowed (see above) |
-| `DDN-RETRO-OWNER` | warning | an action whose written status is `open` has no `owner` |
-| `DDN-RETRO-FOLLOWUP` | warning | an action whose written status is `done` has no `followup`: "claimed done without a recorded follow-up" |
-| `DDN-RETRO-THEME` | warning | a theme has no contribution linked into it |
+| `SBN-RETRO-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `prompt`, `contribution`, `theme` or `action` |
+| `SBN-RETRO-STATUS` | warning | a `status` is written on an entry that is not an action, or is not `open`, `done` or `dropped` |
+| `SBN-RETRO-LINK` | error | a link joins a pair of kinds that is not allowed (see above) |
+| `SBN-RETRO-OWNER` | warning | an action whose written status is `open` has no `owner` |
+| `SBN-RETRO-FOLLOWUP` | warning | an action whose written status is `done` has no `followup`: "claimed done without a recorded follow-up" |
+| `SBN-RETRO-THEME` | warning | a theme has no contribution linked into it |
 
 An action with **no** status is not "open": the board does not guess, so the owner check applies only to the written word `open`.
 
@@ -105,4 +105,4 @@ picture is the same either way.
 - **Scheduling retrospectives.**
 - **Several sprints on one page.** One view is one retrospective.
 
-Gallery example: `website/examples/basics/167-retro.ddn`.
+Gallery example: `website/examples/basics/167-retro.sbnd`.

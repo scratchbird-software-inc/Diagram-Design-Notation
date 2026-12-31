@@ -103,7 +103,7 @@ centred (anchor middle) at `x = cx + 100`:
 
 - the caption `Change being considered` at `y0 + 11`, size 11, opacity 0.7;
 - the **change**, wrapped at size 15 to `200 − 2 × 10 = 180`, `t` lines: line k at `y0 + 35 + 20 × k`, size 15, weight 700. When there is no `change` option the text
-  is `No change written` (opacity 0.6) instead, and the check `DDN-FORCE-CHANGE` is raised;
+  is `No change written` (opacity 0.6) instead, and the check `SBN-FORCE-CHANGE` is raised;
 - the **goal** (when there is one): `Goal: ` followed by the goal as written, wrapped at size 12 to 180, `g` lines: with `gy = y0 + 20 + 20 × t + 8`, line k
   at `gy + 12 + 15 × k`, size 12, weight 600, opacity 0.85.
 
@@ -168,9 +168,9 @@ All come from the conformance cases `force-*`, tested by `rendering-force-field.
 ## Open points for the owner
 
 1. **Words in other languages.** The side headings, `Change being considered`, `Goal:`, `Evidence:`, `None written`, `No change written` and the counts are fixed English words in the drawing. A reader's
-   language is not yet applied to them. DDN has no general way to translate words drawn inside a picture (only the gantt chart's month names follow a `language` option, from a table of the standard); this is the same
+   language is not yet applied to them. SBN has no general way to translate words drawn inside a picture (only the gantt chart's month names follow a `language` option, from a table of the standard); this is the same
    open point as for the earlier process types (SIPOC, PDCA, DMAIC, eight disciplines, five whys and A3). No new mechanism was built.
 2. **Scores are ordinal.** The badge and the line weight show the author's own rating. The drawing never adds, averages or compares scores, and a side with heavier arrows is not said to win.
-3. **Evidence.** Evidence is text the author writes; the drawing does not check it, only that it is present (`DDN-FORCE-EVIDENCE`).
+3. **Evidence.** Evidence is text the author writes; the drawing does not check it, only that it is present (`SBN-FORCE-EVIDENCE`).
 4. **Arrows over the panel edge.** An arrow starts at the inside edge of a force box and so crosses the panel's 10-unit padding; this is deliberate so that the arrow starts at the box.
 5. **Not in this version:** totals or net scores, weighting, probability or adoption forecasts, several changes on one page, voting, ranking.

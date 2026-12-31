@@ -1,8 +1,8 @@
-DDN RECIPE decision.history@1: Decision history
+SBN RECIPE decision.history@1: Decision history
 USE FOR: Why was a choice made, what else was considered, who approved it and what replaced it?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Records as decision.history@1
     with
@@ -38,4 +38,4 @@ NOTES:
 - Warnings: accepted with no chosen alternative or no approval; superseded with no newer decision. Errors: accepted but superseded; a cycle.
 - Dates are text, never compared. Nothing is signed or run: a file you can edit is a record, not legal proof.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

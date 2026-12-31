@@ -18,7 +18,7 @@ export function computePerformance(inputs) {
         for (const m of o.members ?? [])
             if (keys.has(m) && !flagged.has(m)) {
                 flagged.add(m);
-                add('DDN-PPERF-OUTSIDE', 'No object inside an object', m, true);
+                add('SBN-PPERF-OUTSIDE', 'No object inside an object', m, true);
             }
     // What is not read, by authored position (so that the lines under the picture stand in the order written).
     const rejected = new Map(), label = (o) => [text(o.title), text(o.case), text(o.activity)].filter(Boolean).join(', ') || 'an event with nothing written';
@@ -27,26 +27,26 @@ export function computePerformance(inputs) {
     inputs.forEach((o, i) => {
         const kind = text(o.kind);
         if (kind === '') {
-            add('DDN-PPERF-KIND', 'This element needs a kind (event)', o.key, false, true);
+            add('SBN-PPERF-KIND', 'This element needs a kind (event)', o.key, false, true);
             reject(i, o, 'no kind written');
             return;
         }
         if (kind !== PPERF_KIND) {
-            add('DDN-PPERF-KIND', `An element kind must be event: ${kind}`, o.key, true);
+            add('SBN-PPERF-KIND', `An element kind must be event: ${kind}`, o.key, true);
             reject(i, o, `kind written: ${kind}`);
             return;
         }
         const why = [];
         if (!text(o.case)) {
-            add('DDN-PPERF-CASE', 'An event needs its case', o.key, false, true);
+            add('SBN-PPERF-CASE', 'An event needs its case', o.key, false, true);
             why.push('case not written');
         }
         if (!text(o.activity)) {
-            add('DDN-PPERF-ACTIVITY', 'An event needs its activity', o.key, false, true);
+            add('SBN-PPERF-ACTIVITY', 'An event needs its activity', o.key, false, true);
             why.push('activity not written');
         }
         if (!text(o.at)) {
-            add('DDN-PPERF-TIME', 'An event needs its finish time (at)', o.key, false, true);
+            add('SBN-PPERF-TIME', 'An event needs its finish time (at)', o.key, false, true);
             why.push('finish time not written');
         }
         if (why.length) {
@@ -60,19 +60,19 @@ export function computePerformance(inputs) {
         const r = byKey.get(e.eventId);
         const why = e.code === 'bad-time' ? `finish time not read: ${text(r.o.at)}` : e.code === 'bad-start' ? `start time not read: ${text(r.o.start)}` : e.code === 'start-after-finish' ? 'start is after finish' : LIMIT_TEXT[e.code] ?? e.message;
         if (e.code.startsWith('limit-'))
-            add('DDN-PPERF-LIMIT', `${LIMIT_TEXT[e.code]}: this event is not read`, e.eventId);
+            add('SBN-PPERF-LIMIT', `${LIMIT_TEXT[e.code]}: this event is not read`, e.eventId);
         else
-            add('DDN-PPERF-TIME', e.code === 'bad-time' ? `The finish time cannot be read: ${text(r.o.at)}` : e.code === 'bad-start' ? `The start time cannot be read: ${text(r.o.start)}` : 'The start time is after the finish time', e.eventId, true);
+            add('SBN-PPERF-TIME', e.code === 'bad-time' ? `The finish time cannot be read: ${text(r.o.at)}` : e.code === 'bad-start' ? `The start time cannot be read: ${text(r.o.start)}` : 'The start time is after the finish time', e.eventId, true);
         reject(r.i, r.o, why);
     }
     if (!inputs.length)
-        add('DDN-PPERF-EMPTY', 'No event is written');
+        add('SBN-PPERF-EMPTY', 'No event is written');
     const variantOf = new Map(log.variants.flatMap((v, i) => v.cases.map(c => [c, i])));
     const cases = log.cases.map(c => {
         const firstEvent = c.events.find(e => (e.start ?? e.at) === c.first);
         for (let k = 1; k < c.events.length; k++)
             if (c.events[k].at === c.events[k - 1].at)
-                add('DDN-PPERF-TIE', `Two events of the case ${c.id} have the same finish time (${c.events[k].atText}); they stand in the order written`, c.events[k].id);
+                add('SBN-PPERF-TIE', `Two events of the case ${c.id} have the same finish time (${c.events[k].atText}); they stand in the order written`, c.events[k].id);
         return { id: c.id, variant: variantOf.get(c.id), events: c.events.length, from: firstEvent.startText ?? firstEvent.atText, to: c.events[c.events.length - 1].atText, elapsed: c.elapsed };
     });
     const stats = (xs) => ({ min: Math.min(...xs), mean: xs.reduce((a, b) => a + b, 0) / xs.length, max: Math.max(...xs) });

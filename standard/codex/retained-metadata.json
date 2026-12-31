@@ -3668,7 +3668,7 @@
         "id": "notation.registry",
         "scope": "notation",
         "name": "registry",
-        "default": "ddn-core@0.3",
+        "default": "sbn-core@0.3",
         "choices": null,
         "support": "implemented; scope-specific conditions documented in spec/11-remediation.md and spec/13-curved-relations.md and spec/14-unified-sdk.md and spec/21 through spec/24"
       }
@@ -5545,7 +5545,7 @@
         "id": "projection.profile",
         "scope": "projection",
         "name": "profile",
-        "default": "ddn@1",
+        "default": "sbn@1",
         "choices": null,
         "support": "implemented; scope-specific conditions documented in spec/11-remediation.md and spec/13-curved-relations.md and spec/14-unified-sdk.md and spec/21 through spec/24"
       }
@@ -9353,7 +9353,7 @@
           "relation"
         ],
         "value_shape": "integer 1..32",
-        "constraint": "Markers in flight on the route; >1 is a staggered particle stream (traffic-style). Values beyond the 32 DOM-honest cap warn (DDN-W016) and clamp at render time.",
+        "constraint": "Markers in flight on the route; >1 is a staggered particle stream (traffic-style). Values beyond the 32 DOM-honest cap warn (SBN-W016) and clamp at render time.",
         "default": "1",
         "state_policy": "Undecided and not_applicable may be used only where applicability permits. Values and states are not interchangeable.",
         "validation_stage": "logical"
@@ -9426,12 +9426,12 @@
       ],
       "original": {
         "path": "depth",
-        "group": "Isometric depth (ddn-iso)",
+        "group": "Isometric depth (sbn-iso)",
         "targets": [
           "object"
         ],
         "value_shape": "length (px), 0..2000",
-        "constraint": "Per-element extrusion height for isometric views (optional ddn-iso module, B1-034): overrides the view-level projection depth for this object (chart record or graph node). Requires iso:true or a view-level depth; without the ddn-iso.js bundle the view renders flat with a coded diagnostic.",
+        "constraint": "Per-element extrusion height for isometric views (optional sbn-iso module, B1-034): overrides the view-level projection depth for this object (chart record or graph node). Requires iso:true or a view-level depth; without the sbn-iso.js bundle the view renders flat with a coded diagnostic.",
         "default": "inherit the view depth",
         "state_policy": "Undecided and not_applicable may be used only where applicability permits. Values and states are not interchangeable.",
         "validation_stage": "logical"
@@ -11998,7 +11998,7 @@
     "facet": "facet-contracts.json; legacy maturity does not set design.state",
     "data-property": "property-codex.json retained target/path records",
     "config-property": "reconciliation.json baseline_property mappings and actual owner/property codex",
-    "extension-contract": "metadata-index.json and ddn.schema.json replace loose baseline shapes",
+    "extension-contract": "metadata-index.json and sbn.schema.json replace loose baseline shapes",
     "illustrative-view-type": "Retained descriptor/type-icon vocabulary; concrete creation selects an exact profile, never an inferred foreign rule set",
     "endpoint-mark": "facet-contracts.json endpoints and exact retained relation contracts"
   }

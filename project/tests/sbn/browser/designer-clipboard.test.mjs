@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const build = process.env.DDN_BUILD_ROOT ?? join(root, '.work/builds/ddn');
-const {parseCsv, uniqueName, pasteRecords, parseClipboardText, clipRecord, clipboardText} = await import(pathToFileURL(join(build, 'ddn/packages/designer/src/clipboard.js')));
-const {zipFiles} = await import(pathToFileURL(join(build, 'ddn/packages/standalone/src/zip.js')));
+const build = process.env.SBN_BUILD_ROOT ?? join(root, '.work/builds/sbn');
+const {parseCsv, uniqueName, pasteRecords, parseClipboardText, clipRecord, clipboardText} = await import(pathToFileURL(join(build, 'sbn/packages/designer/src/clipboard.js')));
+const {zipFiles} = await import(pathToFileURL(join(build, 'sbn/packages/standalone/src/zip.js')));
 
 test('copies never carry identity or lifecycle, and pasted names stay unique in their style', () => {
-    assert.deepEqual(clipRecord({id: 'ddn-element-3', role: 'entity', name: 'Order', design: {state: 'accepted'}, acceptance: [], fill: '#fc0'}), {role: 'entity', name: 'Order', fill: '#fc0'});
+    assert.deepEqual(clipRecord({id: 'sbn-element-3', role: 'entity', name: 'Order', design: {state: 'accepted'}, acceptance: [], fill: '#fc0'}), {role: 'entity', name: 'Order', fill: '#fc0'});
     const taken = new Set(['Order', 'Order 2', 'model.api']);
     assert.equal(uniqueName('Order', taken), 'Order 3');
     assert.equal(uniqueName('Customer', taken), 'Customer');
@@ -19,14 +19,14 @@ test('copies never carry identity or lifecycle, and pasted names stay unique in 
     assert.match(text, /x 34/); assert.match(text, /y 44/);
 });
 
-test('DDN text copied elsewhere pastes back as the same elements', () => {
+test('SBN text copied elsewhere pastes back as the same elements', () => {
     const text = clipboardText([{record: {role: 'service', name: 'Api', title: 'Order API'}, position: {x: 40, y: 8}}]);
     const parsed = parseClipboardText(text);
     assert.equal(parsed.length, 1);
     assert.equal(parsed[0].record.role, 'service');
     assert.equal(parsed[0].record.title, 'Order API');
     assert.deepEqual(parsed[0].position, {x: 40, y: 8});
-    assert.deepEqual(parseClipboardText('not ddn at all'), []);
+    assert.deepEqual(parseClipboardText('not sbn at all'), []);
 });
 
 test('CSV import reads quoted fields, infers number columns and makes safe column ids', () => {
@@ -37,7 +37,7 @@ test('CSV import reads quoted fields, infers number columns and makes safe colum
 });
 
 test('bundles are valid stored ZIP archives with every entry intact', async () => {
-    const entries = [{name: 'main.ddn', bytes: new TextEncoder().encode('erd Sales\n    Customer\n')}, {name: 'styles/theme.css', bytes: new TextEncoder().encode('.x{}')}];
+    const entries = [{name: 'main.sbnd', bytes: new TextEncoder().encode('erd Sales\n    Customer\n')}, {name: 'styles/theme.css', bytes: new TextEncoder().encode('.x{}')}];
     const bytes = new Uint8Array(await zipFiles(entries).arrayBuffer()), view = new DataView(bytes.buffer);
     const end = bytes.length - 22;
     assert.equal(view.getUint32(end, true), 0x06054b50);

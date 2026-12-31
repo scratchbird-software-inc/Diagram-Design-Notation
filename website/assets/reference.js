@@ -1,7 +1,7 @@
 /* Searchable codex and role catalogue, carried locally by reference-data.js. */
 (() => {
     'use strict';
-    const data = window.DDN_WEBSITE_REFERENCE;
+    const data = window.SBN_WEBSITE_REFERENCE;
     const host = document.querySelector('#reference-results');
     if (!host || !data) return;
     const root = document.body.dataset.siteRoot || '../';

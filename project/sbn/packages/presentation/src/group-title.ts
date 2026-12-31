@@ -1,6 +1,6 @@
 // Where a group's title goes and how it is drawn (standard/presentation/group-titles.md). The title sits in a band 28 logical pixels
 // thick along one side of the group's frame; text on the left side is rotated -90 degrees and on the right side +90 degrees.
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { label, line } from './graph-glyphs.js';
 import { fitWithEllipsis } from './text-estimate.js';
 

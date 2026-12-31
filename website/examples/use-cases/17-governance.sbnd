@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,68 +26,68 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.governance::model.product" as "data_product"
+element "sbn.usecases.governance::model.product" as "data_product"
     with
-        id "ddn.usecases.governance::model.product"
+        id "sbn.usecases.governance::model.product"
         title "Customer data product"
 
 
-element "ddn.usecases.governance::model.contract" as "dct"
+element "sbn.usecases.governance::model.contract" as "dct"
     with
-        id "ddn.usecases.governance::model.contract"
+        id "sbn.usecases.governance::model.contract"
         title "Customer export contract"
 
 
-element "ddn.usecases.governance::model.team" as "team"
+element "sbn.usecases.governance::model.team" as "team"
     with
-        id "ddn.usecases.governance::model.team"
+        id "sbn.usecases.governance::model.team"
         title "Customer data team"
 
 
-relation "ddn.usecases.governance::model.r_contract" as "contract"
+relation "sbn.usecases.governance::model.r_contract" as "contract"
     with
-        id "ddn.usecases.governance::model.r_contract"
+        id "sbn.usecases.governance::model.r_contract"
         title "conforms to contract"
         endpoints
             item
                 definition
-                    id "ddn.usecases.governance::model.product"
+                    id "sbn.usecases.governance::model.product"
             item
                 definition
-                    id "ddn.usecases.governance::model.contract"
+                    id "sbn.usecases.governance::model.contract"
 
 
-relation "ddn.usecases.governance::model.r_owner" as "steward"
+relation "sbn.usecases.governance::model.r_owner" as "steward"
     with
-        id "ddn.usecases.governance::model.r_owner"
+        id "sbn.usecases.governance::model.r_owner"
         title "stewarded by"
         properties
             scope "contract stewardship"
         endpoints
             item
                 definition
-                    id "ddn.usecases.governance::model.contract"
+                    id "sbn.usecases.governance::model.contract"
             item
                 definition
-                    id "ddn.usecases.governance::model.team"
+                    id "sbn.usecases.governance::model.team"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "17 / Data products and contracts"
         selection
             include
                 item
-                    id "ddn.usecases.governance::model.product"
+                    id "sbn.usecases.governance::model.product"
                 item
-                    id "ddn.usecases.governance::model.contract"
+                    id "sbn.usecases.governance::model.contract"
                 item
-                    id "ddn.usecases.governance::model.team"
+                    id "sbn.usecases.governance::model.team"
                 item
-                    id "ddn.usecases.governance::model.r_contract"
+                    id "sbn.usecases.governance::model.r_contract"
                 item
-                    id "ddn.usecases.governance::model.r_owner"
+                    id "sbn.usecases.governance::model.r_owner"
         layout
             algorithm "grid"
             gap 120
@@ -102,22 +102,22 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.governance::model.product" named "appearance:diagram:ddn.usecases.governance::model.product"
+    use "sbn.usecases.governance::model.product" named "appearance:diagram:sbn.usecases.governance::model.product"
         with
-            id "appearance:diagram:ddn.usecases.governance::model.product"
+            id "appearance:diagram:sbn.usecases.governance::model.product"
 
-    use "ddn.usecases.governance::model.contract" named "appearance:diagram:ddn.usecases.governance::model.contract"
+    use "sbn.usecases.governance::model.contract" named "appearance:diagram:sbn.usecases.governance::model.contract"
         with
-            id "appearance:diagram:ddn.usecases.governance::model.contract"
+            id "appearance:diagram:sbn.usecases.governance::model.contract"
 
-    use "ddn.usecases.governance::model.team" named "appearance:diagram:ddn.usecases.governance::model.team"
+    use "sbn.usecases.governance::model.team" named "appearance:diagram:sbn.usecases.governance::model.team"
         with
-            id "appearance:diagram:ddn.usecases.governance::model.team"
+            id "appearance:diagram:sbn.usecases.governance::model.team"
 
-    use "ddn.usecases.governance::model.r_contract" named "appearance:diagram:ddn.usecases.governance::model.r_contract"
+    use "sbn.usecases.governance::model.r_contract" named "appearance:diagram:sbn.usecases.governance::model.r_contract"
         with
-            id "appearance:diagram:ddn.usecases.governance::model.r_contract"
+            id "appearance:diagram:sbn.usecases.governance::model.r_contract"
 
-    use "ddn.usecases.governance::model.r_owner" named "appearance:diagram:ddn.usecases.governance::model.r_owner"
+    use "sbn.usecases.governance::model.r_owner" named "appearance:diagram:sbn.usecases.governance::model.r_owner"
         with
-            id "appearance:diagram:ddn.usecases.governance::model.r_owner"
+            id "appearance:diagram:sbn.usecases.governance::model.r_owner"

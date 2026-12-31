@@ -67,22 +67,22 @@ Only these. Nothing else is computed from what was written.
 
 ## The diagnostics
 
-Prefix `DDN-STAKEHOLDER-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a stakeholder, a number or a relationship.
+Prefix `SBN-STAKEHOLDER-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a stakeholder, a number or a relationship.
 
 | Code | Error (wrong value) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-STAKEHOLDER-KIND` | a stakeholder with a kind other than `stakeholder` (not counted); a relationship with a kind other than `relation` (not counted) | | |
-| `DDN-STAKEHOLDER-NAME` | | | a stakeholder with no title |
-| `DDN-STAKEHOLDER-VALUE` | a value that is not a number, has more than 2 decimals or more than 6 digits, or is outside the scale (the stakeholder is in the tables and has no disc on the grid) | | no `x`; no `y` |
-| `DDN-STAKEHOLDER-SCALE` | `scale_min` or `scale_max` that is not a whole number; `scale_min` not below `scale_max`; more than 10 steps (the scale 1 to 5 is used) | | |
-| `DDN-STAKEHOLDER-AXIS` | | `x_axis` and `y_axis` with the same name | |
-| `DDN-STAKEHOLDER-DUPLICATE` | | two stakeholders with one title; the same relationship written twice (same ends, same direction word and same type; an undirected relationship is the same either way round). Both are counted and drawn | |
-| `DDN-STAKEHOLDER-RELATION` | a relationship with an end that is not a counted stakeholder; a relationship with both ends the same stakeholder (neither is counted or drawn; both are written under the lists) | | |
-| `DDN-STAKEHOLDER-TYPE` | | | a relationship with no `type` |
-| `DDN-STAKEHOLDER-DIRECTION` | a direction that is neither `directed` nor `undirected` (drawn as undirected) | | |
-| `DDN-STAKEHOLDER-LIMIT` | | more than three relationships between one pair of stakeholders: the first three are drawn as lines, the others are in the table of relationships and not drawn as lines | |
-| `DDN-STAKEHOLDER-OUTSIDE` | a stakeholder written inside a stakeholder (the inner one is drawn as a stakeholder of its own) | | |
-| `DDN-STAKEHOLDER-EMPTY` | | no stakeholder at all | |
+| `SBN-STAKEHOLDER-KIND` | a stakeholder with a kind other than `stakeholder` (not counted); a relationship with a kind other than `relation` (not counted) | | |
+| `SBN-STAKEHOLDER-NAME` | | | a stakeholder with no title |
+| `SBN-STAKEHOLDER-VALUE` | a value that is not a number, has more than 2 decimals or more than 6 digits, or is outside the scale (the stakeholder is in the tables and has no disc on the grid) | | no `x`; no `y` |
+| `SBN-STAKEHOLDER-SCALE` | `scale_min` or `scale_max` that is not a whole number; `scale_min` not below `scale_max`; more than 10 steps (the scale 1 to 5 is used) | | |
+| `SBN-STAKEHOLDER-AXIS` | | `x_axis` and `y_axis` with the same name | |
+| `SBN-STAKEHOLDER-DUPLICATE` | | two stakeholders with one title; the same relationship written twice (same ends, same direction word and same type; an undirected relationship is the same either way round). Both are counted and drawn | |
+| `SBN-STAKEHOLDER-RELATION` | a relationship with an end that is not a counted stakeholder; a relationship with both ends the same stakeholder (neither is counted or drawn; both are written under the lists) | | |
+| `SBN-STAKEHOLDER-TYPE` | | | a relationship with no `type` |
+| `SBN-STAKEHOLDER-DIRECTION` | a direction that is neither `directed` nor `undirected` (drawn as undirected) | | |
+| `SBN-STAKEHOLDER-LIMIT` | | more than three relationships between one pair of stakeholders: the first three are drawn as lines, the others are in the table of relationships and not drawn as lines | |
+| `SBN-STAKEHOLDER-OUTSIDE` | a stakeholder written inside a stakeholder (the inner one is drawn as a stakeholder of its own) | | |
+| `SBN-STAKEHOLDER-EMPTY` | | no stakeholder at all | |
 
 There is **no diagnostic** about where a stakeholder stands, about two stakeholders at one place, about a stakeholder with no relationship, about the number of relationships or about what a concern says.
 

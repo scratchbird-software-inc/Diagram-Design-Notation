@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-const root=fileURLToPath(new URL('../../../../',import.meta.url)),reports=join(root,'.work/reports/ddn-dialogs');
-const {chromium}=await import(pathToFileURL(join(process.env.DDN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright'),'index.mjs')));
+const root=fileURLToPath(new URL('../../../../',import.meta.url)),reports=join(root,'.work/reports/sbn-dialogs');
+const {chromium}=await import(pathToFileURL(join(process.env.SBN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright'),'index.mjs')));
 let browser,context,page;const errors=[],network=[];
-const source=`workarea Studio as ddn
+const source=`workarea Studio as sbn
     with
         background.color "#f2e9dc"
         background.texture
@@ -20,13 +20,13 @@ element Idea as note
             kind paper
             seed 17
         style.font Inter
-view Board as ddn@1
+view Board as sbn@1
     use Idea named Here
 `;
-before(async()=>{await mkdir(reports,{recursive:true});browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1280,height:850}});await context.route(/^https?:\/\//,route=>{network.push(route.request().url());return route.abort();});page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));await page.goto(pathToFileURL(join(process.env.DDN_DDN_DISTRIBUTION??join(root,'.work/builds/ddn-distribution'),'complete/ddn-visual-designer.html')).href);await page.waitForFunction(()=>!!window.DDN);});
+before(async()=>{await mkdir(reports,{recursive:true});browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1280,height:850}});await context.route(/^https?:\/\//,route=>{network.push(route.request().url());return route.abort();});page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));await page.goto(pathToFileURL(join(process.env.SBN_SBN_DISTRIBUTION??join(root,'.work/builds/sbn-distribution'),'complete/sbn-visual-designer.html')).href);await page.waitForFunction(()=>!!window.SBN);});
 after(async()=>{await context?.close();await browser?.close();});
 async function setup(){
- await page.evaluate(async text=>{if(window.appearanceFixture){const f=window.appearanceFixture;f.designer.destroy();f.viewer.destroy();f.runtime.destroy();f.container.remove();}localStorage.removeItem('ddn.appearance-presets.v1');const container=document.createElement('main');container.id='appearance-fixture';container.style.cssText='position:fixed;inset:0;background:white;z-index:100';document.body.append(container);const runtime=DDN.createRuntime(DDN.createCompleteRuntimeOptions()),viewer=DDN.createViewer(container,{runtime});const result=await viewer.open({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});if(!result.snapshot)throw Error(JSON.stringify(result.diagnostics));const designer=DDN.createDesigner(viewer,{authority:{authorize:async action=>({allowed:true,principal:'reviewer',grants:[action]})}}),handle=DDN.getViewerHandle(viewer);await handle.whenRendered();const entry=handle.scene().entries.find(e=>e.definition.record.name==='Idea');handle.select(entry.definition.ref,entry.item.occurrence);window.appearanceFixture={container,runtime,viewer,designer,handle};},source);
+ await page.evaluate(async text=>{if(window.appearanceFixture){const f=window.appearanceFixture;f.designer.destroy();f.viewer.destroy();f.runtime.destroy();f.container.remove();}localStorage.removeItem('sbn.appearance-presets.v1');const container=document.createElement('main');container.id='appearance-fixture';container.style.cssText='position:fixed;inset:0;background:white;z-index:100';document.body.append(container);const runtime=SBN.createRuntime(SBN.createCompleteRuntimeOptions()),viewer=SBN.createViewer(container,{runtime});const result=await viewer.open({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});if(!result.snapshot)throw Error(JSON.stringify(result.diagnostics));const designer=SBN.createDesigner(viewer,{authority:{authorize:async action=>({allowed:true,principal:'reviewer',grants:[action]})}}),handle=SBN.getViewerHandle(viewer);await handle.whenRendered();const entry=handle.scene().entries.find(e=>e.definition.record.name==='Idea');handle.select(entry.definition.ref,entry.item.occurrence);window.appearanceFixture={container,runtime,viewer,designer,handle};},source);
  return page.locator('#appearance-fixture');
 }
 async function open(){await page.locator('#appearance-fixture').getByRole('button',{name:'Appearance & presets',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Appearance & presets',exact:true});await dialog.getByRole('group',{name:'Texture',exact:true}).waitFor();return dialog;}
@@ -36,7 +36,7 @@ async function apply(dialog){await dialog.getByText('Changes update the diagram 
 test('compact live appearance applies null textures and Revert restores the source',async()=>{
  await setup();const dialog=await open(),before=await text();const bounds=await dialog.boundingBox();assert.equal(bounds.width,480);assert.ok(bounds.height<=640);
  await dialog.getByRole('slider',{name:'Texture opacity slider',exact:true}).press('Home');assert.equal(await dialog.getByLabel('Texture opacity',{exact:true}).inputValue(),'0');await page.waitForFunction(()=>appearanceFixture.runtime.sources().files[0].text.includes('opacity 0'));
- await dialog.getByRole('group',{name:'Texture',exact:true}).getByRole('button',{name:'none',exact:true}).click();await dialog.getByRole('tab',{name:'Font',exact:true}).click();await dialog.getByRole('tab',{name:'Background',exact:true}).click();assert.equal(await dialog.getByRole('group',{name:'Texture',exact:true}).locator('button[aria-pressed=true]').getAttribute('data-choice-value'),'none');assert.equal(await dialog.locator('.ddn-appearance-preview').evaluate(e=>getComputedStyle(e).backgroundImage),'none');
+ await dialog.getByRole('group',{name:'Texture',exact:true}).getByRole('button',{name:'none',exact:true}).click();await dialog.getByRole('tab',{name:'Font',exact:true}).click();await dialog.getByRole('tab',{name:'Background',exact:true}).click();assert.equal(await dialog.getByRole('group',{name:'Texture',exact:true}).locator('button[aria-pressed=true]').getAttribute('data-choice-value'),'none');assert.equal(await dialog.locator('.sbn-appearance-preview').evaluate(e=>getComputedStyle(e).backgroundImage),'none');
  await dialog.getByRole('button',{name:'Revert changes',exact:true}).click();await page.waitForFunction(before=>appearanceFixture.runtime.sources().files[0].text===before,before);assert.equal(await text(),before);
  await page.setViewportSize({width:360,height:640});const narrow=await open(),rect=await narrow.boundingBox(),footer=await narrow.locator('footer').boundingBox();assert.ok(rect.width<=348);assert.ok(footer.y+footer.height<=640);assert.equal(await narrow.evaluate(e=>e.scrollWidth<=e.clientWidth),true);await page.screenshot({path:join(reports,'mobile-appearance.png')});await narrow.getByRole('button',{name:'Close',exact:true}).click();await page.setViewportSize({width:1280,height:850});
 });
@@ -45,7 +45,7 @@ test('appearance sample buttons and sliders update actual diagram, export offlin
  const fixture=await setup();const before=await text(),dialog=await open();
  await dialog.getByLabel('Background colour',{exact:true}).fill('#d6e9ef');await dialog.getByRole('group',{name:'Texture',exact:true}).getByRole('button',{name:'linen',exact:true}).click();await dialog.getByLabel('Texture scale',{exact:true}).fill('36');
  const scale=dialog.getByRole('slider',{name:'Texture scale slider',exact:true});assert.equal(await scale.inputValue(),'36');await scale.press('ArrowRight');assert.equal(await dialog.getByLabel('Texture scale',{exact:true}).inputValue(),'37');
- const preview=dialog.locator('.ddn-appearance-preview');assert.equal(await preview.evaluate(e=>getComputedStyle(e).backgroundSize),'37px 37px');const textureBefore=await preview.evaluate(e=>getComputedStyle(e).backgroundImage);
+ const preview=dialog.locator('.sbn-appearance-preview');assert.equal(await preview.evaluate(e=>getComputedStyle(e).backgroundSize),'37px 37px');const textureBefore=await preview.evaluate(e=>getComputedStyle(e).backgroundImage);
  const opacity=dialog.getByRole('slider',{name:'Texture opacity slider',exact:true});await opacity.press('End');await opacity.press('ArrowLeft');assert.equal(await dialog.getByLabel('Texture opacity',{exact:true}).inputValue(),'0.99');assert.notEqual(await preview.evaluate(e=>getComputedStyle(e).backgroundImage),textureBefore);
  assert.equal(await dialog.getByRole('slider',{name:'Texture seed slider',exact:true}).count(),1);await page.waitForFunction(()=>appearanceFixture.handle.scene().entries.some(e=>e.definition.record.name==='Idea'&&e.effective.background?.texture?.kind==='linen'));assert.notEqual(await text(),before);
  await dialog.getByRole('tab',{name:'Font',exact:true}).click();await dialog.getByRole('group',{name:'Font family',exact:true}).getByRole('button',{name:'Source Serif 4',exact:true}).click();await dialog.getByLabel('Font size (pt)',{exact:true}).fill('16');
@@ -62,13 +62,13 @@ test('company packs remain read-only and a user copy retains complete appearance
  await dialog.getByLabel('Import user/company preset pack',{exact:true}).setInputFiles({name:'company.json',mimeType:'application/json',buffer:pack});
  await dialog.locator('button[data-choice-value=company-warm-note]').click();assert.equal(await dialog.getByRole('button',{name:'Delete user preset',exact:true}).isDisabled(),true);
  await dialog.getByText('Changes update the diagram immediately.',{exact:true}).waitFor();await dialog.getByLabel('New user preset name',{exact:true}).fill('My company variation');await dialog.getByRole('button',{name:'Save user preset',exact:true}).click();
- const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('ddn.appearance-presets.v1')).presets),copy=saved.find(p=>p.scope==='user');assert.ok(copy,await dialog.innerText());assert.equal(copy.name,'My company variation');assert.equal(copy.properties['style.paper'],'note');assert.equal(copy.properties.shadow.kind,'centre');assert.equal(copy.properties.decorations[0].kind,'paper-clip');
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('sbn.appearance-presets.v1')).presets),copy=saved.find(p=>p.scope==='user');assert.ok(copy,await dialog.innerText());assert.equal(copy.name,'My company variation');assert.equal(copy.properties['style.paper'],'note');assert.equal(copy.properties.shadow.kind,'centre');assert.equal(copy.properties.decorations[0].kind,'paper-clip');
  await apply(dialog);assert.notEqual(await text(),before);
  // Storage denial must retain explicit library actions across dialog openings.
  await page.evaluate(()=>{window.savedStorageMethods={getItem:Storage.prototype.getItem,setItem:Storage.prototype.setItem};Storage.prototype.getItem=Storage.prototype.setItem=function(){throw new DOMException('Storage disabled','SecurityError');};});
  try{
   let reopened=await open();await reopened.getByRole('tab',{name:'Presets',exact:true}).click();assert.ok((await reopened.getByRole('group',{name:'Appearance preset',exact:true}).getByRole('button').allTextContents()).some(text=>text.includes('My company variation')));
-  await reopened.getByLabel('New user preset name',{exact:true}).fill('Session-only appearance');await reopened.getByRole('button',{name:'Save user preset',exact:true}).click();assert.match(await reopened.locator('.ddn-appearance-message[role=status]').innerText(),/session only/);await reopened.getByRole('button',{name:'Close',exact:true}).click();
+  await reopened.getByLabel('New user preset name',{exact:true}).fill('Session-only appearance');await reopened.getByRole('button',{name:'Save user preset',exact:true}).click();assert.match(await reopened.locator('.sbn-appearance-message[role=status]').innerText(),/session only/);await reopened.getByRole('button',{name:'Close',exact:true}).click();
   await page.evaluate(()=>{Storage.prototype.getItem=window.savedStorageMethods.getItem;});
   reopened=await open();await reopened.getByRole('tab',{name:'Presets',exact:true}).click();assert.ok((await reopened.getByRole('group',{name:'Appearance preset',exact:true}).getByRole('button').allTextContents()).some(text=>text.includes('Session-only appearance')));await reopened.getByRole('button',{name:'Close',exact:true}).click();
  }finally{await page.evaluate(()=>{Object.assign(Storage.prototype,window.savedStorageMethods);delete window.savedStorageMethods;});}
@@ -77,8 +77,8 @@ test('company packs remain read-only and a user copy retains complete appearance
 test('workarea backgrounds and local custom fonts use the same live editors',async()=>{
  await setup();let dialog=await open();await dialog.getByLabel('Apply appearance to',{exact:true}).selectOption({label:'Workarea background'});await dialog.getByRole('group',{name:'Texture',exact:true}).getByRole('button',{name:'grid',exact:true}).click();await apply(dialog);
  assert.equal(await page.evaluate(()=>appearanceFixture.runtime.snapshot().normalized.files[0].document.workarea.background.texture.kind),'grid');
- assert.ok(await page.locator('#appearance-fixture [data-ddn-background] pattern').count());
- dialog=await open();await dialog.getByRole('tab',{name:'Font',exact:true}).click();const bytes=await readFile(join(root,'project/ddn/assets/fonts/caveat/Caveat-Variable.woff2'));
+ assert.ok(await page.locator('#appearance-fixture [data-sbn-background] pattern').count());
+ dialog=await open();await dialog.getByRole('tab',{name:'Font',exact:true}).click();const bytes=await readFile(join(root,'project/sbn/assets/fonts/caveat/Caveat-Variable.woff2'));
  await dialog.getByLabel('Load local font',{exact:true}).setInputFiles({name:'WorkshopHand.woff2',mimeType:'font/woff2',buffer:bytes});await dialog.getByRole('group',{name:'Font family',exact:true}).getByRole('button',{name:'WorkshopHand',exact:true}).waitFor();await apply(dialog);
  assert.equal(await page.evaluate(()=>appearanceFixture.handle.scene().entries.find(e=>e.definition.record.name==='Idea').effective.style.font),'WorkshopHand');
 });

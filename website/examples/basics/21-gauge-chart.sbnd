@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:gauge"
     with
@@ -27,9 +27,9 @@ publication "publication:gauge"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.gauge-chart::sla.q1" as "record"
+element "sbn.examples.gauge-chart::sla.q1" as "record"
     with
-        id "ddn.examples.gauge-chart::sla.q1"
+        id "sbn.examples.gauge-chart::sla.q1"
         title "SLA attainment"
         metadata
             x_record
@@ -55,7 +55,7 @@ view "gauge" as "chart.gauge@1"
             options
                 records
                     item
-                        id "ddn.examples.gauge-chart::sla.q1"
+                        id "sbn.examples.gauge-chart::sla.q1"
                 mark "gauge"
                 x "metadata.x_record.kpi"
                 y "metadata.x_record.value"

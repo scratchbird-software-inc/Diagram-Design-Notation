@@ -4,14 +4,14 @@
 
 The existing 0.8.0 implementation already uses JavaScript, SVG, reusable profile/shape/layout code, scene geometry, cached rendering and a worker bridge. The previous designer architecture also discusses incremental dependencies and workers. This proposal makes those responsibilities explicit across all three utilities and the new language; it does not claim those ideas are newly invented.
 
-Review sources: `notation/studio/src/api.js`, `notation/tool/src/bridge.js`, `notation/runtime/ddn-module-registry.js`, `notation/runtime/ddn-full.js`, `tools/build-tool.js`, `designer/prototype/commands.js`, `designer/specification/13-architecture.md` and `designer/specification/16-performance.md` in the maintained repository. Static audit (historical specification citation) records the inspected source hashes and concrete matches.
+Review sources: `notation/studio/src/api.js`, `notation/tool/src/bridge.js`, `notation/runtime/sbn-module-registry.js`, `notation/runtime/sbn-full.js`, `tools/build-tool.js`, `designer/prototype/commands.js`, `designer/specification/13-architecture.md` and `designer/specification/16-performance.md` in the maintained repository. Static audit (historical specification citation) records the inspected source hashes and concrete matches.
 
 ## Measured existing distribution
 
 | Existing file | Raw bytes | gzip-9 bytes |
 |---|---:|---:|
-| `notation/dist/ddn.global.min.js` | 1,406,802 | 347,979 |
-| `notation/tool/ddn-tool.html` | 5,797,899 | 1,132,947 |
+| `notation/dist/sbn.global.min.js` | 1,406,802 | 347,979 |
+| `notation/tool/sbn-tool.html` | 5,797,899 | 1,132,947 |
 | `notation/studio/assets/workspaces.js` | 1,886,911 | 165,907 |
 | `designer/contracts/form-descriptors.json` | 87,213 | 8,188 |
 
@@ -60,10 +60,10 @@ The old workspace/tool already has file handling and navigation. The new specifi
 
 SVG is a selected starting backend, not a promise that an unlimited number of SVG elements is fast. Viewport culling, stable scene patches and bounded text measurement are required. Optional OffscreenCanvas can support a future worker rendering adapter, but its availability alone is not a reason to rewrite the renderer. [MDN OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas).
 
-Font readiness is a versioned presentation input. CSS font-loading APIs expose font loading state so geometry can be rebuilt when the metrics change. [MDN CSS Font Loading API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Font_Loading_API). This is a browser-platform constraint supporting the proposed metric pipeline, not an external endorsement of the DDN architecture.
+Font readiness is a versioned presentation input. CSS font-loading APIs expose font loading state so geometry can be rebuilt when the metrics change. [MDN CSS Font Loading API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Font_Loading_API). This is a browser-platform constraint supporting the proposed metric pipeline, not an external endorsement of the SBN architecture.
 
 ## Evidence limits
 
 The three new utilities do not yet exist. No product source was changed, no new dialect parser was built, no browser performance benchmark or complete-profile rendering run was performed in this task. API declarations, pack routes and acceptance requirements are specification artifacts. Their consistency checks cannot prove runtime correctness, bundle targets or complete output fidelity.
 
-Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/Diagram-Design-Notation).
+Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/ScratchBird-Notation).

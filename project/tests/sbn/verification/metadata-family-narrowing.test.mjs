@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'ddn/packages/runtime/src/index.js')));
-const defs=JSON.parse(readFileSync('standard/codex/ddn.schema.json','utf8')).$defs;
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'sbn/packages/runtime/src/index.js')));
+const defs=JSON.parse(readFileSync('standard/codex/sbn.schema.json','utf8')).$defs;
 const roles=JSON.parse(readFileSync('standard/codex/role-contracts.json','utf8'));
 const accepts=(role,family)=>family in (defs[`metadata_kind_${role}`]?.properties??{});
 const acceptsRel=(role,family)=>family in (defs[`metadata_relation_${role}`]?.properties??{});
 async function verify(role,family,body){
- const text=`version ddn-next-1\n\nelement A as ${role}\n    with\n        metadata\n            ${family}\n                ${body}\nview V as "ddn@1"\n    use A\n`;
+ const text=`version sbnd_v1.00\n\nelement A as ${role}\n    with\n        metadata\n            ${family}\n                ${body}\nview V as "sbn@1"\n    use A\n`;
  const runtime=createRuntime(createCompleteRuntimeOptions());
- try{return await runtime.verifier.verifySources({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]},{scope:{kind:'workarea'},purpose:'design',level:'review'});}
+ try{return await runtime.verifier.verifySources({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]},{scope:{kind:'workarea'},purpose:'design',level:'review'});}
  finally{runtime.destroy();}
 }
 

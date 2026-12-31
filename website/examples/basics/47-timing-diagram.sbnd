@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:timing"
     with
@@ -27,9 +27,9 @@ publication "publication:timing"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.timing::signals.controller" as "application"
+element "sbn.examples.timing::signals.controller" as "application"
     with
-        id "ddn.examples.timing::signals.controller"
+        id "sbn.examples.timing::signals.controller"
         title "Controller"
         metadata
             x_states
@@ -44,9 +44,9 @@ element "ddn.examples.timing::signals.controller" as "application"
                     state "amber"
 
 
-element "ddn.examples.timing::signals.pedestrian_signal" as "application"
+element "sbn.examples.timing::signals.pedestrian_signal" as "application"
     with
-        id "ddn.examples.timing::signals.pedestrian_signal"
+        id "sbn.examples.timing::signals.pedestrian_signal"
         title "Pedestrian signal"
         metadata
             x_states
@@ -68,9 +68,9 @@ view "timing" as "uml.timing@1"
         selection
             include
                 item
-                    id "ddn.examples.timing::signals.controller"
+                    id "sbn.examples.timing::signals.controller"
                 item
-                    id "ddn.examples.timing::signals.pedestrian_signal"
+                    id "sbn.examples.timing::signals.pedestrian_signal"
         layout
             algorithm "grid"
             gap 80
@@ -81,10 +81,10 @@ view "timing" as "uml.timing@1"
         publication
             id "publication:timing"
 
-    use "ddn.examples.timing::signals.controller" named "appearance:timing:ddn.examples.timing::signals.controller"
+    use "sbn.examples.timing::signals.controller" named "appearance:timing:sbn.examples.timing::signals.controller"
         with
-            id "appearance:timing:ddn.examples.timing::signals.controller"
+            id "appearance:timing:sbn.examples.timing::signals.controller"
 
-    use "ddn.examples.timing::signals.pedestrian_signal" named "appearance:timing:ddn.examples.timing::signals.pedestrian_signal"
+    use "sbn.examples.timing::signals.pedestrian_signal" named "appearance:timing:sbn.examples.timing::signals.pedestrian_signal"
         with
-            id "appearance:timing:ddn.examples.timing::signals.pedestrian_signal"
+            id "appearance:timing:sbn.examples.timing::signals.pedestrian_signal"

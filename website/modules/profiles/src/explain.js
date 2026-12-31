@@ -24,7 +24,7 @@ export function computeExplain(objectsIn, linksIn) {
         for (const m of o.members ?? [])
             if (objKeys.has(m) && !inner.has(m)) {
                 inner.add(m);
-                add('DDN-EXPLAIN-OUTSIDE', 'No element inside an element', m, true);
+                add('SBN-EXPLAIN-OUTSIDE', 'No element inside an element', m, true);
             }
     const body = (o) => [text(o.text), text(o.note)].filter(Boolean).join(': ');
     const named = (o) => text(o.title) || text(o.id) || 'no title';
@@ -40,12 +40,12 @@ export function computeExplain(objectsIn, linksIn) {
             continue;
         }
         if (kind === '') {
-            add('DDN-EXPLAIN-KIND', 'This element needs a kind (question, concept, rationale, alternative or evidence)', o.key, false, true);
+            add('SBN-EXPLAIN-KIND', 'This element needs a kind (question, concept, rationale, alternative or evidence)', o.key, false, true);
             notDrawn.push(`No kind written: ${named(o)}${body(o) ? ': ' + body(o) : ''}${rest(o)}`);
             continue;
         }
         if (kind !== 'question' && kind !== 'evidence' && !EXPLAIN_SECTION_KINDS.includes(kind)) {
-            add('DDN-EXPLAIN-KIND', `Unknown element kind: ${kind}`, o.key, true);
+            add('SBN-EXPLAIN-KIND', `Unknown element kind: ${kind}`, o.key, true);
             notDrawn.push(`${named(o)} (kind written: ${kind})${body(o) ? ': ' + body(o) : ''}${rest(o)}`);
             continue;
         }
@@ -60,12 +60,12 @@ export function computeExplain(objectsIn, linksIn) {
         questions++;
         const title = text(o.title);
         if (questions > 1) {
-            add('DDN-EXPLAIN-QUESTION', `Only one question is read: ${title || 'a second one'} is left out`, o.key, true);
+            add('SBN-EXPLAIN-QUESTION', `Only one question is read: ${title || 'a second one'} is left out`, o.key, true);
             notDrawn.push(`Second question, not read: ${title || 'no title'}${body(o) ? ': ' + body(o) : ''}${rest(o)}`);
             continue;
         }
         if (!title) {
-            add('DDN-EXPLAIN-QUESTION', 'The question needs its text (the title)', o.key, false, true);
+            add('SBN-EXPLAIN-QUESTION', 'The question needs its text (the title)', o.key, false, true);
             notDrawn.push(`A question with no title${body(o) ? ': ' + body(o) : ''}${rest(o)}`);
             continue;
         }
@@ -76,7 +76,7 @@ export function computeExplain(objectsIn, linksIn) {
             notes.push(`Question: ${text(o.note)}`);
     }
     if (!question && questions === 0)
-        add('DDN-EXPLAIN-QUESTION', 'No question is written (an element with the kind question)', undefined, false, true);
+        add('SBN-EXPLAIN-QUESTION', 'No question is written (an element with the kind question)', undefined, false, true);
     // The limits: the first 30 sections and the first 20 evidence items, in the order written, are read; the rest are listed.
     const dropped = new Set();
     let sectionCount = 0, evidenceCount = 0, sectionsOver = 0, evidenceOver = 0;
@@ -105,9 +105,9 @@ export function computeExplain(objectsIn, linksIn) {
         kept.push(item);
     }
     if (sectionsOver)
-        add('DDN-EXPLAIN-LIMIT', `${sectionCount + sectionsOver} sections are written: the limit is ${EXPLAIN_MAX_SECTIONS}, the other ${sectionsOver} are not read`, undefined, true);
+        add('SBN-EXPLAIN-LIMIT', `${sectionCount + sectionsOver} sections are written: the limit is ${EXPLAIN_MAX_SECTIONS}, the other ${sectionsOver} are not read`, undefined, true);
     if (evidenceOver)
-        add('DDN-EXPLAIN-LIMIT', `${evidenceCount + evidenceOver} evidence items are written: the limit is ${EXPLAIN_MAX_EVIDENCE}, the other ${evidenceOver} are not read`, undefined, true);
+        add('SBN-EXPLAIN-LIMIT', `${evidenceCount + evidenceOver} evidence items are written: the limit is ${EXPLAIN_MAX_EVIDENCE}, the other ${evidenceOver} are not read`, undefined, true);
     // The sections and the evidence.
     const sections = [], evidence = [], seenIds = new Set();
     const sectionAt = new Map(), evidenceAt = new Map(), left = new Set();
@@ -116,14 +116,14 @@ export function computeExplain(objectsIn, linksIn) {
             const id = text(o.id), statement = text(o.title), source = text(o.source);
             const label = id || statement || 'an evidence item';
             if (!id)
-                add('DDN-EXPLAIN-EVIDENCE', `An evidence item needs an id${statement ? ': ' + statement : ''}`, o.key, false, true);
+                add('SBN-EXPLAIN-EVIDENCE', `An evidence item needs an id${statement ? ': ' + statement : ''}`, o.key, false, true);
             if (!statement)
-                add('DDN-EXPLAIN-EVIDENCE', `${label} needs its statement (the title)`, o.key, false, true);
+                add('SBN-EXPLAIN-EVIDENCE', `${label} needs its statement (the title)`, o.key, false, true);
             if (!source)
-                add('DDN-EXPLAIN-EVIDENCE', `${label} needs its source`, o.key, false, true);
+                add('SBN-EXPLAIN-EVIDENCE', `${label} needs its source`, o.key, false, true);
             if (id) {
                 if (seenIds.has(fold(id)))
-                    add('DDN-EXPLAIN-EVIDENCE', `Two evidence items have the id ${id}`, o.key, true);
+                    add('SBN-EXPLAIN-EVIDENCE', `Two evidence items have the id ${id}`, o.key, true);
                 else
                     seenIds.add(fold(id));
             }
@@ -137,13 +137,13 @@ export function computeExplain(objectsIn, linksIn) {
         else {
             const title = text(o.title);
             if (!title) {
-                add('DDN-EXPLAIN-SECTION', `A ${kind} needs its heading (the title)`, o.key, false, true);
+                add('SBN-EXPLAIN-SECTION', `A ${kind} needs its heading (the title)`, o.key, false, true);
                 notDrawn.push(`A ${kind} with no title${body(o) ? ': ' + body(o) : ''}${rest(o)}`);
                 left.add(o.key);
                 continue;
             }
             if (!text(o.text))
-                add('DDN-EXPLAIN-SECTION', `${title} needs its text`, o.key, false, true);
+                add('SBN-EXPLAIN-SECTION', `${title} needs its text`, o.key, false, true);
             if (fields(o, ['id', 'source', 'diagram']))
                 notDrawn.push(`Not used by a ${kind}, ${title}: ${fields(o, ['id', 'source', 'diagram'])}`);
             sectionAt.set(o.key, sections.length);
@@ -160,7 +160,7 @@ export function computeExplain(objectsIn, linksIn) {
         const kind = text(l.kind), label = `${nameOf(l.from)} to ${nameOf(l.to)}`, said = [text(l.title), text(l.note)].filter(Boolean).join(': ');
         const out = (why) => notDrawn.push(`Link left out (${why}): ${label}${said ? ': ' + said : ''}`);
         if (kind && kind !== 'supports') {
-            add('DDN-EXPLAIN-LINK', `A link kind must be supports: ${kind}`, l.key, true);
+            add('SBN-EXPLAIN-LINK', `A link kind must be supports: ${kind}`, l.key, true);
             out('kind ' + kind);
             continue;
         }
@@ -168,28 +168,28 @@ export function computeExplain(objectsIn, linksIn) {
         const isQuestion = (k) => question?.key === k;
         if ((fe === undefined && fs === undefined && !isQuestion(l.from)) || (te === undefined && ts === undefined && !isQuestion(l.to))) {
             const gone = [l.from, l.to].some(k => dropped.has(k));
-            add('DDN-EXPLAIN-LINK', gone ? 'An end of this link is past the limit and is not read' : 'Both ends of a link must be elements that are read (a question, a concept, a rationale, an alternative or an evidence item)', l.key, true);
+            add('SBN-EXPLAIN-LINK', gone ? 'An end of this link is past the limit and is not read' : 'Both ends of a link must be elements that are read (a question, a concept, a rationale, an alternative or an evidence item)', l.key, true);
             out(gone ? 'an end past the limit' : 'an end that is not read');
             continue;
         }
         if (fe === undefined) {
-            add('DDN-EXPLAIN-LINK', fs !== undefined && te !== undefined ? `A link goes from the evidence to the claim it supports, not the other way: ${label}` : 'A link goes from an evidence item to a rationale or an alternative', l.key, true);
+            add('SBN-EXPLAIN-LINK', fs !== undefined && te !== undefined ? `A link goes from the evidence to the claim it supports, not the other way: ${label}` : 'A link goes from an evidence item to a rationale or an alternative', l.key, true);
             out(fs !== undefined && te !== undefined ? 'written from the claim to the evidence' : 'it does not start at an evidence item');
             continue;
         }
         if (ts === undefined) {
-            add('DDN-EXPLAIN-LINK', te !== undefined ? 'A link goes from an evidence item to a rationale or an alternative, not to evidence' : 'A link goes from an evidence item to a rationale or an alternative', l.key, true);
+            add('SBN-EXPLAIN-LINK', te !== undefined ? 'A link goes from an evidence item to a rationale or an alternative, not to evidence' : 'A link goes from an evidence item to a rationale or an alternative', l.key, true);
             out('it does not end at a rationale or an alternative');
             continue;
         }
         if (!sections[ts].claim) {
-            add('DDN-EXPLAIN-LINK', `A concept has no evidence linked to it: ${sections[ts].title}`, l.key, true);
+            add('SBN-EXPLAIN-LINK', `A concept has no evidence linked to it: ${sections[ts].title}`, l.key, true);
             out('a concept');
             continue;
         }
         const id = fe + ':' + ts;
         if (pairs.has(id)) {
-            add('DDN-EXPLAIN-LINK', `The link from ${label} is written twice`, l.key);
+            add('SBN-EXPLAIN-LINK', `The link from ${label} is written twice`, l.key);
             out('written twice');
             continue;
         }
@@ -208,7 +208,7 @@ export function computeExplain(objectsIn, linksIn) {
         }
     const evidenceOut = evidence.map((e, i) => ({ ...e, claims: claimsOf[i] }));
     if (!sections.length)
-        add('DDN-EXPLAIN-EMPTY', 'No concept, rationale or alternative is written');
+        add('SBN-EXPLAIN-EMPTY', 'No concept, rationale or alternative is written');
     return {
         question, sections: finished, evidence: evidenceOut, links: total,
         unsupported: finished.filter(s => s.claim && !s.links.length).map(s => s.title), unlinked: evidenceOut.flatMap((e, i) => e.claims ? [] : [i]),

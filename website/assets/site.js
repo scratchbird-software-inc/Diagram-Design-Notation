@@ -2,12 +2,12 @@
 (() => {
     'use strict';
     // ----- Interface language: the page's own controls only (navigation, theme, menu, footer, filter counts). The pages'
-    // text is translated where it carries a key (data-ddn-i18n, data-ddn-i18n-html), and shows in English otherwise. The choice is shared with the tools (localStorage ddn.language.v1, ?lang=), and the
-    // languages come from the optional pack (assets/ddn-languages.js). Without it everything stays English.
-    const languageKey = 'ddn.language.v1';
+    // text is translated where it carries a key (data-sbn-i18n, data-sbn-i18n-html), and shows in English otherwise. The choice is shared with the tools (localStorage sbn.language.v1, ?lang=), and the
+    // languages come from the optional pack (assets/sbn-languages.js). Without it everything stays English.
+    const languageKey = 'sbn.language.v1';
     const english = {'web.filter.matching#one': '{count} matching entry', 'web.filter.matching#other': '{count} matching entries'};
     let locale = 'en', messages = {};
-    const index = () => Array.isArray(window.DDN_LANGUAGES) ? window.DDN_LANGUAGES : [];
+    const index = () => Array.isArray(window.SBN_LANGUAGES) ? window.SBN_LANGUAGES : [];
     const parts = tag => { try { const maximal = new Intl.Locale(tag).maximize(); return {language: maximal.language, script: maximal.script || ''}; } catch { return undefined; } };
     /** Same matching as the tools: exact, then the same language (Chinese by script, so zh-TW is Traditional). */
     const match = tag => {
@@ -31,28 +31,28 @@
     };
     /** Put each tagged element's catalogue text on it, remembering its English text so English is always the fallback. */
     function applyLanguage() {
-        for (const element of document.querySelectorAll('[data-ddn-i18n]')) {
-            if (element.dataset.ddnDefault === undefined) element.dataset.ddnDefault = element.textContent;
-            const text = messages[element.dataset.ddnI18n];
-            // data-ddn-params holds the page's own numbers; the template's {name} slots take them.
-            element.textContent = text === undefined ? element.dataset.ddnDefault : element.dataset.ddnParams ? text.replace(/\{(\w+)\}/g, (whole, name) => name in JSON.parse(element.dataset.ddnParams) ? String(JSON.parse(element.dataset.ddnParams)[name]) : whole) : text;
+        for (const element of document.querySelectorAll('[data-sbn-i18n]')) {
+            if (element.dataset.sbnDefault === undefined) element.dataset.sbnDefault = element.textContent;
+            const text = messages[element.dataset.sbnI18n];
+            // data-sbn-params holds the page's own numbers; the template's {name} slots take them.
+            element.textContent = text === undefined ? element.dataset.sbnDefault : element.dataset.sbnParams ? text.replace(/\{(\w+)\}/g, (whole, name) => name in JSON.parse(element.dataset.sbnParams) ? String(JSON.parse(element.dataset.sbnParams)[name]) : whole) : text;
         }
         // A block of page text that may hold inline markup (strong, em, code, a): the catalogue text is checked to carry the same markup.
-        for (const element of document.querySelectorAll('[data-ddn-i18n-html]')) {
-            if (element.dataset.ddnDefaultHtml === undefined) element.dataset.ddnDefaultHtml = element.innerHTML;
-            // data-ddn-params holds the page's own numbers (a download size); the catalogue text names their places as {name}.
-            const text = messages[element.dataset.ddnI18nHtml], params = element.dataset.ddnParams ? JSON.parse(element.dataset.ddnParams) : undefined;
-            element.innerHTML = text === undefined ? element.dataset.ddnDefaultHtml : params ? text.replace(/\{(\w+)\}/g, (whole, name) => name in params ? String(params[name]) : whole) : text;
+        for (const element of document.querySelectorAll('[data-sbn-i18n-html]')) {
+            if (element.dataset.sbnDefaultHtml === undefined) element.dataset.sbnDefaultHtml = element.innerHTML;
+            // data-sbn-params holds the page's own numbers (a download size); the catalogue text names their places as {name}.
+            const text = messages[element.dataset.sbnI18nHtml], params = element.dataset.sbnParams ? JSON.parse(element.dataset.sbnParams) : undefined;
+            element.innerHTML = text === undefined ? element.dataset.sbnDefaultHtml : params ? text.replace(/\{(\w+)\}/g, (whole, name) => name in params ? String(params[name]) : whole) : text;
         }
-        for (const attribute of ['aria-label', 'title', 'alt']) for (const element of document.querySelectorAll(`[data-ddn-i18n-${attribute}]`)) {
-            const store = 'ddnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
+        for (const attribute of ['aria-label', 'title', 'alt']) for (const element of document.querySelectorAll(`[data-sbn-i18n-${attribute}]`)) {
+            const store = 'sbnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
             if (element.dataset[store] === undefined) element.dataset[store] = element.getAttribute(attribute) || '';
-            element.setAttribute(attribute, messages[element.getAttribute(`data-ddn-i18n-${attribute}`)] ?? element.dataset[store]);
+            element.setAttribute(attribute, messages[element.getAttribute(`data-sbn-i18n-${attribute}`)] ?? element.dataset[store]);
         }
         // A sentence with links in it: the template's {name} slots take the page's own link elements, in the new order.
-        for (const element of document.querySelectorAll('[data-ddn-i18n-slots]')) {
+        for (const element of document.querySelectorAll('[data-sbn-i18n-slots]')) {
             if (!element.__slots) element.__slots = {default: element.cloneNode(true), nodes: Object.fromEntries([...element.querySelectorAll('[data-slot]')].map(node => [node.dataset.slot, node]))};
-            const template = messages[element.getAttribute('data-ddn-i18n-slots')];
+            const template = messages[element.getAttribute('data-sbn-i18n-slots')];
             if (template === undefined) { element.replaceChildren(...[...element.__slots.default.childNodes].map(node => node.cloneNode(true)).map(node => { const slot = node.dataset?.slot; return slot ? element.__slots.nodes[slot] : node; })); continue; }
             element.replaceChildren(...template.split(/(\{\w+\})/).filter(Boolean).map(piece => { const slot = /^\{(\w+)\}$/.exec(piece)?.[1]; return slot && element.__slots.nodes[slot] ? element.__slots.nodes[slot] : document.createTextNode(piece); }));
         }
@@ -60,9 +60,9 @@
         document.documentElement.dir = index().find(entry => entry.locale === locale)?.direction || 'ltr';
         applyLanguage.listeners?.forEach(listener => listener());
     }
-    window.DDN_APPLY_LANGUAGE = applyLanguage; // for text the page's own scripts add later (the gallery's cards)
+    window.SBN_APPLY_LANGUAGE = applyLanguage; // for text the page's own scripts add later (the gallery's cards)
     async function useLanguage(next) {
-        const loaded = next === 'en' ? {} : await window.DDN_LOAD_LANGUAGE?.(next);
+        const loaded = next === 'en' ? {} : await window.SBN_LOAD_LANGUAGE?.(next);
         if (next !== 'en' && !loaded) { locale = 'en'; messages = {}; } else { locale = next; messages = loaded; }
         applyLanguage();
         relabelLanguages();
@@ -92,7 +92,7 @@
     void useLanguage(wanted());
     const themes = ['system', 'light', 'dark', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'];
     const darkThemes = ['dark', 'midnight', 'graphite', 'contrast-dark'];
-    const preferenceKey = 'ddn.interface.v1';
+    const preferenceKey = 'sbn.interface.v1';
     const select = document.querySelector('[data-site-theme]');
     // "system" follows the computer: light or dark, and high contrast when more contrast or forced colours are on.
     const media = query => !!window.matchMedia?.(query).matches;
@@ -103,7 +103,7 @@
     if (themes.includes(requested)) theme = requested;
     const themeURL = (value, force = false) => {
         const url = new URL(value, location.href);
-        if (url.origin !== location.origin || !/\/(?:tools\/(?:index\.html|(?:viewer|designer|verifier|studio)\/index\.html)|download\/ddn-converter\.html)$/.test(url.pathname)) return value;
+        if (url.origin !== location.origin || !/\/(?:tools\/(?:index\.html|(?:viewer|designer|verifier|studio)\/index\.html)|download\/sbn-converter\.html)$/.test(url.pathname)) return value;
         if (force || !url.searchParams.has('theme')) url.searchParams.set('theme', theme);
         if (!url.searchParams.has('lang')) { let chosen = null; try { chosen = localStorage.getItem(languageKey); } catch { /* optional */ } if (chosen && chosen !== 'en') url.searchParams.set('lang', chosen); }
         return url.href;

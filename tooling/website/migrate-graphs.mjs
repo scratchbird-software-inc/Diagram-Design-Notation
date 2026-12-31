@@ -1,14 +1,14 @@
 /** Offline website migration from an inspected resolved-model snapshot.
- * This module is never imported by the DDN browser utilities. No legacy parser
+ * This module is never imported by the SBN browser utilities. No legacy parser
  * or renderer is bundled with the recreated website. */
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { convertAppearancePresentation } from './migrate-presentation.mjs';
-const schema = JSON.parse(readFileSync(new URL('../../standard/codex/ddn.schema.json', import.meta.url), 'utf8')).$defs;
+const schema = JSON.parse(readFileSync(new URL('../../standard/codex/sbn.schema.json', import.meta.url), 'utf8')).$defs;
 const own = (v, k) => Object.prototype.hasOwnProperty.call(v, k);
 const object = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 export const stableId = value => String(value);
-export const migratedRef = (id, context = {}) => ({ file: context.file ?? 'main.ddn', id: stableId(id) });
+export const migratedRef = (id, context = {}) => ({ file: context.file ?? 'main.sbnd', id: stableId(id) });
 /** Old wrappers are decoded as values; these are not accepted by the new parser. */
 export function convertValue(value, context = {}) {
     if (Array.isArray(value)) return value.map(v => convertValue(v, context));
@@ -202,7 +202,7 @@ export function convertDefinitions(input, context = {}) {
  * data converter, whose schema chooses the available encoding fields. */
 export function convertView(input, context = {}) {
     const resolved = input.resolved ?? input, original = resolved.view, profiles = original.profiles ?? {}, id = original.local ?? input.view?.id ?? input.view ?? original.id;
-    const view = { id, name: id, title: original.name ?? id, profile: profiles.projection?.profile ?? 'ddn@1' };
+    const view = { id, name: id, title: original.name ?? id, profile: profiles.projection?.profile ?? 'sbn@1' };
     const authored=input.ast?.sections?.flatMap(s=>s.declarations??[]).find(d=>d.type==='view'&&d.id===id);
     const include = [...(original.selected ?? []), ...(original.relations ?? []), ...(original.subdiagrams ?? []).map(sub=>sub.id)];
     view.selection = { include: [...new Set(include)].map(id => migratedRef(id, context)) };
@@ -326,7 +326,7 @@ export function convertGraph(input, context = {}) {
     if (Object.keys(options).length) view.projection = { options };
     const publications = convertPublications(input,context);
     if (publications.length) view.publication = migratedRef(publications[0].id,context);
-    return { version: 'ddn-next-1', definitions, views: [view], publications, appearances: convertAppearances(input, context) };
+    return { version: 'sbnd_v1.00', definitions, views: [view], publications, appearances: convertAppearances(input, context) };
 }
 
 /** Old output profiles become explicitly named reusable publication definitions. */

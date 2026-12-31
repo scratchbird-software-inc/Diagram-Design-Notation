@@ -36,7 +36,7 @@ On a node (`metadata.x_whys`), all optional:
 | `owner` | text | Read on an `action` only. Drawn as written, after the word Owner |
 | `note` | text | A short text drawn in small type under the title |
 
-A `status` on a node that is not a `why` is not drawn (and is the warning `DDN-WHYS-STATUS`). An `owner` on a node that is not an
+A `status` on a node that is not a `why` is not drawn (and is the warning `SBN-WHYS-STATUS`). An `owner` on a node that is not an
 `action` is not drawn and not checked.
 
 ## What is drawn
@@ -61,12 +61,12 @@ The drawing arithmetic is in `standard/presentation/rendering-five-whys.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-WHYS-PROBLEM` | error; for none, an error in a review and a warning while drafting | there are two or more nodes of kind `problem` (error), or none (missing) |
-| `DDN-WHYS-CYCLE` | error | the links go round in a circle: a node can be reached again from itself |
-| `DDN-WHYS-PARENT` | error; for a missing parent, an error in a review and a warning while drafting | a node has two or more different parents (error), the problem has a parent (error), or a node other than the problem has no parent (missing) |
-| `DDN-WHYS-EVIDENCE` | warning | a `why` with status `supported` has no child of kind `evidence` |
-| `DDN-WHYS-ACTION` | warning | an `action` has a parent that is not a `why` with status `supported` |
-| `DDN-WHYS-STATUS` | warning | `status` is set on a node that is not a `why` |
+| `SBN-WHYS-PROBLEM` | error; for none, an error in a review and a warning while drafting | there are two or more nodes of kind `problem` (error), or none (missing) |
+| `SBN-WHYS-CYCLE` | error | the links go round in a circle: a node can be reached again from itself |
+| `SBN-WHYS-PARENT` | error; for a missing parent, an error in a review and a warning while drafting | a node has two or more different parents (error), the problem has a parent (error), or a node other than the problem has no parent (missing) |
+| `SBN-WHYS-EVIDENCE` | warning | a `why` with status `supported` has no child of kind `evidence` |
+| `SBN-WHYS-ACTION` | warning | an `action` has a parent that is not a `why` with status `supported` |
+| `SBN-WHYS-STATUS` | warning | `status` is set on a node that is not a `why` |
 
 A `kind` other than the four words and a `status` other than the three words are errors of the file's schema. There is **deliberately
 no check about the number of levels**, and no wording anywhere in the checks or the drawing says that five levels are needed or that
@@ -84,4 +84,4 @@ the last answer is the root cause.
 - **Fishbone or cause-and-effect categories.** That is a different profile (`fishbone.basic@1`).
 - **Time ordering.** The tree does not say when an answer was found.
 
-Gallery example: `website/examples/basics/159-whys-tree.ddn`.
+Gallery example: `website/examples/basics/159-whys-tree.sbnd`.

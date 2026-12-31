@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:external"
     with
@@ -54,139 +54,139 @@ publication "publication:software"
             minimum_text 10.666666666666666
 
 
-element "ddn.enterprise.readiness::gates.issue001" as "rule"
+element "sbn.enterprise.readiness::gates.issue001" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue001"
+        id "sbn.enterprise.readiness::gates.issue001"
         title "Automatic grid routes through an unrelated object"
         description "Native obstacle-aware router; A→C avoids intervening B. Pins and infeasible clearances fail explicitly."
         metadata
             x_requirement
-                id "ERP-DDN-001"
-                owner "DDN layout maintainer"
+                id "ERP-SBN-001"
+                owner "SBN layout maintainer"
                 acceptance "Native core routes the three-node counterexample without any unrelated box intersection; test adversarial ports and dense fields."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue002" as "rule"
+element "sbn.enterprise.readiness::gates.issue002" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue002"
+        id "sbn.enterprise.readiness::gates.issue002"
         title "Shared connector tracks and callout interference remain"
         description "Independent endpoint lanes, reserved ports and callout corridors; independent full-corpus scanner is now an error gate."
         metadata
             x_requirement
-                id "ERP-DDN-002"
-                owner "DDN renderer maintainer / technical writer"
+                id "ERP-SBN-002"
+                owner "SBN renderer maintainer / technical writer"
                 acceptance "Distinguish shared port stubs from unrelated shared trunks, then require unique visible signatures and zero unrelated-callout masking across the corpus."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue003" as "rule"
+element "sbn.enterprise.readiness::gates.issue003" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue003"
+        id "sbn.enterprise.readiness::gates.issue003"
         title "Relationship endpoint compatibility is not enforced"
         description "Every relation has executable endpoint-kind/member/self constraints. Invalid known kind pairs fail before drawing."
         metadata
             x_requirement
-                id "ERP-DDN-003"
+                id "ERP-SBN-003"
                 owner "Language/compiler maintainer"
                 acceptance "Reject invalid endpoint-kind pairs and preserve valid vendor-extension fallbacks without silently guessing."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue004" as "rule"
+element "sbn.enterprise.readiness::gates.issue004" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue004"
+        id "sbn.enterprise.readiness::gates.issue004"
         title "Extension business metadata is preserved but not validated"
         description "Registered typed extension validators reject malformed data. Unknown extensions are warned or rejected by strict mode."
         metadata
             x_requirement
-                id "ERP-DDN-004"
+                id "ERP-SBN-004"
                 owner "Language/ERP schema reviewers"
                 acceptance "Reject malformed typed metadata, unknown semantics and invalid compound references, with field-level diagnostics."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue005" as "rule"
+element "sbn.enterprise.readiness::gates.issue005" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue005"
+        id "sbn.enterprise.readiness::gates.issue005"
         title "Requested domain display is ignored"
         description "Domain/datatype display resolves names without changing model identities."
         metadata
             x_requirement
-                id "ERP-DDN-005"
-                owner "DDN renderer maintainer"
+                id "ERP-SBN-005"
+                owner "SBN renderer maintainer"
                 acceptance "A visible domain badge/text resolves to the correct stable domain; toggling it preserves model hash."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue006" as "rule"
+element "sbn.enterprise.readiness::gates.issue006" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue006"
+        id "sbn.enterprise.readiness::gates.issue006"
         title "fit:none with overflow:error can silently clip content"
         description "Every implemented fit mode checks bounds and final text size; embedding/inline sizes are checked. Unsupported pagination is rejected."
         metadata
             x_requirement
-                id "ERP-DDN-006"
+                id "ERP-SBN-006"
                 owner "Publication maintainer"
                 acceptance "Reject or reflow every out-of-bounds element/label under overflow:error; no hidden clipping in print."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue007" as "rule"
+element "sbn.enterprise.readiness::gates.issue007" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue007"
+        id "sbn.enterprise.readiness::gates.issue007"
         title "Scalable fonts and accurate text measurement remain unsupported"
         description "Variable base sizes and browser/pinned measurements are implemented; unknown runs have explicit warnings or fail under metrics:required. Cross-machine font/bidi qualification remains external."
         metadata
             x_requirement
-                id "ERP-DDN-007"
+                id "ERP-SBN-007"
                 owner "Typography/accessibility reviewer"
                 acceptance "Measure resolved fonts and actual text runs; verify final embedding scale, Unicode shaping and no overflow in Chrome and Firefox."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue008" as "rule"
+element "sbn.enterprise.readiness::gates.issue008" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue008"
+        id "sbn.enterprise.readiness::gates.issue008"
         title "Hidden detail remains in a full semantic export"
         description "Shared allowlist export projector is used by SVG, JSON, CLI and editor. Hidden private source is not mistaken for public output."
         metadata
             x_requirement
-                id "ERP-DDN-008"
+                id "ERP-SBN-008"
                 owner "Security/privacy reviewer"
                 acceptance "Authorized export closure excludes protected fields, examples and metadata from SVG/JSON/source/tooltips, with negative tests."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue009" as "rule"
+element "sbn.enterprise.readiness::gates.issue009" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue009"
+        id "sbn.enterprise.readiness::gates.issue009"
         title "Nested field syntax is not yet executable"
         description "Recursive fields have stable path/parent/depth identities and member endpoints. Variant/presence/null declarations remain explicit."
         metadata
             x_requirement
-                id "ERP-DDN-009"
+                id "ERP-SBN-009"
                 owner "Language maintainer"
                 acceptance "Validate/render nested arrays, variants and optional/null states with stable field-level endpoints."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue010" as "rule"
+element "sbn.enterprise.readiness::gates.issue010" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue010"
+        id "sbn.enterprise.readiness::gates.issue010"
         title "Layered layout appears in the specification but is rejected"
         description "Native grid/manual/layered/tree/mindmap/grouped algorithms; executable capability manifest prevents unsupported enum drift."
         metadata
             x_requirement
-                id "ERP-DDN-010"
+                id "ERP-SBN-010"
                 owner "Specification editor"
                 acceptance "Every documented enum value has an implemented conformance level or explicit unsupported status."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue011" as "rule"
+element "sbn.enterprise.readiness::gates.issue011" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue011"
+        id "sbn.enterprise.readiness::gates.issue011"
         title "Derived datasets were initially labeled authoritative"
         description "Corrected role/workload mapping; regression checks now cover projections and analytic facts."
         metadata
@@ -197,9 +197,9 @@ element "ddn.enterprise.readiness::gates.issue011" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue012" as "rule"
+element "sbn.enterprise.readiness::gates.issue012" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue012"
+        id "sbn.enterprise.readiness::gates.issue012"
         title "Finished-goods sample drifted from loaded labor costing"
         description "Corrected source/generator and explicit expected stock value630 check."
         metadata
@@ -210,9 +210,9 @@ element "ddn.enterprise.readiness::gates.issue012" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue013" as "rule"
+element "sbn.enterprise.readiness::gates.issue013" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue013"
+        id "sbn.enterprise.readiness::gates.issue013"
         title "Minute fields shared an elapsed-seconds domain"
         description "Added explicit elapsed-minute domain; named minute fields now bind it."
         metadata
@@ -223,11 +223,11 @@ element "ddn.enterprise.readiness::gates.issue013" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue014" as "rule"
+element "sbn.enterprise.readiness::gates.issue014" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue014"
+        id "sbn.enterprise.readiness::gates.issue014"
         title "Same-company keys do not cover all cross-entity affinity rules"
-        description "Affinity rules and their enforcement belong to the target engine, not to DDN. Target-engine race/affinity enforcement is still unverified."
+        description "Affinity rules and their enforcement belong to the target engine, not to SBN. Target-engine race/affinity enforcement is still unverified."
         metadata
             x_requirement
                 id "ERP-MOD-014"
@@ -236,11 +236,11 @@ element "ddn.enterprise.readiness::gates.issue014" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue015" as "rule"
+element "sbn.enterprise.readiness::gates.issue015" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue015"
+        id "sbn.enterprise.readiness::gates.issue015"
         title "Cross-database references require durable reconciliation"
-        description "Idempotency, state outcomes, timeouts, compensation and evidence belong to the services, not to DDN. Real cross-service recovery remains unverified."
+        description "Idempotency, state outcomes, timeouts, compensation and evidence belong to the services, not to SBN. Real cross-service recovery remains unverified."
         metadata
             x_requirement
                 id "ERP-MOD-015"
@@ -249,9 +249,9 @@ element "ddn.enterprise.readiness::gates.issue015" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue016" as "rule"
+element "sbn.enterprise.readiness::gates.issue016" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue016"
+        id "sbn.enterprise.readiness::gates.issue016"
         title "Jurisdictional accounting/payroll/privacy policies not approved"
         description "Explicit required gate: approved jurisdiction policies and genuine expert evidence are absent; no diagram can manufacture them."
         metadata
@@ -262,11 +262,11 @@ element "ddn.enterprise.readiness::gates.issue016" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue017" as "rule"
+element "sbn.enterprise.readiness::gates.issue017" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue017"
+        id "sbn.enterprise.readiness::gates.issue017"
         title "Full temporal/uniqueness/mutation enforcement is not implemented"
-        description "Uniqueness, half-open interval and immutable-state rules belong to the database, not to DDN. Production database migrations remain review-only."
+        description "Uniqueness, half-open interval and immutable-state rules belong to the database, not to SBN. Production database migrations remain review-only."
         metadata
             x_requirement
                 id "ERP-MOD-017"
@@ -275,9 +275,9 @@ element "ddn.enterprise.readiness::gates.issue017" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue018" as "rule"
+element "sbn.enterprise.readiness::gates.issue018" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue018"
+        id "sbn.enterprise.readiness::gates.issue018"
         title "No distributed load, broker, bank or restore drill has run"
         description "Required operational evidence remains absent. No live broker, bank, load or restore drill is claimed."
         metadata
@@ -288,11 +288,11 @@ element "ddn.enterprise.readiness::gates.issue018" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue019" as "rule"
+element "sbn.enterprise.readiness::gates.issue019" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue019"
+        id "sbn.enterprise.readiness::gates.issue019"
         title "UI/report requirements are not finished executable applications"
-        description "Report grain and cutoffs belong to the reporting system, not to DDN. The ERP screens and reports remain specifications/wireframes, not finished applications."
+        description "Report grain and cutoffs belong to the reporting system, not to SBN. The ERP screens and reports remain specifications/wireframes, not finished applications."
         metadata
             x_requirement
                 id "ERP-APP-019"
@@ -301,37 +301,37 @@ element "ddn.enterprise.readiness::gates.issue019" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue020" as "rule"
+element "sbn.enterprise.readiness::gates.issue020" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue020"
+        id "sbn.enterprise.readiness::gates.issue020"
         title "DFD steps are not an executable workflow or formal balanced DFD certification"
         description "Balanced port/payload contracts and bounded branch/guard/retry fixtures added. Not an orchestration runtime or formal DFD certification."
         metadata
             x_requirement
-                id "ERP-DDN-020"
-                owner "Process analyst / DDN standards reviewer"
+                id "ERP-SBN-020"
+                owner "Process analyst / SBN standards reviewer"
                 acceptance "Guard/branch/loop and boundary-balance fixtures including missing, duplicated and incompatible ports."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue021" as "rule"
+element "sbn.enterprise.readiness::gates.issue021" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue021"
+        id "sbn.enterprise.readiness::gates.issue021"
         title "Mind-map and obstacle avoidance use a case-specific hint generator"
         description "Native mindmap/tree/layered placement replaces the case-only helper. Current enterprise sources contain no generated placement/waypoint blocks."
         metadata
             x_requirement
-                id "ERP-DDN-021"
-                owner "DDN layout maintainer"
+                id "ERP-SBN-021"
+                owner "SBN layout maintainer"
                 acceptance "Native reusable layout presets, deterministic stability and explicit failure diagnostics across unrelated inputs."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue022" as "rule"
+element "sbn.enterprise.readiness::gates.issue022" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue022"
+        id "sbn.enterprise.readiness::gates.issue022"
         title "Hash-chain fixture is not tamper-proof evidence custody"
-        description "Anchor, key, retention, hold and evidence custody belong to the operating organisation, not to DDN; real custody and privileged-administrator testing remain required."
+        description "Anchor, key, retention, hold and evidence custody belong to the operating organisation, not to SBN; real custody and privileged-administrator testing remain required."
         metadata
             x_requirement
                 id "ERP-SEC-022"
@@ -340,9 +340,9 @@ element "ddn.enterprise.readiness::gates.issue022" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue023" as "rule"
+element "sbn.enterprise.readiness::gates.issue023" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue023"
+        id "sbn.enterprise.readiness::gates.issue023"
         title "Specialized financial/manufacturing algorithms remain bounded"
         description "Specialized algorithms remain subject to scoped fixtures and policy approval; labels are not implementation evidence."
         metadata
@@ -353,9 +353,9 @@ element "ddn.enterprise.readiness::gates.issue023" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue024" as "rule"
+element "sbn.enterprise.readiness::gates.issue024" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue024"
+        id "sbn.enterprise.readiness::gates.issue024"
         title "No independent professional signoff yet"
         description "Independent reviewer slots remain blank. Author tests do not sign on behalf of accountants, SREs, auditors or privacy counsel."
         metadata
@@ -366,22 +366,22 @@ element "ddn.enterprise.readiness::gates.issue024" as "rule"
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue025" as "rule"
+element "sbn.enterprise.readiness::gates.issue025" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue025"
+        id "sbn.enterprise.readiness::gates.issue025"
         title "Whole-model A4 output correctly rejected"
         description "Readability guard retained. Bounded linked views replace illegible whole-model paper output."
         metadata
             x_requirement
-                id "ERP-DDN-025"
+                id "ERP-SBN-025"
                 owner "Technical writer"
-                acceptance "Retain rejection fixture and verify additional page/fit modes under ERP-DDN-006."
+                acceptance "Retain rejection fixture and verify additional page/fit modes under ERP-SBN-006."
                 state "required"
 
 
-element "ddn.enterprise.readiness::gates.issue026" as "rule"
+element "sbn.enterprise.readiness::gates.issue026" as "rule"
     with
-        id "ddn.enterprise.readiness::gates.issue026"
+        id "sbn.enterprise.readiness::gates.issue026"
         title "Findings filter option was malformed during initial build"
         description "Corrected the HTML source and added explicit count/filter browser regression checks. Normal HTTP navigation is independently blocked by the test environment and is not counted as application success."
         metadata
@@ -392,30 +392,30 @@ element "ddn.enterprise.readiness::gates.issue026" as "rule"
                 state "required"
 
 
-view "external" as "ddn@1"
+view "external" as "sbn@1"
     with
         id "external"
         title "External gates / required evidence"
         selection
             include
                 item
-                    id "ddn.enterprise.readiness::gates.issue014"
+                    id "sbn.enterprise.readiness::gates.issue014"
                 item
-                    id "ddn.enterprise.readiness::gates.issue015"
+                    id "sbn.enterprise.readiness::gates.issue015"
                 item
-                    id "ddn.enterprise.readiness::gates.issue016"
+                    id "sbn.enterprise.readiness::gates.issue016"
                 item
-                    id "ddn.enterprise.readiness::gates.issue017"
+                    id "sbn.enterprise.readiness::gates.issue017"
                 item
-                    id "ddn.enterprise.readiness::gates.issue018"
+                    id "sbn.enterprise.readiness::gates.issue018"
                 item
-                    id "ddn.enterprise.readiness::gates.issue019"
+                    id "sbn.enterprise.readiness::gates.issue019"
                 item
-                    id "ddn.enterprise.readiness::gates.issue022"
+                    id "sbn.enterprise.readiness::gates.issue022"
                 item
-                    id "ddn.enterprise.readiness::gates.issue023"
+                    id "sbn.enterprise.readiness::gates.issue023"
                 item
-                    id "ddn.enterprise.readiness::gates.issue024"
+                    id "sbn.enterprise.readiness::gates.issue024"
         layout
             algorithm "grid"
             gap 80
@@ -426,82 +426,82 @@ view "external" as "ddn@1"
         publication
             id "publication:external"
 
-    use "ddn.enterprise.readiness::gates.issue014" named "appearance:external:ddn.enterprise.readiness::gates.issue014"
+    use "sbn.enterprise.readiness::gates.issue014" named "appearance:external:sbn.enterprise.readiness::gates.issue014"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue014"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue014"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue015" named "appearance:external:ddn.enterprise.readiness::gates.issue015"
+    use "sbn.enterprise.readiness::gates.issue015" named "appearance:external:sbn.enterprise.readiness::gates.issue015"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue015"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue015"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue016" named "appearance:external:ddn.enterprise.readiness::gates.issue016"
+    use "sbn.enterprise.readiness::gates.issue016" named "appearance:external:sbn.enterprise.readiness::gates.issue016"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue016"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue016"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue017" named "appearance:external:ddn.enterprise.readiness::gates.issue017"
+    use "sbn.enterprise.readiness::gates.issue017" named "appearance:external:sbn.enterprise.readiness::gates.issue017"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue017"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue017"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue018" named "appearance:external:ddn.enterprise.readiness::gates.issue018"
+    use "sbn.enterprise.readiness::gates.issue018" named "appearance:external:sbn.enterprise.readiness::gates.issue018"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue018"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue018"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue019" named "appearance:external:ddn.enterprise.readiness::gates.issue019"
+    use "sbn.enterprise.readiness::gates.issue019" named "appearance:external:sbn.enterprise.readiness::gates.issue019"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue019"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue019"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue022" named "appearance:external:ddn.enterprise.readiness::gates.issue022"
+    use "sbn.enterprise.readiness::gates.issue022" named "appearance:external:sbn.enterprise.readiness::gates.issue022"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue022"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue022"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue023" named "appearance:external:ddn.enterprise.readiness::gates.issue023"
+    use "sbn.enterprise.readiness::gates.issue023" named "appearance:external:sbn.enterprise.readiness::gates.issue023"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue023"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue023"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue024" named "appearance:external:ddn.enterprise.readiness::gates.issue024"
+    use "sbn.enterprise.readiness::gates.issue024" named "appearance:external:sbn.enterprise.readiness::gates.issue024"
         with
-            id "appearance:external:ddn.enterprise.readiness::gates.issue024"
+            id "appearance:external:sbn.enterprise.readiness::gates.issue024"
             body "notes"
 
 
-view "software" as "ddn@1"
+view "software" as "sbn@1"
     with
         id "software"
         title "Software changes / independent review checklist"
         selection
             include
                 item
-                    id "ddn.enterprise.readiness::gates.issue001"
+                    id "sbn.enterprise.readiness::gates.issue001"
                 item
-                    id "ddn.enterprise.readiness::gates.issue002"
+                    id "sbn.enterprise.readiness::gates.issue002"
                 item
-                    id "ddn.enterprise.readiness::gates.issue003"
+                    id "sbn.enterprise.readiness::gates.issue003"
                 item
-                    id "ddn.enterprise.readiness::gates.issue004"
+                    id "sbn.enterprise.readiness::gates.issue004"
                 item
-                    id "ddn.enterprise.readiness::gates.issue005"
+                    id "sbn.enterprise.readiness::gates.issue005"
                 item
-                    id "ddn.enterprise.readiness::gates.issue006"
+                    id "sbn.enterprise.readiness::gates.issue006"
                 item
-                    id "ddn.enterprise.readiness::gates.issue007"
+                    id "sbn.enterprise.readiness::gates.issue007"
                 item
-                    id "ddn.enterprise.readiness::gates.issue008"
+                    id "sbn.enterprise.readiness::gates.issue008"
                 item
-                    id "ddn.enterprise.readiness::gates.issue009"
+                    id "sbn.enterprise.readiness::gates.issue009"
                 item
-                    id "ddn.enterprise.readiness::gates.issue010"
+                    id "sbn.enterprise.readiness::gates.issue010"
                 item
-                    id "ddn.enterprise.readiness::gates.issue020"
+                    id "sbn.enterprise.readiness::gates.issue020"
                 item
-                    id "ddn.enterprise.readiness::gates.issue021"
+                    id "sbn.enterprise.readiness::gates.issue021"
         layout
             algorithm "grid"
             gap 80
@@ -512,62 +512,62 @@ view "software" as "ddn@1"
         publication
             id "publication:software"
 
-    use "ddn.enterprise.readiness::gates.issue001" named "appearance:software:ddn.enterprise.readiness::gates.issue001"
+    use "sbn.enterprise.readiness::gates.issue001" named "appearance:software:sbn.enterprise.readiness::gates.issue001"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue001"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue001"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue002" named "appearance:software:ddn.enterprise.readiness::gates.issue002"
+    use "sbn.enterprise.readiness::gates.issue002" named "appearance:software:sbn.enterprise.readiness::gates.issue002"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue002"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue002"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue003" named "appearance:software:ddn.enterprise.readiness::gates.issue003"
+    use "sbn.enterprise.readiness::gates.issue003" named "appearance:software:sbn.enterprise.readiness::gates.issue003"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue003"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue003"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue004" named "appearance:software:ddn.enterprise.readiness::gates.issue004"
+    use "sbn.enterprise.readiness::gates.issue004" named "appearance:software:sbn.enterprise.readiness::gates.issue004"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue004"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue004"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue005" named "appearance:software:ddn.enterprise.readiness::gates.issue005"
+    use "sbn.enterprise.readiness::gates.issue005" named "appearance:software:sbn.enterprise.readiness::gates.issue005"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue005"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue005"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue006" named "appearance:software:ddn.enterprise.readiness::gates.issue006"
+    use "sbn.enterprise.readiness::gates.issue006" named "appearance:software:sbn.enterprise.readiness::gates.issue006"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue006"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue006"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue007" named "appearance:software:ddn.enterprise.readiness::gates.issue007"
+    use "sbn.enterprise.readiness::gates.issue007" named "appearance:software:sbn.enterprise.readiness::gates.issue007"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue007"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue007"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue008" named "appearance:software:ddn.enterprise.readiness::gates.issue008"
+    use "sbn.enterprise.readiness::gates.issue008" named "appearance:software:sbn.enterprise.readiness::gates.issue008"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue008"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue008"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue009" named "appearance:software:ddn.enterprise.readiness::gates.issue009"
+    use "sbn.enterprise.readiness::gates.issue009" named "appearance:software:sbn.enterprise.readiness::gates.issue009"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue009"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue009"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue010" named "appearance:software:ddn.enterprise.readiness::gates.issue010"
+    use "sbn.enterprise.readiness::gates.issue010" named "appearance:software:sbn.enterprise.readiness::gates.issue010"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue010"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue010"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue020" named "appearance:software:ddn.enterprise.readiness::gates.issue020"
+    use "sbn.enterprise.readiness::gates.issue020" named "appearance:software:sbn.enterprise.readiness::gates.issue020"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue020"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue020"
             body "notes"
 
-    use "ddn.enterprise.readiness::gates.issue021" named "appearance:software:ddn.enterprise.readiness::gates.issue021"
+    use "sbn.enterprise.readiness::gates.issue021" named "appearance:software:sbn.enterprise.readiness::gates.issue021"
         with
-            id "appearance:software:ddn.enterprise.readiness::gates.issue021"
+            id "appearance:software:sbn.enterprise.readiness::gates.issue021"
             body "notes"

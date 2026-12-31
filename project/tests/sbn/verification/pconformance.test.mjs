@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/pconformance.js')));
-const example=readFileSync('website/examples/basics/223-process-conformance.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/pconformance.js')));
+const example=readFileSync('website/examples/basics/223-process-conformance.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -17,7 +17,7 @@ const meta=(x,pad)=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=
 const el=(id,title,x)=>`    element ${id} as object${title?' : '+title:''}\n        with\n${meta(x,12)}\n`;
 const step=(from,to,activity,x={})=>`    connect ${from} to ${to} as assoc\n        with\n${meta({kind:'step',activity,...x},12)}\n`;
 const state=(id,title,x={})=>el(id,title,{kind:'state',...x}),event=(id,c,activity,at,x={})=>el(id,undefined,{kind:'event',case:c,activity,at,...x});
-const view=(...parts)=>`version ddn-next-1\n\nview V as process.conformance@1\n    with\n        id "v"\n        title "A process"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as process.conformance@1\n    with\n        id "v"\n        title "A process"\n${parts.join('')}`;
 const ok=state('R','Received',{initial:'yes'})+state('P','Paid',{final:'yes'})+event('E1','C1','Pay','2026-03-02T09:00')+step('R','P','Pay');
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
 // The input of the module for the worked example (the same data as the conformance case pconf-worked and the chapter).
@@ -77,37 +77,37 @@ test('the states: a title that no other has, flags',()=>{
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-PCONFORMANCE-KIND',ok+el('X1','Unfinished',{note:'no kind'})],
-  ['DDN-PCONFORMANCE-EVENT',ok+event('E9','C9','Pay',undefined)],
-  ['DDN-PCONFORMANCE-EVENT',ok+event('E9',undefined,'Pay','2026-03-02')],
-  ['DDN-PCONFORMANCE-EVENT',ok+event('E9','C9',undefined,'2026-03-02')],
-  ['DDN-PCONFORMANCE-STATE',ok+el('S9',undefined,{kind:'state'})],
-  ['DDN-PCONFORMANCE-STEP',ok+state('Q','Queued')+step('R','Q',undefined)],
+  ['SBN-PCONFORMANCE-KIND',ok+el('X1','Unfinished',{note:'no kind'})],
+  ['SBN-PCONFORMANCE-EVENT',ok+event('E9','C9','Pay',undefined)],
+  ['SBN-PCONFORMANCE-EVENT',ok+event('E9',undefined,'Pay','2026-03-02')],
+  ['SBN-PCONFORMANCE-EVENT',ok+event('E9','C9',undefined,'2026-03-02')],
+  ['SBN-PCONFORMANCE-STATE',ok+el('S9',undefined,{kind:'state'})],
+  ['SBN-PCONFORMANCE-STEP',ok+state('Q','Queued')+step('R','Q',undefined)],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
- for(const [name,parts] of [['no initial',state('R','Received')+state('P','Paid',{final:'yes'})],['no final',state('R','Received',{initial:'yes'})+state('P','Paid')]]){const d=await draft(parts),r=await run(parts);assert.equal(sev(d,'DDN-PCONFORMANCE-MODEL'),'warning',name);assert.equal(sev(r,'DDN-PCONFORMANCE-MODEL'),'error',name);}
- const bare=`version ddn-next-1\n\nview V as process.conformance@1\n    with\n        id "v"\n${ok}`,d=await verify(bare,'semantic'),r=await verify(bare,'review');
- assert.equal(sev(d,'DDN-PCONFORMANCE-TITLE'),'warning');assert.equal(sev(r,'DDN-PCONFORMANCE-TITLE'),'error');
+ for(const [name,parts] of [['no initial',state('R','Received')+state('P','Paid',{final:'yes'})],['no final',state('R','Received',{initial:'yes'})+state('P','Paid')]]){const d=await draft(parts),r=await run(parts);assert.equal(sev(d,'SBN-PCONFORMANCE-MODEL'),'warning',name);assert.equal(sev(r,'SBN-PCONFORMANCE-MODEL'),'error',name);}
+ const bare=`version sbnd_v1.00\n\nview V as process.conformance@1\n    with\n        id "v"\n${ok}`,d=await verify(bare,'semantic'),r=await verify(bare,'review');
+ assert.equal(sev(d,'SBN-PCONFORMANCE-TITLE'),'warning');assert.equal(sev(r,'SBN-PCONFORMANCE-TITLE'),'error');
 });
 test('each wrong value is an error and each other rule gives its code and severity',async()=>{
  assert.deepEqual(codes(await run(ok)),[]);
  const cases=[
-  ['DDN-PCONFORMANCE-KIND','error',ok+el('X1','Odd',{kind:'task'})],
-  ['DDN-PCONFORMANCE-KIND','warning',ok+state('Q','Queued',{case:'C1'})],
-  ['DDN-PCONFORMANCE-EVENT','error',ok+event('E9','C9','Pay','2026-02-30')],
-  ['DDN-PCONFORMANCE-EVENT','error',ok+event('E9','C9','Pay','2026-03-02T09:00',{start:'2026-03-02T10:00'})],
-  ['DDN-PCONFORMANCE-EVENT','warning',ok+el('E9','Paid by card',{kind:'event',case:'C9',activity:'Pay',at:'2026-03-02'})],
-  ['DDN-PCONFORMANCE-STATE','error',ok+state('Q','received')],
-  ['DDN-PCONFORMANCE-STATE','error',ok+state('Q','Queued',{final:'true'})],
-  ['DDN-PCONFORMANCE-MODEL','error',ok+state('Q','Queued',{initial:'yes'})],
-  ['DDN-PCONFORMANCE-STEP','error',ok+state('Q','Queued')+step('R','Q','Pay')],
-  ['DDN-PCONFORMANCE-STEP','error',ok+step('R','E1','Go')],
-  ['DDN-PCONFORMANCE-STEP','error',ok+step('R','P','Other',{kind:'flow'})],
+  ['SBN-PCONFORMANCE-KIND','error',ok+el('X1','Odd',{kind:'task'})],
+  ['SBN-PCONFORMANCE-KIND','warning',ok+state('Q','Queued',{case:'C1'})],
+  ['SBN-PCONFORMANCE-EVENT','error',ok+event('E9','C9','Pay','2026-02-30')],
+  ['SBN-PCONFORMANCE-EVENT','error',ok+event('E9','C9','Pay','2026-03-02T09:00',{start:'2026-03-02T10:00'})],
+  ['SBN-PCONFORMANCE-EVENT','warning',ok+el('E9','Paid by card',{kind:'event',case:'C9',activity:'Pay',at:'2026-03-02'})],
+  ['SBN-PCONFORMANCE-STATE','error',ok+state('Q','received')],
+  ['SBN-PCONFORMANCE-STATE','error',ok+state('Q','Queued',{final:'true'})],
+  ['SBN-PCONFORMANCE-MODEL','error',ok+state('Q','Queued',{initial:'yes'})],
+  ['SBN-PCONFORMANCE-STEP','error',ok+state('Q','Queued')+step('R','Q','Pay')],
+  ['SBN-PCONFORMANCE-STEP','error',ok+step('R','E1','Go')],
+  ['SBN-PCONFORMANCE-STEP','error',ok+step('R','P','Other',{kind:'flow'})],
  ];
  for(const [code,severity,...parts] of cases){const r=await run(...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics));assert.equal(sev(r,code),severity,code+' '+parts.join('').slice(-200));const d=await draft(...parts);assert.equal(sev(d,code),severity,code+' while drafting');}
- const empty=await verify(`version ddn-next-1\n\nview V as process.conformance@1\n    with\n        id "v"\n        title "A process"\n`);assert.equal(sev(empty,'DDN-PCONFORMANCE-EMPTY'),'warning');
+ const empty=await verify(`version sbnd_v1.00\n\nview V as process.conformance@1\n    with\n        id "v"\n        title "A process"\n`);assert.equal(sev(empty,'SBN-PCONFORMANCE-EMPTY'),'warning');
 });
 test('the module reports every code of the rules',()=>{
  const seen=new Set([...worked({p:{title:' RECEIVED '}}).issues,...worked({'C1-0':{at:'x'}}).issues,...worked({},[['t1','r','C1-0','Go']]).issues,...worked({r:{initial:undefined}}).issues,...q.computePconformance([],[],'').issues,...q.computePconformance([{key:'k',title:'x',kind:'task'}],[],'').issues,...q.computePconformance([{key:'a',title:'a',kind:'state',members:['b']},{key:'b',title:'b',kind:'state'}],[],'T').issues].map(i=>i.code));
- assert.deepEqual([...seen].sort(),['DDN-PCONFORMANCE-EMPTY','DDN-PCONFORMANCE-EVENT','DDN-PCONFORMANCE-KIND','DDN-PCONFORMANCE-MODEL','DDN-PCONFORMANCE-OUTSIDE','DDN-PCONFORMANCE-STATE','DDN-PCONFORMANCE-STEP','DDN-PCONFORMANCE-TITLE']);
+ assert.deepEqual([...seen].sort(),['SBN-PCONFORMANCE-EMPTY','SBN-PCONFORMANCE-EVENT','SBN-PCONFORMANCE-KIND','SBN-PCONFORMANCE-MODEL','SBN-PCONFORMANCE-OUTSIDE','SBN-PCONFORMANCE-STATE','SBN-PCONFORMANCE-STEP','SBN-PCONFORMANCE-TITLE']);
 });

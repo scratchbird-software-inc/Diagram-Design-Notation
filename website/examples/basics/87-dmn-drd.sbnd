@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:drd"
     with
@@ -44,21 +44,21 @@ publication "publication:table_collect"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.dmn::d.claim" as "dmn.inputdata"
+element "sbn.examples.dmn::d.claim" as "dmn.inputdata"
     with
-        id "ddn.examples.dmn::d.claim"
+        id "sbn.examples.dmn::d.claim"
         title "Claim data"
 
 
-element "ddn.examples.dmn::d.policy" as "dmn.knowledgesource"
+element "sbn.examples.dmn::d.policy" as "dmn.knowledgesource"
     with
-        id "ddn.examples.dmn::d.policy"
+        id "sbn.examples.dmn::d.policy"
         title "Claims policy manual"
 
 
-element "ddn.examples.dmn::d.route" as "dmn.decision"
+element "sbn.examples.dmn::d.route" as "dmn.decision"
     with
-        id "ddn.examples.dmn::d.route"
+        id "sbn.examples.dmn::d.route"
         title "Route claim"
         metadata
             x_subdiagram
@@ -68,9 +68,9 @@ element "ddn.examples.dmn::d.route" as "dmn.decision"
                 text "if severity = high then senior review else standard"
 
 
-element "ddn.examples.dmn::d.feerules" as "dmn.bkm"
+element "sbn.examples.dmn::d.feerules" as "dmn.bkm"
     with
-        id "ddn.examples.dmn::d.feerules"
+        id "sbn.examples.dmn::d.feerules"
         title "Fee schedule"
         metadata
             x_boxed
@@ -84,80 +84,80 @@ element "ddn.examples.dmn::d.feerules" as "dmn.bkm"
                         text "80"
 
 
-element "ddn.examples.dmn::d.svc" as "dmn.decisionservice"
+element "sbn.examples.dmn::d.svc" as "dmn.decisionservice"
     with
-        id "ddn.examples.dmn::d.svc"
+        id "sbn.examples.dmn::d.svc"
         title "Claim handling service"
 
 
-relation "ddn.examples.dmn::d.i1" as "dmn.inforeq"
+relation "sbn.examples.dmn::d.i1" as "dmn.inforeq"
     with
-        id "ddn.examples.dmn::d.i1"
+        id "sbn.examples.dmn::d.i1"
         title "Information requirement"
         endpoints
             item
                 definition
-                    id "ddn.examples.dmn::d.claim"
+                    id "sbn.examples.dmn::d.claim"
             item
                 definition
-                    id "ddn.examples.dmn::d.route"
+                    id "sbn.examples.dmn::d.route"
 
 
-relation "ddn.examples.dmn::d.k1" as "dmn.knowledgereq"
+relation "sbn.examples.dmn::d.k1" as "dmn.knowledgereq"
     with
-        id "ddn.examples.dmn::d.k1"
+        id "sbn.examples.dmn::d.k1"
         title "Knowledge requirement"
         endpoints
             item
                 definition
-                    id "ddn.examples.dmn::d.feerules"
+                    id "sbn.examples.dmn::d.feerules"
             item
                 definition
-                    id "ddn.examples.dmn::d.route"
+                    id "sbn.examples.dmn::d.route"
 
 
-relation "ddn.examples.dmn::d.a1" as "dmn.authorityreq"
+relation "sbn.examples.dmn::d.a1" as "dmn.authorityreq"
     with
-        id "ddn.examples.dmn::d.a1"
+        id "sbn.examples.dmn::d.a1"
         title "Authority requirement"
         endpoints
             item
                 definition
-                    id "ddn.examples.dmn::d.policy"
+                    id "sbn.examples.dmn::d.policy"
             item
                 definition
-                    id "ddn.examples.dmn::d.feerules"
+                    id "sbn.examples.dmn::d.feerules"
 
 
-relation "ddn.examples.dmn::d.a2" as "dmn.authorityreq"
+relation "sbn.examples.dmn::d.a2" as "dmn.authorityreq"
     with
-        id "ddn.examples.dmn::d.a2"
+        id "sbn.examples.dmn::d.a2"
         title "Authority requirement"
         endpoints
             item
                 definition
-                    id "ddn.examples.dmn::d.policy"
+                    id "sbn.examples.dmn::d.policy"
             item
                 definition
-                    id "ddn.examples.dmn::d.route"
+                    id "sbn.examples.dmn::d.route"
 
 
-relation "ddn.examples.dmn::d.i2" as "dmn.inforeq"
+relation "sbn.examples.dmn::d.i2" as "dmn.inforeq"
     with
-        id "ddn.examples.dmn::d.i2"
+        id "sbn.examples.dmn::d.i2"
         title "Information requirement"
         endpoints
             item
                 definition
-                    id "ddn.examples.dmn::d.route"
+                    id "sbn.examples.dmn::d.route"
             item
                 definition
-                    id "ddn.examples.dmn::d.svc"
+                    id "sbn.examples.dmn::d.svc"
 
 
-element "ddn.examples.dmn::rules.high" as "rule.row"
+element "sbn.examples.dmn::rules.high" as "rule.row"
     with
-        id "ddn.examples.dmn::rules.high"
+        id "sbn.examples.dmn::rules.high"
         title "High severity"
         metadata
             x_rule
@@ -171,9 +171,9 @@ element "ddn.examples.dmn::rules.high" as "rule.row"
                     flag "urgent"
 
 
-element "ddn.examples.dmn::rules.low" as "rule.row"
+element "sbn.examples.dmn::rules.low" as "rule.row"
     with
-        id "ddn.examples.dmn::rules.low"
+        id "sbn.examples.dmn::rules.low"
         title "Low severity"
         metadata
             x_rule
@@ -199,9 +199,9 @@ element "table::input::severity" as "domain"
                     item "high"
 
 
-element "table::rule::ddn.examples.dmn::rules.high" as "rule.row"
+element "table::rule::sbn.examples.dmn::rules.high" as "rule.row"
     with
-        id "table::rule::ddn.examples.dmn::rules.high"
+        id "table::rule::sbn.examples.dmn::rules.high"
         title "High severity"
         metadata
             x_rule
@@ -215,9 +215,9 @@ element "table::rule::ddn.examples.dmn::rules.high" as "rule.row"
                     flag "urgent"
 
 
-element "table::rule::ddn.examples.dmn::rules.low" as "rule.row"
+element "table::rule::sbn.examples.dmn::rules.low" as "rule.row"
     with
-        id "table::rule::ddn.examples.dmn::rules.low"
+        id "table::rule::sbn.examples.dmn::rules.low"
         title "Low severity"
         metadata
             x_rule
@@ -243,9 +243,9 @@ element "table_collect::input::severity" as "domain"
                     item "high"
 
 
-element "table_collect::rule::ddn.examples.dmn::rules.high" as "rule.row"
+element "table_collect::rule::sbn.examples.dmn::rules.high" as "rule.row"
     with
-        id "table_collect::rule::ddn.examples.dmn::rules.high"
+        id "table_collect::rule::sbn.examples.dmn::rules.high"
         title "High severity"
         metadata
             x_rule
@@ -259,9 +259,9 @@ element "table_collect::rule::ddn.examples.dmn::rules.high" as "rule.row"
                     flag "urgent"
 
 
-element "table_collect::rule::ddn.examples.dmn::rules.low" as "rule.row"
+element "table_collect::rule::sbn.examples.dmn::rules.low" as "rule.row"
     with
-        id "table_collect::rule::ddn.examples.dmn::rules.low"
+        id "table_collect::rule::sbn.examples.dmn::rules.low"
         title "Low severity"
         metadata
             x_rule
@@ -282,25 +282,25 @@ view "drd" as "dmn.drd@1"
         selection
             include
                 item
-                    id "ddn.examples.dmn::d.claim"
+                    id "sbn.examples.dmn::d.claim"
                 item
-                    id "ddn.examples.dmn::d.policy"
+                    id "sbn.examples.dmn::d.policy"
                 item
-                    id "ddn.examples.dmn::d.route"
+                    id "sbn.examples.dmn::d.route"
                 item
-                    id "ddn.examples.dmn::d.feerules"
+                    id "sbn.examples.dmn::d.feerules"
                 item
-                    id "ddn.examples.dmn::d.svc"
+                    id "sbn.examples.dmn::d.svc"
                 item
-                    id "ddn.examples.dmn::d.i1"
+                    id "sbn.examples.dmn::d.i1"
                 item
-                    id "ddn.examples.dmn::d.k1"
+                    id "sbn.examples.dmn::d.k1"
                 item
-                    id "ddn.examples.dmn::d.a1"
+                    id "sbn.examples.dmn::d.a1"
                 item
-                    id "ddn.examples.dmn::d.a2"
+                    id "sbn.examples.dmn::d.a2"
                 item
-                    id "ddn.examples.dmn::d.i2"
+                    id "sbn.examples.dmn::d.i2"
         layout
             algorithm "layered"
             gap 112
@@ -310,45 +310,45 @@ view "drd" as "dmn.drd@1"
         publication
             id "publication:drd"
 
-    use "ddn.examples.dmn::d.claim" named "appearance:drd:ddn.examples.dmn::d.claim"
+    use "sbn.examples.dmn::d.claim" named "appearance:drd:sbn.examples.dmn::d.claim"
         with
-            id "appearance:drd:ddn.examples.dmn::d.claim"
+            id "appearance:drd:sbn.examples.dmn::d.claim"
 
-    use "ddn.examples.dmn::d.policy" named "appearance:drd:ddn.examples.dmn::d.policy"
+    use "sbn.examples.dmn::d.policy" named "appearance:drd:sbn.examples.dmn::d.policy"
         with
-            id "appearance:drd:ddn.examples.dmn::d.policy"
+            id "appearance:drd:sbn.examples.dmn::d.policy"
 
-    use "ddn.examples.dmn::d.route" named "appearance:drd:ddn.examples.dmn::d.route"
+    use "sbn.examples.dmn::d.route" named "appearance:drd:sbn.examples.dmn::d.route"
         with
-            id "appearance:drd:ddn.examples.dmn::d.route"
+            id "appearance:drd:sbn.examples.dmn::d.route"
 
-    use "ddn.examples.dmn::d.feerules" named "appearance:drd:ddn.examples.dmn::d.feerules"
+    use "sbn.examples.dmn::d.feerules" named "appearance:drd:sbn.examples.dmn::d.feerules"
         with
-            id "appearance:drd:ddn.examples.dmn::d.feerules"
+            id "appearance:drd:sbn.examples.dmn::d.feerules"
 
-    use "ddn.examples.dmn::d.svc" named "appearance:drd:ddn.examples.dmn::d.svc"
+    use "sbn.examples.dmn::d.svc" named "appearance:drd:sbn.examples.dmn::d.svc"
         with
-            id "appearance:drd:ddn.examples.dmn::d.svc"
+            id "appearance:drd:sbn.examples.dmn::d.svc"
 
-    use "ddn.examples.dmn::d.i1" named "appearance:drd:ddn.examples.dmn::d.i1"
+    use "sbn.examples.dmn::d.i1" named "appearance:drd:sbn.examples.dmn::d.i1"
         with
-            id "appearance:drd:ddn.examples.dmn::d.i1"
+            id "appearance:drd:sbn.examples.dmn::d.i1"
 
-    use "ddn.examples.dmn::d.k1" named "appearance:drd:ddn.examples.dmn::d.k1"
+    use "sbn.examples.dmn::d.k1" named "appearance:drd:sbn.examples.dmn::d.k1"
         with
-            id "appearance:drd:ddn.examples.dmn::d.k1"
+            id "appearance:drd:sbn.examples.dmn::d.k1"
 
-    use "ddn.examples.dmn::d.a1" named "appearance:drd:ddn.examples.dmn::d.a1"
+    use "sbn.examples.dmn::d.a1" named "appearance:drd:sbn.examples.dmn::d.a1"
         with
-            id "appearance:drd:ddn.examples.dmn::d.a1"
+            id "appearance:drd:sbn.examples.dmn::d.a1"
 
-    use "ddn.examples.dmn::d.a2" named "appearance:drd:ddn.examples.dmn::d.a2"
+    use "sbn.examples.dmn::d.a2" named "appearance:drd:sbn.examples.dmn::d.a2"
         with
-            id "appearance:drd:ddn.examples.dmn::d.a2"
+            id "appearance:drd:sbn.examples.dmn::d.a2"
 
-    use "ddn.examples.dmn::d.i2" named "appearance:drd:ddn.examples.dmn::d.i2"
+    use "sbn.examples.dmn::d.i2" named "appearance:drd:sbn.examples.dmn::d.i2"
         with
-            id "appearance:drd:ddn.examples.dmn::d.i2"
+            id "appearance:drd:sbn.examples.dmn::d.i2"
 
 
 view "table" as "decision.rules@1"
@@ -359,15 +359,15 @@ view "table" as "decision.rules@1"
             include empty list
             exclude
                 item
-                    id "ddn.examples.dmn::d.i1"
+                    id "sbn.examples.dmn::d.i1"
                 item
-                    id "ddn.examples.dmn::d.k1"
+                    id "sbn.examples.dmn::d.k1"
                 item
-                    id "ddn.examples.dmn::d.a1"
+                    id "sbn.examples.dmn::d.a1"
                 item
-                    id "ddn.examples.dmn::d.a2"
+                    id "sbn.examples.dmn::d.a2"
                 item
-                    id "ddn.examples.dmn::d.i2"
+                    id "sbn.examples.dmn::d.i2"
         layout
             center "pins"
             algorithm "auto"
@@ -377,9 +377,9 @@ view "table" as "decision.rules@1"
             options
                 records
                     item
-                        id "table::rule::ddn.examples.dmn::rules.high"
+                        id "table::rule::sbn.examples.dmn::rules.high"
                     item
-                        id "table::rule::ddn.examples.dmn::rules.low"
+                        id "table::rule::sbn.examples.dmn::rules.low"
                 inputs
                     item
                         id "table::input::severity"
@@ -400,15 +400,15 @@ view "table_collect" as "decision.rules@1"
             include empty list
             exclude
                 item
-                    id "ddn.examples.dmn::d.i1"
+                    id "sbn.examples.dmn::d.i1"
                 item
-                    id "ddn.examples.dmn::d.k1"
+                    id "sbn.examples.dmn::d.k1"
                 item
-                    id "ddn.examples.dmn::d.a1"
+                    id "sbn.examples.dmn::d.a1"
                 item
-                    id "ddn.examples.dmn::d.a2"
+                    id "sbn.examples.dmn::d.a2"
                 item
-                    id "ddn.examples.dmn::d.i2"
+                    id "sbn.examples.dmn::d.i2"
         layout
             center "pins"
             algorithm "auto"
@@ -418,9 +418,9 @@ view "table_collect" as "decision.rules@1"
             options
                 records
                     item
-                        id "table_collect::rule::ddn.examples.dmn::rules.high"
+                        id "table_collect::rule::sbn.examples.dmn::rules.high"
                     item
-                        id "table_collect::rule::ddn.examples.dmn::rules.low"
+                        id "table_collect::rule::sbn.examples.dmn::rules.low"
                 inputs
                     item
                         id "table_collect::input::severity"

@@ -27,7 +27,7 @@ export interface TutorialStepInput {
     readonly note?: unknown;
     readonly members?: readonly string[];
 }
-export type TutorialCode = 'DDN-TUTORIAL-KIND' | 'DDN-TUTORIAL-TUTORIAL' | 'DDN-TUTORIAL-STEP' | 'DDN-TUTORIAL-ORDER' | 'DDN-TUTORIAL-OUTCOME' | 'DDN-TUTORIAL-DIAGRAM' | 'DDN-TUTORIAL-DUPLICATE' | 'DDN-TUTORIAL-OUTSIDE' | 'DDN-TUTORIAL-LIMIT' | 'DDN-TUTORIAL-EMPTY';
+export type TutorialCode = 'SBN-TUTORIAL-KIND' | 'SBN-TUTORIAL-TUTORIAL' | 'SBN-TUTORIAL-STEP' | 'SBN-TUTORIAL-ORDER' | 'SBN-TUTORIAL-OUTCOME' | 'SBN-TUTORIAL-DIAGRAM' | 'SBN-TUTORIAL-DUPLICATE' | 'SBN-TUTORIAL-OUTSIDE' | 'SBN-TUTORIAL-LIMIT' | 'SBN-TUTORIAL-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface TutorialIssue {
     readonly code: TutorialCode;

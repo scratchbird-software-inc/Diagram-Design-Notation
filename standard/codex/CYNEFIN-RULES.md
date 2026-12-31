@@ -21,7 +21,7 @@ is placed in a domain. It is display only: the domain is written by the author, 
 
 Any other value is an error; older names (simple, obvious, disorder) are not accepted. An item
 without a domain is listed under the canvas, marked "(no domain)", and gives the warning
-`DDN-CYNEFIN-DOMAIN`. It is not placed in confusion, because "not yet stated" differs from
+`SBN-CYNEFIN-DOMAIN`. It is not placed in confusion, because "not yet stated" differs from
 "the author says this is confused".
 
 ## Drawing
@@ -60,4 +60,4 @@ view "situations" as "cynefin.domains@1"
 Assessing which domain applies, positions or liminal zones inside a domain, and dynamics beyond
 plain arrows.
 
-Gallery example: `website/examples/basics/120-cynefin-domains.ddn`.
+Gallery example: `website/examples/basics/120-cynefin-domains.sbnd`.

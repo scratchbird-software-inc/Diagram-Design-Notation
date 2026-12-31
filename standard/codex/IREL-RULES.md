@@ -21,7 +21,7 @@ out is not called a driver, and an issue with many arrows coming in is not calle
 
 No role was added. The relation is `sysml.trace` because it is an existing directed link between any two elements that claims nothing
 stronger than "is connected to" (the contract says "without claiming any stronger relation") and has its arrowhead at the target.
-DDN has no relation role called "influences"; the roles that are closest in meaning (`depends`, `trigger`, `uaf.supports`, `flow`)
+SBN has no relation role called "influences"; the roles that are closest in meaning (`depends`, `trigger`, `uaf.supports`, `flow`)
 each say something more, about needing, starting, helping or moving data. In this profile the rule gives the direction its meaning:
 **`connect A to B as sysml.trace` says the author declares that A influences B.**
 
@@ -53,11 +53,11 @@ The drawing arithmetic is in `standard/presentation/rendering-interrelationship.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-IREL-SELF` | error | an influence runs from an issue to itself |
-| `DDN-IREL-DUPLICATE` | warning | the same influence (the same two issues, the same direction) is written twice |
-| `DDN-IREL-ORPHAN` | warning | an issue has no influence at all, in a picture of two or more issues |
-| `DDN-IREL-SMALL` | warning | there are fewer than two issues |
-| `DDN-IREL-LARGE` | warning | there are more than twelve issues: a circle of more than twelve boxes is hard to read |
+| `SBN-IREL-SELF` | error | an influence runs from an issue to itself |
+| `SBN-IREL-DUPLICATE` | warning | the same influence (the same two issues, the same direction) is written twice |
+| `SBN-IREL-ORPHAN` | warning | an issue has no influence at all, in a picture of two or more issues |
+| `SBN-IREL-SMALL` | warning | there are fewer than two issues |
+| `SBN-IREL-LARGE` | warning | there are more than twelve issues: a circle of more than twelve boxes is hard to read |
 
 The picture is still drawn when a warning is reported.
 
@@ -71,4 +71,4 @@ The picture is still drawn when a warning is reported.
 - **Other layouts.** The circle is the only layout; others may come later.
 - **Avoiding crossings.** The arrows are straight; an arrow may pass over a box or cross other arrows.
 
-Gallery example: `website/examples/basics/162-interrelationship.ddn`.
+Gallery example: `website/examples/basics/162-interrelationship.sbnd`.

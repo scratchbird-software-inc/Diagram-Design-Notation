@@ -52,4 +52,4 @@ Every method draws `Point`, `MultiPoint`, `LineString`, `MultiLineString`,
   applies to every geometry inside it.
 - At most 100,000 coordinates are drawn in one view.
 
-The gallery example is `website/examples/basics/115-cartesian-floor-plan.ddn`.
+The gallery example is `website/examples/basics/115-cartesian-floor-plan.sbnd`.

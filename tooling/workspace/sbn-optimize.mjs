@@ -1,4 +1,4 @@
-import {shellInputs} from './ddn-shells.mjs';
+import {shellInputs} from './sbn-shells.mjs';
 /** Production ESM tree shaking precedes the offline classic-script packaging. */
 import {mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {resolve,join,relative,dirname} from 'node:path';
@@ -10,9 +10,9 @@ export const standaloneMinifyPasses=3;
 export function optimizeEntries(entries,{built,label='modular'}) {
  label=label+'-'+createHash('sha256').update(resolve(built)).digest('hex').slice(0,12);
  ({entries,built}=shellInputs(entries,built,label));
- const env=environment(),esbuild=require(join(env.DDN_BUILD_WORKAREA,'tools/optimizer/node_modules/esbuild/lib/main.js'));
- const terser=require(join(env.DDN_BUILD_WORKAREA,'tools/optimizer/node_modules/terser/dist/bundle.min.js'));
- const destination=outputPath(join(env.DDN_BUILD_WORKAREA,'builds/optimized',label));
+ const env=environment(),esbuild=require(join(env.SBN_BUILD_WORKAREA,'tools/optimizer/node_modules/esbuild/lib/main.js'));
+ const terser=require(join(env.SBN_BUILD_WORKAREA,'tools/optimizer/node_modules/terser/dist/bundle.min.js'));
+ const destination=outputPath(join(env.SBN_BUILD_WORKAREA,'builds/optimized',label));
  const names=Object.fromEntries(Object.keys(entries).map(name=>[name,name.replace(/[^a-z0-9-]/gi,'-')]));
  const result=esbuild.buildSync({absWorkingDir:built,entryPoints:Object.fromEntries(Object.entries(entries).map(([name,file])=>[names[name],file])),outdir:destination,bundle:true,splitting:true,format:'esm',platform:'browser',target:'es2022',treeShaking:true,minify:true,write:false,metafile:true,legalComments:'inline',chunkNames:'shared/[name]-[hash]',logLevel:'silent'});
  rmSync(destination,{recursive:true,force:true});mkdirSync(destination,{recursive:true});

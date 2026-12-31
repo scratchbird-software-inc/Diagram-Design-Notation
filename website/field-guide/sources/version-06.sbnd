@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:main"
     with
@@ -16,66 +16,66 @@ publication "publication:main"
             minimum_text 10.666666666666666
 
 
-element "ddn.fieldguide.version06::model.api" as "service"
+element "sbn.fieldguide.version06::model.api" as "service"
     with
-        id "ddn.fieldguide.version06::model.api"
+        id "sbn.fieldguide.version06::model.api"
         title "Order API"
 
 
-element "ddn.fieldguide.version06::model.store" as "database"
+element "sbn.fieldguide.version06::model.store" as "database"
     with
-        id "ddn.fieldguide.version06::model.store"
+        id "sbn.fieldguide.version06::model.store"
         title "Order store"
 
 
-element "ddn.fieldguide.version06::model.events" as "queue"
+element "sbn.fieldguide.version06::model.events" as "queue"
     with
-        id "ddn.fieldguide.version06::model.events"
+        id "sbn.fieldguide.version06::model.events"
         title "Order events"
 
 
-relation "ddn.fieldguide.version06::model.read" as "flow"
+relation "sbn.fieldguide.version06::model.read" as "flow"
     with
-        id "ddn.fieldguide.version06::model.read"
+        id "sbn.fieldguide.version06::model.read"
         title "persists"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.version06::model.api"
+                    id "sbn.fieldguide.version06::model.api"
             item
                 definition
-                    id "ddn.fieldguide.version06::model.store"
+                    id "sbn.fieldguide.version06::model.store"
 
 
-relation "ddn.fieldguide.version06::model.emit" as "flow"
+relation "sbn.fieldguide.version06::model.emit" as "flow"
     with
-        id "ddn.fieldguide.version06::model.emit"
+        id "sbn.fieldguide.version06::model.emit"
         title "publishes"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.version06::model.api"
+                    id "sbn.fieldguide.version06::model.api"
             item
                 definition
-                    id "ddn.fieldguide.version06::model.events"
+                    id "sbn.fieldguide.version06::model.events"
 
 
-view "main" as "ddn@1"
+view "main" as "sbn@1"
     with
         id "main"
         title "Order service outline"
         selection
             include
                 item
-                    id "ddn.fieldguide.version06::model.api"
+                    id "sbn.fieldguide.version06::model.api"
                 item
-                    id "ddn.fieldguide.version06::model.store"
+                    id "sbn.fieldguide.version06::model.store"
                 item
-                    id "ddn.fieldguide.version06::model.events"
+                    id "sbn.fieldguide.version06::model.events"
                 item
-                    id "ddn.fieldguide.version06::model.read"
+                    id "sbn.fieldguide.version06::model.read"
                 item
-                    id "ddn.fieldguide.version06::model.emit"
+                    id "sbn.fieldguide.version06::model.emit"
         layout
             center "pins"
             algorithm "auto"
@@ -84,22 +84,22 @@ view "main" as "ddn@1"
         publication
             id "publication:main"
 
-    use "ddn.fieldguide.version06::model.api" named "appearance:main:ddn.fieldguide.version06::model.api"
+    use "sbn.fieldguide.version06::model.api" named "appearance:main:sbn.fieldguide.version06::model.api"
         with
-            id "appearance:main:ddn.fieldguide.version06::model.api"
+            id "appearance:main:sbn.fieldguide.version06::model.api"
 
-    use "ddn.fieldguide.version06::model.store" named "appearance:main:ddn.fieldguide.version06::model.store"
+    use "sbn.fieldguide.version06::model.store" named "appearance:main:sbn.fieldguide.version06::model.store"
         with
-            id "appearance:main:ddn.fieldguide.version06::model.store"
+            id "appearance:main:sbn.fieldguide.version06::model.store"
 
-    use "ddn.fieldguide.version06::model.events" named "appearance:main:ddn.fieldguide.version06::model.events"
+    use "sbn.fieldguide.version06::model.events" named "appearance:main:sbn.fieldguide.version06::model.events"
         with
-            id "appearance:main:ddn.fieldguide.version06::model.events"
+            id "appearance:main:sbn.fieldguide.version06::model.events"
 
-    use "ddn.fieldguide.version06::model.read" named "appearance:main:ddn.fieldguide.version06::model.read"
+    use "sbn.fieldguide.version06::model.read" named "appearance:main:sbn.fieldguide.version06::model.read"
         with
-            id "appearance:main:ddn.fieldguide.version06::model.read"
+            id "appearance:main:sbn.fieldguide.version06::model.read"
 
-    use "ddn.fieldguide.version06::model.emit" named "appearance:main:ddn.fieldguide.version06::model.emit"
+    use "sbn.fieldguide.version06::model.emit" named "appearance:main:sbn.fieldguide.version06::model.emit"
         with
-            id "appearance:main:ddn.fieldguide.version06::model.emit"
+            id "appearance:main:sbn.fieldguide.version06::model.emit"

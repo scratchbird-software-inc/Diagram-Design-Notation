@@ -4,7 +4,7 @@ Catalogue entry C110, "Postmortems". `pm.record@1` draws **one postmortem record
 
 ## What this version covers, and what it does not
 
-The catalogue entry includes "Postmortem timeline, contributing factors, impact, evidence and follow-up actions" and excludes "AI-invented causation or automatically assigning blame". DDN is a notation, so **this profile writes down a postmortem; it decides nothing**. The title, incident, summary, impact, times, events, sources, factors, categories, evidence, owners, due dates and notes are **text the author writes, drawn as written**. The fixed vocabulary has **no cause, fault or blame field**: the profile never infers a cause, never names a root cause, never assigns blame to a person or a team, and never says that a follow-up action will prevent a recurrence. A factor is only "a condition the author lists", and the link from an action to a factor only says what the author wrote.
+The catalogue entry includes "Postmortem timeline, contributing factors, impact, evidence and follow-up actions" and excludes "AI-invented causation or automatically assigning blame". SBN is a notation, so **this profile writes down a postmortem; it decides nothing**. The title, incident, summary, impact, times, events, sources, factors, categories, evidence, owners, due dates and notes are **text the author writes, drawn as written**. The fixed vocabulary has **no cause, fault or blame field**: the profile never infers a cause, never names a root cause, never assigns blame to a person or a team, and never says that a follow-up action will prevent a recurrence. A factor is only "a condition the author lists", and the link from an action to a factor only says what the author wrote.
 
 **Not in version 1:** causal diagrams or a five-whys chain (the whys tree and fishbone profiles cover them), severity or priority scoring, an incident timeline of machine events (the incident timeline profile covers it), recurrence claims, person-level attribution, linking to tickets, running the follow-up.
 
@@ -71,17 +71,17 @@ The factor numbers (F1, F2, ... in the order written), the action numbers (A1, A
 
 | Code | When |
 |---|---|
-| `DDN-PM-TITLE` | No `pm_title`: a warning while drafting, an error in a review |
-| `DDN-PM-KIND` | An unknown kind: an error. A missing kind: a warning while drafting, an error in a review |
-| `DDN-PM-STATUS` | An unknown status word: an error |
-| `DDN-PM-ADDRESS` | An `addresses` item that matches no factor: an error |
-| `DDN-PM-UNADDRESSED` | A factor that no action addresses (factor with no follow-up action): a warning. The warning is about the record only |
-| `DDN-PM-ACTION` | An action that addresses no factor, and an action with no owner: a warning |
-| `DDN-PM-DONE` | Status `done` with no evidence (done without follow-up evidence): a warning |
-| `DDN-PM-EVIDENCE` | A factor with no evidence: a warning |
-| `DDN-PM-TIME` | An event with no time: a warning |
-| `DDN-PM-DUPLICATE` | Two factors with the same title, or two actions with the same title (compared as above): a warning |
-| `DDN-PM-EMPTY` | No events, no factors and no actions: a warning |
+| `SBN-PM-TITLE` | No `pm_title`: a warning while drafting, an error in a review |
+| `SBN-PM-KIND` | An unknown kind: an error. A missing kind: a warning while drafting, an error in a review |
+| `SBN-PM-STATUS` | An unknown status word: an error |
+| `SBN-PM-ADDRESS` | An `addresses` item that matches no factor: an error |
+| `SBN-PM-UNADDRESSED` | A factor that no action addresses (factor with no follow-up action): a warning. The warning is about the record only |
+| `SBN-PM-ACTION` | An action that addresses no factor, and an action with no owner: a warning |
+| `SBN-PM-DONE` | Status `done` with no evidence (done without follow-up evidence): a warning |
+| `SBN-PM-EVIDENCE` | A factor with no evidence: a warning |
+| `SBN-PM-TIME` | An event with no time: a warning |
+| `SBN-PM-DUPLICATE` | Two factors with the same title, or two actions with the same title (compared as above): a warning |
+| `SBN-PM-EMPTY` | No events, no factors and no actions: a warning |
 
 There is deliberately **no diagnostic about the number of entries, about blame-related words in free text, or about whether the factors are complete.**
 

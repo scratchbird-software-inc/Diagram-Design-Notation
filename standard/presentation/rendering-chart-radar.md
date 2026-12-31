@@ -56,7 +56,7 @@ to `plot.top`, `#cbd5e1`, 1.5 wide. Every axis has **its own scale**: the domain
 - **A series** is the **open** polyline through the points `(x(i), scale value)` (no fill), with its markers.
 - An axis on which all the values are equal, or on which a series has no value, is **UNKNOWN**: the point is drawn at the middle of
   the plot's height, `plot.y + plot.height / 2`, **with a hollow marker** (white fill, outline in the series colour 1.5 wide) instead of the filled one, and one **warning** `Constant or missing axes are UNKNOWN at mid-height.`
-  (code `DDN-PJW04`) is reported for each series that has such a point (`chart-parallel-flat`, `chart-parallel-absent`). The
+  (code `SBN-PJW04`) is reported for each series that has such a point (`chart-parallel-flat`, `chart-parallel-absent`). The
   chart is still complete.
 - The caption is `Each axis is normalized independently; constant or missing values are UNKNOWN at mid-height.`
 

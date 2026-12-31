@@ -186,9 +186,9 @@ For a shared dataset, header presentation metadata must remain distinguishable f
 
 ## Confirmed optional quoting
 
-All information values may optionally be quoted, even when quoting is unnecessary. This includes labels, reference names and table-cell values. Quotes delimit one value; punctuation inside them belongs to that value rather than to the surrounding DDN structure. Syntax keywords and structural separators remain outside the quoted values.
+All information values may optionally be quoted, even when quoting is unnecessary. This includes labels, reference names and table-cell values. Quotes delimit one value; punctuation inside them belongs to that value rather than to the surrounding SBN structure. Syntax keywords and structural separators remain outside the quoted values.
 
-The owner subsequently confirmed either single or double quotes: `"text 'quoted text' more text"` and `'text "quoted text" more text'`. The opening delimiter selects the closing one; the other quote is content. The [quoted/formatted-text chapter](05-quoted-and-formatted-text.md) records the accepted enclosing-quote doubling rule and discusses Markdown formatting separately from DDN value boundaries.
+The owner subsequently confirmed either single or double quotes: `"text 'quoted text' more text"` and `'text "quoted text" more text'`. The opening delimiter selects the closing one; the other quote is content. The [quoted/formatted-text chapter](05-quoted-and-formatted-text.md) records the accepted enclosing-quote doubling rule and discusses Markdown formatting separately from SBN value boundaries.
 
 These rows carry the same values under the declared columns:
 

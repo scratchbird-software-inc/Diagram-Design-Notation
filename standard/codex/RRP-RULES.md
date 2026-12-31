@@ -4,7 +4,7 @@ Catalogue entry C108, "Risk response planning". `rrp.plan@1` draws **one risk re
 
 ## What this version covers, and what it does not
 
-The catalogue entry includes "Risk response plans, owners, triggers, actions, residual assessments and follow-up evidence" and excludes "Automatic acceptance of residual risk or external remedial execution". DDN is a notation, so **this profile writes down a plan; it decides nothing**. The identifiers, statements, owners, triggers, actions, names and evidence are **text the author writes, drawn as written**.
+The catalogue entry includes "Risk response plans, owners, triggers, actions, residual assessments and follow-up evidence" and excludes "Automatic acceptance of residual risk or external remedial execution". SBN is a notation, so **this profile writes down a plan; it decides nothing**. The identifiers, statements, owners, triggers, actions, names and evidence are **text the author writes, drawn as written**.
 
 **Not in version 1:** a risk register or scoring (the profile only records the author's level names), probability and impact grids, execution of a remedy, scheduling or reminders, automatic acceptance or sign-off, cost, links to other records.
 
@@ -46,19 +46,19 @@ The row **numbers** (1, 2, 3 in the order written), the **Change** word (`lower`
 
 | Code | When |
 |---|---|
-| `DDN-RRP-PLAN` | No `rrp_plan`: a warning while drafting, an error in a review |
-| `DDN-RRP-LEVELS` | Fewer than two different names or a repeated name: an error. Missing: a warning while drafting, an error in a review |
-| `DDN-RRP-RESPONSE` | A word that is not one of the five: an error. Missing: a warning while drafting, an error in a review |
-| `DDN-RRP-STATE` | A `before` or `after` that is not one of the levels: an error (checked when the levels are written). A missing one: a warning |
-| `DDN-RRP-KIND` | An unknown `x_rrp.kind`: an error |
-| `DDN-RRP-STATUS` | An unknown status word: an error |
-| `DDN-RRP-ACCEPT` | Response `accept` with no `accepted_by` (residual risk accepted by no named person): a warning |
-| `DDN-RRP-OWNER` | A plan with actions and no owner: a warning |
-| `DDN-RRP-TRIGGER` | A plan with no trigger: a warning |
-| `DDN-RRP-HIGHER` | `after` above `before` (residual assessment above the starting assessment): a warning |
-| `DDN-RRP-CLOSED` | Status `closed` with no evidence (closed without follow-up evidence): a warning |
-| `DDN-RRP-DUPLICATE` | Two plans with the same id text (compared as above): a warning |
-| `DDN-RRP-EMPTY` | No plan: a warning |
+| `SBN-RRP-PLAN` | No `rrp_plan`: a warning while drafting, an error in a review |
+| `SBN-RRP-LEVELS` | Fewer than two different names or a repeated name: an error. Missing: a warning while drafting, an error in a review |
+| `SBN-RRP-RESPONSE` | A word that is not one of the five: an error. Missing: a warning while drafting, an error in a review |
+| `SBN-RRP-STATE` | A `before` or `after` that is not one of the levels: an error (checked when the levels are written). A missing one: a warning |
+| `SBN-RRP-KIND` | An unknown `x_rrp.kind`: an error |
+| `SBN-RRP-STATUS` | An unknown status word: an error |
+| `SBN-RRP-ACCEPT` | Response `accept` with no `accepted_by` (residual risk accepted by no named person): a warning |
+| `SBN-RRP-OWNER` | A plan with actions and no owner: a warning |
+| `SBN-RRP-TRIGGER` | A plan with no trigger: a warning |
+| `SBN-RRP-HIGHER` | `after` above `before` (residual assessment above the starting assessment): a warning |
+| `SBN-RRP-CLOSED` | Status `closed` with no evidence (closed without follow-up evidence): a warning |
+| `SBN-RRP-DUPLICATE` | Two plans with the same id text (compared as above): a warning |
+| `SBN-RRP-EMPTY` | No plan: a warning |
 
 There is deliberately **no diagnostic about the number of plans, about coverage of a risk register, or about any score**.
 

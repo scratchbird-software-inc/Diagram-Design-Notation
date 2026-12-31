@@ -8,7 +8,7 @@ export const TM_STATUSES = ['open', 'mitigated', 'accepted', 'transferred'] as c
 export interface TmItemInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly type?: unknown; readonly note?: unknown; readonly category?: unknown; readonly target?: unknown; readonly status?: unknown; readonly mitigations?: unknown; readonly evidence?: unknown; readonly members?: readonly string[] }
 export interface TmBoundaryInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly members: readonly string[] }
 export interface TmFlowInput { readonly key: string; readonly from: string; readonly to: string; readonly kind?: unknown; readonly name?: unknown; readonly data?: unknown; readonly protocol?: unknown }
-export type TmCode = 'DDN-TM-CHECKLIST' | 'DDN-TM-KIND' | 'DDN-TM-STATUS' | 'DDN-TM-TARGET' | 'DDN-TM-FLOW' | 'DDN-TM-MITIGATION' | 'DDN-TM-EVIDENCE' | 'DDN-TM-NEST' | 'DDN-TM-DUPLICATE' | 'DDN-TM-EMPTY';
+export type TmCode = 'SBN-TM-CHECKLIST' | 'SBN-TM-KIND' | 'SBN-TM-STATUS' | 'SBN-TM-TARGET' | 'SBN-TM-FLOW' | 'SBN-TM-MITIGATION' | 'SBN-TM-EVIDENCE' | 'SBN-TM-NEST' | 'SBN-TM-DUPLICATE' | 'SBN-TM-EMPTY';
 /** `incomplete` marks something only missing (the checklist, a status): a warning while drafting, an error in a review. `error` marks a wrong value. An issue with no key belongs to the whole view. */
 export interface TmIssue { readonly code: TmCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 export interface TmAsset { readonly key: string; readonly title: string; readonly type: string; readonly note: string; /** The boundaries it is inside, innermost first. */ readonly chain: readonly string[] }
@@ -33,17 +33,17 @@ export const tmItems = (value: unknown): string[] => typeof value === 'string' ?
 export function computeTm(itemsIn: readonly TmItemInput[], boundariesIn: readonly TmBoundaryInput[], flowsIn: readonly TmFlowInput[], checklist: unknown, known: ReadonlySet<string> = new Set()): TmResult {
     const issues: TmIssue[] = [], unread: { title: string; why: string }[] = [];
     const add = (code: TmCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
-    if (!clean(checklist)) add('DDN-TM-CHECKLIST', 'No tm_checklist is written', undefined, false, true);
+    if (!clean(checklist)) add('SBN-TM-CHECKLIST', 'No tm_checklist is written', undefined, false, true);
     // The kind of each element: a missing kind is the usual one (asset, boundary, flow); another word is an error and the element is not read.
-    const assetsIn: TmItemInput[] = [], threatsIn: TmItemInput[] = [], boundaries = boundariesIn.filter(b => { const k = clean(b.kind); if (k && k !== 'boundary') { add('DDN-TM-KIND', 'The kind of a container must be boundary', b.key, true); unread.push({ title: clean(b.title), why: 'kind ' + k }); return false; } return true; });
+    const assetsIn: TmItemInput[] = [], threatsIn: TmItemInput[] = [], boundaries = boundariesIn.filter(b => { const k = clean(b.kind); if (k && k !== 'boundary') { add('SBN-TM-KIND', 'The kind of a container must be boundary', b.key, true); unread.push({ title: clean(b.title), why: 'kind ' + k }); return false; } return true; });
     for (const s of itemsIn) {
         const k = clean(s.kind);
         if (k === 'threat') threatsIn.push(s); else if (!k || k === 'asset') assetsIn.push(s);
-        else { add('DDN-TM-KIND', 'The kind of an object must be asset or threat', s.key, true); unread.push({ title: clean(s.title), why: 'kind ' + k }); }
+        else { add('SBN-TM-KIND', 'The kind of an object must be asset or threat', s.key, true); unread.push({ title: clean(s.title), why: 'kind ' + k }); }
     }
     const assetKeys = new Set(assetsIn.map(a => a.key)), threatKeys = new Set(threatsIn.map(t => t.key)), boundaryKeys = new Set(boundaries.map(b => b.key));
     // The nesting: the first container that lists an item holds it. A threat or a flow in a container, anything in an asset or a threat and a boundary three deep are errors (flagged once).
-    const flowKeys = new Set(flowsIn.map(f => f.key)), flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-TM-NEST', message, k, true); } };
+    const flowKeys = new Set(flowsIn.map(f => f.key)), flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-TM-NEST', message, k, true); } };
     const holder = new Map<string, string>();
     for (const b of boundaries) for (const m of b.members) {
         if (threatKeys.has(m)) flag(m, 'A threat cannot be inside a container: it is written outside and names its target');
@@ -61,16 +61,16 @@ export function computeTm(itemsIn: readonly TmItemInput[], boundariesIn: readonl
     const flows: TmFlow[] = [], names = new Set<string>(), chains = new Map(assets.map(a => [a.key, a.chain] as const));
     for (const f of flowsIn) {
         const k = clean(f.kind), ends = `${titleOf.get(f.from) ?? ''} to ${titleOf.get(f.to) ?? ''}`;
-        if (k && k !== 'flow') { add('DDN-TM-KIND', 'The kind of a connect must be flow', f.key, true); unread.push({ title: ends, why: 'kind ' + k }); continue; }
-        if (!assetKeys.has(f.from) || !assetKeys.has(f.to)) { if (known.has(f.from) && known.has(f.to)) { add('DDN-TM-FLOW', 'A flow must join two assets: it is not drawn and not counted', f.key, true); unread.push({ title: ends, why: 'an end is not an asset' }); } continue; }
-        if (f.from === f.to) { add('DDN-TM-FLOW', 'A flow cannot start and end at the same asset: it is not drawn and not counted', f.key, true); unread.push({ title: ends, why: 'from an asset to itself' }); continue; }
+        if (k && k !== 'flow') { add('SBN-TM-KIND', 'The kind of a connect must be flow', f.key, true); unread.push({ title: ends, why: 'kind ' + k }); continue; }
+        if (!assetKeys.has(f.from) || !assetKeys.has(f.to)) { if (known.has(f.from) && known.has(f.to)) { add('SBN-TM-FLOW', 'A flow must join two assets: it is not drawn and not counted', f.key, true); unread.push({ title: ends, why: 'an end is not an asset' }); } continue; }
+        if (f.from === f.to) { add('SBN-TM-FLOW', 'A flow cannot start and end at the same asset: it is not drawn and not counted', f.key, true); unread.push({ title: ends, why: 'from an asset to itself' }); continue; }
         const name = clean(f.name), id = same(name);
-        if (id) { if (names.has(id)) add('DDN-TM-DUPLICATE', `Two flows have the same name: ${name}`, f.key); else names.add(id); }
+        if (id) { if (names.has(id)) add('SBN-TM-DUPLICATE', `Two flows have the same name: ${name}`, f.key); else names.add(id); }
         const a = chains.get(f.from)!, b = chains.get(f.to)!;
         flows.push({ key: f.key, from: f.from, to: f.to, name, data: clean(f.data), protocol: clean(f.protocol), crossings: [...a.filter(x => !b.includes(x)), ...b.filter(x => !a.includes(x)).reverse()] });
     }
     const titles = new Set<string>();
-    for (const a of assets) { const id = same(a.title); if (id) { if (titles.has(id)) add('DDN-TM-DUPLICATE', `Two assets have the same title: ${a.title}`, a.key); else titles.add(id); } }
+    for (const a of assets) { const id = same(a.title); if (id) { if (titles.has(id)) add('SBN-TM-DUPLICATE', `Two assets have the same title: ${a.title}`, a.key); else titles.add(id); } }
     // The threats: numbered in the order written; the target is compared with every asset title, boundary title and flow name, ignoring capital letters and spaces at both ends only.
     const lookup = (text: string) => text.trim().toLowerCase();
     const targets: { type: TmTarget['type']; key: string; id: string }[] = [...assets.map(a => ({ type: 'asset' as const, key: a.key, id: lookup(a.title) })), ...bounds.map(b => ({ type: 'boundary' as const, key: b.key, id: lookup(b.title) })), ...flows.map(f => ({ type: 'flow' as const, key: f.key, id: lookup(f.name) }))];
@@ -78,19 +78,19 @@ export function computeTm(itemsIn: readonly TmItemInput[], boundariesIn: readonl
     const threats: TmThreat[] = threatsIn.map((s, i) => {
         const target = clean(s.target), status = clean(s.status), mitigations = tmItems(s.mitigations), evidence = clean(s.evidence), title = clean(s.title);
         const matches = target ? targets.filter(t => t.id && t.id === lookup(target)).map(t => ({ type: t.type, key: t.key })) : [];
-        if (!target) add('DDN-TM-TARGET', 'A threat needs a target: an asset, a boundary or a flow name', s.key, true);
-        else if (!matches.length) add('DDN-TM-TARGET', `The target "${target}" matches no asset, boundary or flow name`, s.key, true);
-        else if (matches.length > 1) add('DDN-TM-TARGET', `The target "${target}" matches more than one thing: a badge is drawn on each`, s.key);
-        if (!status) add('DDN-TM-STATUS', 'This threat has no status', s.key, false, true);
-        else if (!(TM_STATUSES as readonly string[]).includes(status)) add('DDN-TM-STATUS', `The status "${status}" is not one of open, mitigated, accepted, transferred`, s.key, true);
-        if (status === 'mitigated' && !mitigations.length) add('DDN-TM-MITIGATION', 'A mitigated threat with no mitigations', s.key);
-        if ((status === 'mitigated' || status === 'accepted') && !evidence) add('DDN-TM-EVIDENCE', `A ${status} threat with no evidence`, s.key);
+        if (!target) add('SBN-TM-TARGET', 'A threat needs a target: an asset, a boundary or a flow name', s.key, true);
+        else if (!matches.length) add('SBN-TM-TARGET', `The target "${target}" matches no asset, boundary or flow name`, s.key, true);
+        else if (matches.length > 1) add('SBN-TM-TARGET', `The target "${target}" matches more than one thing: a badge is drawn on each`, s.key);
+        if (!status) add('SBN-TM-STATUS', 'This threat has no status', s.key, false, true);
+        else if (!(TM_STATUSES as readonly string[]).includes(status)) add('SBN-TM-STATUS', `The status "${status}" is not one of open, mitigated, accepted, transferred`, s.key, true);
+        if (status === 'mitigated' && !mitigations.length) add('SBN-TM-MITIGATION', 'A mitigated threat with no mitigations', s.key);
+        if ((status === 'mitigated' || status === 'accepted') && !evidence) add('SBN-TM-EVIDENCE', `A ${status} threat with no evidence`, s.key);
         const id = same(title);
-        if (id) { if (seen.has(id)) add('DDN-TM-DUPLICATE', `The threat is written twice: ${title}`, s.key); else seen.add(id); }
+        if (id) { if (seen.has(id)) add('SBN-TM-DUPLICATE', `The threat is written twice: ${title}`, s.key); else seen.add(id); }
         for (const m of matches) badges.set(m.key, [...(badges.get(m.key) ?? []), i + 1]);
         return { key: s.key, number: i + 1, title, category: clean(s.category), target, status, mitigations, evidence, note: clean(s.note), matches };
     });
-    if (!assets.length) add('DDN-TM-EMPTY', 'No asset is written');
+    if (!assets.length) add('SBN-TM-EMPTY', 'No asset is written');
     return { assets, boundaries: bounds, flows, threats, badges, unread, issues };
 }
 /** "6 assets, 7 flows, 2 boundaries, 9 threats: 4 open, 3 mitigated, 1 accepted, 1 transferred": a count of zero is left out; a threat with another or no status is in the threat count only. */

@@ -168,7 +168,7 @@ not from the code.
 ## Open points for the owner
 
 1. **Words in other languages.** The phase names, the kind words, `passed`, `open`, `None written`, `Baseline` and `Target` are fixed English words in the drawing. A reader's
-   language is not yet applied to them. DDN has no general way to translate words drawn inside a picture (only the gantt chart's month names follow a `language` option, from a table
+   language is not yet applied to them. SBN has no general way to translate words drawn inside a picture (only the gantt chart's month names follow a `language` option, from a table
    of the standard); this is the same open point as for the SIPOC headings and the PDCA stage titles.
 2. **The gate of Control.** A gate is drawn between two phases, so Control has no gate: its `gate` and `gate_note` are not read. Say if a closing review after Control is wanted.
 3. **What a gate means.** The gate of a phase is the review at its end. Another reading, the review that lets a phase begin, would move every gate one place right and give Define a gate before it.

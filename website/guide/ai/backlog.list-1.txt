@@ -1,8 +1,8 @@
-DDN RECIPE backlog.list@1: Product backlog
+SBN RECIPE backlog.list@1: Product backlog
 USE FOR: What the team plans to build, in priority order, how big and ready each item is, and which items were picked for the current sprint.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Backlog as backlog.list@1
     with
@@ -31,4 +31,4 @@ NOTES:
 - Warnings: an item in a sprint that is not ready, a ready that is not yes or no, a repeated title, no items.
 - Left out: capacity, velocity, totals of sizes, assigning people, scope freeze.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

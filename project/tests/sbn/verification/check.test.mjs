@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const ck=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/check.js')));
-const example=readFileSync('website/examples/basics/182-check-sheet.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const ck=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/check.js')));
+const example=readFileSync('website/examples/basics/182-check-sheet.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='sheet'){
@@ -18,7 +18,7 @@ async function scene(text,id='sheet'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('check.sheet@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -30,7 +30,7 @@ const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severi
 const ind=n=>'    '.repeat(n);
 const val=v=>JSON.stringify(v);
 const row=(id,title,x={})=>`    element ${id} as object : ${title}\n${Object.keys(x).length?`        with\n${Object.entries(x).map(([k,v])=>`            metadata.x_check.${k} ${val(v)}\n`).join('')}`:''}`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview sheet as check.sheet@1\n    with\n        id "sheet"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview sheet as check.sheet@1\n    with\n        id "sheet"\n${Object.keys(options).length?`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`:''}${parts.join('')}`;
 const OPT={check_columns:'Mon, Tue, Wed'};
 const base=(options=OPT)=>view(options,row('A','Jam',{counts:'Mon:3, Tue:5'}),row('B','Film',{counts:'Wed:1, Mon:2'}));
 const rects=item=>(item.primitives??[]).filter(p=>p.kind==='path');
@@ -68,36 +68,36 @@ test('a blank template is not a diagnostic: columns and categories with no count
  const r=await verify(text,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),[]);
  const t=(await scene(text)).upsert.flatMap(texts);assert.ok(t.includes('2 categories, 3 columns, 0 observations'));assert.ok(!t.includes('0')&&!t.includes('-'));
 });
-test('DDN-CHECK-COLUMNS is a warning while drafting and an error in a review',async()=>{
+test('SBN-CHECK-COLUMNS is a warning while drafting and an error in a review',async()=>{
  const text=view({},row('A','Jam'));
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['DDN-CHECK-COLUMNS']);assert.equal(severity(d,'DDN-CHECK-COLUMNS'),'warning');
- assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-CHECK-COLUMNS'),'error');
+ assert.equal(d.outcome,'valid');assert.deepEqual(codes(d),['SBN-CHECK-COLUMNS']);assert.equal(severity(d,'SBN-CHECK-COLUMNS'),'warning');
+ assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-CHECK-COLUMNS'),'error');
 });
-test('DDN-CHECK-COUNTS: a part that does not parse, a fractional or negative number and a count for a column that is not on the sheet are errors; all are drawn under the table as written',async()=>{
+test('SBN-CHECK-COUNTS: a part that does not parse, a fractional or negative number and a count for a column that is not on the sheet are errors; all are drawn under the table as written',async()=>{
  for(const [counts,shown] of [['Mon:3, nonsense','nonsense'],['Mon:2.5','Mon:2.5'],['Mon:-1','Mon:-1'],['Mon:1, Fri:4','Fri:4'],['Mon:abc','Mon:abc']]){
   const text=view(OPT,row('A','Jam',{counts}));
-  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',counts);assert.deepEqual(codes(r),['DDN-CHECK-COUNTS'],counts);assert.equal(severity(r,'DDN-CHECK-COUNTS'),'error');
+  const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid',counts);assert.deepEqual(codes(r),['SBN-CHECK-COUNTS'],counts);assert.equal(severity(r,'SBN-CHECK-COUNTS'),'error');
   assert.ok((await scene(text)).upsert.flatMap(texts).join(' ').includes(shown),counts);
  }
  const off=view(OPT,row('A','Jam',{counts:'Mon:1, Fri:4'}));assert.ok((await scene(off)).upsert.flatMap(texts).includes('1 category, 3 columns, 1 observation'),'a count for a column that is not on the sheet is not added');
 });
-test('DDN-CHECK-DUPLICATE: two categories with the same title and group, a column label twice, or one column twice in a row are warnings',async()=>{
+test('SBN-CHECK-DUPLICATE: two categories with the same title and group, a column label twice, or one column twice in a row are warnings',async()=>{
  for(const text of [view(OPT,row('A','Jam',{group:'X'}),row('B','jam',{group:' x '})),view({check_columns:'Mon, mon, Tue'},row('A','Jam')),view(OPT,row('A','Jam',{counts:'Mon:1, MON:2'}))]){
-  const r=await verify(text,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-CHECK-DUPLICATE']);assert.equal(severity(r,'DDN-CHECK-DUPLICATE'),'warning');
+  const r=await verify(text,'review');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-CHECK-DUPLICATE']);assert.equal(severity(r,'SBN-CHECK-DUPLICATE'),'warning');
  }
  assert.deepEqual(codes(await verify(view(OPT,row('A','Jam',{group:'X'}),row('B','Jam',{group:'Y'})),'review')),[]);
  assert.ok((await scene(view(OPT,row('A','Jam',{counts:'Mon:1, MON:2'})))).upsert.flatMap(texts).includes('1 category, 3 columns, 3 observations'));
 });
-test('DDN-CHECK-KIND: a kind other than category is an error; a missing kind is accepted; the row is still drawn',async()=>{
+test('SBN-CHECK-KIND: a kind other than category is an error; a missing kind is accepted; the row is still drawn',async()=>{
  const text=view(OPT,row('A','Jam',{kind:'tally',counts:'Mon:1'}));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-CHECK-KIND']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-CHECK-KIND']);
  assert.ok((await scene(text)).upsert.flatMap(texts).includes('Jam'));
  assert.deepEqual(codes(await verify(view(OPT,row('A','Jam',{kind:'category'}),row('B','Film')),'review')),[]);
 });
-test('DDN-CHECK-EMPTY: a sheet with columns and no category is a warning',async()=>{
+test('SBN-CHECK-EMPTY: a sheet with columns and no category is a warning',async()=>{
  const text=view(OPT,'    element N as note : Nothing yet\n');
- const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-CHECK-EMPTY']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-CHECK-EMPTY']);
 });
 test('groups: consecutive rows with the same group text share one group cell; a group written again later gets a new cell',async()=>{
  const text=view(OPT,row('A','Jam',{group:'Machine'}),row('B','Film',{group:'machine'}),row('C','Late',{group:'People'}),row('D','Belt',{group:'Machine'}));

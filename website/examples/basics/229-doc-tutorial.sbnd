@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 view Tutorial as doc.tutorial@1
     with
@@ -24,7 +24,7 @@ view Tutorial as doc.tutorial@1
                 metadata.x_tutorial.order 2
                 metadata.x_tutorial.action "Click the plus in the To do column and type a short title for a task."
                 metadata.x_tutorial.state "After step 2 the board has one card."
-                metadata.x_tutorial.diagram "board-one-card.ddn"
+                metadata.x_tutorial.diagram "board-one-card.sbnd"
                 metadata.x_tutorial.outcome "The new card sits at the top of the To do column."
         element S3 as object : Add two more cards
             with

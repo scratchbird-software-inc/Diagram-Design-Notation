@@ -1,9 +1,9 @@
 /* Tiles as tall as their pictures, and wide pictures in wide tiles. Used by the gallery and the home page.
    A grid with class "gallery-grid" and the attribute data-fit is fitted when the page loads; gallery.js hands over the grids it
-   draws with window.DDN_FIT_GRID. Without script a grid is a plain set of equal single-column tiles. */
+   draws with window.SBN_FIT_GRID. Without script a grid is a plain set of equal single-column tiles. */
 (() => {
     'use strict';
-    const ratios = window.DDN_GALLERY_RATIOS || {};
+    const ratios = window.SBN_GALLERY_RATIOS || {};
     // Wide pictures get wide tiles: a picture at least WIDE_RATIO times wider than it is tall spans two columns, and at least
     // BANNER_RATIO spans three (never more columns than fit: two on a tablet, one on a phone). Change the numbers here.
     const WIDE_RATIO = 2.4, BANNER_RATIO = 3.4, MAX_COLUMNS = 3, MIN_TILE = 280, COLUMN_GAP = 16, ROW_UNIT = 8, TILE_MARGIN = 16;
@@ -41,7 +41,7 @@
     }
     window.addEventListener('resize', queueFit);
     document.fonts?.ready.then(queueFit);
-    window.DDN_FIT_GRID = fit;
-    window.DDN_GALLERY_ASPECT = (item, figure, img) => { const ratio = ratios[item.svg]; if (ratio) { figure.dataset.ratio = String(ratio); img.style.aspectRatio = String(ratio); } };
+    window.SBN_FIT_GRID = fit;
+    window.SBN_GALLERY_ASPECT = (item, figure, img) => { const ratio = ratios[item.svg]; if (ratio) { figure.dataset.ratio = String(ratio); img.style.aspectRatio = String(ratio); } };
     for (const grid of document.querySelectorAll('.gallery-grid[data-fit]')) fit(grid);
 })();

@@ -11,7 +11,7 @@ const families = new Map<string, Pack>();
 const evaluators = new Map<string, unknown>();
 /** Trusted compiled family entry points install data before their executable rules. */
 export function registerProfileFamily(id: string, profiles: readonly string[], evaluate: (view: IndexedRecord, records: readonly IndexedRecord[], review: boolean) => readonly Diagnostic[]): void {
-    const packId = 'ddn-' + id;
+    const packId = 'sbn-' + id;
     const expected = catalogueFamilies[id];
     if (!expected || id === 'native' || profiles.length !== expected.profiles.length || new Set(profiles).size !== profiles.length || profiles.some(profile => !expected.profiles.includes(profile)))
         throw new Error('Invalid profile family manifest: ' + id);
@@ -25,7 +25,7 @@ export function registerProfileFamily(id: string, profiles: readonly string[], e
     if (profiles.some(profile => occupied.has(profile))) throw new Error('Duplicate profile family: ' + id);
     evaluators.set(packId, evaluate);
     families.set(packId, freezeProfileData({
-        manifest: freezeProfileData({ id: packId, version: '1.0.0', api: '1.0' as const, hash: expected.hash, languages: [contractVersion], defaults: [contractVersion], profiles: [...expected.profiles], dependencies: ['ddn-native'], capabilities: ['ddn.family.descriptors', 'ddn.family.verification'] }),
+        manifest: freezeProfileData({ id: packId, version: '1.0.0', api: '1.0' as const, hash: expected.hash, languages: [contractVersion], defaults: [contractVersion], profiles: [...expected.profiles], dependencies: ['sbn-native'], capabilities: ['sbn.family.descriptors', 'sbn.family.verification'] }),
         registrations: freezeProfileData({ profiles: expected.profiles.map(profile => profileDescriptor(profile)!), rules: rulesFor(expected.profiles, evaluate) }),
     }));
 }

@@ -103,7 +103,7 @@ All come from the conformance cases `brain-*`, tested by `rendering-brainstorm.t
 ## Open points for the owner
 
 1. **Words in other languages.** The word `Prompt`, `From:` and the caption words are fixed English words in the drawing. A reader's language is not yet applied to
-   them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier process types). The prompt, the headings, the ideas, the contributors, the notes and the status words are the author's and are drawn as written.
+   them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier process types). The prompt, the headings, the ideas, the contributors, the notes and the status words are the author's and are drawn as written.
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
 3. **A view with no element draws nothing.** The prompt needs at least one element (a round, an idea or a note) to be drawn.
 4. **The text of a note** can land away from the note's own bounds in the conformance scenes (a known fault of the generic note code, not of this profile).

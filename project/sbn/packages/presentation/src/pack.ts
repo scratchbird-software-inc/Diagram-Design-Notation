@@ -1,4 +1,4 @@
-import type { Json, Pack, ProjectionDefinition, ProjectionInput, Ref } from '@ddn/types';
+import type { Json, Pack, ProjectionDefinition, ProjectionInput, Ref } from '@sbn/types';
 import { completeProfileIds, getProfile } from '../../profiles/src/index.js';
 import { resolveProperties } from '../../defaults/src/index.js';
 import { fingerprint } from '../../execution/src/index.js';
@@ -72,7 +72,7 @@ export function createCompletePresentationPack(): Pack {
             };
         },
     }));
-    return { manifest: { id: 'ddn-complete-presentation', version: '1.0.0', api: '1.0', hash: fingerprint(completeProfileIds), languages: ['ddn-next-1'], defaults: ['ddn-next-1'], profiles: completeProfileIds, dependencies: ['ddn-complete'], capabilities: ['projection.complete'] }, registrations: { projections } };
+    return { manifest: { id: 'sbn-complete-presentation', version: '1.0.0', api: '1.0', hash: fingerprint(completeProfileIds), languages: ['sbnd_v1.00'], defaults: ['sbnd_v1.00'], profiles: completeProfileIds, dependencies: ['sbn-complete'], capabilities: ['projection.complete'] }, registrations: { projections } };
 }
 function metricId(text: string, size: number, fontKey: string, weight = 400): string { return 'text:' + fingerprint(weight === 400 ? [text, size, fontKey] : [text, size, fontKey, weight]); }
 function resolveInput(input: ProjectionInput, target: Ref, options?: Parameters<typeof resolveProperties>[2]) {

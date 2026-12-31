@@ -40,14 +40,14 @@ def build():
     files = {}
     for name, r in recipes.items():
         profile = next(p['id'] for p in catalogue['profiles'] if slug(p['id']) == name)
-        files[name + '.txt'] = (f'DDN RECIPE {profile}: {r["title"]}\nUSE FOR: {r["use"]}\n\nEXAMPLE (checked with the DDN verifier):\n{r["example"]}\n\nNOTES:\n' + '\n'.join(r['notes']) +
-                                '\n\nRules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt\n')
+        files[name + '.txt'] = (f'SBN RECIPE {profile}: {r["title"]}\nUSE FOR: {r["use"]}\n\nEXAMPLE (checked with the SBN verifier):\n{r["example"]}\n\nNOTES:\n' + '\n'.join(r['notes']) +
+                                '\n\nRules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt\n')
     card = (CONTENT / 'ai-quick.txt').read_text(encoding='utf-8').rstrip('\n')
     card += '\n\nAUDIENCES (each file, in the same folder as this card, lists every diagram type for that audience; a * marks types with a recipe)\n'
     for group in catalogue['audiences']:
         members = [p for p in catalogue['profiles'] if p['audience'] == group['id']]
         card += f'- audience-{group["id"]}.txt: {group["title"]}. {group["blurb"]}\n'
-        lines = [f'DDN DIAGRAM TYPES FOR: {group["title"]}', group['blurb'], '', 'PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)', '']
+        lines = [f'SBN DIAGRAM TYPES FOR: {group["title"]}', group['blurb'], '', 'PROFILE-ID - name: what it shows  (* = has a recipe: fetch PROFILE-ID-with-dash.txt, for example uml.sequence-1.txt)', '']
         for p in sorted(members, key=lambda p: p['id']):
             lines.append(f'{"*" if slug(p["id"]) in recipes else " "} {p["id"]} - {p["name"]}: {p["summary"]}')
         files[f'audience-{group["id"]}.txt'] = '\n'.join(lines) + '\n'
@@ -65,8 +65,8 @@ if __name__ == '__main__':
         stale = [n for n, t in files.items() if not (OUT / n).exists() or (OUT / n).read_text(encoding='utf-8') != t]
         stale += [p.name for p in OUT.glob('*.txt') if p.name not in files] if OUT.exists() else []
         if stale:
-            sys.exit('DDN AI recipes are stale; run tooling/website/build-ai-recipes.py: ' + ', '.join(sorted(stale)[:6]))
-        print(f'DDN AI recipes are current ({len(files)} files)')
+            sys.exit('SBN AI recipes are stale; run tooling/website/build-ai-recipes.py: ' + ', '.join(sorted(stale)[:6]))
+        print(f'SBN AI recipes are current ({len(files)} files)')
     else:
         OUT.mkdir(parents=True, exist_ok=True)
         for p in OUT.glob('*.txt'):
@@ -74,4 +74,4 @@ if __name__ == '__main__':
                 p.unlink()
         for n, t in files.items():
             (OUT / n).write_text(t, encoding='utf-8')
-        print(f'DDN AI recipes: {len(files)} files, {sum(len(t.encode()) for t in files.values()):,} bytes')
+        print(f'SBN AI recipes: {len(files)} files, {sum(len(t.encode()) for t in files.values()):,} bytes')

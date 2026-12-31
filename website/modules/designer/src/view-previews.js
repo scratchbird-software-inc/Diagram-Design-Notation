@@ -7,7 +7,7 @@ import './messages-parts-en.js';
 import { methodLabels } from '../../defaults/src/method-names.js';
 export { profileLabel } from './view-labels.js';
 const profiles = {
-    'ddn@1': ['erd'],
+    'sbn@1': ['erd'],
     'flow.basic@1': ['flow'],
     'dfd.gane_sarson@1': ['dfd', 1],
     'dfd.yourdon@1': ['dfd'],
@@ -258,7 +258,7 @@ const profiles = {
     'ladder.basic@1': ['ladder'],
 };
 const methods = {
-    MT01: ['DDN', 'erd'], MT02: ['UML', 'class'], MT03: ['Chen', 'chen'],
+    MT01: ['SBN', 'erd'], MT02: ['UML', 'class'], MT03: ['Chen', 'chen'],
     MT04: ['Flowchart', 'flow'], MT05: ['BPMN', 'bpmn', 1], MT06: ['CMMN', 'case'],
     MT07: ['DMN', 'decision'], MT08: ['C4', 'c4', 1], MT09: ['DFD', 'dfd'],
     MT10: ['SysML', 'parametric'], MT11: ['ArchiMate', 'architecture'], MT12: ['EPC', 'epc'],
@@ -268,7 +268,7 @@ const methods = {
 };
 export const methodLabel = (id) => methodLabels[id] ?? id;
 const NS = 'http://www.w3.org/2000/svg';
-const ink = 'var(--ddn-ui-text, #334155)', muted = 'var(--ddn-ui-muted, #64748b)';
+const ink = 'var(--sbn-ui-text, #334155)', muted = 'var(--sbn-ui-muted, #64748b)';
 const colours = ['#639cea', '#38b5a1', '#bf8bea', '#dba34c'];
 function preview(document, example) {
     const svg = document.createElementNS(NS, 'svg');
@@ -340,7 +340,7 @@ function preview(document, example) {
             box(102, 58, 49, 31, colours[2], 2);
             path('M34,58V48H126V58M80,48V38', muted);
             if (kind === 'class')
-                path('M75,44L80,38L85,44Z', ink, 1.2, 'var(--ddn-ui-surface,#fff)');
+                path('M75,44L80,38L85,44Z', ink, 1.2, 'var(--sbn-ui-surface,#fff)');
             if (kind === 'blocks') {
                 text(80, 16, '«block»', 7);
                 rect(7, 67, 4, 6, colours[1], 0);

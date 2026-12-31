@@ -1,8 +1,8 @@
-DDN RECIPE ngt.record@1: Nominal group record
+SBN RECIPE ngt.record@1: Nominal group record
 USE FOR: The result of a nominal group session: the question, each person's own ideas, the combined list in the order called out, clarifications and each person's numbers with plain totals.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Session as ngt.record@1
     with
@@ -31,4 +31,4 @@ NOTES:
 - View options: `question`, `ranking_scale` (the scale as written, never interpreted; it is `ranking_scale`, not `scale`) and `participants`. Ranks with no scale, or no question, is a warning in a draft.
 - Errors: a ranks part that is not `Name:number`, a wrong `kind`, a list in a list. Left out: running a session, winners, weights, ties.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -1,8 +1,8 @@
-DDN RECIPE attribution.record@1: Multi-touch attribution record
+SBN RECIPE attribution.record@1: Multi-touch attribution record
 USE FOR: Which channels get the credit for each order, under the attribution models you name?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Orders as attribution.record@1
     with
@@ -38,4 +38,4 @@ NOTES:
 - A missing option is only a draft warning. Errors: unknown model word, negative value or day, weights above 100, a touch outside a journey.
 - Left out: choosing a model, cause claims.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

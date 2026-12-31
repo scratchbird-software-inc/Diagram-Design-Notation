@@ -2,21 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const mod = name => import(pathToFileURL(path.join(build, 'ddn/packages', name, 'src/index.js')));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const mod = name => import(pathToFileURL(path.join(build, 'sbn/packages', name, 'src/index.js')));
 const {decodeSources, patchProperty, applySourcePatches} = await mod('language');
 const {createNativePack, indexRecords} = await mod('profiles');
 const {resolve, resolveProperties, validateProperty} = await mod('defaults');
 const {createVerifier} = await mod('verifier');
-const {VIEW_SURFACE_PRESETS, getViewSurfacePreset} = await import(pathToFileURL(path.join(build, 'ddn/packages/profiles/src/view-surfaces.js')));
-const versions = {api:'1.0', language:'ddn-next-1', defaults:'ddn-next-1', packs:{'ddn-native':'1.0.0'}};
-const source = text => ({entry:'main.ddn', files:[{id:'main.ddn',text,revision:'r1',encoding:'utf-8',writable:true}]});
-const snapshot = text => ({rootFile:'main.ddn',normalized:decodeSources(source(text)).normalized});
+const {VIEW_SURFACE_PRESETS, getViewSurfacePreset} = await import(pathToFileURL(path.join(build, 'sbn/packages/profiles/src/view-surfaces.js')));
+const versions = {api:'1.0', language:'sbnd_v1.00', defaults:'sbnd_v1.00', packs:{'sbn-native':'1.0.0'}};
+const source = text => ({entry:'main.sbnd', files:[{id:'main.sbnd',text,revision:'r1',encoding:'utf-8',writable:true}]});
+const snapshot = text => ({rootFile:'main.sbnd',normalized:decodeSources(source(text)).normalized});
 const verify = text => createVerifier({versions,packs:[createNativePack()]}).verifySources(source(text),{scope:{kind:'workarea'},level:'review',purpose:'design'});
 
 test('dynamic omission retains profile behavior and surface recipe selection is explicit', () => {
-    const empty = resolve({profile:'ddn@1'},'view_definition',{profile:'ddn@1'});
-    const explicit = resolve({profile:'ddn@1',surface:{preset:'dynamic'}},'view_definition',{profile:'ddn@1'});
+    const empty = resolve({profile:'sbn@1'},'view_definition',{profile:'sbn@1'});
+    const explicit = resolve({profile:'sbn@1',surface:{preset:'dynamic'}},'view_definition',{profile:'sbn@1'});
     assert.deepEqual(empty.values, explicit.values);
     assert.deepEqual(empty.values.surface, {preset:'dynamic',width:null,height:null,scale:1,fit:'contain',padding:32});
     assert.equal(empty.values.style.font_size,16);
@@ -24,7 +24,7 @@ test('dynamic omission retains profile behavior and surface recipe selection is 
     for (const tier of ['styles','fileDefaults','workareaDefaults','viewDefaults']) {
         const result = resolve({},'view_definition',{[tier]:[{selector:{owner:'view_definition'},declarations:{'surface.preset':'tv-4k'}}]});
         assert.equal(result.values.surface.preset,'dynamic');
-        assert.ok(result.diagnostics.some(d=>d.code==='DDN-DEFAULT-INELIGIBLE'));
+        assert.ok(result.diagnostics.some(d=>d.code==='SBN-DEFAULT-INELIGIBLE'));
     }
 });
 
@@ -85,9 +85,9 @@ test('surface validation rejects unsupported recipes, malformed dimensions and e
     assert.equal(accepted.outcome,'valid',JSON.stringify(accepted.diagnostics));
     for (const [path,value] of [['surface.preset','paper-a4'],['surface.preset','tv-16k'],['surface.width',0],['surface.height',-1],['surface.scale',0],['surface.fit','cover'],['surface.padding',-1]]) assert.ok(validateProperty('view_definition',path,value).length);
     for (const [settings,code] of [
-        ['surface.width 200','DDN-SURFACE-SIZE'],
-        ['surface.preset tv-hd\n        surface.height null','DDN-SURFACE-SIZE'],
-        ['surface.preset tv-hd\n        surface.padding 600','DDN-SURFACE-PADDING'],
+        ['surface.width 200','SBN-SURFACE-SIZE'],
+        ['surface.preset tv-hd\n        surface.height null','SBN-SURFACE-SIZE'],
+        ['surface.preset tv-hd\n        surface.padding 600','SBN-SURFACE-PADDING'],
     ]) {
         const report=await verify('erd Board\n    with\n        '+settings+'\n    Customer\n');
         assert.equal(report.outcome,'invalid',JSON.stringify(report.diagnostics));

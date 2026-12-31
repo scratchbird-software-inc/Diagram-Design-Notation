@@ -1,19 +1,19 @@
-/* DDN optional local fonts. Resources retain SIL OFL 1.1; see ddn-fonts-LICENSES.txt. */
+/* SBN optional local fonts. Resources retain SIL OFL 1.1; see sbn-fonts-LICENSES.txt. */
 (function fontLoader(catalogue) {
  const script=document.currentScript;
- if(!script?.src)throw Error('DDN font catalogue needs a local script URL.');
+ if(!script?.src)throw Error('SBN font catalogue needs a local script URL.');
  const base=new URL('.',script.src),known=new Map(catalogue.map(face=>[face.id,face])),loaded=new Map(),pending=new Map();
- const initial=globalThis.DDN_FONT_RESOURCES??[];
- Object.defineProperty(globalThis,'DDN_FONT_CATALOGUE',{configurable:true,value:Object.freeze(catalogue.map(face=>Object.freeze({...face})))});
- globalThis.DDN_FONT_RESOURCES=Object.freeze([...initial]);
- Object.defineProperty(globalThis,'DDN_REGISTER_FONT',{configurable:true,value:(id,resource)=>{
+ const initial=globalThis.SBN_FONT_RESOURCES??[];
+ Object.defineProperty(globalThis,'SBN_FONT_CATALOGUE',{configurable:true,value:Object.freeze(catalogue.map(face=>Object.freeze({...face})))});
+ globalThis.SBN_FONT_RESOURCES=Object.freeze([...initial]);
+ Object.defineProperty(globalThis,'SBN_REGISTER_FONT',{configurable:true,value:(id,resource)=>{
   const face=known.get(id);
-  if(!face||resource.family!==face.family||resource.style!==face.style||resource.weight!==face.weight)throw Error('Incompatible DDN font resource.');
-  if(loaded.has(id)){if(JSON.stringify(loaded.get(id))!==JSON.stringify(resource))throw Error('Conflicting DDN font resource.');return;}
+  if(!face||resource.family!==face.family||resource.style!==face.style||resource.weight!==face.weight)throw Error('Incompatible SBN font resource.');
+  if(loaded.has(id)){if(JSON.stringify(loaded.get(id))!==JSON.stringify(resource))throw Error('Conflicting SBN font resource.');return;}
   loaded.set(id,Object.freeze(resource));
-  globalThis.DDN_FONT_RESOURCES=Object.freeze([...initial,...loaded.values()]);
+  globalThis.SBN_FONT_RESOURCES=Object.freeze([...initial,...loaded.values()]);
  }});
- Object.defineProperty(globalThis,'DDN_LOAD_FONTS',{configurable:true,value:async(requests)=>{
+ Object.defineProperty(globalThis,'SBN_LOAD_FONTS',{configurable:true,value:async(requests)=>{
   const wanted=Array.isArray(requests)?requests:null;
   const selected=catalogue.filter(face=>!wanted||wanted.some(request=>
    (typeof request==='string'?request:request.family).toLowerCase()===face.family.toLowerCase() &&

@@ -1,10 +1,10 @@
-// Graphviz DOT → DDN. A plain graph becomes a generic DDN diagram (ddn@1): boxes and connections with their labels, clusters
+// Graphviz DOT → SBN. A plain graph becomes a generic SBN diagram (sbn@1): boxes and connections with their labels, clusters
 // as groups. A directed graph that uses flowchart shapes (diamond, cylinder, parallelogram) becomes a documented flowchart,
-// written by the same code as the Mermaid flowchart converter. Meaning is carried; layout and styling are DDN's, and are reported.
+// written by the same code as the Mermaid flowchart converter. Meaning is carried; layout and styling are SBN's, and are reported.
 import { Names, Notes, q, Writer, type ConversionResult } from '../common.js';
 import { writeFlowchart, type Edge as FlowEdge, type Group as FlowGroup, type Node as FlowNode, type Shape } from '../mermaid/flowchart.js';
 
-const PROFILE = 'ddn@1';
+const PROFILE = 'sbn@1';
 
 // ----- Tokens -----
 
@@ -66,7 +66,7 @@ interface Edge { from: string; to: string; attrs: Attrs; directed: boolean; line
 interface Cluster { id: string; title: string; members: Set<string>; line: number; parent?: string; html?: boolean }
 interface Scope { node: Attrs; edge: Attrs; graph: Attrs; cluster?: string }
 
-/** Attributes DOT has and DDN draws itself: reported once each, with the first line and the number of uses. */
+/** Attributes DOT has and SBN draws itself: reported once each, with the first line and the number of uses. */
 const LAYOUT_OR_STYLE = new Set(['rankdir', 'rank', 'ranksep', 'nodesep', 'splines', 'size', 'ratio', 'rotate', 'layout', 'concentrate', 'compound', 'newrank', 'ordering', 'overlap', 'pos', 'pin', 'width', 'height', 'fixedsize', 'margin', 'pad', 'dpi', 'center', 'landscape', 'page', 'normalize', 'sep', 'mclimit', 'nslimit', 'searchsize', 'remincross', 'clusterrank', 'rankType', 'group', 'weight', 'minlen', 'constraint', 'samehead', 'sametail', 'headport', 'tailport', 'lhead', 'ltail', 'len', 'peripheries', 'orientation', 'regular', 'sides', 'skew', 'distortion', 'penwidth', 'arrowsize', 'labelangle', 'labeldistance', 'labelfloat', 'decorate', 'headclip', 'tailclip', 'bb', 'lp', 'nojustify', 'imagescale', 'image', 'labelloc', 'labeljust', 'forcelabels', 'outputorder', 'quantum', 'resolution', 'start', 'sortv', 'truecolor', 'viewport', 'zoom', 'k', 'epsilon', 'maxiter', 'mode', 'model', 'levels', 'levelsgap', 'esep', 'inputscale', 'dim', 'dimen', 'diredgeconstraints', 'smoothing', 'repulsiveforce', 'defaultdist', 'beautify', 'showboxes', 'splines']);
 const STYLE_ATTRS = new Set(['color', 'fillcolor', 'fontcolor', 'fontname', 'fontsize', 'bgcolor', 'pencolor', 'style', 'gradientangle', 'colorscheme', 'fontnames', 'fontpath', 'charset', 'stylesheet', 'class', 'id', 'labelfontcolor', 'labelfontname', 'labelfontsize', 'headlabel', 'taillabel', 'labeltooltip', 'tooltip', 'URL', 'href', 'target', 'edgeURL', 'edgehref', 'edgetarget', 'edgetooltip', 'headURL', 'headhref', 'headtarget', 'headtooltip', 'tailURL', 'tailhref', 'tailtarget', 'tailtooltip', 'labelURL', 'labelhref', 'labeltarget', 'comment', 'xlabel', 'xlp', 'fontcolor', 'arrowhead', 'arrowtail', 'dir']);
 
@@ -175,7 +175,7 @@ function parse(tokens: Token[], notes: Notes): Parsed | undefined {
                 const id = readId();
                 if (isPunct('=')) { p++; const v = readId(); scope.graph[id.value] = v.value; if (!scope.cluster) graphAttrs[id.value] = v.value; noteAttr(id.value, id.line, 'graph'); if (v.html && id.value === 'label') graphAttrs['\0labelHtml'] = '1'; continue; }
                 const nodeId = id.value;
-                if (isPunct(':')) { p++; readId(); if (isPunct(':')) { p++; readId(); } notes.approximated(line, `Port on ${nodeId} not carried (DDN attaches connections itself)`); }
+                if (isPunct(':')) { p++; readId(); if (isPunct(':')) { p++; readId(); } notes.approximated(line, `Port on ${nodeId} not carried (SBN attaches connections itself)`); }
                 node(nodeId, line, scope, {}); declared.add(nodeId);
                 ends = [nodeId];
             } else return fail('Statement not understood');
@@ -187,7 +187,7 @@ function parse(tokens: Token[], notes: Notes): Parsed | undefined {
                 if (isKeyword('subgraph') || isPunct('{')) right = subgraph(scope);
                 else {
                     const id = readId(); const nodeId = id.value;
-                    if (isPunct(':')) { p++; readId(); if (isPunct(':')) { p++; readId(); } notes.approximated(line, `Port on ${nodeId} not carried (DDN attaches connections itself)`); }
+                    if (isPunct(':')) { p++; readId(); if (isPunct(':')) { p++; readId(); } notes.approximated(line, `Port on ${nodeId} not carried (SBN attaches connections itself)`); }
                     node(nodeId, id.line, scope, {}); declared.add(nodeId); right = [nodeId];
                 }
                 chain.push(right);
@@ -206,7 +206,7 @@ function parse(tokens: Token[], notes: Notes): Parsed | undefined {
     for (const [key, use] of attrUse) {
         const name = key.slice(key.indexOf(':') + 1);
         if (name === 'label' || name === 'shape' || name === 'rankdir' || name === 'dir' || name === 'arrowhead') continue; // carried, or reported where they are used
-        notes.dropped(use.line, `${use.scope} attribute "${name}" is not carried (DDN does its own ${LAYOUT_OR_STYLE.has(name) ? 'layout' : 'styling'})${use.count > 1 ? `; used ${use.count} times` : ''}`);
+        notes.dropped(use.line, `${use.scope} attribute "${name}" is not carried (SBN does its own ${LAYOUT_OR_STYLE.has(name) ? 'layout' : 'styling'})${use.count > 1 ? `; used ${use.count} times` : ''}`);
     }
     return { strict, directed, ...(graphAttrs.label !== undefined ? { title: graphAttrs.label } : {}), ...(name ? { name } : {}), nodes, edges, clusters, graphAttrs, htmlLabels };
 }
@@ -226,11 +226,11 @@ const byLine = <T extends { line: number }>(notes: readonly T[]): T[] => notes.m
 export function fromDot(text: string): ConversionResult {
     const notes = new Notes();
     const tokens = tokenize(String(text ?? ''), notes);
-    if (!tokens.length) return { ddn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'No DOT graph found' }] };
+    if (!tokens.length) return { sbn: '', diagram: '', report: [...notes.list, { line: 0, kind: 'unsupported', message: 'No DOT graph found' }] };
     const graph = parse(tokens, notes);
-    if (!graph) return { ddn: '', diagram: '', report: notes.list };
+    if (!graph) return { sbn: '', diagram: '', report: notes.list };
     const diagram = graph.directed ? 'digraph' : 'graph';
-    if (!graph.nodes.size) return { ddn: '', diagram, report: [...notes.list, { line: tokens[0]!.line, kind: 'unsupported', message: 'The graph has no nodes' }] };
+    if (!graph.nodes.size) return { sbn: '', diagram, report: [...notes.list, { line: tokens[0]!.line, kind: 'unsupported', message: 'The graph has no nodes' }] };
 
     const shown = new Map<string, string>();
     const display = (n: Node): string => {
@@ -249,7 +249,7 @@ export function fromDot(text: string): ConversionResult {
     }
     for (const e of edges) {
         const style = e.attrs.style;
-        if (style && /invis/.test(style)) notes.dropped(e.line, `Invisible edge ${e.from} to ${e.to} not carried (DDN does the layout)`);
+        if (style && /invis/.test(style)) notes.dropped(e.line, `Invisible edge ${e.from} to ${e.to} not carried (SBN does the layout)`);
     }
     edges = edges.filter(e => !(e.attrs.style && /invis/.test(e.attrs.style)));
     for (const n of graph.nodes.values()) if (n.attrs.shape === 'point') notes.approximated(n.line, `${n.id}: a point is drawn as a box`);
@@ -278,10 +278,10 @@ export function fromDot(text: string): ConversionResult {
         return { ...result, report: byLine([...notes.list.filter(n => !result.report.includes(n)), ...result.report]) };
     }
 
-    // A generic DDN diagram: every node is an object; a directed edge is a dependency arrow, an undirected one an association line.
+    // A generic SBN diagram: every node is an object; a directed edge is a dependency arrow, an undirected one an association line.
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(graph.title ? labelText(graph.title, graph.name ?? '', graph.graphAttrs['\0labelHtml'] === '1', notes, 1) : graph.name ?? (graph.directed ? 'Directed graph' : 'Graph'));
-    // The DDN name is the node's own id (unique in the file); its label is the text shown. Two nodes with the same label stay two nodes.
+    // The SBN name is the node's own id (unique in the file); its label is the text shown. Two nodes with the same label stay two nodes.
     const ids = new Map([...graph.nodes.values()].sort((a, b) => a.order - b.order).map(n => [n.id, names.name(n.id)]));
     out.line(0, `view ${q(viewName)} as ${PROFILE}`);
     const regions = graph.clusters.filter(c => c.members.size);
@@ -312,5 +312,5 @@ export function fromDot(text: string): ConversionResult {
         out.line(1, `connect ${q(a)} to ${q(b)} as ${kind}` + (text ? ' : ' + q(text) : ''));
         if (both && !plain) out.line(1, `connect ${q(b)} to ${q(a)} as ${kind}` + (text ? ' : ' + q(text) : ''));
     }
-    return { ddn: out.toString(), diagram, profile: PROFILE, report: byLine(notes.list) };
+    return { sbn: out.toString(), diagram, profile: PROFILE, report: byLine(notes.list) };
 }

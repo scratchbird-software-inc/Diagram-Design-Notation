@@ -24,7 +24,7 @@ export interface SelectionOutcome<T> { ruled: boolean; items: T[]; diagnostics: 
 /** The rule fields of a view: its own, or those of the named rule it uses. */
 export function selectionSpec<T extends SelectableRecord>(view: T, resolve: SelectionResolver<T>, diagnostics: Diagnostic[]): Readonly<Record<string, Value>> | undefined {
     const selection = isObject(view.record.selection) ? view.record.selection : {};
-    const issue = (message: string) => diagnostics.push({ code: 'DDN-SELECTION-RULE', severity: 'error', message, target: view.ref });
+    const issue = (message: string) => diagnostics.push({ code: 'SBN-SELECTION-RULE', severity: 'error', message, target: view.ref });
     if (selection.rule === undefined) return selection;
     const rule = resolve(selection.rule as Json, view);
     if (!rule || !['selection', 'selection_rule'].includes(rule.owner)) { issue('selection.rule does not name a selection rule'); return undefined; }
@@ -41,14 +41,14 @@ export function ruleItems<T extends SelectableRecord>(view: T, records: readonly
     if (!spec) return { ruled: diagnostics.length > 0, items: [], diagnostics };
     const roles = strings(spec.roles), filters = list(spec.filters).filter(isObject), seeds = list(spec.from), via = strings(spec.via);
     if (!roles.length && !filters.length && !seeds.length && !via.length) {
-        if (spec.depth !== undefined || spec.direction !== undefined) diagnostics.push({ code: 'DDN-SELECTION-RULE', severity: 'error', message: 'depth and direction apply only with from and via', target: view.ref });
+        if (spec.depth !== undefined || spec.direction !== undefined) diagnostics.push({ code: 'SBN-SELECTION-RULE', severity: 'error', message: 'depth and direction apply only with from and via', target: view.ref });
         return { ruled: diagnostics.length > 0, items: [], diagnostics };
     }
     const issue = (code: string, message: string, severity: 'error' | 'warning' = 'error') => diagnostics.push({ code, severity, message, target: view.ref });
-    if (seeds.length && !via.length) issue('DDN-SELECTION-RULE', 'from needs via: the connector types to follow');
-    if (via.length && !seeds.length) issue('DDN-SELECTION-RULE', 'via needs from: the items to start from');
-    if (!seeds.length && (spec.depth !== undefined || spec.direction !== undefined)) issue('DDN-SELECTION-RULE', 'depth and direction apply only with from and via');
-    for (const filter of filters) if (typeof filter.key !== 'string' || !knownKey(filter.key)) issue('DDN-SELECTION-KEY', 'Unknown selection filter key: ' + String(filter.key));
+    if (seeds.length && !via.length) issue('SBN-SELECTION-RULE', 'from needs via: the connector types to follow');
+    if (via.length && !seeds.length) issue('SBN-SELECTION-RULE', 'via needs from: the items to start from');
+    if (!seeds.length && (spec.depth !== undefined || spec.direction !== undefined)) issue('SBN-SELECTION-RULE', 'depth and direction apply only with from and via');
+    for (const filter of filters) if (typeof filter.key !== 'string' || !knownKey(filter.key)) issue('SBN-SELECTION-KEY', 'Unknown selection filter key: ' + String(filter.key));
     if (diagnostics.some(d => d.severity === 'error')) return { ruled: true, items: [], diagnostics };
     const definitions = records.filter(r => r.owner === 'definition');
     const order = new Map(definitions.map((r, i) => [keyOf(r), i]));
@@ -60,7 +60,7 @@ export function ruleItems<T extends SelectableRecord>(view: T, records: readonly
         let frontier: T[] = [];
         for (const seed of seeds) {
             const item = resolve(seed as Json, view);
-            if (!item || item.owner !== 'definition' || item.record.category === 'relation') issue('DDN-SELECTION-SEED', 'Selection start item does not resolve to an element');
+            if (!item || item.owner !== 'definition' || item.record.category === 'relation') issue('SBN-SELECTION-SEED', 'Selection start item does not resolve to an element');
             else if (!visited.has(keyOf(item))) { visited.set(keyOf(item), item); frontier.push(item); }
         }
         const steps = new Map<string, T[]>();
@@ -74,13 +74,13 @@ export function ruleItems<T extends SelectableRecord>(view: T, records: readonly
             if (direction !== 'in') (steps.get(keyOf(a)) ?? steps.set(keyOf(a), []).get(keyOf(a))!).push(b);
             if (direction !== 'out') (steps.get(keyOf(b)) ?? steps.set(keyOf(b), []).get(keyOf(b))!).push(a);
         }
-        if (skipped) issue('DDN-SELECTION-ENDS', 'Connectors with other than two ends are not followed', 'warning');
+        if (skipped) issue('SBN-SELECTION-ENDS', 'Connectors with other than two ends are not followed', 'warning');
         for (let step = 0; step < depth && frontier.length; step++) {
             const next: T[] = [];
             for (const item of frontier) for (const neighbour of steps.get(keyOf(item)) ?? []) {
                 if (visited.has(keyOf(neighbour))) continue;
                 visited.set(keyOf(neighbour), neighbour); next.push(neighbour);
-                if (visited.size > SELECTION_MAX_ITEMS) { issue('DDN-SELECTION-LIMIT', 'Selection rule visits more than ' + SELECTION_MAX_ITEMS + ' items'); return { ruled: true, items: [], diagnostics }; }
+                if (visited.size > SELECTION_MAX_ITEMS) { issue('SBN-SELECTION-LIMIT', 'Selection rule visits more than ' + SELECTION_MAX_ITEMS + ' items'); return { ruled: true, items: [], diagnostics }; }
             }
             frontier = next;
         }
@@ -91,8 +91,8 @@ export function ruleItems<T extends SelectableRecord>(view: T, records: readonly
         if (value === undefined) return false;
         return filter.op === 'in' ? list(filter.value).some(v => same(v, value)) : same(filter.value, value);
     }));
-    if (items.length > SELECTION_MAX_ITEMS) { issue('DDN-SELECTION-LIMIT', 'Selection rule selects more than ' + SELECTION_MAX_ITEMS + ' items'); return { ruled: true, items: [], diagnostics }; }
-    if (!items.length) issue('DDN-SELECTION-EMPTY', 'Selection rule selects no items', 'warning');
+    if (items.length > SELECTION_MAX_ITEMS) { issue('SBN-SELECTION-LIMIT', 'Selection rule selects more than ' + SELECTION_MAX_ITEMS + ' items'); return { ruled: true, items: [], diagnostics }; }
+    if (!items.length) issue('SBN-SELECTION-EMPTY', 'Selection rule selects no items', 'warning');
     return { ruled: true, items, diagnostics };
 }
 /**

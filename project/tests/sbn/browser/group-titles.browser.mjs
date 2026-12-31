@@ -4,19 +4,19 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const distribution=process.env.DDN_DDN_DISTRIBUTION??join(root,'.work/builds/ddn-distribution');
-const tool=process.env.DDN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
+const distribution=process.env.SBN_SBN_DISTRIBUTION??join(root,'.work/builds/sbn-distribution');
+const tool=process.env.SBN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
 const {chromium}=await import(pathToFileURL(join(tool,'index.mjs')));
 let browser,page;const errors=[];
 before(async()=>{
  browser=await chromium.launch({headless:true});page=await browser.newPage();
  page.on('pageerror',error=>errors.push(error.message));
- await page.goto(pathToFileURL(join(distribution,'complete/ddn-viewer.html')).href);await page.waitForFunction(()=>!!window.DDN?.createCompleteRuntimeOptions);
+ await page.goto(pathToFileURL(join(distribution,'complete/sbn-viewer.html')).href);await page.waitForFunction(()=>!!window.SBN?.createCompleteRuntimeOptions);
 });
 after(async()=>{await browser?.close();});
-const SOURCE=`version ddn-next-1
+const SOURCE=`version sbnd_v1.00
 
-view Board as ddn@1
+view Board as sbn@1
     with
         regions
             item
@@ -62,10 +62,10 @@ view Board as ddn@1
 test('left titles turn -90 degrees about their anchor, right titles +90, top titles do not turn; the SVG capture keeps the rotation',async()=>{
  const result=await page.evaluate(async source=>{
   const host=document.createElement('main');host.style.cssText='position:fixed;inset:0';document.body.append(host);
-  const runtime=DDN.createRuntime(DDN.createCompleteRuntimeOptions()),viewer=DDN.createViewer(host,{runtime});
+  const runtime=SBN.createRuntime(SBN.createCompleteRuntimeOptions()),viewer=SBN.createViewer(host,{runtime});
   try{
-   const opened=await viewer.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});if(!opened.snapshot)throw Error(JSON.stringify(opened.diagnostics));
-   const handle=DDN.getViewerHandle(viewer);await handle.whenRendered();
+   const opened=await viewer.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});if(!opened.snapshot)throw Error(JSON.stringify(opened.diagnostics));
+   const handle=SBN.getViewerHandle(viewer);await handle.whenRendered();
    const turned=root=>[...root.querySelectorAll('text')].filter(t=>/^(Pool|Right|Top)$/.test(t.textContent.trim())).map(t=>({text:t.textContent.trim(),transform:t.getAttribute('transform')??''}));
    const live=turned(host);
    const request={scope:{kind:'view',target:handle.scene().views[0].ref},extent:'content',includePreview:false,partial:'reject',stale:'reject'};

@@ -1,8 +1,8 @@
-DDN RECIPE chg.log@1: Change log
+SBN RECIPE chg.log@1: Change log
 USE FOR: What changes are planned, what each affects, who recorded which decision, and what happened?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Changes as chg.log@1
     with
@@ -33,4 +33,4 @@ NOTES:
 - An approval is written `Who: decision` with decision approved, rejected or deferred. It is only a record: nothing is approved, blocked or scheduled.
 - Warnings: no plan, no affected objects, a late status with no approved record, an early outcome, closed with no outcome, the same id twice.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

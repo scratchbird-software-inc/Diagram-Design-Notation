@@ -18,7 +18,7 @@ export function computeHowto(altsIn, objectsIn) {
     // The nesting: an alternative inside an alternative, an object inside an object (errors, flagged once).
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-HOWTO-OUTSIDE', message, k, true);
+        add('SBN-HOWTO-OUTSIDE', message, k, true);
     } };
     for (const a of altsIn)
         for (const m of a.members)
@@ -45,9 +45,9 @@ export function computeHowto(altsIn, objectsIn) {
             continue;
         }
         if (kind === '')
-            add('DDN-HOWTO-KIND', 'This container needs a kind (alternative)', a.key, false, true);
+            add('SBN-HOWTO-KIND', 'This container needs a kind (alternative)', a.key, false, true);
         else
-            add('DDN-HOWTO-KIND', 'A container kind must be alternative', a.key, true);
+            add('SBN-HOWTO-KIND', 'A container kind must be alternative', a.key, true);
         notDrawn.push(`Container not read (${kind ? 'kind written: ' + kind : 'no kind written'}): ${text(a.title) || 'no title'}${text(a.note) ? ': ' + text(a.note) : ''}`);
         for (const m of a.members) {
             const o = byKey.get(m);
@@ -69,22 +69,22 @@ export function computeHowto(altsIn, objectsIn) {
                 notDrawn.push(`Inside an alternative, not read as a ${kind}: ${name}`);
             }
             else if (kind === '') {
-                add('DDN-HOWTO-KIND', 'This element needs a kind (step)', o.key, false, true);
+                add('SBN-HOWTO-KIND', 'This element needs a kind (step)', o.key, false, true);
                 notDrawn.push(`No kind written: ${name}`);
             }
             else {
-                add('DDN-HOWTO-KIND', 'An element kind inside an alternative must be step', o.key, true);
+                add('SBN-HOWTO-KIND', 'An element kind inside an alternative must be step', o.key, true);
                 notDrawn.push(`${name} (kind written: ${kind})`);
             }
         }
         else if (kind === 'goal' || kind === 'prerequisite' || kind === 'step')
             kinds.set(o.key, kind);
         else if (kind === '') {
-            add('DDN-HOWTO-KIND', 'This element needs a kind (goal, prerequisite or step)', o.key, false, true);
+            add('SBN-HOWTO-KIND', 'This element needs a kind (goal, prerequisite or step)', o.key, false, true);
             notDrawn.push(`No kind written: ${name}`);
         }
         else {
-            add('DDN-HOWTO-KIND', 'An element kind outside every alternative must be goal, prerequisite or step', o.key, true);
+            add('SBN-HOWTO-KIND', 'An element kind outside every alternative must be goal, prerequisite or step', o.key, true);
             notDrawn.push(`${name} (kind written: ${kind})`);
         }
     }
@@ -96,12 +96,12 @@ export function computeHowto(altsIn, objectsIn) {
         goals++;
         const t = text(o.title);
         if (!t) {
-            add('DDN-HOWTO-GOAL', 'The goal needs its text (the title)', o.key, false, true);
+            add('SBN-HOWTO-GOAL', 'The goal needs its text (the title)', o.key, false, true);
             notDrawn.push('Goal with no text' + (text(o.note) ? `: ${text(o.note)}` : ''));
             continue;
         }
         if (goal) {
-            add('DDN-HOWTO-GOAL', `There is more than one goal: ${t}`, o.key, true);
+            add('SBN-HOWTO-GOAL', `There is more than one goal: ${t}`, o.key, true);
             notDrawn.push(`Goal left out (a goal is already written): ${plain(o)}`);
             continue;
         }
@@ -114,7 +114,7 @@ export function computeHowto(altsIn, objectsIn) {
             continue;
         const t = text(o.title);
         if (!t) {
-            add('DDN-HOWTO-PREREQ', 'A prerequisite needs its text (the title)', o.key, false, true);
+            add('SBN-HOWTO-PREREQ', 'A prerequisite needs its text (the title)', o.key, false, true);
             notDrawn.push('Prerequisite with no text' + (text(o.note) ? `: ${text(o.note)}` : ''));
             continue;
         }
@@ -126,20 +126,20 @@ export function computeHowto(altsIn, objectsIn) {
         for (const o of list) {
             const action = text(o.title), ow = text(o.order), label = action || 'a step';
             if (!action)
-                add('DDN-HOWTO-STEP', `A step${where} needs its action (the title)`, o.key, false, true);
+                add('SBN-HOWTO-STEP', `A step${where} needs its action (the title)`, o.key, false, true);
             if (!ow) {
-                add('DDN-HOWTO-STEP', `${label}: a step needs its order (a whole number from 1 to ${HOWTO_ORDER_MAX})`, o.key, false, true);
+                add('SBN-HOWTO-STEP', `${label}: a step needs its order (a whole number from 1 to ${HOWTO_ORDER_MAX})`, o.key, false, true);
                 notDrawn.push(`Step left out (no order written)${where}: ${stepLine(o)}`);
                 continue;
             }
             const n = howtoNumber(ow);
             if (n === undefined) {
-                add('DDN-HOWTO-STEP', `${label}: the order is not a whole number from 1 to ${HOWTO_ORDER_MAX}: ${ow}`, o.key, true);
+                add('SBN-HOWTO-STEP', `${label}: the order is not a whole number from 1 to ${HOWTO_ORDER_MAX}: ${ow}`, o.key, true);
                 notDrawn.push(`Step left out (order not read: ${ow})${where}: ${stepLine(o)}`);
                 continue;
             }
             if (seen.has(n)) {
-                add('DDN-HOWTO-STEP', `Two steps${where} have the order ${n}`, o.key, true);
+                add('SBN-HOWTO-STEP', `Two steps${where} have the order ${n}`, o.key, true);
                 notDrawn.push(`Step left out (same order as an earlier step: ${n})${where}: ${stepLine(o)}`);
                 continue;
             }
@@ -162,40 +162,40 @@ export function computeHowto(altsIn, objectsIn) {
                 notDrawn.push(`In the alternative left out: ${stepLine(h)}`);
         };
         if (!name)
-            add('DDN-HOWTO-ALT', 'An alternative needs its name (the title)', a.key, false, true);
+            add('SBN-HOWTO-ALT', 'An alternative needs its name (the title)', a.key, false, true);
         if (!when)
-            add('DDN-HOWTO-ALT', `The alternative ${label} needs its use_when text (use instead when)`, a.key, false, true);
+            add('SBN-HOWTO-ALT', `The alternative ${label} needs its use_when text (use instead when)`, a.key, false, true);
         if (!sw) {
-            add('DDN-HOWTO-ALT', `The alternative ${label} needs the order of the step it is used instead of (step)`, a.key, false, true);
+            add('SBN-HOWTO-ALT', `The alternative ${label} needs the order of the step it is used instead of (step)`, a.key, false, true);
             leftOut('no step written');
             continue;
         }
         const at = howtoNumber(sw);
         if (at === undefined) {
-            add('DDN-HOWTO-ALT', `The step of the alternative ${label} is not a whole number from 1 to ${HOWTO_ORDER_MAX}: ${sw}`, a.key, true);
+            add('SBN-HOWTO-ALT', `The step of the alternative ${label} is not a whole number from 1 to ${HOWTO_ORDER_MAX}: ${sw}`, a.key, true);
             leftOut(`step not read: ${sw}`);
             continue;
         }
         const slot = attached.get(at);
         if (!slot) {
-            add('DDN-HOWTO-ALT', `The alternative ${label} points at step ${at}, which is not a step`, a.key, true);
+            add('SBN-HOWTO-ALT', `The alternative ${label} points at step ${at}, which is not a step`, a.key, true);
             leftOut(`points at no step: ${at}`);
             continue;
         }
         const steps = take(held, ` of the alternative ${label}`);
         if (steps.length > HOWTO_ALT_STEPS_MAX) {
-            add('DDN-HOWTO-ALT', `The alternative ${label} has ${steps.length} steps; at most ${HOWTO_ALT_STEPS_MAX} are read`, a.key, true);
+            add('SBN-HOWTO-ALT', `The alternative ${label} has ${steps.length} steps; at most ${HOWTO_ALT_STEPS_MAX} are read`, a.key, true);
             for (const extra of steps.slice(HOWTO_ALT_STEPS_MAX))
                 notDrawn.push(`Step left out (more than ${HOWTO_ALT_STEPS_MAX} in the alternative ${label}): ${extra.line}`);
         }
         else if (!steps.length)
-            add('DDN-HOWTO-ALT', `The alternative ${label} has no step`, a.key);
+            add('SBN-HOWTO-ALT', `The alternative ${label} has no step`, a.key);
         slot.push({ key: a.key, name, useWhen: when, note, steps: steps.slice(0, HOWTO_ALT_STEPS_MAX).map(({ line, ...s }) => s) });
     }
     if (!main.length)
-        add('DDN-HOWTO-EMPTY', 'No step is written');
+        add('SBN-HOWTO-EMPTY', 'No step is written');
     if (!goal && goals === 0 && (kinds.size > 0 || altsIn.length > 0))
-        add('DDN-HOWTO-GOAL', 'No goal is written', undefined, false, true);
+        add('SBN-HOWTO-GOAL', 'No goal is written', undefined, false, true);
     const steps = main.map(({ line, ...s }) => ({ ...s, alternatives: attached.get(s.order) ?? [] }));
     const notes = [];
     if (goal?.note)

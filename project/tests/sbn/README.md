@@ -1,4 +1,4 @@
-# New DDN implementation tests
+# New SBN implementation tests
 
 These tests exercise the adopted new language and native utilities, without legacy grammar or proof-of-concept expectations.
 
@@ -13,9 +13,9 @@ These tests exercise the adopted new language and native utilities, without lega
 | `browser/*.browser.mjs` | Real Chromium utilities and standalone HTML workflows |
 
 ```sh
-bash tooling/run.sh test:ddn
+bash tooling/run.sh test:sbn
 node tooling/browser/bootstrap.mjs
-bash tooling/run.sh test:ddn:browser
+bash tooling/run.sh test:sbn:browser
 ```
 
-Generated artifacts, screenshots and browser profiles stay in `.work`. TypeScript tests compile contracts; JavaScript tests execute behavior. See [qualification limits](../../../docs/DDN/IMPLEMENTATION.md) before treating these checks as a complete release gate.
+Generated artifacts, screenshots and browser profiles stay in `.work`. TypeScript tests compile contracts; JavaScript tests execute behavior. See [qualification limits](../../../docs/SBN/IMPLEMENTATION.md) before treating these checks as a complete release gate.

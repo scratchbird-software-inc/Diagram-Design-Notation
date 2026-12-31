@@ -113,7 +113,7 @@ All come from the conformance cases `backlog-*`, tested by `rendering-backlog.te
 ## Open points for the owner
 
 1. **Words in other languages.** `Product goal`, `Sprint goal`, `Backlog`, `Owner:`, `Evidence:`, `item(s)`, `No product goal written` and `No items written` are fixed English words in the drawing. A reader's
-   language is not yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names,
+   language is not yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names,
    the Eight Disciplines panel names, the Five whys words, the A3 section names, the force-field words, the interrelationship words and the PDPC words).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
 3. **The rank rule.** The rank is the written position, so after a regrouping the numbers in a group are not consecutive. Numbering in the order drawn instead is a one-line change if the owner prefers it.

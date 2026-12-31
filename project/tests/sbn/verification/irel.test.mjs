@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const irel=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/irel.js')));
-const example=readFileSync('website/examples/basics/162-interrelationship.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const irel=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/irel.js')));
+const example=readFileSync('website/examples/basics/162-interrelationship.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='issues'){
@@ -18,7 +18,7 @@ async function scene(text,id='issues'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('irel.diagram@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -28,7 +28,7 @@ const diagnostics=report=>report.diagnostics.filter(d=>d.severity!=='info');
 const codes=report=>diagnostics(report).map(d=>d.code);
 const issue=(id,title,note)=>`    element ${id} as object : ${title}\n${note?`        with\n            metadata.x_irel.note ${JSON.stringify(note)}\n`:''}`;
 const link=(a,b,label)=>`    connect ${a} to ${b} as sysml.trace${label?' : '+label:''}\n`;
-const view=(...parts)=>`version ddn-next-1\n\nview issues as irel.diagram@1\n    with\n        id "issues"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview issues as irel.diagram@1\n    with\n        id "issues"\n${parts.join('')}`;
 const names=n=>Array.from({length:n},(_,i)=>String.fromCharCode(65+i));
 // n issues A, B, ... each influencing the next one (a ring), so no issue is loose.
 const ring=n=>view(...names(n).map(k=>issue(k,'Issue '+k)),...names(n).map((k,i)=>link(k,names(n)[(i+1)%n])));
@@ -97,24 +97,24 @@ test('a label is drawn on its influence; an influence with no label has no text'
  const arrows=items.filter(isArrow);
  assert.equal(arrows.length,2);assert.equal(arrows.filter(i=>texts(i).length===0).length,1);
 });
-test('a self influence is the error DDN-IREL-SELF and is neither drawn nor counted',async()=>{
+test('a self influence is the error SBN-IREL-SELF and is neither drawn nor counted',async()=>{
  const text=view(issue('A','Alpha'),issue('B','Beta'),link('A','B'),link('A','A'));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-IREL-SELF']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-IREL-SELF']);
  const t=(await scene(text)).upsert.flatMap(texts);assert.ok(t.includes('2 issues, 1 influence')&&t.includes('out 1'));assert.ok(!t.includes('out 2'));
 });
-test('the same influence written twice is the warning DDN-IREL-DUPLICATE; the opposite direction is not a duplicate',async()=>{
+test('the same influence written twice is the warning SBN-IREL-DUPLICATE; the opposite direction is not a duplicate',async()=>{
  const r=await verify(view(issue('A','Alpha'),issue('B','Beta'),link('A','B'),link('A','B')));
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-IREL-DUPLICATE']);assert.equal(diagnostics(r)[0].severity,'warning');
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-IREL-DUPLICATE']);assert.equal(diagnostics(r)[0].severity,'warning');
  assert.deepEqual(codes(await verify(view(issue('A','Alpha'),issue('B','Beta'),link('A','B'),link('B','A')))),[]);
 });
-test('an issue with no influence is the warning DDN-IREL-ORPHAN; a lone issue is only DDN-IREL-SMALL',async()=>{
+test('an issue with no influence is the warning SBN-IREL-ORPHAN; a lone issue is only SBN-IREL-SMALL',async()=>{
  const r=await verify(view(issue('A','Alpha'),issue('B','Beta'),issue('C','Loose'),link('A','B')));
- assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-IREL-ORPHAN']);assert.equal(diagnostics(r)[0].severity,'warning');
- const one=await verify(view(issue('A','Alone')));assert.equal(one.outcome,'valid');assert.deepEqual(codes(one),['DDN-IREL-SMALL']);
+ assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-IREL-ORPHAN']);assert.equal(diagnostics(r)[0].severity,'warning');
+ const one=await verify(view(issue('A','Alone')));assert.equal(one.outcome,'valid');assert.deepEqual(codes(one),['SBN-IREL-SMALL']);
  assert.ok((await scene(view(issue('A','Alone')))).upsert.flatMap(texts).includes('1 issue, 0 influences'));
 });
-test('more than twelve issues is the warning DDN-IREL-LARGE and still draws',async()=>{
- const r=await verify(ring(13));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-IREL-LARGE']);
+test('more than twelve issues is the warning SBN-IREL-LARGE and still draws',async()=>{
+ const r=await verify(ring(13));assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-IREL-LARGE']);
  assert.ok((await scene(ring(13))).upsert.flatMap(texts).includes('13 issues, 13 influences'));
 });
 test('long titles wrap inside a box of fixed width and the box grows',async()=>{
@@ -135,6 +135,6 @@ test('the calculation: repeated and self influences, unknown issues and the chec
  const r=computeIrel([{key:'a',title:'A',note:' hi '},{key:'b',title:'B'},{key:'c',title:'C'}],[{from:'a',to:'b',label:' x '},{from:'b',to:'a'},{from:'a',to:'b'},{from:'a',to:'a'},{from:'a',to:'zz'}]);
  assert.deepEqual(r.nodes.map(n=>[n.out,n.in]),[[1,1],[1,1],[0,0]]);assert.equal(r.nodes[0].note,'hi');
  assert.deepEqual(r.links.map(l=>[l.from,l.to,l.label,l.opposite]),[['a','b','x',true],['b','a','',true]]);
- assert.deepEqual(r.issues.map(i=>i.code).sort(),['DDN-IREL-DUPLICATE','DDN-IREL-ORPHAN','DDN-IREL-SELF']);
- assert.deepEqual(computeIrel([],[]).issues.map(i=>i.code),['DDN-IREL-SMALL']);
+ assert.deepEqual(r.issues.map(i=>i.code).sort(),['SBN-IREL-DUPLICATE','SBN-IREL-ORPHAN','SBN-IREL-SELF']);
+ assert.deepEqual(computeIrel([],[]).issues.map(i=>i.code),['SBN-IREL-SMALL']);
 });

@@ -6,7 +6,7 @@ formed**. Every note keeps its **original number**, so the original placement is
 
 ## What this version covers, and what it does not
 
-The catalogue entry describes a live affinity board: people moving notes into groups during a session. DDN is a notation, so **this profile records the result as a static
+The catalogue entry describes a live affinity board: people moving notes into groups during a session. SBN is a notation, so **this profile records the result as a static
 diagram**. It does not run or control a session and it does not move notes. The catalogue entry says that affinity grouping and native discussion pins are **distinct modes**,
 that a note may have **more than one group annotation** and that arrangements are **explicit and count-based**; it excludes "treating pins as ballots, equating affinity with
 consensus or losing original placements", and so does this version. *Interpretation note for the owner to confirm:* the live parts of the entry (a board being worked on, moving
@@ -60,7 +60,7 @@ depends only on the order in which the notes are written.
 the number of notes elsewhere that name this group (a name written twice counts once; a note that names its own group is an error and is not counted). If two groups have the same
 title, a name matches the first of them.
 
-A group inside a group, a group inside a note and a note inside a note are errors (`DDN-AFFINITY-NEST`); the inner element is still drawn, as if it stood beside the outer one (an
+A group inside a group, a group inside a note and a note inside a note are errors (`SBN-AFFINITY-NEST`); the inner element is still drawn, as if it stood beside the outer one (an
 inner group as a group of its own after the others; an inner note right after its holder in the same block). The compact source form cannot write an element inside an object, so a
 note inside a note can only come from the long form (a `members` list on an object) or from an editor.
 
@@ -81,12 +81,12 @@ arithmetic is in `standard/presentation/rendering-affinity.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-AFFINITY-KIND` | error | a container `kind` other than `group`, or an object `kind` other than `note` |
-| `DDN-AFFINITY-ALSO` | warning, or error | an `also` name that matches no group title is a warning; an `also` that names the note's own group is an error |
-| `DDN-AFFINITY-NEST` | error | a group inside a group or inside a note; a note inside a note |
-| `DDN-AFFINITY-DUPLICATE` | warning | two groups with the same title ignoring capitals and spaces at the ends (the later one is marked); two notes with the same text in one group (the later one is marked) |
-| `DDN-AFFINITY-EMPTY` | warning | a group has no note; the view has no note |
-| `DDN-AFFINITY-UNGROUPED` | warning while drafting, error in a review | a note is outside every group |
+| `SBN-AFFINITY-KIND` | error | a container `kind` other than `group`, or an object `kind` other than `note` |
+| `SBN-AFFINITY-ALSO` | warning, or error | an `also` name that matches no group title is a warning; an `also` that names the note's own group is an error |
+| `SBN-AFFINITY-NEST` | error | a group inside a group or inside a note; a note inside a note |
+| `SBN-AFFINITY-DUPLICATE` | warning | two groups with the same title ignoring capitals and spaces at the ends (the later one is marked); two notes with the same text in one group (the later one is marked) |
+| `SBN-AFFINITY-EMPTY` | warning | a group has no note; the view has no note |
+| `SBN-AFFINITY-UNGROUPED` | warning while drafting, error in a review | a note is outside every group |
 
 There is **deliberately no check on the number or size of the groups** and none on pins.
 
@@ -100,4 +100,4 @@ types). The picture is the same either way.
 - **Consensus claims** and **rankings**.
 - **Automatic clustering**: the groups are the author's.
 
-Gallery example: `website/examples/basics/178-affinity-record.ddn`.
+Gallery example: `website/examples/basics/178-affinity-record.sbnd`.

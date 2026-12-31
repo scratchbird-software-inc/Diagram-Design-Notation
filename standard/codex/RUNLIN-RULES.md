@@ -1,6 +1,6 @@
 # Run lineage record (`runlin.record@1`)
 
-Catalogue entry C091, "Job and run lineage". C091 already existed; this profile is the first to draw it, and no catalogue entry was added or renumbered. `runlin.record@1` draws **one run lineage record**: the **jobs** an author lists, the **runs** of those jobs, the **datasets** each run read and wrote, and the **run events**, as the author wrote them. It records **what the author wrote**. Nothing in DDN schedules, runs or captures anything, nothing reads a real system, nothing checks that a run really read or wrote what is listed, and nothing claims that the record is complete.
+Catalogue entry C091, "Job and run lineage". C091 already existed; this profile is the first to draw it, and no catalogue entry was added or renumbered. `runlin.record@1` draws **one run lineage record**: the **jobs** an author lists, the **runs** of those jobs, the **datasets** each run read and wrote, and the **run events**, as the author wrote them. It records **what the author wrote**. Nothing in SBN schedules, runs or captures anything, nothing reads a real system, nothing checks that a run really read or wrote what is listed, and nothing claims that the record is complete.
 
 `lineage.dataset@1` (C090, [LINEAGE-RULES.md](LINEAGE-RULES.md)) is the other lineage type: it draws which dataset was derived from which. This type draws the jobs and their runs. The words are kept the same: a **dataset** is a collection of records treated as one set of data, and a dataset is matched to a text by its title (or its id). The two profiles are separate; neither changes the other.
 
@@ -59,18 +59,18 @@ The **matches**, the **numbers** J1, R1, D1 and E1 (the place in the order writt
 
 | Code | When |
 |---|---|
-| `DDN-RUNLIN-RECORD` | No `runlin_record`: a warning while drafting, an error in a review |
-| `DDN-RUNLIN-KIND` | A kind that is not `dataset`, `job`, `run` or `event`: an error. A missing kind: a warning while drafting, an error in a review |
-| `DDN-RUNLIN-STATE` | A run state that is not one of the five words (also `Completed` with a capital): an error |
-| `DDN-RUNLIN-TYPE` | An event type that is not one of the six words: an error |
-| `DDN-RUNLIN-JOB` | A run that names no job, or whose job matches no job: a warning |
-| `DDN-RUNLIN-DATASET` | An input or output that matches no dataset: a warning |
-| `DDN-RUNLIN-RUN` | An event that names no run, or whose run matches no run: a warning |
-| `DDN-RUNLIN-EVENTSTATE` | A run whose state is `completed` but that has a `fail` or `abort` event, or whose state is `failed` but that has a `complete` event ("state and events disagree"; once for each run): a warning |
-| `DDN-RUNLIN-UNUSED` | A dataset named by no run: a warning |
-| `DDN-RUNLIN-NOIO` | A run with no inputs and no outputs: a warning |
-| `DDN-RUNLIN-DUPLICATE` | Two jobs, two datasets or two runs with the same title (ignoring capital letters and spaces at both ends): a warning |
-| `DDN-RUNLIN-EMPTY` | No job: a warning |
+| `SBN-RUNLIN-RECORD` | No `runlin_record`: a warning while drafting, an error in a review |
+| `SBN-RUNLIN-KIND` | A kind that is not `dataset`, `job`, `run` or `event`: an error. A missing kind: a warning while drafting, an error in a review |
+| `SBN-RUNLIN-STATE` | A run state that is not one of the five words (also `Completed` with a capital): an error |
+| `SBN-RUNLIN-TYPE` | An event type that is not one of the six words: an error |
+| `SBN-RUNLIN-JOB` | A run that names no job, or whose job matches no job: a warning |
+| `SBN-RUNLIN-DATASET` | An input or output that matches no dataset: a warning |
+| `SBN-RUNLIN-RUN` | An event that names no run, or whose run matches no run: a warning |
+| `SBN-RUNLIN-EVENTSTATE` | A run whose state is `completed` but that has a `fail` or `abort` event, or whose state is `failed` but that has a `complete` event ("state and events disagree"; once for each run): a warning |
+| `SBN-RUNLIN-UNUSED` | A dataset named by no run: a warning |
+| `SBN-RUNLIN-NOIO` | A run with no inputs and no outputs: a warning |
+| `SBN-RUNLIN-DUPLICATE` | Two jobs, two datasets or two runs with the same title (ignoring capital letters and spaces at both ends): a warning |
+| `SBN-RUNLIN-EMPTY` | No job: a warning |
 
 There is deliberately **no diagnostic about how many runs there are, about failures or about timing**. The warnings are never errors, also in a review.
 
@@ -78,4 +78,4 @@ There is deliberately **no diagnostic about how many runs there are, about failu
 
 The headings (`Namespace`, `Runs without a job`, `Datasets not used`, `Events`, `Kind missing or unknown`), the column headings, the numbers, `started:`, `ended:`, `job:`, the words `no runs written` and `no run written` and the caption words are drawn in English and cannot yet be translated (the same open point as the earlier types).
 
-Gallery example: `website/examples/basics/204-run-lineage.ddn`.
+Gallery example: `website/examples/basics/204-run-lineage.sbnd`.

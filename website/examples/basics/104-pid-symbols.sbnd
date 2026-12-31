@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::pid-common@1:tank-roof" as resource from "../../assets/icons/pid-common-1/tank-roof.svg"
     with
@@ -106,9 +106,9 @@ publication "publication:pid"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.pidsymbols::m.tk" as "network.server"
+element "sbn.examples.pidsymbols::m.tk" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.tk"
+        id "sbn.examples.pidsymbols::m.tk"
         title "Feed tank"
         metadata
             x_icon
@@ -116,9 +116,9 @@ element "ddn.examples.pidsymbols::m.tk" as "network.server"
                 icon "tank-roof"
 
 
-element "ddn.examples.pidsymbols::m.p1" as "network.server"
+element "sbn.examples.pidsymbols::m.p1" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.p1"
+        id "sbn.examples.pidsymbols::m.p1"
         title "Feed pump"
         metadata
             x_icon
@@ -126,9 +126,9 @@ element "ddn.examples.pidsymbols::m.p1" as "network.server"
                 icon "pump-centrifugal"
 
 
-element "ddn.examples.pidsymbols::m.fv" as "network.server"
+element "sbn.examples.pidsymbols::m.fv" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.fv"
+        id "sbn.examples.pidsymbols::m.fv"
         title "Flow control valve"
         metadata
             x_icon
@@ -136,9 +136,9 @@ element "ddn.examples.pidsymbols::m.fv" as "network.server"
                 icon "valve-control"
 
 
-element "ddn.examples.pidsymbols::m.ft" as "network.server"
+element "sbn.examples.pidsymbols::m.ft" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.ft"
+        id "sbn.examples.pidsymbols::m.ft"
         title "FT 101"
         metadata
             x_icon
@@ -146,9 +146,9 @@ element "ddn.examples.pidsymbols::m.ft" as "network.server"
                 icon "instrument-field"
 
 
-element "ddn.examples.pidsymbols::m.fic" as "network.server"
+element "sbn.examples.pidsymbols::m.fic" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.fic"
+        id "sbn.examples.pidsymbols::m.fic"
         title "FIC 101"
         metadata
             x_icon
@@ -156,9 +156,9 @@ element "ddn.examples.pidsymbols::m.fic" as "network.server"
                 icon "instrument-dcs"
 
 
-element "ddn.examples.pidsymbols::m.hx" as "network.server"
+element "sbn.examples.pidsymbols::m.hx" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.hx"
+        id "sbn.examples.pidsymbols::m.hx"
         title "Preheater"
         metadata
             x_icon
@@ -166,9 +166,9 @@ element "ddn.examples.pidsymbols::m.hx" as "network.server"
                 icon "heat-exchanger"
 
 
-element "ddn.examples.pidsymbols::m.v1" as "network.server"
+element "sbn.examples.pidsymbols::m.v1" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.v1"
+        id "sbn.examples.pidsymbols::m.v1"
         title "Separator"
         metadata
             x_icon
@@ -176,9 +176,9 @@ element "ddn.examples.pidsymbols::m.v1" as "network.server"
                 icon "vessel-vertical"
 
 
-element "ddn.examples.pidsymbols::m.xv" as "network.server"
+element "sbn.examples.pidsymbols::m.xv" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.xv"
+        id "sbn.examples.pidsymbols::m.xv"
         title "Shutoff valve"
         metadata
             x_icon
@@ -186,9 +186,9 @@ element "ddn.examples.pidsymbols::m.xv" as "network.server"
                 icon "valve-gate"
 
 
-element "ddn.examples.pidsymbols::m.li" as "network.server"
+element "sbn.examples.pidsymbols::m.li" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.li"
+        id "sbn.examples.pidsymbols::m.li"
         title "LI 201"
         metadata
             x_icon
@@ -196,9 +196,9 @@ element "ddn.examples.pidsymbols::m.li" as "network.server"
                 icon "instrument-panel"
 
 
-element "ddn.examples.pidsymbols::m.psv" as "network.server"
+element "sbn.examples.pidsymbols::m.psv" as "network.server"
     with
-        id "ddn.examples.pidsymbols::m.psv"
+        id "sbn.examples.pidsymbols::m.psv"
         title "PSV 202"
         metadata
             x_icon
@@ -206,134 +206,134 @@ element "ddn.examples.pidsymbols::m.psv" as "network.server"
                 icon "valve-relief"
 
 
-relation "ddn.examples.pidsymbols::m.f1" as "assoc"
+relation "sbn.examples.pidsymbols::m.f1" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.f1"
+        id "sbn.examples.pidsymbols::m.f1"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.tk"
+                    id "sbn.examples.pidsymbols::m.tk"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.p1"
+                    id "sbn.examples.pidsymbols::m.p1"
 
 
-relation "ddn.examples.pidsymbols::m.f2" as "assoc"
+relation "sbn.examples.pidsymbols::m.f2" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.f2"
+        id "sbn.examples.pidsymbols::m.f2"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.p1"
+                    id "sbn.examples.pidsymbols::m.p1"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.fv"
+                    id "sbn.examples.pidsymbols::m.fv"
 
 
-relation "ddn.examples.pidsymbols::m.f3" as "assoc"
+relation "sbn.examples.pidsymbols::m.f3" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.f3"
+        id "sbn.examples.pidsymbols::m.f3"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.fv"
+                    id "sbn.examples.pidsymbols::m.fv"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.hx"
+                    id "sbn.examples.pidsymbols::m.hx"
 
 
-relation "ddn.examples.pidsymbols::m.f4" as "assoc"
+relation "sbn.examples.pidsymbols::m.f4" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.f4"
+        id "sbn.examples.pidsymbols::m.f4"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.hx"
+                    id "sbn.examples.pidsymbols::m.hx"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.v1"
+                    id "sbn.examples.pidsymbols::m.v1"
 
 
-relation "ddn.examples.pidsymbols::m.f5" as "assoc"
+relation "sbn.examples.pidsymbols::m.f5" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.f5"
+        id "sbn.examples.pidsymbols::m.f5"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.v1"
+                    id "sbn.examples.pidsymbols::m.v1"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.xv"
+                    id "sbn.examples.pidsymbols::m.xv"
 
 
-relation "ddn.examples.pidsymbols::m.s1" as "assoc"
+relation "sbn.examples.pidsymbols::m.s1" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.s1"
+        id "sbn.examples.pidsymbols::m.s1"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.ft"
+                    id "sbn.examples.pidsymbols::m.ft"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.fic"
+                    id "sbn.examples.pidsymbols::m.fic"
 
 
-relation "ddn.examples.pidsymbols::m.s2" as "assoc"
+relation "sbn.examples.pidsymbols::m.s2" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.s2"
+        id "sbn.examples.pidsymbols::m.s2"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.fic"
+                    id "sbn.examples.pidsymbols::m.fic"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.fv"
+                    id "sbn.examples.pidsymbols::m.fv"
 
 
-relation "ddn.examples.pidsymbols::m.s3" as "assoc"
+relation "sbn.examples.pidsymbols::m.s3" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.s3"
+        id "sbn.examples.pidsymbols::m.s3"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.li"
+                    id "sbn.examples.pidsymbols::m.li"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.v1"
+                    id "sbn.examples.pidsymbols::m.v1"
 
 
-relation "ddn.examples.pidsymbols::m.s4" as "assoc"
+relation "sbn.examples.pidsymbols::m.s4" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.s4"
+        id "sbn.examples.pidsymbols::m.s4"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.psv"
+                    id "sbn.examples.pidsymbols::m.psv"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.v1"
+                    id "sbn.examples.pidsymbols::m.v1"
 
 
-relation "ddn.examples.pidsymbols::m.s5" as "assoc"
+relation "sbn.examples.pidsymbols::m.s5" as "assoc"
     with
-        id "ddn.examples.pidsymbols::m.s5"
+        id "sbn.examples.pidsymbols::m.s5"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.ft"
+                    id "sbn.examples.pidsymbols::m.ft"
             item
                 definition
-                    id "ddn.examples.pidsymbols::m.fv"
+                    id "sbn.examples.pidsymbols::m.fv"
 
 
 view "pid" as "network.basic@1"
@@ -343,45 +343,45 @@ view "pid" as "network.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.pidsymbols::m.tk"
+                    id "sbn.examples.pidsymbols::m.tk"
                 item
-                    id "ddn.examples.pidsymbols::m.p1"
+                    id "sbn.examples.pidsymbols::m.p1"
                 item
-                    id "ddn.examples.pidsymbols::m.fv"
+                    id "sbn.examples.pidsymbols::m.fv"
                 item
-                    id "ddn.examples.pidsymbols::m.ft"
+                    id "sbn.examples.pidsymbols::m.ft"
                 item
-                    id "ddn.examples.pidsymbols::m.fic"
+                    id "sbn.examples.pidsymbols::m.fic"
                 item
-                    id "ddn.examples.pidsymbols::m.hx"
+                    id "sbn.examples.pidsymbols::m.hx"
                 item
-                    id "ddn.examples.pidsymbols::m.v1"
+                    id "sbn.examples.pidsymbols::m.v1"
                 item
-                    id "ddn.examples.pidsymbols::m.xv"
+                    id "sbn.examples.pidsymbols::m.xv"
                 item
-                    id "ddn.examples.pidsymbols::m.li"
+                    id "sbn.examples.pidsymbols::m.li"
                 item
-                    id "ddn.examples.pidsymbols::m.psv"
+                    id "sbn.examples.pidsymbols::m.psv"
                 item
-                    id "ddn.examples.pidsymbols::m.f1"
+                    id "sbn.examples.pidsymbols::m.f1"
                 item
-                    id "ddn.examples.pidsymbols::m.f2"
+                    id "sbn.examples.pidsymbols::m.f2"
                 item
-                    id "ddn.examples.pidsymbols::m.f3"
+                    id "sbn.examples.pidsymbols::m.f3"
                 item
-                    id "ddn.examples.pidsymbols::m.f4"
+                    id "sbn.examples.pidsymbols::m.f4"
                 item
-                    id "ddn.examples.pidsymbols::m.f5"
+                    id "sbn.examples.pidsymbols::m.f5"
                 item
-                    id "ddn.examples.pidsymbols::m.s1"
+                    id "sbn.examples.pidsymbols::m.s1"
                 item
-                    id "ddn.examples.pidsymbols::m.s2"
+                    id "sbn.examples.pidsymbols::m.s2"
                 item
-                    id "ddn.examples.pidsymbols::m.s3"
+                    id "sbn.examples.pidsymbols::m.s3"
                 item
-                    id "ddn.examples.pidsymbols::m.s4"
+                    id "sbn.examples.pidsymbols::m.s4"
                 item
-                    id "ddn.examples.pidsymbols::m.s5"
+                    id "sbn.examples.pidsymbols::m.s5"
         layout
             algorithm "layered"
             gap 112
@@ -391,112 +391,112 @@ view "pid" as "network.basic@1"
         publication
             id "publication:pid"
 
-    use "ddn.examples.pidsymbols::m.tk" named "appearance:pid:ddn.examples.pidsymbols::m.tk"
+    use "sbn.examples.pidsymbols::m.tk" named "appearance:pid:sbn.examples.pidsymbols::m.tk"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.tk"
+            id "appearance:pid:sbn.examples.pidsymbols::m.tk"
             symbol
                 image
                     id "artwork::pid-common@1:tank-roof"
 
-    use "ddn.examples.pidsymbols::m.p1" named "appearance:pid:ddn.examples.pidsymbols::m.p1"
+    use "sbn.examples.pidsymbols::m.p1" named "appearance:pid:sbn.examples.pidsymbols::m.p1"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.p1"
+            id "appearance:pid:sbn.examples.pidsymbols::m.p1"
             symbol
                 image
                     id "artwork::pid-common@1:pump-centrifugal"
 
-    use "ddn.examples.pidsymbols::m.fv" named "appearance:pid:ddn.examples.pidsymbols::m.fv"
+    use "sbn.examples.pidsymbols::m.fv" named "appearance:pid:sbn.examples.pidsymbols::m.fv"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.fv"
+            id "appearance:pid:sbn.examples.pidsymbols::m.fv"
             symbol
                 image
                     id "artwork::pid-common@1:valve-control"
 
-    use "ddn.examples.pidsymbols::m.ft" named "appearance:pid:ddn.examples.pidsymbols::m.ft"
+    use "sbn.examples.pidsymbols::m.ft" named "appearance:pid:sbn.examples.pidsymbols::m.ft"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.ft"
+            id "appearance:pid:sbn.examples.pidsymbols::m.ft"
             symbol
                 image
                     id "artwork::pid-common@1:instrument-field"
 
-    use "ddn.examples.pidsymbols::m.fic" named "appearance:pid:ddn.examples.pidsymbols::m.fic"
+    use "sbn.examples.pidsymbols::m.fic" named "appearance:pid:sbn.examples.pidsymbols::m.fic"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.fic"
+            id "appearance:pid:sbn.examples.pidsymbols::m.fic"
             symbol
                 image
                     id "artwork::pid-common@1:instrument-dcs"
 
-    use "ddn.examples.pidsymbols::m.hx" named "appearance:pid:ddn.examples.pidsymbols::m.hx"
+    use "sbn.examples.pidsymbols::m.hx" named "appearance:pid:sbn.examples.pidsymbols::m.hx"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.hx"
+            id "appearance:pid:sbn.examples.pidsymbols::m.hx"
             symbol
                 image
                     id "artwork::pid-common@1:heat-exchanger"
 
-    use "ddn.examples.pidsymbols::m.v1" named "appearance:pid:ddn.examples.pidsymbols::m.v1"
+    use "sbn.examples.pidsymbols::m.v1" named "appearance:pid:sbn.examples.pidsymbols::m.v1"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.v1"
+            id "appearance:pid:sbn.examples.pidsymbols::m.v1"
             symbol
                 image
                     id "artwork::pid-common@1:vessel-vertical"
 
-    use "ddn.examples.pidsymbols::m.xv" named "appearance:pid:ddn.examples.pidsymbols::m.xv"
+    use "sbn.examples.pidsymbols::m.xv" named "appearance:pid:sbn.examples.pidsymbols::m.xv"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.xv"
+            id "appearance:pid:sbn.examples.pidsymbols::m.xv"
             symbol
                 image
                     id "artwork::pid-common@1:valve-gate"
 
-    use "ddn.examples.pidsymbols::m.li" named "appearance:pid:ddn.examples.pidsymbols::m.li"
+    use "sbn.examples.pidsymbols::m.li" named "appearance:pid:sbn.examples.pidsymbols::m.li"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.li"
+            id "appearance:pid:sbn.examples.pidsymbols::m.li"
             symbol
                 image
                     id "artwork::pid-common@1:instrument-panel"
 
-    use "ddn.examples.pidsymbols::m.psv" named "appearance:pid:ddn.examples.pidsymbols::m.psv"
+    use "sbn.examples.pidsymbols::m.psv" named "appearance:pid:sbn.examples.pidsymbols::m.psv"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.psv"
+            id "appearance:pid:sbn.examples.pidsymbols::m.psv"
             symbol
                 image
                     id "artwork::pid-common@1:valve-relief"
 
-    use "ddn.examples.pidsymbols::m.f1" named "appearance:pid:ddn.examples.pidsymbols::m.f1"
+    use "sbn.examples.pidsymbols::m.f1" named "appearance:pid:sbn.examples.pidsymbols::m.f1"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.f1"
+            id "appearance:pid:sbn.examples.pidsymbols::m.f1"
 
-    use "ddn.examples.pidsymbols::m.f2" named "appearance:pid:ddn.examples.pidsymbols::m.f2"
+    use "sbn.examples.pidsymbols::m.f2" named "appearance:pid:sbn.examples.pidsymbols::m.f2"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.f2"
+            id "appearance:pid:sbn.examples.pidsymbols::m.f2"
 
-    use "ddn.examples.pidsymbols::m.f3" named "appearance:pid:ddn.examples.pidsymbols::m.f3"
+    use "sbn.examples.pidsymbols::m.f3" named "appearance:pid:sbn.examples.pidsymbols::m.f3"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.f3"
+            id "appearance:pid:sbn.examples.pidsymbols::m.f3"
 
-    use "ddn.examples.pidsymbols::m.f4" named "appearance:pid:ddn.examples.pidsymbols::m.f4"
+    use "sbn.examples.pidsymbols::m.f4" named "appearance:pid:sbn.examples.pidsymbols::m.f4"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.f4"
+            id "appearance:pid:sbn.examples.pidsymbols::m.f4"
 
-    use "ddn.examples.pidsymbols::m.f5" named "appearance:pid:ddn.examples.pidsymbols::m.f5"
+    use "sbn.examples.pidsymbols::m.f5" named "appearance:pid:sbn.examples.pidsymbols::m.f5"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.f5"
+            id "appearance:pid:sbn.examples.pidsymbols::m.f5"
 
-    use "ddn.examples.pidsymbols::m.s1" named "appearance:pid:ddn.examples.pidsymbols::m.s1"
+    use "sbn.examples.pidsymbols::m.s1" named "appearance:pid:sbn.examples.pidsymbols::m.s1"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.s1"
+            id "appearance:pid:sbn.examples.pidsymbols::m.s1"
 
-    use "ddn.examples.pidsymbols::m.s2" named "appearance:pid:ddn.examples.pidsymbols::m.s2"
+    use "sbn.examples.pidsymbols::m.s2" named "appearance:pid:sbn.examples.pidsymbols::m.s2"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.s2"
+            id "appearance:pid:sbn.examples.pidsymbols::m.s2"
 
-    use "ddn.examples.pidsymbols::m.s3" named "appearance:pid:ddn.examples.pidsymbols::m.s3"
+    use "sbn.examples.pidsymbols::m.s3" named "appearance:pid:sbn.examples.pidsymbols::m.s3"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.s3"
+            id "appearance:pid:sbn.examples.pidsymbols::m.s3"
 
-    use "ddn.examples.pidsymbols::m.s4" named "appearance:pid:ddn.examples.pidsymbols::m.s4"
+    use "sbn.examples.pidsymbols::m.s4" named "appearance:pid:sbn.examples.pidsymbols::m.s4"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.s4"
+            id "appearance:pid:sbn.examples.pidsymbols::m.s4"
 
-    use "ddn.examples.pidsymbols::m.s5" named "appearance:pid:ddn.examples.pidsymbols::m.s5"
+    use "sbn.examples.pidsymbols::m.s5" named "appearance:pid:sbn.examples.pidsymbols::m.s5"
         with
-            id "appearance:pid:ddn.examples.pidsymbols::m.s5"
+            id "appearance:pid:sbn.examples.pidsymbols::m.s5"

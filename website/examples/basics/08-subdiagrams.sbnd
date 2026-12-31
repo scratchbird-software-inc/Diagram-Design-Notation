@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:overview"
     with
@@ -81,41 +81,41 @@ publication "publication:inline"
             overflow "report"
 
 
-element "ddn.examples.subdiagrams::model.service" as "application"
+element "sbn.examples.subdiagrams::model.service" as "application"
     with
-        id "ddn.examples.subdiagrams::model.service"
+        id "sbn.examples.subdiagrams::model.service"
         title "Customer service"
 
 
-element "ddn.examples.subdiagrams::model.table.customer_id" as "field"
+element "sbn.examples.subdiagrams::model.table.customer_id" as "field"
     with
-        id "ddn.examples.subdiagrams::model.table.customer_id"
+        id "sbn.examples.subdiagrams::model.table.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.examples.subdiagrams::model.table"
+                id "sbn.examples.subdiagrams::model.table"
             ordinal 0
 
 
-element "ddn.examples.subdiagrams::model.table.display_name" as "field"
+element "sbn.examples.subdiagrams::model.table.display_name" as "field"
     with
-        id "ddn.examples.subdiagrams::model.table.display_name"
+        id "sbn.examples.subdiagrams::model.table.display_name"
         title "display_name"
         content
             parent
-                id "ddn.examples.subdiagrams::model.table"
+                id "sbn.examples.subdiagrams::model.table"
             ordinal 1
 
 
-element "ddn.examples.subdiagrams::model.table" as "table"
+element "sbn.examples.subdiagrams::model.table" as "table"
     with
-        id "ddn.examples.subdiagrams::model.table"
+        id "sbn.examples.subdiagrams::model.table"
         title "Customer table"
         members
             item
-                id "ddn.examples.subdiagrams::model.table.customer_id"
+                id "sbn.examples.subdiagrams::model.table.customer_id"
             item
-                id "ddn.examples.subdiagrams::model.table.display_name"
+                id "sbn.examples.subdiagrams::model.table.display_name"
         data
             columns
                 item
@@ -153,28 +153,28 @@ element "ddn.examples.subdiagrams::model.table" as "table"
                     item null
 
 
-element "ddn.examples.subdiagrams::model.schema" as "schema"
+element "sbn.examples.subdiagrams::model.schema" as "schema"
     with
-        id "ddn.examples.subdiagrams::model.schema"
+        id "sbn.examples.subdiagrams::model.schema"
         title "crm schema"
 
 
-relation "ddn.examples.subdiagrams::model.member" as "namespace"
+relation "sbn.examples.subdiagrams::model.member" as "namespace"
     with
-        id "ddn.examples.subdiagrams::model.member"
+        id "sbn.examples.subdiagrams::model.member"
         title "member of namespace"
         endpoints
             item
                 definition
-                    id "ddn.examples.subdiagrams::model.table"
+                    id "sbn.examples.subdiagrams::model.table"
             item
                 definition
-                    id "ddn.examples.subdiagrams::model.schema"
+                    id "sbn.examples.subdiagrams::model.schema"
 
 
-element "ddn.examples.subdiagrams::overview.storage" as "object"
+element "sbn.examples.subdiagrams::overview.storage" as "object"
     with
-        id "ddn.examples.subdiagrams::overview.storage"
+        id "sbn.examples.subdiagrams::overview.storage"
         title "Storage details"
         metadata
             x_subdiagram
@@ -182,9 +182,9 @@ element "ddn.examples.subdiagrams::overview.storage" as "object"
                 display "badge"
 
 
-element "ddn.examples.subdiagrams::inline.storage" as "object"
+element "sbn.examples.subdiagrams::inline.storage" as "object"
     with
-        id "ddn.examples.subdiagrams::inline.storage"
+        id "sbn.examples.subdiagrams::inline.storage"
         title "Storage details"
         metadata
             x_subdiagram
@@ -192,19 +192,19 @@ element "ddn.examples.subdiagrams::inline.storage" as "object"
                 display "inline"
 
 
-view "overview" as "ddn@1"
+view "overview" as "sbn@1"
     with
         id "overview"
         title "A view can link to another view"
         selection
             include
                 item
-                    id "ddn.examples.subdiagrams::model.service"
+                    id "sbn.examples.subdiagrams::model.service"
                 item
-                    id "ddn.examples.subdiagrams::overview.storage"
+                    id "sbn.examples.subdiagrams::overview.storage"
             exclude
                 item
-                    id "ddn.examples.subdiagrams::model.member"
+                    id "sbn.examples.subdiagrams::model.member"
         layout
             algorithm "grid"
             gap 80
@@ -215,13 +215,13 @@ view "overview" as "ddn@1"
         publication
             id "publication:overview"
 
-    use "ddn.examples.subdiagrams::model.service" named "appearance:overview:ddn.examples.subdiagrams::model.service"
+    use "sbn.examples.subdiagrams::model.service" named "appearance:overview:sbn.examples.subdiagrams::model.service"
         with
-            id "appearance:overview:ddn.examples.subdiagrams::model.service"
+            id "appearance:overview:sbn.examples.subdiagrams::model.service"
 
-    use "ddn.examples.subdiagrams::overview.storage" named "appearance:overview:ddn.examples.subdiagrams::overview.storage"
+    use "sbn.examples.subdiagrams::overview.storage" named "appearance:overview:sbn.examples.subdiagrams::overview.storage"
         with
-            id "appearance:overview:ddn.examples.subdiagrams::overview.storage"
+            id "appearance:overview:sbn.examples.subdiagrams::overview.storage"
             position
                 x 480
                 y 20
@@ -231,18 +231,18 @@ view "overview" as "ddn@1"
                 height 105
 
 
-view "detail" as "ddn@1"
+view "detail" as "sbn@1"
     with
         id "detail"
         title "Storage detail"
         selection
             include
                 item
-                    id "ddn.examples.subdiagrams::model.table"
+                    id "sbn.examples.subdiagrams::model.table"
                 item
-                    id "ddn.examples.subdiagrams::model.schema"
+                    id "sbn.examples.subdiagrams::model.schema"
                 item
-                    id "ddn.examples.subdiagrams::model.member"
+                    id "sbn.examples.subdiagrams::model.member"
         layout
             algorithm "grid"
             gap 80
@@ -259,9 +259,9 @@ view "detail" as "ddn@1"
         publication
             id "publication:detail"
 
-    use "ddn.examples.subdiagrams::model.table" named "appearance:detail:ddn.examples.subdiagrams::model.table"
+    use "sbn.examples.subdiagrams::model.table" named "appearance:detail:sbn.examples.subdiagrams::model.table"
         with
-            id "appearance:detail:ddn.examples.subdiagrams::model.table"
+            id "appearance:detail:sbn.examples.subdiagrams::model.table"
             body "title"
             column_visibility
                 field "shown"
@@ -273,28 +273,28 @@ view "detail" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.subdiagrams::model.schema" named "appearance:detail:ddn.examples.subdiagrams::model.schema"
+    use "sbn.examples.subdiagrams::model.schema" named "appearance:detail:sbn.examples.subdiagrams::model.schema"
         with
-            id "appearance:detail:ddn.examples.subdiagrams::model.schema"
+            id "appearance:detail:sbn.examples.subdiagrams::model.schema"
 
-    use "ddn.examples.subdiagrams::model.member" named "appearance:detail:ddn.examples.subdiagrams::model.member"
+    use "sbn.examples.subdiagrams::model.member" named "appearance:detail:sbn.examples.subdiagrams::model.member"
         with
-            id "appearance:detail:ddn.examples.subdiagrams::model.member"
+            id "appearance:detail:sbn.examples.subdiagrams::model.member"
 
 
-view "inline" as "ddn@1"
+view "inline" as "sbn@1"
     with
         id "inline"
         title "An embedded view retains its own composition"
         selection
             include
                 item
-                    id "ddn.examples.subdiagrams::model.service"
+                    id "sbn.examples.subdiagrams::model.service"
                 item
-                    id "ddn.examples.subdiagrams::inline.storage"
+                    id "sbn.examples.subdiagrams::inline.storage"
             exclude
                 item
-                    id "ddn.examples.subdiagrams::model.member"
+                    id "sbn.examples.subdiagrams::model.member"
         layout
             algorithm "grid"
             gap 80
@@ -306,13 +306,13 @@ view "inline" as "ddn@1"
         publication
             id "publication:inline"
 
-    use "ddn.examples.subdiagrams::model.service" named "appearance:inline:ddn.examples.subdiagrams::model.service"
+    use "sbn.examples.subdiagrams::model.service" named "appearance:inline:sbn.examples.subdiagrams::model.service"
         with
-            id "appearance:inline:ddn.examples.subdiagrams::model.service"
+            id "appearance:inline:sbn.examples.subdiagrams::model.service"
 
-    use "ddn.examples.subdiagrams::inline.storage" named "appearance:inline:ddn.examples.subdiagrams::inline.storage"
+    use "sbn.examples.subdiagrams::inline.storage" named "appearance:inline:sbn.examples.subdiagrams::inline.storage"
         with
-            id "appearance:inline:ddn.examples.subdiagrams::inline.storage"
+            id "appearance:inline:sbn.examples.subdiagrams::inline.storage"
             position
                 x 330
                 y 0

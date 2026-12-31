@@ -73,14 +73,14 @@ The drawing arithmetic is in `standard/presentation/rendering-scenario.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-SCEN-BASELINE` | warning while drafting, error in a review | there is no column of kind `baseline`, or there is more than one |
-| `DDN-SCEN-KIND` | error, or warning while drafting | a kind that is not one of the known kinds is always an error; a missing kind is a warning while drafting and an error in a review |
-| `DDN-SCEN-PARENT` | error | an assumption, measure or narrative is in no column; a column is inside another column; a column says it is an entry, or an entry says it is a column |
-| `DDN-SCEN-NUMBER` | error | a measure `value` is missing or is not a finite number |
-| `DDN-SCEN-UNIT` | warning | a measure label has different units in different columns, so a difference may be meaningless |
-| `DDN-SCEN-DUPLICATE` | warning | the same label is written twice in one column within the same kind |
-| `DDN-SCEN-NARRATIVE` | warning | a scenario has no narrative |
-| `DDN-SCEN-CHANGE` | warning | every assumption of a scenario equals the baseline's, so nothing changed |
+| `SBN-SCEN-BASELINE` | warning while drafting, error in a review | there is no column of kind `baseline`, or there is more than one |
+| `SBN-SCEN-KIND` | error, or warning while drafting | a kind that is not one of the known kinds is always an error; a missing kind is a warning while drafting and an error in a review |
+| `SBN-SCEN-PARENT` | error | an assumption, measure or narrative is in no column; a column is inside another column; a column says it is an entry, or an entry says it is a column |
+| `SBN-SCEN-NUMBER` | error | a measure `value` is missing or is not a finite number |
+| `SBN-SCEN-UNIT` | warning | a measure label has different units in different columns, so a difference may be meaningless |
+| `SBN-SCEN-DUPLICATE` | warning | the same label is written twice in one column within the same kind |
+| `SBN-SCEN-NARRATIVE` | warning | a scenario has no narrative |
+| `SBN-SCEN-CHANGE` | warning | every assumption of a scenario equals the baseline's, so nothing changed |
 
 There is no check on probability, plausibility or the number of scenarios. The picture is still drawn when a warning or an error is reported.
 
@@ -92,4 +92,4 @@ There is no check on probability, plausibility or the number of scenarios. The p
 - **Charts**, scenario trees and time axes.
 - **Links between scenarios.**
 
-Gallery example: `website/examples/basics/172-scenario-board.ddn`.
+Gallery example: `website/examples/basics/172-scenario-board.sbnd`.

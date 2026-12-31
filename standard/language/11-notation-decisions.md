@@ -8,7 +8,7 @@ The owner authorized the remaining notation to be inferred. The choices below cl
 | Comments | Full structural lines beginning //; no inline comments | Leaves # for Markdown/colours and protects URLs/text |
 | Names | File-wide unique declared names, case-sensitive NFC; title separate after colon | Preserves the owner's file scope and editable labels |
 | Names containing grammar | Quote the complete name or value | Reuses accepted quote syntax instead of adding escapes |
-| Version | Optional version ddn-next-1, omission frozen to that same draft contract | Short files remain stable across reader updates |
+| Version | Optional version sbnd_v1.00, omission frozen to that same draft contract | Short files remain stable across reader updates |
 | Mixed versions | Included files must use the same contract in this draft | No silent reinterpretation or compatibility layer |
 | Includes | include plus file location; resolve against declaring file; deduplicate graph before binding | One main workarea without load-order ambiguity |
 | External references | File location::name, quoting either component as needed | Identifies source file even if loaded names happen to be unique |
@@ -32,7 +32,7 @@ The owner authorized the remaining notation to be inferred. The choices below cl
 | Templates | using plus typed arguments and parameter bindings | Optional reuse without an executable expression language |
 | Status encoding | status alias for design.state; acceptance at/by record | Keeps one user-set value driving its icon and records required acceptance facts |
 | Protected editing | Explicit user reopening for protected semantic content; retain prior acceptance history | No silent status changes or accidental replacement of the accepted record |
-| Family formats | DDN/DDNA/DDNN share grammar; content roles differ. The version line names the member (`ddn-next-1`, `ddna-next-1`, `ddnn-next-1`); DDNA (animation) and DDNN (keyed text) are companions attached with `include` (2026-12-04) | Consistent references, properties and text rules across the family |
+| Family formats | SBN/SBNA/SBNN share grammar; content roles differ. The version line names the member (`sbnd_v1.00`, `sbna_v1.00`, `sbnn_v1.00`); SBNA (animation) and SBNN (keyed text) are companions attached with `include` (2026-12-04) | Consistent references, properties and text rules across the family |
 | Advanced catalogue coverage | Generic element/role, relation/endpoint and typed property forms | Retains bounded existing capabilities without adding a bespoke syntax for each |
 
 The editing/history policy and source-update defaults above are inferred design choices, not quotations of owner policy. The normal review remains the opportunity to change them as a whole; no individual clarification is needed to continue specification work.

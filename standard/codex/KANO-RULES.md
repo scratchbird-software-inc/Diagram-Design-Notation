@@ -73,14 +73,14 @@ Every authored text is drawn. What has no place in the picture is written under 
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-KANO-TABLE` | warning while drafting, error in a review | no `kano_table` is written |
-| `DDN-KANO-TABLE` | error | a table part that does not read, a word that is not a fixed word, or a cell written twice with different categories |
-| `DDN-KANO-ANSWER` | error | a `functional` or `dysfunctional` word that is missing or not one of the five, in a response |
-| `DDN-KANO-CELL` | error | a response whose pair of valid answers is not in the author's table (not reported when no table is written, because `DDN-KANO-TABLE` already says so) |
-| `DDN-KANO-KIND` | error | a container with a kind other than `feature`, or an object with a kind other than `response` |
-| `DDN-KANO-OUTSIDE` | error | a response outside every feature, a feature inside a feature, or an object inside an object |
-| `DDN-KANO-DUPLICATE` | warning | two features with the same title, ignoring capital letters |
-| `DDN-KANO-EMPTY` | warning | no feature at all, or a feature with no response |
+| `SBN-KANO-TABLE` | warning while drafting, error in a review | no `kano_table` is written |
+| `SBN-KANO-TABLE` | error | a table part that does not read, a word that is not a fixed word, or a cell written twice with different categories |
+| `SBN-KANO-ANSWER` | error | a `functional` or `dysfunctional` word that is missing or not one of the five, in a response |
+| `SBN-KANO-CELL` | error | a response whose pair of valid answers is not in the author's table (not reported when no table is written, because `SBN-KANO-TABLE` already says so) |
+| `SBN-KANO-KIND` | error | a container with a kind other than `feature`, or an object with a kind other than `response` |
+| `SBN-KANO-OUTSIDE` | error | a response outside every feature, a feature inside a feature, or an object inside an object |
+| `SBN-KANO-DUPLICATE` | warning | two features with the same title, ignoring capital letters |
+| `SBN-KANO-EMPTY` | warning | no feature at all, or a feature with no response |
 
 There is **no diagnostic about the number of responses**: a feature with one response and a feature with a thousand are both fine, and the profile says nothing about whether a sample is big enough.
 

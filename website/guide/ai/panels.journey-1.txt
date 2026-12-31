@@ -1,8 +1,8 @@
-DDN RECIPE panels.journey@1: Customer journey
+SBN RECIPE panels.journey@1: Customer journey
 USE FOR: What does a customer do, meet and feel at each stage?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 element phase-buy as note : Buy
     with
@@ -95,4 +95,4 @@ NOTES:
 - Every panel is a `note` with `metadata.x_record.row` (0 to 3, then 4 for emotions) and `column`; set `columns` to the number of stages; emotions spans all columns.
 - Emotions panel `items` are `record` elements with x_record phase (the SLUG) and value 1 to 5, one per stage.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

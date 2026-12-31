@@ -61,7 +61,7 @@ Only these. Nothing else is computed from what was written.
 There is **no score, no ranking, no total across letters, no ratio and no judgement of a role or a person**: the three checks say only what the author's own assignments show, and the author may well mean it (a responsibility held by two accountable roles, a responsibility that is only reviewed).
 
 **Worked numbers** (case `role-worked`). Three roles, Baker, Shop lead and Driver; four responsibilities. Ten assignments (written in this order): Bake the morning batch (decides): Baker R, Shop lead A. Order flour: Shop lead R, Shop lead A, Baker C. Deliver orders (informed): Driver R, Shop lead A, Baker I. Sign off new recipes: Baker A, Shop lead A.
-The caption is `3 roles, 4 responsibilities, 10 assignments`. The cells are, in the roles' order: Bake `R`, `A`, blank; Order `C`, `R A`, blank; Deliver `I`, `A`, `R`; Sign off `A`, `A`, blank. The checks: Bake, Order and Deliver have one A and an R and no check; **Sign off new recipes has two A and no R: `2 A, no R`** (two warnings, `DDN-ROLE-RACI`, with the words `2 A` and `no R`).
+The caption is `3 roles, 4 responsibilities, 10 assignments`. The cells are, in the roles' order: Bake `R`, `A`, blank; Order `C`, `R A`, blank; Deliver `I`, `A`, `R`; Sign off `A`, `A`, blank. The checks: Bake, Order and Deliver have one A and an R and no check; **Sign off new recipes has two A and no R: `2 A, no R`** (two warnings, `SBN-ROLE-RACI`, with the words `2 A` and `no R`).
 The counts (R, A, C, I and the responsibilities held): Baker 1, 1, 1, 1 and 4; Shop lead 1, 4, 0, 0 and 4 (R once on Order, A on all four); Driver 1, 0, 0, 0 and 1.
 
 ## The tables and lists
@@ -75,20 +75,20 @@ The counts (R, A, C, I and the responsibilities held): Baker 1, 1, 1, 1 and 4; S
 
 ## The diagnostics
 
-Prefix `DDN-ROLE-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a role, a responsibility or a person.
+Prefix `SBN-ROLE-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a role, a responsibility or a person.
 
 | Code | Error (wrong value) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-ROLE-KIND` | a role with a kind other than `role`; a responsibility with a kind other than `responsibility` (not counted); an assignment with a kind other than `assign` (not counted) | | |
-| `DDN-ROLE-ROLE` | | | a role with no title |
-| `DDN-ROLE-RESPONSIBILITY` | | | a responsibility with no title |
-| `DDN-ROLE-DECISION` | a word that is not one of the four | | |
-| `DDN-ROLE-LINK` | an assignment that does not go from a role to a responsibility; a letter that is not exactly one of R, A, C, I (`S`, `RA`) | | an assignment with no letter |
-| `DDN-ROLE-DUPLICATE` | | two roles with one title; two responsibilities with one title (ignoring capital letters and extra spaces; both are counted); the same letter twice from one role to one responsibility (counted once) | |
-| `DDN-ROLE-RACI` | | a responsibility with no A (`no A`); with more than one A (`n A`); with no R (`no R`) | |
-| `DDN-ROLE-OUTSIDE` | a role inside a role; a responsibility inside a role; an element inside a responsibility (it is still counted as what it is) | | |
-| `DDN-ROLE-EMPTY` | | no role is written; no responsibility is written; a role that holds nothing | |
-| `DDN-ROLE-LIMIT` | more than 12 roles; more than 40 responsibilities (the rest are listed in Not drawn) | | |
+| `SBN-ROLE-KIND` | a role with a kind other than `role`; a responsibility with a kind other than `responsibility` (not counted); an assignment with a kind other than `assign` (not counted) | | |
+| `SBN-ROLE-ROLE` | | | a role with no title |
+| `SBN-ROLE-RESPONSIBILITY` | | | a responsibility with no title |
+| `SBN-ROLE-DECISION` | a word that is not one of the four | | |
+| `SBN-ROLE-LINK` | an assignment that does not go from a role to a responsibility; a letter that is not exactly one of R, A, C, I (`S`, `RA`) | | an assignment with no letter |
+| `SBN-ROLE-DUPLICATE` | | two roles with one title; two responsibilities with one title (ignoring capital letters and extra spaces; both are counted); the same letter twice from one role to one responsibility (counted once) | |
+| `SBN-ROLE-RACI` | | a responsibility with no A (`no A`); with more than one A (`n A`); with no R (`no R`) | |
+| `SBN-ROLE-OUTSIDE` | a role inside a role; a responsibility inside a role; an element inside a responsibility (it is still counted as what it is) | | |
+| `SBN-ROLE-EMPTY` | | no role is written; no responsibility is written; a role that holds nothing | |
+| `SBN-ROLE-LIMIT` | more than 12 roles; more than 40 responsibilities (the rest are listed in Not drawn) | | |
 
 There is **no diagnostic** about who holds a letter, the number of roles, the decision word chosen, a role that holds only I, or the people behind a role.
 

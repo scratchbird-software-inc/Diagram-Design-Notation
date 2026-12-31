@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 export function modularFixture(work) {
     mkdirSync(join(work, 'tmp'), { recursive: true });
-    const root = mkdtempSync(join(work, 'tmp/ddn-modular-')), built = join(root, 'compiled'), destination = join(root, 'distribution');
+    const root = mkdtempSync(join(work, 'tmp/sbn-modular-')), built = join(root, 'compiled'), destination = join(root, 'distribution');
     const files = {
         'shared.js': 'globalThis.sharedRuns=(globalThis.sharedRuns||0)+1;export const value=7;',
         'cycle-a.js': 'import{b}from"./cycle-b.js";export const a=2;export function total(){return a+b;}',

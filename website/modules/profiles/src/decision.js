@@ -29,12 +29,12 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
     for (const d of decisionsIn) {
         const kind = text(d.kind);
         if (kind && kind !== 'decision')
-            add('DDN-DECISION-DECISION', 'A decision kind must be decision', d.key, true);
+            add('SBN-DECISION-DECISION', 'A decision kind must be decision', d.key, true);
     }
     // The nesting: a decision inside a decision, an object inside an object (errors, flagged once). The first decision that lists an object holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-DECISION-OUTSIDE', message, k, true);
+        add('SBN-DECISION-OUTSIDE', message, k, true);
     } };
     for (const d of decisionsIn)
         for (const m of d.members)
@@ -59,11 +59,11 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
         else if (KINDS.includes(kind))
             kinds.set(o.key, kind);
         else if (kind === '') {
-            add('DDN-DECISION-KIND', 'This element needs a kind (alternative, approval, evidence or change)', o.key, false, true);
+            add('SBN-DECISION-KIND', 'This element needs a kind (alternative, approval, evidence or change)', o.key, false, true);
             notDrawn.push(`No kind written: ${name}`);
         }
         else {
-            add('DDN-DECISION-KIND', 'An element kind inside a decision must be alternative, approval, evidence or change', o.key, true);
+            add('SBN-DECISION-KIND', 'An element kind inside a decision must be alternative, approval, evidence or change', o.key, true);
             notDrawn.push(`${name} (kind written: ${kind})`);
         }
     }
@@ -73,7 +73,7 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
     decisionsIn.forEach((d, i) => {
         if (drawn.length >= DECISION_LIMITS.decisions) {
             if (i === DECISION_LIMITS.decisions)
-                add('DDN-DECISION-LIMIT', `At most ${DECISION_LIMITS.decisions} decisions are drawn; the rest are listed`, d.key, true);
+                add('SBN-DECISION-LIMIT', `At most ${DECISION_LIMITS.decisions} decisions are drawn; the rest are listed`, d.key, true);
             const dn = text(d.title) || 'no title';
             notDrawn.push(`Decision beyond the limit of ${DECISION_LIMITS.decisions}: ${dn}`);
             for (const [what, v] of [['date', d.date], ['status', d.status], ['question', d.question], ['rationale', d.rationale], ['note', d.note]])
@@ -97,21 +97,21 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
     drawn.forEach((d, i) => {
         const title = text(d.title), label = title || 'a decision', number = i + 1;
         if (!title)
-            add('DDN-DECISION-DECISION', 'This decision has no title', d.key, false, true);
+            add('SBN-DECISION-DECISION', 'This decision has no title', d.key, false, true);
         else if (titles.has(fold(title)))
-            add('DDN-DECISION-DECISION', `Two decisions have the same title: ${title}`, d.key);
+            add('SBN-DECISION-DECISION', `Two decisions have the same title: ${title}`, d.key);
         else
             titles.set(fold(title), i);
         const dw = text(d.date), sw = text(d.status), qw = text(d.question);
         if (!dw)
-            add('DDN-DECISION-DECISION', `${label} needs a date`, d.key, false, true);
+            add('SBN-DECISION-DECISION', `${label} needs a date`, d.key, false, true);
         if (!qw)
-            add('DDN-DECISION-DECISION', `${label} needs its question`, d.key, false, true);
+            add('SBN-DECISION-DECISION', `${label} needs its question`, d.key, false, true);
         let status = '';
         if (!sw)
-            add('DDN-DECISION-DECISION', `${label} needs a status (proposed, accepted, rejected or superseded)`, d.key, false, true);
+            add('SBN-DECISION-DECISION', `${label} needs a status (proposed, accepted, rejected or superseded)`, d.key, false, true);
         else if (!DECISION_STATUSES.includes(sw))
-            add('DDN-DECISION-DECISION', `${label}: unknown status word: ${sw}`, d.key, true);
+            add('SBN-DECISION-DECISION', `${label}: unknown status word: ${sw}`, d.key, true);
         else {
             status = sw;
             statusCounts[DECISION_STATUSES.indexOf(status)]++;
@@ -122,7 +122,7 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
         const limits = { alternative: DECISION_LIMITS.alternatives, approval: DECISION_LIMITS.approvals, evidence: DECISION_LIMITS.evidence, change: DECISION_LIMITS.changes };
         const over = (kind, name) => { const limit = limits[kind]; if (seen[kind] > limit) {
             if (seen[kind] === limit + 1)
-                add('DDN-DECISION-LIMIT', `At most ${limit} ${kind === 'evidence' ? 'evidence chips' : kind === 'change' ? 'changes' : kind + 's'} are drawn in a decision; the rest are listed`, d.key, true);
+                add('SBN-DECISION-LIMIT', `At most ${limit} ${kind === 'evidence' ? 'evidence chips' : kind === 'change' ? 'changes' : kind + 's'} are drawn in a decision; the rest are listed`, d.key, true);
             notDrawn.push(`Beyond the limit of ${limit} (${kind} of ${label}): ${name}`);
             return true;
         } return false; };
@@ -141,16 +141,16 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
             if (kind === 'alternative') {
                 const reason = text(o.reason), cw = text(o.chosen);
                 if (!body)
-                    add('DDN-DECISION-ALTERNATIVE', `An alternative of ${label} needs its text (the title)`, m, false, true);
+                    add('SBN-DECISION-ALTERNATIVE', `An alternative of ${label} needs its text (the title)`, m, false, true);
                 if (!reason)
-                    add('DDN-DECISION-ALTERNATIVE', `${body || 'An alternative'} of ${label} needs its reason`, m, false, true);
+                    add('SBN-DECISION-ALTERNATIVE', `${body || 'An alternative'} of ${label} needs its reason`, m, false, true);
                 let chosen = false;
                 if (cw === 'yes') {
                     chosen = true;
                     chosenCount++;
                 }
                 else if (cw && cw !== 'no') {
-                    add('DDN-DECISION-ALTERNATIVE', `${body || 'An alternative'}: chosen must be yes or no: ${cw}`, m, true);
+                    add('SBN-DECISION-ALTERNATIVE', `${body || 'An alternative'}: chosen must be yes or no: ${cw}`, m, true);
                     notDrawn.push(`Not marked chosen (chosen not read: ${cw}): ${body || 'no text'} in ${label}`);
                 }
                 alternatives.push({ key: m, title: body, reason, chosen, note: text(o.note) });
@@ -160,18 +160,18 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
             else if (kind === 'approval') {
                 const role = text(o.role), date = text(o.date);
                 if (!body)
-                    add('DDN-DECISION-APPROVAL', `An approval of ${label} needs the name of the approver (the title)`, m, false, true);
+                    add('SBN-DECISION-APPROVAL', `An approval of ${label} needs the name of the approver (the title)`, m, false, true);
                 if (!role)
-                    add('DDN-DECISION-APPROVAL', `The approval ${body || ''} of ${label} needs a role`.replace('  ', ' '), m, false, true);
+                    add('SBN-DECISION-APPROVAL', `The approval ${body || ''} of ${label} needs a role`.replace('  ', ' '), m, false, true);
                 if (!date)
-                    add('DDN-DECISION-APPROVAL', `The approval ${body || ''} of ${label} needs a date`.replace('  ', ' '), m, false, true);
+                    add('SBN-DECISION-APPROVAL', `The approval ${body || ''} of ${label} needs a date`.replace('  ', ' '), m, false, true);
                 approvals.push({ key: m, name: body, role, date, note: text(o.note) });
                 if (text(o.note))
                     notes.push(`${label}, approval ${body || 'without a name'}: ${text(o.note)}`);
             }
             else {
                 if (!body) {
-                    add('DDN-DECISION-TEXT', `${kind === 'evidence' ? 'An evidence chip' : 'A change'} of ${label} needs its text (the title)`, m, false, true);
+                    add('SBN-DECISION-TEXT', `${kind === 'evidence' ? 'An evidence chip' : 'A change'} of ${label} needs its text (the title)`, m, false, true);
                     notDrawn.push(`${kind === 'evidence' ? 'Evidence' : 'Change'} with no text, in ${label}`);
                     continue;
                 }
@@ -181,7 +181,7 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
             }
         }
         if (chosenCount > 1)
-            add('DDN-DECISION-ALTERNATIVE', `More than one alternative of ${label} is marked chosen (${chosenCount})`, d.key, true);
+            add('SBN-DECISION-ALTERNATIVE', `More than one alternative of ${label} is marked chosen (${chosenCount})`, d.key, true);
         alternativesTotal += alternatives.length;
         approvalsTotal += approvals.length;
         evidenceTotal += evidence.length;
@@ -197,27 +197,27 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
         const label = `${name(fi)} supersedes ${name(ti)}`;
         let bad = false;
         if (kind && kind !== 'supersedes') {
-            add('DDN-DECISION-SUPERSEDES', `A link kind must be supersedes: ${kind}`, l.key, true);
+            add('SBN-DECISION-SUPERSEDES', `A link kind must be supersedes: ${kind}`, l.key, true);
             bad = true;
         }
         if (fi === undefined || ti === undefined) {
-            add('DDN-DECISION-SUPERSEDES', 'A supersession must join two decisions', l.key, true);
+            add('SBN-DECISION-SUPERSEDES', 'A supersession must join two decisions', l.key, true);
             bad = true;
         }
         else if (fi === ti) {
-            add('DDN-DECISION-SUPERSEDES', `A decision cannot supersede itself: ${records[fi].title || `D${fi + 1}`}`, l.key, true);
+            add('SBN-DECISION-SUPERSEDES', `A decision cannot supersede itself: ${records[fi].title || `D${fi + 1}`}`, l.key, true);
             bad = true;
         }
         if (!bad && fi !== undefined && ti !== undefined) {
             const id = fi + ':' + ti;
             if (pairs.has(id)) {
-                add('DDN-DECISION-SUPERSEDES', `Two supersessions go from ${records[fi].title || `D${fi + 1}`} to ${records[ti].title || `D${ti + 1}`}`, l.key, true);
+                add('SBN-DECISION-SUPERSEDES', `Two supersessions go from ${records[fi].title || `D${fi + 1}`} to ${records[ti].title || `D${ti + 1}`}`, l.key, true);
                 bad = true;
             }
             else if (links.length >= DECISION_LIMITS.links) {
                 if (links.length === DECISION_LIMITS.links && !pairs.has('limit')) {
                     pairs.add('limit');
-                    add('DDN-DECISION-LIMIT', `At most ${DECISION_LIMITS.links} supersessions are drawn; the rest are listed`, l.key, true);
+                    add('SBN-DECISION-LIMIT', `At most ${DECISION_LIMITS.links} supersessions are drawn; the rest are listed`, l.key, true);
                 }
                 bad = true;
             }
@@ -251,7 +251,7 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
         if (l.cycle) {
             inCycle.add(l.from);
             inCycle.add(l.to);
-            add('DDN-DECISION-SUPERSEDES', `Supersession cycle: ${records[l.from].title || `D${l.from + 1}`} supersedes ${records[l.to].title || `D${l.to + 1}`}, which supersedes it again`, l.key, true);
+            add('SBN-DECISION-SUPERSEDES', `Supersession cycle: ${records[l.from].title || `D${l.from + 1}`} supersedes ${records[l.to].title || `D${l.to + 1}`}, which supersedes it again`, l.key, true);
         }
         records[l.from].supersedes.push(l.to + 1);
         records[l.to].supersededBy.push(l.from + 1);
@@ -263,26 +263,26 @@ export function computeDecision(decisionsIn, objectsIn, linksIn) {
         if (r.status === 'accepted') {
             if (!r.alternatives.some(a => a.chosen)) {
                 checks.push({ text: `${label}: no choice`, error: false });
-                add('DDN-DECISION-GAP', `${r.title || 'A decision'} is accepted and no alternative is chosen: no choice`, r.key);
+                add('SBN-DECISION-GAP', `${r.title || 'A decision'} is accepted and no alternative is chosen: no choice`, r.key);
             }
             if (!r.approvals.length) {
                 checks.push({ text: `${label}: no approval`, error: false });
-                add('DDN-DECISION-GAP', `${r.title || 'A decision'} is accepted and has no approval: no approval`, r.key);
+                add('SBN-DECISION-GAP', `${r.title || 'A decision'} is accepted and has no approval: no approval`, r.key);
             }
         }
         if (r.status === 'superseded' && !r.supersededBy.length) {
             checks.push({ text: `${label}: no successor`, error: false });
-            add('DDN-DECISION-GAP', `${r.title || 'A decision'} is superseded and no newer decision supersedes it: no successor`, r.key);
+            add('SBN-DECISION-GAP', `${r.title || 'A decision'} is superseded and no newer decision supersedes it: no successor`, r.key);
         }
         if (r.status === 'accepted' && r.supersededBy.length) {
             checks.push({ text: `${label}: status words disagree (accepted, but superseded by ${r.supersededBy.map(n => 'D' + n).join(', ')})`, error: true });
-            add('DDN-DECISION-STATUS', `The status words disagree: ${r.title || 'a decision'} is accepted but is superseded by ${r.supersededBy.map(n => 'D' + n).join(', ')}`, r.key, true);
+            add('SBN-DECISION-STATUS', `The status words disagree: ${r.title || 'a decision'} is accepted but is superseded by ${r.supersededBy.map(n => 'D' + n).join(', ')}`, r.key, true);
         }
     }
     if (inCycle.size)
         checks.push({ text: `Supersession cycle: ${[...inCycle].sort((a, b) => a - b).map(i => 'D' + (i + 1)).join(', ')}`, error: true });
     if (!decisionsIn.length)
-        add('DDN-DECISION-EMPTY', 'No decision is written');
+        add('SBN-DECISION-EMPTY', 'No decision is written');
     return { decisions: records, links: linked, counts: statusCounts, totals: { alternatives: alternativesTotal, approvals: approvalsTotal, evidence: evidenceTotal, changes: changesTotal }, checks, notes: [...decisionNotes, ...notes, ...linkNotes], notDrawn, issues };
 }
 //# sourceMappingURL=decision.js.map

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:main"
     with
@@ -16,9 +16,9 @@ publication "publication:main"
             minimum_text 10.666666666666666
 
 
-element "ddn.fieldguide.lineprops::model.invoice" as "service"
+element "sbn.fieldguide.lineprops::model.invoice" as "service"
     with
-        id "ddn.fieldguide.lineprops::model.invoice"
+        id "sbn.fieldguide.lineprops::model.invoice"
         title "Invoice gateway"
         notes
             item
@@ -35,9 +35,9 @@ element "ddn.fieldguide.lineprops::model.invoice" as "service"
                 format "plain"
 
 
-element "ddn.fieldguide.lineprops::model.ledger" as "database"
+element "sbn.fieldguide.lineprops::model.ledger" as "database"
     with
-        id "ddn.fieldguide.lineprops::model.ledger"
+        id "sbn.fieldguide.lineprops::model.ledger"
         title "Ledger archive"
         notes
             item
@@ -53,23 +53,23 @@ element "ddn.fieldguide.lineprops::model.ledger" as "database"
                 format "plain"
 
 
-element "ddn.fieldguide.lineprops::model.legacy" as "queue"
+element "sbn.fieldguide.lineprops::model.legacy" as "queue"
     with
-        id "ddn.fieldguide.lineprops::model.legacy"
+        id "sbn.fieldguide.lineprops::model.legacy"
         title "Legacy export (retired)"
 
 
-relation "ddn.fieldguide.lineprops::model.posts" as "flow"
+relation "sbn.fieldguide.lineprops::model.posts" as "flow"
     with
-        id "ddn.fieldguide.lineprops::model.posts"
+        id "sbn.fieldguide.lineprops::model.posts"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.lineprops::model.invoice"
+                    id "sbn.fieldguide.lineprops::model.invoice"
             item
                 definition
-                    id "ddn.fieldguide.lineprops::model.ledger"
+                    id "sbn.fieldguide.lineprops::model.ledger"
         notes
             item
                 title "Additional source details"
@@ -84,35 +84,35 @@ relation "ddn.fieldguide.lineprops::model.posts" as "flow"
                 format "plain"
 
 
-relation "ddn.fieldguide.lineprops::model.fed" as "flow"
+relation "sbn.fieldguide.lineprops::model.fed" as "flow"
     with
-        id "ddn.fieldguide.lineprops::model.fed"
+        id "sbn.fieldguide.lineprops::model.fed"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.lineprops::model.legacy"
+                    id "sbn.fieldguide.lineprops::model.legacy"
             item
                 definition
-                    id "ddn.fieldguide.lineprops::model.invoice"
+                    id "sbn.fieldguide.lineprops::model.invoice"
 
 
-view "main" as "ddn@1"
+view "main" as "sbn@1"
     with
         id "main"
         title "Portable stroke and line properties"
         selection
             include
                 item
-                    id "ddn.fieldguide.lineprops::model.invoice"
+                    id "sbn.fieldguide.lineprops::model.invoice"
                 item
-                    id "ddn.fieldguide.lineprops::model.ledger"
+                    id "sbn.fieldguide.lineprops::model.ledger"
                 item
-                    id "ddn.fieldguide.lineprops::model.legacy"
+                    id "sbn.fieldguide.lineprops::model.legacy"
                 item
-                    id "ddn.fieldguide.lineprops::model.posts"
+                    id "sbn.fieldguide.lineprops::model.posts"
                 item
-                    id "ddn.fieldguide.lineprops::model.fed"
+                    id "sbn.fieldguide.lineprops::model.fed"
         layout
             center "pins"
             algorithm "auto"
@@ -121,9 +121,9 @@ view "main" as "ddn@1"
         publication
             id "publication:main"
 
-    use "ddn.fieldguide.lineprops::model.invoice" named "appearance:main:ddn.fieldguide.lineprops::model.invoice"
+    use "sbn.fieldguide.lineprops::model.invoice" named "appearance:main:sbn.fieldguide.lineprops::model.invoice"
         with
-            id "appearance:main:ddn.fieldguide.lineprops::model.invoice"
+            id "appearance:main:sbn.fieldguide.lineprops::model.invoice"
             background
                 color "#fff7ed"
             stroke
@@ -135,9 +135,9 @@ view "main" as "ddn@1"
                 width 3
                 style "dashed"
 
-    use "ddn.fieldguide.lineprops::model.ledger" named "appearance:main:ddn.fieldguide.lineprops::model.ledger"
+    use "sbn.fieldguide.lineprops::model.ledger" named "appearance:main:sbn.fieldguide.lineprops::model.ledger"
         with
-            id "appearance:main:ddn.fieldguide.lineprops::model.ledger"
+            id "appearance:main:sbn.fieldguide.lineprops::model.ledger"
             background
                 color "#eff6ff"
             stroke
@@ -147,18 +147,18 @@ view "main" as "ddn@1"
                 color "#1d4ed8"
                 width 2
 
-    use "ddn.fieldguide.lineprops::model.legacy" named "appearance:main:ddn.fieldguide.lineprops::model.legacy"
+    use "sbn.fieldguide.lineprops::model.legacy" named "appearance:main:sbn.fieldguide.lineprops::model.legacy"
         with
-            id "appearance:main:ddn.fieldguide.lineprops::model.legacy"
+            id "appearance:main:sbn.fieldguide.lineprops::model.legacy"
 
-    use "ddn.fieldguide.lineprops::model.posts" named "appearance:main:ddn.fieldguide.lineprops::model.posts"
+    use "sbn.fieldguide.lineprops::model.posts" named "appearance:main:sbn.fieldguide.lineprops::model.posts"
         with
-            id "appearance:main:ddn.fieldguide.lineprops::model.posts"
+            id "appearance:main:sbn.fieldguide.lineprops::model.posts"
             stroke
                 color "#1d4ed8"
                 dash "dotted"
                 weight 2.5
 
-    use "ddn.fieldguide.lineprops::model.fed" named "appearance:main:ddn.fieldguide.lineprops::model.fed"
+    use "sbn.fieldguide.lineprops::model.fed" named "appearance:main:sbn.fieldguide.lineprops::model.fed"
         with
-            id "appearance:main:ddn.fieldguide.lineprops::model.fed"
+            id "appearance:main:sbn.fieldguide.lineprops::model.fed"

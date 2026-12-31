@@ -1,10 +1,10 @@
 # View surfaces
 
-Owner direction, 25 October 2026: a view's surface layout is independent of its diagram profile and of workarea/standalone document mode. This opt-in extension belongs to the unreleased `ddn-next-1` defaults. Omission remains the existing dynamic view. No existing default changes.
+Owner direction, 25 October 2026: a view's surface layout is independent of its diagram profile and of workarea/standalone document mode. This opt-in extension belongs to the unreleased `sbnd_v1.00` defaults. Omission remains the existing dynamic view. No existing default changes.
 
 A view selects its surface with one optional setting:
 
-```ddn
+```sbn
 mindmap Roadmap
     with
         surface.preset tv-4k
@@ -28,8 +28,8 @@ Pixel dimensions disambiguate 2K from QHD. TV recipes use a logical 1080-line dr
 
 The open designer enables Dynamic and TV/dashboard layouts. Physical pages (Letter, Legal, A1–A5, Custom) and presentation proportions (PPTX/ODP 16:9, 4:3, Custom) are visible unavailable creation choices for Weaver, with explanatory hints. Those tiles neither author a fictional preset nor imply an installed publication adapter. Existing publication `page.*` settings remain a separate output contract.
 
-*Superseded 2026-12-04 (owner):* DDN is a standalone project and its proof-of-concept tools support DDN only. The
+*Superseded 2026-12-04 (owner):* SBN is a standalone project and its proof-of-concept tools support SBN only. The
 unavailable page and presentation tiles were removed; the layout step offers the Dynamic and TV/dashboard surfaces only.
 The paragraph above is kept as the record of the earlier decision.
 
-The executable recipe catalogue is `project/ddn/packages/profiles/src/view-surfaces.ts`. Property types, omission values and CSS names are indexed in `property-codex.json`, `ddn.schema.json` and `css-map.json`. A future released default change needs a new defaults version.
+The executable recipe catalogue is `project/sbn/packages/profiles/src/view-surfaces.ts`. Property types, omission values and CSS names are indexed in `property-codex.json`, `sbn.schema.json` and `css-map.json`. A future released default change needs a new defaults version.

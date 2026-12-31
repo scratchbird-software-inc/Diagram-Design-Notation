@@ -1,8 +1,8 @@
-DDN RECIPE stakeholder.map@1: Stakeholder map
+SBN RECIPE stakeholder.map@1: Stakeholder map
 USE FOR: Who is involved, what each stakeholder cares about, how interested and influential the author judges them to be, and how they relate to each other?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Move as stakeholder.map@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - The picture says "Author's assessment; not a measurement." Corners only say low or high; no attitude is inferred and no quadrant is named.
 - A missing title, value or type is a warning while drafting and an error in review; a value outside the scale is an error.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

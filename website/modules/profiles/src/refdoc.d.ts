@@ -31,7 +31,7 @@ export interface RefdocOptions {
     readonly include?: unknown;
     readonly order?: unknown;
 }
-export type RefdocCode = 'DDN-REFDOC-SECTION' | 'DDN-REFDOC-KIND' | 'DDN-REFDOC-ENTRY' | 'DDN-REFDOC-DEFINITION' | 'DDN-REFDOC-DUPLICATE' | 'DDN-REFDOC-OPTION' | 'DDN-REFDOC-OUTSIDE' | 'DDN-REFDOC-LIMIT' | 'DDN-REFDOC-EMPTY';
+export type RefdocCode = 'SBN-REFDOC-SECTION' | 'SBN-REFDOC-KIND' | 'SBN-REFDOC-ENTRY' | 'SBN-REFDOC-DEFINITION' | 'SBN-REFDOC-DUPLICATE' | 'SBN-REFDOC-OPTION' | 'SBN-REFDOC-OUTSIDE' | 'SBN-REFDOC-LIMIT' | 'SBN-REFDOC-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface RefdocIssue {
     readonly code: RefdocCode;

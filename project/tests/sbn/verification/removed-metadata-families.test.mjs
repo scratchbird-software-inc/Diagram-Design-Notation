@@ -3,23 +3,23 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'ddn/packages/runtime/src/index.js')));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'sbn/packages/runtime/src/index.js')));
 const read=name=>JSON.parse(readFileSync(`standard/codex/${name}`,'utf8'));
 const removed=['x_custody','x_reconciliation','x_protocol','x_report','x_erp','x_constraint','x_workflow','x_boundary','x_protocol_role','x_zone','x_detail_steps','x_interaction','x_sequence','x_row_height','x_phases','x_source_fraction','x_target_fraction','x_sticky','x_art','x_link','x_mindmap'];
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text){
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{return await runtime.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}
  finally{runtime.destroy();}
 }
-const note=metadata=>`version ddn-next-1
+const note=metadata=>`version sbnd_v1.00
 
 element Idea as "note.sticky"
     with
         content
             text "One thought"${metadata}
-view Wall as "ddn@1"
+view Wall as "sbn@1"
     use Idea
         with
             background
@@ -32,7 +32,7 @@ view Wall as "ddn@1"
 `;
 
 test('removed families are gone from every codex file',()=>{
- const schema=read('ddn.schema.json'),index=read('metadata-index.json'),roles=JSON.stringify(read('role-contracts.json')),profiles=JSON.stringify(read('profile-contracts.json')),codex=read('property-codex.json');
+ const schema=read('sbn.schema.json'),index=read('metadata-index.json'),roles=JSON.stringify(read('role-contracts.json')),profiles=JSON.stringify(read('profile-contracts.json')),codex=read('property-codex.json');
  for(const family of removed){
   assert.ok(!(family in index),family);
   assert.ok(!Object.keys(schema.$defs).some(name=>name.includes(`meta_${family}_`)),family);

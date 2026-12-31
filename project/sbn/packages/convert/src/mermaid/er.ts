@@ -1,4 +1,4 @@
-// Mermaid erDiagram → DDN crow's-foot ERD (erd.crowfoot@1): entities, attributes with keys, and cardinalities.
+// Mermaid erDiagram → SBN crow's-foot ERD (erd.crowfoot@1): entities, attributes with keys, and cardinalities.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'erd.crowfoot@1';
@@ -47,7 +47,7 @@ export function erDiagram(lines: Line[], title: string | undefined, notes: Notes
     return writeEr(entities, relationships, title, notes);
 }
 
-/** Write the DDN for an entity model (shared by the Mermaid and PlantUML converters). */
+/** Write the SBN for an entity model (shared by the Mermaid and PlantUML converters). */
 export function writeEr(entities: Map<string, Entity>, relationships: Relationship[], title: string | undefined, notes: Notes, diagram = 'erDiagram', direction?: 'down' | 'right'): ConversionResult {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(title ?? 'Entities');
@@ -68,5 +68,5 @@ export function writeEr(entities: Map<string, Entity>, relationships: Relationsh
         out.line(1, `connect ${q(ids.get(r.from)!)} to ${q(ids.get(r.to)!)} as ref` + (r.text ? ' : ' + q(r.text) : ''))
             .line(2, 'with').block(3, { properties: { source_mark: r.fromMark, target_mark: r.toMark } });
     }
-    return { ddn: out.toString(), diagram, profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram, profile: PROFILE, report: notes.list };
 }

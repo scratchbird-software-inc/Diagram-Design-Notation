@@ -1,8 +1,8 @@
-DDN RECIPE doc.reference@1: Reference documentation
+SBN RECIPE doc.reference@1: Reference documentation
 USE FOR: A reference sheet for settings, commands or terms: sections of entries with a type, a definition and optional extras.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Recipes as doc.reference@1
     with
@@ -33,4 +33,4 @@ NOTES:
 - Nothing is read from a schema or a program: the text is what you wrote or pasted.
 - Same name twice in one section: error. Missing name, type or definition: warning in a draft, error in a review. At most 120 entries.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -31,7 +31,7 @@ async function layout(lang, width) {
     } finally { await page.close(); }
 }
 // English and every language in the manifest (the long German, Russian, Polish and Hindi labels are the hard cases).
-for (const lang of ['en', ...JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/manifest.json'), 'utf8')).languages.map(entry => entry.locale)]) {
+for (const lang of ['en', ...JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/manifest.json'), 'utf8')).languages.map(entry => entry.locale)]) {
     test(`header: first row does not wrap at 1440px and 1280px in ${lang}`, async () => {
         for (const width of [1440, 1280]) {
             const found = await layout(lang, width), note = `at ${width} in ${lang}: ${JSON.stringify(found)}`;

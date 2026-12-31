@@ -11,7 +11,7 @@ export interface CapabilityInput { readonly key: string; readonly title: string;
 export interface CapabilityObjectInput {
     readonly key: string; readonly title: string; readonly kind?: unknown; readonly source?: unknown; readonly owner?: unknown; readonly due?: unknown; readonly status?: unknown; readonly note?: unknown; readonly members?: readonly string[];
 }
-export type CapabilityCode = 'DDN-CAPABILITY-LEVELS' | 'DDN-CAPABILITY-CAPABILITY' | 'DDN-CAPABILITY-KIND' | 'DDN-CAPABILITY-EVIDENCE' | 'DDN-CAPABILITY-ACTION' | 'DDN-CAPABILITY-OUTSIDE' | 'DDN-CAPABILITY-EMPTY';
+export type CapabilityCode = 'SBN-CAPABILITY-LEVELS' | 'SBN-CAPABILITY-CAPABILITY' | 'SBN-CAPABILITY-KIND' | 'SBN-CAPABILITY-EVIDENCE' | 'SBN-CAPABILITY-ACTION' | 'SBN-CAPABILITY-OUTSIDE' | 'SBN-CAPABILITY-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface CapabilityIssue { readonly code: CapabilityCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface CapabilityEvidence { readonly key: string; readonly text: string; readonly source: string; readonly note: string }
@@ -51,23 +51,23 @@ export function computeCapability(capsIn: readonly CapabilityInput[], objectsIn:
     // The scale: names written in order, separated by `;`. A scale that is missing is a draft warning and a review error; one that cannot be read (an empty name, fewer than 2 or more than 9 names, a name twice) is an error and is not used.
     const levelsWritten = text(levelsOption);
     let levels: string[] = [];
-    if (!levelsWritten) add('DDN-CAPABILITY-LEVELS', 'The view needs the option levels: the names of the scale, 2 to 9, separated by ; (for example Basic; Working; Strong; Expert)', undefined, false, true);
+    if (!levelsWritten) add('SBN-CAPABILITY-LEVELS', 'The view needs the option levels: the names of the scale, 2 to 9, separated by ; (for example Basic; Working; Strong; Expert)', undefined, false, true);
     else {
         const names = levelsWritten.split(';').map(n => n.trim());
         let bad = false;
-        if (names.some(n => n === '')) { add('DDN-CAPABILITY-LEVELS', 'levels has an empty name (a ; with nothing between or after it)', undefined, true); bad = true; }
-        if (names.length < CAPABILITY_MIN_LEVELS) { add('DDN-CAPABILITY-LEVELS', `levels must name at least ${CAPABILITY_MIN_LEVELS} levels`, undefined, true); bad = true; }
-        if (names.length > CAPABILITY_MAX_LEVELS) { add('DDN-CAPABILITY-LEVELS', `levels must name at most ${CAPABILITY_MAX_LEVELS} levels (${names.length} are written)`, undefined, true); bad = true; }
+        if (names.some(n => n === '')) { add('SBN-CAPABILITY-LEVELS', 'levels has an empty name (a ; with nothing between or after it)', undefined, true); bad = true; }
+        if (names.length < CAPABILITY_MIN_LEVELS) { add('SBN-CAPABILITY-LEVELS', `levels must name at least ${CAPABILITY_MIN_LEVELS} levels`, undefined, true); bad = true; }
+        if (names.length > CAPABILITY_MAX_LEVELS) { add('SBN-CAPABILITY-LEVELS', `levels must name at most ${CAPABILITY_MAX_LEVELS} levels (${names.length} are written)`, undefined, true); bad = true; }
         const seen = new Set<string>(); let twice = '';
         for (const n of names) { if (n && seen.has(fold(n)) && !twice) twice = n; seen.add(fold(n)); }
-        if (twice) { add('DDN-CAPABILITY-LEVELS', `A level is written twice (ignoring capital letters): ${twice}`, undefined, true); bad = true; }
+        if (twice) { add('SBN-CAPABILITY-LEVELS', `A level is written twice (ignoring capital letters): ${twice}`, undefined, true); bad = true; }
         if (bad) notDrawn.push(`Levels not read: ${levelsWritten}`); else levels = names;
     }
     const levelsRead = levels.length > 0;
     const capKeys = new Set(capsIn.map(c => c.key)), objKeys = new Set(objectsIn.map(o => o.key));
-    for (const c of capsIn) { const kind = text(c.kind); if (kind && kind !== 'capability') add('DDN-CAPABILITY-CAPABILITY', 'A capability kind must be capability', c.key, true); }
+    for (const c of capsIn) { const kind = text(c.kind); if (kind && kind !== 'capability') add('SBN-CAPABILITY-CAPABILITY', 'A capability kind must be capability', c.key, true); }
     // The nesting: a capability inside a capability, an object inside an object (errors, flagged once). The first capability that lists an object holds it.
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-CAPABILITY-OUTSIDE', message, k, true); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-CAPABILITY-OUTSIDE', message, k, true); } };
     for (const c of capsIn) for (const m of c.members) if (capKeys.has(m)) flag(m, 'No capability inside a capability');
     for (const o of objectsIn) for (const m of o.members ?? []) if (capKeys.has(m) || objKeys.has(m)) flag(m, 'No object inside an object');
     const holder = new Map<string, string>();
@@ -78,23 +78,23 @@ export function computeCapability(capsIn: readonly CapabilityInput[], objectsIn:
         const kind = text(o.kind), name = text(o.title) || 'Untitled';
         if (!holder.has(o.key)) { flag(o.key, `${kind === 'evidence' || kind === 'action' ? 'An ' + kind : 'An element'} must stand inside a capability`); notDrawn.push(`Outside every capability, not read${kind ? ' as ' + kind : ''}: ${name}`); }
         else if (kind === 'evidence' || kind === 'action') kinds.set(o.key, kind);
-        else if (kind === '') { add('DDN-CAPABILITY-KIND', 'This element needs a kind (evidence or action)', o.key, false, true); notDrawn.push(`No kind written: ${name}`); }
-        else { add('DDN-CAPABILITY-KIND', 'An element kind inside a capability must be evidence or action', o.key, true); notDrawn.push(`${name} (kind written: ${kind})`); }
+        else if (kind === '') { add('SBN-CAPABILITY-KIND', 'This element needs a kind (evidence or action)', o.key, false, true); notDrawn.push(`No kind written: ${name}`); }
+        else { add('SBN-CAPABILITY-KIND', 'An element kind inside a capability must be evidence or action', o.key, true); notDrawn.push(`${name} (kind written: ${kind})`); }
     }
     const byKey = new Map(objectsIn.map(o => [o.key, o] as const));
     const titles = new Map<string, number>(), rows: CapabilityRow[] = [], notes: string[] = [];
     let evidenceCount = 0, actionCount = 0;
     for (const c of capsIn) {
         const title = text(c.title), shown = title || 'a capability with no title';
-        if (!title) add('DDN-CAPABILITY-CAPABILITY', 'This capability has no title', c.key, false, true);
-        else if (titles.has(fold(title))) add('DDN-CAPABILITY-CAPABILITY', `Two capabilities have the same title: ${title}`, c.key);
+        if (!title) add('SBN-CAPABILITY-CAPABILITY', 'This capability has no title', c.key, false, true);
+        else if (titles.has(fold(title))) add('SBN-CAPABILITY-CAPABILITY', `Two capabilities have the same title: ${title}`, c.key);
         else titles.set(fold(title), rows.length);
         // The assessments: a level that is not written is missing; a level that is not a name of the scale is wrong (only when the scale is read, so a missing scale is reported once).
         const level = (word: 'current' | 'target', written: string): number => {
-            if (!written) { add('DDN-CAPABILITY-CAPABILITY', `${shown} needs ${word} (a level of the scale)`, c.key, false, true); return -1; }
+            if (!written) { add('SBN-CAPABILITY-CAPABILITY', `${shown} needs ${word} (a level of the scale)`, c.key, false, true); return -1; }
             if (!levelsRead) return -1;
             const i = levels.findIndex(n => fold(n) === fold(written));
-            if (i < 0) add('DDN-CAPABILITY-CAPABILITY', `${shown}: ${word} is not a level of the scale: ${written}`, c.key, true);
+            if (i < 0) add('SBN-CAPABILITY-CAPABILITY', `${shown}: ${word} is not a level of the scale: ${written}`, c.key, true);
             return i;
         };
         const current = text(c.current), target = text(c.target), ci = level('current', current), ti = level('target', target);
@@ -105,30 +105,30 @@ export function computeCapability(capsIn: readonly CapabilityInput[], objectsIn:
             const kind = kinds.get(m), body = text(o.title);
             if (kind === 'evidence') {
                 evidenceCount++;
-                if (!body) add('DDN-CAPABILITY-EVIDENCE', `Evidence of ${shown} needs its text (the title)`, m, false, true);
-                const source = text(o.source); if (!source) add('DDN-CAPABILITY-EVIDENCE', `Evidence ${body ? '"' + body + '" ' : ''}of ${shown} needs a source`, m, false, true);
+                if (!body) add('SBN-CAPABILITY-EVIDENCE', `Evidence of ${shown} needs its text (the title)`, m, false, true);
+                const source = text(o.source); if (!source) add('SBN-CAPABILITY-EVIDENCE', `Evidence ${body ? '"' + body + '" ' : ''}of ${shown} needs a source`, m, false, true);
                 evidence.push({ key: m, text: body, source, note: text(o.note) });
                 if (text(o.note)) notes.push(`${shown}, ${body || 'evidence'}: ${text(o.note)}`);
             } else if (kind === 'action') {
                 actionCount++;
                 const label = body || 'an action';
-                if (!body) add('DDN-CAPABILITY-ACTION', `An action of ${shown} needs its text (the title)`, m, false, true);
+                if (!body) add('SBN-CAPABILITY-ACTION', `An action of ${shown} needs its text (the title)`, m, false, true);
                 const owner = text(o.owner), due = text(o.due), sw = text(o.status);
-                if (!owner) add('DDN-CAPABILITY-ACTION', `${label} needs an owner`, m, false, true);
-                if (!due) add('DDN-CAPABILITY-ACTION', `${label} needs a due (text, drawn as written)`, m, false, true);
+                if (!owner) add('SBN-CAPABILITY-ACTION', `${label} needs an owner`, m, false, true);
+                if (!due) add('SBN-CAPABILITY-ACTION', `${label} needs a due (text, drawn as written)`, m, false, true);
                 let status = '';
-                if (!sw) add('DDN-CAPABILITY-ACTION', `${label} needs a status (planned, in-progress, done or dropped)`, m, false, true);
-                else if (!(CAPABILITY_STATUSES as readonly string[]).includes(sw)) add('DDN-CAPABILITY-ACTION', `${label}: unknown status word: ${sw}`, m, true); else status = sw;
+                if (!sw) add('SBN-CAPABILITY-ACTION', `${label} needs a status (planned, in-progress, done or dropped)`, m, false, true);
+                else if (!(CAPABILITY_STATUSES as readonly string[]).includes(sw)) add('SBN-CAPABILITY-ACTION', `${label}: unknown status word: ${sw}`, m, true); else status = sw;
                 if (!status) notDrawn.push(`Not counted (status ${sw ? 'not read: ' + sw : 'not written'}): ${label}`);
                 else counts[CAPABILITY_STATUSES.indexOf(status as typeof CAPABILITY_STATUSES[number])]!++;
                 actions.push({ key: m, text: body, owner, due, status, statusWritten: sw, counted: status !== '', note: text(o.note) });
                 if (text(o.note)) notes.push(`${shown}, ${label}: ${text(o.note)}`);
             }
         }
-        if (!evidence.length && !actions.length) add('DDN-CAPABILITY-EMPTY', `${shown} has no evidence and no action written`, c.key);
+        if (!evidence.length && !actions.length) add('SBN-CAPABILITY-EMPTY', `${shown} has no evidence and no action written`, c.key);
         rows.push({ key: c.key, title, note: text(c.note), current, currentIndex: ci, target, targetIndex: ti, gap, evidence, actions, counts, total: counts.reduce((a, b) => a + b, 0) });
     }
-    if (!capsIn.length) add('DDN-CAPABILITY-EMPTY', 'No capability is written');
+    if (!capsIn.length) add('SBN-CAPABILITY-EMPTY', 'No capability is written');
     const counts = CAPABILITY_STATUSES.map((_, i) => rows.reduce((a, r) => a + r.counts[i]!, 0));
     return { levels, levelsWritten, capabilities: rows, evidenceCount, actionCount, counts, total: counts.reduce((a, b) => a + b, 0), notes, notDrawn, issues };
 }

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::presentation-devices@1:team" as resource from "../../assets/icons/presentation-devices-1/team.svg"
     with
@@ -88,242 +88,242 @@ publication "publication:overview"
             overflow "report"
 
 
-element "ddn.examples.presentation-architecture::shop.customers" as "entity"
+element "sbn.examples.presentation-architecture::shop.customers" as "entity"
     with
-        id "ddn.examples.presentation-architecture::shop.customers"
+        id "sbn.examples.presentation-architecture::shop.customers"
         title "Customers"
 
 
-element "ddn.examples.presentation-architecture::shop.storefront" as "entity"
+element "sbn.examples.presentation-architecture::shop.storefront" as "entity"
     with
-        id "ddn.examples.presentation-architecture::shop.storefront"
+        id "sbn.examples.presentation-architecture::shop.storefront"
         title "Storefront office"
 
 
-element "ddn.examples.presentation-architecture::shop.web" as "application"
+element "sbn.examples.presentation-architecture::shop.web" as "application"
     with
-        id "ddn.examples.presentation-architecture::shop.web"
+        id "sbn.examples.presentation-architecture::shop.web"
         title "Web storefront"
 
 
-element "ddn.examples.presentation-architecture::shop.edge" as "application"
+element "sbn.examples.presentation-architecture::shop.edge" as "application"
     with
-        id "ddn.examples.presentation-architecture::shop.edge"
+        id "sbn.examples.presentation-architecture::shop.edge"
         title "Edge firewall"
 
 
-element "ddn.examples.presentation-architecture::shop.app" as "application"
+element "sbn.examples.presentation-architecture::shop.app" as "application"
     with
-        id "ddn.examples.presentation-architecture::shop.app"
+        id "sbn.examples.presentation-architecture::shop.app"
         title "Application server"
 
 
-element "ddn.examples.presentation-architecture::shop.rack" as "entity"
+element "sbn.examples.presentation-architecture::shop.rack" as "entity"
     with
-        id "ddn.examples.presentation-architecture::shop.rack"
+        id "sbn.examples.presentation-architecture::shop.rack"
         title "Colocation rack"
 
 
-element "ddn.examples.presentation-architecture::shop.db" as "database"
+element "sbn.examples.presentation-architecture::shop.db" as "database"
     with
-        id "ddn.examples.presentation-architecture::shop.db"
+        id "sbn.examples.presentation-architecture::shop.db"
         title "Order database"
 
 
-element "ddn.examples.presentation-architecture::shop.backup" as "backup"
+element "sbn.examples.presentation-architecture::shop.backup" as "backup"
     with
-        id "ddn.examples.presentation-architecture::shop.backup"
+        id "sbn.examples.presentation-architecture::shop.backup"
         title "Backup storage"
 
 
-element "ddn.examples.presentation-architecture::shop.plant" as "entity"
+element "sbn.examples.presentation-architecture::shop.plant" as "entity"
     with
-        id "ddn.examples.presentation-architecture::shop.plant"
+        id "sbn.examples.presentation-architecture::shop.plant"
         title "Fulfillment plant"
 
 
-element "ddn.examples.presentation-architecture::shop.courier" as "entity"
+element "sbn.examples.presentation-architecture::shop.courier" as "entity"
     with
-        id "ddn.examples.presentation-architecture::shop.courier"
+        id "sbn.examples.presentation-architecture::shop.courier"
         title "Courier"
 
 
-relation "ddn.examples.presentation-architecture::shop.f1" as "assoc"
+relation "sbn.examples.presentation-architecture::shop.f1" as "assoc"
     with
-        id "ddn.examples.presentation-architecture::shop.f1"
+        id "sbn.examples.presentation-architecture::shop.f1"
         title "visit"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.customers"
+                    id "sbn.examples.presentation-architecture::shop.customers"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.storefront"
+                    id "sbn.examples.presentation-architecture::shop.storefront"
 
 
-relation "ddn.examples.presentation-architecture::shop.f2" as "assoc"
+relation "sbn.examples.presentation-architecture::shop.f2" as "assoc"
     with
-        id "ddn.examples.presentation-architecture::shop.f2"
+        id "sbn.examples.presentation-architecture::shop.f2"
         title "browse & order"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.customers"
+                    id "sbn.examples.presentation-architecture::shop.customers"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.web"
+                    id "sbn.examples.presentation-architecture::shop.web"
 
 
-relation "ddn.examples.presentation-architecture::shop.f3" as "flow"
+relation "sbn.examples.presentation-architecture::shop.f3" as "flow"
     with
-        id "ddn.examples.presentation-architecture::shop.f3"
+        id "sbn.examples.presentation-architecture::shop.f3"
         title "https"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.web"
+                    id "sbn.examples.presentation-architecture::shop.web"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.edge"
+                    id "sbn.examples.presentation-architecture::shop.edge"
 
 
-relation "ddn.examples.presentation-architecture::shop.f4" as "flow"
+relation "sbn.examples.presentation-architecture::shop.f4" as "flow"
     with
-        id "ddn.examples.presentation-architecture::shop.f4"
+        id "sbn.examples.presentation-architecture::shop.f4"
         title "filtered traffic"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.edge"
+                    id "sbn.examples.presentation-architecture::shop.edge"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.app"
+                    id "sbn.examples.presentation-architecture::shop.app"
 
 
-relation "ddn.examples.presentation-architecture::shop.f5" as "flow"
+relation "sbn.examples.presentation-architecture::shop.f5" as "flow"
     with
-        id "ddn.examples.presentation-architecture::shop.f5"
+        id "sbn.examples.presentation-architecture::shop.f5"
         title "orders"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.app"
+                    id "sbn.examples.presentation-architecture::shop.app"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.db"
+                    id "sbn.examples.presentation-architecture::shop.db"
 
 
-relation "ddn.examples.presentation-architecture::shop.f6" as "assoc"
+relation "sbn.examples.presentation-architecture::shop.f6" as "assoc"
     with
-        id "ddn.examples.presentation-architecture::shop.f6"
+        id "sbn.examples.presentation-architecture::shop.f6"
         title "hosts"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.rack"
+                    id "sbn.examples.presentation-architecture::shop.rack"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.app"
+                    id "sbn.examples.presentation-architecture::shop.app"
 
 
-relation "ddn.examples.presentation-architecture::shop.f7" as "flow"
+relation "sbn.examples.presentation-architecture::shop.f7" as "flow"
     with
-        id "ddn.examples.presentation-architecture::shop.f7"
+        id "sbn.examples.presentation-architecture::shop.f7"
         title "nightly backup"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.db"
+                    id "sbn.examples.presentation-architecture::shop.db"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.backup"
+                    id "sbn.examples.presentation-architecture::shop.backup"
 
 
-relation "ddn.examples.presentation-architecture::shop.f8" as "assoc"
+relation "sbn.examples.presentation-architecture::shop.f8" as "assoc"
     with
-        id "ddn.examples.presentation-architecture::shop.f8"
+        id "sbn.examples.presentation-architecture::shop.f8"
         title "pick lists"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.app"
+                    id "sbn.examples.presentation-architecture::shop.app"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.plant"
+                    id "sbn.examples.presentation-architecture::shop.plant"
 
 
-relation "ddn.examples.presentation-architecture::shop.f9" as "assoc"
+relation "sbn.examples.presentation-architecture::shop.f9" as "assoc"
     with
-        id "ddn.examples.presentation-architecture::shop.f9"
+        id "sbn.examples.presentation-architecture::shop.f9"
         title "parcels"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.plant"
+                    id "sbn.examples.presentation-architecture::shop.plant"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.courier"
+                    id "sbn.examples.presentation-architecture::shop.courier"
 
 
-relation "ddn.examples.presentation-architecture::shop.f10" as "assoc"
+relation "sbn.examples.presentation-architecture::shop.f10" as "assoc"
     with
-        id "ddn.examples.presentation-architecture::shop.f10"
+        id "sbn.examples.presentation-architecture::shop.f10"
         title "delivery"
         endpoints
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.courier"
+                    id "sbn.examples.presentation-architecture::shop.courier"
             item
                 definition
-                    id "ddn.examples.presentation-architecture::shop.customers"
+                    id "sbn.examples.presentation-architecture::shop.customers"
 
 
-view "overview" as "ddn@1"
+view "overview" as "sbn@1"
     with
         id "overview"
         title "Storefront systems — presentation overview"
         selection
             include
                 item
-                    id "ddn.examples.presentation-architecture::shop.customers"
+                    id "sbn.examples.presentation-architecture::shop.customers"
                 item
-                    id "ddn.examples.presentation-architecture::shop.storefront"
+                    id "sbn.examples.presentation-architecture::shop.storefront"
                 item
-                    id "ddn.examples.presentation-architecture::shop.web"
+                    id "sbn.examples.presentation-architecture::shop.web"
                 item
-                    id "ddn.examples.presentation-architecture::shop.edge"
+                    id "sbn.examples.presentation-architecture::shop.edge"
                 item
-                    id "ddn.examples.presentation-architecture::shop.app"
+                    id "sbn.examples.presentation-architecture::shop.app"
                 item
-                    id "ddn.examples.presentation-architecture::shop.rack"
+                    id "sbn.examples.presentation-architecture::shop.rack"
                 item
-                    id "ddn.examples.presentation-architecture::shop.db"
+                    id "sbn.examples.presentation-architecture::shop.db"
                 item
-                    id "ddn.examples.presentation-architecture::shop.backup"
+                    id "sbn.examples.presentation-architecture::shop.backup"
                 item
-                    id "ddn.examples.presentation-architecture::shop.plant"
+                    id "sbn.examples.presentation-architecture::shop.plant"
                 item
-                    id "ddn.examples.presentation-architecture::shop.courier"
+                    id "sbn.examples.presentation-architecture::shop.courier"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f1"
+                    id "sbn.examples.presentation-architecture::shop.f1"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f2"
+                    id "sbn.examples.presentation-architecture::shop.f2"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f3"
+                    id "sbn.examples.presentation-architecture::shop.f3"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f4"
+                    id "sbn.examples.presentation-architecture::shop.f4"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f5"
+                    id "sbn.examples.presentation-architecture::shop.f5"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f6"
+                    id "sbn.examples.presentation-architecture::shop.f6"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f7"
+                    id "sbn.examples.presentation-architecture::shop.f7"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f8"
+                    id "sbn.examples.presentation-architecture::shop.f8"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f9"
+                    id "sbn.examples.presentation-architecture::shop.f9"
                 item
-                    id "ddn.examples.presentation-architecture::shop.f10"
+                    id "sbn.examples.presentation-architecture::shop.f10"
         layout
             algorithm "layered"
             gap 130
@@ -335,112 +335,112 @@ view "overview" as "ddn@1"
         publication
             id "publication:overview"
 
-    use "ddn.examples.presentation-architecture::shop.customers" named "appearance:overview:ddn.examples.presentation-architecture::shop.customers"
+    use "sbn.examples.presentation-architecture::shop.customers" named "appearance:overview:sbn.examples.presentation-architecture::shop.customers"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.customers"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.customers"
             background
                 image
                     id "artwork::presentation-devices@1:team"
 
-    use "ddn.examples.presentation-architecture::shop.storefront" named "appearance:overview:ddn.examples.presentation-architecture::shop.storefront"
+    use "sbn.examples.presentation-architecture::shop.storefront" named "appearance:overview:sbn.examples.presentation-architecture::shop.storefront"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.storefront"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.storefront"
             background
                 image
                     id "artwork::presentation-devices@1:office-building"
 
-    use "ddn.examples.presentation-architecture::shop.web" named "appearance:overview:ddn.examples.presentation-architecture::shop.web"
+    use "sbn.examples.presentation-architecture::shop.web" named "appearance:overview:sbn.examples.presentation-architecture::shop.web"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.web"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.web"
             background
                 image
                     id "artwork::presentation-devices@1:laptop"
 
-    use "ddn.examples.presentation-architecture::shop.edge" named "appearance:overview:ddn.examples.presentation-architecture::shop.edge"
+    use "sbn.examples.presentation-architecture::shop.edge" named "appearance:overview:sbn.examples.presentation-architecture::shop.edge"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.edge"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.edge"
             background
                 image
                     id "artwork::presentation-devices@1:firewall"
 
-    use "ddn.examples.presentation-architecture::shop.app" named "appearance:overview:ddn.examples.presentation-architecture::shop.app"
+    use "sbn.examples.presentation-architecture::shop.app" named "appearance:overview:sbn.examples.presentation-architecture::shop.app"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.app"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.app"
             background
                 image
                     id "artwork::presentation-devices@1:server"
 
-    use "ddn.examples.presentation-architecture::shop.rack" named "appearance:overview:ddn.examples.presentation-architecture::shop.rack"
+    use "sbn.examples.presentation-architecture::shop.rack" named "appearance:overview:sbn.examples.presentation-architecture::shop.rack"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.rack"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.rack"
             background
                 image
                     id "artwork::presentation-devices@1:server-rack"
 
-    use "ddn.examples.presentation-architecture::shop.db" named "appearance:overview:ddn.examples.presentation-architecture::shop.db"
+    use "sbn.examples.presentation-architecture::shop.db" named "appearance:overview:sbn.examples.presentation-architecture::shop.db"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.db"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.db"
             background
                 image
                     id "artwork::presentation-devices@1:database"
 
-    use "ddn.examples.presentation-architecture::shop.backup" named "appearance:overview:ddn.examples.presentation-architecture::shop.backup"
+    use "sbn.examples.presentation-architecture::shop.backup" named "appearance:overview:sbn.examples.presentation-architecture::shop.backup"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.backup"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.backup"
             background
                 image
                     id "artwork::presentation-devices@1:storage-array"
 
-    use "ddn.examples.presentation-architecture::shop.plant" named "appearance:overview:ddn.examples.presentation-architecture::shop.plant"
+    use "sbn.examples.presentation-architecture::shop.plant" named "appearance:overview:sbn.examples.presentation-architecture::shop.plant"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.plant"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.plant"
             background
                 image
                     id "artwork::presentation-devices@1:factory"
 
-    use "ddn.examples.presentation-architecture::shop.courier" named "appearance:overview:ddn.examples.presentation-architecture::shop.courier"
+    use "sbn.examples.presentation-architecture::shop.courier" named "appearance:overview:sbn.examples.presentation-architecture::shop.courier"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.courier"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.courier"
             background
                 image
                     id "artwork::presentation-devices@1:truck"
 
-    use "ddn.examples.presentation-architecture::shop.f1" named "appearance:overview:ddn.examples.presentation-architecture::shop.f1"
+    use "sbn.examples.presentation-architecture::shop.f1" named "appearance:overview:sbn.examples.presentation-architecture::shop.f1"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f1"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f1"
 
-    use "ddn.examples.presentation-architecture::shop.f2" named "appearance:overview:ddn.examples.presentation-architecture::shop.f2"
+    use "sbn.examples.presentation-architecture::shop.f2" named "appearance:overview:sbn.examples.presentation-architecture::shop.f2"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f2"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f2"
 
-    use "ddn.examples.presentation-architecture::shop.f3" named "appearance:overview:ddn.examples.presentation-architecture::shop.f3"
+    use "sbn.examples.presentation-architecture::shop.f3" named "appearance:overview:sbn.examples.presentation-architecture::shop.f3"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f3"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f3"
 
-    use "ddn.examples.presentation-architecture::shop.f4" named "appearance:overview:ddn.examples.presentation-architecture::shop.f4"
+    use "sbn.examples.presentation-architecture::shop.f4" named "appearance:overview:sbn.examples.presentation-architecture::shop.f4"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f4"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f4"
 
-    use "ddn.examples.presentation-architecture::shop.f5" named "appearance:overview:ddn.examples.presentation-architecture::shop.f5"
+    use "sbn.examples.presentation-architecture::shop.f5" named "appearance:overview:sbn.examples.presentation-architecture::shop.f5"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f5"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f5"
 
-    use "ddn.examples.presentation-architecture::shop.f6" named "appearance:overview:ddn.examples.presentation-architecture::shop.f6"
+    use "sbn.examples.presentation-architecture::shop.f6" named "appearance:overview:sbn.examples.presentation-architecture::shop.f6"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f6"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f6"
 
-    use "ddn.examples.presentation-architecture::shop.f7" named "appearance:overview:ddn.examples.presentation-architecture::shop.f7"
+    use "sbn.examples.presentation-architecture::shop.f7" named "appearance:overview:sbn.examples.presentation-architecture::shop.f7"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f7"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f7"
 
-    use "ddn.examples.presentation-architecture::shop.f8" named "appearance:overview:ddn.examples.presentation-architecture::shop.f8"
+    use "sbn.examples.presentation-architecture::shop.f8" named "appearance:overview:sbn.examples.presentation-architecture::shop.f8"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f8"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f8"
 
-    use "ddn.examples.presentation-architecture::shop.f9" named "appearance:overview:ddn.examples.presentation-architecture::shop.f9"
+    use "sbn.examples.presentation-architecture::shop.f9" named "appearance:overview:sbn.examples.presentation-architecture::shop.f9"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f9"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f9"
 
-    use "ddn.examples.presentation-architecture::shop.f10" named "appearance:overview:ddn.examples.presentation-architecture::shop.f10"
+    use "sbn.examples.presentation-architecture::shop.f10" named "appearance:overview:sbn.examples.presentation-architecture::shop.f10"
         with
-            id "appearance:overview:ddn.examples.presentation-architecture::shop.f10"
+            id "appearance:overview:sbn.examples.presentation-architecture::shop.f10"

@@ -5,29 +5,29 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-const root = fileURLToPath(new URL('../../../../', import.meta.url)), assets = join(root, 'project/ddn/assets/languages');
+const root = fileURLToPath(new URL('../../../../', import.meta.url)), assets = join(root, 'project/sbn/assets/languages');
 const read = locale => Object.assign({}, ...readdirSync(join(assets, locale)).filter(f => f.endsWith('.json') && !f.startsWith('_')).sort().map(f => JSON.parse(readFileSync(join(assets, locale, f), 'utf8'))));
 const english = read('en'), manifest = JSON.parse(readFileSync(join(assets, 'manifest.json'), 'utf8'));
 const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
 /** Terms that stay as written in every language. */
-const protectedTerms = ['DDN', 'DDNN', 'DDNA', 'Mermaid', 'SVG', 'PNG', 'JSON', 'CSS', 'ScratchBird Software Inc.', 'ScratchWeaver', 'GPL-2.0-or-later', 'scratchbird.ca'];
+const protectedTerms = ['SBN', 'SBNN', 'SBNA', 'Mermaid', 'SVG', 'PNG', 'JSON', 'CSS', 'ScratchBird Software Inc.', 'ScratchWeaver', 'GPL-2.0-or-later', 'scratchbird.ca'];
 const base = key => key.split('#')[0];
-const {fingerprint} = await import(pathToFileURL(join(root, 'project/ddn/tooling/language-source.mjs')).href);
+const {fingerprint} = await import(pathToFileURL(join(root, 'project/sbn/tooling/language-source.mjs')).href);
 const pluralBases = [...new Set(Object.keys(english).filter(key => key.includes('#')).map(base))];
 
 test('the English source files match the catalogues in the code', async () => {
-    const {sourceCatalogues} = await import(pathToFileURL(join(root, 'project/ddn/tooling/language-source.mjs')).href);
+    const {sourceCatalogues} = await import(pathToFileURL(join(root, 'project/sbn/tooling/language-source.mjs')).href);
     const catalogues = await sourceCatalogues();
     for (const [group, messages] of Object.entries(catalogues))
-        assert.deepEqual(JSON.parse(readFileSync(join(assets, 'en', group + '.json'), 'utf8')), messages, group + ': run node project/ddn/tooling/language-source.mjs');
+        assert.deepEqual(JSON.parse(readFileSync(join(assets, 'en', group + '.json'), 'utf8')), messages, group + ': run node project/sbn/tooling/language-source.mjs');
 });
 
 test('every plural group in English has the forms English needs', () => {
     for (const name of pluralBases) assert.ok(`${name}#one` in english && `${name}#other` in english, name);
 });
 
-// While translations are being drafted, DDN_LANGUAGE_ONLY=fr,de limits the run to those languages.
-const only = process.env.DDN_LANGUAGE_ONLY?.split(',');
+// While translations are being drafted, SBN_LANGUAGE_ONLY=fr,de limits the run to those languages.
+const only = process.env.SBN_LANGUAGE_ONLY?.split(',');
 for (const entry of manifest.languages.filter(language => !only || only.includes(language.locale))) {
     test(`${entry.locale} (${entry.name}): complete, well formed, and marked as a draft when machine-drafted`, t => {
         assert.ok(existsSync(join(assets, entry.locale)), 'folder exists');

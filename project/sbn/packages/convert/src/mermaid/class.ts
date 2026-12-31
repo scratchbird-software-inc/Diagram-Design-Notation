@@ -1,4 +1,4 @@
-// Mermaid classDiagram → DDN UML class diagram (uml.structure@2): classes, interfaces, enumerations, members, relations.
+// Mermaid classDiagram → SBN UML class diagram (uml.structure@2): classes, interfaces, enumerations, members, relations.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'uml.structure@2';
@@ -54,7 +54,7 @@ export function classDiagram(lines: Line[], title: string | undefined, notes: No
             continue;
         }
         if ((m = /^<<\s*(.+?)\s*>>\s+(\S+)$/.exec(t))) { klass(m[2]!, n).stereotype = m[1]!.toLowerCase(); continue; }
-        if ((m = /^note(?:\s+for\s+(\S+))?\s+"(.*)"$/.exec(t))) { comments.push((m[1] ? `Note for ${m[1]}: ` : 'Note: ') + m[2]!.replace(/\\n/g, ' ')); notes.approximated(n, 'Note kept as a comment in the DDN text'); continue; }
+        if ((m = /^note(?:\s+for\s+(\S+))?\s+"(.*)"$/.exec(t))) { comments.push((m[1] ? `Note for ${m[1]}: ` : 'Note: ') + m[2]!.replace(/\\n/g, ' ')); notes.approximated(n, 'Note kept as a comment in the SBN text'); continue; }
         if (/^(classDef|cssClass|style|click|link|callback|direction|accTitle|accDescr)\b/.test(t)) { notes.dropped(n, `"${t.split(/\s/)[0]}" not carried`); continue; }
         if ((m = RELATION.exec(t)) && (m[3] || m[5] || m[4])) {
             const a = klass(m[1]!.replace(/^"|"$/g, ''), n).id, b = klass(m[7]!.replace(/^"|"$/g, ''), n).id;
@@ -68,7 +68,7 @@ export function classDiagram(lines: Line[], title: string | undefined, notes: No
     return writeClassDiagram({ classes, relations, comments }, title, notes);
 }
 
-/** Write the DDN for a class model (shared by the Mermaid and PlantUML converters). */
+/** Write the SBN for a class model (shared by the Mermaid and PlantUML converters). */
 export function writeClassDiagram(model: ClassModel, title: string | undefined, notes: Notes): ConversionResult {
     const { classes, relations, comments, packages } = model, exact = model.exact === true;
 
@@ -78,7 +78,7 @@ export function writeClassDiagram(model: ClassModel, title: string | undefined, 
     const roleOf = (k: Klass) => k.role ?? (k.stereotype === 'interface' ? 'uml.interface' : k.stereotype === 'enumeration' || k.stereotype === 'enum' ? 'uml.enumeration' : 'uml.class');
     const roleLess = (k: Klass) => k.stereotype && (k.role ? true : !['interface', 'enumeration', 'enum'].includes(k.stereotype));
     for (const k of classes.values()) if (roleLess(k)) notes.approximated(k.line, `${k.id}: stereotype «${k.stereotype}» kept as a note in its name`);
-    // Members are file-level field definitions owned by their class (DDN draws the visibility mark and type).
+    // Members are file-level field definitions owned by their class (SBN draws the visibility mark and type).
     for (const k of classes.values()) k.members.forEach((member, ordinal) => {
         const given = member.parsed;
         if (given) {
@@ -164,7 +164,7 @@ export function writeClassDiagram(model: ClassModel, title: string | undefined, 
         if (exact && from === to && role !== 'uml.association') { notes.unsupported(r.line, `${from} to itself: ${role.replace('uml.', '')} on one classifier cannot be drawn`); continue; }
         if (exact && role === 'uml.generalization') {
             const reaches = (a: string, b: string, seen = new Set<string>()): boolean => a === b || (!seen.has(a) && (seen.add(a), (parents.get(a) ?? []).some(p => reaches(p, b, seen))));
-            if (reaches(to, from)) { notes.unsupported(r.line, `${from} to ${to}: this inheritance would make a cycle, which DDN does not allow`); continue; }
+            if (reaches(to, from)) { notes.unsupported(r.line, `${from} to ${to}: this inheritance would make a cycle, which SBN does not allow`); continue; }
             parents.set(from, [...(parents.get(from) ?? []), to]);
         }
         out.line(1, `connect ${q(ids.get(from)!)} to ${q(ids.get(to)!)} as ${role}` + (r.text ? ' : ' + q(r.text) : ''));
@@ -175,5 +175,5 @@ export function writeClassDiagram(model: ClassModel, title: string | undefined, 
         const linkNotes = r.notes?.length ? { notes: r.notes.map(text => ({ text, format: 'plain' })) } : undefined;
         if (Object.keys(marks).length || keepEnds || Object.keys(hollow).length || assocClass || linkNotes) out.line(2, 'with').block(3, { ...(Object.keys(marks).length ? { properties: marks } : {}), ...(Object.keys(hollow).length ? { qualifiers: hollow } : {}), ...(keepEnds || assocClass ? { metadata: { ...(keepEnds ? { x_endlabels: ends } : {}), ...assocClass } } : {}), ...linkNotes });
     }
-    return { ddn: out.toString(), diagram: 'classDiagram', profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram: 'classDiagram', profile: PROFILE, report: notes.list };
 }

@@ -68,10 +68,10 @@ The drawing arithmetic is in `standard/presentation/rendering-sipoc.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-SIPOC-COLUMN` | error; for a column name that is only missing, an error in a review and a warning while drafting | a container has no `x_sipoc.column` (missing), or a name that is not one of the five (error), or two containers name the same column (error; their entries are drawn together in that column), or an entry is in two columns (error), or an entry is in no container (missing) |
-| `DDN-SIPOC-EMPTY` | warning | a column has no entries, or no container names it |
-| `DDN-SIPOC-STEPS` | warning | the Process column has 1 or 2 steps, or more than 8 (a process with no steps gives only the empty-column warning) |
-| `DDN-SIPOC-LINK` | warning | a link does not join entries of adjacent columns, or an end of it is in no column |
+| `SBN-SIPOC-COLUMN` | error; for a column name that is only missing, an error in a review and a warning while drafting | a container has no `x_sipoc.column` (missing), or a name that is not one of the five (error), or two containers name the same column (error; their entries are drawn together in that column), or an entry is in two columns (error), or an entry is in no container (missing) |
+| `SBN-SIPOC-EMPTY` | warning | a column has no entries, or no container names it |
+| `SBN-SIPOC-STEPS` | warning | the Process column has 1 or 2 steps, or more than 8 (a process with no steps gives only the empty-column warning) |
+| `SBN-SIPOC-LINK` | warning | a link does not join entries of adjacent columns, or an end of it is in no column |
 
 **Drafts.** A column name or a column placing that is missing is an **error when the file is checked as finished** (review
 level) and a **warning while it is a draft**, so that a new container or entry, not yet filled in, can still be edited (the
@@ -90,4 +90,4 @@ more than 8 is usually a detailed flow in the wrong diagram.
 - **Several processes on one page.** One view is one process.
 - Links between columns that are not neighbours.
 
-Gallery example: `website/examples/basics/155-sipoc-table.ddn`.
+Gallery example: `website/examples/basics/155-sipoc-table.sbnd`.

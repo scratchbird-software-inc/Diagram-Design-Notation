@@ -23,7 +23,7 @@ export interface ReviewEntryInput {
 export interface ReviewLinkInput { readonly from: string; readonly to: string }
 /** `incomplete` marks something that is only missing (the sprint goal, a kind): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. */
 export interface ReviewIssue {
-    readonly code: 'DDN-REVIEW-GOAL' | 'DDN-REVIEW-KIND' | 'DDN-REVIEW-STATUS' | 'DDN-REVIEW-LINK' | 'DDN-REVIEW-EVIDENCE';
+    readonly code: 'SBN-REVIEW-GOAL' | 'SBN-REVIEW-KIND' | 'SBN-REVIEW-STATUS' | 'SBN-REVIEW-LINK' | 'SBN-REVIEW-EVIDENCE';
     readonly message: string;
     readonly key?: string;
     readonly incomplete?: boolean;
@@ -72,7 +72,7 @@ export const reviewCaption = (evidence: number, outcomes: number, feedback: numb
 export function computeReview(inputs: readonly ReviewEntryInput[], links: readonly ReviewLinkInput[], sprintGoal: unknown, sprint: unknown): ReviewResult {
     const issues: ReviewIssue[] = [];
     const goal = clean(sprintGoal);
-    if (!goal) issues.push({ code: 'DDN-REVIEW-GOAL', message: 'A review sheet needs a sprint goal: set the view option sprint_goal', incomplete: true });
+    if (!goal) issues.push({ code: 'SBN-REVIEW-GOAL', message: 'A review sheet needs a sprint goal: set the view option sprint_goal', incomplete: true });
     const entries: ReviewEntry[] = inputs.map(n => {
         const k = clean(n.kind), kind = (REVIEW_KINDS as readonly string[]).includes(k) ? k as ReviewKind : '', s = clean(n.status);
         return { key: n.key, title: n.title, kind, note: clean(n.note), source: kind === 'evidence' || kind === 'feedback' ? clean(n.source) : '', status: kind === 'change' && (REVIEW_STATUSES as readonly string[]).includes(s) ? s as ReviewStatus : '' };
@@ -80,11 +80,11 @@ export function computeReview(inputs: readonly ReviewEntryInput[], links: readon
     const byKey = new Map(entries.map(e => [e.key, e] as const));
     inputs.forEach((n, i) => {
         const written = clean(n.kind), e = entries[i]!, status = clean(n.status);
-        if (!written) issues.push({ code: 'DDN-REVIEW-KIND', message: 'This entry has no kind: set x_review.kind to evidence, outcome, feedback or change', key: n.key, incomplete: true });
-        else if (!e.kind) issues.push({ code: 'DDN-REVIEW-KIND', message: `kind is evidence, outcome, feedback or change, and "${written}" is none of them`, key: n.key, error: true });
+        if (!written) issues.push({ code: 'SBN-REVIEW-KIND', message: 'This entry has no kind: set x_review.kind to evidence, outcome, feedback or change', key: n.key, incomplete: true });
+        else if (!e.kind) issues.push({ code: 'SBN-REVIEW-KIND', message: `kind is evidence, outcome, feedback or change, and "${written}" is none of them`, key: n.key, error: true });
         if (status) {
-            if (e.kind && e.kind !== 'change') issues.push({ code: 'DDN-REVIEW-STATUS', message: 'A status is read on a proposed backlog change only', key: n.key });
-            else if (!(REVIEW_STATUSES as readonly string[]).includes(status)) issues.push({ code: 'DDN-REVIEW-STATUS', message: 'status is proposed, accepted or declined; any other word is not drawn', key: n.key });
+            if (e.kind && e.kind !== 'change') issues.push({ code: 'SBN-REVIEW-STATUS', message: 'A status is read on a proposed backlog change only', key: n.key });
+            else if (!(REVIEW_STATUSES as readonly string[]).includes(status)) issues.push({ code: 'SBN-REVIEW-STATUS', message: 'status is proposed, accepted or declined; any other word is not drawn', key: n.key });
         }
     });
     // A link is written from evidence to the outcome it supports, or from feedback to the change it prompted. A repeated link is checked once.
@@ -94,9 +94,9 @@ export function computeReview(inputs: readonly ReviewEntryInput[], links: readon
         if (!a || !z || seen.has(id)) continue;
         seen.add(id);
         if (REVIEW_LINKS.some(([from, to]) => a.kind === from && z.kind === to)) { if (z.kind === 'outcome') supported.add(z.key); continue; }
-        issues.push({ code: 'DDN-REVIEW-LINK', message: 'A link goes from evidence to an outcome or from feedback to a change, and this one joins another pair', key: link.from, error: true });
+        issues.push({ code: 'SBN-REVIEW-LINK', message: 'A link goes from evidence to an outcome or from feedback to a change, and this one joins another pair', key: link.from, error: true });
     }
-    for (const e of entries) if (e.kind === 'outcome' && !supported.has(e.key)) issues.push({ code: 'DDN-REVIEW-EVIDENCE', message: 'Outcome claimed without linked evidence: link evidence to this outcome', key: e.key });
+    for (const e of entries) if (e.kind === 'outcome' && !supported.has(e.key)) issues.push({ code: 'SBN-REVIEW-EVIDENCE', message: 'Outcome claimed without linked evidence: link evidence to this outcome', key: e.key });
     const columns: ReviewColumn[] = REVIEW_KINDS.map(kind => ({ kind, heading: REVIEW_HEADINGS[kind], entries: entries.filter(e => e.kind === kind) }));
     const unsorted = entries.filter(e => !e.kind);
     if (unsorted.length) columns.push({ kind: '', heading: REVIEW_HEADINGS.unsorted, entries: unsorted });

@@ -26,26 +26,26 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
     const notDrawn = [], notes = [], missing = (v) => text(v) === '';
     const change = text(changeTitle);
     if (!change)
-        add('DDN-ORGCHANGE-CHANGE', 'The change has no title (the title of the view)', undefined, false, true);
+        add('SBN-ORGCHANGE-CHANGE', 'The change has no title (the title of the view)', undefined, false, true);
     // The nesting: an element written inside an element (an error, flagged once).
     const keys = new Set(nodesIn.map(n => n.key)), flagged = new Set();
     for (const n of nodesIn)
         for (const m of n.members ?? [])
             if (keys.has(m) && !flagged.has(m)) {
                 flagged.add(m);
-                add('DDN-ORGCHANGE-OUTSIDE', 'No element inside an element', m, true);
+                add('SBN-ORGCHANGE-OUTSIDE', 'No element inside an element', m, true);
             }
     // What each element is. A group is first (the impacts name one), then the others in the order written.
     const kindOf = new Map(), tail = (n) => { const e = fieldsText([['group', n.group], ['raised_by', n.raisedBy], ['owner', n.owner], ['due', n.due], ['status', n.status], ['measure', n.measure], ['unit', n.unit], ['before', n.before], ['after', n.after], ['note', n.note]]); return e ? ` (${e})` : ''; };
     for (const n of nodesIn) {
         const kind = text(n.kind), label = text(n.title) || 'Untitled';
         if (!kind) {
-            add('DDN-ORGCHANGE-KIND', 'This element needs a kind (group, impact, concern, intervention or outcome)', n.key, false, true);
+            add('SBN-ORGCHANGE-KIND', 'This element needs a kind (group, impact, concern, intervention or outcome)', n.key, false, true);
             notDrawn.push(`No kind written: ${label}${tail(n)}`);
             continue;
         }
         if (!ORGCHANGE_KINDS.includes(kind)) {
-            add('DDN-ORGCHANGE-KIND', `Unknown kind: ${kind}`, n.key, true);
+            add('SBN-ORGCHANGE-KIND', `Unknown kind: ${kind}`, n.key, true);
             notDrawn.push(`${label} (kind written: ${kind}${tail(n) ? ', ' + tail(n).slice(2, -1) : ''})`);
             continue;
         }
@@ -54,7 +54,7 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
         const written = [['group', n.group], ['raised_by', n.raisedBy], ['owner', n.owner], ['due', n.due], ['status', n.status], ['measure', n.measure], ['unit', n.unit], ['before', n.before], ['after', n.after]];
         for (const [name, v] of written)
             if (!missing(v) && !USED[k].includes(name)) {
-                add('DDN-ORGCHANGE-KIND', `${name} is not used by ${/^[aeiou]/.test(k) ? 'an' : 'a'} ${k} and is not drawn`, n.key);
+                add('SBN-ORGCHANGE-KIND', `${name} is not used by ${/^[aeiou]/.test(k) ? 'an' : 'a'} ${k} and is not drawn`, n.key);
                 notDrawn.push(`${label}: ${name} ${text(v)} (not used by ${/^[aeiou]/.test(k) ? 'an' : 'a'} ${k})`);
             }
     }
@@ -66,12 +66,12 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
             continue;
         const title = text(n.title);
         if (!title) {
-            add('DDN-ORGCHANGE-GROUP', 'This group has no title', n.key, false, true);
+            add('SBN-ORGCHANGE-GROUP', 'This group has no title', n.key, false, true);
             notDrawn.push(withNote('A group with no title', n));
             continue;
         }
         if (groupAt.has(fold(title))) {
-            add('DDN-ORGCHANGE-GROUP', `Two groups have the same title: ${title}`, n.key);
+            add('SBN-ORGCHANGE-GROUP', `Two groups have the same title: ${title}`, n.key);
             notDrawn.push(withNote(`Group left out (same title as another): ${title}`, n));
             continue;
         }
@@ -86,18 +86,18 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
             continue;
         const title = text(n.title), g = text(n.group);
         if (!title) {
-            add('DDN-ORGCHANGE-IMPACT', 'This impact has no text (the title)', n.key, false, true);
+            add('SBN-ORGCHANGE-IMPACT', 'This impact has no text (the title)', n.key, false, true);
             notDrawn.push(withNote(`An impact with no text${g ? ` (group ${g})` : ''}`, n));
             continue;
         }
         if (!g) {
-            add('DDN-ORGCHANGE-IMPACT', `The impact ${title} needs a group (the title of a group)`, n.key, false, true);
+            add('SBN-ORGCHANGE-IMPACT', `The impact ${title} needs a group (the title of a group)`, n.key, false, true);
             notDrawn.push(withNote(`Impact under no group (group not written): ${title}`, n));
             continue;
         }
         const at = groupAt.get(fold(g));
         if (at === undefined) {
-            add('DDN-ORGCHANGE-IMPACT', `The group of the impact ${title} is not a group: ${g}`, n.key, true);
+            add('SBN-ORGCHANGE-IMPACT', `The group of the impact ${title} is not a group: ${g}`, n.key, true);
             notDrawn.push(withNote(`Impact under no group (not a group: ${g}): ${title}`, n));
             continue;
         }
@@ -113,12 +113,12 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
         const kind = kindOf.get(n.key), title = text(n.title);
         if (kind === 'concern') {
             if (!title) {
-                add('DDN-ORGCHANGE-CONCERN', 'This concern has no text (the title)', n.key, false, true);
+                add('SBN-ORGCHANGE-CONCERN', 'This concern has no text (the title)', n.key, false, true);
                 notDrawn.push(withNote('A concern with no text', n));
                 continue;
             }
             if (missing(n.raisedBy))
-                add('DDN-ORGCHANGE-CONCERN', `The concern ${title} needs raised_by (who raised it)`, n.key, false, true);
+                add('SBN-ORGCHANGE-CONCERN', `The concern ${title} needs raised_by (who raised it)`, n.key, false, true);
             concernAt.set(n.key, concerns.length);
             concerns.push({ key: n.key, title, raisedBy: text(n.raisedBy), note: text(n.note), interventions: [] });
             if (text(n.note))
@@ -126,20 +126,20 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
         }
         else if (kind === 'intervention') {
             if (!title) {
-                add('DDN-ORGCHANGE-INTERVENTION', 'This intervention has no text (the title)', n.key, false, true);
+                add('SBN-ORGCHANGE-INTERVENTION', 'This intervention has no text (the title)', n.key, false, true);
                 notDrawn.push(withNote('An intervention with no text', n));
                 continue;
             }
             if (missing(n.owner))
-                add('DDN-ORGCHANGE-INTERVENTION', `The intervention ${title} needs an owner`, n.key, false, true);
+                add('SBN-ORGCHANGE-INTERVENTION', `The intervention ${title} needs an owner`, n.key, false, true);
             if (missing(n.due))
-                add('DDN-ORGCHANGE-INTERVENTION', `The intervention ${title} needs a due text`, n.key, false, true);
+                add('SBN-ORGCHANGE-INTERVENTION', `The intervention ${title} needs a due text`, n.key, false, true);
             const sw = text(n.status);
             let status = '';
             if (!sw)
-                add('DDN-ORGCHANGE-INTERVENTION', `The intervention ${title} needs a status (planned, in-progress, done or dropped)`, n.key, false, true);
+                add('SBN-ORGCHANGE-INTERVENTION', `The intervention ${title} needs a status (planned, in-progress, done or dropped)`, n.key, false, true);
             else if (!ORGCHANGE_STATUSES.includes(sw))
-                add('DDN-ORGCHANGE-INTERVENTION', `The intervention ${title}: unknown status word: ${sw}`, n.key, true);
+                add('SBN-ORGCHANGE-INTERVENTION', `The intervention ${title}: unknown status word: ${sw}`, n.key, true);
             else
                 status = sw;
             if (!status)
@@ -151,22 +151,22 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
         }
         else if (kind === 'outcome') {
             if (!title) {
-                add('DDN-ORGCHANGE-OUTCOME', 'This outcome has no title', n.key, false, true);
+                add('SBN-ORGCHANGE-OUTCOME', 'This outcome has no title', n.key, false, true);
                 notDrawn.push(withNote('An outcome with no title', n));
                 continue;
             }
             if (missing(n.measure))
-                add('DDN-ORGCHANGE-OUTCOME', `The outcome ${title} needs a measure`, n.key, false, true);
+                add('SBN-ORGCHANGE-OUTCOME', `The outcome ${title} needs a measure`, n.key, false, true);
             if (missing(n.unit))
-                add('DDN-ORGCHANGE-OUTCOME', `The outcome ${title} needs a unit`, n.key, false, true);
+                add('SBN-ORGCHANGE-OUTCOME', `The outcome ${title} needs a unit`, n.key, false, true);
             const read = (name, v) => {
                 if (missing(v)) {
-                    add('DDN-ORGCHANGE-OUTCOME', `The outcome ${title} needs ${name}`, n.key, false, true);
+                    add('SBN-ORGCHANGE-OUTCOME', `The outcome ${title} needs ${name}`, n.key, false, true);
                     return undefined;
                 }
                 const r = orgChangeReadNumber(text(v));
                 if (r === undefined)
-                    add('DDN-ORGCHANGE-OUTCOME', `The outcome ${title}: ${name} is not a number: ${text(v)}`, n.key, true);
+                    add('SBN-ORGCHANGE-OUTCOME', `The outcome ${title}: ${name} is not a number: ${text(v)}`, n.key, true);
                 return r;
             };
             const b = read('before', n.before), a = read('after', n.after);
@@ -182,15 +182,15 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
         const kind = text(l.kind), a = interventionAt.get(l.from), z = concernAt.get(l.to), label = `${name(l.from)} to ${name(l.to)}`, tailText = text(l.note) ? `: ${text(l.note)}` : '';
         let bad = false;
         if (kind && kind !== 'addresses') {
-            add('DDN-ORGCHANGE-LINK', `A link kind must be addresses, not ${kind}`, l.key, true);
+            add('SBN-ORGCHANGE-LINK', `A link kind must be addresses, not ${kind}`, l.key, true);
             bad = true;
         }
         if (a === undefined || z === undefined) {
-            add('DDN-ORGCHANGE-LINK', `A link goes from an intervention to a concern: ${label}`, l.key, true);
+            add('SBN-ORGCHANGE-LINK', `A link goes from an intervention to a concern: ${label}`, l.key, true);
             bad = true;
         }
         else if (pairs.has(a + ':' + z)) {
-            add('DDN-ORGCHANGE-LINK', `Two links go from the intervention ${interventions[a].title} to the concern ${concerns[z].title}`, l.key, true);
+            add('SBN-ORGCHANGE-LINK', `Two links go from the intervention ${interventions[a].title} to the concern ${concerns[z].title}`, l.key, true);
             bad = true;
         }
         if (bad || a === undefined || z === undefined) {
@@ -207,7 +207,7 @@ export function computeOrgChange(nodesIn, linksIn, changeTitle) {
     const counts = ORGCHANGE_STATUSES.map(w => interventions.filter(v => v.counted && v.status === w).length), total = counts.reduce((a, b) => a + b, 0);
     const impacts = groups.reduce((a, g) => a + g.impacts.length, 0);
     if (!groups.length && !impacts && !concerns.length && !interventions.length && !outcomes.length)
-        add('DDN-ORGCHANGE-EMPTY', 'Nothing is written: no group, concern, intervention or outcome');
+        add('SBN-ORGCHANGE-EMPTY', 'Nothing is written: no group, concern, intervention or outcome');
     return { change, groups, concerns, interventions, outcomes, links, impacts, counts, total, unaddressed: concerns.map((c, i) => c.interventions.length ? -1 : i).filter(i => i >= 0), notes: [...notes, ...linkNotes], notDrawn, issues };
 }
 //# sourceMappingURL=orgchange.js.map

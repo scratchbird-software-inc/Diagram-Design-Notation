@@ -5,18 +5,18 @@ import { readFile } from 'node:fs/promises';
 import { resolve, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// The verifier checks DDN a user edits; the viewer renders DDN that is
+// The verifier checks SBN a user edits; the viewer renders SBN that is
 // already verified; the designer creates and edits (owner direction
 // 2026-11-03). So a viewer verifies only while a designer is attached.
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const modules = join(process.env.DDN_BUILD_ROOT ?? resolve(root, '.work/builds/ddn'), 'ddn/packages');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const modules = join(process.env.SBN_BUILD_ROOT ?? resolve(root, '.work/builds/sbn'), 'sbn/packages');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const { chromium } = await import(pathToFileURL(join(tool, 'index.mjs')));
 let server, browser, page, origin;
 const errors = [];
 const source = `element Customer as object : Customer
 element Order as object : Order
-view Main as ddn@1 : Main view
+view Main as sbn@1 : Main view
     use Customer
     use Order
     connect Customer to Order as assoc
@@ -52,7 +52,7 @@ test('a viewer renders without verifying and verifies only while a designer is a
         runtime.verifier.verifyModel = (...args) => { calls++; return verifyModel(...args); };
         const viewer = createViewer(document.getElementById('host'), { runtime });
         const handle = getViewerHandle(viewer);
-        const opened = await viewer.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true }] });
+        const opened = await viewer.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true }] });
         await handle.whenRendered(); await handle.refresh();
         const alone = { calls, rendered: !!handle.scene()?.items.length, loaded: !!opened.snapshot };
         const designer = createDesigner(viewer, { authority: { authorize: async () => ({ allowed: true, principal: 'browser-author', grants: ['model.edit'] }) } });

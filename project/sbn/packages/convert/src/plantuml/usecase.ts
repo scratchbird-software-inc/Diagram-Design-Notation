@@ -1,4 +1,4 @@
-// PlantUML usecase diagram → DDN use-case diagram (uml.usecase@1): actors, use cases, associations, include / extend /
+// PlantUML usecase diagram → SBN use-case diagram (uml.usecase@1): actors, use cases, associations, include / extend /
 // generalization, and groups (package, rectangle, ...) as frames. The reader is shared with the component converter.
 import { Names, Writer, q, type ConversionResult, type Line } from '../common.js';
 import { Acyclic, descendants, parseDescription, viewWith, type Ent, type Region } from './component.js';
@@ -16,7 +16,7 @@ export function fromPlantUmlUsecase(lines: Line[], context: Context): Conversion
     if (context.header) notes.dropped(first, 'Header not carried');
     if (context.footer) notes.dropped(first, 'Footer not carried');
     const leaves = ents.filter(e => !e.container);
-    if (!leaves.length) return { ddn: '', diagram: 'usecase', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The use case diagram has no actors or use cases to convert' }] };
+    if (!leaves.length) return { sbn: '', diagram: 'usecase', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The use case diagram has no actors or use cases to convert' }] };
 
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(context.title ?? 'Use case diagram');
@@ -26,24 +26,24 @@ export function fromPlantUmlUsecase(lines: Line[], context: Context): Conversion
         nameOf.set(e, names.fresh(e.label));
     }
 
-    if (!nameOf.size) return { ddn: '', diagram: 'usecase', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The use case diagram has no actor or use case to convert' }] };
+    if (!nameOf.size) return { sbn: '', diagram: 'usecase', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The use case diagram has no actor or use case to convert' }] };
     const regions: Region[] = [];
     for (const g of ents.filter(e => e.container)) {
         const members = descendants(g, ents).filter(e => nameOf.has(e)).map(e => nameOf.get(e)!);
         if (!members.length) { notes.approximated(g.line, `The ${g.kind} "${g.label}" holds no actor or use case; no frame is drawn for it`); continue; }
         regions.push({ id: names.fresh(g.label + ' frame'), name: g.label, members });
-        // DDN has a subject role for a system boundary, but a PlantUML rectangle or package does not say it is one.
+        // SBN has a subject role for a system boundary, but a PlantUML rectangle or package does not say it is one.
         notes.approximated(g.line, `The ${g.kind} "${g.label}" is drawn as a plain frame around its elements, not as the system boundary of the use cases (PlantUML does not say it is one)`);
     }
     const framed = new Set(regions.flatMap(r => r.members));
 
-    // DDN requires the include and generalization relationships together to be acyclic.
+    // SBN requires the include and generalization relationships together to be acyclic.
     const conns: Conn[] = [], cycles = new Acyclic();
     for (const l of links) {
         let from = l.from, to = l.to, head = l.head, tail = l.tail;
         const tag = `${from.label} to ${to.label}`;
         const bad = [from, to].find(e => !nameOf.has(e));
-        if (bad) { notes.unsupported(l.line, `${tag}: ${bad.container ? `the ${bad.kind} "${bad.label}" is a group, and DDN links elements, not frames` : `${bad.kind} "${bad.label}" is not an actor or use case`}; the link is left out`); continue; }
+        if (bad) { notes.unsupported(l.line, `${tag}: ${bad.container ? `the ${bad.kind} "${bad.label}" is a group, and SBN links elements, not frames` : `${bad.kind} "${bad.label}" is not an actor or use case`}; the link is left out`); continue; }
         if (from === to) { notes.unsupported(l.line, `${tag}: a link from an element to itself`); continue; }
         const ra = ROLE[from.kind]!, rb = ROLE[to.kind]!;
         let stereo = l.stereo.toLowerCase(), text = l.text;
@@ -62,17 +62,17 @@ export function fromPlantUmlUsecase(lines: Line[], context: Context): Conversion
                 if (!cycles.allows(from, to)) { notes.unsupported(l.line, `${tag}: this include would close a cycle with the includes and inheritance before it`); continue; }
                 cycles.add(from, to);
             } else if (stereo === 'extend') role = 'uml.extend';
-            else { notes.unsupported(l.line, `${tag}: DDN joins two use cases only by include, extend or generalization, and this link says none of them`); continue; }
+            else { notes.unsupported(l.line, `${tag}: SBN joins two use cases only by include, extend or generalization, and this link says none of them`); continue; }
             if (tail === 'arrow' && head === 'arrow') notes.approximated(l.line, `${tag}: an arrowhead at both ends is drawn one way, as written`);
             if (head === 'none' && tail === 'none') notes.approximated(l.line, `${tag}: a link with no arrowhead is read as pointing from ${from.label} to ${to.label}`);
         } else if (ra !== rb) {
             role = 'uml.uses';
             if (ra === 'uml.usecase') {
                 [from, to] = [to, from];
-                if (head !== 'none') notes.approximated(l.line, `${tag}: DDN draws an actor's use of a use case from the actor, so the arrow direction is not carried`);
+                if (head !== 'none') notes.approximated(l.line, `${tag}: SBN draws an actor's use of a use case from the actor, so the arrow direction is not carried`);
             }
             if (stereo) notes.dropped(l.line, `${tag}: <<${stereo}>> does not apply between an actor and a use case`);
-        } else { notes.unsupported(l.line, `${tag}: DDN joins two actors only by generalization`); continue; }
+        } else { notes.unsupported(l.line, `${tag}: SBN joins two actors only by generalization`); continue; }
         if (l.fromMult || l.toMult) notes.dropped(l.line, `${tag}: end multiplicities are not carried`);
         conns.push({ from, to, role, text });
     }
@@ -86,5 +86,5 @@ export function fromPlantUmlUsecase(lines: Line[], context: Context): Conversion
         if (framed.has(name)) out.line(2, 'with').line(3, `id ${q(name)}`);
     }
     for (const c of conns) out.line(1, `connect ${q(nameOf.get(c.from)!)} to ${q(nameOf.get(c.to)!)} as ${c.role}` + (c.text ? ' : ' + q(c.text) : ''));
-    return { ddn: out.toString(), diagram: 'usecase', profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram: 'usecase', profile: PROFILE, report: notes.list };
 }

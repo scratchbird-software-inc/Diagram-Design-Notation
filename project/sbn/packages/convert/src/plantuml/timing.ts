@@ -1,6 +1,6 @@
-// PlantUML timing diagram → DDN uml.timing@2. Each player (robust, concise, binary, clock, analog) becomes one participant with
+// PlantUML timing diagram → SBN uml.timing@2. Each player (robust, concise, binary, clock, analog) becomes one participant with
 // numbered state changes (x_states); messages between players become uml.message relations placed at a time (x_message);
-// `A@0 <-> @50 : {text}` time constraints become x_timeconstraint entries. Times must be plain numbers: DDN's time axis is numeric.
+// `A@0 <-> @50 : {text}` time constraints become x_timeconstraint entries. Times must be plain numbers: SBN's time axis is numeric.
 import { Names, q, Writer, type ConversionResult, type Line } from '../common.js';
 import { plain, type Context } from './common.js';
 
@@ -29,7 +29,7 @@ export function fromPlantUmlTiming(lines: Line[], context: Context): ConversionR
         if ((m = /^\+(\d+(?:\.\d+)?)$/.exec(t))) { if (base === undefined) { if (!quiet) notes.unsupported(n, `Relative time "${t}" has no earlier time to count from`); return undefined; } return base + Number(m[1]); }
         if ((m = /^:(\w+)\s*([+-]\s*\d+(?:\.\d+)?)?$/.exec(t))) { const at = named.get(m[1]!); if (at === undefined) { if (!quiet) notes.unsupported(n, `Time name ":${m[1]}" is not defined before it is used`); return undefined; } return at + (m[2] ? Number(m[2].replace(/\s+/g, '')) : 0); }
         const value = num(t);
-        if (value === undefined && !quiet) notes.unsupported(n, `Time "${t}" is not a plain number (DDN timing uses a numeric time axis; dates and clock times are not converted)`);
+        if (value === undefined && !quiet) notes.unsupported(n, `Time "${t}" is not a plain number (SBN timing uses a numeric time axis; dates and clock times are not converted)`);
         return value;
     };
     const find = (name: string): Player | undefined => players.get(name) ?? [...players.values()].find(p => p.title === name);
@@ -96,7 +96,7 @@ export function fromPlantUmlTiming(lines: Line[], context: Context): ConversionR
             if (m[2] && at === undefined) continue;
             if (at === undefined) { notes.unsupported(n, 'Message with no time (it comes before any @time); not converted'); continue; }
             if (/<-|<->|x|\\\\|\.\./.test(m[3]!) && !/^-+>>?$/.test(m[3]!) ) notes.approximated(n, `Arrow "${m[3]}" is drawn as a plain message`);
-            if (m[5]) { const arrive = time(m[5], n, at); if (arrive !== undefined) notes.approximated(n, `The message arrives at time ${arrive}; DDN keeps only the time it is sent (${at})`); }
+            if (m[5]) { const arrive = time(m[5], n, at); if (arrive !== undefined) notes.approximated(n, `The message arrives at time ${arrive}; SBN keeps only the time it is sent (${at})`); }
             let source = from, target = to;
             if (m[3]!.startsWith('<')&&m[3]!.length>1&&!m[3]!.endsWith('>')) { source = to; target = from; }
             messages.push({ from: source.id, to: target.id, at, text: plain(m[6] ?? ''), line: n }); continue;
@@ -113,7 +113,7 @@ export function fromPlantUmlTiming(lines: Line[], context: Context): ConversionR
             addChange(player, at, stateText(m[3]!), n); continue;
         }
         if ((m = /^(\w+)\s+has\s+(.+)$/i.exec(t))) { notes.dropped(n, `Extra state label on "${m[1]}" not carried`); continue; }
-        if (/^highlight\b/i.test(t)) { notes.dropped(n, 'Highlighted time range not carried (DDN timing has no shaded ranges): ' + t); continue; }
+        if (/^highlight\b/i.test(t)) { notes.dropped(n, 'Highlighted time range not carried (SBN timing has no shaded ranges): ' + t); continue; }
         if (/^end\s*highlight$/i.test(t)) continue;
         if (/^note\b/i.test(t)) { notes.dropped(n, 'Note not carried: ' + t); continue; }
         if (/^(use\s+date\s+format|manual\s+time-axis|use\s+.*time)/i.test(t)) { notes.dropped(n, 'Time-axis setting not carried: ' + t); continue; }
@@ -142,10 +142,10 @@ export function fromPlantUmlTiming(lines: Line[], context: Context): ConversionR
     const kept: Player[] = [];
     for (const p of players.values()) {
         p.changes.sort((a, b) => a.at - b.at);
-        if (!p.changes.length) { if (p.kind !== 'clock' || p.period) notes.dropped(p.line, `Player "${p.title}" has no states, and DDN timing needs at least one; it is not carried`); continue; }
+        if (!p.changes.length) { if (p.kind !== 'clock' || p.period) notes.dropped(p.line, `Player "${p.title}" has no states, and SBN timing needs at least one; it is not carried`); continue; }
         kept.push(p);
     }
-    if (!kept.length) return { ddn: '', diagram: 'timing', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: players.size ? 'No player has any state, so there is nothing to draw' : 'The timing diagram has no players' }] };
+    if (!kept.length) return { sbn: '', diagram: 'timing', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: players.size ? 'No player has any state, so there is nothing to draw' : 'The timing diagram has no players' }] };
     const names = new Names(), out = new Writer(), ids = new Map<string, string>();
     const viewName = names.fresh(context.title ?? 'Timing');
     for (const p of kept) ids.set(p.id, names.fresh(p.title));
@@ -161,5 +161,5 @@ export function fromPlantUmlTiming(lines: Line[], context: Context): ConversionR
         out.line(1, `connect ${q(ids.get(message.from)!)} to ${q(ids.get(message.to)!)} as uml.message named ${q(name)}` + (message.text ? ' : ' + q(message.text) : ''));
         out.line(2, 'with').block(3, { id: name, metadata: { x_message: { at: message.at } } });
     }
-    return { ddn: out.toString(), diagram: 'timing', profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram: 'timing', profile: PROFILE, report: notes.list };
 }

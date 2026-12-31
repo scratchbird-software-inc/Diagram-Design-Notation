@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const {waitForSettingsSave} = await import(pathToFileURL(resolve(output, 'ddn/packages/designer/src/live-settings.js')));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const {waitForSettingsSave} = await import(pathToFileURL(resolve(output, 'sbn/packages/designer/src/live-settings.js')));
 function cancellation() {
     let aborted = false; const handlers = new Set();
     return {token: {get aborted() {return aborted;}, onAbort(handler) {handlers.add(handler); return () => handlers.delete(handler);}},

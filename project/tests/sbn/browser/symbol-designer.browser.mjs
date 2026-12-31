@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const distribution=process.env.DDN_DDN_DISTRIBUTION??resolve(root,'.work/builds/ddn-distribution');
-const tool=process.env.DDN_PLAYWRIGHT_ROOT??resolve(root,'.work/tools/browser/node_modules/playwright');
+const distribution=process.env.SBN_SBN_DISTRIBUTION??resolve(root,'.work/builds/sbn-distribution');
+const tool=process.env.SBN_PLAYWRIGHT_ROOT??resolve(root,'.work/tools/browser/node_modules/playwright');
 const {chromium}=await import(pathToFileURL(join(tool,'index.mjs')));
 let browser,page;const errors=[];
 const source=`// Keep this user comment.
@@ -21,21 +21,21 @@ element Device as object
     with
         title "Workstation"
         symbol.label bottom
-view Board as ddn@1
+view Board as sbn@1
     use Device named Here
-view Other as ddn@1
+view Other as sbn@1
     use Device named There
 `;
-before(async()=>{browser=await chromium.launch({headless:true});page=await browser.newPage({viewport:{width:1500,height:1000}});page.on('pageerror',error=>errors.push(error.message));await page.goto(pathToFileURL(join(distribution,'ddn-visual-designer.html')).href);await page.waitForFunction(()=>!!window.DDN?.createDesigner);});
+before(async()=>{browser=await chromium.launch({headless:true});page=await browser.newPage({viewport:{width:1500,height:1000}});page.on('pageerror',error=>errors.push(error.message));await page.goto(pathToFileURL(join(distribution,'sbn-visual-designer.html')).href);await page.waitForFunction(()=>!!window.SBN?.createDesigner);});
 after(async()=>{await browser?.close();});
 async function setup(editing=true,allowed=true){
  const result=await page.evaluate(async({text,editing,allowed})=>{
   if(window.symbolFixture){const f=window.symbolFixture;f.designer?.destroy();f.viewer.destroy();f.runtime.destroy();f.container.remove();}
   const container=document.createElement('main');container.id='symbol-fixture';container.style.cssText='position:fixed;inset:0;background:white;z-index:1000;padding:10px';document.body.append(container);
-  const runtime=DDN.createRuntime(DDN.createNativeRuntimeOptions()),viewer=DDN.createViewer(container,{runtime});
-  const opened=await viewer.open({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'one',encoding:'utf-8',writable:true}]});
-  const designer=editing?DDN.createDesigner(viewer,{authority:{authorize:async action=>({allowed,principal:'symbol-reviewer',grants:allowed?[action]:[]})}}):undefined;
-  const handle=DDN.getViewerHandle(viewer);window.symbolFixture={container,runtime,viewer,designer,handle};
+  const runtime=SBN.createRuntime(SBN.createNativeRuntimeOptions()),viewer=SBN.createViewer(container,{runtime});
+  const opened=await viewer.open({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'one',encoding:'utf-8',writable:true}]});
+  const designer=editing?SBN.createDesigner(viewer,{authority:{authorize:async action=>({allowed,principal:'symbol-reviewer',grants:allowed?[action]:[]})}}):undefined;
+  const handle=SBN.getViewerHandle(viewer);window.symbolFixture={container,runtime,viewer,designer,handle};
   const entry=handle.scene().entries.find(e=>e.definition.record.name==='Device'&&e.view.record.name==='Board');handle.select(entry.definition.ref,entry.item.occurrence);
   return {loaded:!!opened.snapshot,diagnostics:opened.diagnostics};
  },{text:source,editing,allowed});
@@ -59,12 +59,12 @@ test('symbol editor floats, filters assets and leaves untouched settings unautho
 test('symbol controls save one authorized occurrence transaction and support undo/redo',async()=>{
  const fixture=await setup(),before=await fileText(),dialog=await open(fixture);
  await dialog.getByRole('group',{name:'Presentation',exact:true}).getByRole('button',{name:'Image symbol',exact:true}).click();
- await dialog.getByRole('group',{name:'Image asset',exact:true}).getByRole('button',{name:'Icon · main.ddn',exact:true}).click();
+ await dialog.getByRole('group',{name:'Image asset',exact:true}).getByRole('button',{name:'Icon · main.sbnd',exact:true}).click();
  await dialog.getByRole('group',{name:'Name position',exact:true}).getByRole('button',{name:'top right',exact:true}).click();
  await dialog.getByLabel('Label gap',{exact:true}).fill('12.5');
  await apply(dialog);
  const doc=await documentValue(),here=doc.appearances.find(a=>a.name==='Here'),there=doc.appearances.find(a=>a.name==='There');
- assert.equal(here.symbol.mode,'image');assert.equal(here.symbol.image.file,'main.ddn');assert.equal(here.symbol.image.id,doc.assets.find(a=>a.name==='Icon').id);assert.equal(here.symbol.label,'top-right');assert.equal(here.symbol.label_gap,12.5);assert.equal(there.symbol,undefined);
+ assert.equal(here.symbol.mode,'image');assert.equal(here.symbol.image.file,'main.sbnd');assert.equal(here.symbol.image.id,doc.assets.find(a=>a.name==='Icon').id);assert.equal(here.symbol.label,'top-right');assert.equal(here.symbol.label_gap,12.5);assert.equal(there.symbol,undefined);
  assert.deepEqual(doc.definitions.find(d=>d.name==='Device').symbol,{label:'bottom'});
  const after=await fileText();assert.match(after,/^\/\/ Keep this user comment\./);
  await fixture.getByRole('button',{name:'Undo',exact:true}).click();await page.waitForFunction(text=>window.symbolFixture.runtime.sources().files[0].text===text,before);

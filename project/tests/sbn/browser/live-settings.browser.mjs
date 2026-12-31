@@ -4,8 +4,8 @@ import {join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const distribution = process.env.DDN_DDN_DISTRIBUTION ?? resolve(root, '.work/builds/ddn-distribution');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const distribution = process.env.SBN_SBN_DISTRIBUTION ?? resolve(root, '.work/builds/sbn-distribution');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const {chromium} = await import(pathToFileURL(join(tool, 'index.mjs')));
 let browser;
 before(async () => {browser = await chromium.launch({headless: true});});
@@ -15,7 +15,7 @@ element Idea as note
     with
         content.text "A local design note"
         background.color "#f9e8c4"
-view Board as ddn@1
+view Board as sbn@1
     use Idea named Here
 `;
 async function session(t, {text = source, selected = 'Idea', appearance = true} = {}) {
@@ -24,19 +24,19 @@ async function session(t, {text = source, selected = 'Idea', appearance = true} 
     const page = await context.newPage(); page.setDefaultTimeout(10000);
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     t.after(() => assert.deepEqual(errors, []));
-    await page.goto(pathToFileURL(join(distribution, 'complete/ddn-visual-designer.html')).href);
-    await page.waitForFunction(() => !!window.DDN?.createDesigner);
+    await page.goto(pathToFileURL(join(distribution, 'complete/sbn-visual-designer.html')).href);
+    await page.waitForFunction(() => !!window.SBN?.createDesigner);
     await page.evaluate(async ({text, selected}) => {
         const container = document.createElement('main'); container.id = 'live-settings-fixture';
         container.style.cssText = 'position:fixed;inset:0;z-index:10000;background:white'; document.body.append(container);
-        const runtime = DDN.createRuntime(DDN.createCompleteRuntimeOptions()), viewer = DDN.createViewer(container, {runtime});
-        const opened = await viewer.open({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
+        const runtime = SBN.createRuntime(SBN.createCompleteRuntimeOptions()), viewer = SBN.createViewer(container, {runtime});
+        const opened = await viewer.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
         if (!opened.snapshot) throw Error(JSON.stringify(opened.diagnostics));
         const authority = {authorize: async action => {
             if (window.liveHold) { window.liveHold = false; await new Promise(resolve => window.releaseLive = resolve); }
             return {allowed: window.liveAllowed !== false, principal: 'tester', grants: [action]};
         }};
-        const handle = DDN.getViewerHandle(viewer), designer = DDN.createDesigner(viewer, {authority});
+        const handle = SBN.getViewerHandle(viewer), designer = SBN.createDesigner(viewer, {authority});
         await handle.whenRendered();
         const entry = handle.scene().entries.find(item => item.definition.record.name === selected);
         handle.select(entry.definition.ref, entry.item.occurrence);
@@ -95,7 +95,7 @@ test('closing the editor and opening a new document during Save never exports th
     await dialog.getByRole('button', {name: 'Close', exact: true}).click();
     const replacement = 'erd Replacement\n    NewCustomer\n';
     await page.evaluate(async text => {
-        await liveFixture.viewer.open({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'new-document', encoding: 'utf-8', writable: true}]});
+        await liveFixture.viewer.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'new-document', encoding: 'utf-8', writable: true}]});
         window.releaseLive(); await window.pendingSave;
     }, replacement);
     const result = await page.evaluate(() => savedResult);
@@ -156,7 +156,7 @@ test('unrelated source changes are never overwritten by a stale live editor or R
     const {page, dialog, color} = await session(t);
     await color.fill('#aabbcc'); await painted(page, '#aabbcc');
     await page.evaluate(async () => {
-        const f = liveFixture, service = DDN.createCommandService(f.runtime, f.authority);
+        const f = liveFixture, service = SBN.createCommandService(f.runtime, f.authority);
         const prepared = await service.prepare({kind: 'set-property', target: f.target, path: 'title', value: 'External title'});
         if (!prepared.ok) throw Error(JSON.stringify(prepared));
         const result = await service.commit(prepared.command.id); if (!result.ok) throw Error(JSON.stringify(result)); await f.handle.refresh();
@@ -179,7 +179,7 @@ test('opening another document while authorization waits cannot receive the old 
     await page.waitForFunction(() => !!window.releaseLive);
     const replacement = 'erd Replacement\n    NewCustomer\n';
     await page.evaluate(async text => {
-        await liveFixture.viewer.open({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'new-document', encoding: 'utf-8', writable: true}]});
+        await liveFixture.viewer.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'new-document', encoding: 'utf-8', writable: true}]});
         window.releaseLive();
     }, replacement);
     await page.waitForTimeout(100); assert.equal(await currentSource(page), replacement);

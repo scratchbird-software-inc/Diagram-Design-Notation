@@ -1,4 +1,4 @@
-import type { Json, Ref } from '@ddn/types';
+import type { Json, Ref } from '@sbn/types';
 import { codex, validateSchema, type SchemaNode } from '../../profiles/src/schema-core.js';
 import { numberField, syncNumberField } from './dialogs.js';
 import { choiceField, choicePreview } from '../../viewer/src/choice-field.js';

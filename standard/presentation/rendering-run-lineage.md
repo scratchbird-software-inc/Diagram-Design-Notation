@@ -108,4 +108,4 @@ The record `Demo` with the namespace `shop` (no note); the job `Load` (id `j`); 
 
 **Caption.** `1 job, 2 runs, 3 datasets, 2 events: completed 1, failed 1`, the rectangle at (32, 586), `452.35` wide and 28 high, the text at (40, 605).
 
-`standard/conformance/cases.json` holds every case of this chapter (`runlin-` and the numbers 1704 to 1726); `project/tests/ddn/verification/rendering-run-lineage.test.mjs` recomputes this example and the other cases from the text above.
+`standard/conformance/cases.json` holds every case of this chapter (`runlin-` and the numbers 1704 to 1726); `project/tests/sbn/verification/rendering-run-lineage.test.mjs` recomputes this example and the other cases from the text above.

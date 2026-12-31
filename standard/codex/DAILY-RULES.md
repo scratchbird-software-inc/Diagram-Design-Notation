@@ -28,14 +28,14 @@ On the view (`projection.options`), both text:
 
 | Option | Meaning |
 |---|---|
-| `sprint_goal` | The goal of the sprint, as written. Drawn in the header band. Missing is `DDN-DAILY-GOAL` |
+| `sprint_goal` | The goal of the sprint, as written. Drawn in the header band. Missing is `SBN-DAILY-GOAL` |
 | `day` | Optional. The day of the sprint, as written, for example `Day 4 of 10`. Drawn at the right of the header band. **Never computed** |
 
 On an entry (`metadata.x_daily`), all text and all optional except `kind`:
 
 | Field | Meaning |
 |---|---|
-| `kind` | `work`, `impediment` or `update`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`DDN-DAILY-KIND`) |
+| `kind` | `work`, `impediment` or `update`. Chooses the column. Missing is a draft warning and a review error; any other word is an error (`SBN-DAILY-KIND`) |
 | `state` | Read on a work item. Free text, drawn as written, for example `in progress` |
 | `owner` | Who the author names, as written. It is never assigned |
 | `note` | A short note, drawn in small type |
@@ -66,11 +66,11 @@ The drawing arithmetic is in `standard/presentation/rendering-daily.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-DAILY-GOAL` | error in a review, warning while drafting | no `sprint_goal` is written |
-| `DDN-DAILY-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `work`, `impediment` or `update` |
-| `DDN-DAILY-STATUS` | warning | a `status` is written on an entry that is not an impediment, or is neither `open` nor `resolved` |
-| `DDN-DAILY-LINK` | error | a link does not start at an impediment, or does not end at a work item |
-| `DDN-DAILY-STALE` | warning | an impediment is `open` and has no `raised` text |
+| `SBN-DAILY-GOAL` | error in a review, warning while drafting | no `sprint_goal` is written |
+| `SBN-DAILY-KIND` | missing: error in a review, warning while drafting; any other word: always an error | an entry has no `kind`, or a `kind` that is not `work`, `impediment` or `update` |
+| `SBN-DAILY-STATUS` | warning | a `status` is written on an entry that is not an impediment, or is neither `open` nor `resolved` |
+| `SBN-DAILY-LINK` | error | a link does not start at an impediment, or does not end at a work item |
+| `SBN-DAILY-STALE` | warning | an impediment is `open` and has no `raised` text |
 
 There is **deliberately no check for a board with no impediments, no updates or no owners**, and no attendance of any kind: an empty
 column is an honest day.
@@ -87,4 +87,4 @@ draft** (the convention of `flow.metrics@1`, `whys.tree@1`, `pdpc.chart@1` and `
 - **Assignment of work.** `owner` is text the author writes.
 - **Several sprints on one page.** One view is one sprint on one day.
 
-Gallery example: `website/examples/basics/165-daily.ddn`.
+Gallery example: `website/examples/basics/165-daily.sbnd`.

@@ -18,7 +18,7 @@ export const CAL_NEUTRAL = '#64748B';
 export type CalMark = '' | 'planned' | 'active' | 'done' | 'cancelled' | 'other';
 export interface CalEntryInput { readonly key: string; readonly title?: unknown; readonly elementTitle?: unknown; readonly id?: unknown; readonly start?: unknown; readonly end?: unknown; readonly kind?: unknown; readonly status?: unknown; readonly link?: unknown }
 export interface CalOptions { readonly month?: unknown; readonly week_start?: unknown; readonly language?: unknown; readonly today?: unknown }
-export type CalCode = 'DDN-CALENDAR-MONTH' | 'DDN-CALENDAR-DATE' | 'DDN-CALENDAR-ORDER' | 'DDN-CALENDAR-NAME' | 'DDN-CALENDAR-OPTION' | 'DDN-CALENDAR-DUPLICATE' | 'DDN-CALENDAR-LIMIT' | 'DDN-CALENDAR-EMPTY';
+export type CalCode = 'SBN-CALENDAR-MONTH' | 'SBN-CALENDAR-DATE' | 'SBN-CALENDAR-ORDER' | 'SBN-CALENDAR-NAME' | 'SBN-CALENDAR-OPTION' | 'SBN-CALENDAR-DUPLICATE' | 'SBN-CALENDAR-LIMIT' | 'SBN-CALENDAR-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface CalIssue { readonly code: CalCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface CalKind { readonly name: string; readonly colour: string; readonly none: boolean }
@@ -88,32 +88,32 @@ export function computeCalendar(entriesIn: readonly CalEntryInput[], options: Ca
     // The options.
     let language = 'en', weekStart = 0, today: number | undefined;
     const lang = written(options.language), ws = written(options.week_start), todayRaw = written(options.today);
-    if (lang) { if ((CAL_LANGUAGES as readonly string[]).includes(lang)) language = lang; else add('DDN-CALENDAR-OPTION', `language must be one of the interface languages, not ${lang}: English is used`, undefined, true); }
-    if (ws) { const i = (CAL_WEEK_STARTS as readonly string[]).indexOf(ws); if (i >= 0) weekStart = i; else add('DDN-CALENDAR-OPTION', `week_start must be one of the seven days written in lower case, not ${ws}: monday is used`, undefined, true); }
-    if (todayRaw) { today = calParseDate(options.today); if (today === undefined) add('DDN-CALENDAR-OPTION', `today must be a date as year-month-day, not ${todayRaw}: no day is marked`, undefined, true); }
+    if (lang) { if ((CAL_LANGUAGES as readonly string[]).includes(lang)) language = lang; else add('SBN-CALENDAR-OPTION', `language must be one of the interface languages, not ${lang}: English is used`, undefined, true); }
+    if (ws) { const i = (CAL_WEEK_STARTS as readonly string[]).indexOf(ws); if (i >= 0) weekStart = i; else add('SBN-CALENDAR-OPTION', `week_start must be one of the seven days written in lower case, not ${ws}: monday is used`, undefined, true); }
+    if (todayRaw) { today = calParseDate(options.today); if (today === undefined) add('SBN-CALENDAR-OPTION', `today must be a date as year-month-day, not ${todayRaw}: no day is marked`, undefined, true); }
     // The entries: the limit, the dates, the order of the dates.
     const total = entriesIn.length, counted = entriesIn.slice(0, CAL_MAX_ENTRIES);
-    if (total > CAL_MAX_ENTRIES) { add('DDN-CALENDAR-LIMIT', `${total} entries are written: the limit is ${CAL_MAX_ENTRIES}, the other ${total - CAL_MAX_ENTRIES} are not drawn`, undefined, true); notDrawn.push(`${calCount(total - CAL_MAX_ENTRIES)} past the limit of ${CAL_MAX_ENTRIES}, not drawn`); }
+    if (total > CAL_MAX_ENTRIES) { add('SBN-CALENDAR-LIMIT', `${total} entries are written: the limit is ${CAL_MAX_ENTRIES}, the other ${total - CAL_MAX_ENTRIES} are not drawn`, undefined, true); notDrawn.push(`${calCount(total - CAL_MAX_ENTRIES)} past the limit of ${CAL_MAX_ENTRIES}, not drawn`); }
     interface Placed { readonly input: CalEntryInput; readonly number: number; readonly title: string; readonly start: number; readonly last: number }
     const placed: Placed[] = [], ids = new Set<string>();
     counted.forEach((e, i) => {
         const number = i + 1, raw = clean(e.title) || clean(e.elementTitle), title = raw || `Entry ${number}`;
-        if (!raw) add('DDN-CALENDAR-NAME', `Entry ${number} has no title`, e.key);
+        if (!raw) add('SBN-CALENDAR-NAME', `Entry ${number} has no title`, e.key);
         const id = clean(e.id);
-        if (id) { if (ids.has(id)) add('DDN-CALENDAR-DUPLICATE', `Two entries have the id ${id}`, e.key); else ids.add(id); }
+        if (id) { if (ids.has(id)) add('SBN-CALENDAR-DUPLICATE', `Two entries have the id ${id}`, e.key); else ids.add(id); }
         const sRaw = written(e.start), eRaw = written(e.end);
         let start: number | undefined, end: number | undefined, ok = true;
-        if (!sRaw) { add('DDN-CALENDAR-DATE', `${title} has no start`, e.key, false, true); notDrawn.push(`${title}: no start written, not drawn`); ok = false; }
-        else if ((start = calParseDate(e.start)) === undefined) { add('DDN-CALENDAR-DATE', `The start of ${title} must be a date as year-month-day, not ${sRaw}`, e.key, true); notDrawn.push(`${title}: the start ${sRaw} is not a date, not drawn`); ok = false; }
-        if (eRaw && (end = calParseDate(e.end)) === undefined) { add('DDN-CALENDAR-DATE', `The end of ${title} must be a date as year-month-day, not ${eRaw}`, e.key, true); notDrawn.push(`${title}: the end ${eRaw} is not a date, not drawn`); ok = false; }
-        if (ok && start !== undefined && end !== undefined && end <= start) { add('DDN-CALENDAR-ORDER', `The end ${calIso(end)} of ${title} is not after its start ${calIso(start)}: the end is the first day after the entry`, e.key, true); notDrawn.push(`${title}: the end ${calIso(end)} is not after the start ${calIso(start)}, not drawn`); ok = false; }
+        if (!sRaw) { add('SBN-CALENDAR-DATE', `${title} has no start`, e.key, false, true); notDrawn.push(`${title}: no start written, not drawn`); ok = false; }
+        else if ((start = calParseDate(e.start)) === undefined) { add('SBN-CALENDAR-DATE', `The start of ${title} must be a date as year-month-day, not ${sRaw}`, e.key, true); notDrawn.push(`${title}: the start ${sRaw} is not a date, not drawn`); ok = false; }
+        if (eRaw && (end = calParseDate(e.end)) === undefined) { add('SBN-CALENDAR-DATE', `The end of ${title} must be a date as year-month-day, not ${eRaw}`, e.key, true); notDrawn.push(`${title}: the end ${eRaw} is not a date, not drawn`); ok = false; }
+        if (ok && start !== undefined && end !== undefined && end <= start) { add('SBN-CALENDAR-ORDER', `The end ${calIso(end)} of ${title} is not after its start ${calIso(start)}: the end is the first day after the entry`, e.key, true); notDrawn.push(`${title}: the end ${calIso(end)} is not after the start ${calIso(start)}, not drawn`); ok = false; }
         if (ok && start !== undefined) placed.push({ input: e, number, title, start, last: end === undefined ? start : end - 1 });
     });
-    if (!total) add('DDN-CALENDAR-EMPTY', 'No entry is written');
+    if (!total) add('SBN-CALENDAR-EMPTY', 'No entry is written');
     // The month: the option, or the month of the earliest start.
     let month: { year: number; month: number } | undefined;
     const monthRaw = written(options.month);
-    if (monthRaw) { month = calParseMonth(options.month); if (!month) add('DDN-CALENDAR-MONTH', `month must be written year-month with a month from 01 to 12, for example 2026-03, not ${monthRaw}`, undefined, true); }
+    if (monthRaw) { month = calParseMonth(options.month); if (!month) add('SBN-CALENDAR-MONTH', `month must be written year-month with a month from 01 to 12, for example 2026-03, not ${monthRaw}`, undefined, true); }
     if (!month && placed.length) { const [y, m] = calCivil(Math.min(...placed.map(p => p.start))); month = { year: y, month: m - 1 }; }
     if (!month) return { month: undefined, language, weekStart, today, first: 0, days: 0, offset: 0, rows: [], entries: [], kinds: [], marks: [], outside: 0, notDrawn, issues };
     const first = calDay(month.year, month.month + 1, 1), days = calDaysIn(month.year, month.month + 1), end = first + days - 1;

@@ -1,8 +1,8 @@
-DDN RECIPE circular.returns@1: Returns and circular flows
+SBN RECIPE circular.returns@1: Returns and circular flows
 USE FOR: Which products came back, why, what happened to each, and what was recovered, counted one unit at a time?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Returns as circular.returns@1
     with
@@ -27,4 +27,4 @@ NOTES:
 - Shares are within one unit only (kg and pcs are never added, kg and kilogram are two units). Recovery = `recovered`, `recovered_unit`, `evidence`: drawn as written, never summed.
 - Left out: credit or refund decisions, certification, life-cycle assessment, a circularity score.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

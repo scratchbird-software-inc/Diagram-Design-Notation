@@ -11,7 +11,7 @@ import { monNumber, monFraction } from './mon.js';
 export const SLR_KIND = 'objective';
 export const SLR_GOALS = ['atleast', 'atmost'] as const;
 export interface SlrInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly id?: unknown; readonly service?: unknown; readonly window?: unknown; readonly measure?: unknown; readonly unit?: unknown; readonly target?: unknown; readonly goal?: unknown; readonly observed?: unknown; readonly good?: unknown; readonly total?: unknown; readonly min?: unknown; readonly max?: unknown; readonly note?: unknown }
-export type SlrCode = 'DDN-SLR-REVIEW' | 'DDN-SLR-KIND' | 'DDN-SLR-VALUE' | 'DDN-SLR-GOAL' | 'DDN-SLR-OBSERVATION' | 'DDN-SLR-RANGE' | 'DDN-SLR-WINDOW' | 'DDN-SLR-GOOD' | 'DDN-SLR-DUPLICATE' | 'DDN-SLR-EMPTY';
+export type SlrCode = 'SBN-SLR-REVIEW' | 'SBN-SLR-KIND' | 'SBN-SLR-VALUE' | 'SBN-SLR-GOAL' | 'SBN-SLR-OBSERVATION' | 'SBN-SLR-RANGE' | 'SBN-SLR-WINDOW' | 'SBN-SLR-GOOD' | 'SBN-SLR-DUPLICATE' | 'SBN-SLR-EMPTY';
 /** `incomplete` marks something that is only missing (the review name): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface SlrIssue { readonly code: SlrCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 export interface SlrRow {
@@ -46,39 +46,39 @@ const given = (v: unknown): boolean => v !== undefined && v !== null;
 export const slrMargin = (m: number): string => m === 0 ? '0' : (m < 0 ? '-' : '+') + monNumber(Math.abs(m));
 export function computeSlr(inputs: readonly SlrInput[], review: unknown): SlrResult {
     const issues: SlrIssue[] = [], seen = new Set<string>();
-    if (!clean(review)) issues.push({ code: 'DDN-SLR-REVIEW', message: 'No review name is written (slr_review)', incomplete: true });
+    if (!clean(review)) issues.push({ code: 'SBN-SLR-REVIEW', message: 'No review name is written (slr_review)', incomplete: true });
     const rows: SlrRow[] = inputs.map((s, i) => {
         const bad = (code: SlrCode, message: string) => issues.push({ code, message, key: s.key, error: true }), warn = (code: SlrCode, message: string) => issues.push({ code, message, key: s.key });
         const kind = clean(s.kind), goal = clean(s.goal), id = clean(s.id), goalKnown = (SLR_GOALS as readonly string[]).includes(goal);
-        if (kind && kind !== SLR_KIND) bad('DDN-SLR-KIND', 'The kind of an objective must be objective');
-        const numeric = (name: string, v: unknown): number | undefined => { if (!given(v)) return undefined; const n = num(v); if (n === undefined) bad('DDN-SLR-VALUE', `${name} must be a finite number, and "${String(v)}" is not one`); return n; };
+        if (kind && kind !== SLR_KIND) bad('SBN-SLR-KIND', 'The kind of an objective must be objective');
+        const numeric = (name: string, v: unknown): number | undefined => { if (!given(v)) return undefined; const n = num(v); if (n === undefined) bad('SBN-SLR-VALUE', `${name} must be a finite number, and "${String(v)}" is not one`); return n; };
         const target = numeric('target', s.target), observed = numeric('observed', s.observed), good = numeric('good', s.good), total = numeric('total', s.total);
         let min = numeric('min', s.min), max = numeric('max', s.max), usable = true;
-        if (good !== undefined && good < 0) { bad('DDN-SLR-VALUE', 'good must not be negative'); usable = false; }
-        if (total !== undefined && total <= 0) { bad('DDN-SLR-VALUE', 'total must be greater than 0'); usable = false; }
+        if (good !== undefined && good < 0) { bad('SBN-SLR-VALUE', 'good must not be negative'); usable = false; }
+        if (total !== undefined && total <= 0) { bad('SBN-SLR-VALUE', 'total must be greater than 0'); usable = false; }
         const written = [s.observed, s.good, s.total].some(given), badNumber = [[s.observed, observed], [s.good, good], [s.total, total]].some(([w, n]) => given(w) && n === undefined);
-        if (given(s.observed) && (given(s.good) || given(s.total))) { bad('DDN-SLR-OBSERVATION', 'observed is written together with good or total: write only one of the two ways'); usable = false; }
-        else if (given(s.good) !== given(s.total)) { bad('DDN-SLR-OBSERVATION', 'good and total must be written together'); usable = false; }
-        else if (good !== undefined && total !== undefined && usable && good > total) { bad('DDN-SLR-GOOD', `good (${monNumber(good)}) is greater than total (${monNumber(total)})`); usable = false; }
+        if (given(s.observed) && (given(s.good) || given(s.total))) { bad('SBN-SLR-OBSERVATION', 'observed is written together with good or total: write only one of the two ways'); usable = false; }
+        else if (given(s.good) !== given(s.total)) { bad('SBN-SLR-OBSERVATION', 'good and total must be written together'); usable = false; }
+        else if (good !== undefined && total !== undefined && usable && good > total) { bad('SBN-SLR-GOOD', `good (${monNumber(good)}) is greater than total (${monNumber(total)})`); usable = false; }
         if (badNumber) usable = false;
         const computed = usable && observed === undefined && good !== undefined && total !== undefined;
         const observation = !usable ? undefined : computed ? r12(r12(good!) / r12(total!) * 100) : observed;
-        if (goal && !goalKnown) bad('DDN-SLR-GOAL', `The goal "${goal}" is not atleast or atmost`);
-        else if (!goal && given(s.target)) warn('DDN-SLR-GOAL', 'This objective has a target and no goal (atleast or atmost)');
-        if (given(s.target) && !written) warn('DDN-SLR-OBSERVATION', 'This objective has a target and no observation');
-        if (!clean(s.window)) warn('DDN-SLR-WINDOW', 'This objective has no measurement window');
-        if (id) { const k = pmSame(id); if (seen.has(k)) warn('DDN-SLR-DUPLICATE', `The objective identifier ${id} is used twice`); else seen.add(k); }
+        if (goal && !goalKnown) bad('SBN-SLR-GOAL', `The goal "${goal}" is not atleast or atmost`);
+        else if (!goal && given(s.target)) warn('SBN-SLR-GOAL', 'This objective has a target and no goal (atleast or atmost)');
+        if (given(s.target) && !written) warn('SBN-SLR-OBSERVATION', 'This objective has a target and no observation');
+        if (!clean(s.window)) warn('SBN-SLR-WINDOW', 'This objective has no measurement window');
+        if (id) { const k = pmSame(id); if (seen.has(k)) warn('SBN-SLR-DUPLICATE', `The objective identifier ${id} is used twice`); else seen.add(k); }
         const largest = Math.max(0, ...[target, observation].filter((v): v is number => v !== undefined));
         min ??= 0; max ??= burndownAxis(r12(largest)).max;
         let range: SlrRow['range'];
-        if (r12(min) < r12(max)) range = { min, max }; else if (given(s.min) || given(s.max)) bad('DDN-SLR-RANGE', `min (${monNumber(min)}) must be less than max (${monNumber(max)})`);
+        if (r12(min) < r12(max)) range = { min, max }; else if (given(s.min) || given(s.max)) bad('SBN-SLR-RANGE', `min (${monNumber(min)}) must be less than max (${monNumber(max)})`);
         const off = observation === undefined || !range ? '' : r12(observation) < r12(range.min) ? 'low' : r12(observation) > r12(range.max) ? 'high' : '';
         const result = target === undefined || !goalKnown || observation === undefined ? '' : (goal === 'atleast' ? r12(observation) >= r12(target) : r12(observation) <= r12(target)) ? 'met' : 'missed';
         const margin = target === undefined || observation === undefined ? undefined : r12(r12(observation) - r12(target));
         const text = (v: unknown, n: number | undefined) => n === undefined && given(v) ? String(v) : '', kept = (v: unknown) => observation === undefined && given(v) ? String(v) : '';
         return { key: s.key, number: i + 1, title: clean(s.title), id, service: clean(s.service), window: clean(s.window), measure: clean(s.measure), note: clean(s.note), unit: clean(s.unit) || (computed ? '%' : ''), target, targetWritten: text(s.target, target), goal, goalKnown, observation, observedWritten: kept(s.observed), goodWritten: kept(s.good), totalWritten: kept(s.total), computed, good: computed ? good : undefined, total: computed ? total : undefined, result, margin, range, off, scale: [s.target, s.observed, s.good, s.min, s.max].some(given) };
     });
-    if (!rows.length) issues.push({ code: 'DDN-SLR-EMPTY', message: 'No objective is written' });
+    if (!rows.length) issues.push({ code: 'SBN-SLR-EMPTY', message: 'No objective is written' });
     return { rows, met: rows.filter(r => r.result === 'met').length, missed: rows.filter(r => r.result === 'missed').length, issues };
 }
 /** "8 objectives: 5 met, 2 missed": zero counts left out ("1 objective"); an objective with no result is in the first number only. */

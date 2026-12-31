@@ -1,4 +1,4 @@
-// Mermaid quadrantChart → DDN quadrant.chart@1. Axis ends and quadrant names are projection options; points are objects with x_quadrant scores.
+// Mermaid quadrantChart → SBN quadrant.chart@1. Axis ends and quadrant names are projection options; points are objects with x_quadrant scores.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 import { toNumber } from './pie.js';
 
@@ -34,10 +34,10 @@ export function quadrant(lines: Line[], title: string | undefined, notes: Notes)
     }
     if (!points.length && !Object.keys(options).length) {
         notes.unsupported(first, 'The quadrant chart has nothing to draw');
-        return { ddn: '', diagram: 'quadrantChart', report: notes.list };
+        return { sbn: '', diagram: 'quadrantChart', report: notes.list };
     }
     const names = new Names(), out = new Writer();
-    out.line(0, 'version ddn-next-1').blank();
+    out.line(0, 'version sbnd_v1.00').blank();
     out.line(0, `view ${q(names.fresh(heading ?? 'Quadrant chart'))} as quadrant.chart@1`);
     const view: Record<string, unknown> = { ...(heading ? { title: heading } : {}) };
     if (Object.keys(options).length) view.projection = { options };
@@ -47,5 +47,5 @@ export function quadrant(lines: Line[], title: string | undefined, notes: Notes)
         if (name !== p.name) notes.approximated(p.line, `Point name "${p.name}" is repeated; this one is called "${name}"`);
         out.line(1, `element ${q(name)} as object`).line(2, 'with').block(3, { metadata: { x_quadrant: { x: p.x, y: p.y } } });
     }
-    return { ddn: out.toString(), diagram: 'quadrantChart', profile: 'quadrant.chart@1', report: notes.list };
+    return { sbn: out.toString(), diagram: 'quadrantChart', profile: 'quadrant.chart@1', report: notes.list };
 }

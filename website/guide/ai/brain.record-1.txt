@@ -1,8 +1,8 @@
-DDN RECIPE brain.record@1: Brainstorm record
+SBN RECIPE brain.record@1: Brainstorm record
 USE FOR: What question a group was asked and which ideas it wrote down, in the order written, in rounds if there were any.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Record as brain.record@1
     with
@@ -31,4 +31,4 @@ NOTES:
 - Rounds hold at most four cards in a row. Give every record a prompt, and do not put the same idea twice.
 - Left out: ranking, voting, grouping into themes, and running a live session.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:communication"
     with
@@ -27,27 +27,27 @@ publication "publication:communication"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.communication::flow.customer_app" as "application"
+element "sbn.examples.communication::flow.customer_app" as "application"
     with
-        id "ddn.examples.communication::flow.customer_app"
+        id "sbn.examples.communication::flow.customer_app"
         title "Customer app"
 
 
-element "ddn.examples.communication::flow.checkout" as "service"
+element "sbn.examples.communication::flow.checkout" as "service"
     with
-        id "ddn.examples.communication::flow.checkout"
+        id "sbn.examples.communication::flow.checkout"
         title "Checkout"
 
 
-element "ddn.examples.communication::flow.inventory" as "service"
+element "sbn.examples.communication::flow.inventory" as "service"
     with
-        id "ddn.examples.communication::flow.inventory"
+        id "sbn.examples.communication::flow.inventory"
         title "Inventory"
 
 
-relation "ddn.examples.communication::flow.submit_order" as "uml.message"
+relation "sbn.examples.communication::flow.submit_order" as "uml.message"
     with
-        id "ddn.examples.communication::flow.submit_order"
+        id "sbn.examples.communication::flow.submit_order"
         title "Submit order"
         metadata
             x_message
@@ -55,15 +55,15 @@ relation "ddn.examples.communication::flow.submit_order" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.communication::flow.customer_app"
+                    id "sbn.examples.communication::flow.customer_app"
             item
                 definition
-                    id "ddn.examples.communication::flow.checkout"
+                    id "sbn.examples.communication::flow.checkout"
 
 
-relation "ddn.examples.communication::flow.reserve_stock" as "uml.message"
+relation "sbn.examples.communication::flow.reserve_stock" as "uml.message"
     with
-        id "ddn.examples.communication::flow.reserve_stock"
+        id "sbn.examples.communication::flow.reserve_stock"
         title "Reserve stock"
         metadata
             x_message
@@ -71,15 +71,15 @@ relation "ddn.examples.communication::flow.reserve_stock" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.communication::flow.checkout"
+                    id "sbn.examples.communication::flow.checkout"
             item
                 definition
-                    id "ddn.examples.communication::flow.inventory"
+                    id "sbn.examples.communication::flow.inventory"
 
 
-relation "ddn.examples.communication::flow.reserve_stock_reply" as "uml.message"
+relation "sbn.examples.communication::flow.reserve_stock_reply" as "uml.message"
     with
-        id "ddn.examples.communication::flow.reserve_stock_reply"
+        id "sbn.examples.communication::flow.reserve_stock_reply"
         title "Stock reserved"
         metadata
             x_return true
@@ -88,15 +88,15 @@ relation "ddn.examples.communication::flow.reserve_stock_reply" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.communication::flow.inventory"
+                    id "sbn.examples.communication::flow.inventory"
             item
                 definition
-                    id "ddn.examples.communication::flow.checkout"
+                    id "sbn.examples.communication::flow.checkout"
 
 
-relation "ddn.examples.communication::flow.audit_log" as "uml.message"
+relation "sbn.examples.communication::flow.audit_log" as "uml.message"
     with
-        id "ddn.examples.communication::flow.audit_log"
+        id "sbn.examples.communication::flow.audit_log"
         title "Audit log"
         metadata
             x_message
@@ -104,15 +104,15 @@ relation "ddn.examples.communication::flow.audit_log" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.communication::flow.checkout"
+                    id "sbn.examples.communication::flow.checkout"
             item
                 definition
-                    id "ddn.examples.communication::flow.checkout"
+                    id "sbn.examples.communication::flow.checkout"
 
 
-relation "ddn.examples.communication::flow.confirm" as "uml.message"
+relation "sbn.examples.communication::flow.confirm" as "uml.message"
     with
-        id "ddn.examples.communication::flow.confirm"
+        id "sbn.examples.communication::flow.confirm"
         title "Confirm order"
         metadata
             x_message
@@ -120,10 +120,10 @@ relation "ddn.examples.communication::flow.confirm" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.communication::flow.checkout"
+                    id "sbn.examples.communication::flow.checkout"
             item
                 definition
-                    id "ddn.examples.communication::flow.customer_app"
+                    id "sbn.examples.communication::flow.customer_app"
 
 
 view "communication" as "uml.communication@1"
@@ -133,21 +133,21 @@ view "communication" as "uml.communication@1"
         selection
             include
                 item
-                    id "ddn.examples.communication::flow.customer_app"
+                    id "sbn.examples.communication::flow.customer_app"
                 item
-                    id "ddn.examples.communication::flow.checkout"
+                    id "sbn.examples.communication::flow.checkout"
                 item
-                    id "ddn.examples.communication::flow.inventory"
+                    id "sbn.examples.communication::flow.inventory"
                 item
-                    id "ddn.examples.communication::flow.submit_order"
+                    id "sbn.examples.communication::flow.submit_order"
                 item
-                    id "ddn.examples.communication::flow.reserve_stock"
+                    id "sbn.examples.communication::flow.reserve_stock"
                 item
-                    id "ddn.examples.communication::flow.reserve_stock_reply"
+                    id "sbn.examples.communication::flow.reserve_stock_reply"
                 item
-                    id "ddn.examples.communication::flow.audit_log"
+                    id "sbn.examples.communication::flow.audit_log"
                 item
-                    id "ddn.examples.communication::flow.confirm"
+                    id "sbn.examples.communication::flow.confirm"
         layout
             algorithm "layered"
             gap 80
@@ -158,34 +158,34 @@ view "communication" as "uml.communication@1"
         publication
             id "publication:communication"
 
-    use "ddn.examples.communication::flow.customer_app" named "appearance:communication:ddn.examples.communication::flow.customer_app"
+    use "sbn.examples.communication::flow.customer_app" named "appearance:communication:sbn.examples.communication::flow.customer_app"
         with
-            id "appearance:communication:ddn.examples.communication::flow.customer_app"
+            id "appearance:communication:sbn.examples.communication::flow.customer_app"
 
-    use "ddn.examples.communication::flow.checkout" named "appearance:communication:ddn.examples.communication::flow.checkout"
+    use "sbn.examples.communication::flow.checkout" named "appearance:communication:sbn.examples.communication::flow.checkout"
         with
-            id "appearance:communication:ddn.examples.communication::flow.checkout"
+            id "appearance:communication:sbn.examples.communication::flow.checkout"
 
-    use "ddn.examples.communication::flow.inventory" named "appearance:communication:ddn.examples.communication::flow.inventory"
+    use "sbn.examples.communication::flow.inventory" named "appearance:communication:sbn.examples.communication::flow.inventory"
         with
-            id "appearance:communication:ddn.examples.communication::flow.inventory"
+            id "appearance:communication:sbn.examples.communication::flow.inventory"
 
-    use "ddn.examples.communication::flow.submit_order" named "appearance:communication:ddn.examples.communication::flow.submit_order"
+    use "sbn.examples.communication::flow.submit_order" named "appearance:communication:sbn.examples.communication::flow.submit_order"
         with
-            id "appearance:communication:ddn.examples.communication::flow.submit_order"
+            id "appearance:communication:sbn.examples.communication::flow.submit_order"
 
-    use "ddn.examples.communication::flow.reserve_stock" named "appearance:communication:ddn.examples.communication::flow.reserve_stock"
+    use "sbn.examples.communication::flow.reserve_stock" named "appearance:communication:sbn.examples.communication::flow.reserve_stock"
         with
-            id "appearance:communication:ddn.examples.communication::flow.reserve_stock"
+            id "appearance:communication:sbn.examples.communication::flow.reserve_stock"
 
-    use "ddn.examples.communication::flow.reserve_stock_reply" named "appearance:communication:ddn.examples.communication::flow.reserve_stock_reply"
+    use "sbn.examples.communication::flow.reserve_stock_reply" named "appearance:communication:sbn.examples.communication::flow.reserve_stock_reply"
         with
-            id "appearance:communication:ddn.examples.communication::flow.reserve_stock_reply"
+            id "appearance:communication:sbn.examples.communication::flow.reserve_stock_reply"
 
-    use "ddn.examples.communication::flow.audit_log" named "appearance:communication:ddn.examples.communication::flow.audit_log"
+    use "sbn.examples.communication::flow.audit_log" named "appearance:communication:sbn.examples.communication::flow.audit_log"
         with
-            id "appearance:communication:ddn.examples.communication::flow.audit_log"
+            id "appearance:communication:sbn.examples.communication::flow.audit_log"
 
-    use "ddn.examples.communication::flow.confirm" named "appearance:communication:ddn.examples.communication::flow.confirm"
+    use "sbn.examples.communication::flow.confirm" named "appearance:communication:sbn.examples.communication::flow.confirm"
         with
-            id "appearance:communication:ddn.examples.communication::flow.confirm"
+            id "appearance:communication:sbn.examples.communication::flow.confirm"

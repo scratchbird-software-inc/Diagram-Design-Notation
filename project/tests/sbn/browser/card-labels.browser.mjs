@@ -3,19 +3,19 @@ import assert from 'node:assert/strict';
 import {join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const output=process.env.DDN_BUILD_ROOT??resolve(root,'.work/builds/ddn');
-const load=name=>import(pathToFileURL(join(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve(root,'.work/builds/sbn');
+const load=name=>import(pathToFileURL(join(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {resolveProperties}=await load('defaults');
 const {projectSnapshot}=await load('presentation');
-const {chromium}=await import(pathToFileURL(join(process.env.DDN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright'),'index.mjs')));
+const {chromium}=await import(pathToFileURL(join(process.env.SBN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright'),'index.mjs')));
 let browser;
 before(async()=>{browser=await chromium.launch({headless:true});});
 after(async()=>{await browser?.close();});
 async function node(source){
     const runtime=createRuntime(createCompleteRuntimeOptions());
     try{
-        const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});
+        const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});
         assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
         const scene=projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});
         return scene.entries.find(entry=>entry.definition.record.name==='Company');
@@ -48,7 +48,7 @@ for(const [width,height,size]of [[280,null,16],[180,160,16],[280,null,24],[180,6
     });
 }
 test('native type sits beside its name, whole words only, and stays above the note body',async()=>{
-    const entry=await node(`element Company as organization\n    with\n        title "ScratchBird Software Inc"\n        description "Body notes remain below both header columns."\nview Main as ddn@1\n    use Company\n        with\n            text.max_width 180\n`);
+    const entry=await node(`element Company as organization\n    with\n        title "ScratchBird Software Inc"\n        description "Body notes remain below both header columns."\nview Main as sbn@1\n    use Company\n        with\n            text.max_width 180\n`);
     const runs=await measuredText(entry),type=runsOfSize(runs,10.5),title=runsOfSize(runs,16),body=runs.filter(run=>Math.abs(run.style['font-size']-13.12)<.01);
     assert.ok(type.length>=1);separate(type,title);separate(type,body);separate(title,body);
     assert.ok(Math.max(...type.concat(title).map(run=>run.box.y+run.box.height))<Math.min(...body.map(run=>run.box.y)));

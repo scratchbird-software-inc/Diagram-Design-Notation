@@ -1,5 +1,5 @@
-import type {Json, Ref} from '@ddn/types';
-import type {Viewer} from '@ddn/types/browser';
+import type {Json, Ref} from '@sbn/types';
+import type {Viewer} from '@sbn/types/browser';
 import {getViewerHandle} from '../../viewer/src/native.js';
 import {records, object, refKey, str, nameOf as titleOf, type LocatedRecord} from '../../presentation/src/native.js';
 import {runtimeState} from '../../runtime/src/runtime.js';
@@ -37,11 +37,11 @@ export function openSymbol(viewer:Viewer,panel:Panel,commit:Commit):void {
             for(const option of options){const item=document.createElement('option');item.value=option.value;item.textContent=option.label;control.append(item);}
             control.value=value;wrap.append(control);container.append(wrap);return control;
         };
-        const scope=select(body,t('symbol.applyTo'),undefined,scopes.map((s,i)=>({value:String(i),label:s.label})),'0');scope.dataset.ddnLiveIgnore='';
+        const scope=select(body,t('symbol.applyTo'),undefined,scopes.map((s,i)=>({value:String(i),label:s.label})),'0');scope.dataset.sbnLiveIgnore='';
         const title=document.createElement('p');title.textContent=titleOf(entry.definition.record);body.append(title);
-        const guidance=document.createElement('p');guidance.className='ddn-appearance-message';guidance.textContent=t('symbol.guidance');body.append(guidance);
-        const content=document.createElement('div');content.className='ddn-appearance-grid';body.append(content);
-        const message=document.createElement('p');message.className='ddn-appearance-message';message.setAttribute('role','status');body.append(message);
+        const guidance=document.createElement('p');guidance.className='sbn-appearance-message';guidance.textContent=t('symbol.guidance');body.append(guidance);
+        const content=document.createElement('div');content.className='sbn-appearance-grid';body.append(content);
+        const message=document.createElement('p');message.className='sbn-appearance-message';message.setAttribute('role','status');body.append(message);
         let chosen=0,loading=true,ticket=0,changes:Record<string,Json|undefined>={},values=new Map<string,Json|undefined>(),origins=new Map<string,string>();
         const effective=(path:string,fallback:Json):Json=>owns(changes,path)?changes[path]??fallback:values.get(path)??fallback;
         const changed=(path:string,value:Json|undefined)=>{changes[path]=value;notifyLiveSettings(body);message.textContent=t(value===undefined?'symbol.inherited':'symbol.immediate');};

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:bdd"
     with
@@ -81,104 +81,104 @@ publication "publication:parametric"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.sysml::m.pump.out" as "core::Port"
+element "sbn.examples.sysml::m.pump.out" as "core::Port"
     with
-        id "ddn.examples.sysml::m.pump.out"
+        id "sbn.examples.sysml::m.pump.out"
         title "out"
         content
             owner
-                id "ddn.examples.sysml::m.pump"
+                id "sbn.examples.sysml::m.pump"
             direction "output"
 
 
-element "ddn.examples.sysml::m.pump" as "sysml.block"
+element "sbn.examples.sysml::m.pump" as "sysml.block"
     with
-        id "ddn.examples.sysml::m.pump"
+        id "sbn.examples.sysml::m.pump"
         title "Pump"
         members
             item
-                id "ddn.examples.sysml::m.pump.out"
+                id "sbn.examples.sysml::m.pump.out"
 
 
-element "ddn.examples.sysml::m.reservoir.in" as "core::Port"
+element "sbn.examples.sysml::m.reservoir.in" as "core::Port"
     with
-        id "ddn.examples.sysml::m.reservoir.in"
+        id "sbn.examples.sysml::m.reservoir.in"
         title "in"
         content
             owner
-                id "ddn.examples.sysml::m.reservoir"
+                id "sbn.examples.sysml::m.reservoir"
             direction "input"
 
 
-element "ddn.examples.sysml::m.reservoir" as "sysml.block"
+element "sbn.examples.sysml::m.reservoir" as "sysml.block"
     with
-        id "ddn.examples.sysml::m.reservoir"
+        id "sbn.examples.sysml::m.reservoir"
         title "Reservoir"
         members
             item
-                id "ddn.examples.sysml::m.reservoir.in"
+                id "sbn.examples.sysml::m.reservoir.in"
 
 
-element "ddn.examples.sysml::m.flow_balance" as "sysml.constraint"
+element "sbn.examples.sysml::m.flow_balance" as "sysml.constraint"
     with
-        id "ddn.examples.sysml::m.flow_balance"
+        id "sbn.examples.sysml::m.flow_balance"
         title "{flow = pressure × area}"
 
 
-relation "ddn.examples.sysml::m.feeds" as "assoc"
+relation "sbn.examples.sysml::m.feeds" as "assoc"
     with
-        id "ddn.examples.sysml::m.feeds"
+        id "sbn.examples.sysml::m.feeds"
         title "feeds"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysml::m.pump"
+                    id "sbn.examples.sysml::m.pump"
             item
                 definition
-                    id "ddn.examples.sysml::m.reservoir"
+                    id "sbn.examples.sysml::m.reservoir"
 
 
-relation "ddn.examples.sysml::m.water" as "sysml.flow"
+relation "sbn.examples.sysml::m.water" as "sysml.flow"
     with
-        id "ddn.examples.sysml::m.water"
+        id "sbn.examples.sysml::m.water"
         title "water"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysml::m.pump"
+                    id "sbn.examples.sysml::m.pump"
                 member
-                    id "ddn.examples.sysml::m.pump.out"
+                    id "sbn.examples.sysml::m.pump.out"
             item
                 definition
-                    id "ddn.examples.sysml::m.reservoir"
+                    id "sbn.examples.sysml::m.reservoir"
                 member
-                    id "ddn.examples.sysml::m.reservoir.in"
+                    id "sbn.examples.sysml::m.reservoir.in"
 
 
-relation "ddn.examples.sysml::m.bind_pump" as "assoc"
+relation "sbn.examples.sysml::m.bind_pump" as "assoc"
     with
-        id "ddn.examples.sysml::m.bind_pump"
+        id "sbn.examples.sysml::m.bind_pump"
         title "binds pump"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysml::m.flow_balance"
+                    id "sbn.examples.sysml::m.flow_balance"
             item
                 definition
-                    id "ddn.examples.sysml::m.pump"
+                    id "sbn.examples.sysml::m.pump"
 
 
-relation "ddn.examples.sysml::m.bind_reservoir" as "assoc"
+relation "sbn.examples.sysml::m.bind_reservoir" as "assoc"
     with
-        id "ddn.examples.sysml::m.bind_reservoir"
+        id "sbn.examples.sysml::m.bind_reservoir"
         title "binds reservoir"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysml::m.flow_balance"
+                    id "sbn.examples.sysml::m.flow_balance"
             item
                 definition
-                    id "ddn.examples.sysml::m.reservoir"
+                    id "sbn.examples.sysml::m.reservoir"
 
 
 view "bdd" as "sysml.bdd@1"
@@ -188,18 +188,18 @@ view "bdd" as "sysml.bdd@1"
         selection
             include
                 item
-                    id "ddn.examples.sysml::m.pump"
+                    id "sbn.examples.sysml::m.pump"
                 item
-                    id "ddn.examples.sysml::m.reservoir"
+                    id "sbn.examples.sysml::m.reservoir"
                 item
-                    id "ddn.examples.sysml::m.feeds"
+                    id "sbn.examples.sysml::m.feeds"
                 item
-                    id "ddn.examples.sysml::m.water"
+                    id "sbn.examples.sysml::m.water"
             exclude
                 item
-                    id "ddn.examples.sysml::m.bind_pump"
+                    id "sbn.examples.sysml::m.bind_pump"
                 item
-                    id "ddn.examples.sysml::m.bind_reservoir"
+                    id "sbn.examples.sysml::m.bind_reservoir"
         layout
             algorithm "layered"
             gap 80
@@ -210,21 +210,21 @@ view "bdd" as "sysml.bdd@1"
         publication
             id "publication:bdd"
 
-    use "ddn.examples.sysml::m.pump" named "appearance:bdd:ddn.examples.sysml::m.pump"
+    use "sbn.examples.sysml::m.pump" named "appearance:bdd:sbn.examples.sysml::m.pump"
         with
-            id "appearance:bdd:ddn.examples.sysml::m.pump"
+            id "appearance:bdd:sbn.examples.sysml::m.pump"
 
-    use "ddn.examples.sysml::m.reservoir" named "appearance:bdd:ddn.examples.sysml::m.reservoir"
+    use "sbn.examples.sysml::m.reservoir" named "appearance:bdd:sbn.examples.sysml::m.reservoir"
         with
-            id "appearance:bdd:ddn.examples.sysml::m.reservoir"
+            id "appearance:bdd:sbn.examples.sysml::m.reservoir"
 
-    use "ddn.examples.sysml::m.feeds" named "appearance:bdd:ddn.examples.sysml::m.feeds"
+    use "sbn.examples.sysml::m.feeds" named "appearance:bdd:sbn.examples.sysml::m.feeds"
         with
-            id "appearance:bdd:ddn.examples.sysml::m.feeds"
+            id "appearance:bdd:sbn.examples.sysml::m.feeds"
 
-    use "ddn.examples.sysml::m.water" named "appearance:bdd:ddn.examples.sysml::m.water"
+    use "sbn.examples.sysml::m.water" named "appearance:bdd:sbn.examples.sysml::m.water"
         with
-            id "appearance:bdd:ddn.examples.sysml::m.water"
+            id "appearance:bdd:sbn.examples.sysml::m.water"
 
 
 view "ibd" as "sysml.ibd@1"
@@ -234,18 +234,18 @@ view "ibd" as "sysml.ibd@1"
         selection
             include
                 item
-                    id "ddn.examples.sysml::m.pump"
+                    id "sbn.examples.sysml::m.pump"
                 item
-                    id "ddn.examples.sysml::m.reservoir"
+                    id "sbn.examples.sysml::m.reservoir"
                 item
-                    id "ddn.examples.sysml::m.feeds"
+                    id "sbn.examples.sysml::m.feeds"
                 item
-                    id "ddn.examples.sysml::m.water"
+                    id "sbn.examples.sysml::m.water"
             exclude
                 item
-                    id "ddn.examples.sysml::m.bind_pump"
+                    id "sbn.examples.sysml::m.bind_pump"
                 item
-                    id "ddn.examples.sysml::m.bind_reservoir"
+                    id "sbn.examples.sysml::m.bind_reservoir"
         layout
             algorithm "layered"
             gap 80
@@ -256,21 +256,21 @@ view "ibd" as "sysml.ibd@1"
         publication
             id "publication:ibd"
 
-    use "ddn.examples.sysml::m.pump" named "appearance:ibd:ddn.examples.sysml::m.pump"
+    use "sbn.examples.sysml::m.pump" named "appearance:ibd:sbn.examples.sysml::m.pump"
         with
-            id "appearance:ibd:ddn.examples.sysml::m.pump"
+            id "appearance:ibd:sbn.examples.sysml::m.pump"
 
-    use "ddn.examples.sysml::m.reservoir" named "appearance:ibd:ddn.examples.sysml::m.reservoir"
+    use "sbn.examples.sysml::m.reservoir" named "appearance:ibd:sbn.examples.sysml::m.reservoir"
         with
-            id "appearance:ibd:ddn.examples.sysml::m.reservoir"
+            id "appearance:ibd:sbn.examples.sysml::m.reservoir"
 
-    use "ddn.examples.sysml::m.feeds" named "appearance:ibd:ddn.examples.sysml::m.feeds"
+    use "sbn.examples.sysml::m.feeds" named "appearance:ibd:sbn.examples.sysml::m.feeds"
         with
-            id "appearance:ibd:ddn.examples.sysml::m.feeds"
+            id "appearance:ibd:sbn.examples.sysml::m.feeds"
 
-    use "ddn.examples.sysml::m.water" named "appearance:ibd:ddn.examples.sysml::m.water"
+    use "sbn.examples.sysml::m.water" named "appearance:ibd:sbn.examples.sysml::m.water"
         with
-            id "appearance:ibd:ddn.examples.sysml::m.water"
+            id "appearance:ibd:sbn.examples.sysml::m.water"
 
 
 view "parametric" as "sysml.parametric@1"
@@ -280,19 +280,19 @@ view "parametric" as "sysml.parametric@1"
         selection
             include
                 item
-                    id "ddn.examples.sysml::m.pump"
+                    id "sbn.examples.sysml::m.pump"
                 item
-                    id "ddn.examples.sysml::m.reservoir"
+                    id "sbn.examples.sysml::m.reservoir"
                 item
-                    id "ddn.examples.sysml::m.flow_balance"
+                    id "sbn.examples.sysml::m.flow_balance"
                 item
-                    id "ddn.examples.sysml::m.feeds"
+                    id "sbn.examples.sysml::m.feeds"
                 item
-                    id "ddn.examples.sysml::m.water"
+                    id "sbn.examples.sysml::m.water"
                 item
-                    id "ddn.examples.sysml::m.bind_pump"
+                    id "sbn.examples.sysml::m.bind_pump"
                 item
-                    id "ddn.examples.sysml::m.bind_reservoir"
+                    id "sbn.examples.sysml::m.bind_reservoir"
         layout
             algorithm "layered"
             gap 80
@@ -303,30 +303,30 @@ view "parametric" as "sysml.parametric@1"
         publication
             id "publication:parametric"
 
-    use "ddn.examples.sysml::m.pump" named "appearance:parametric:ddn.examples.sysml::m.pump"
+    use "sbn.examples.sysml::m.pump" named "appearance:parametric:sbn.examples.sysml::m.pump"
         with
-            id "appearance:parametric:ddn.examples.sysml::m.pump"
+            id "appearance:parametric:sbn.examples.sysml::m.pump"
 
-    use "ddn.examples.sysml::m.reservoir" named "appearance:parametric:ddn.examples.sysml::m.reservoir"
+    use "sbn.examples.sysml::m.reservoir" named "appearance:parametric:sbn.examples.sysml::m.reservoir"
         with
-            id "appearance:parametric:ddn.examples.sysml::m.reservoir"
+            id "appearance:parametric:sbn.examples.sysml::m.reservoir"
 
-    use "ddn.examples.sysml::m.flow_balance" named "appearance:parametric:ddn.examples.sysml::m.flow_balance"
+    use "sbn.examples.sysml::m.flow_balance" named "appearance:parametric:sbn.examples.sysml::m.flow_balance"
         with
-            id "appearance:parametric:ddn.examples.sysml::m.flow_balance"
+            id "appearance:parametric:sbn.examples.sysml::m.flow_balance"
 
-    use "ddn.examples.sysml::m.feeds" named "appearance:parametric:ddn.examples.sysml::m.feeds"
+    use "sbn.examples.sysml::m.feeds" named "appearance:parametric:sbn.examples.sysml::m.feeds"
         with
-            id "appearance:parametric:ddn.examples.sysml::m.feeds"
+            id "appearance:parametric:sbn.examples.sysml::m.feeds"
 
-    use "ddn.examples.sysml::m.water" named "appearance:parametric:ddn.examples.sysml::m.water"
+    use "sbn.examples.sysml::m.water" named "appearance:parametric:sbn.examples.sysml::m.water"
         with
-            id "appearance:parametric:ddn.examples.sysml::m.water"
+            id "appearance:parametric:sbn.examples.sysml::m.water"
 
-    use "ddn.examples.sysml::m.bind_pump" named "appearance:parametric:ddn.examples.sysml::m.bind_pump"
+    use "sbn.examples.sysml::m.bind_pump" named "appearance:parametric:sbn.examples.sysml::m.bind_pump"
         with
-            id "appearance:parametric:ddn.examples.sysml::m.bind_pump"
+            id "appearance:parametric:sbn.examples.sysml::m.bind_pump"
 
-    use "ddn.examples.sysml::m.bind_reservoir" named "appearance:parametric:ddn.examples.sysml::m.bind_reservoir"
+    use "sbn.examples.sysml::m.bind_reservoir" named "appearance:parametric:sbn.examples.sysml::m.bind_reservoir"
         with
-            id "appearance:parametric:ddn.examples.sysml::m.bind_reservoir"
+            id "appearance:parametric:sbn.examples.sysml::m.bind_reservoir"

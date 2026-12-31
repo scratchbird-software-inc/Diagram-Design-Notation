@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = file => import(pathToFileURL(resolve(output, 'ddn/packages', file)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = file => import(pathToFileURL(resolve(output, 'sbn/packages', file)));
 const {createRuntime, createCompleteRuntimeOptions, createCommandService} = await load('runtime/src/index.js');
 const {reflowViewPatches} = await load('runtime/src/layout-edit.js');
 const {sourcesForSave} = await load('runtime/src/save.js');
 const {listRecords, resolveReference} = await load('model/src/index.js');
 const grants = {authorize: async () => ({allowed: true, principal: 'tester', grants: ['model.edit']})};
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
 const org = 'view Org as org.tree@1\n    element Parent as organization\n';
 async function setup(input = source(org), authority = grants) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
@@ -31,7 +31,7 @@ async function apply(commands, intent) {
 }
 async function drop(fixture, name = 'Dropped') {
     const view = fixture.named('Org').ref;
-    await apply(fixture.commands, {kind: 'profile-command', profile: 'org.tree@1', command: 'ddn.create-element', target: view, arguments: {view, role: 'organization', name, position: {x: 781, y: 402}}});
+    await apply(fixture.commands, {kind: 'profile-command', profile: 'org.tree@1', command: 'sbn.create-element', target: view, arguments: {view, role: 'organization', name, position: {x: 781, y: 402}}});
 }
 const connect = fixture => ({kind: 'connect', view: fixture.named('Org').ref, from: fixture.named('Parent').ref, to: fixture.named('Dropped').ref, relation: 'reports_to'});
 
@@ -60,7 +60,7 @@ test('moving a provisional drop keeps it provisional while manually moved existi
     const f = await setup();
     try {
         await drop(f);
-        for (const name of ['Parent', 'Dropped']) await apply(f.commands, {kind: 'profile-command', profile: 'org.tree@1', command: 'ddn.set-position', target: f.occurrence(name).ref, arguments: {x: 122, y: 237}});
+        for (const name of ['Parent', 'Dropped']) await apply(f.commands, {kind: 'profile-command', profile: 'org.tree@1', command: 'sbn.set-position', target: f.occurrence(name).ref, arguments: {x: 122, y: 237}});
         assert.equal(f.occurrence('Parent').record.pinned, true);
         assert.equal(f.occurrence('Dropped').record.pinned, false);
         await apply(f.commands, connect(f));
@@ -87,7 +87,7 @@ test('a rejected or unauthorized connection never releases the drop position', a
 test('connecting a provisional drop in a manual view enables the profile layout without unpinning existing items', async () => {
     const f = await setup(source(org.replace('    element', '    with\n        layout.algorithm manual\n    element')));
     try {
-        await apply(f.commands, {kind: 'profile-command', profile: 'org.tree@1', command: 'ddn.set-position', target: f.occurrence('Parent').ref, arguments: {x: 35, y: 99}});
+        await apply(f.commands, {kind: 'profile-command', profile: 'org.tree@1', command: 'sbn.set-position', target: f.occurrence('Parent').ref, arguments: {x: 35, y: 99}});
         await drop(f);
         await apply(f.commands, connect(f));
         assert.equal(f.named('Org').record.layout.algorithm, 'tree');
@@ -194,15 +194,15 @@ test('reflow rejects read-only views and cannot bypass edit authority', async ()
 });
 
 test('reflow of a writable occurrence never changes its shared read-only definition', async () => {
-    const input = source('include "shared.ddn"\nview Org as org.tree@1\n    use "shared.ddn"::Shared named Local\n        with\n            position\n                x 77\n                y 88\n            pinned true\n');
-    input.files.push({id: 'shared.ddn', text: 'element Shared as organization\n', revision: 'shared', encoding: 'utf-8', writable: false});
+    const input = source('include "shared.sbnd"\nview Org as org.tree@1\n    use "shared.sbnd"::Shared named Local\n        with\n            position\n                x 77\n                y 88\n            pinned true\n');
+    input.files.push({id: 'shared.sbnd', text: 'element Shared as organization\n', revision: 'shared', encoding: 'utf-8', writable: false});
     const f = await setup(input);
     try {
         const patches = reflowViewPatches(f.runtime, f.named('Org').ref);
-        assert.ok(patches.every(patch => patch.file === 'main.ddn'));
+        assert.ok(patches.every(patch => patch.file === 'main.sbnd'));
         await apply(f.commands, {kind: 'edit-source', patches});
         assert.equal(f.named('Local').record.position, undefined);
-        assert.equal(f.runtime.sources().files.find(file => file.id === 'shared.ddn').text, input.files[1].text);
+        assert.equal(f.runtime.sources().files.find(file => file.id === 'shared.sbnd').text, input.files[1].text);
     } finally {f.runtime.destroy();}
 });
 

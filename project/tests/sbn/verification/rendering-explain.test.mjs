@@ -199,7 +199,7 @@ test('notes and what is not drawn are written under the picture, in the words of
         'explain-outside': {'Not drawn': 'Inside another element, not read: The inner rationale: Not read.'},
         'explain-limit-sections': {'Not drawn': 'Past the limit of 30 sections, not read: Section 31: Text 31.'},
         'explain-limit-evidence': {'Not drawn': 'Past the limit of 20 evidence items, not read: E21 Item 21 (source: Source 21) Link left out (an end past the limit): Item 21 to One reason'},
-        'explain-unused-fields': {'Not drawn': 'Not used by a question, Which fields are unused?: id: Q-1; source: The kick-off; diagram: kick-off.ddn Not used by a concept, A concept: source: A book Not used by a rationale, A reason: id: R-1 Not used by an evidence item, E1: text: An evidence item has no text.', Notes: 'E1: Kept in the notes. Link E1 to A reason: Backs the reason: Counted twice.'},
+        'explain-unused-fields': {'Not drawn': 'Not used by a question, Which fields are unused?: id: Q-1; source: The kick-off; diagram: kick-off.sbnd Not used by a concept, A concept: source: A book Not used by a rationale, A reason: id: R-1 Not used by an evidence item, E1: text: An evidence item has no text.', Notes: 'E1: Kept in the notes. Link E1 to A reason: Backs the reason: Counted twice.'},
         'explain-notes': {Notes: 'Question: Asked at the kick-off. A concept: Needs a picture. A reason: Agreed on Monday. E1: Rechecked in April. Link E1 to A reason: Counted twice.'},
     };
     for (const [slug, want] of Object.entries(expected)) assert.deepEqual(lines(slug), want, slug);

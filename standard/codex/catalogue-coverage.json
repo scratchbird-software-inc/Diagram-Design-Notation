@@ -1,6 +1,6 @@
 {
-  "contract": "ddn-catalogue-coverage-1",
-  "purpose": "Every catalogue entry C001 to C161 is either mapped to a profile in catalogue-contracts.json, or recorded here as mapped to a profile that the contracts file does not list, as excluded (a NO-GO decision in the contracts), or as open (not built yet). Checked by project/tests/ddn/verification/catalogue-coverage.test.mjs.",
+  "contract": "sbn-catalogue-coverage-1",
+  "purpose": "Every catalogue entry C001 to C161 is either mapped to a profile in catalogue-contracts.json, or recorded here as mapped to a profile that the contracts file does not list, as excluded (a NO-GO decision in the contracts), or as open (not built yet). Checked by project/tests/sbn/verification/catalogue-coverage.test.mjs.",
   "entries": {
     "C001": {
       "status": "excluded",
@@ -75,7 +75,7 @@
         "timeline.gantt@1",
         "pert.cpm@1"
       ],
-      "note": "Typed dependencies and cycle checks (DDN-TIMELINE-CYCLE); all precedence types are excluded by the entry itself."
+      "note": "Typed dependencies and cycle checks (SBN-TIMELINE-CYCLE); all precedence types are excluded by the entry itself."
     },
     "C056": {
       "status": "profile",

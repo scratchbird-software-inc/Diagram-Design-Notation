@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { changed, endEntry, mark, memberRecords, graphLabelBounds } from './graph-common.js';
 import { object, pathValue, refKey, titleOf, type DataRecord, type LocatedRecord } from './model.js';
 import { themeInfo } from '../../defaults/src/index.js';

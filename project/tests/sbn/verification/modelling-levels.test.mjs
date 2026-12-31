@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build=process.env.DDN_BUILD_ROOT||path.resolve('.work/builds/ddn');
-const mod=async name=>import(pathToFileURL(path.join(build,'ddn/packages',name,'src/index.js')));
+const build=process.env.SBN_BUILD_ROOT||path.resolve('.work/builds/sbn');
+const mod=async name=>import(pathToFileURL(path.join(build,'sbn/packages',name,'src/index.js')));
 const {createCompletePack}=await mod('profiles');
 const {createVerifier}=await mod('verifier');
 const {decodeSources}=await mod('language');
 const {listRecords}=await mod('model');
-const fixtures=path.resolve('project/tests/ddn/fixtures/conformance/modelling-levels');
-const versions={api:'1.0',language:'ddn-next-1',defaults:'ddn-next-1',packs:{'ddn-complete':'1.0.0'}};
+const fixtures=path.resolve('project/tests/sbn/fixtures/conformance/modelling-levels');
+const versions={api:'1.0',language:'sbnd_v1.00',defaults:'sbnd_v1.00',packs:{'sbn-complete':'1.0.0'}};
 const {cases}=JSON.parse(readFileSync(path.join(fixtures,'expected.json'),'utf8'));
 const input=entry=>({entry,files:[{id:entry,text:readFileSync(path.join(fixtures,entry),'utf8'),revision:'r1',encoding:'utf-8',writable:true}]});
 for(const item of cases)test(`modelling levels conformance: ${item.entry}`,async()=>{
@@ -25,7 +25,7 @@ for(const item of cases)test(`modelling levels conformance: ${item.entry}`,async
  }
 });
 test('an item used in another view keeps the level of the view that declares it',()=>{
- const decoded=decodeSources(input('view-default-and-refines.ddn'));
+ const decoded=decodeSources(input('view-default-and-refines.sbnd'));
  const customer=listRecords(decoded.normalized).find(r=>r.record.name==='Customer');
  assert.equal(customer.record.model.level,'physical');
 });

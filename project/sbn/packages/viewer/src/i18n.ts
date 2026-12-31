@@ -29,27 +29,27 @@ export const PSEUDO_LOCALES: readonly string[] = Object.freeze(['en-XA', 'ar-XB'
 /**
  * Translations are external resources (a classic script per language beside the tool, like the optional fonts), so
  * a page loads only the language it needs and the tool still works, in English, when the pack is absent. The pack's
- * loader script defines `DDN_LANGUAGES` (the index) and `DDN_LOAD_LANGUAGE(locale)`; either may arrive after this
+ * loader script defines `SBN_LANGUAGES` (the index) and `SBN_LOAD_LANGUAGE(locale)`; either may arrive after this
  * module has started, so everything here reads them when it is used.
  */
 export interface LanguageEntry { readonly locale: string; readonly name: string; readonly direction?: 'ltr' | 'rtl'; /** Machine-drafted and not yet reviewed by a person. */ readonly draft?: boolean }
-interface LanguageHost { DDN_LANGUAGES?: readonly LanguageEntry[]; DDN_LOAD_LANGUAGE?: (locale: string) => Promise<Messages | undefined> }
+interface LanguageHost { SBN_LANGUAGES?: readonly LanguageEntry[]; SBN_LOAD_LANGUAGE?: (locale: string) => Promise<Messages | undefined> }
 const host = globalThis as unknown as LanguageHost;
 const indexListeners = new Set<() => void>();
 const loading = new Map<string, Promise<boolean>>();
 /** The index of external languages, when the pack is present. */
-export function languageIndex(): readonly LanguageEntry[] { return Array.isArray(host.DDN_LANGUAGES) ? host.DDN_LANGUAGES : []; }
+export function languageIndex(): readonly LanguageEntry[] { return Array.isArray(host.SBN_LANGUAGES) ? host.SBN_LANGUAGES : []; }
 /** What the index says about a language (its own name, draft status), if it is listed. */
 export function languageInfo(locale: string): LanguageEntry | undefined { return languageIndex().find(entry => entry.locale === locale); }
 /** Be told when the pack's index arrives after startup (the loader script ran late). */
 export function onLanguageIndex(listener: () => void): () => void { indexListeners.add(listener); return () => indexListeners.delete(listener); }
-if (typeof globalThis.addEventListener === 'function') globalThis.addEventListener('ddn-languages', () => { for (const listener of [...indexListeners]) listener(); });
+if (typeof globalThis.addEventListener === 'function') globalThis.addEventListener('sbn-languages', () => { for (const listener of [...indexListeners]) listener(); });
 /** Load an external language's catalogue (once). Resolves true when it is registered, false when it cannot be loaded. */
 export function loadLocale(locale: string): Promise<boolean> {
     if (catalogues.has(locale) || PSEUDO_LOCALES.includes(locale) || locale === 'en') return Promise.resolve(true);
     const pending = loading.get(locale);
     if (pending) return pending;
-    const load = host.DDN_LOAD_LANGUAGE;
+    const load = host.SBN_LOAD_LANGUAGE;
     const task = (load ? Promise.resolve(load(locale)) : Promise.resolve(undefined)).then(messages => { if (messages) { registerCatalogue(locale, messages); return true; } return false; }, () => false).finally(() => loading.delete(locale));
     loading.set(locale, task);
     return task;
@@ -143,7 +143,7 @@ export function chooseLocale(options: { saved?: string | null; requested?: strin
  * interface stays in English (the language is still recorded, so a saved choice is retried next time).
  */
 export function setLocale(locale: string): void {
-    if (!availableLocales().includes(locale)) throw new Error('No DDN interface catalogue for ' + locale);
+    if (!availableLocales().includes(locale)) throw new Error('No SBN interface catalogue for ' + locale);
     if (locale === current) return;
     current = locale;
     for (const listener of [...listeners]) listener(locale);
@@ -152,7 +152,7 @@ export function setLocale(locale: string): void {
 export function onLocaleChange(listener: (locale: string) => void): () => void { listeners.add(listener); return () => listeners.delete(listener); }
 
 /** Attribute naming the key for an element's text, and the attributes that can carry keys for their own values. */
-const textKey = 'data-ddn-i18n', attributeKeys = ['aria-label', 'title', 'placeholder', 'alt'] as const;
+const textKey = 'data-sbn-i18n', attributeKeys = ['aria-label', 'title', 'placeholder', 'alt'] as const;
 /**
  * Label an element from the catalogue and remember the key, so `relabel` can update it live.
  * `what` is 'text' for the text content, or an attribute name.

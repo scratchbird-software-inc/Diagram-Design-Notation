@@ -35,7 +35,7 @@ The boxes are placed by the shared **layered** layout of `rendering-layout.md`, 
 different from the other graph profiles: the profile's default `layout.gap` is **200** (88 elsewhere), so that an arrow has room
 for its captions. As that section says, the rank of a dataset is the length of the longest path to it from a dataset with nothing
 derived into it, so the sources stand in the first rank and what is derived from them in the ranks after; the datasets of a loop
-(`DDN-LINEAGE-CYCLE`) stay together in one rank; a dataset with no links at all stands in the first rank; and the rank is `W + 200`
+(`SBN-LINEAGE-CYCLE`) stay together in one rank; a dataset with no links at all stands in the first rank; and the rank is `W + 200`
 wide where W is the widest box. Between two ranks, along the flow, the boxes are therefore `200` apart.
 
 ## 3. The markers and the small text of a dataset
@@ -75,7 +75,7 @@ lines of the small block at size 10; the box is as wide as the widest line **cou
 for each further line, counting the lines of both blocks (so `estimate(line, 12)` for each, and `20 + 15 (n − 1)` for n lines).
 Line i of the caption is written at `(x, y0 + 15 i)`, size 12, in the view's text colour; line j of the small block is written at
 `(x, y0 + 15 (c + j))`, size 10, in the same text colour, where c is the number of caption lines and `(x, y0)` is where the first line of
-the label is written. The day is shown as written, so a day that is not real (`DDN-LINEAGE-DATE`) is still drawn.
+the label is written. The day is shown as written, so a day that is not real (`SBN-LINEAGE-DATE`) is still drawn.
 
 ## 5. The key
 

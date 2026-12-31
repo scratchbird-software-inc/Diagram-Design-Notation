@@ -1,4 +1,4 @@
-// PlantUML object diagram → DDN object diagram (uml.object@2). Objects and maps become records whose slots (or map entries) are a
+// PlantUML object diagram → SBN object diagram (uml.object@2). Objects and maps become records whose slots (or map entries) are a
 // field/value table; links become uml.link with their end marks, multiplicities and labels; notes become notes on the record.
 import type { ConversionResult, Line } from '../common.js';
 import { Names, q, Writer } from '../common.js';
@@ -33,7 +33,7 @@ export function fromPlantUmlObject(lines: Line[], context: Context): ConversionR
     };
     const addNote = (target: Obj | undefined, value: string, n: number): void => {
         if (target) { target.notes.push(value); return; }
-        comments.push('Note: ' + value); notes.approximated(n, 'A note that is not attached to anything is kept as a comment in the DDN text');
+        comments.push('Note: ' + value); notes.approximated(n, 'A note that is not attached to anything is kept as a comment in the SBN text');
     };
     let body: Obj | undefined, last: Obj | undefined, lastLink: Link | undefined, depth = 0;
     let noteBlock: { target?: Obj; link?: boolean; alias?: string; lines: string[]; line: number } | undefined;
@@ -120,7 +120,7 @@ export function fromPlantUmlObject(lines: Line[], context: Context): ConversionR
             if (/\[hidden\]/i.test(arrow!)) { notes.dropped(n, `Hidden link ${idA} to ${idB} (a layout aid) not carried`); continue; }
             if (/\[[^\]]*(?:#|bold|dashed|dotted|plain|thickness)[^\]]*\]/i.test(arrow!)) notes.dropped(n, `Link style in "${arrow}" not carried`);
             const a = endpoint(rawA!, n), b = endpoint(rawB!, n);
-            if (a === b) { notes.unsupported(n, `${a.id} to itself: DDN does not allow a link from an object to itself`); continue; }
+            if (a === b) { notes.unsupported(n, `${a.id} to itself: SBN does not allow a link from an object to itself`); continue; }
             if (leftToken === '()' || rightToken === '()') notes.dropped(n, `${a.id} to ${b.id}: the lollipop end is not carried`);
             if (/\./.test(arrow!.replace(/\[[^\]]*\]/g, ''))) notes.approximated(n, `${a.id} to ${b.id}: a dotted link is drawn as a solid one`);
             const link: Link = { from: a.id, to: b.id, notes: [], line: n, ...(multA ? { fromMult: multA } : {}), ...(multB ? { toMult: multB } : {}), ...(rawLabel ? { text: plain(rawLabel).replace(/\s*[<>]$/, '').replace(/^[<>]\s*/, '') } : {}) };
@@ -132,7 +132,7 @@ export function fromPlantUmlObject(lines: Line[], context: Context): ConversionR
                     case '*': link[side] = 'diamond'; return;
                     case 'o': if (side === 'source') link.hollowSource = true; else link.hollowTarget = true; return;
                     case 'x': notes.dropped(n, `${a.id} to ${b.id}: the "not navigable" cross end is not carried`); return;
-                    case '#': notes.dropped(n, `${a.id} to ${b.id}: the square end "#" has no DDN counterpart and is not carried`); return;
+                    case '#': notes.dropped(n, `${a.id} to ${b.id}: the square end "#" has no SBN counterpart and is not carried`); return;
                     case '+': notes.approximated(n, `${a.id} to ${b.id}: the nested ("+") end is drawn as a plain link end`); return;
                     default: notes.dropped(n, `${a.id} to ${b.id}: the end mark "${token}" is not carried`);
                 }
@@ -146,8 +146,8 @@ export function fromPlantUmlObject(lines: Line[], context: Context): ConversionR
     }
     if (body) notes.unsupported(body.line, `${body.id}: the { block is not closed with }; what was read is kept`);
     closeNote();
-    for (const [id, note] of floating) if (!note.used) { comments.push(`Note ${id}: ${note.text}`); notes.approximated(note.line, `Note ${id} is not attached to anything; kept as a comment in the DDN text`); }
-    if (!objects.size) return { ddn: '', diagram: 'object', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The object diagram has no objects: nothing to convert' }] };
+    for (const [id, note] of floating) if (!note.used) { comments.push(`Note ${id}: ${note.text}`); notes.approximated(note.line, `Note ${id} is not attached to anything; kept as a comment in the SBN text`); }
+    if (!objects.size) return { sbn: '', diagram: 'object', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The object diagram has no objects: nothing to convert' }] };
     if (context.header) notes.dropped(lines[0]?.n ?? 0, 'Header text not carried');
     if (context.footer) notes.dropped(lines[0]?.n ?? 0, 'Footer text not carried');
 
@@ -179,5 +179,5 @@ export function fromPlantUmlObject(lines: Line[], context: Context): ConversionR
         if (l.notes.length) body2.notes = l.notes.map(value => ({ text: value, format: 'plain' }));
         if (Object.keys(body2).length) out.line(2, 'with').block(3, body2);
     }
-    return { ddn: out.toString(), diagram: 'object', profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram: 'object', profile: PROFILE, report: notes.list };
 }

@@ -177,7 +177,7 @@ chapter, not from the code.
 
 ## 11. Option: counting by share (`count: prorate`)
 
-Off unless `projection.options.count` is `prorate` (any other value but `full` is the error `DDN-LOAD-DATES`, and `full` is used). Nothing
+Off unless `projection.options.count` is `prorate` (any other value but `full` is the error `SBN-LOAD-DATES`, and `full` is used). Nothing
 else in the picture changes: the buckets, the bars, the lanes and the strip are placed as before; only the numbers of the loads differ.
 
 For an assignment whose bar is drawn (section 3), let `n` be the number of days from its `from` to its `to`, both included (**the whole dated
@@ -198,14 +198,14 @@ and `⌊(2×2000×2 + 6) / 12⌋ = 667`: **13.33 and 6.67**. With no `count` (ca
 
 ## 12. Option: calendars (`calendar: business`)
 
-Off unless `projection.options.calendar` is `business` (any other value but `none` is the error `DDN-LOAD-DATES`, and `none` is used). With
-`none`, `x_load.days_off` and `x_load.weekdays` are **ignored**, not checked, and one note says so (`DDN-LOAD-RANGE`, a warning); the picture is the
+Off unless `projection.options.calendar` is `business` (any other value but `none` is the error `SBN-LOAD-DATES`, and `none` is used). With
+`none`, `x_load.days_off` and `x_load.weekdays` are **ignored**, not checked, and one note says so (`SBN-LOAD-RANGE`, a warning); the picture is the
 plain one (case `load-calendar-note`).
 
 **The calendar of a resource.** `weekdays` is a list of distinct whole numbers 1 (Monday) to 7 (Sunday), default 1 to 5 (the vocabulary of
 `rendering-timelines.md`, section 7). `days_off` is a list; an entry is a date `YYYY-MM-DD` (that one day) or a range `YYYY-MM-DD/YYYY-MM-DD`
 (from the first date up to **but not including** the second, which must be later). A day is a **day of the week** when its weekday is in `weekdays`
-and a **working day** when it is also in no `days_off` entry. A wrong `weekdays` or `days_off` is the error `DDN-LOAD-DATES` and that list is ignored
+and a **working day** when it is also in no `days_off` entry. A wrong `weekdays` or `days_off` is the error `SBN-LOAD-DATES` and that list is ignored
 (`weekdays` is then 1 to 5, `days_off` empty).
 
 **Per bucket.** For bucket i of a resource, over the *whole* bucket (even where it reaches past the range), `D` is the number of its days of the
@@ -216,9 +216,9 @@ week and `W` the number of its working days.
   March 2026 with the 4th off: `D = 22`, `W = 21`, capacity 160 gives `⌊(2×16000×21 + 22) / 44⌋ = 15273`, **152.73**.
 - **Load.** An assignment counts on its working days only: `n` (section 11) is the number of **working** days of its whole dated span, `k` the number of
   working days of its kept span in bucket i. With `count: full` it counts its whole amount in each bucket where `k ≥ 1`; with `count: prorate` the
-  contribution of section 11. An assignment with `n = 0` counts nowhere (the warning `DDN-LOAD-RANGE`) but its bar is drawn as always.
+  contribution of section 11. An assignment with `n = 0` counts nowhere (the warning `SBN-LOAD-RANGE`) but its bar is drawn as always.
 - **Over capacity** is the load of the bucket greater than the capacity **of that bucket**, as the shown hundredths; the red pill is drawn then, and
-  `DDN-LOAD-OVER` gives the capacity of the bucket.
+  `SBN-LOAD-OVER` gives the capacity of the bucket.
 
 **What is drawn differently.** Only when the calendar is `business`:
 

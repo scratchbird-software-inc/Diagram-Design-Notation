@@ -1,8 +1,8 @@
-DDN RECIPE bim.issues@1: BIM issue coordination
+SBN RECIPE bim.issues@1: BIM issue coordination
 USE FOR: Which coordination issues are open on a building project, who said what and when, which components they name, and which attachments could not be kept in a usable form?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Issues as bim.issues@1
     element T1 as container : Duct meets the beam
@@ -35,4 +35,4 @@ NOTES:
 - Each attachment marked "no" is listed with its reason under Unsupported content. No BCF package is read or written; no geometry, no clash detection.
 - Missing value: warning in a draft, error in a review. A wrong time, GUID or word is an error.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

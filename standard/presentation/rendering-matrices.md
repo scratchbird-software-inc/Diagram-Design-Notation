@@ -25,7 +25,7 @@ The view's options (`projection.options`) are:
 
 **Reading the relations.** A relation belongs to the matrix when its role is `relation`. Its **first endpoint** is the row and its
 **second endpoint** the column; a relation whose first endpoint is not a row or whose second is not a column is ignored. It is **reported** (a warning
-`DDN-MATRIX-RELATION`, on the relation: `Relation <title> is ignored: its first endpoint must be a row and its second a column.`) when at
+`SBN-MATRIX-RELATION`, on the relation: `Relation <title> is ignored: its first endpoint must be a row and its second a column.`) when at
 least one of its endpoints is a row or a column of the matrix (a relation written column-first, or joining two rows, or a row and something outside);
 a relation none of whose endpoints is in the matrix belongs to something else and is silently left out. Several relations may fall in one cell.
 
@@ -94,9 +94,9 @@ responsible, **A** accountable, **C** consulted, **I** informed. A cell holds on
 
 - A code that is not one of `R`, `A`, `C`, `I` is an **error** (`RACI assignment must be R, A, C or I.`): the matrix is still drawn, with the code
   as written (`matrix-raci-bad`: `X`).
-- A row must have **exactly one `A` and at least one `R`**; otherwise a **warning** (`DDN-RACI-COMPLETE`, `RACI row <title> needs exactly one A and at least one R.`) is
+- A row must have **exactly one `A` and at least one `R`**; otherwise a **warning** (`SBN-RACI-COMPLETE`, `RACI row <title> needs exactly one A and at least one R.`) is
   reported for that row and the matrix is drawn as it is (`matrix-raci-two-a`, `matrix-raci-no-r`).
-- Two relations in a cell are an error (`Duplicate matrix assignments are not permitted.`, `DDN-MATRIX-DUPLICATE`, on the second relation) and the cell shows both, `A / R` (`matrix-raci-duplicate`).
+- Two relations in a cell are an error (`Duplicate matrix assignments are not permitted.`, `SBN-MATRIX-DUPLICATE`, on the second relation) and the cell shows both, `A / R` (`matrix-raci-duplicate`).
 
 The caption is `R responsible · A accountable · C consulted · I informed. One A and at least one R per row.`
 
@@ -211,16 +211,16 @@ strategy matrices and the story map, `error` for the others. They report these m
 
 | code | severity | what is wrong | the drawing |
 | --- | --- | --- | --- |
-| `DDN-MATRIX-DUPLICATE` | error | two relations in one cell when `duplicates` is `error` (the default), or at all for RACI, CRUD and the heatmap | the cell is outlined |
-| `DDN-MATRIX-DUPLICATES` | error | RACI or CRUD with `duplicates` other than `error` (an unknown mode is refused already when the file is opened) | the message replaces the matrix |
-| `DDN-MATRIX-SUM` | error | `duplicates` `sum` over a value that is not a finite number | the cell shows `—` and is outlined |
-| `DDN-MATRIX-COLORS` | error | a heatmap colour that is not `#rgb` or `#rrggbb` | the message replaces the matrix |
-| `DDN-MATRIX-RELATION` | warning | a relation of the role with one end in the matrix and not placed as row then column (section 1) | listed; nothing is outlined |
-| `DDN-RACI-CODE`, `DDN-CRUD-CODE` | error | a code that is not allowed (section 3, 4) | the cell is outlined |
-| `DDN-MATRIX-VALUE`, `-CATEGORIES`, `-THRESHOLD`, `-DOMAIN`, `-SCALE`, `-ENCODING` | error | the heatmap values and encoding of section 6 | the cell is outlined, or the message replaces the matrix |
-| `DDN-STRATEGY-CATEGORY`, `DDN-STRATEGY-AXES` | error | the levels and the number of rows and columns of a strategy matrix | none: the matrix is drawn in the order given |
-| `DDN-STORYMAP-TASK`, `DDN-STORYMAP-DUPLICATE` | error | a story that is not a selected `analysis.task`, or is in two cells | the cell is outlined |
-| `DDN-RACI-ACCOUNTABILITY` (verifier, at the review level) and `DDN-RACI-COMPLETE` (drawing) | error / warning | a row without exactly one `A` and at least one `R` | listed; nothing is outlined |
+| `SBN-MATRIX-DUPLICATE` | error | two relations in one cell when `duplicates` is `error` (the default), or at all for RACI, CRUD and the heatmap | the cell is outlined |
+| `SBN-MATRIX-DUPLICATES` | error | RACI or CRUD with `duplicates` other than `error` (an unknown mode is refused already when the file is opened) | the message replaces the matrix |
+| `SBN-MATRIX-SUM` | error | `duplicates` `sum` over a value that is not a finite number | the cell shows `—` and is outlined |
+| `SBN-MATRIX-COLORS` | error | a heatmap colour that is not `#rgb` or `#rrggbb` | the message replaces the matrix |
+| `SBN-MATRIX-RELATION` | warning | a relation of the role with one end in the matrix and not placed as row then column (section 1) | listed; nothing is outlined |
+| `SBN-RACI-CODE`, `SBN-CRUD-CODE` | error | a code that is not allowed (section 3, 4) | the cell is outlined |
+| `SBN-MATRIX-VALUE`, `-CATEGORIES`, `-THRESHOLD`, `-DOMAIN`, `-SCALE`, `-ENCODING` | error | the heatmap values and encoding of section 6 | the cell is outlined, or the message replaces the matrix |
+| `SBN-STRATEGY-CATEGORY`, `SBN-STRATEGY-AXES` | error | the levels and the number of rows and columns of a strategy matrix | none: the matrix is drawn in the order given |
+| `SBN-STORYMAP-TASK`, `SBN-STORYMAP-DUPLICATE` | error | a story that is not a selected `analysis.task`, or is in two cells | the cell is outlined |
+| `SBN-RACI-ACCOUNTABILITY` (verifier, at the review level) and `SBN-RACI-COMPLETE` (drawing) | error / warning | a row without exactly one `A` and at least one `R` | listed; nothing is outlined |
 
 **Where it appears.** The **verifier** utility lists every row of the table with its code, severity and message. The **designer** shows the same problems under its source,
 does not apply to the drawing a source that has a verifier error, and applies one that has only warnings. The **viewer** does not verify: it draws what it is given, outlines each
@@ -237,7 +237,7 @@ All eleven recommendations were accepted.
 1. **A failing cell is marked** by the red outline of section 2: the matrix is still drawn, and the error is visible on the picture.
 2. **A sum that cannot be made shows a dash** `—` (and the cell is outlined), not `0`.
 3. **A row with two `A`, or with no `R`, stays a warning**, as the code says.
-4. **A relation that is ignored is reported** (warning `DDN-MATRIX-RELATION`) when one of its endpoints is in the matrix (section 1). *Narrowed on purpose:* a relation of
+4. **A relation that is ignored is reported** (warning `SBN-MATRIX-RELATION`) when one of its endpoints is in the matrix (section 1). *Narrowed on purpose:* a relation of
    the same role none of whose endpoints is in the matrix is left out silently, so a model with many unrelated relations of that role does not fill the report with warnings.
 5. **`scale: linear` stays** as an alias of `blue`.
 6. **A ramp colour that is not `#rgb` or `#rrggbb` is an error** (section 6), and replaces the matrix.
@@ -247,7 +247,7 @@ All eleven recommendations were accepted.
 9. **A cell was at most 160 wide**; the **grid** (slice 2) replaced that: cells are as wide as their text, 48 to 320 (section 2, and `rendering-grid.md`); **since then (owner, 2026-12-12) at least 80**, and the caption is as wide as the longer of the matrix and its text.
 10. **The levels of the strategy matrices** (high/low, existing/new, strength/weakness, opportunity/threat) **are already checked, by the profile rules rather than by the drawing**:
     a row or column whose `metadata.x_category` has another axis or a level outside the four, or two rows (or two columns) with the same level, is an error
-    (`DDN-STRATEGY-CATEGORY`), and more than two rows or two columns is `DDN-STRATEGY-AXES`. (The first version of this chapter said they were not checked: that was true of the drawing only.)
+    (`SBN-STRATEGY-CATEGORY`), and more than two rows or two columns is `SBN-STRATEGY-AXES`. (The first version of this chapter said they were not checked: that was true of the drawing only.)
     The drawing does not repeat the check; it draws the matrix in the order of `rows` and `columns`.
 11. **The row title measured regular and drawn at weight 600** is to be fixed together with the table header, in a later change that measures both at 600. Until then the heading column can be a little narrow for a long bold title. **Resolved by the grid (slice 2): every text is measured at the weight it is drawn in.**
 

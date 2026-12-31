@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:private"
     with
@@ -54,50 +54,50 @@ publication "publication:public"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.export::model.workforce.staff_id" as "field"
+element "sbn.examples.export::model.workforce.staff_id" as "field"
     with
-        id "ddn.examples.export::model.workforce.staff_id"
+        id "sbn.examples.export::model.workforce.staff_id"
         title "staff_id"
         content
             parent
-                id "ddn.examples.export::model.workforce"
+                id "sbn.examples.export::model.workforce"
             ordinal 0
 
 
-element "ddn.examples.export::model.workforce.display_name" as "field"
+element "sbn.examples.export::model.workforce.display_name" as "field"
     with
-        id "ddn.examples.export::model.workforce.display_name"
+        id "sbn.examples.export::model.workforce.display_name"
         title "display_name"
         content
             parent
-                id "ddn.examples.export::model.workforce"
+                id "sbn.examples.export::model.workforce"
             ordinal 1
 
 
-element "ddn.examples.export::model.workforce.salary" as "field"
+element "sbn.examples.export::model.workforce.salary" as "field"
     with
-        id "ddn.examples.export::model.workforce.salary"
+        id "sbn.examples.export::model.workforce.salary"
         title "salary"
         properties
             classification "restricted"
         content
             parent
-                id "ddn.examples.export::model.workforce"
+                id "sbn.examples.export::model.workforce"
             ordinal 2
 
 
-element "ddn.examples.export::model.workforce" as "table"
+element "sbn.examples.export::model.workforce" as "table"
     with
-        id "ddn.examples.export::model.workforce"
+        id "sbn.examples.export::model.workforce"
         title "Workforce public directory"
         description "Synthetic restricted note: SALARY_SECRET_CANARY"
         members
             item
-                id "ddn.examples.export::model.workforce.staff_id"
+                id "sbn.examples.export::model.workforce.staff_id"
             item
-                id "ddn.examples.export::model.workforce.display_name"
+                id "sbn.examples.export::model.workforce.display_name"
             item
-                id "ddn.examples.export::model.workforce.salary"
+                id "sbn.examples.export::model.workforce.salary"
         data
             columns
                 item
@@ -142,35 +142,35 @@ element "ddn.examples.export::model.workforce" as "table"
                     item null
 
 
-element "ddn.examples.export::model.team.team_id" as "field"
+element "sbn.examples.export::model.team.team_id" as "field"
     with
-        id "ddn.examples.export::model.team.team_id"
+        id "sbn.examples.export::model.team.team_id"
         title "team_id"
         content
             parent
-                id "ddn.examples.export::model.team"
+                id "sbn.examples.export::model.team"
             ordinal 0
 
 
-element "ddn.examples.export::model.team.name" as "field"
+element "sbn.examples.export::model.team.name" as "field"
     with
-        id "ddn.examples.export::model.team.name"
+        id "sbn.examples.export::model.team.name"
         title "name"
         content
             parent
-                id "ddn.examples.export::model.team"
+                id "sbn.examples.export::model.team"
             ordinal 1
 
 
-element "ddn.examples.export::model.team" as "table"
+element "sbn.examples.export::model.team" as "table"
     with
-        id "ddn.examples.export::model.team"
+        id "sbn.examples.export::model.team"
         title "Team"
         members
             item
-                id "ddn.examples.export::model.team.team_id"
+                id "sbn.examples.export::model.team.team_id"
             item
-                id "ddn.examples.export::model.team.name"
+                id "sbn.examples.export::model.team.name"
         data
             columns
                 item
@@ -208,17 +208,17 @@ element "ddn.examples.export::model.team" as "table"
                     item null
 
 
-relation "ddn.examples.export::model.membership" as "ref"
+relation "sbn.examples.export::model.membership" as "ref"
     with
-        id "ddn.examples.export::model.membership"
+        id "sbn.examples.export::model.membership"
         title "Membership"
         endpoints
             item
                 definition
-                    id "ddn.examples.export::model.workforce"
+                    id "sbn.examples.export::model.workforce"
             item
                 definition
-                    id "ddn.examples.export::model.team"
+                    id "sbn.examples.export::model.team"
 
 
 element "public-c97a7508913c4cee0e7b" as "field"
@@ -366,18 +366,18 @@ relation "public-2714562ed18a86e4a3cb" as "ref"
                     id "public-37dbfad5a94bb1d1af16"
 
 
-view "private" as "ddn@1"
+view "private" as "sbn@1"
     with
         id "private"
         title "Private source / hiding is not redaction"
         selection
             include
                 item
-                    id "ddn.examples.export::model.workforce"
+                    id "sbn.examples.export::model.workforce"
                 item
-                    id "ddn.examples.export::model.team"
+                    id "sbn.examples.export::model.team"
                 item
-                    id "ddn.examples.export::model.membership"
+                    id "sbn.examples.export::model.membership"
             exclude
                 item
                     id "public-2714562ed18a86e4a3cb"
@@ -393,9 +393,9 @@ view "private" as "ddn@1"
         publication
             id "publication:private"
 
-    use "ddn.examples.export::model.workforce" named "appearance:private:ddn.examples.export::model.workforce"
+    use "sbn.examples.export::model.workforce" named "appearance:private:sbn.examples.export::model.workforce"
         with
-            id "appearance:private:ddn.examples.export::model.workforce"
+            id "appearance:private:sbn.examples.export::model.workforce"
             body "title"
             column_visibility
                 field "shown"
@@ -407,9 +407,9 @@ view "private" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.export::model.team" named "appearance:private:ddn.examples.export::model.team"
+    use "sbn.examples.export::model.team" named "appearance:private:sbn.examples.export::model.team"
         with
-            id "appearance:private:ddn.examples.export::model.team"
+            id "appearance:private:sbn.examples.export::model.team"
             body "title"
             column_visibility
                 field "shown"
@@ -421,12 +421,12 @@ view "private" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.export::model.membership" named "appearance:private:ddn.examples.export::model.membership"
+    use "sbn.examples.export::model.membership" named "appearance:private:sbn.examples.export::model.membership"
         with
-            id "appearance:private:ddn.examples.export::model.membership"
+            id "appearance:private:sbn.examples.export::model.membership"
 
 
-view "public" as "ddn@1"
+view "public" as "sbn@1"
     with
         id "public"
         title "Public directory / approved projection"

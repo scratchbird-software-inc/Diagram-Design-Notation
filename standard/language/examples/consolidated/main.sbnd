@@ -1,8 +1,8 @@
-version ddn-next-1
-include "shared.ddn"
+version sbnd_v1.00
+include "shared.sbnd"
 style "theme.css"
 
-workarea Planning as ddn
+workarea Planning as sbn
     with
         background.color "#f5f5f5"
 
@@ -10,14 +10,14 @@ defaults element as entity
     font serif
 
 erd Sales
-    use "shared.ddn"::Customer
+    use "shared.sbnd"::Customer
     Order
-    connect "shared.ddn"::Customer to Order as assoc named CustomerOrders
+    connect "shared.sbnd"::Customer to Order as assoc named CustomerOrders
     with
         look handdrawn
 
 erd Overview
-    use "shared.ddn"::Customer named OverviewCustomer
+    use "shared.sbnd"::Customer named OverviewCustomer
     use Order
     use CustomerOrders
 
@@ -32,4 +32,4 @@ document SalesReport as pdf : Sales design
         page.size a4
 
 document CustomerExport as csv
-    use "shared.ddn"::CustomerFields
+    use "shared.sbnd"::CustomerFields

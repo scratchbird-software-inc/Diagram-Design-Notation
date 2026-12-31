@@ -5,18 +5,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {createCompletePresentationPack} = await load('presentation');
 const {getProfile} = await load('profiles');
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true}]});
 async function scene(text, view) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try {
         await runtime.open(source(text));
         const snapshot = runtime.snapshot(), definition = createCompletePresentationPack().registrations.projections.find(p => p.id === getProfile('block.grid@1').projection);
-        const input = {snapshot, scope: {kind: 'view', target: {file: 'main.ddn', id: view}}, resolvedProperties: {}, fontGeneration: 'f', styleGeneration: 's'};
+        const input = {snapshot, scope: {kind: 'view', target: {file: 'main.sbnd', id: view}}, resolvedProperties: {}, fontGeneration: 'f', styleGeneration: 's'};
         const requests = await definition.measure(input, {checkpoint: async () => {}});
         return (await definition.project(input, {revision: snapshot.revision, versions: snapshot.versions, fingerprint: snapshot.semanticFingerprint, fontGeneration: 'f', coverage: snapshot.coverage, measurements: Object.fromEntries(requests.map(r => [r.id, {width: r.text.length * 9}]))}, {checkpoint: async () => {}})).upsert;
     } finally { runtime.destroy(); }
@@ -27,7 +27,7 @@ const cross = (a, b, c, d) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a)
 const crossings = (r1, r2) => r1.slice(1).reduce((n, b, i) => n + r2.slice(1).filter((d, k) => cross(r1[i], b, r2[k], d)).length, 0);
 
 test('the owner\'s example: the two connectors leaving the bottom of Orders do not cross', async () => {
-    const items = await scene(readFileSync('website/examples/basics/122-block-grid.ddn', 'utf8'), 'overview');
+    const items = await scene(readFileSync('website/examples/basics/122-block-grid.sbnd', 'utf8'), 'overview');
     const relations = items.filter(i => i.layer === 'relations' && route(i).length > 1);
     const byTarget = name => relations.find(i => (i.accessible?.label ?? '').includes(name) || JSON.stringify(i.primitives).includes(name));
     const bus = relations.find(i => JSON.stringify(i.primitives).includes('order events'));

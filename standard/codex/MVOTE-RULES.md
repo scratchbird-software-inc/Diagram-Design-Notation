@@ -6,7 +6,7 @@ fewer items. It records **what the author wrote**. It never declares a winner, a
 
 ## What this version covers, and what it does not
 
-The catalogue entry describes a live voting session ("Multivoting with configured eligible items, ballots, per-person allowance, tally and runoff rounds"). DDN is a notation, so **this
+The catalogue entry describes a live voting session ("Multivoting with configured eligible items, ballots, per-person allowance, tally and runoff rounds"). SBN is a notation, so **this
 profile records the result of one multivote as a static diagram**. It does not run a vote. The catalogue entry excludes "universal consensus or the reuse of native pins as unannounced
 votes", and so does this profile: **a native pin, a sticky-note marker or any other discussion marker is never read as a ballot**. A vote exists only where an author wrote a ballot with its
 numbers. *Interpretation note for the owner to confirm:* the live parts of the entry (a facilitated vote, collecting the ballots, choosing the runoff) are read as outside a notation; the
@@ -38,7 +38,7 @@ The view options (both text; a missing question and a missing allowance are chec
 | Option | Type | Meaning |
 |---|---|---|
 | `question` | text | The question that was voted on, drawn as written in the header band, wrapped. (The same option the brainstorm and nominal group records use.) |
-| `allowance` | text | The per-person allowance as written, for example `5 votes each`. Drawn in the header band as `Allowance: ...`. The first whole number in it is read **only** by the check `DDN-MVOTE-OVER` |
+| `allowance` | text | The per-person allowance as written, for example `5 votes each`. Drawn in the header band as `Allowance: ...`. The first whole number in it is read **only** by the check `SBN-MVOTE-OVER` |
 
 On a round (`metadata.x_mvote`), optional: `kind` (`round`; a missing kind is accepted, any other word is an error and the element is still drawn as a round).
 
@@ -68,7 +68,7 @@ item). A footer row **Votes used** holds, for each ballot, the **plain sum** of 
 is counted in the sums. A `votes` part that does not read (no colon, no title, a number that is not a number, a number that is not finite, a negative number) is an error; it is **left out of
 every sum** and is **drawn as written** in a line under the table (`Not read, voter: part; part`), so no authored text is lost.
 
-A round inside a round and an object inside an object are errors (`DDN-MVOTE-NEST`); the inner element is still drawn (an inner round as a block of its own after the outer one; an inner
+A round inside a round and an object inside an object are errors (`SBN-MVOTE-NEST`); the inner element is still drawn (an inner round as a block of its own after the outer one; an inner
 object right after its holder in the same round).
 
 ## What is drawn
@@ -86,16 +86,16 @@ caption. The drawing arithmetic is in `standard/presentation/rendering-multivote
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-MVOTE-QUESTION` | warning while drafting, error in a review | the view has no `question` |
-| `DDN-MVOTE-ALLOWANCE` | warning while drafting, error in a review | ballots are written but the view has no `allowance` |
-| `DDN-MVOTE-KIND` | error | a container `kind` other than `round`, or an object `kind` other than `item` or `ballot` |
-| `DDN-MVOTE-VOTES` | error | a `votes` part that does not read as a title, a colon and a number, a number that is not finite or is negative, or an item title that matches no item of the round (`Vote for an item that is not in this round`) |
-| `DDN-MVOTE-OVER` | warning | a ballot whose votes used are greater than the number read from the allowance: `Votes used exceeds the allowance written`. Only when a number was read |
-| `DDN-MVOTE-DUPLICATE` | warning | the same voter (ignoring capitals) on two ballots of one round, or two items with the same title in one round |
-| `DDN-MVOTE-NEST` | error | a round inside a round; an object inside an object |
-| `DDN-MVOTE-EMPTY` | warning | a round with no item, a round with no ballot, or a record with no round at all |
+| `SBN-MVOTE-QUESTION` | warning while drafting, error in a review | the view has no `question` |
+| `SBN-MVOTE-ALLOWANCE` | warning while drafting, error in a review | ballots are written but the view has no `allowance` |
+| `SBN-MVOTE-KIND` | error | a container `kind` other than `round`, or an object `kind` other than `item` or `ballot` |
+| `SBN-MVOTE-VOTES` | error | a `votes` part that does not read as a title, a colon and a number, a number that is not finite or is negative, or an item title that matches no item of the round (`Vote for an item that is not in this round`) |
+| `SBN-MVOTE-OVER` | warning | a ballot whose votes used are greater than the number read from the allowance: `Votes used exceeds the allowance written`. Only when a number was read |
+| `SBN-MVOTE-DUPLICATE` | warning | the same voter (ignoring capitals) on two ballots of one round, or two items with the same title in one round |
+| `SBN-MVOTE-NEST` | error | a round inside a round; an object inside an object |
+| `SBN-MVOTE-EMPTY` | warning | a round with no item, a round with no ballot, or a record with no round at all |
 
-There is **deliberately no check on the number of voters or items and none on runoff rounds.** The check `DDN-MVOTE-DUPLICATE` does not know the word `anonymous`: two ballots signed
+There is **deliberately no check on the number of voters or items and none on runoff rounds.** The check `SBN-MVOTE-DUPLICATE` does not know the word `anonymous`: two ballots signed
 `anonymous` in one round are reported like any other repeated voter (the profile never reads a voter text as more than text).
 
 **Drafts.** A missing question, and ballots with no allowance, are an **error when the file is checked as finished** (review level) and a **warning while it is a draft**. The picture is the same either way.
@@ -109,4 +109,4 @@ There is **deliberately no check on the number of voters or items and none on ru
 - **Ties**, **winners**, **weights**, **percentages**, ordering or ranking by total.
 - **Item titles that contain a comma** (the votes text is split at commas).
 
-Gallery example: `website/examples/basics/180-mvote-record.ddn`.
+Gallery example: `website/examples/basics/180-mvote-record.sbnd`.

@@ -1,20 +1,20 @@
 import { VIEW_SURFACE_PRESETS, getViewSurfacePreset } from '../../profiles/src/view-surfaces.js';
 import { createStandardDialog } from './dialogs.js';
 const style = `
-.ddn-ui-dialog.ddn-layout-dialog{max-height:min(780px,calc(100vh - 24px));max-height:min(780px,calc(100dvh - 24px))}
-.ddn-layout-intro{margin:0 0 8px;font-size:12px;line-height:1.45;color:var(--ddn-ui-muted)}
-.ddn-layout-group{margin-top:12px}.ddn-layout-group h4{margin:0 0 7px;font-size:12px;line-height:1.4;font-weight:650}.ddn-layout-group h4 small{font-weight:400;color:var(--ddn-ui-muted);margin-left:8px}
-.ddn-layout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
-.ddn-ui-dialog .ddn-layout-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;min-height:100px;padding:8px 6px;border:1px solid var(--ddn-ui-border);border-radius:10px;background:var(--ddn-ui-input);color:var(--ddn-ui-text);text-align:center;white-space:normal}
-.ddn-layout-card svg{display:block;width:100%;height:46px;color:var(--ddn-ui-accent);pointer-events:none}.ddn-layout-card strong{font-size:12px;line-height:1.3}.ddn-layout-card small{font-size:10px;line-height:1.3;color:var(--ddn-ui-muted);margin-top:auto}
-.ddn-ui-dialog .ddn-layout-card:hover,.ddn-ui-dialog .ddn-layout-card:focus-visible{border-color:var(--ddn-ui-accent)}
-.ddn-ui-dialog .ddn-layout-card:focus-visible{outline:2px solid var(--ddn-ui-accent);outline-offset:2px}
-.ddn-ui-dialog .ddn-layout-card[aria-pressed=true]{border-color:var(--ddn-ui-accent);box-shadow:inset 0 0 0 1px var(--ddn-ui-accent);background:color-mix(in srgb,var(--ddn-ui-accent) 12%,var(--ddn-ui-input))}
-.ddn-layout-card[aria-pressed=true]::after{content:'✓';position:absolute;right:5px;top:3px;color:var(--ddn-ui-accent);font-size:13px;font-weight:700}
-.ddn-layout-hint{position:sticky;top:0;z-index:2;margin:10px 0 0;min-height:42px;padding:8px 10px;border:1px solid var(--ddn-ui-border);border-radius:8px;background:var(--ddn-ui-input);font-size:11px;line-height:1.45;color:var(--ddn-ui-muted)}
-.ddn-layout-card{scroll-margin-top:140px;scroll-margin-bottom:8px}
-@media(max-width:380px){.ddn-layout-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ddn-ui-dialog .ddn-layout-card{min-height:94px;padding:6px}.ddn-layout-card svg{height:40px}}
-@media(max-width:260px){.ddn-layout-grid{grid-template-columns:minmax(0,1fr)}}
+.sbn-ui-dialog.sbn-layout-dialog{max-height:min(780px,calc(100vh - 24px));max-height:min(780px,calc(100dvh - 24px))}
+.sbn-layout-intro{margin:0 0 8px;font-size:12px;line-height:1.45;color:var(--sbn-ui-muted)}
+.sbn-layout-group{margin-top:12px}.sbn-layout-group h4{margin:0 0 7px;font-size:12px;line-height:1.4;font-weight:650}.sbn-layout-group h4 small{font-weight:400;color:var(--sbn-ui-muted);margin-left:8px}
+.sbn-layout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
+.sbn-ui-dialog .sbn-layout-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;min-height:100px;padding:8px 6px;border:1px solid var(--sbn-ui-border);border-radius:10px;background:var(--sbn-ui-input);color:var(--sbn-ui-text);text-align:center;white-space:normal}
+.sbn-layout-card svg{display:block;width:100%;height:46px;color:var(--sbn-ui-accent);pointer-events:none}.sbn-layout-card strong{font-size:12px;line-height:1.3}.sbn-layout-card small{font-size:10px;line-height:1.3;color:var(--sbn-ui-muted);margin-top:auto}
+.sbn-ui-dialog .sbn-layout-card:hover,.sbn-ui-dialog .sbn-layout-card:focus-visible{border-color:var(--sbn-ui-accent)}
+.sbn-ui-dialog .sbn-layout-card:focus-visible{outline:2px solid var(--sbn-ui-accent);outline-offset:2px}
+.sbn-ui-dialog .sbn-layout-card[aria-pressed=true]{border-color:var(--sbn-ui-accent);box-shadow:inset 0 0 0 1px var(--sbn-ui-accent);background:color-mix(in srgb,var(--sbn-ui-accent) 12%,var(--sbn-ui-input))}
+.sbn-layout-card[aria-pressed=true]::after{content:'✓';position:absolute;right:5px;top:3px;color:var(--sbn-ui-accent);font-size:13px;font-weight:700}
+.sbn-layout-hint{position:sticky;top:0;z-index:2;margin:10px 0 0;min-height:42px;padding:8px 10px;border:1px solid var(--sbn-ui-border);border-radius:8px;background:var(--sbn-ui-input);font-size:11px;line-height:1.45;color:var(--sbn-ui-muted)}
+.sbn-layout-card{scroll-margin-top:140px;scroll-margin-bottom:8px}
+@media(max-width:380px){.sbn-layout-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sbn-ui-dialog .sbn-layout-card{min-height:94px;padding:6px}.sbn-layout-card svg{height:40px}}
+@media(max-width:260px){.sbn-layout-grid{grid-template-columns:minmax(0,1fr)}}
 `;
 let nextHint = 0;
 function preview(document, choice) {
@@ -56,16 +56,16 @@ export function viewLayoutDialog(host, options) {
             dialog.close();
             options.onContinue(selected);
         } });
-    dialog.element.classList.add('ddn-layout-dialog');
-    dialog.element.style.setProperty('--ddn-ui-dialog-width', '760px');
+    dialog.element.classList.add('sbn-layout-dialog');
+    dialog.element.style.setProperty('--sbn-ui-dialog-width', '760px');
     const css = document.createElement('style');
     css.textContent = style;
     const intro = document.createElement('p');
-    intro.className = 'ddn-layout-intro';
+    intro.className = 'sbn-layout-intro';
     intro.textContent = 'Choose the size of the view. Next, choose the diagram or graph it displays.';
     const hint = document.createElement('p');
-    hint.className = 'ddn-layout-hint';
-    hint.id = 'ddn-layout-hint-' + (++nextHint);
+    hint.className = 'sbn-layout-hint';
+    hint.id = 'sbn-layout-hint-' + (++nextHint);
     hint.setAttribute('role', 'tooltip');
     hint.setAttribute('aria-live', 'polite');
     dialog.body.append(css, intro, hint);
@@ -84,17 +84,17 @@ export function viewLayoutDialog(host, options) {
     hint.textContent = defaultHint();
     for (const [title, choices] of [['Dynamic and TV dashboards', available]]) {
         const section = document.createElement('section');
-        section.className = 'ddn-layout-group';
+        section.className = 'sbn-layout-group';
         const heading = document.createElement('h4');
         heading.textContent = title;
         const grid = document.createElement('div');
-        grid.className = 'ddn-layout-grid';
+        grid.className = 'sbn-layout-grid';
         grid.setAttribute('role', 'group');
         grid.setAttribute('aria-label', title);
         for (const choice of choices) {
             const tile = document.createElement('button');
             tile.type = 'button';
-            tile.className = 'ddn-layout-card';
+            tile.className = 'sbn-layout-card';
             tile.dataset.layout = choice.id;
             tile.dataset.surfacePreset = choice.id;
             tile.setAttribute('aria-label', choice.label);
@@ -108,7 +108,7 @@ export function viewLayoutDialog(host, options) {
             tile.append(preview(document, choice), label, detail);
             tile.addEventListener('click', () => {
                 selected = choice.id;
-                for (const button of dialog.body.querySelectorAll('.ddn-layout-card[aria-pressed]'))
+                for (const button of dialog.body.querySelectorAll('.sbn-layout-card[aria-pressed]'))
                     button.setAttribute('aria-pressed', String(button.dataset.layout === selected));
                 hint.textContent = choice.hint;
             });

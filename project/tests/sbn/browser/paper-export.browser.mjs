@@ -5,27 +5,27 @@ import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const distribution=process.env.DDN_DDN_DISTRIBUTION??join(root,'.work/builds/ddn-distribution');
-const tool=process.env.DDN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
+const distribution=process.env.SBN_SBN_DISTRIBUTION??join(root,'.work/builds/sbn-distribution');
+const tool=process.env.SBN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright');
 const {chromium}=await import(pathToFileURL(join(tool,'index.mjs')));
-const text=await readFile(join(root,'website/examples/appearance/paper.ddn'),'utf8');
-const reports=join(root,'.work/reports/ddn-paper');
+const text=await readFile(join(root,'website/examples/appearance/paper.sbnd'),'utf8');
+const reports=join(root,'.work/reports/sbn-paper');
 let browser,context,page;const errors=[],network=[];
 before(async()=>{
  await mkdir(reports,{recursive:true});
  browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1600,height:1000}});
  await context.route(/^https?:\/\//,route=>{network.push(route.request().url());return route.abort();});
  page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
- await page.goto(pathToFileURL(join(distribution,'complete/ddn-viewer.html')).href);
- await page.waitForFunction(()=>!!window.DDN?.createCompleteRuntimeOptions);
+ await page.goto(pathToFileURL(join(distribution,'complete/sbn-viewer.html')).href);
+ await page.waitForFunction(()=>!!window.SBN?.createCompleteRuntimeOptions);
  const opened=await page.evaluate(async text=>{
   window.paperViewers=[];
   for(let n=0;n<2;n++){
    const container=document.createElement('main');container.id='paper-export-'+n;container.style.cssText=`position:fixed;top:0;bottom:0;left:${n*50}%;width:50%;background:white;z-index:1000`;document.body.append(container);
-   const runtime=DDN.createRuntime(DDN.createCompleteRuntimeOptions()),viewer=DDN.createViewer(container,{runtime}),handle=DDN.getViewerHandle(viewer);
-   const result=await viewer.open({entry:'paper.ddn',files:[{id:'paper.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+   const runtime=SBN.createRuntime(SBN.createCompleteRuntimeOptions()),viewer=SBN.createViewer(container,{runtime}),handle=SBN.getViewerHandle(viewer);
+   const result=await viewer.open({entry:'paper.sbnd',files:[{id:'paper.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
    if(!result.snapshot)throw Error(JSON.stringify(result.diagnostics));
-   await viewer.navigate({kind:'expand-view',target:{file:'paper.ddn',id:'Shadows'}});await handle.whenRendered();window.paperViewers.push({runtime,viewer,handle});
+   await viewer.navigate({kind:'expand-view',target:{file:'paper.sbnd',id:'Shadows'}});await handle.whenRendered();window.paperViewers.push({runtime,viewer,handle});
   }
   return window.paperViewers.length;
  },text);assert.equal(opened,2);
@@ -49,7 +49,7 @@ test('paper filters stay local, unique across viewers and outside hit geometry',
 
 test('SVG and PNG captures retain coloured paper, pins and blur with self-contained references',async()=>{
  const result=await page.evaluate(async()=>{
-  const f=window.paperViewers[0],target={file:'paper.ddn',id:'Board'};
+  const f=window.paperViewers[0],target={file:'paper.sbnd',id:'Board'};
   await f.viewer.navigate({kind:'expand-view',target});await f.handle.whenRendered();
   const request={scope:{kind:'view',target},extent:'content',includePreview:false,partial:'reject',stale:'reject'};
   const svg=await f.viewer.capture({...request,format:'svg'}),png=await f.viewer.capture({...request,format:'png'});

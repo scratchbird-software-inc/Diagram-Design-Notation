@@ -59,14 +59,14 @@ is drawn smaller, then shortened with "…"; the full name stays on the field el
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-PACKET-WIDTH` | error | a field without a positive whole number of bits, or a data table with rows but no `bits` column |
-| `DDN-PACKET-OVERLAP` | error | a field that starts inside an earlier field |
-| `DDN-PACKET-GAP` | warning | bits not covered by any field; they are drawn hatched |
+| `SBN-PACKET-WIDTH` | error | a field without a positive whole number of bits, or a data table with rows but no `bits` column |
+| `SBN-PACKET-OVERLAP` | error | a field that starts inside an earlier field |
+| `SBN-PACKET-GAP` | warning | bits not covered by any field; they are drawn hatched |
 
 ## Not included
 
 Encoding or decoding packets, field values, checksums and byte order, and computing variable
 lengths.
 
-Gallery example: `website/examples/basics/121-packet-layout.ddn` (the IPv4 header of RFC 791 and
+Gallery example: `website/examples/basics/121-packet-layout.sbnd` (the IPv4 header of RFC 791 and
 the UDP header of RFC 768).

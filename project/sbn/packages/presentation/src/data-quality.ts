@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { object, str, num, pathValue } from './model.js';
 import { DataScene, type Datum, finite, valueAt, colors, unique, sum, label, box, path, ellipse, extent, scale, interpolate, numberLabel, pointsPath, errorText, bindingTitle } from './data-common.js';
 import { type Bin } from './data-statistics.js';

@@ -32,7 +32,7 @@ On the view (`projection.options`), both text:
 
 | Option | Meaning |
 |---|---|
-| `product_goal` | The goal of the product, as written. Drawn in the header band. Missing is `DDN-BACKLOG-GOAL` |
+| `product_goal` | The goal of the product, as written. Drawn in the header band. Missing is `SBN-BACKLOG-GOAL` |
 | `sprint_goal` | The goal of the sprint, as written. Optional. Drawn in the header band under the product goal |
 
 On an item (`metadata.x_backlog`), all optional and all text:
@@ -46,7 +46,7 @@ On an item (`metadata.x_backlog`), all optional and all text:
 | `note` | A refinement note, drawn in small type under the title |
 | `evidence` | A pointer to supporting evidence (a ticket, a survey, a conversation), as written |
 
-A `ready` that is neither `yes` nor `no` draws no mark and is the warning `DDN-BACKLOG-VALUE`. The text of every field is trimmed; a
+A `ready` that is neither `yes` nor `no` draws no mark and is the warning `SBN-BACKLOG-VALUE`. The text of every field is trimmed; a
 field that is empty after trimming counts as absent.
 
 ## What is drawn
@@ -73,11 +73,11 @@ The drawing arithmetic is in `standard/presentation/rendering-backlog.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-BACKLOG-GOAL` | error in a review, warning while drafting | no `product_goal` is written (missing) |
-| `DDN-BACKLOG-EMPTY` | warning | the backlog has no items |
-| `DDN-BACKLOG-READY` | warning | an item has a `sprint` and its `ready` is not `yes` (`no`, absent or any other word): an item that is not ready was selected |
-| `DDN-BACKLOG-VALUE` | warning | `ready` is written and is neither `yes` nor `no` |
-| `DDN-BACKLOG-DUPLICATE` | warning | an item has the same title as an earlier item (titles are compared exactly, after trimming) |
+| `SBN-BACKLOG-GOAL` | error in a review, warning while drafting | no `product_goal` is written (missing) |
+| `SBN-BACKLOG-EMPTY` | warning | the backlog has no items |
+| `SBN-BACKLOG-READY` | warning | an item has a `sprint` and its `ready` is not `yes` (`no`, absent or any other word): an item that is not ready was selected |
+| `SBN-BACKLOG-VALUE` | warning | `ready` is written and is neither `yes` nor `no` |
+| `SBN-BACKLOG-DUPLICATE` | warning | an item has the same title as an earlier item (titles are compared exactly, after trimming) |
 
 There is **deliberately no sprint capacity check and no scope freeze**: whether an item fits is the team's decision.
 
@@ -95,4 +95,4 @@ draft** (the convention of `flow.metrics@1`, `resource.load@1`, `lineage.dataset
 - **Burn charts.**
 - **Several products on one page.** One view is one backlog, with one product goal.
 
-Gallery example: `website/examples/basics/164-backlog.ddn`.
+Gallery example: `website/examples/basics/164-backlog.sbnd`.

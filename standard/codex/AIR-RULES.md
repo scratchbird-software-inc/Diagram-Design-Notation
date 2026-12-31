@@ -8,7 +8,7 @@ risks is complete.
 ## What this version covers, and what it does not
 
 The catalogue entry says "AI-risk records connecting system purpose, lifecycle, stakeholders, risks, evaluations and responses; NIST AI RMF mappings" and excludes "Automatic legal compliance, fairness
-certification or a universal model-risk score". DDN is a notation, so **this profile writes down a record; it does not assess anything**. The system name, the purpose, the stage names, the stakeholders, the
+certification or a universal model-risk score". SBN is a notation, so **this profile writes down a record; it does not assess anything**. The system name, the purpose, the stage names, the stakeholders, the
 risk statements, the framework mappings (for example `MAP 1.1; MEASURE 2.5`), the evaluations and the actions are **text the author writes, drawn as written**. Nothing is checked against a framework.
 
 **Not in version 1:** any risk scoring or tiering, fairness or bias metrics, legal compliance claims or mapping to a specific law, certification, the NIST AI RMF catalogue itself or its profiles, model cards or
@@ -65,16 +65,16 @@ statement that a list of risks is complete.
 
 | Code | When |
 |---|---|
-| `DDN-AIR-SYSTEM` | No `air_system` or no `air_purpose`: a warning while drafting, an error in a review |
-| `DDN-AIR-KIND` | An unknown `x_air.kind`: an error |
-| `DDN-AIR-RESPONSE` | An unknown response word: an error. A missing response: a warning while drafting, an error in a review |
-| `DDN-AIR-STAKEHOLDER` | A risk that names a stakeholder that no stakeholder element has: an error. A risk with no stakeholders: a warning |
-| `DDN-AIR-STAGE` | A risk with no stage: a warning. When `air_stages` is written, a risk stage that is not one of the names is an error. Without `air_stages` a stage that is written is drawn as written and not checked |
-| `DDN-AIR-STAGES` | `air_stages` repeats a name: an error |
-| `DDN-AIR-EVALUATION` | A risk with the response `accept` or `monitor` and no evaluation ("response chosen without an evaluation"): a warning |
-| `DDN-AIR-ACTION` | A risk with the response `mitigate`, `transfer` or `avoid` and no action: a warning |
-| `DDN-AIR-STATUS` | A status that is not `open`, `in progress` or `done`: an error. A missing status is allowed |
-| `DDN-AIR-DUPLICATE` | Two stakeholders or two risks with the same title (compared ignoring capitals and extra spaces): a warning |
-| `DDN-AIR-EMPTY` | No risk: a warning |
+| `SBN-AIR-SYSTEM` | No `air_system` or no `air_purpose`: a warning while drafting, an error in a review |
+| `SBN-AIR-KIND` | An unknown `x_air.kind`: an error |
+| `SBN-AIR-RESPONSE` | An unknown response word: an error. A missing response: a warning while drafting, an error in a review |
+| `SBN-AIR-STAKEHOLDER` | A risk that names a stakeholder that no stakeholder element has: an error. A risk with no stakeholders: a warning |
+| `SBN-AIR-STAGE` | A risk with no stage: a warning. When `air_stages` is written, a risk stage that is not one of the names is an error. Without `air_stages` a stage that is written is drawn as written and not checked |
+| `SBN-AIR-STAGES` | `air_stages` repeats a name: an error |
+| `SBN-AIR-EVALUATION` | A risk with the response `accept` or `monitor` and no evaluation ("response chosen without an evaluation"): a warning |
+| `SBN-AIR-ACTION` | A risk with the response `mitigate`, `transfer` or `avoid` and no action: a warning |
+| `SBN-AIR-STATUS` | A status that is not `open`, `in progress` or `done`: an error. A missing status is allowed |
+| `SBN-AIR-DUPLICATE` | Two stakeholders or two risks with the same title (compared ignoring capitals and extra spaces): a warning |
+| `SBN-AIR-EMPTY` | No risk: a warning |
 
 There is deliberately **no diagnostic about the number of risks or stakeholders, about coverage of any framework, or about any score**: the author chooses what to write down.

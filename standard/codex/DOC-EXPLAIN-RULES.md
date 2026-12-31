@@ -41,18 +41,18 @@ A link is **read** when its `kind` is `supports` or not written, it goes from an
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-EXPLAIN-KIND` | error | a kind that is not `question`, `concept`, `rationale`, `alternative` or `evidence` (the element is not read and is listed with its text) |
-| `DDN-EXPLAIN-KIND` | draft warning, review error | an element with no kind (not read, listed) |
-| `DDN-EXPLAIN-QUESTION` | draft warning, review error | no question; a question with no title (it is not read as the question and is listed) |
-| `DDN-EXPLAIN-QUESTION` | error | a second question (only the first is read; the second is listed) |
-| `DDN-EXPLAIN-SECTION` | draft warning, review error | a concept, rationale or alternative with no title (it is left out and listed) or no text (it is drawn with the words `text not written`) |
-| `DDN-EXPLAIN-EVIDENCE` | draft warning, review error | an evidence item with no `id`, no statement (title) or no `source` (the chip says `no id`, `no statement` or `source not written`) |
-| `DDN-EXPLAIN-EVIDENCE` | error | two evidence items with the same `id` ignoring capital letters (both are drawn) |
-| `DDN-EXPLAIN-LINK` | error | a link `kind` other than `supports`; a link written from a claim to evidence (the wrong way round); a link that ends at a concept or at the question; a link between two claims or between two evidence items; a link whose end is an element that is not read (including one past the limit). Each such link is not read and is listed |
-| `DDN-EXPLAIN-LINK` | warning | the same link written twice (the second is not read and is listed) |
-| `DDN-EXPLAIN-LIMIT` | error | more than 30 sections or more than 20 evidence items (the first 30 and the first 20 in the order written are read; the others are not read and are listed with their text) |
-| `DDN-EXPLAIN-OUTSIDE` | error | an element written inside another element (the inner one is not read and is listed) |
-| `DDN-EXPLAIN-EMPTY` | warning | no concept, rationale or alternative |
+| `SBN-EXPLAIN-KIND` | error | a kind that is not `question`, `concept`, `rationale`, `alternative` or `evidence` (the element is not read and is listed with its text) |
+| `SBN-EXPLAIN-KIND` | draft warning, review error | an element with no kind (not read, listed) |
+| `SBN-EXPLAIN-QUESTION` | draft warning, review error | no question; a question with no title (it is not read as the question and is listed) |
+| `SBN-EXPLAIN-QUESTION` | error | a second question (only the first is read; the second is listed) |
+| `SBN-EXPLAIN-SECTION` | draft warning, review error | a concept, rationale or alternative with no title (it is left out and listed) or no text (it is drawn with the words `text not written`) |
+| `SBN-EXPLAIN-EVIDENCE` | draft warning, review error | an evidence item with no `id`, no statement (title) or no `source` (the chip says `no id`, `no statement` or `source not written`) |
+| `SBN-EXPLAIN-EVIDENCE` | error | two evidence items with the same `id` ignoring capital letters (both are drawn) |
+| `SBN-EXPLAIN-LINK` | error | a link `kind` other than `supports`; a link written from a claim to evidence (the wrong way round); a link that ends at a concept or at the question; a link between two claims or between two evidence items; a link whose end is an element that is not read (including one past the limit). Each such link is not read and is listed |
+| `SBN-EXPLAIN-LINK` | warning | the same link written twice (the second is not read and is listed) |
+| `SBN-EXPLAIN-LIMIT` | error | more than 30 sections or more than 20 evidence items (the first 30 and the first 20 in the order written are read; the others are not read and are listed with their text) |
+| `SBN-EXPLAIN-OUTSIDE` | error | an element written inside another element (the inner one is not read and is listed) |
+| `SBN-EXPLAIN-EMPTY` | warning | no concept, rationale or alternative |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about whether an explanation is true, complete, well argued or persuasive, about the size of a text or about a claim that has no evidence: that is said in the picture, in the claim's block and in the checks, and is not a defect.
 

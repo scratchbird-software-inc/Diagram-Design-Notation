@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:classic"
     with
@@ -162,42 +162,42 @@ publication "publication:forest"
             overflow "report"
 
 
-element "ddn.examples.elements::model.customer.customer_id" as "field"
+element "sbn.examples.elements::model.customer.customer_id" as "field"
     with
-        id "ddn.examples.elements::model.customer.customer_id"
+        id "sbn.examples.elements::model.customer.customer_id"
         title "customer_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.examples.elements::model.customer"
+                id "sbn.examples.elements::model.customer"
             ordinal 0
             key "primary"
 
 
-element "ddn.examples.elements::model.customer.display_name" as "field"
+element "sbn.examples.elements::model.customer.display_name" as "field"
     with
-        id "ddn.examples.elements::model.customer.display_name"
+        id "sbn.examples.elements::model.customer.display_name"
         title "display_name"
         content
             parent
-                id "ddn.examples.elements::model.customer"
+                id "sbn.examples.elements::model.customer"
             ordinal 1
 
 
-element "ddn.examples.elements::model.customer.status" as "field"
+element "sbn.examples.elements::model.customer.status" as "field"
     with
-        id "ddn.examples.elements::model.customer.status"
+        id "sbn.examples.elements::model.customer.status"
         title "status"
         content
             parent
-                id "ddn.examples.elements::model.customer"
+                id "sbn.examples.elements::model.customer"
             ordinal 2
 
 
-element "ddn.examples.elements::model.customer" as "table"
+element "sbn.examples.elements::model.customer" as "table"
     with
-        id "ddn.examples.elements::model.customer"
+        id "sbn.examples.elements::model.customer"
         title "Customer"
         facets
             maturity
@@ -209,11 +209,11 @@ element "ddn.examples.elements::model.customer" as "table"
                 item "oltp"
         members
             item
-                id "ddn.examples.elements::model.customer.customer_id"
+                id "sbn.examples.elements::model.customer.customer_id"
             item
-                id "ddn.examples.elements::model.customer.display_name"
+                id "sbn.examples.elements::model.customer.display_name"
             item
-                id "ddn.examples.elements::model.customer.status"
+                id "sbn.examples.elements::model.customer.status"
         data
             columns
                 item
@@ -258,39 +258,39 @@ element "ddn.examples.elements::model.customer" as "table"
                     item null
 
 
-element "ddn.examples.elements::model.history.customer_id" as "field"
+element "sbn.examples.elements::model.history.customer_id" as "field"
     with
-        id "ddn.examples.elements::model.history.customer_id"
+        id "sbn.examples.elements::model.history.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.examples.elements::model.history"
+                id "sbn.examples.elements::model.history"
             ordinal 0
 
 
-element "ddn.examples.elements::model.history.valid_from" as "field"
+element "sbn.examples.elements::model.history.valid_from" as "field"
     with
-        id "ddn.examples.elements::model.history.valid_from"
+        id "sbn.examples.elements::model.history.valid_from"
         title "valid_from"
         content
             parent
-                id "ddn.examples.elements::model.history"
+                id "sbn.examples.elements::model.history"
             ordinal 1
 
 
-element "ddn.examples.elements::model.history.recorded_from" as "field"
+element "sbn.examples.elements::model.history.recorded_from" as "field"
     with
-        id "ddn.examples.elements::model.history.recorded_from"
+        id "sbn.examples.elements::model.history.recorded_from"
         title "recorded_from"
         content
             parent
-                id "ddn.examples.elements::model.history"
+                id "sbn.examples.elements::model.history"
             ordinal 2
 
 
-element "ddn.examples.elements::model.history" as "history"
+element "sbn.examples.elements::model.history" as "history"
     with
-        id "ddn.examples.elements::model.history"
+        id "sbn.examples.elements::model.history"
         title "Customer history"
         facets
             workload
@@ -303,11 +303,11 @@ element "ddn.examples.elements::model.history" as "history"
             temporal "bitemporal"
         members
             item
-                id "ddn.examples.elements::model.history.customer_id"
+                id "sbn.examples.elements::model.history.customer_id"
             item
-                id "ddn.examples.elements::model.history.valid_from"
+                id "sbn.examples.elements::model.history.valid_from"
             item
-                id "ddn.examples.elements::model.history.recorded_from"
+                id "sbn.examples.elements::model.history.recorded_from"
         data
             columns
                 item
@@ -352,51 +352,51 @@ element "ddn.examples.elements::model.history" as "history"
                     item null
 
 
-element "ddn.examples.elements::model.profile.customer_id" as "field"
+element "sbn.examples.elements::model.profile.customer_id" as "field"
     with
-        id "ddn.examples.elements::model.profile.customer_id"
+        id "sbn.examples.elements::model.profile.customer_id"
         title "customer_id"
         content
             parent
-                id "ddn.examples.elements::model.profile"
+                id "sbn.examples.elements::model.profile"
             ordinal 0
 
 
-element "ddn.examples.elements::model.profile.address" as "field"
+element "sbn.examples.elements::model.profile.address" as "field"
     with
-        id "ddn.examples.elements::model.profile.address"
+        id "sbn.examples.elements::model.profile.address"
         title "address"
         properties
             shape "object"
         content
             parent
-                id "ddn.examples.elements::model.profile"
+                id "sbn.examples.elements::model.profile"
             ordinal 1
 
 
-element "ddn.examples.elements::model.profile.tags" as "field"
+element "sbn.examples.elements::model.profile.tags" as "field"
     with
-        id "ddn.examples.elements::model.profile.tags"
+        id "sbn.examples.elements::model.profile.tags"
         title "tags"
         properties
             shape "array"
         content
             parent
-                id "ddn.examples.elements::model.profile"
+                id "sbn.examples.elements::model.profile"
             ordinal 2
 
 
-element "ddn.examples.elements::model.profile" as "collection"
+element "sbn.examples.elements::model.profile" as "collection"
     with
-        id "ddn.examples.elements::model.profile"
+        id "sbn.examples.elements::model.profile"
         title "Profile document"
         members
             item
-                id "ddn.examples.elements::model.profile.customer_id"
+                id "sbn.examples.elements::model.profile.customer_id"
             item
-                id "ddn.examples.elements::model.profile.address"
+                id "sbn.examples.elements::model.profile.address"
             item
-                id "ddn.examples.elements::model.profile.tags"
+                id "sbn.examples.elements::model.profile.tags"
         data
             columns
                 item
@@ -441,47 +441,47 @@ element "ddn.examples.elements::model.profile" as "collection"
                     item null
 
 
-element "ddn.examples.elements::model.events.event_id" as "field"
+element "sbn.examples.elements::model.events.event_id" as "field"
     with
-        id "ddn.examples.elements::model.events.event_id"
+        id "sbn.examples.elements::model.events.event_id"
         title "event_id"
         content
             parent
-                id "ddn.examples.elements::model.events"
+                id "sbn.examples.elements::model.events"
             ordinal 0
 
 
-element "ddn.examples.elements::model.events.occurred_at" as "field"
+element "sbn.examples.elements::model.events.occurred_at" as "field"
     with
-        id "ddn.examples.elements::model.events.occurred_at"
+        id "sbn.examples.elements::model.events.occurred_at"
         title "occurred_at"
         content
             parent
-                id "ddn.examples.elements::model.events"
+                id "sbn.examples.elements::model.events"
             ordinal 1
 
 
-element "ddn.examples.elements::model.events.payload" as "field"
+element "sbn.examples.elements::model.events.payload" as "field"
     with
-        id "ddn.examples.elements::model.events.payload"
+        id "sbn.examples.elements::model.events.payload"
         title "payload"
         content
             parent
-                id "ddn.examples.elements::model.events"
+                id "sbn.examples.elements::model.events"
             ordinal 2
 
 
-element "ddn.examples.elements::model.events" as "topic"
+element "sbn.examples.elements::model.events" as "topic"
     with
-        id "ddn.examples.elements::model.events"
+        id "sbn.examples.elements::model.events"
         title "Customer events"
         members
             item
-                id "ddn.examples.elements::model.events.event_id"
+                id "sbn.examples.elements::model.events.event_id"
             item
-                id "ddn.examples.elements::model.events.occurred_at"
+                id "sbn.examples.elements::model.events.occurred_at"
             item
-                id "ddn.examples.elements::model.events.payload"
+                id "sbn.examples.elements::model.events.payload"
         data
             columns
                 item
@@ -526,41 +526,41 @@ element "ddn.examples.elements::model.events" as "topic"
                     item null
 
 
-element "ddn.examples.elements::model.transform" as "activity"
+element "sbn.examples.elements::model.transform" as "activity"
     with
-        id "ddn.examples.elements::model.transform"
+        id "sbn.examples.elements::model.transform"
         title "Build history"
 
 
-element "ddn.examples.elements::model.procedure.tenant_id" as "field"
+element "sbn.examples.elements::model.procedure.tenant_id" as "field"
     with
-        id "ddn.examples.elements::model.procedure.tenant_id"
+        id "sbn.examples.elements::model.procedure.tenant_id"
         title "tenant_id"
         content
             parent
-                id "ddn.examples.elements::model.procedure"
+                id "sbn.examples.elements::model.procedure"
             ordinal 0
 
 
-element "ddn.examples.elements::model.procedure.batch_id" as "field"
+element "sbn.examples.elements::model.procedure.batch_id" as "field"
     with
-        id "ddn.examples.elements::model.procedure.batch_id"
+        id "sbn.examples.elements::model.procedure.batch_id"
         title "batch_id"
         content
             parent
-                id "ddn.examples.elements::model.procedure"
+                id "sbn.examples.elements::model.procedure"
             ordinal 1
 
 
-element "ddn.examples.elements::model.procedure" as "procedure"
+element "sbn.examples.elements::model.procedure" as "procedure"
     with
-        id "ddn.examples.elements::model.procedure"
+        id "sbn.examples.elements::model.procedure"
         title "Reconcile customers"
         members
             item
-                id "ddn.examples.elements::model.procedure.tenant_id"
+                id "sbn.examples.elements::model.procedure.tenant_id"
             item
-                id "ddn.examples.elements::model.procedure.batch_id"
+                id "sbn.examples.elements::model.procedure.batch_id"
         data
             columns
                 item
@@ -598,9 +598,9 @@ element "ddn.examples.elements::model.procedure" as "procedure"
                     item null
 
 
-element "ddn.examples.elements::model.identifier" as "domain"
+element "sbn.examples.elements::model.identifier" as "domain"
     with
-        id "ddn.examples.elements::model.identifier"
+        id "sbn.examples.elements::model.identifier"
         title "Customer identifier"
         content
             meaning "Stable registry identity"
@@ -614,29 +614,29 @@ element "ddn.examples.elements::model.identifier" as "domain"
                 format "plain"
 
 
-element "ddn.examples.elements::model.schema" as "schema"
+element "sbn.examples.elements::model.schema" as "schema"
     with
-        id "ddn.examples.elements::model.schema"
+        id "sbn.examples.elements::model.schema"
         title "SQL namespace"
 
 
-element "ddn.examples.elements::model.server" as "service"
+element "sbn.examples.elements::model.server" as "service"
     with
-        id "ddn.examples.elements::model.server"
+        id "sbn.examples.elements::model.server"
         title "Cloud SQL service"
         properties
             location "cloud"
 
 
-element "ddn.examples.elements::model.cloud" as "cloud"
+element "sbn.examples.elements::model.cloud" as "cloud"
     with
-        id "ddn.examples.elements::model.cloud"
+        id "sbn.examples.elements::model.cloud"
         title "Cloud scope"
 
 
-element "ddn.examples.elements::model.note" as "note"
+element "sbn.examples.elements::model.note" as "note"
     with
-        id "ddn.examples.elements::model.note"
+        id "sbn.examples.elements::model.note"
         title "Design decision"
         description "Examples illustrate intent; the data model remains independent of its look."
         content
@@ -645,17 +645,17 @@ element "ddn.examples.elements::model.note" as "note"
             text "Examples illustrate intent; the data model remains independent of its look."
 
 
-element "ddn.examples.elements::model.example" as "sample"
+element "sbn.examples.elements::model.example" as "sample"
     with
-        id "ddn.examples.elements::model.example"
+        id "sbn.examples.elements::model.example"
         title "Synthetic rows"
         properties
             mode "synthetic"
             columns
                 item
-                    id "ddn.examples.elements::model.customer.customer_id"
+                    id "sbn.examples.elements::model.customer.customer_id"
                 item
-                    id "ddn.examples.elements::model.customer.status"
+                    id "sbn.examples.elements::model.customer.status"
             rows
                 item
                     item "C001"
@@ -680,36 +680,36 @@ element "ddn.examples.elements::model.example" as "sample"
                     item "Suspended"
 
 
-view "classic" as "ddn@1"
+view "classic" as "sbn@1"
     with
         id "classic"
         title "Classic / fixed semantic notation"
         selection
             include
                 item
-                    id "ddn.examples.elements::model.customer"
+                    id "sbn.examples.elements::model.customer"
                 item
-                    id "ddn.examples.elements::model.history"
+                    id "sbn.examples.elements::model.history"
                 item
-                    id "ddn.examples.elements::model.profile"
+                    id "sbn.examples.elements::model.profile"
                 item
-                    id "ddn.examples.elements::model.events"
+                    id "sbn.examples.elements::model.events"
                 item
-                    id "ddn.examples.elements::model.transform"
+                    id "sbn.examples.elements::model.transform"
                 item
-                    id "ddn.examples.elements::model.procedure"
+                    id "sbn.examples.elements::model.procedure"
                 item
-                    id "ddn.examples.elements::model.identifier"
+                    id "sbn.examples.elements::model.identifier"
                 item
-                    id "ddn.examples.elements::model.schema"
+                    id "sbn.examples.elements::model.schema"
                 item
-                    id "ddn.examples.elements::model.server"
+                    id "sbn.examples.elements::model.server"
                 item
-                    id "ddn.examples.elements::model.cloud"
+                    id "sbn.examples.elements::model.cloud"
                 item
-                    id "ddn.examples.elements::model.note"
+                    id "sbn.examples.elements::model.note"
                 item
-                    id "ddn.examples.elements::model.example"
+                    id "sbn.examples.elements::model.example"
         layout
             algorithm "grid"
             gap 80
@@ -721,9 +721,9 @@ view "classic" as "ddn@1"
         publication
             id "publication:classic"
 
-    use "ddn.examples.elements::model.customer" named "appearance:classic:ddn.examples.elements::model.customer"
+    use "sbn.examples.elements::model.customer" named "appearance:classic:sbn.examples.elements::model.customer"
         with
-            id "appearance:classic:ddn.examples.elements::model.customer"
+            id "appearance:classic:sbn.examples.elements::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -735,9 +735,9 @@ view "classic" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.history" named "appearance:classic:ddn.examples.elements::model.history"
+    use "sbn.examples.elements::model.history" named "appearance:classic:sbn.examples.elements::model.history"
         with
-            id "appearance:classic:ddn.examples.elements::model.history"
+            id "appearance:classic:sbn.examples.elements::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -749,9 +749,9 @@ view "classic" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.profile" named "appearance:classic:ddn.examples.elements::model.profile"
+    use "sbn.examples.elements::model.profile" named "appearance:classic:sbn.examples.elements::model.profile"
         with
-            id "appearance:classic:ddn.examples.elements::model.profile"
+            id "appearance:classic:sbn.examples.elements::model.profile"
             body "columns"
             column_visibility
                 field "shown"
@@ -763,9 +763,9 @@ view "classic" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.events" named "appearance:classic:ddn.examples.elements::model.events"
+    use "sbn.examples.elements::model.events" named "appearance:classic:sbn.examples.elements::model.events"
         with
-            id "appearance:classic:ddn.examples.elements::model.events"
+            id "appearance:classic:sbn.examples.elements::model.events"
             body "columns"
             column_visibility
                 field "shown"
@@ -777,13 +777,13 @@ view "classic" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.transform" named "appearance:classic:ddn.examples.elements::model.transform"
+    use "sbn.examples.elements::model.transform" named "appearance:classic:sbn.examples.elements::model.transform"
         with
-            id "appearance:classic:ddn.examples.elements::model.transform"
+            id "appearance:classic:sbn.examples.elements::model.transform"
 
-    use "ddn.examples.elements::model.procedure" named "appearance:classic:ddn.examples.elements::model.procedure"
+    use "sbn.examples.elements::model.procedure" named "appearance:classic:sbn.examples.elements::model.procedure"
         with
-            id "appearance:classic:ddn.examples.elements::model.procedure"
+            id "appearance:classic:sbn.examples.elements::model.procedure"
             body "columns"
             column_visibility
                 field "shown"
@@ -795,64 +795,64 @@ view "classic" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.identifier" named "appearance:classic:ddn.examples.elements::model.identifier"
+    use "sbn.examples.elements::model.identifier" named "appearance:classic:sbn.examples.elements::model.identifier"
         with
-            id "appearance:classic:ddn.examples.elements::model.identifier"
+            id "appearance:classic:sbn.examples.elements::model.identifier"
             body "notes"
 
-    use "ddn.examples.elements::model.schema" named "appearance:classic:ddn.examples.elements::model.schema"
+    use "sbn.examples.elements::model.schema" named "appearance:classic:sbn.examples.elements::model.schema"
         with
-            id "appearance:classic:ddn.examples.elements::model.schema"
+            id "appearance:classic:sbn.examples.elements::model.schema"
 
-    use "ddn.examples.elements::model.server" named "appearance:classic:ddn.examples.elements::model.server"
+    use "sbn.examples.elements::model.server" named "appearance:classic:sbn.examples.elements::model.server"
         with
-            id "appearance:classic:ddn.examples.elements::model.server"
+            id "appearance:classic:sbn.examples.elements::model.server"
 
-    use "ddn.examples.elements::model.cloud" named "appearance:classic:ddn.examples.elements::model.cloud"
+    use "sbn.examples.elements::model.cloud" named "appearance:classic:sbn.examples.elements::model.cloud"
         with
-            id "appearance:classic:ddn.examples.elements::model.cloud"
+            id "appearance:classic:sbn.examples.elements::model.cloud"
 
-    use "ddn.examples.elements::model.note" named "appearance:classic:ddn.examples.elements::model.note"
+    use "sbn.examples.elements::model.note" named "appearance:classic:sbn.examples.elements::model.note"
         with
-            id "appearance:classic:ddn.examples.elements::model.note"
+            id "appearance:classic:sbn.examples.elements::model.note"
             body "draft"
 
-    use "ddn.examples.elements::model.example" named "appearance:classic:ddn.examples.elements::model.example"
+    use "sbn.examples.elements::model.example" named "appearance:classic:sbn.examples.elements::model.example"
         with
-            id "appearance:classic:ddn.examples.elements::model.example"
+            id "appearance:classic:sbn.examples.elements::model.example"
             body "columns"
 
 
-view "handDrawn" as "ddn@1"
+view "handDrawn" as "sbn@1"
     with
         id "handDrawn"
         title "Hand drawn / the same model"
         selection
             include
                 item
-                    id "ddn.examples.elements::model.customer"
+                    id "sbn.examples.elements::model.customer"
                 item
-                    id "ddn.examples.elements::model.history"
+                    id "sbn.examples.elements::model.history"
                 item
-                    id "ddn.examples.elements::model.profile"
+                    id "sbn.examples.elements::model.profile"
                 item
-                    id "ddn.examples.elements::model.events"
+                    id "sbn.examples.elements::model.events"
                 item
-                    id "ddn.examples.elements::model.transform"
+                    id "sbn.examples.elements::model.transform"
                 item
-                    id "ddn.examples.elements::model.procedure"
+                    id "sbn.examples.elements::model.procedure"
                 item
-                    id "ddn.examples.elements::model.identifier"
+                    id "sbn.examples.elements::model.identifier"
                 item
-                    id "ddn.examples.elements::model.schema"
+                    id "sbn.examples.elements::model.schema"
                 item
-                    id "ddn.examples.elements::model.server"
+                    id "sbn.examples.elements::model.server"
                 item
-                    id "ddn.examples.elements::model.cloud"
+                    id "sbn.examples.elements::model.cloud"
                 item
-                    id "ddn.examples.elements::model.note"
+                    id "sbn.examples.elements::model.note"
                 item
-                    id "ddn.examples.elements::model.example"
+                    id "sbn.examples.elements::model.example"
         style
             look "handdrawn"
             font "handwriting"
@@ -868,9 +868,9 @@ view "handDrawn" as "ddn@1"
         publication
             id "publication:handDrawn"
 
-    use "ddn.examples.elements::model.customer" named "appearance:handDrawn:ddn.examples.elements::model.customer"
+    use "sbn.examples.elements::model.customer" named "appearance:handDrawn:sbn.examples.elements::model.customer"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.customer"
+            id "appearance:handDrawn:sbn.examples.elements::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -882,9 +882,9 @@ view "handDrawn" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.history" named "appearance:handDrawn:ddn.examples.elements::model.history"
+    use "sbn.examples.elements::model.history" named "appearance:handDrawn:sbn.examples.elements::model.history"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.history"
+            id "appearance:handDrawn:sbn.examples.elements::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -896,9 +896,9 @@ view "handDrawn" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.profile" named "appearance:handDrawn:ddn.examples.elements::model.profile"
+    use "sbn.examples.elements::model.profile" named "appearance:handDrawn:sbn.examples.elements::model.profile"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.profile"
+            id "appearance:handDrawn:sbn.examples.elements::model.profile"
             body "columns"
             column_visibility
                 field "shown"
@@ -910,9 +910,9 @@ view "handDrawn" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.events" named "appearance:handDrawn:ddn.examples.elements::model.events"
+    use "sbn.examples.elements::model.events" named "appearance:handDrawn:sbn.examples.elements::model.events"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.events"
+            id "appearance:handDrawn:sbn.examples.elements::model.events"
             body "columns"
             column_visibility
                 field "shown"
@@ -924,13 +924,13 @@ view "handDrawn" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.transform" named "appearance:handDrawn:ddn.examples.elements::model.transform"
+    use "sbn.examples.elements::model.transform" named "appearance:handDrawn:sbn.examples.elements::model.transform"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.transform"
+            id "appearance:handDrawn:sbn.examples.elements::model.transform"
 
-    use "ddn.examples.elements::model.procedure" named "appearance:handDrawn:ddn.examples.elements::model.procedure"
+    use "sbn.examples.elements::model.procedure" named "appearance:handDrawn:sbn.examples.elements::model.procedure"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.procedure"
+            id "appearance:handDrawn:sbn.examples.elements::model.procedure"
             body "columns"
             column_visibility
                 field "shown"
@@ -942,64 +942,64 @@ view "handDrawn" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.identifier" named "appearance:handDrawn:ddn.examples.elements::model.identifier"
+    use "sbn.examples.elements::model.identifier" named "appearance:handDrawn:sbn.examples.elements::model.identifier"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.identifier"
+            id "appearance:handDrawn:sbn.examples.elements::model.identifier"
             body "notes"
 
-    use "ddn.examples.elements::model.schema" named "appearance:handDrawn:ddn.examples.elements::model.schema"
+    use "sbn.examples.elements::model.schema" named "appearance:handDrawn:sbn.examples.elements::model.schema"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.schema"
+            id "appearance:handDrawn:sbn.examples.elements::model.schema"
 
-    use "ddn.examples.elements::model.server" named "appearance:handDrawn:ddn.examples.elements::model.server"
+    use "sbn.examples.elements::model.server" named "appearance:handDrawn:sbn.examples.elements::model.server"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.server"
+            id "appearance:handDrawn:sbn.examples.elements::model.server"
 
-    use "ddn.examples.elements::model.cloud" named "appearance:handDrawn:ddn.examples.elements::model.cloud"
+    use "sbn.examples.elements::model.cloud" named "appearance:handDrawn:sbn.examples.elements::model.cloud"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.cloud"
+            id "appearance:handDrawn:sbn.examples.elements::model.cloud"
 
-    use "ddn.examples.elements::model.note" named "appearance:handDrawn:ddn.examples.elements::model.note"
+    use "sbn.examples.elements::model.note" named "appearance:handDrawn:sbn.examples.elements::model.note"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.note"
+            id "appearance:handDrawn:sbn.examples.elements::model.note"
             body "draft"
 
-    use "ddn.examples.elements::model.example" named "appearance:handDrawn:ddn.examples.elements::model.example"
+    use "sbn.examples.elements::model.example" named "appearance:handDrawn:sbn.examples.elements::model.example"
         with
-            id "appearance:handDrawn:ddn.examples.elements::model.example"
+            id "appearance:handDrawn:sbn.examples.elements::model.example"
             body "columns"
 
 
-view "neo" as "ddn@1"
+view "neo" as "sbn@1"
     with
         id "neo"
         title "Neo / the same model"
         selection
             include
                 item
-                    id "ddn.examples.elements::model.customer"
+                    id "sbn.examples.elements::model.customer"
                 item
-                    id "ddn.examples.elements::model.history"
+                    id "sbn.examples.elements::model.history"
                 item
-                    id "ddn.examples.elements::model.profile"
+                    id "sbn.examples.elements::model.profile"
                 item
-                    id "ddn.examples.elements::model.events"
+                    id "sbn.examples.elements::model.events"
                 item
-                    id "ddn.examples.elements::model.transform"
+                    id "sbn.examples.elements::model.transform"
                 item
-                    id "ddn.examples.elements::model.procedure"
+                    id "sbn.examples.elements::model.procedure"
                 item
-                    id "ddn.examples.elements::model.identifier"
+                    id "sbn.examples.elements::model.identifier"
                 item
-                    id "ddn.examples.elements::model.schema"
+                    id "sbn.examples.elements::model.schema"
                 item
-                    id "ddn.examples.elements::model.server"
+                    id "sbn.examples.elements::model.server"
                 item
-                    id "ddn.examples.elements::model.cloud"
+                    id "sbn.examples.elements::model.cloud"
                 item
-                    id "ddn.examples.elements::model.note"
+                    id "sbn.examples.elements::model.note"
                 item
-                    id "ddn.examples.elements::model.example"
+                    id "sbn.examples.elements::model.example"
         style
             look "neo"
         layout
@@ -1013,9 +1013,9 @@ view "neo" as "ddn@1"
         publication
             id "publication:neo"
 
-    use "ddn.examples.elements::model.customer" named "appearance:neo:ddn.examples.elements::model.customer"
+    use "sbn.examples.elements::model.customer" named "appearance:neo:sbn.examples.elements::model.customer"
         with
-            id "appearance:neo:ddn.examples.elements::model.customer"
+            id "appearance:neo:sbn.examples.elements::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -1027,9 +1027,9 @@ view "neo" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.history" named "appearance:neo:ddn.examples.elements::model.history"
+    use "sbn.examples.elements::model.history" named "appearance:neo:sbn.examples.elements::model.history"
         with
-            id "appearance:neo:ddn.examples.elements::model.history"
+            id "appearance:neo:sbn.examples.elements::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -1041,9 +1041,9 @@ view "neo" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.profile" named "appearance:neo:ddn.examples.elements::model.profile"
+    use "sbn.examples.elements::model.profile" named "appearance:neo:sbn.examples.elements::model.profile"
         with
-            id "appearance:neo:ddn.examples.elements::model.profile"
+            id "appearance:neo:sbn.examples.elements::model.profile"
             body "columns"
             column_visibility
                 field "shown"
@@ -1055,9 +1055,9 @@ view "neo" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.events" named "appearance:neo:ddn.examples.elements::model.events"
+    use "sbn.examples.elements::model.events" named "appearance:neo:sbn.examples.elements::model.events"
         with
-            id "appearance:neo:ddn.examples.elements::model.events"
+            id "appearance:neo:sbn.examples.elements::model.events"
             body "columns"
             column_visibility
                 field "shown"
@@ -1069,13 +1069,13 @@ view "neo" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.transform" named "appearance:neo:ddn.examples.elements::model.transform"
+    use "sbn.examples.elements::model.transform" named "appearance:neo:sbn.examples.elements::model.transform"
         with
-            id "appearance:neo:ddn.examples.elements::model.transform"
+            id "appearance:neo:sbn.examples.elements::model.transform"
 
-    use "ddn.examples.elements::model.procedure" named "appearance:neo:ddn.examples.elements::model.procedure"
+    use "sbn.examples.elements::model.procedure" named "appearance:neo:sbn.examples.elements::model.procedure"
         with
-            id "appearance:neo:ddn.examples.elements::model.procedure"
+            id "appearance:neo:sbn.examples.elements::model.procedure"
             body "columns"
             column_visibility
                 field "shown"
@@ -1087,64 +1087,64 @@ view "neo" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.identifier" named "appearance:neo:ddn.examples.elements::model.identifier"
+    use "sbn.examples.elements::model.identifier" named "appearance:neo:sbn.examples.elements::model.identifier"
         with
-            id "appearance:neo:ddn.examples.elements::model.identifier"
+            id "appearance:neo:sbn.examples.elements::model.identifier"
             body "notes"
 
-    use "ddn.examples.elements::model.schema" named "appearance:neo:ddn.examples.elements::model.schema"
+    use "sbn.examples.elements::model.schema" named "appearance:neo:sbn.examples.elements::model.schema"
         with
-            id "appearance:neo:ddn.examples.elements::model.schema"
+            id "appearance:neo:sbn.examples.elements::model.schema"
 
-    use "ddn.examples.elements::model.server" named "appearance:neo:ddn.examples.elements::model.server"
+    use "sbn.examples.elements::model.server" named "appearance:neo:sbn.examples.elements::model.server"
         with
-            id "appearance:neo:ddn.examples.elements::model.server"
+            id "appearance:neo:sbn.examples.elements::model.server"
 
-    use "ddn.examples.elements::model.cloud" named "appearance:neo:ddn.examples.elements::model.cloud"
+    use "sbn.examples.elements::model.cloud" named "appearance:neo:sbn.examples.elements::model.cloud"
         with
-            id "appearance:neo:ddn.examples.elements::model.cloud"
+            id "appearance:neo:sbn.examples.elements::model.cloud"
 
-    use "ddn.examples.elements::model.note" named "appearance:neo:ddn.examples.elements::model.note"
+    use "sbn.examples.elements::model.note" named "appearance:neo:sbn.examples.elements::model.note"
         with
-            id "appearance:neo:ddn.examples.elements::model.note"
+            id "appearance:neo:sbn.examples.elements::model.note"
             body "draft"
 
-    use "ddn.examples.elements::model.example" named "appearance:neo:ddn.examples.elements::model.example"
+    use "sbn.examples.elements::model.example" named "appearance:neo:sbn.examples.elements::model.example"
         with
-            id "appearance:neo:ddn.examples.elements::model.example"
+            id "appearance:neo:sbn.examples.elements::model.example"
             body "columns"
 
 
-view "dark" as "ddn@1"
+view "dark" as "sbn@1"
     with
         id "dark"
         title "Dark canvas / fixed contrast palette"
         selection
             include
                 item
-                    id "ddn.examples.elements::model.customer"
+                    id "sbn.examples.elements::model.customer"
                 item
-                    id "ddn.examples.elements::model.history"
+                    id "sbn.examples.elements::model.history"
                 item
-                    id "ddn.examples.elements::model.profile"
+                    id "sbn.examples.elements::model.profile"
                 item
-                    id "ddn.examples.elements::model.events"
+                    id "sbn.examples.elements::model.events"
                 item
-                    id "ddn.examples.elements::model.transform"
+                    id "sbn.examples.elements::model.transform"
                 item
-                    id "ddn.examples.elements::model.procedure"
+                    id "sbn.examples.elements::model.procedure"
                 item
-                    id "ddn.examples.elements::model.identifier"
+                    id "sbn.examples.elements::model.identifier"
                 item
-                    id "ddn.examples.elements::model.schema"
+                    id "sbn.examples.elements::model.schema"
                 item
-                    id "ddn.examples.elements::model.server"
+                    id "sbn.examples.elements::model.server"
                 item
-                    id "ddn.examples.elements::model.cloud"
+                    id "sbn.examples.elements::model.cloud"
                 item
-                    id "ddn.examples.elements::model.note"
+                    id "sbn.examples.elements::model.note"
                 item
-                    id "ddn.examples.elements::model.example"
+                    id "sbn.examples.elements::model.example"
         style
             theme "dark"
         layout
@@ -1156,9 +1156,9 @@ view "dark" as "ddn@1"
         publication
             id "publication:dark"
 
-    use "ddn.examples.elements::model.customer" named "appearance:dark:ddn.examples.elements::model.customer"
+    use "sbn.examples.elements::model.customer" named "appearance:dark:sbn.examples.elements::model.customer"
         with
-            id "appearance:dark:ddn.examples.elements::model.customer"
+            id "appearance:dark:sbn.examples.elements::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -1170,9 +1170,9 @@ view "dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.history" named "appearance:dark:ddn.examples.elements::model.history"
+    use "sbn.examples.elements::model.history" named "appearance:dark:sbn.examples.elements::model.history"
         with
-            id "appearance:dark:ddn.examples.elements::model.history"
+            id "appearance:dark:sbn.examples.elements::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -1184,9 +1184,9 @@ view "dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.profile" named "appearance:dark:ddn.examples.elements::model.profile"
+    use "sbn.examples.elements::model.profile" named "appearance:dark:sbn.examples.elements::model.profile"
         with
-            id "appearance:dark:ddn.examples.elements::model.profile"
+            id "appearance:dark:sbn.examples.elements::model.profile"
             body "columns"
             column_visibility
                 field "shown"
@@ -1198,9 +1198,9 @@ view "dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.events" named "appearance:dark:ddn.examples.elements::model.events"
+    use "sbn.examples.elements::model.events" named "appearance:dark:sbn.examples.elements::model.events"
         with
-            id "appearance:dark:ddn.examples.elements::model.events"
+            id "appearance:dark:sbn.examples.elements::model.events"
             body "columns"
             column_visibility
                 field "shown"
@@ -1212,13 +1212,13 @@ view "dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.transform" named "appearance:dark:ddn.examples.elements::model.transform"
+    use "sbn.examples.elements::model.transform" named "appearance:dark:sbn.examples.elements::model.transform"
         with
-            id "appearance:dark:ddn.examples.elements::model.transform"
+            id "appearance:dark:sbn.examples.elements::model.transform"
 
-    use "ddn.examples.elements::model.procedure" named "appearance:dark:ddn.examples.elements::model.procedure"
+    use "sbn.examples.elements::model.procedure" named "appearance:dark:sbn.examples.elements::model.procedure"
         with
-            id "appearance:dark:ddn.examples.elements::model.procedure"
+            id "appearance:dark:sbn.examples.elements::model.procedure"
             body "columns"
             column_visibility
                 field "shown"
@@ -1230,64 +1230,64 @@ view "dark" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.identifier" named "appearance:dark:ddn.examples.elements::model.identifier"
+    use "sbn.examples.elements::model.identifier" named "appearance:dark:sbn.examples.elements::model.identifier"
         with
-            id "appearance:dark:ddn.examples.elements::model.identifier"
+            id "appearance:dark:sbn.examples.elements::model.identifier"
             body "notes"
 
-    use "ddn.examples.elements::model.schema" named "appearance:dark:ddn.examples.elements::model.schema"
+    use "sbn.examples.elements::model.schema" named "appearance:dark:sbn.examples.elements::model.schema"
         with
-            id "appearance:dark:ddn.examples.elements::model.schema"
+            id "appearance:dark:sbn.examples.elements::model.schema"
 
-    use "ddn.examples.elements::model.server" named "appearance:dark:ddn.examples.elements::model.server"
+    use "sbn.examples.elements::model.server" named "appearance:dark:sbn.examples.elements::model.server"
         with
-            id "appearance:dark:ddn.examples.elements::model.server"
+            id "appearance:dark:sbn.examples.elements::model.server"
 
-    use "ddn.examples.elements::model.cloud" named "appearance:dark:ddn.examples.elements::model.cloud"
+    use "sbn.examples.elements::model.cloud" named "appearance:dark:sbn.examples.elements::model.cloud"
         with
-            id "appearance:dark:ddn.examples.elements::model.cloud"
+            id "appearance:dark:sbn.examples.elements::model.cloud"
 
-    use "ddn.examples.elements::model.note" named "appearance:dark:ddn.examples.elements::model.note"
+    use "sbn.examples.elements::model.note" named "appearance:dark:sbn.examples.elements::model.note"
         with
-            id "appearance:dark:ddn.examples.elements::model.note"
+            id "appearance:dark:sbn.examples.elements::model.note"
             body "draft"
 
-    use "ddn.examples.elements::model.example" named "appearance:dark:ddn.examples.elements::model.example"
+    use "sbn.examples.elements::model.example" named "appearance:dark:sbn.examples.elements::model.example"
         with
-            id "appearance:dark:ddn.examples.elements::model.example"
+            id "appearance:dark:sbn.examples.elements::model.example"
             body "columns"
 
 
-view "neutral" as "ddn@1"
+view "neutral" as "sbn@1"
     with
         id "neutral"
         title "Neutral / print-safe symbols"
         selection
             include
                 item
-                    id "ddn.examples.elements::model.customer"
+                    id "sbn.examples.elements::model.customer"
                 item
-                    id "ddn.examples.elements::model.history"
+                    id "sbn.examples.elements::model.history"
                 item
-                    id "ddn.examples.elements::model.profile"
+                    id "sbn.examples.elements::model.profile"
                 item
-                    id "ddn.examples.elements::model.events"
+                    id "sbn.examples.elements::model.events"
                 item
-                    id "ddn.examples.elements::model.transform"
+                    id "sbn.examples.elements::model.transform"
                 item
-                    id "ddn.examples.elements::model.procedure"
+                    id "sbn.examples.elements::model.procedure"
                 item
-                    id "ddn.examples.elements::model.identifier"
+                    id "sbn.examples.elements::model.identifier"
                 item
-                    id "ddn.examples.elements::model.schema"
+                    id "sbn.examples.elements::model.schema"
                 item
-                    id "ddn.examples.elements::model.server"
+                    id "sbn.examples.elements::model.server"
                 item
-                    id "ddn.examples.elements::model.cloud"
+                    id "sbn.examples.elements::model.cloud"
                 item
-                    id "ddn.examples.elements::model.note"
+                    id "sbn.examples.elements::model.note"
                 item
-                    id "ddn.examples.elements::model.example"
+                    id "sbn.examples.elements::model.example"
         style
             theme "neutral"
             font "mono"
@@ -1300,9 +1300,9 @@ view "neutral" as "ddn@1"
         publication
             id "publication:neutral"
 
-    use "ddn.examples.elements::model.customer" named "appearance:neutral:ddn.examples.elements::model.customer"
+    use "sbn.examples.elements::model.customer" named "appearance:neutral:sbn.examples.elements::model.customer"
         with
-            id "appearance:neutral:ddn.examples.elements::model.customer"
+            id "appearance:neutral:sbn.examples.elements::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -1314,9 +1314,9 @@ view "neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.history" named "appearance:neutral:ddn.examples.elements::model.history"
+    use "sbn.examples.elements::model.history" named "appearance:neutral:sbn.examples.elements::model.history"
         with
-            id "appearance:neutral:ddn.examples.elements::model.history"
+            id "appearance:neutral:sbn.examples.elements::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -1328,9 +1328,9 @@ view "neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.profile" named "appearance:neutral:ddn.examples.elements::model.profile"
+    use "sbn.examples.elements::model.profile" named "appearance:neutral:sbn.examples.elements::model.profile"
         with
-            id "appearance:neutral:ddn.examples.elements::model.profile"
+            id "appearance:neutral:sbn.examples.elements::model.profile"
             body "columns"
             column_visibility
                 field "shown"
@@ -1342,9 +1342,9 @@ view "neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.events" named "appearance:neutral:ddn.examples.elements::model.events"
+    use "sbn.examples.elements::model.events" named "appearance:neutral:sbn.examples.elements::model.events"
         with
-            id "appearance:neutral:ddn.examples.elements::model.events"
+            id "appearance:neutral:sbn.examples.elements::model.events"
             body "columns"
             column_visibility
                 field "shown"
@@ -1356,13 +1356,13 @@ view "neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.transform" named "appearance:neutral:ddn.examples.elements::model.transform"
+    use "sbn.examples.elements::model.transform" named "appearance:neutral:sbn.examples.elements::model.transform"
         with
-            id "appearance:neutral:ddn.examples.elements::model.transform"
+            id "appearance:neutral:sbn.examples.elements::model.transform"
 
-    use "ddn.examples.elements::model.procedure" named "appearance:neutral:ddn.examples.elements::model.procedure"
+    use "sbn.examples.elements::model.procedure" named "appearance:neutral:sbn.examples.elements::model.procedure"
         with
-            id "appearance:neutral:ddn.examples.elements::model.procedure"
+            id "appearance:neutral:sbn.examples.elements::model.procedure"
             body "columns"
             column_visibility
                 field "shown"
@@ -1374,64 +1374,64 @@ view "neutral" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.identifier" named "appearance:neutral:ddn.examples.elements::model.identifier"
+    use "sbn.examples.elements::model.identifier" named "appearance:neutral:sbn.examples.elements::model.identifier"
         with
-            id "appearance:neutral:ddn.examples.elements::model.identifier"
+            id "appearance:neutral:sbn.examples.elements::model.identifier"
             body "notes"
 
-    use "ddn.examples.elements::model.schema" named "appearance:neutral:ddn.examples.elements::model.schema"
+    use "sbn.examples.elements::model.schema" named "appearance:neutral:sbn.examples.elements::model.schema"
         with
-            id "appearance:neutral:ddn.examples.elements::model.schema"
+            id "appearance:neutral:sbn.examples.elements::model.schema"
 
-    use "ddn.examples.elements::model.server" named "appearance:neutral:ddn.examples.elements::model.server"
+    use "sbn.examples.elements::model.server" named "appearance:neutral:sbn.examples.elements::model.server"
         with
-            id "appearance:neutral:ddn.examples.elements::model.server"
+            id "appearance:neutral:sbn.examples.elements::model.server"
 
-    use "ddn.examples.elements::model.cloud" named "appearance:neutral:ddn.examples.elements::model.cloud"
+    use "sbn.examples.elements::model.cloud" named "appearance:neutral:sbn.examples.elements::model.cloud"
         with
-            id "appearance:neutral:ddn.examples.elements::model.cloud"
+            id "appearance:neutral:sbn.examples.elements::model.cloud"
 
-    use "ddn.examples.elements::model.note" named "appearance:neutral:ddn.examples.elements::model.note"
+    use "sbn.examples.elements::model.note" named "appearance:neutral:sbn.examples.elements::model.note"
         with
-            id "appearance:neutral:ddn.examples.elements::model.note"
+            id "appearance:neutral:sbn.examples.elements::model.note"
             body "draft"
 
-    use "ddn.examples.elements::model.example" named "appearance:neutral:ddn.examples.elements::model.example"
+    use "sbn.examples.elements::model.example" named "appearance:neutral:sbn.examples.elements::model.example"
         with
-            id "appearance:neutral:ddn.examples.elements::model.example"
+            id "appearance:neutral:sbn.examples.elements::model.example"
             body "columns"
 
 
-view "forest" as "ddn@1"
+view "forest" as "sbn@1"
     with
         id "forest"
         title "Forest canvas / hand-drawn treatment"
         selection
             include
                 item
-                    id "ddn.examples.elements::model.customer"
+                    id "sbn.examples.elements::model.customer"
                 item
-                    id "ddn.examples.elements::model.history"
+                    id "sbn.examples.elements::model.history"
                 item
-                    id "ddn.examples.elements::model.profile"
+                    id "sbn.examples.elements::model.profile"
                 item
-                    id "ddn.examples.elements::model.events"
+                    id "sbn.examples.elements::model.events"
                 item
-                    id "ddn.examples.elements::model.transform"
+                    id "sbn.examples.elements::model.transform"
                 item
-                    id "ddn.examples.elements::model.procedure"
+                    id "sbn.examples.elements::model.procedure"
                 item
-                    id "ddn.examples.elements::model.identifier"
+                    id "sbn.examples.elements::model.identifier"
                 item
-                    id "ddn.examples.elements::model.schema"
+                    id "sbn.examples.elements::model.schema"
                 item
-                    id "ddn.examples.elements::model.server"
+                    id "sbn.examples.elements::model.server"
                 item
-                    id "ddn.examples.elements::model.cloud"
+                    id "sbn.examples.elements::model.cloud"
                 item
-                    id "ddn.examples.elements::model.note"
+                    id "sbn.examples.elements::model.note"
                 item
-                    id "ddn.examples.elements::model.example"
+                    id "sbn.examples.elements::model.example"
         style
             look "handdrawn"
             theme "forest"
@@ -1446,9 +1446,9 @@ view "forest" as "ddn@1"
         publication
             id "publication:forest"
 
-    use "ddn.examples.elements::model.customer" named "appearance:forest:ddn.examples.elements::model.customer"
+    use "sbn.examples.elements::model.customer" named "appearance:forest:sbn.examples.elements::model.customer"
         with
-            id "appearance:forest:ddn.examples.elements::model.customer"
+            id "appearance:forest:sbn.examples.elements::model.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -1460,9 +1460,9 @@ view "forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.history" named "appearance:forest:ddn.examples.elements::model.history"
+    use "sbn.examples.elements::model.history" named "appearance:forest:sbn.examples.elements::model.history"
         with
-            id "appearance:forest:ddn.examples.elements::model.history"
+            id "appearance:forest:sbn.examples.elements::model.history"
             body "columns"
             column_visibility
                 field "shown"
@@ -1474,9 +1474,9 @@ view "forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.profile" named "appearance:forest:ddn.examples.elements::model.profile"
+    use "sbn.examples.elements::model.profile" named "appearance:forest:sbn.examples.elements::model.profile"
         with
-            id "appearance:forest:ddn.examples.elements::model.profile"
+            id "appearance:forest:sbn.examples.elements::model.profile"
             body "columns"
             column_visibility
                 field "shown"
@@ -1488,9 +1488,9 @@ view "forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.events" named "appearance:forest:ddn.examples.elements::model.events"
+    use "sbn.examples.elements::model.events" named "appearance:forest:sbn.examples.elements::model.events"
         with
-            id "appearance:forest:ddn.examples.elements::model.events"
+            id "appearance:forest:sbn.examples.elements::model.events"
             body "columns"
             column_visibility
                 field "shown"
@@ -1502,13 +1502,13 @@ view "forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.transform" named "appearance:forest:ddn.examples.elements::model.transform"
+    use "sbn.examples.elements::model.transform" named "appearance:forest:sbn.examples.elements::model.transform"
         with
-            id "appearance:forest:ddn.examples.elements::model.transform"
+            id "appearance:forest:sbn.examples.elements::model.transform"
 
-    use "ddn.examples.elements::model.procedure" named "appearance:forest:ddn.examples.elements::model.procedure"
+    use "sbn.examples.elements::model.procedure" named "appearance:forest:sbn.examples.elements::model.procedure"
         with
-            id "appearance:forest:ddn.examples.elements::model.procedure"
+            id "appearance:forest:sbn.examples.elements::model.procedure"
             body "columns"
             column_visibility
                 field "shown"
@@ -1520,29 +1520,29 @@ view "forest" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.elements::model.identifier" named "appearance:forest:ddn.examples.elements::model.identifier"
+    use "sbn.examples.elements::model.identifier" named "appearance:forest:sbn.examples.elements::model.identifier"
         with
-            id "appearance:forest:ddn.examples.elements::model.identifier"
+            id "appearance:forest:sbn.examples.elements::model.identifier"
             body "notes"
 
-    use "ddn.examples.elements::model.schema" named "appearance:forest:ddn.examples.elements::model.schema"
+    use "sbn.examples.elements::model.schema" named "appearance:forest:sbn.examples.elements::model.schema"
         with
-            id "appearance:forest:ddn.examples.elements::model.schema"
+            id "appearance:forest:sbn.examples.elements::model.schema"
 
-    use "ddn.examples.elements::model.server" named "appearance:forest:ddn.examples.elements::model.server"
+    use "sbn.examples.elements::model.server" named "appearance:forest:sbn.examples.elements::model.server"
         with
-            id "appearance:forest:ddn.examples.elements::model.server"
+            id "appearance:forest:sbn.examples.elements::model.server"
 
-    use "ddn.examples.elements::model.cloud" named "appearance:forest:ddn.examples.elements::model.cloud"
+    use "sbn.examples.elements::model.cloud" named "appearance:forest:sbn.examples.elements::model.cloud"
         with
-            id "appearance:forest:ddn.examples.elements::model.cloud"
+            id "appearance:forest:sbn.examples.elements::model.cloud"
 
-    use "ddn.examples.elements::model.note" named "appearance:forest:ddn.examples.elements::model.note"
+    use "sbn.examples.elements::model.note" named "appearance:forest:sbn.examples.elements::model.note"
         with
-            id "appearance:forest:ddn.examples.elements::model.note"
+            id "appearance:forest:sbn.examples.elements::model.note"
             body "draft"
 
-    use "ddn.examples.elements::model.example" named "appearance:forest:ddn.examples.elements::model.example"
+    use "sbn.examples.elements::model.example" named "appearance:forest:sbn.examples.elements::model.example"
         with
-            id "appearance:forest:ddn.examples.elements::model.example"
+            id "appearance:forest:sbn.examples.elements::model.example"
             body "columns"

@@ -1,13 +1,13 @@
 /* The editor behind the home page's hero sheet. It is loaded only when a visitor first focuses, clicks or taps the sheet (see home-live.js),
-   together with assets/home-live-file.js, the whole real file. Nothing here draws: it asks the real DDN verifier whether the edited file is
-   valid and, if it is, asks the real DDN viewer to draw it again. Both come from the modular download (download/modular/), loaded now, not before.
+   together with assets/home-live-file.js, the whole real file. Nothing here draws: it asks the real SBN verifier whether the edited file is
+   valid and, if it is, asks the real SBN viewer to draw it again. Both come from the modular download (download/modular/), loaded now, not before.
    Nothing is saved or sent anywhere: the edits exist only in this page. */
-window.DDN_HOME_LIVE_EDIT = host => {
+window.SBN_HOME_LIVE_EDIT = host => {
     'use strict';
-    const {sheet, inputs, say, root} = host, file = window.DDN_HOME_LIVE_FILE, original = file.text.split('\n');
+    const {sheet, inputs, say, root} = host, file = window.SBN_HOME_LIVE_FILE, original = file.text.split('\n');
     const figure = sheet.querySelector('.pinned'), picture = figure.querySelector('img');
     const status = sheet.querySelector('.live-status'), problem = sheet.querySelector('.live-problem');
-    const first = {src: picture.getAttribute('src'), alt: picture.getAttribute('alt'), key: picture.getAttribute('data-ddn-i18n-alt')};
+    const first = {src: picture.getAttribute('src'), alt: picture.getAttribute('alt'), key: picture.getAttribute('data-sbn-i18n-alt')};
     let token = 0, timer = 0, blob = '', ready = false, inflight = false;
 
     // The night look the home page picture has: the view gets theme "night" and its fixed background is dropped, exactly as the build does for the
@@ -44,7 +44,7 @@ window.DDN_HOME_LIVE_EDIT = host => {
         if (!done) throw Error('The view ' + viewId + ' was not found in the file');
         return out.join('\n');
     };
-    window.DDN_HOME_LIVE_NIGHT = nightLook;
+    window.SBN_HOME_LIVE_NIGHT = nightLook;
 
     const loadScript = src => new Promise((resolve, reject) => {
         const script = document.createElement('script');
@@ -54,20 +54,20 @@ window.DDN_HOME_LIVE_EDIT = host => {
     // The real viewer, loaded once, drawing into a box that is off the screen and hidden from assistive technology.
     let engineStart;
     const engine = () => engineStart ??= (async () => {
-        await loadScript(root + 'download/modular/ddn-loader.js');
-        const DDN = await window.DDN_LOADER.loadEntry('api:viewer');
+        await loadScript(root + 'download/modular/sbn-loader.js');
+        const SBN = await window.SBN_LOADER.loadEntry('api:viewer');
         // The page's own Inter font measures the text, as it did when the build drew the gallery.
         await document.fonts?.load('400 14px Inter');
-        const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());
+        const runtime = SBN.createRuntime(SBN.createBrowserRuntimeOptions());
         const target = document.createElement('div');
         target.setAttribute('aria-hidden', 'true'); target.inert = true;
         target.style.cssText = 'position:fixed;left:-10000px;top:0;width:1600px;height:1000px;overflow:hidden';
         document.body.append(target);
-        const viewer = DDN.createViewer(target, {runtime});
-        const e = {DDN, runtime, viewer, handle: DDN.getViewerHandle(viewer)};
+        const viewer = SBN.createViewer(target, {runtime});
+        const e = {SBN, runtime, viewer, handle: SBN.getViewerHandle(viewer)};
         // Warm up with the original file, so that the diagram type's rules and drawing code are loaded now and the first edit is quick.
         // The result is not used.
-        await DDN.verifyText(file.text, {level: 'semantic'});
+        await SBN.verifyText(file.text, {level: 'semantic'});
         await draw(e, file.text);
         return e;
     })().catch(error => { engineStart = undefined; throw error; });
@@ -105,7 +105,7 @@ window.DDN_HOME_LIVE_EDIT = host => {
     const restore = () => {
         if (blob) { URL.revokeObjectURL(blob); blob = ''; }
         picture.setAttribute('src', first.src); picture.setAttribute('alt', first.alt);
-        if (first.key) picture.setAttribute('data-ddn-i18n-alt', first.key);
+        if (first.key) picture.setAttribute('data-sbn-i18n-alt', first.key);
         figure.classList.remove('stale');
     };
     const show = async svg => {
@@ -113,7 +113,7 @@ window.DDN_HOME_LIVE_EDIT = host => {
         const probe = new Image(); probe.src = next;
         try { await probe.decode(); } catch { /* the picture element reports a broken image below */ }
         const old = blob; blob = next;
-        picture.removeAttribute('data-ddn-i18n-alt'); // the first description no longer fits the picture
+        picture.removeAttribute('data-sbn-i18n-alt'); // the first description no longer fits the picture
         const title = /<title[^>]*>([^<]*)<\/title>/.exec(svg)?.[1], more = /<desc[^>]*>([^<]*)<\/desc>/.exec(svg)?.[1];
         picture.setAttribute('alt', [title, more].filter(Boolean).join('. ').slice(0, 700));
         picture.setAttribute('src', next);
@@ -132,7 +132,7 @@ window.DDN_HOME_LIVE_EDIT = host => {
         try {
             const e = await engine();
             if (mine !== token) return;
-            const report = await e.DDN.verifyText(text, {level: 'semantic'});
+            const report = await e.SBN.verifyText(text, {level: 'semantic'});
             if (mine !== token) return;
             const errors = report.diagnostics.filter(d => d.severity === 'error'), found = errors[0] ?? (report.outcome === 'valid' ? undefined : report.diagnostics[0]);
             if (report.outcome !== 'valid' || errors.length) {

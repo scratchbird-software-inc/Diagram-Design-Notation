@@ -20,7 +20,7 @@ export const SCEN_LOOSE_TITLE = 'No column';
 
 export interface ScenColumnInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly note?: unknown; readonly owner?: unknown; readonly members: readonly string[] }
 export interface ScenEntryInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly label?: unknown; readonly value?: unknown; readonly unit?: unknown; readonly text?: unknown; readonly note?: unknown; readonly owner?: unknown }
-export type ScenCode = 'DDN-SCEN-BASELINE' | 'DDN-SCEN-KIND' | 'DDN-SCEN-PARENT' | 'DDN-SCEN-NUMBER' | 'DDN-SCEN-UNIT' | 'DDN-SCEN-DUPLICATE' | 'DDN-SCEN-NARRATIVE' | 'DDN-SCEN-CHANGE';
+export type ScenCode = 'SBN-SCEN-BASELINE' | 'SBN-SCEN-KIND' | 'SBN-SCEN-PARENT' | 'SBN-SCEN-NUMBER' | 'SBN-SCEN-UNIT' | 'SBN-SCEN-DUPLICATE' | 'SBN-SCEN-NARRATIVE' | 'SBN-SCEN-CHANGE';
 /** `incomplete` marks something that is only missing (a kind, the baseline): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface ScenIssue { readonly code: ScenCode; readonly message: string; readonly key?: string; readonly incomplete?: boolean; readonly error?: boolean }
 
@@ -99,7 +99,7 @@ export function computeScen(columnsIn: readonly ScenColumnInput[], entriesIn: re
     for (const c of columnsIn) {
         const mine: string[] = []; held.set(c.key, mine);
         for (const m of c.members) {
-            if (columnKeys.has(m)) { issues.push({ code: 'DDN-SCEN-PARENT', message: 'A column cannot be inside another column: write it at the top level', key: m, error: true }); continue; }
+            if (columnKeys.has(m)) { issues.push({ code: 'SBN-SCEN-PARENT', message: 'A column cannot be inside another column: write it at the top level', key: m, error: true }); continue; }
             if (entryKeys.has(m) && !holder.has(m)) { holder.set(m, c.key); mine.push(m); }
         }
     }
@@ -107,15 +107,15 @@ export function computeScen(columnsIn: readonly ScenColumnInput[], entriesIn: re
     // The kinds of the columns and of the entries.
     const judge = (kind: unknown, allowed: readonly string[], what: string, key: string, wrongPlace: readonly string[]): void => {
         const written = typeof kind === 'string' ? kind.trim() : kind;
-        if (written === undefined || written === null || written === '') { issues.push({ code: 'DDN-SCEN-KIND', message: `This ${what} has no kind: write x_scen.kind ${allowed.join(', ')}`, key, incomplete: true }); return; }
+        if (written === undefined || written === null || written === '') { issues.push({ code: 'SBN-SCEN-KIND', message: `This ${what} has no kind: write x_scen.kind ${allowed.join(', ')}`, key, incomplete: true }); return; }
         if (typeof written === 'string' && allowed.includes(written)) return;
-        if (typeof written === 'string' && wrongPlace.includes(written)) issues.push({ code: 'DDN-SCEN-PARENT', message: `${what === 'entry' ? 'An' : 'A'} ${what} cannot be of kind ${written}`, key, error: true });
-        else issues.push({ code: 'DDN-SCEN-KIND', message: `The kind of this ${what} must be ${allowed.join(', ')}`, key, error: true });
+        if (typeof written === 'string' && wrongPlace.includes(written)) issues.push({ code: 'SBN-SCEN-PARENT', message: `${what === 'entry' ? 'An' : 'A'} ${what} cannot be of kind ${written}`, key, error: true });
+        else issues.push({ code: 'SBN-SCEN-KIND', message: `The kind of this ${what} must be ${allowed.join(', ')}`, key, error: true });
     };
     for (const c of columnsIn) judge(c.kind, SCEN_COLUMN_KINDS, 'column', c.key, SCEN_ENTRY_KINDS);
     for (const e of entriesIn) {
         judge(e.kind, SCEN_ENTRY_KINDS, 'entry', e.key, SCEN_COLUMN_KINDS);
-        if (!holder.has(e.key)) issues.push({ code: 'DDN-SCEN-PARENT', message: 'This entry is in no column: put it inside the baseline or a scenario; it is drawn in a column marked No column', key: e.key, error: true });
+        if (!holder.has(e.key)) issues.push({ code: 'SBN-SCEN-PARENT', message: 'This entry is in no column: put it inside the baseline or a scenario; it is drawn in a column marked No column', key: e.key, error: true });
     }
     const toEntry = (input: ScenEntryInput): ScenEntry => {
         const group = entryGroup(typeof input.kind === 'string' ? input.kind.trim() : input.kind);
@@ -132,7 +132,7 @@ export function computeScen(columnsIn: readonly ScenColumnInput[], entriesIn: re
     if (loose.length) columns.push({ key: '\u0000loose', title: SCEN_LOOSE_TITLE, kind: undefined, tag: '', owner: '', note: '', loose: true, entries: loose });
     // The baseline: the first column of kind baseline. None, or more than one, is an incomplete board.
     const baselines = columns.filter(c => c.kind === 'baseline');
-    if (baselines.length !== 1) issues.push({ code: 'DDN-SCEN-BASELINE', message: baselines.length ? 'There is more than one baseline: keep one; the differences are taken from the first' : 'There is no baseline column: add one column of kind baseline; no difference can be worked out without it', incomplete: true });
+    if (baselines.length !== 1) issues.push({ code: 'SBN-SCEN-BASELINE', message: baselines.length ? 'There is more than one baseline: keep one; the differences are taken from the first' : 'There is no baseline column: add one column of kind baseline; no difference can be worked out without it', incomplete: true });
     const base = baselines[0];
     // The rows of each group: the labels in the order of first appearance; the same label twice in one column takes the next row of that label.
     const rowsOf = new Map<ScenGroupId, Map<string, { label: string; cells: ScenEntry[][] }>>();
@@ -148,7 +148,7 @@ export function computeScen(columnsIn: readonly ScenColumnInput[], entriesIn: re
             let row = rows.get(id);
             if (!row) { row = { label, cells: columns.map(() => []) }; rows.set(id, row); }
             row.cells[ci]!.push(e);
-            if (n > 0 && (e.group === 'assumption' || e.group === 'measure')) issues.push({ code: 'DDN-SCEN-DUPLICATE', message: `The label ${label} is written twice in this column: the second one is drawn on its own row`, key: e.key });
+            if (n > 0 && (e.group === 'assumption' || e.group === 'measure')) issues.push({ code: 'SBN-SCEN-DUPLICATE', message: `The label ${label} is written twice in this column: the second one is drawn on its own row`, key: e.key });
         }
     });
     const baseIndex = base ? columns.indexOf(base) : -1;
@@ -173,22 +173,22 @@ export function computeScen(columnsIn: readonly ScenColumnInput[], entriesIn: re
     for (const e of columns.flatMap(c => c.entries)) {
         if (e.group !== 'measure') continue;
         const source = byKey.get(e.key)!;
-        if (!finite(source.value)) issues.push({ code: 'DDN-SCEN-NUMBER', message: present(source.value) ? `The value of a measure is a finite number, and "${asWritten(source.value)}" is not one` : 'A measure has no value: write a number', key: e.key, error: true });
+        if (!finite(source.value)) issues.push({ code: 'SBN-SCEN-NUMBER', message: present(source.value) ? `The value of a measure is a finite number, and "${asWritten(source.value)}" is not one` : 'A measure has no value: write a number', key: e.key, error: true });
     }
     for (const row of groups.find(g => g.id === 'measure')?.rows ?? []) {
         const filled = row.cells.flatMap(c => c.entries.slice(0, 1));
         const first = filled[0];
         const other = first && filled.find(e => e.unit !== first.unit);
-        if (other) issues.push({ code: 'DDN-SCEN-UNIT', message: `The measure ${row.label} has more than one unit across the columns, so its difference may be meaningless`, key: other.key });
+        if (other) issues.push({ code: 'SBN-SCEN-UNIT', message: `The measure ${row.label} has more than one unit across the columns, so its difference may be meaningless`, key: other.key });
     }
     for (const c of columns) {
         if (c.kind !== 'scenario') continue;
-        if (!c.entries.some(e => e.group === 'narrative' && e.text)) issues.push({ code: 'DDN-SCEN-NARRATIVE', message: 'This scenario has no narrative: say in words what the story is', key: c.key });
+        if (!c.entries.some(e => e.group === 'narrative' && e.text)) issues.push({ code: 'SBN-SCEN-NARRATIVE', message: 'This scenario has no narrative: say in words what the story is', key: c.key });
         if (base && base !== c) {
             const mineRows = new Map<string, string>(), baseRows = new Map<string, string>();
             const collect = (col: ScenColumn, into: Map<string, string>) => { const seen = new Map<string, number>(); for (const e of col.entries) if (e.group === 'assumption') { const n = seen.get(e.label) ?? 0; seen.set(e.label, n + 1); into.set(e.label + '\u0000' + n, e.text); } };
             collect(c, mineRows); collect(base, baseRows);
-            if (mineRows.size === baseRows.size && [...mineRows].every(([k, v]) => baseRows.get(k) === v)) issues.push({ code: 'DDN-SCEN-CHANGE', message: 'Every assumption of this scenario is the same as the baseline\'s, so nothing has changed', key: c.key });
+            if (mineRows.size === baseRows.size && [...mineRows].every(([k, v]) => baseRows.get(k) === v)) issues.push({ code: 'SBN-SCEN-CHANGE', message: 'Every assumption of this scenario is the same as the baseline\'s, so nothing has changed', key: c.key });
         }
     }
     return {

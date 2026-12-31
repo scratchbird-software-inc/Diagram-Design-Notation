@@ -1,4 +1,4 @@
-// Builds the DDN text of a timeline for tests and for the examples of website/examples/basics/132 to 134.
+// Builds the SBN text of a timeline for tests and for the examples of website/examples/basics/132 to 134.
 const quote = value => JSON.stringify(value);
 const pad = n => '    '.repeat(n);
 function emit(key, value, indent, lines) {
@@ -9,7 +9,7 @@ function emit(key, value, indent, lines) {
 }
 /** rows: [{label, start, end?, ...}]; links: [[from, to, title]] with 1-based row numbers (a row number beyond the rows is an element that is not drawn); a row may carry its own `role`. */
 export function timelineSource({ profile = 'timeline.basic@1', title = 'Timeline', rows, options = {}, calendar, links = [], hidden = 0, role = 'record' }) {
-    const lines = ['version ddn-next-1', ''];
+    const lines = ['version sbnd_v1.00', ''];
     [...rows, ...Array.from({ length: hidden }, (_, i) => ({ label: 'Hidden ' + (i + 1), start: '2026-01-01' }))].forEach((row, i) => {
         lines.push(`element ${quote('t' + (i + 1))} as ${quote(row.role ?? role)}`, '    with', `        id ${quote('t' + (i + 1))}`, `        title ${quote(row.label ?? row.name ?? 'Row ' + (i + 1))}`);
         const { role: _role, ...record } = row; emit('metadata', { x_record: record }, 2, lines); lines.push('');

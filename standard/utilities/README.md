@@ -1,13 +1,13 @@
-# DDN standard utility specifications
+# SBN standard utility specifications
 
-**Public ddn-next-1 edition.** These adopted contracts accompany the implemented standalone utilities. Earlier planning/baseline descriptions below preserve design provenance; they are not the current implementation status. Use [the maintained documentation](../../docs/README.md) and [qualification limits](../../docs/DDN/IMPLEMENTATION.md). Historical 0.8 source and evidence are not runtime dependencies.
+**Public sbnd_v1.00 edition.** These adopted contracts accompany the implemented standalone utilities. Earlier planning/baseline descriptions below preserve design provenance; they are not the current implementation status. Use [the maintained documentation](../../docs/README.md) and [qualification limits](../../docs/SBN/IMPLEMENTATION.md). Historical 0.8 source and evidence are not runtime dependencies.
 
 
 The standard browser utilities are a **viewer**, a **visual designer** and a **verifier**. They share one language/model contract and reusable computation services. The viewer remains read-only; the designer adds editing to that viewer; the verifier checks the selected rules independently of rendering. Each ships as an embeddable JavaScript module and a downloadable offline browser application.
 
 Use an incremental model and scene pipeline, initially rendered with SVG plus HTML controls. Existing layout, routing, glyph and profile algorithms remain useful inputs. Replace whole-workspace invalidation, global mutable registries and whole-diagram DOM replacement with explicit runtime instances, dependency tracking and stable occurrence identities. Optional workers keep expensive work away from input handling; they do not by themselves make an algorithm faster.
 
-The specifications target the [ddn-next-1 language/property contract](../codex/README.md). They specify software to implement that contract; they do not change the dialect or imply that the redesigned software exists.
+The specifications target the [sbnd_v1.00 language/property contract](../codex/README.md). They specify software to implement that contract; they do not change the dialect or imply that the redesigned software exists.
 
 | Specification | Purpose |
 |---|---|
@@ -31,4 +31,4 @@ The artifact directory is `standard/utilities`. Maintained project source is unc
 
 See validation evidence (historical specification citation) for specification checks and [existing-runtime evidence](07-existing-system.md) for the measured baseline. Product acceptance remains pending implementation.
 
-Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/Diagram-Design-Notation).
+Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/ScratchBird-Notation).

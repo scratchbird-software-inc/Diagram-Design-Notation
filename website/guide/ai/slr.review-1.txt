@@ -1,8 +1,8 @@
-DDN RECIPE slr.review@1: Service-level review
+SBN RECIPE slr.review@1: Service-level review
 USE FOR: Did each service level we wrote down get met in the period, by how much, and from which supplied figures?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Review as slr.review@1
     with
@@ -34,4 +34,4 @@ NOTES:
 - `slr_review` is required text; `slr_agreement` and `slr_note` are optional.
 - Warnings: no window, a target with no goal or no observation, a repeated id. No penalties, credits, scores or contract reading.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

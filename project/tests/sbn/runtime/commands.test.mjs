@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const { createRuntime, createNativeRuntimeOptions, createCommandService } = await import(pathToFileURL(resolve(output, 'ddn/packages/runtime/src/index.js')));
-const { listRecords } = await import(pathToFileURL(resolve(output, 'ddn/packages/model/src/index.js')));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const { createRuntime, createNativeRuntimeOptions, createCommandService } = await import(pathToFileURL(resolve(output, 'sbn/packages/runtime/src/index.js')));
+const { listRecords } = await import(pathToFileURL(resolve(output, 'sbn/packages/model/src/index.js')));
 const allGrants = ['model.edit', 'lifecycle.review', 'lifecycle.accept', 'lifecycle.reopen'];
-const source = text => ({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: 'initial', encoding: 'utf-8', writable: true }] });
+const source = text => ({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: 'initial', encoding: 'utf-8', writable: true }] });
 async function setup(text = 'erd Sales\n    Customer\n    Order\n    connect Customer to Order\n', authority) {
     const runtime = createRuntime(createNativeRuntimeOptions());
     const opened = await runtime.open(source(text));
@@ -23,14 +23,14 @@ async function apply(commands, intent) {
     assert.equal(committed.ok, true, JSON.stringify(committed));
     return committed;
 }
-const native = (command, target, args) => ({ kind: 'profile-command', command, profile: 'ddn@1', target, arguments: args });
+const native = (command, target, args) => ({ kind: 'profile-command', command, profile: 'sbn@1', target, arguments: args });
 
 test('native progressive ERD retains draft, exposes details, reuses domains and round trips source history', async () => {
     const { runtime, commands, named } = await setup();
     const target = named('Customer').ref;
     const original = runtime.sources().files[0].text;
     const originalSnapshot = runtime.snapshot();
-    const prepared = await commands.prepare(native('ddn.set-draft', target, { text: 'identifier\nfull name\nnotes', format: 'text' }));
+    const prepared = await commands.prepare(native('sbn.set-draft', target, { text: 'identifier\nfull name\nnotes', format: 'text' }));
     assert.equal(prepared.ok, true, JSON.stringify(prepared));
     assert.equal(runtime.snapshot(), originalSnapshot);
     assert.equal(runtime.sources().files[0].text, original);
@@ -42,9 +42,9 @@ test('native progressive ERD retains draft, exposes details, reuses domains and 
     assert.deepEqual(entity.data.rows[0], ['identifier', null, null, null, null, null]);
     const convertedReview=await runtime.verifier.verifyModel(runtime.snapshot(),{scope:{kind:'item',target},purpose:'review',level:'review'});
     assert.equal(convertedReview.reviewEligible,true,JSON.stringify(convertedReview.diagnostics));
-    await apply(commands, native('ddn.set-cell', target, { row: 0, column: 'domain', value: 'Identifier' }));
+    await apply(commands, native('sbn.set-cell', target, { row: 0, column: 'domain', value: 'Identifier' }));
     assert.equal(named('Identifier').record.role, 'domain');
-    await apply(commands, native('ddn.set-cell', target, { row: 1, column: 'domain', value: 'Identifier' }));
+    await apply(commands, native('sbn.set-cell', target, { row: 1, column: 'domain', value: 'Identifier' }));
     assert.equal(listRecords(runtime.snapshot().normalized).filter(entry => entry.record.name === 'Identifier').length, 1);
     const beforeTitle = runtime.sources().files[0].text;
     await apply(commands, { kind: 'set-property', target, path: 'title', value: 'Customer records' });
@@ -65,7 +65,7 @@ test('commands preserve BOM, CRLF, comments and untouched files and reject unkno
     assert.ok(edited.includes('// trailing note\r\n'));
     assert.equal(edited.replaceAll('\r\n', '').includes('\n'), false);
     const before = runtime.snapshot();
-    const bad = await commands.prepare({ kind: 'edit-source', patches: [{ file: 'missing.ddn', base: 'initial', start: 0, end: 0, text: 'erd Lost' }] });
+    const bad = await commands.prepare({ kind: 'edit-source', patches: [{ file: 'missing.sbnd', base: 'initial', start: 0, end: 0, text: 'erd Lost' }] });
     assert.equal(bad.ok, false);
     assert.equal(runtime.snapshot(), before);
     runtime.destroy();
@@ -90,7 +90,7 @@ test('revoked authority and stale prepared revisions cannot commit or change his
 test('source and property routes cannot manufacture accepted state or acceptance history', async () => {
     const { runtime, commands, named } = await setup();
     for (const properties of [{ acceptance: { at: '2026-10-23T12:00:00Z', by: 'forged' } }, { design: { state: 'accepted' } }, { id: 'forged' }]) {
-        const result = await commands.prepare({ kind: 'create-definition', file: 'main.ddn', role: 'entity', properties });
+        const result = await commands.prepare({ kind: 'create-definition', file: 'main.sbnd', role: 'entity', properties });
         assert.equal(result.ok, false, JSON.stringify(result));
     }
     const file = runtime.sources().files[0];
@@ -126,14 +126,14 @@ test('review and acceptance enforce lifecycle, protect transitive definitions an
 test('native commands require registered descriptors and validate their argument contracts', async () => {
     const { runtime, commands, named } = await setup();
     for (const args of [{ x: 1 }, { x: 1, y: 2, hidden: true }, { x: '1', y: 2 }]) {
-        const result = await commands.prepare(native('ddn.set-position', named('Customer').ref, args));
+        const result = await commands.prepare(native('sbn.set-position', named('Customer').ref, args));
         assert.equal(result.ok, false);
     }
     const file = runtime.sources();
     const plain = createRuntime({ ...createNativeRuntimeOptions(), packs: createNativeRuntimeOptions().packs.slice(0, 1) });
     await plain.open(file);
     const limited = createCommandService(plain, { authorize: async () => ({ allowed: true, principal: 'tester', grants: allGrants }) });
-    assert.equal((await limited.prepare(native('ddn.set-draft', named('Customer').ref, { text: 'No registered editor' }))).failure.code, 'unsupported');
+    assert.equal((await limited.prepare(native('sbn.set-draft', named('Customer').ref, { text: 'No registered editor' }))).failure.code, 'unsupported');
     runtime.destroy(); plain.destroy();
 });
 
@@ -142,7 +142,7 @@ test('changed registered rules invalidate prepared edits before any source mutat
     const prepared = await commands.prepare({ kind: 'set-property', target: named('Customer').ref, path: 'title', value: 'Prepared before new policy' });
     assert.equal(prepared.ok, true);
     const before = runtime.snapshot();
-    runtime.registry.install({ manifest: { id: 'review-policy', version: '1', api: '1.0', hash: 'test-policy-v1', languages: ['ddn-next-1'], defaults: ['ddn-next-1'], profiles: ['ddn@1'], dependencies: ['ddn-native'], capabilities: [] }, registrations: { rules: [{ id: 'reject-title', version: '1', profiles: ['ddn@1'], levels: ['semantic'], purposes: ['*'], readPaths: ['title'], globalScope: true, async evaluate(input, options) { return { outcome: 'invalid', diagnostics: [{ code: 'policy.reject', message: 'Rejected by newly installed policy', severity: 'error' }], dependencies: [], coverage: { scope: options.scope, complete: true, checked: [], unavailable: [] } }; } }] } });
+    runtime.registry.install({ manifest: { id: 'review-policy', version: '1', api: '1.0', hash: 'test-policy-v1', languages: ['sbnd_v1.00'], defaults: ['sbnd_v1.00'], profiles: ['sbn@1'], dependencies: ['sbn-native'], capabilities: [] }, registrations: { rules: [{ id: 'reject-title', version: '1', profiles: ['sbn@1'], levels: ['semantic'], purposes: ['*'], readPaths: ['title'], globalScope: true, async evaluate(input, options) { return { outcome: 'invalid', diagnostics: [{ code: 'policy.reject', message: 'Rejected by newly installed policy', severity: 'error' }], dependencies: [], coverage: { scope: options.scope, complete: true, checked: [], unavailable: [] } }; } }] } });
     const result = await commands.commit(prepared.command.id);
     assert.equal(result.ok, false);
     assert.equal(result.failure.code, 'conflict');
@@ -152,7 +152,7 @@ test('changed registered rules invalidate prepared edits before any source mutat
 
 test('deletion follows typed references and never treats arbitrary JSON cells as references', async () => {
     const { runtime, commands, named } = await setup();
-    await apply(commands, { kind: 'create-definition', file: 'main.ddn', role: 'object', properties: { name: 'Independent', data: { columns: [{ id: 'payload' }], rows: [[{ name: 'Customer' }]] } } });
+    await apply(commands, { kind: 'create-definition', file: 'main.sbnd', role: 'object', properties: { name: 'Independent', data: { columns: [{ id: 'payload' }], rows: [[{ name: 'Customer' }]] } } });
     await apply(commands, { kind: 'remove', target: named('Customer').ref, references: 'remove-dependents' });
     assert.equal(named('Customer'), undefined);
     assert.ok(named('Independent'));
@@ -162,7 +162,7 @@ test('deletion follows typed references and never treats arbitrary JSON cells as
 
 test('unnamed progressive entities can be connected and reused after saving and reopening', async () => {
     const { runtime, commands, named } = await setup();
-    await apply(commands, native('ddn.create-element', named('Sales').ref, { view: named('Sales').ref, role: 'entity' }));
+    await apply(commands, native('sbn.create-element', named('Sales').ref, { view: named('Sales').ref, role: 'entity' }));
     const unnamed = listRecords(runtime.snapshot().normalized).find(entry => entry.kind === 'definition' && entry.record.role === 'entity' && !entry.record.name);
     assert.ok(unnamed);
     await apply(commands, { kind: 'connect', view: named('Sales').ref, from: unnamed.ref, to: named('Order').ref });
@@ -203,13 +203,13 @@ test('connect can bind a specific named occurrence and source reload preserves t
 test('native note edits preserve individual note identities and sibling raw text', async () => {
     const { runtime, commands, named } = await setup('erd Sales\n    Customer\n        notes First : First heading\n            Original paragraph\n\n        notes Second : Second heading\n            Keep this exact paragraph\n');
     const first = named('First').ref, second = named('Second').ref;
-    await apply(commands, native('ddn.set-note', first, { text: '**Edited paragraph**\n\nAnother paragraph' }));
+    await apply(commands, native('sbn.set-note', first, { text: '**Edited paragraph**\n\nAnother paragraph' }));
     assert.equal(named('First').ref.id, first.id);
     assert.equal(named('First').record.text, '**Edited paragraph**\n\nAnother paragraph');
     assert.equal(named('Second').ref.id, second.id);
     assert.equal(named('Second').record.text, 'Keep this exact paragraph');
     assert.match(runtime.sources().files[0].text, /notes First : First heading/);
-    await apply(commands, native('ddn.add-note', named('Customer').ref, { text: 'New independent note' }));
+    await apply(commands, native('sbn.add-note', named('Customer').ref, { text: 'New independent note' }));
     assert.equal(named('Customer').record.notes.length, 3);
     runtime.destroy();
 });

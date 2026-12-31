@@ -68,7 +68,7 @@ The words are placed **largest first** (a tie by the word as text, then by the o
 `size = 15 + (S − 15) × √(v / vmax)`, `S = max(30, min(58, plot.width / 9))` (58 by default), the box `width = measure(word, size) × 1.08 + 10` and `height = 1.3 × size`
 (both times the view's font-size ratio for the height). It is tried at the points of a **spiral**: for `step = 0 … 409`, `a = 0.22 × step`, `r = 5 × a`, the box centred at
 `(cx + r cos a, cy + 0.72 × r sin a)` with `(cx, cy)` the middle of the plot; the first position whose box is **inside the plot and at least 3 pixels from every box already placed** is taken. A word that finds none is **left out**
-with a warning (`Word w does not fit and is omitted.`, code `DDN-PJW04`).
+with a warning (`Word w does not fit and is omitted.`, code `SBN-PJW04`).
 
 Each word is one item, in the order of placement: the box as its bounds and the text, size `size`, **bold** (weight 700), centred at `(box centre x, box y + height / 2 + 0.35 × size)`, in the colour `k mod 7` of the palette (`k` the word's position
 in the order of placement). The caption is `Word size encodes weight; placement is deterministic and has no quantitative meaning.`, followed by ` Omitted (no room): w, w.` naming the words that were left out when there are any (`chart-wordcloud-full`; owner, 2026-12-10).

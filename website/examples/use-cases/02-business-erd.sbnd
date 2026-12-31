@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,27 +26,27 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.commerce::concepts.customer" as "entity"
+element "sbn.usecases.commerce::concepts.customer" as "entity"
     with
-        id "ddn.usecases.commerce::concepts.customer"
+        id "sbn.usecases.commerce::concepts.customer"
         title "Customer"
 
 
-element "ddn.usecases.commerce::concepts.order" as "entity"
+element "sbn.usecases.commerce::concepts.order" as "entity"
     with
-        id "ddn.usecases.commerce::concepts.order"
+        id "sbn.usecases.commerce::concepts.order"
         title "Order"
 
 
-element "ddn.usecases.commerce::concepts.shipment" as "entity"
+element "sbn.usecases.commerce::concepts.shipment" as "entity"
     with
-        id "ddn.usecases.commerce::concepts.shipment"
+        id "sbn.usecases.commerce::concepts.shipment"
         title "Shipment"
 
 
-relation "ddn.usecases.commerce::concepts.r_places" as "assoc"
+relation "sbn.usecases.commerce::concepts.r_places" as "assoc"
     with
-        id "ddn.usecases.commerce::concepts.r_places"
+        id "sbn.usecases.commerce::concepts.r_places"
         title "places"
         properties
             source_mark "one"
@@ -54,15 +54,15 @@ relation "ddn.usecases.commerce::concepts.r_places" as "assoc"
         endpoints
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.customer"
+                    id "sbn.usecases.commerce::concepts.customer"
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.order"
+                    id "sbn.usecases.commerce::concepts.order"
 
 
-relation "ddn.usecases.commerce::concepts.r_ships" as "assoc"
+relation "sbn.usecases.commerce::concepts.r_ships" as "assoc"
     with
-        id "ddn.usecases.commerce::concepts.r_ships"
+        id "sbn.usecases.commerce::concepts.r_ships"
         title "fulfilled by"
         properties
             source_mark "one"
@@ -70,28 +70,28 @@ relation "ddn.usecases.commerce::concepts.r_ships" as "assoc"
         endpoints
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.order"
+                    id "sbn.usecases.commerce::concepts.order"
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.shipment"
+                    id "sbn.usecases.commerce::concepts.shipment"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "02 / Business concepts"
         selection
             include
                 item
-                    id "ddn.usecases.commerce::concepts.customer"
+                    id "sbn.usecases.commerce::concepts.customer"
                 item
-                    id "ddn.usecases.commerce::concepts.order"
+                    id "sbn.usecases.commerce::concepts.order"
                 item
-                    id "ddn.usecases.commerce::concepts.shipment"
+                    id "sbn.usecases.commerce::concepts.shipment"
                 item
-                    id "ddn.usecases.commerce::concepts.r_places"
+                    id "sbn.usecases.commerce::concepts.r_places"
                 item
-                    id "ddn.usecases.commerce::concepts.r_ships"
+                    id "sbn.usecases.commerce::concepts.r_ships"
         layout
             algorithm "grid"
             gap 120
@@ -106,22 +106,22 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.commerce::concepts.customer" named "appearance:diagram:ddn.usecases.commerce::concepts.customer"
+    use "sbn.usecases.commerce::concepts.customer" named "appearance:diagram:sbn.usecases.commerce::concepts.customer"
         with
-            id "appearance:diagram:ddn.usecases.commerce::concepts.customer"
+            id "appearance:diagram:sbn.usecases.commerce::concepts.customer"
 
-    use "ddn.usecases.commerce::concepts.order" named "appearance:diagram:ddn.usecases.commerce::concepts.order"
+    use "sbn.usecases.commerce::concepts.order" named "appearance:diagram:sbn.usecases.commerce::concepts.order"
         with
-            id "appearance:diagram:ddn.usecases.commerce::concepts.order"
+            id "appearance:diagram:sbn.usecases.commerce::concepts.order"
 
-    use "ddn.usecases.commerce::concepts.shipment" named "appearance:diagram:ddn.usecases.commerce::concepts.shipment"
+    use "sbn.usecases.commerce::concepts.shipment" named "appearance:diagram:sbn.usecases.commerce::concepts.shipment"
         with
-            id "appearance:diagram:ddn.usecases.commerce::concepts.shipment"
+            id "appearance:diagram:sbn.usecases.commerce::concepts.shipment"
 
-    use "ddn.usecases.commerce::concepts.r_places" named "appearance:diagram:ddn.usecases.commerce::concepts.r_places"
+    use "sbn.usecases.commerce::concepts.r_places" named "appearance:diagram:sbn.usecases.commerce::concepts.r_places"
         with
-            id "appearance:diagram:ddn.usecases.commerce::concepts.r_places"
+            id "appearance:diagram:sbn.usecases.commerce::concepts.r_places"
 
-    use "ddn.usecases.commerce::concepts.r_ships" named "appearance:diagram:ddn.usecases.commerce::concepts.r_ships"
+    use "sbn.usecases.commerce::concepts.r_ships" named "appearance:diagram:sbn.usecases.commerce::concepts.r_ships"
         with
-            id "appearance:diagram:ddn.usecases.commerce::concepts.r_ships"
+            id "appearance:diagram:sbn.usecases.commerce::concepts.r_ships"

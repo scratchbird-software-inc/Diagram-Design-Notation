@@ -4,7 +4,7 @@ Catalogue entry C113, "Monitoring and event management". `mon.board@1` draws **o
 
 ## What this version covers, and what it does not
 
-The catalogue entry includes "Read-only monitoring/event feed display, source identities, timestamps, freshness, thresholds and derived views" and excludes "An observability ingestion backend, high-volume time-series database or automatic remedial control". DDN is a notation, so **this profile writes down readings; it collects and decides nothing**. The names, numbers, times and notes are **text or numbers the author writes, drawn as written**. Times are never parsed, compared or converted.
+The catalogue entry includes "Read-only monitoring/event feed display, source identities, timestamps, freshness, thresholds and derived views" and excludes "An observability ingestion backend, high-volume time-series database or automatic remedial control". SBN is a notation, so **this profile writes down readings; it collects and decides nothing**. The names, numbers, times and notes are **text or numbers the author writes, drawn as written**. Times are never parsed, compared or converted.
 
 **Not in version 1:** ingestion of live data, time series or history, trends and forecasts, rates and aggregation functions, alert routing, automatic remedies, parsing of timestamps, anomaly detection, service-level or error-budget arithmetic (a later service-level review profile is meant to cover that), and any health score or average.
 
@@ -67,15 +67,15 @@ The **state** of each source, its **freshness** word, its **gauge range** and th
 
 | Code | When |
 |---|---|
-| `DDN-MON-BOARD` | No `mon_board`, or no `mon_asof`: a warning while drafting, an error in a review |
-| `DDN-MON-KIND` | A kind that is neither `source` nor `event`: an error. A missing kind is accepted (as a source) |
-| `DDN-MON-VALUE` | A `value`, `age`, `warn`, `crit`, `min`, `max` or `mon_stale` that is not a finite number, a negative `age`, or a `mon_stale` that is not above 0: an error. A source with no `value`: a warning |
-| `DDN-MON-THRESHOLD` | With `bad` above, `warn` greater than `crit`; with `bad` below, `warn` less than `crit` (when both are written): an error. A `bad` word that is not `above` or `below`: an error |
-| `DDN-MON-RANGE` | `min` not less than `max`: an error |
-| `DDN-MON-SEVERITY` | A `severity` that is not `info`, `warning` or `critical`: an error |
-| `DDN-MON-SOURCE` | An event whose `source` matches no source title (ignoring capital letters and spaces at both ends): a warning |
-| `DDN-MON-DUPLICATE` | Two sources with the same title (compared as above): a warning |
-| `DDN-MON-EMPTY` | No source and no event: a warning |
+| `SBN-MON-BOARD` | No `mon_board`, or no `mon_asof`: a warning while drafting, an error in a review |
+| `SBN-MON-KIND` | A kind that is neither `source` nor `event`: an error. A missing kind is accepted (as a source) |
+| `SBN-MON-VALUE` | A `value`, `age`, `warn`, `crit`, `min`, `max` or `mon_stale` that is not a finite number, a negative `age`, or a `mon_stale` that is not above 0: an error. A source with no `value`: a warning |
+| `SBN-MON-THRESHOLD` | With `bad` above, `warn` greater than `crit`; with `bad` below, `warn` less than `crit` (when both are written): an error. A `bad` word that is not `above` or `below`: an error |
+| `SBN-MON-RANGE` | `min` not less than `max`: an error |
+| `SBN-MON-SEVERITY` | A `severity` that is not `info`, `warning` or `critical`: an error |
+| `SBN-MON-SOURCE` | An event whose `source` matches no source title (ignoring capital letters and spaces at both ends): a warning |
+| `SBN-MON-DUPLICATE` | Two sources with the same title (compared as above): a warning |
+| `SBN-MON-EMPTY` | No source and no event: a warning |
 
 There is deliberately **no diagnostic about how many sources or events there are**, and none that claims that anything is healthy or broken.
 

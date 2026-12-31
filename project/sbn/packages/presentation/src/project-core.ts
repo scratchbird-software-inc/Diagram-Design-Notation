@@ -1,6 +1,6 @@
 import { cardTextLayout } from './card-text.js';
 import {fixedViewSurface, fitSurfaceContent} from './view-surface.js';
-import type { Bounds, Matrix, SceneItem, Primitive, ModelSnapshot, Ref, Json, Diagnostic, Coverage } from '@ddn/types';
+import type { Bounds, Matrix, SceneItem, Primitive, ModelSnapshot, Ref, Json, Diagnostic, Coverage } from '@sbn/types';
 import { withMotion } from './motion.js';
 import { array, object, pathValue, num, str, records, resolveRecord, refKey, titleOf, nameOf, displayTitle, tableData, type DataRecord, type LocatedRecord } from './model.js';
 import { recordTableGrid } from './record-grid.js';
@@ -97,7 +97,7 @@ function intersectBounds(a: Bounds, b: Bounds): Bounds {
     return { x, y, width: Math.max(0, Math.min(a.x + a.width, b.x + b.width) - x), height: Math.max(0, Math.min(a.y + a.height, b.y + b.height) - y) };
 }
 const rect = (bounds: Bounds, fill: string, stroke: string, width = 1): Primitive => ({ kind: 'rect', bounds, paint: { fill, stroke, 'stroke-width': width } });
-/** Width of the longest line; a DDNN line break (U+2028) starts a new line. */
+/** Width of the longest line; a SBNN line break (U+2028) starts a new line. */
 const widestLine = (value: string, measure: (text: string) => number): number => Math.max(...value.split('\u2028').map(measure));
 const text = (value: string, x: number, y: number, size: number, color: string, extra: Record<string, Json> = {}, font = 'sans'): Primitive => ({ kind: 'text', runs: [{ text: value, x, y, fontKey: font, style: { 'font-size': size, fill: color, ...extra } }] });
 function sketch(bounds: Bounds, fill: string, stroke: string, seed: number, roughness: number): Primitive { let state = seed >>> 0; const random = () => { state = (Math.imul(1664525, state) + 1013904223) >>> 0; return (state / 4294967296 - .5) * Math.max(0, roughness) * 2; }; const { x, y, width: w, height: h } = bounds; const points = [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]].map(([px, py]) => `${px! + random()},${py! + random()}`); return { kind: 'path', d: 'M' + points.join('L') + 'Z', paint: { fill, stroke, 'stroke-width': 1.2, 'stroke-linejoin': 'round' } }; }
@@ -266,7 +266,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
             const available = num(settings.width, Math.max(32, viewWidth - 64));
             const effective = withPreview(effectiveView, options.preview);
             const table = recordTablePrimitives(data.columns as unknown as TableColumn[], data.rows, viewX + 32, viewY + 58, available, effective, measure, settings.grid);
-            if (table.error) { diagnostics.push({ code: 'DDN-GRID', severity: 'error', message: table.error, target: view.ref }); unavailable.push('table:' + refKey(view.ref)); }
+            if (table.error) { diagnostics.push({ code: 'SBN-GRID', severity: 'error', message: table.error, target: view.ref }); unavailable.push('table:' + refKey(view.ref)); }
             const width = Math.max(table.width, 120);
             const bounds = { x: viewX + 32, y: viewY + 58, width, height: table.height };
             const occurrence = 'records:' + refKey(view.ref);
@@ -348,7 +348,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                     positioned.push({ item, definition, view, ...(appearance ? { appearance } : {}), ...(placement ? { placement } : {}), effective, propertyOrigins, standalone: standalone.presentation, ...(profile === 'mindmap.basic@1' ? { mindmapTopic: mindmapTopicKeys.has(mindmapKey(definition)) } : {}) });
                     nodeIndex++; continue;
                 }
-                const role = str(definition.record.role), native = ['ddn@1','mindmap.basic@1','concept.map@1'].includes(profile);
+                const role = str(definition.record.role), native = ['sbn@1','mindmap.basic@1','concept.map@1'].includes(profile);
                 const showKind = pathValue(effectiveView,'display.kind') !== 'none', roleWidth = native ? (showKind ? Math.min(96, Math.max(30, measure(nativeCode(role),10.5,font,700)))+12 : 0) : Math.min(130, Math.max(38, measure(role, 9, 'monospace') + 12));
                 let width = num(sz.width, Math.max(248, Math.min(360, widestLine(titleOf(definition.record), value => measure(value, fontSize, font, 600)) + roleWidth + 48)));
                 const titleText = displayTitle(appearance, definition);
@@ -453,7 +453,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                     for(const [i,code] of (kindLayout?.typeLines??[nativeCode(role)]).entries()) primitives.push(text(code,x+14,y+48+i*13,10.5,symbolColor,{'font-weight':700},font));
                 }
                 for(const [i,line] of titleLines.entries())primitives.push(text(line,centred?x+width/2:x+(kindLayout?.titleOffset??14+roleWidth),centred?(actor?y+height-12:y+height/2)+(i-(titleLines.length-1)/2)*fontSize*1.25:y+18+fontSize*.8+i*fontSize*1.25,fontSize,color,{'font-weight':600,...(centred?{'text-anchor':'middle'}:{})},font));
-                primitives.push({kind:'ellipse',bounds:{x:x+width-17,y:y+9,width:7,height:7},paint:{fill:status==='accepted'?'#15803d':status==='in-review'?'#7c3aed':status==='in-progress'?'#2563eb':'#d97706',stroke:'#ffffff','stroke-width':1,'ddn-design-status':status}});
+                primitives.push({kind:'ellipse',bounds:{x:x+width-17,y:y+9,width:7,height:7},paint:{fill:status==='accepted'?'#15803d':status==='in-review'?'#7c3aed':status==='in-progress'?'#2563eb':'#d97706',stroke:'#ffffff','stroke-width':1,'sbn-design-status':status}});
                 if(bodyHeight>0)primitives.push({kind:'path',d:`M${x},${y+headerHeight}H${x+width}`,paint:{stroke:border,'stroke-width':.8,fill:'none'}});
                 primitives.push(...badgePrimitives(badges,bounds,9,symbolColor,fill));
                 const textStyle:Record<string,Json>={};for(const [key,attr]of [['weight','font-weight'],['italic','font-style'],['variant','font-variant'],['decoration','text-decoration']] as const){const value=pathValue(effective,'text.'+key);if(value!==undefined&&(authored('text.'+key)||vr.properties.some(p=>p.path==='text.'+key&&!p.origin.startsWith('standard:'))))textStyle[attr]=key==='italic'?(value?'italic':'normal'):key==='variant'&&value==='small_caps'?'small-caps':key==='decoration'&&value==='strike'?'line-through':value as Json;}
@@ -473,7 +473,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
             // selection.relations between_selected: the same connectors the verifier checks (profiles/src/selection.ts).
             const shownKeys = new Set([...byTarget.values()].filter(e => profile !== 'mindmap.basic@1' || selectedDefinitionKeys.has(refKey(e.definition.ref))).map(e => e.definition.file + '\0' + e.definition.ref.id));
             const excludedKeys = new Set(all.filter(r => excluded.has(refKey(r.ref))).map(r => r.file + '\0' + r.ref.id));
-            const admitted = getProfile(profile || 'ddn@1')?.relation_roles ?? [];
+            const admitted = getProfile(profile || 'sbn@1')?.relation_roles ?? [];
             const selectedRelationRecords = connectorsBetween(view, all, shownKeys, excludedKeys, resolveFrom, role => admitted.includes('*') || admitted.includes(role));
             for (const relation of selectedRelationRecords)
                 if (!relations.some(c => c.definition === relation))
@@ -516,7 +516,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
             }
             entries.push(...positioned);
             entries.splice(firstEntry, entries.length - firstEntry, ...prepareRelationPresentation(entries.slice(firstEntry), all, effectiveView));
-            if (isGraphProfile(profile) || ['ddn@1','mindmap.basic@1','concept.map@1'].includes(profile)) {
+            if (isGraphProfile(profile) || ['sbn@1','mindmap.basic@1','concept.map@1'].includes(profile)) {
                 const publication=resolveRecord(all,view.record.publication,view.file),page=object(publication?options.resolve(publication.ref).values.page:undefined);
                 if(page.fit==='reflow' && ['grid','fit_grid'].includes(str(pathValue(effectiveView,'layout.algorithm'))) && !positioned.some(entry=>entry.appearance?.record.position && entry.appearance.record.position!=='auto')){
                     const [pageWidth]=publicationPageSize(page,{width:1280,height:800}),margins=object(page.margin),gap=num(pathValue(effectiveView,'layout.gap'),64),legend=relationLegendVisible(effectiveView)&&pathValue(effectiveView,'legend.placement')==='right'&&entries.slice(firstEntry).some(e=>relationPresentation(e,effectiveView).inLegend)?num(pathValue(effectiveView,'legend.width'),310)+32:0;
@@ -535,8 +535,8 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                     },
                 });
                 entries.splice(firstEntry, entries.length - firstEntry, ...projected.entries);
-                if (pathValue(view.record, 'selection.continuations') === 'show' && supportsContinuations(profile || 'ddn@1'))
-                    entries.push(...continuationEntries(entries.slice(firstEntry), view, all, profile || 'ddn@1', effectiveView, excluded, resolveFrom, { x: viewX, y: viewY, width: viewWidth, height: viewHeight }, options.resolve, snapshot.coverage.complete));
+                if (pathValue(view.record, 'selection.continuations') === 'show' && supportsContinuations(profile || 'sbn@1'))
+                    entries.push(...continuationEntries(entries.slice(firstEntry), view, all, profile || 'sbn@1', effectiveView, excluded, resolveFrom, { x: viewX, y: viewY, width: viewWidth, height: viewHeight }, options.resolve, snapshot.coverage.complete));
                 diagnostics.push(...projected.diagnostics);
                 unavailable.push(...(projected.unavailable ?? []));
                 if (projected.entries.length) {
@@ -555,7 +555,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
                 viewHeight = Math.max(fixedHeight ? viewHeight : 0, extent.y + extent.height - viewY + 32);
             }
         }
-        if (pathValue(effectiveView, 'projection.options.iso') === true && (profile === 'ddn@1' || isGraphProfile(profile))) {
+        if (pathValue(effectiveView, 'projection.options.iso') === true && (profile === 'sbn@1' || isGraphProfile(profile))) {
             const projected = isometricGraph(entries.slice(firstEntry), { x: viewX, y: viewY, width: viewWidth, height: viewHeight }, num(pathValue(effectiveView, 'projection.options.depth'), 18));
             entries.splice(firstEntry, entries.length - firstEntry, ...projected);
             if (projected.length) {
@@ -632,7 +632,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
         }
         viewPrimitives.unshift(rect(bounds, str(pathValue(effectiveView, 'background.color'), '#f8fafc'), str(pathValue(effectiveView, 'border.color'), '#cbd5e1')));
         const chromeScale = surface?.scale ?? 1;
-        if(banner) viewPrimitives.push(text(str(chrome.banner_text)||'DDN / '+profile+' / ddn-next-1',viewX+20*chromeScale,viewY+16*chromeScale,10*chromeScale,chromeColor,{'font-weight':600}));
+        if(banner) viewPrimitives.push(text(str(chrome.banner_text)||'SBN / '+profile+' / sbnd_v1.00',viewX+20*chromeScale,viewY+16*chromeScale,10*chromeScale,chromeColor,{'font-weight':600}));
         if(showTitle) viewPrimitives.push(text(str(chrome.title_text)||title,viewX+20*chromeScale,viewY+(banner?40:31)*chromeScale,Math.min(24,num(pathValue(effectiveView,'style.font_size'),16)+8)*chromeScale,chromeColor,{'font-weight':700},str(pathValue(effectiveView,'style.font'),'sans')));
         if(footer){viewPrimitives.push({kind:'path',d:`M${viewX+20*chromeScale},${viewY+viewHeight-30*chromeScale}H${viewX+viewWidth-20*chromeScale}`,paint:{fill:'none',stroke:chromeColor,'stroke-width':.5*chromeScale,opacity:.3}},text(str(chrome.footer_text)||profile,viewX+20*chromeScale,viewY+viewHeight-12*chromeScale,10*chromeScale,chromeColor));}
 
@@ -640,7 +640,7 @@ export function projectSnapshot(snapshot: ModelSnapshot, options: ProjectionOpti
         let decoratedFrame = decoratePaper({ item: frame, definition: view, view, ...(placement ? { placement } : {}), effective: effectiveView });
         if (surface) decoratedFrame = {...decoratedFrame,surfaceTransform:surfaceTransform!,item:{...decoratedFrame.item,bounds,clip:bounds,hitTargets:frame.hitTargets}};
         const viewEntries = entries.slice(firstEntry);
-        const hasPaper = [decoratedFrame, ...viewEntries].some(entry => entry.item.primitives.some(p => 'paint' in p && p.paint['ddn-decoration']));
+        const hasPaper = [decoratedFrame, ...viewEntries].some(entry => entry.item.primitives.some(p => 'paint' in p && p.paint['sbn-decoration']));
         let paintedFrame = decoratedFrame.item.bounds;
         if (hasPaper && !surface) {
             // Reserve incoming left/top overhang as well as outgoing right/bottom

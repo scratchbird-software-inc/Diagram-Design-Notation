@@ -6,7 +6,7 @@
  */
 export const CSF_KIND = 'outcome';
 export interface CsfInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly outcome?: unknown; readonly function?: unknown; readonly category?: unknown; readonly current?: unknown; readonly target?: unknown; readonly evidence?: unknown; readonly action?: unknown; readonly note?: unknown }
-export type CsfCode = 'DDN-CSF-PROFILE' | 'DDN-CSF-LEVELS' | 'DDN-CSF-STATE' | 'DDN-CSF-KIND' | 'DDN-CSF-EVIDENCE' | 'DDN-CSF-ACTION' | 'DDN-CSF-DUPLICATE' | 'DDN-CSF-EMPTY';
+export type CsfCode = 'SBN-CSF-PROFILE' | 'SBN-CSF-LEVELS' | 'SBN-CSF-STATE' | 'SBN-CSF-KIND' | 'SBN-CSF-EVIDENCE' | 'SBN-CSF-ACTION' | 'SBN-CSF-DUPLICATE' | 'SBN-CSF-EMPTY';
 /** `incomplete` marks something that is only missing (the profile name, the levels, a state): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface CsfIssue { readonly code: CsfCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 export type CsfGap = 'below target' | 'at target' | 'above target' | '';
@@ -38,32 +38,32 @@ export const csfSame = (text: string): string => text.trim().toLowerCase().repla
 export function csfLevels(value: unknown): string[] { return typeof value === 'string' ? value.split(';').map(s => s.trim()).filter(Boolean) : []; }
 export function computeCsf(inputs: readonly CsfInput[], profile: unknown, levelsText: unknown): CsfResult {
     const issues: CsfIssue[] = [], levels = csfLevels(levelsText), names = levels.map(csfSame);
-    if (!clean(profile)) issues.push({ code: 'DDN-CSF-PROFILE', message: 'No profile name is written', incomplete: true });
-    if (!levels.length) issues.push({ code: 'DDN-CSF-LEVELS', message: 'No levels are written (csf_levels): no state can be read', incomplete: true });
-    else if (new Set(names).size < 2) issues.push({ code: 'DDN-CSF-LEVELS', message: 'csf_levels needs at least two different names', error: true });
-    else if (new Set(names).size < names.length) issues.push({ code: 'DDN-CSF-LEVELS', message: 'csf_levels names a level twice: the first one is used', error: true });
+    if (!clean(profile)) issues.push({ code: 'SBN-CSF-PROFILE', message: 'No profile name is written', incomplete: true });
+    if (!levels.length) issues.push({ code: 'SBN-CSF-LEVELS', message: 'No levels are written (csf_levels): no state can be read', incomplete: true });
+    else if (new Set(names).size < 2) issues.push({ code: 'SBN-CSF-LEVELS', message: 'csf_levels needs at least two different names', error: true });
+    else if (new Set(names).size < names.length) issues.push({ code: 'SBN-CSF-LEVELS', message: 'csf_levels names a level twice: the first one is used', error: true });
     const seen = new Map<string, string>(), rows: CsfRow[] = [];
     let below = 0, at = 0, above = 0, unset = 0, last = '', first = true;
     for (const s of inputs) {
         const kind = typeof s.kind === 'string' ? s.kind.trim() : s.kind;
-        if (kind !== undefined && kind !== null && kind !== '' && kind !== CSF_KIND) issues.push({ code: 'DDN-CSF-KIND', message: 'The kind of an outcome must be outcome', key: s.key, error: true });
+        if (kind !== undefined && kind !== null && kind !== '' && kind !== CSF_KIND) issues.push({ code: 'SBN-CSF-KIND', message: 'The kind of an outcome must be outcome', key: s.key, error: true });
         const current = clean(s.current), target = clean(s.target), at_ = (t: string) => levels.length && t ? names.indexOf(csfSame(t)) : -1;
         const cl = at_(current), tl = at_(target);
         for (const [word, text, level] of [['current', current, cl], ['target', target, tl]] as const) {
-            if (!text) issues.push({ code: 'DDN-CSF-STATE', message: `The ${word} state is missing`, key: s.key, incomplete: true });
-            else if (levels.length && level < 0) issues.push({ code: 'DDN-CSF-STATE', message: `The ${word} state "${text}" is not one of the levels`, key: s.key, error: true });
+            if (!text) issues.push({ code: 'SBN-CSF-STATE', message: `The ${word} state is missing`, key: s.key, incomplete: true });
+            else if (levels.length && level < 0) issues.push({ code: 'SBN-CSF-STATE', message: `The ${word} state "${text}" is not one of the levels`, key: s.key, error: true });
         }
         const gap: CsfGap = cl < 0 || tl < 0 ? '' : cl < tl ? 'below target' : cl > tl ? 'above target' : 'at target';
         if (gap === 'below target') below++; else if (gap === 'at target') at++; else if (gap === 'above target') above++; else unset++;
         const outcome = clean(s.outcome), fn = clean(s.function), evidence = clean(s.evidence), action = clean(s.action);
-        if (cl > 0 && !evidence) issues.push({ code: 'DDN-CSF-EVIDENCE', message: 'A state is claimed without evidence', key: s.key });
-        if (gap === 'below target' && !action) issues.push({ code: 'DDN-CSF-ACTION', message: 'This outcome is below target and has no improvement action', key: s.key });
-        if (outcome) { const id = csfSame(outcome); if (seen.has(id)) issues.push({ code: 'DDN-CSF-DUPLICATE', message: `The outcome identifier ${outcome} is used twice`, key: s.key }); else seen.set(id, s.key); }
+        if (cl > 0 && !evidence) issues.push({ code: 'SBN-CSF-EVIDENCE', message: 'A state is claimed without evidence', key: s.key });
+        if (gap === 'below target' && !action) issues.push({ code: 'SBN-CSF-ACTION', message: 'This outcome is below target and has no improvement action', key: s.key });
+        if (outcome) { const id = csfSame(outcome); if (seen.has(id)) issues.push({ code: 'SBN-CSF-DUPLICATE', message: `The outcome identifier ${outcome} is used twice`, key: s.key }); else seen.set(id, s.key); }
         const f = csfSame(fn), heading = f ? (f !== last || first ? 'function' : 'none') : last ? 'no-function' : 'none';
         last = f; first = false;
         rows.push({ key: s.key, title: s.title, outcome, function: fn, category: clean(s.category), note: clean(s.note), evidence, action, current, target, currentLevel: cl, targetLevel: tl, gap, heading });
     }
-    if (!rows.length) issues.push({ code: 'DDN-CSF-EMPTY', message: 'No outcome is written' });
+    if (!rows.length) issues.push({ code: 'SBN-CSF-EMPTY', message: 'No outcome is written' });
     return { levels, rows, below, at, above, unset, issues };
 }
 /** "12 outcomes: 5 below target, 4 at target, 2 above target (1 unset)": zero counts are left out ("1 outcome"). */

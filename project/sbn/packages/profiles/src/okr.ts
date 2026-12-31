@@ -25,7 +25,7 @@ export interface OkrNodeInput {
     readonly status?: unknown;
 }
 export interface OkrLinkInput { readonly from: string; readonly to: string }
-export type OkrCode = 'DDN-OKR-KIND' | 'DDN-OKR-PARENT' | 'DDN-OKR-CYCLE' | 'DDN-OKR-NUMBER' | 'DDN-OKR-TARGET' | 'DDN-OKR-MEASURE' | 'DDN-OKR-OWNER' | 'DDN-OKR-ORPHAN' | 'DDN-OKR-PERIOD';
+export type OkrCode = 'SBN-OKR-KIND' | 'SBN-OKR-PARENT' | 'SBN-OKR-CYCLE' | 'SBN-OKR-NUMBER' | 'SBN-OKR-TARGET' | 'SBN-OKR-MEASURE' | 'SBN-OKR-OWNER' | 'SBN-OKR-ORPHAN' | 'SBN-OKR-PERIOD';
 /** `incomplete` marks something that is only missing (a kind, the period): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. */
 export interface OkrIssue { readonly code: OkrCode; readonly message: string; readonly key?: string; readonly incomplete?: boolean; readonly error?: boolean }
 export interface OkrNode {
@@ -111,32 +111,32 @@ export function computeOkr(inputs: readonly OkrNodeInput[], links: readonly OkrL
     // The kind: an unknown one is always an error, a missing one is only missing.
     for (const n of inputs) {
         const written = writtenKind(n);
-        if (!written) issues.push({ code: 'DDN-OKR-KIND', message: 'This node has no kind: set x_okr.kind to objective, result or initiative (it is drawn as a key result)', key: n.key, incomplete: true });
-        else if (!(OKR_KINDS as readonly string[]).includes(written)) issues.push({ code: 'DDN-OKR-KIND', message: `"${written}" is not a kind: use objective, result or initiative (it is drawn as a key result)`, key: n.key, error: true });
+        if (!written) issues.push({ code: 'SBN-OKR-KIND', message: 'This node has no kind: set x_okr.kind to objective, result or initiative (it is drawn as a key result)', key: n.key, incomplete: true });
+        else if (!(OKR_KINDS as readonly string[]).includes(written)) issues.push({ code: 'SBN-OKR-KIND', message: `"${written}" is not a kind: use objective, result or initiative (it is drawn as a key result)`, key: n.key, error: true });
     }
     // Parents: the objective has none; a key result hangs under an objective; an initiative under a key result or directly under an objective; never two.
     for (const n of nodes) {
         const allowed = OKR_PARENT_KINDS[n.kind];
-        if (!allowed.length) { if (n.parents.length) issues.push({ code: 'DDN-OKR-PARENT', message: 'An objective is at the top of the tree and cannot have a parent', key: n.key, error: true }); continue; }
+        if (!allowed.length) { if (n.parents.length) issues.push({ code: 'SBN-OKR-PARENT', message: 'An objective is at the top of the tree and cannot have a parent', key: n.key, error: true }); continue; }
         const wanted = allowed.length === 1 ? 'an objective' : 'a key result or an objective';
-        if (n.parents.some(p => !allowed.includes(kinds.get(p)!))) issues.push({ code: 'DDN-OKR-PARENT', message: `A ${n.kind === 'result' ? 'key result' : n.kind} hangs under ${wanted}, and this one is linked from something else`, key: n.key, error: true });
-        else if (n.parents.length > 1) issues.push({ code: 'DDN-OKR-PARENT', message: `This node has ${n.parents.length} parents; it hangs under exactly one`, key: n.key, error: true });
-        else if (!n.parents.length) issues.push({ code: 'DDN-OKR-ORPHAN', message: `This ${n.kind === 'result' ? 'key result' : n.kind} has no parent: connect it to ${wanted}`, key: n.key });
+        if (n.parents.some(p => !allowed.includes(kinds.get(p)!))) issues.push({ code: 'SBN-OKR-PARENT', message: `A ${n.kind === 'result' ? 'key result' : n.kind} hangs under ${wanted}, and this one is linked from something else`, key: n.key, error: true });
+        else if (n.parents.length > 1) issues.push({ code: 'SBN-OKR-PARENT', message: `This node has ${n.parents.length} parents; it hangs under exactly one`, key: n.key, error: true });
+        else if (!n.parents.length) issues.push({ code: 'SBN-OKR-ORPHAN', message: `This ${n.kind === 'result' ? 'key result' : n.kind} has no parent: connect it to ${wanted}`, key: n.key });
     }
     // A cycle: a node that can be reached again from itself.
     const reaches = (from: string, target: string): boolean => { const seen = new Set<string>(), stack = [...children.get(from)!]; while (stack.length) { const at = stack.pop()!; if (at === target) return true; if (seen.has(at)) continue; seen.add(at); stack.push(...children.get(at)!); } return false; };
     const inCycle = inputs.filter(n => reaches(n.key, n.key));
-    if (inCycle.length) issues.push({ code: 'DDN-OKR-CYCLE', message: `The links go round in a circle through ${inCycle.length === 1 ? 'one node' : inCycle.length + ' nodes'}: a node cannot hang under itself`, key: inCycle[0]!.key, error: true });
+    if (inCycle.length) issues.push({ code: 'SBN-OKR-CYCLE', message: `The links go round in a circle through ${inCycle.length === 1 ? 'one node' : inCycle.length + ' nodes'}: a node cannot hang under itself`, key: inCycle[0]!.key, error: true });
     // The numbers of a key result; the formula divides by (target - start); a key result with no target cannot be measured as written.
     for (const n of inputs) {
         if (kinds.get(n.key) !== 'result') continue;
         for (const [name, value] of [['start', n.start], ['current', n.current], ['target', n.target]] as const)
-            if (present(value) && !finite(value)) issues.push({ code: 'DDN-OKR-NUMBER', message: `${name} is a finite number, and ${typeof value === 'number' ? String(value) : '"' + String(value) + '"'} is not one`, key: n.key, error: true });
-        if (finite(n.start) && finite(n.target) && n.start === n.target) issues.push({ code: 'DDN-OKR-TARGET', message: 'target equals start, so the progress formula would divide by zero: give the target a different number', key: n.key, error: true });
-        if (writtenKind(n) === 'result' && !present(n.target)) issues.push({ code: 'DDN-OKR-MEASURE', message: 'This key result is not measurable as written: set a target', key: n.key });
+            if (present(value) && !finite(value)) issues.push({ code: 'SBN-OKR-NUMBER', message: `${name} is a finite number, and ${typeof value === 'number' ? String(value) : '"' + String(value) + '"'} is not one`, key: n.key, error: true });
+        if (finite(n.start) && finite(n.target) && n.start === n.target) issues.push({ code: 'SBN-OKR-TARGET', message: 'target equals start, so the progress formula would divide by zero: give the target a different number', key: n.key, error: true });
+        if (writtenKind(n) === 'result' && !present(n.target)) issues.push({ code: 'SBN-OKR-MEASURE', message: 'This key result is not measurable as written: set a target', key: n.key });
     }
-    for (const n of inputs) if (writtenKind(n) === 'objective' && !clean(n.owner)) issues.push({ code: 'DDN-OKR-OWNER', message: 'This objective has no owner: set x_okr.owner', key: n.key });
+    for (const n of inputs) if (writtenKind(n) === 'objective' && !clean(n.owner)) issues.push({ code: 'SBN-OKR-OWNER', message: 'This objective has no owner: set x_okr.owner', key: n.key });
     const text = clean(period);
-    if (!text && inputs.length) issues.push({ code: 'DDN-OKR-PERIOD', message: 'This view has no review period: set the view option period, for example "2026 Q1"', incomplete: true });
+    if (!text && inputs.length) issues.push({ code: 'SBN-OKR-PERIOD', message: 'This view has no review period: set the view option period, for example "2026 Q1"', incomplete: true });
     return { period: text, nodes, objectives: nodes.filter(n => n.kind === 'objective').length, results: nodes.filter(n => n.kind === 'result').length, initiatives: nodes.filter(n => n.kind === 'initiative').length, issues };
 }

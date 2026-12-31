@@ -68,12 +68,12 @@ element Banner as ui.image
 ## Verification
 
 - A control that is not in a view region scoped to a `ui.frame` is a warning
-  (`DDN-UI-FRAME`). Regions are exempt, because they belong to an image.
+  (`SBN-UI-FRAME`). Regions are exempt, because they belong to an image.
 - A `ui.region` placed directly in the view, rather than listed by an image, is
-  a warning (`DDN-UI-REGION`).
+  a warning (`SBN-UI-REGION`).
 - Bounds outside the ranges above are schema errors.
 
-The gallery example is `website/examples/basics/113-wireframe-v2.ddn`.
+The gallery example is `website/examples/basics/113-wireframe-v2.sbnd`.
 
 # Screen flow (`wireframe.flow@1`)
 
@@ -122,7 +122,7 @@ records which screen a control leads to, not how software navigates. A
 region's arrow starts at the region's edge inside its image.
 
 `wireframe.ui@2` (a single screen) keeps `assoc` only. `navigation` is also
-admitted by native `ddn@1`.
+admitted by native `sbn@1`.
 
 ## Verification
 
@@ -130,4 +130,4 @@ admitted by native `ddn@1`.
 - A `navigation` arrow whose target is not a `ui.frame` is an error (endpoint
   contract). Trigger and action values outside the lists above are schema errors.
 
-The gallery example is `website/examples/basics/114-screen-flow.ddn`.
+The gallery example is `website/examples/basics/114-screen-flow.sbnd`.

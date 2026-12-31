@@ -1,12 +1,12 @@
 /* The picture on a teaching page (guide/learn/). The page shows the still picture the build drew. The first time a reader changes the colour scheme, the
-   style (regular or sketch) or the direction (landscape runs left to right, portrait runs top to bottom), the real DDN viewer from the modular download is
+   style (regular or sketch) or the direction (landscape runs left to right, portrait runs top to bottom), the real SBN viewer from the modular download is
    loaded, the example is re-styled by assets/learn-restyle.js, and the picture is drawn again with the layout placing every item afresh. Nothing is pinned.
    The frame has a resize handle, and Smaller and Larger buttons for people who cannot drag. Without script the page keeps its still picture and no controls. */
 (() => {
     'use strict';
     const live = document.querySelector('[data-learn-live]'), source = document.getElementById('learn-source');
-    if (!live || !source || !window.DDN_LEARN_RESTYLE) return;
-    const {restyleView} = window.DDN_LEARN_RESTYLE;
+    if (!live || !source || !window.SBN_LEARN_RESTYLE) return;
+    const {restyleView} = window.SBN_LEARN_RESTYLE;
     const root = document.body.dataset.siteRoot || '', data = JSON.parse(source.textContent);
     const frame = live.querySelector('.learn-frame'), picture = frame.querySelector('img'), controls = live.querySelector('.learn-controls');
     const pick = name => live.querySelector('[data-learn="' + name + '"]'), status = pick('status');
@@ -21,16 +21,16 @@
     // The real viewer, loaded once, drawing into a box that is off the screen and hidden from assistive technology.
     let engineStart;
     const engine = () => engineStart ??= (async () => {
-        await loadScript(root + 'download/modular/ddn-loader.js');
-        const DDN = await window.DDN_LOADER.loadEntry('api:viewer');
+        await loadScript(root + 'download/modular/sbn-loader.js');
+        const SBN = await window.SBN_LOADER.loadEntry('api:viewer');
         await document.fonts?.load('400 14px Inter');
-        const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());
+        const runtime = SBN.createRuntime(SBN.createBrowserRuntimeOptions());
         const target = document.createElement('div');
         target.setAttribute('aria-hidden', 'true'); target.inert = true;
         target.style.cssText = 'position:fixed;left:-10000px;top:0;width:1600px;height:1000px;overflow:hidden';
         document.body.append(target);
-        const viewer = DDN.createViewer(target, {runtime});
-        return {DDN, viewer, handle: DDN.getViewerHandle(viewer)};
+        const viewer = SBN.createViewer(target, {runtime});
+        return {SBN, viewer, handle: SBN.getViewerHandle(viewer)};
     })().catch(error => { engineStart = undefined; throw error; });
 
     let revision = 0, token = 0, address = '';

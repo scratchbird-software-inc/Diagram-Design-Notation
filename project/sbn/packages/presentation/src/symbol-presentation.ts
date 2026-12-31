@@ -1,4 +1,4 @@
-import type { Bounds, Diagnostic, Json, Primitive } from '@ddn/types';
+import type { Bounds, Diagnostic, Json, Primitive } from '@sbn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { array, object, pathValue, num, str, resolveRecord, refKey, displayTitle, type DataRecord, type LocatedRecord } from './model.js';
 import { roleDescriptor } from '../../profiles/src/core.js';
@@ -143,7 +143,7 @@ export function standaloneNode(input: {
         const like = pathValue(effective, 'symbol.like'), rawShape = pathValue(effective, 'symbol.shape'), target = appearance?.ref ?? definition.ref;
         if (typeof like === 'string') {
             if (isShape(rawShape)) diagnostics.push({ code: 'symbol-like-and-shape', severity: 'warning', message: `symbol.like "${like}" and symbol.shape "${rawShape}" are both set; the glyph of "${like}" is drawn and the shape is ignored.`, target });
-            if (roleDescriptor(like)) primitives.push(...nodeGlyph(like, definition.record, body, { fill: paint.fill, stroke: paint.stroke, width: paint.width, title, profile: input.profile ?? 'ddn@1' }));
+            if (roleDescriptor(like)) primitives.push(...nodeGlyph(like, definition.record, body, { fill: paint.fill, stroke: paint.stroke, width: paint.width, title, profile: input.profile ?? 'sbn@1' }));
             else {
                 diagnostics.push({ code: 'symbol-like-unknown', severity: 'warning', message: `symbol.like "${like}" is not a known role; the element is drawn as a rectangle.`, target });
                 primitives.push(...shapePrimitives('rectangle', body, paint));

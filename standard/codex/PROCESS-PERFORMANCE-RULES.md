@@ -35,16 +35,16 @@ Limits (the shared event log): **500 events, 60 cases and 30 activities**. An ev
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-PPERF-KIND` | error | an element kind that is not `event` (the element is not read) |
-| `DDN-PPERF-KIND` | draft warning, review error | an element with no kind (not read) |
-| `DDN-PPERF-CASE` | draft warning, review error | an event with no case (not read) |
-| `DDN-PPERF-ACTIVITY` | draft warning, review error | an event with no activity (not read) |
-| `DDN-PPERF-TIME` | draft warning, review error | an event with no finish time `at` (not read; a start does not replace it) |
-| `DDN-PPERF-TIME` | error | a finish time or a start time that cannot be read; a start after the finish (the event is not read) |
-| `DDN-PPERF-OUTSIDE` | error | an object written inside an object (both are read) |
-| `DDN-PPERF-TIE` | warning | two events of one case with the same finish time (the order written decides which comes first, and so the variant) |
-| `DDN-PPERF-LIMIT` | warning | an event past 500 events, 60 cases or 30 activities (not read) |
-| `DDN-PPERF-EMPTY` | warning | no element is written |
+| `SBN-PPERF-KIND` | error | an element kind that is not `event` (the element is not read) |
+| `SBN-PPERF-KIND` | draft warning, review error | an element with no kind (not read) |
+| `SBN-PPERF-CASE` | draft warning, review error | an event with no case (not read) |
+| `SBN-PPERF-ACTIVITY` | draft warning, review error | an event with no activity (not read) |
+| `SBN-PPERF-TIME` | draft warning, review error | an event with no finish time `at` (not read; a start does not replace it) |
+| `SBN-PPERF-TIME` | error | a finish time or a start time that cannot be read; a start after the finish (the event is not read) |
+| `SBN-PPERF-OUTSIDE` | error | an object written inside an object (both are read) |
+| `SBN-PPERF-TIE` | warning | two events of one case with the same finish time (the order written decides which comes first, and so the variant) |
+| `SBN-PPERF-LIMIT` | warning | an event past 500 events, 60 cases or 30 activities (not read) |
+| `SBN-PPERF-EMPTY` | warning | no element is written |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about how long a case, a variant or an activity takes, about a case that is slower than another, or about a bottleneck.
 

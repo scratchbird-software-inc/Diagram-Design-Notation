@@ -122,7 +122,7 @@ All come from the conformance cases `check-*`, tested by `rendering-check-sheet.
 
 ## Open points for the owner
 
-1. **Words in other languages.** The words drawn inside the picture (`Period:`, `Group`, `Category`, `Total`, `Not read`, `Not on the sheet`, `-` and the words of the caption) are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
+1. **Words in other languages.** The words drawn inside the picture (`Period:`, `Group`, `Category`, `Total`, `Not read`, `Not on the sheet`, `-` and the words of the caption) are fixed English words in the drawing. A reader's language is not yet applied to them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier types).
 2. **The picture is moved right when something lies left of the margin.** The picture starts at `x = 32`, so nothing is moved, but the rule for the amount belongs to the view and is not written here.
 3. **A view with no element draws nothing.** A sheet with no element at all (not even a note) has nothing to draw.
 4. **A very wide table.** Many columns, or a count of 20 in a column, make the table wide; it never wraps to a second row of columns.

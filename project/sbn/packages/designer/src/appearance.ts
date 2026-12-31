@@ -1,5 +1,5 @@
-import type {Json,Ref} from '@ddn/types';
-import type {Viewer} from '@ddn/types/browser';
+import type {Json,Ref} from '@sbn/types';
+import type {Viewer} from '@sbn/types/browser';
 import {getViewerHandle} from '../../viewer/src/native.js';
 import {fontFamily,listFonts,loadFontFile,ensureFontResources,getFontResources,installFontResources} from '../../viewer/src/fonts.js';
 import {textureBackground} from '../../viewer/src/texture.js';
@@ -42,10 +42,10 @@ export function openAppearance(viewer:Viewer,panel:Panel,commit:Commit):void {
     let library:AppearancePreset[]=sessionLibraries.get(document)??[],storage:Storage|undefined;
     try{storage=document.defaultView?.localStorage;if(storage&&!unsavedLibraries.has(document)){library=readLocalPresets(storage);sessionLibraries.set(document,library);}}catch{/* Local persistence can be disabled; retain the page's session library. */}
     panel(t('designer.panel.appearance'),body=>{
-        const label=document.createElement('label');label.textContent=t('appearance.applyTo');const scope=document.createElement('select');scope.setAttribute('aria-label',t('appearance.applyTo'));scope.dataset.ddnLiveIgnore='';scopes.forEach((s,i)=>scope.add(new Option(s.label,String(i))));label.append(scope);body.append(label);
-        const targetLabel=document.createElement('p');targetLabel.className='ddn-appearance-target';body.append(targetLabel);
-        const tabs=document.createElement('div');tabs.className='ddn-appearance-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',t('appearance.sections'));body.append(tabs);
-        const content=document.createElement('div');body.append(content);const message=document.createElement('p');message.className='ddn-appearance-message';message.setAttribute('role','status');body.append(message);
+        const label=document.createElement('label');label.textContent=t('appearance.applyTo');const scope=document.createElement('select');scope.setAttribute('aria-label',t('appearance.applyTo'));scope.dataset.sbnLiveIgnore='';scopes.forEach((s,i)=>scope.add(new Option(s.label,String(i))));label.append(scope);body.append(label);
+        const targetLabel=document.createElement('p');targetLabel.className='sbn-appearance-target';body.append(targetLabel);
+        const tabs=document.createElement('div');tabs.className='sbn-appearance-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',t('appearance.sections'));body.append(tabs);
+        const content=document.createElement('div');body.append(content);const message=document.createElement('p');message.className='sbn-appearance-message';message.setAttribute('role','status');body.append(message);
         let changes:Record<string,Json|undefined>={},values=new Map<string,unknown>(),chosen=0,tab='Background',loading=false,ticket=0;
         const field=(container:HTMLElement,name:string,value:string,type='text')=>{const wrap=document.createElement('label');wrap.textContent=name;const input=document.createElement('input');input.setAttribute('aria-label',name);input.type=type;input.value=value;wrap.append(input);container.append(wrap);return input;};
         // `kind` is the English name that picks a choice preview; `name` is the translated caption.
@@ -53,7 +53,7 @@ export function openAppearance(viewer:Viewer,panel:Panel,commit:Commit):void {
         const effective=(path:string,fallback:unknown)=>Object.hasOwn(changes,path)&&changes[path]!==undefined?changes[path]:valueAt(values,path,fallback);
         const changed=(path:string,value:Json|undefined)=>{changes[path]=value;notifyLiveSettings(body);};
         const inherit=(container:HTMLElement,path:string)=>{const button=document.createElement('button');button.type='button';button.textContent=t('appearance.inherit');button.setAttribute('aria-label',t('appearance.inherit.of',{path}));button.addEventListener('click',()=>{changed(path,undefined);message.textContent=t('appearance.inherited');void flushLiveSettings(body).then(()=>{if(body.isConnected)render();}).catch(error=>{message.textContent=error.message;});});container.append(button);};
-        const preview=(container:HTMLElement)=>{const sample=document.createElement('div');sample.className='ddn-appearance-preview';sample.textContent=t('appearance.sample');sample.style.cssText='min-height:88px;padding:12px;border:1px solid var(--ddn-ui-border);border-radius:4px;white-space:pre-line;overflow:hidden';container.append(sample);return()=>{
+        const preview=(container:HTMLElement)=>{const sample=document.createElement('div');sample.className='sbn-appearance-preview';sample.textContent=t('appearance.sample');sample.style.cssText='min-height:88px;padding:12px;border:1px solid var(--sbn-ui-border);border-radius:4px;white-space:pre-line;overflow:hidden';container.append(sample);return()=>{
             const fill=String(effective('background.color','#ffffff')),texture=textureBackground(effective('background.texture',null),fill);sample.style.backgroundColor=fill;sample.style.backgroundImage=texture?.image??'none';sample.style.backgroundSize=texture?.size??'';sample.style.color=String(effective('text.color','#243449'));sample.style.fontFamily=fontFamily(String(effective('style.font','sans')));sample.style.fontSize=String(effective('style.font_size',16))+'px';
         };};
         const persist=(next:AppearancePreset[])=>{library=next;sessionLibraries.set(document,library);try{if(!storage)throw Error('Storage unavailable');writeLocalPresets(storage,library);unsavedLibraries.delete(document);message.textContent=t('appearance.saved');}catch{unsavedLibraries.add(document);message.textContent=t('appearance.sessionOnly');}};
@@ -63,7 +63,7 @@ export function openAppearance(viewer:Viewer,panel:Panel,commit:Commit):void {
             if(current.target==='workarea'&&tab==='Font')tab='Background';
             content.replaceChildren();for(const b of tabs.querySelectorAll<HTMLButtonElement>('button')){b.setAttribute('aria-selected',String(b.dataset.tab===tab));b.tabIndex=b.dataset.tab===tab?0:-1;b.disabled=b.dataset.tab==='Font'&&current.target==='workarea';}
             if(tab==='Background'){
-                const update=preview(content),grid=document.createElement('div');grid.className='ddn-appearance-grid';content.append(grid);
+                const update=preview(content),grid=document.createElement('div');grid.className='sbn-appearance-grid';content.append(grid);
                 const color=colourField(grid,t('appearance.backgroundColour'),String(effective('background.color','#ffffff')));color.addEventListener('input',()=>{changed('background.color',color.value);update();});inherit(grid,'background.color');
                 const initial=object(effective('background.texture',null)),kind=select(grid,t('appearance.texture'),'Texture',['none','paper','linen','grid','dots'].map(value=>({value,label:t('appearance.texture.'+value)})),str(initial.kind,'none'));
                 const ink=colourField(grid,t('appearance.textureColour'),str(initial.color,'#725d43'));
@@ -75,7 +75,7 @@ export function openAppearance(viewer:Viewer,panel:Panel,commit:Commit):void {
                 for(const input of [kind,ink,opacity,scale,seed])input.addEventListener('input',changeTexture);
                 inherit(grid,'background.texture');update();
             }else if(tab==='Font'){
-                const update=preview(content),grid=document.createElement('div');grid.className='ddn-appearance-grid';content.append(grid);
+                const update=preview(content),grid=document.createElement('div');grid.className='sbn-appearance-grid';content.append(grid);
                 const names=[...new Set(['sans','serif','mono','handwriting',...listFonts(document).map(f=>f.family),String(effective('style.font','sans'))])];
                 const family=select(grid,t('appearance.fontFamily'),'Font family',names,String(effective('style.font','sans'))),size=numberField(grid,t('appearance.fontSize'),Number(effective('style.font_size',16))*.75,{min:6,max:48,step:.5});
                 size.step='any';syncNumberField(size);
@@ -85,25 +85,25 @@ export function openAppearance(viewer:Viewer,panel:Panel,commit:Commit):void {
                 const fontFile=field(content,t('appearance.loadFont'),'','file');fontFile.accept='.woff2,.woff,.ttf,.otf';
                 fontFile.addEventListener('change',()=>{const file=fontFile.files?.[0],scopeTicket=ticket;if(!file)return;void loadFontFile(document,file).then(async font=>{if(!body.isConnected||ticket!==scopeTicket)return;if(body.ownerDocument!==document)await installFontResources(body.ownerDocument,getFontResources(document));if(!body.isConnected||ticket!==scopeTicket)return;changed('style.font',font.family);render();message.textContent=t('appearance.fontLoaded');}).catch(error=>{if(body.isConnected)message.textContent=String(error.message);});});
                 const resources=field(content,t('appearance.importFonts'),'','file');resources.accept='.json,application/json';
-                resources.addEventListener('change',()=>{const file=resources.files?.[0];if(!file)return;if(file.size>32*1024*1024){message.textContent=t('appearance.error.fontPackSize');return;}void file.text().then(async text=>{const pack=JSON.parse(text);if(pack?.format!=='ddn-font-resources-1'||!Array.isArray(pack.resources))throw Error(t('appearance.error.fontPack'));await installFontResources(document,pack.resources);if(body.isConnected){if(body.ownerDocument!==document)await installFontResources(body.ownerDocument,pack.resources);render();message.textContent=t('appearance.fontsLoaded');}}).catch(error=>{if(body.isConnected)message.textContent=error.message;});});
-                const exportFonts=document.createElement('button');exportFonts.type='button';exportFonts.textContent=t('appearance.exportFonts');exportFonts.addEventListener('click',()=>download(document,'ddn-font-resources.json',JSON.stringify({format:'ddn-font-resources-1',resources:getFontResources(document)},null,2)));content.append(exportFonts);
+                resources.addEventListener('change',()=>{const file=resources.files?.[0];if(!file)return;if(file.size>32*1024*1024){message.textContent=t('appearance.error.fontPackSize');return;}void file.text().then(async text=>{const pack=JSON.parse(text);if(pack?.format!=='sbn-font-resources-1'||!Array.isArray(pack.resources))throw Error(t('appearance.error.fontPack'));await installFontResources(document,pack.resources);if(body.isConnected){if(body.ownerDocument!==document)await installFontResources(body.ownerDocument,pack.resources);render();message.textContent=t('appearance.fontsLoaded');}}).catch(error=>{if(body.isConnected)message.textContent=error.message;});});
+                const exportFonts=document.createElement('button');exportFonts.type='button';exportFonts.textContent=t('appearance.exportFonts');exportFonts.addEventListener('click',()=>download(document,'sbn-font-resources.json',JSON.stringify({format:'sbn-font-resources-1',resources:getFontResources(document)},null,2)));content.append(exportFonts);
                 const note=document.createElement('p');note.textContent=t('appearance.fontNote');content.append(note);update();
             }else{
                 const choices=[...standardPresets(current.target),...library.filter(p=>p.target===current.target&&(!p.profile||p.profile===current.profile))];
                 const selectedPreset=choices.find(p=>Object.entries(p.properties).every(([path,value])=>JSON.stringify(effective(path,undefined))===JSON.stringify(value)))?.id??'';
                 const pick=choiceField(content,t('appearance.preset'),choices.map(p=>({value:p.id,label:p.name,description:t(p.id.startsWith('standard-')?'appearance.preset.standard':p.scope==='company'?'appearance.preset.company':'appearance.preset.user',{name:p.name}),preview:(document:Document)=>{
-                    const sample=document.createElement('span');sample.className='ddn-choice-surface';sample.textContent=t('appearance.presetSample');
+                    const sample=document.createElement('span');sample.className='sbn-choice-surface';sample.textContent=t('appearance.presetSample');
                     const fill=String(p.properties['background.color']??'#ffffff'),texture=textureBackground(p.properties['background.texture'],fill);sample.style.backgroundColor=fill;sample.style.color=String(p.properties['text.color']??'#243449');sample.style.fontFamily=fontFamily(String(p.properties['style.font']??'sans'));if(texture){sample.style.backgroundImage=texture.image;sample.style.backgroundSize=texture.size;}return sample;
                 }})),selectedPreset);
                 pick.addEventListener('change',()=>{const preset=choices.find(p=>p.id===pick.value);if(preset){changes={...changes,...structuredClone(preset.properties)};notifyLiveSettings(body);message.textContent=t('appearance.presetApplied');}});
-                const name=field(content,t('appearance.newPreset'),'My appearance'),save=document.createElement('button');name.dataset.ddnLiveIgnore='';save.type='button';save.textContent=t('appearance.savePreset');save.addEventListener('click',()=>{try{
+                const name=field(content,t('appearance.newPreset'),'My appearance'),save=document.createElement('button');name.dataset.sbnLiveIgnore='';save.type='button';save.textContent=t('appearance.savePreset');save.addEventListener('click',()=>{try{
                     const properties:Record<string,Json>={};for(const path of PRESET_PATHS){const value=effective(path,undefined);if(value!==undefined)properties[path]=value as Json;}
                     const preset:AppearancePreset={id:'user-'+(document.defaultView?.crypto.randomUUID?.()??Date.now().toString(36)),name:name.value,scope:'user',target:current.target,...(current.profile?{profile:current.profile}:{}),properties};
                     const next=mergePresetPacks(library,parsePresetPack(serializePresetPack([preset])).presets);persist(next);render();
                 }catch(error){message.textContent=(error as Error).message;}});content.append(save);
                 const remove=document.createElement('button');remove.type='button';remove.textContent=t('appearance.deletePreset');const updateRemove=()=>{const selected=library.find(p=>p.id===pick.value);remove.disabled=!selected||selected.scope!=='user';};pick.addEventListener('change',updateRemove);updateRemove();remove.addEventListener('click',()=>{const p=library.find(p=>p.id===pick.value);if(p?.scope==='user'){persist(library.filter(item=>item.id!==p.id));render();}});content.append(remove);
                 const input=field(content,t('appearance.importPresets'),'','file');input.accept='.json,application/json';input.addEventListener('change',()=>{const file=input.files?.[0];if(!file)return;if(file.size>262144){message.textContent=t('appearance.error.presetSize');return;}void file.text().then(text=>{persist(mergePresetPacks(library,parsePresetPack(text).presets));render();}).catch(error=>{message.textContent=error.message;});});
-                const exportButton=document.createElement('button');exportButton.type='button';exportButton.textContent=t('appearance.exportPresets');exportButton.addEventListener('click',()=>download(document,'ddn-appearance-presets.json',serializePresetPack(library)));content.append(exportButton);
+                const exportButton=document.createElement('button');exportButton.type='button';exportButton.textContent=t('appearance.exportPresets');exportButton.addEventListener('click',()=>download(document,'sbn-appearance-presets.json',serializePresetPack(library)));content.append(exportButton);
                 const note=document.createElement('p');note.textContent=t('appearance.presetNote');content.append(note);
             }
         };

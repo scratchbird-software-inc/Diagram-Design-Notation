@@ -5,12 +5,12 @@ import assert from 'node:assert/strict';
 import {readFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {verifySource} from '../../../../tooling/website/verify-ddn.mjs';
+import {verifySource} from '../../../../tooling/website/verify-sbn.mjs';
 import {lookText} from '../../../../tooling/website/gallery-looks.mjs';
-const root = fileURLToPath(new URL('../../../../', import.meta.url)), site = join(root, 'website'), reports = join(root, '.work/reports/ddn-modern-ui/home-live');
+const root = fileURLToPath(new URL('../../../../', import.meta.url)), site = join(root, 'website'), reports = join(root, '.work/reports/sbn-modern-ui/home-live');
 const {chromium} = await import(pathToFileURL(join(root, '.work/tools/browser/node_modules/playwright/index.mjs')));
 const home = (query = '') => pathToFileURL(join(site, 'index.html')).href + query;
-const kanban = readFileSync(join(site, 'examples/basics/150-kanban-board.ddn'), 'utf8');
+const kanban = readFileSync(join(site, 'examples/basics/150-kanban-board.sbnd'), 'utf8');
 const night = readFileSync(join(site, 'gallery/profiles/kanban-board-1--night.svg'), 'utf8');
 const lineNumber = text => kanban.split('\n').findIndex(line => line.trim() === text) + 1;
 const WIP = lineNumber('wip 3'), REFUND = lineNumber('element "Refund backlog"');
@@ -49,7 +49,7 @@ test('lazy loading: the page opens with no viewer code; the first touch of the s
     assert.equal(await sheet(page).getAttribute('aria-busy'), 'true');
     await page.waitForFunction(() => document.querySelector('[data-home-live]').dataset.ready === 'true', null, {timeout: 60000});
     assert.ok(requested.some(url => url.endsWith('assets/home-live-edit.js')) && requested.some(url => url.endsWith('assets/home-live-file.js')));
-    assert.ok(requested.some(url => url.endsWith('download/modular/ddn-loader.js')) && requested.some(url => /\/chunks\//.test(url)), 'the viewer was loaded on demand');
+    assert.ok(requested.some(url => url.endsWith('download/modular/sbn-loader.js')) && requested.some(url => /\/chunks\//.test(url)), 'the viewer was loaded on demand');
     assert.equal((await page.locator('.live-status').textContent()).trim(), '', 'the loading message is gone');
     assert.equal(await sheet(page).getAttribute('aria-busy'), null);
     assert.deepEqual(network, []); assert.deepEqual(errors, []);
@@ -97,9 +97,9 @@ test('an unchanged file drawn by the real viewer is the very picture the build m
 test('the night look the page applies is the build\'s own night look of that file, also for edited files', async () => {
     const {context, page} = await open();
     await line(page, WIP).focus();
-    await page.waitForFunction(() => typeof window.DDN_HOME_LIVE_NIGHT === 'function');
+    await page.waitForFunction(() => typeof window.SBN_HOME_LIVE_NIGHT === 'function');
     const cases = [kanban, kanban.replace('wip 3', 'wip 2'), kanban.replace('    with\n        id "board"', '    with\n        style\n            theme "forest"\n            background\n                color "#fff"\n        id "board"'), kanban.replace('title "Support team board"', 'title "A"\n        background\n            color "#eee"')];
-    for (const text of cases) assert.equal(await page.evaluate(source => window.DDN_HOME_LIVE_NIGHT(source, 'board'), text), lookText(text, 'board', 'night'));
+    for (const text of cases) assert.equal(await page.evaluate(source => window.SBN_HOME_LIVE_NIGHT(source, 'board'), text), lookText(text, 'board', 'night'));
     await context.close();
 });
 
@@ -239,7 +239,7 @@ test('on a narrow screen a long line scrolls with the sheet instead of being cut
 });
 
 // ---- One model, many pictures ----------------------------------------------------------------------------------------------------------
-const fileViews = readFileSync(join(site, 'examples/projections/views.ddn'), 'utf8').split('\n').map(text => /^view "([^"]+)" as "([^"]+)"$/.exec(text)).filter(Boolean).map(([text, id, profile]) => ({id, profile, text}));
+const fileViews = readFileSync(join(site, 'examples/projections/views.sbnd'), 'utf8').split('\n').map(text => /^view "([^"]+)" as "([^"]+)"$/.exec(text)).filter(Boolean).map(([text, id, profile]) => ({id, profile, text}));
 // The tabs are grouped in six perspectives, so they are in the groups' order, which is what the visible row shows. The tests read that
 // order from the page (the unit test checks it holds every view of the file once) and then look each view up in the file.
 const orderedViews = async page => { const ids = await page.locator('[role=tab]').evaluateAll(tabs => tabs.map(tab => tab.dataset.view)); return ids.map(id => fileViews.find(view => view.id === id)); };
@@ -318,7 +318,7 @@ test('the picture changes with a short crossfade only when a tab is chosen, and 
 
 test('the tabs and the live sheet speak French when the page does', async () => {
     const {context, page} = await open({}, '?lang=fr');
-    const french = JSON.parse(readFileSync(join(root, 'project/ddn/assets/languages/fr/website.json'), 'utf8'));
+    const french = JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/fr/website.json'), 'utf8'));
     await page.waitForFunction(() => document.documentElement.lang === 'fr');
     assert.equal(await page.getByRole('tab').first().textContent(), french['web.home.views.name.flowchart']);
     assert.equal(await page.locator('.view-tabs').getAttribute('aria-label'), french['web.home.views.label']);

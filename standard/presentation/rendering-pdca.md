@@ -158,7 +158,7 @@ not from the code.
 3. **Met and not met** (`pdca-met`, `pdca-not-met`, `pdca-lower`). Target 80, observed 92: met. Target 80, observed 64: not met. Target 20, observed 20 with `lower`:
    met, because equal is met. Target 2, observed 3 with `lower`: not met.
 4. **One number, or one that is not a number** (`pdca-target-only`, `pdca-error-number`): `Target 8 (lower is better)` and `Observed 140` are drawn with no mark, and no mark width is taken from the row.
-   An observed value `about half` is the error `DDN-PDCA-NUMBER`; only `Target 8 (lower is better)` is drawn.
+   An observed value `about half` is the error `SBN-PDCA-NUMBER`; only `Target 8 (lower is better)` is drawn.
 5. **An empty stage** (`pdca-empty-stage`): the Do box has the dashed `None written` box `(432, 108, 296, 36)` with the text at (580, 131); its natural height is `44 + 36 + 12 = 92`,
    under the 120 minimum, so the row is as high as Plan.
 6. **A container with no stage** (`pdca-no-stage`): Do is drawn empty, as in 5, and the container is listed under the picture with `(no stage set)`.
@@ -172,7 +172,7 @@ not from the code.
 ## Open points for the owner
 
 1. **Words in other languages.** The stage titles, `met`, `not met`, `Target`, `observed`, `(lower is better)`, `None written` and `next cycle` are fixed English words in the
-   drawing. A reader's language is not yet applied to them. DDN has no general way to translate words drawn inside a picture (only the gantt chart's month names follow a `language`
+   drawing. A reader's language is not yet applied to them. SBN has no general way to translate words drawn inside a picture (only the gantt chart's month names follow a `language`
    option, from a table of the standard); this is the same open point as for the SIPOC headings.
 2. **The return arrow.** The fourth arrow is both the clockwise arrow from Act to Plan and the return to the next turn. Say if the return should be a separate, fifth arrow.
 3. **Step order of entries.** The written order is the order of entries; there is no separate number to set.

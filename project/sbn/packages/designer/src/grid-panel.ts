@@ -1,9 +1,9 @@
-import type { Json } from '@ddn/types';
+import type { Json } from '@sbn/types';
 import { t } from '../../viewer/src/i18n.js';
 import './messages-grid-en.js';
 import { addColumn, columns, dashPart, mergeCells, merges, moveColumn, paddingSide, removeColumn, setColumn, setDash, setPaddingSide, setPath, SIDES, unmergeCells, widthMode, type Grid } from './grid-edit.js';
 
-/** The grid panel (rendering-grid.md): a form over the `grid` settings of a view. It loads on demand; the DDN text stays the source of truth. */
+/** The grid panel (rendering-grid.md): a form over the `grid` settings of a view. It loads on demand; the SBN text stays the source of truth. */
 type Panel = (title: string, build: (body: HTMLElement) => () => Promise<void>) => HTMLElement;
 export interface GridPanelInput {
     readonly document: Document;
@@ -26,7 +26,7 @@ export function openGridPanel(input: GridPanelInput): void {
     input.panel(t('designer.grid.title'), body => {
         const root = document.createElement('div'); body.append(root);
         const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', parent?: HTMLElement) => { const e = document.createElement(tag); if (text) e.textContent = text; parent?.append(e); return e; };
-        const labelled = (parent: HTMLElement, label: string, control: HTMLElement) => { const row = make('label', '', parent); row.className = 'ddn-grid-field'; make('span', label, row); row.append(control); control.setAttribute('aria-label', label); return control; };
+        const labelled = (parent: HTMLElement, label: string, control: HTMLElement) => { const row = make('label', '', parent); row.className = 'sbn-grid-field'; make('span', label, row); row.append(control); control.setAttribute('aria-label', label); return control; };
         // A text edit only records the value: drawing the form again would remove the button a user is about to click. Changes of structure draw it again.
         const update = (next: Grid) => { grid = next; };
         const change = (next: Grid) => { grid = next; render(); };
@@ -34,7 +34,7 @@ export function openGridPanel(input: GridPanelInput): void {
         const num = (value: Json | undefined, set: (v: number | undefined) => void) => { const e = make('input'); e.type = 'number'; e.min = '0'; e.value = typeof value === 'number' ? String(value) : ''; e.addEventListener('change', () => { const n = Number(e.value); set(e.value === '' || !Number.isFinite(n) ? undefined : n); }); return e; };
         const choice = (value: Json | undefined, options: readonly string[], set: (v: string | undefined) => void) => { const e = make('select'); for (const o of ['', ...options]) { const opt = make('option', o === '' ? t('designer.grid.default') : o, e); opt.value = o; } e.value = typeof value === 'string' ? value : ''; e.addEventListener('change', () => set(e.value === '' ? undefined : e.value)); return e; };
         const flag = (value: Json | undefined, set: (v: boolean | undefined) => void) => { const e = make('select'); for (const [v, label] of [['', t('designer.grid.default')], ['yes', t('designer.grid.yes')], ['no', t('designer.grid.no')]]) { const opt = make('option', label, e); opt.value = v!; } e.value = value === true ? 'yes' : value === false ? 'no' : ''; e.addEventListener('change', () => set(e.value === '' ? undefined : e.value === 'yes')); return e; };
-        const section = (title: string) => { const fieldset = make('fieldset', '', root), legend = make('legend', title, fieldset); legend.className = 'ddn-grid-legend'; return fieldset; };
+        const section = (title: string) => { const fieldset = make('fieldset', '', root), legend = make('legend', title, fieldset); legend.className = 'sbn-grid-legend'; return fieldset; };
         const at = (...path: string[]) => path.reduce<Json | undefined>((v, k) => isObject(v) ? v[k] : undefined, grid);
         const setAt = (path: string[]) => (v: Json | undefined) => update(setPath(grid, path, v));
         const align = ['left', 'center', 'right', 'justify'], valign = ['top', 'middle', 'bottom'], styles = ['solid', 'dashed', 'dotted', 'none'];
@@ -70,7 +70,7 @@ export function openGridPanel(input: GridPanelInput): void {
 
             const cols = section(t('designer.grid.columns'));
             columns(grid).forEach((column, i) => {
-                const row = make('div', '', cols); row.className = 'ddn-grid-column'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', t('designer.grid.columnN', { n: i + 1 }));
+                const row = make('div', '', cols); row.className = 'sbn-grid-column'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', t('designer.grid.columnN', { n: i + 1 }));
                 make('strong', t('designer.grid.columnN', { n: i + 1 }), row);
                 const edit = (key: string) => (v: Json | undefined) => update(setColumn(grid, i, key, v));
                 labelled(row, t('designer.grid.titleField'), text(column.title, edit('title')));

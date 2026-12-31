@@ -1,10 +1,10 @@
-import {optimizeEntries} from './ddn-optimize.mjs';
+import {optimizeEntries} from './sbn-optimize.mjs';
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
-import { collectModules, moduleClosure, moduleReport, runtimeScript, chunkManifest, chunkScript } from './ddn-bundle.mjs';
-import {copyDdnLicense, ddnLicenseMetadata, ddnScriptNotice, ddnHtmlNotice} from './ddn-license.mjs';
+import { collectModules, moduleClosure, moduleReport, runtimeScript, chunkManifest, chunkScript } from './sbn-bundle.mjs';
+import {copySbnLicense, sbnLicenseMetadata, sbnScriptNotice, sbnHtmlNotice} from './sbn-license.mjs';
 
 const families = ['graphs', 'charts', 'geography', 'surfaces'];
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -14,12 +14,12 @@ const sizes = value => ({ rawBytes: Buffer.byteLength(value), gzipBytes: gzipSyn
  * the generated release manifest, never from document text or URL parameters. */
 function installLoader(manifest, timeoutMs) {
     const script = document.currentScript;
-    if (!script?.src) throw new Error('DDN loader must be loaded from a local script resource');
-    const base = new URL('.', script.src), runtime = globalThis.DDN_MODULES;
-    if (!runtime || runtime.version !== manifest.version || runtime.hash !== manifest.releaseHash) throw new Error('Incompatible DDN module runtime');
-    const existing = globalThis.DDN_LOADER;
+    if (!script?.src) throw new Error('SBN loader must be loaded from a local script resource');
+    const base = new URL('.', script.src), runtime = globalThis.SBN_MODULES;
+    if (!runtime || runtime.version !== manifest.version || runtime.hash !== manifest.releaseHash) throw new Error('Incompatible SBN module runtime');
+    const existing = globalThis.SBN_LOADER;
     if (existing) {
-        if (existing.version !== manifest.version || existing.hash !== manifest.releaseHash) throw new Error('Incompatible DDN loader');
+        if (existing.version !== manifest.version || existing.hash !== manifest.releaseHash) throw new Error('Incompatible SBN loader');
         return;
     }
     const chunks = new Map(manifest.chunks.map(chunk => [chunk.id, chunk]));
@@ -37,17 +37,17 @@ function installLoader(manifest, timeoutMs) {
     const freeze = value => { if (value && typeof value === 'object' && !Object.isFrozen(value)) { Object.values(value).forEach(freeze); Object.freeze(value); } return value; };
     freeze(manifest);
     const entry = alias => {
-        if (typeof alias !== 'string' || !Object.hasOwn(manifest.entries, alias)) throw new Error('Unknown DDN entry ' + String(alias));
+        if (typeof alias !== 'string' || !Object.hasOwn(manifest.entries, alias)) throw new Error('Unknown SBN entry ' + String(alias));
         return manifest.entries[alias];
     };
     function registered(chunk) {
         const found = runtime.describe().chunks.find(value => value.id === chunk.id);
-        if (found && found.hash !== chunk.hash) throw new Error('Incompatible DDN chunk ' + chunk.id);
+        if (found && found.hash !== chunk.hash) throw new Error('Incompatible SBN chunk ' + chunk.id);
         return !!found;
     }
     function loadChunk(id) {
         const chunk = chunks.get(id);
-        if (!chunk) return Promise.reject(new Error('Unknown DDN chunk ' + id));
+        if (!chunk) return Promise.reject(new Error('Unknown SBN chunk ' + id));
         try { if (registered(chunk)) return Promise.resolve(); } catch (error) { return Promise.reject(error); }
         const existing = pendingChunks.get(id);
         if (existing) return existing;
@@ -59,11 +59,11 @@ function installLoader(manifest, timeoutMs) {
                     clearTimeout(timer); element.onload = element.onerror = null;
                     if (error) { element.remove(); reject(error); } else resolve();
                 };
-                const timer = setTimeout(() => done(new Error('Timed out loading DDN chunk ' + chunk.id)), timeoutMs);
+                const timer = setTimeout(() => done(new Error('Timed out loading SBN chunk ' + chunk.id)), timeoutMs);
                 if (script.nonce) element.nonce = script.nonce;
                 element.async = true;
-                element.onload = () => { try { if (!registered(chunk)) throw new Error('DDN chunk did not register ' + chunk.id); done(); } catch (error) { done(error); } };
-                element.onerror = () => done(new Error('Unable to load DDN chunk ' + chunk.id));
+                element.onload = () => { try { if (!registered(chunk)) throw new Error('SBN chunk did not register ' + chunk.id); done(); } catch (error) { done(error); } };
+                element.onerror = () => done(new Error('Unable to load SBN chunk ' + chunk.id));
                 element.src = new URL(chunk.file, base).href;
                 document.head.append(element);
             });
@@ -78,7 +78,7 @@ function installLoader(manifest, timeoutMs) {
     }
     function loadEntry(alias) {
         let selected;
-        try { selected = entry(alias); if (selected.kind === 'worker') throw new Error('Use prepareEntry for the DDN worker'); } catch (error) { return Promise.reject(error); }
+        try { selected = entry(alias); if (selected.kind === 'worker') throw new Error('Use prepareEntry for the SBN worker'); } catch (error) { return Promise.reject(error); }
         const existing = pendingEntries.get(alias);
         if (existing) return existing;
         const task = prepareEntry(alias).then(() => {
@@ -91,11 +91,11 @@ function installLoader(manifest, timeoutMs) {
     }
     function worker(alias, initializerAliases = []) {
         const selected = entry(alias);
-        if (selected.kind !== 'worker' || !Array.isArray(initializerAliases)) throw new Error('Invalid DDN worker selection');
-        for (const id of selected.chunks) if (!registered(chunks.get(id))) throw new Error('DDN worker is not prepared');
+        if (selected.kind !== 'worker' || !Array.isArray(initializerAliases)) throw new Error('Invalid SBN worker selection');
+        for (const id of selected.chunks) if (!registered(chunks.get(id))) throw new Error('SBN worker is not prepared');
         const initializers = initializerAliases.map(alias => {
             const initializer = entry(alias);
-            if (initializer.kind !== 'verification' || !loadedEntries.has(alias)) throw new Error('DDN worker initializer is not loaded: ' + alias);
+            if (initializer.kind !== 'verification' || !loadedEntries.has(alias)) throw new Error('SBN worker initializer is not loaded: ' + alias);
             return initializer.moduleId;
         });
         return runtime.worker(selected.moduleId, [...new Set(initializers)]);
@@ -105,16 +105,16 @@ function installLoader(manifest, timeoutMs) {
             pendingEntries: [...pendingEntries.keys()].filter(alias => !loadedEntries.has(alias)), pendingChunks: [...pendingChunks.keys()], registry: runtime.describe() };
     }
     const owners=new Map(manifest.chunks.flatMap(chunk=>chunk.moduleIds.map(id=>[id,chunk.id])));
-    runtime.setImporter(id=>{const owner=owners.get(id);return owner?loadChunk(owner).then(()=>runtime.require(id)):Promise.reject(new Error('Unknown DDN lazy module '+id));});
+    runtime.setImporter(id=>{const owner=owners.get(id);return owner?loadChunk(owner).then(()=>runtime.require(id)):Promise.reject(new Error('Unknown SBN lazy module '+id));});
     const auto = script.dataset.entry;
     const ready = auto ? loadEntry(auto) : Promise.resolve();
     const api = Object.freeze({ version: manifest.version, hash: manifest.releaseHash, manifest, prepareEntry, loadEntry, worker, describe, ready });
-    Object.defineProperty(globalThis, 'DDN_LOADER', { value: api });
-    ready.then(() => { if (auto) document.querySelector('[data-ddn-loader-status]')?.remove(); }).catch(error => {
-        const message = document.querySelector('[data-ddn-loader-status]') ?? document.createElement('p');
-        message.setAttribute('role', 'alert'); message.textContent = 'Unable to load DDN: ' + error.message;
+    Object.defineProperty(globalThis, 'SBN_LOADER', { value: api });
+    ready.then(() => { if (auto) document.querySelector('[data-sbn-loader-status]')?.remove(); }).catch(error => {
+        const message = document.querySelector('[data-sbn-loader-status]') ?? document.createElement('p');
+        message.setAttribute('role', 'alert'); message.textContent = 'Unable to load SBN: ' + error.message;
         if (!message.isConnected) (document.body ?? document.documentElement).append(message);
-        document.dispatchEvent(new CustomEvent('ddn:load-error', { detail: { entry: auto, message: error.message } }));
+        document.dispatchEvent(new CustomEvent('sbn:load-error', { detail: { entry: auto, message: error.message } }));
     });
 }
 
@@ -122,7 +122,7 @@ function installLoader(manifest, timeoutMs) {
  * membership is a superset of A's; distinct groups therefore form a DAG even
  * when the original modules contain cycles. No module is emitted twice. */
 export function buildModularDistribution({ built, ts, destination, timeoutMs = 15000 }) {
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 60000) throw new Error('DDN loader timeout must be between 100 and 60000 milliseconds');
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 60000) throw new Error('SBN loader timeout must be between 100 and 60000 milliseconds');
     const entries = Object.fromEntries(['viewer', 'designer', 'verifier'].map(mode => [mode, join(built, 'standalone/src/modular-' + mode + '-entry.js')]));
     entries.worker = join(built, 'standalone/src/modular-worker.js');
     if(existsSync(join(built,'standalone/src/schema-native.js')))entries['schema:native']=join(built,'standalone/src/schema-native.js');
@@ -150,7 +150,7 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
     const aliases=Object.keys(graph.entries).sort();
     const closures = new Map(aliases.map(alias => [alias, moduleClosure(graph, graph.entries[alias])]));
     const memberships = new Map([...graph.modules.keys()].sort().map(id => [id, aliases.filter(alias => closures.get(alias).includes(id))]));
-    const releaseHash = hash(JSON.stringify({ entries: graph.entries, modules: moduleReport(graph, [...graph.modules.keys()].sort()), licensing: ddnLicenseMetadata, notice: ddnScriptNotice }));
+    const releaseHash = hash(JSON.stringify({ entries: graph.entries, modules: moduleReport(graph, [...graph.modules.keys()].sort()), licensing: sbnLicenseMetadata, notice: sbnScriptNotice }));
     const groups = new Map();
     for(const [id,members] of memberships){
         const key=members.join('\0');
@@ -167,7 +167,7 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
     for (const group of groups.values()) group.dependencies = [...new Set(group.modules.flatMap(id => graph.modules.get(id).dependencies.map(id => owners.get(id))).filter(id => id !== group.id))].sort();
     const ordered = [], seen = new Set(), active = new Set();
     function visit(id) {
-        if (active.has(id)) throw new Error('Unexpected cycle between DDN chunks');
+        if (active.has(id)) throw new Error('Unexpected cycle between SBN chunks');
         if (seen.has(id)) return;
         active.add(id); byId.get(id).dependencies.forEach(visit); active.delete(id); seen.add(id); ordered.push(byId.get(id));
     }
@@ -177,15 +177,15 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
     for(const group of ordered){
         const previous=group.id;
         group.dependencies=group.dependencies.map(id=>identities.get(id)).sort();
-        group.id='chunk-'+hash(JSON.stringify({version:'ddn-next-1',modules:moduleReport(graph,group.modules),dependencies:group.dependencies,notice:ddnScriptNotice})).slice(0,20);
+        group.id='chunk-'+hash(JSON.stringify({version:'sbnd_v1.00',modules:moduleReport(graph,group.modules),dependencies:group.dependencies,notice:sbnScriptNotice})).slice(0,20);
         identities.set(previous,group.id);
     }
     for(const [module,owner] of owners)owners.set(module,identities.get(owner));
     mkdirSync(join(destination, 'chunks'), { recursive: true });
-    copyDdnLicense(destination);
+    copySbnLicense(destination);
     const chunks = ordered.map(group => {
         const options = { id: group.id, dependencies: group.dependencies };
-        const declaration = chunkManifest(graph, group.modules, options), code = ddnScriptNotice + optimized.minify(chunkScript(graph, group.modules, options)), file = 'chunks/' + group.id + '.js';
+        const declaration = chunkManifest(graph, group.modules, options), code = sbnScriptNotice + optimized.minify(chunkScript(graph, group.modules, options)), file = 'chunks/' + group.id + '.js';
         writeFileSync(join(destination, file), code + '\n');
         return { id: group.id, file, hash: declaration.hash, dependencies: group.dependencies, moduleIds: group.modules, entries: group.members, ...sizes(code + '\n') };
     });
@@ -202,7 +202,7 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
         walk(root); return [...result];
     }
     const manifest = {
-        format: 'ddn-modular-1', version: 'ddn-next-1', releaseHash, ...ddnLicenseMetadata,
+        format: 'sbn-modular-1', version: 'sbnd_v1.00', releaseHash, ...sbnLicenseMetadata,
         entries: Object.fromEntries(aliases.map(alias => {
             const moduleId = graph.entries[alias], chunkId = owners.get(moduleId), required = requiredChunks(chunkId);
             const records = required.map(id => chunkById.get(id));
@@ -211,18 +211,18 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
         })), chunks,
         totals: { modules: graph.modules.size, chunks: chunks.length, rawBytes: chunks.reduce((sum, chunk) => sum + chunk.rawBytes, 0), gzipBytes: chunks.reduce((sum, chunk) => sum + chunk.gzipBytes, 0) },
     };
-    const runtimeManifest={format:manifest.format,version:manifest.version,releaseHash:manifest.releaseHash,...ddnLicenseMetadata,
+    const runtimeManifest={format:manifest.format,version:manifest.version,releaseHash:manifest.releaseHash,...sbnLicenseMetadata,
         entries:Object.fromEntries(Object.entries(manifest.entries).map(([alias,{kind,moduleId,chunkId}])=>[alias,{kind,moduleId,chunkId}])),
         chunks:manifest.chunks.map(({id,file,hash,dependencies,moduleIds,rawBytes,gzipBytes})=>({id,file,hash,dependencies,moduleIds,rawBytes,gzipBytes}))};
-    const loader = ddnScriptNotice + optimized.minify('(()=>{const manifest='+JSON.stringify(runtimeManifest)+';'+runtimeScript({hash:releaseHash,chunkList:'manifest.chunks'})+'\n('+installLoader.toString()+')(manifest,'+timeoutMs+');})();');
-    writeFileSync(join(destination, 'ddn-loader.js'), loader);
+    const loader = sbnScriptNotice + optimized.minify('(()=>{const manifest='+JSON.stringify(runtimeManifest)+';'+runtimeScript({hash:releaseHash,chunkList:'manifest.chunks'})+'\n('+installLoader.toString()+')(manifest,'+timeoutMs+');})();');
+    writeFileSync(join(destination, 'sbn-loader.js'), loader);
     const loaderSizes = sizes(loader);
     const startupFor = includeData=>Object.fromEntries(['viewer','designer','verifier'].map(alias=>{
         const required=[...new Set([...(includeData?manifest.entries.worker.chunks:[]),...(includeData?(manifest.entries['schema:native']?.chunks??[]):[]),...manifest.entries[alias].chunks])];
         return [alias,{chunks:required,rawBytes:loaderSizes.rawBytes+required.reduce((sum,id)=>sum+chunkById.get(id).rawBytes,0),gzipBytes:loaderSizes.gzipBytes+required.reduce((sum,id)=>sum+chunkById.get(id).gzipBytes,0)}];
     }));
     const startup=startupFor(true),bootstrap=startupFor(false);
-    const report = { ...manifest, optimizer:{name:'esbuild',version:optimized.version,treeShaking:true,minified:true}, sourceModules:Object.fromEntries(optimized.provenance),bootstrap,loader: { file: 'ddn-loader.js', sha256: hash(loader), ...loaderSizes }, startup };
+    const report = { ...manifest, optimizer:{name:'esbuild',version:optimized.version,treeShaking:true,minified:true}, sourceModules:Object.fromEntries(optimized.provenance),bootstrap,loader: { file: 'sbn-loader.js', sha256: hash(loader), ...loaderSizes }, startup };
     if(existsSync(shardFile)) {
         // Regression ceilings for the new delivery layout, separate from the unchanged native gates.
         // Raised on 2026-12-09 (owner decision): designer bootstrap raw 1,200,000 to 1,210,000 (measured 1,206,367); the accidental local-only raised designer limits were removed.
@@ -235,6 +235,6 @@ export function buildModularDistribution({ built, ts, destination, timeoutMs = 1
     }
     writeFileSync(join(destination, 'manifest.json'), JSON.stringify(report, null, 2) + '\n');
     if(report.sizeBudgets&&Object.values(report.sizeBudgets).some(modes=>Object.values(modes).some(gate=>!gate.pass)))throw Error('Modular bundle size regression; see manifest.json sizeBudgets.');
-    for (const mode of ['viewer', 'designer', 'verifier']) writeFileSync(join(destination, mode + '.html'), '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDN ' + mode + ' (modular)</title><meta name="description" content="The modular DDN ' + mode + ': loads its parts from the files beside this page. Needs the whole modular folder.">'+ddnHtmlNotice()+'</head><body><h1>DDN ' + mode + ' (modular)</h1><p role="status" data-ddn-loader-status>Loading DDN ' + mode + '…</p><noscript>Enable JavaScript to use this local DDN utility.</noscript><script src="ddn-loader.js" data-entry="' + mode + '"></script></body></html>\n');
+    for (const mode of ['viewer', 'designer', 'verifier']) writeFileSync(join(destination, mode + '.html'), '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SBN ' + mode + ' (modular)</title><meta name="description" content="The modular SBN ' + mode + ': loads its parts from the files beside this page. Needs the whole modular folder.">'+sbnHtmlNotice()+'</head><body><h1>SBN ' + mode + ' (modular)</h1><p role="status" data-sbn-loader-status>Loading SBN ' + mode + '…</p><noscript>Enable JavaScript to use this local SBN utility.</noscript><script src="sbn-loader.js" data-entry="' + mode + '"></script></body></html>\n');
     return report;
 }

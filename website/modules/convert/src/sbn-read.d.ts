@@ -5,12 +5,12 @@ export interface TextExport {
     readonly text: string;
     /** The target format, for example "ids" or "xes". */
     readonly format: string;
-    /** The DDN diagram type the export read, for example "bim.requirements@1". */
+    /** The SBN diagram type the export read, for example "bim.requirements@1". */
     readonly profile?: string;
-    /** `line` is the line of the DDN text the note is about (0 when it is about the whole file). */
+    /** `line` is the line of the SBN text the note is about (0 when it is about the whole file). */
     readonly report: readonly ConversionNote[];
 }
-export interface DdnItem {
+export interface SbnItem {
     /** The name written after `element`. */
     readonly name: string;
     /** `with id`, else the name. */
@@ -24,22 +24,22 @@ export interface DdnItem {
     /** `props.metadata` when it is an object. */
     readonly meta: Readonly<Record<string, unknown>>;
     /** Elements written nested in this one. */
-    readonly children: DdnItem[];
+    readonly children: SbnItem[];
     /** The ids of the nested elements, then the ids listed in `with members`. */
     readonly members: readonly string[];
     readonly line: number;
 }
-export interface DdnViewRead {
+export interface SbnViewRead {
     readonly profile: string;
     readonly name: string;
     readonly title?: string;
     /** The elements written directly in the view, in the order written (an element inside a container is in `children`). */
-    readonly items: DdnItem[];
+    readonly items: SbnItem[];
     /** Connectors and the like in the view. */
     readonly relations: number;
 }
-/** What `readDdn` returns for the exporters that need every view and the long form. */
-export interface DdnElement {
+/** What `readSbn` returns for the exporters that need every view and the long form. */
+export interface SbnElement {
     readonly id: string;
     readonly name: string;
     readonly role: string;
@@ -48,30 +48,30 @@ export interface DdnElement {
     readonly props: Record<string, unknown>;
     readonly members: readonly string[];
 }
-export interface DdnView {
+export interface SbnView {
     readonly id: string;
     readonly name: string;
     readonly profile: string;
     readonly title: string;
     readonly line: number;
     readonly props: Record<string, unknown>;
-    readonly elements: readonly DdnElement[];
+    readonly elements: readonly SbnElement[];
 }
-export interface DdnRead {
-    readonly views: readonly DdnView[];
+export interface SbnRead {
+    readonly views: readonly SbnView[];
     readonly problems: readonly {
         line: number;
         message: string;
     }[];
 }
 /**
- * Read the first view of one of the given diagram types from DDN text. Problems with the text, and any other views, are written to
+ * Read the first view of one of the given diagram types from SBN text. Problems with the text, and any other views, are written to
  * `notes`; undefined when the text has no such view.
  */
-export declare function readDdnView(text: string, profiles: readonly string[], notes: {
+export declare function readSbnView(text: string, profiles: readonly string[], notes: {
     problem(line: number, message: string): void;
-}): DdnViewRead | undefined;
-/** Every view of the DDN text, with the elements of each (a long-form view lists them in `selection.include`), for the exporters that choose among views. */
-export declare function readDdn(text: string): DdnRead;
+}): SbnViewRead | undefined;
+/** Every view of the SBN text, with the elements of each (a long-form view lists them in `selection.include`), for the exporters that choose among views. */
+export declare function readSbn(text: string): SbnRead;
 /** A metadata value (in the bag of the diagram type) as text: strings as written, numbers and words as written; undefined when not written. */
-export declare function field(item: DdnItem, bagName: string, key: string): string | undefined;
+export declare function field(item: SbnItem, bagName: string, key: string): string | undefined;

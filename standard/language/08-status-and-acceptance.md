@@ -4,7 +4,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 ## Status meanings
 
-All four statuses are set by the user. The recorded status also selects the icon shown alongside the DDN type icon. Verification produces results and controls eligibility; it does not independently choose or advance the status.
+All four statuses are set by the user. The recorded status also selects the icon shown alongside the SBN type icon. Verification produces results and controls eligibility; it does not independently choose or advance the status.
 
 | Status | Owner-defined meaning and requirements |
 | --- | --- |

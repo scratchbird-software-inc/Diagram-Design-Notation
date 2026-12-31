@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const {parsePresetPack,serializePresetPack,mergePresetPacks,standardPresets,readLocalPresets,writeLocalPresets}=await import(pathToFileURL(join(root,'.work/builds/ddn/ddn/packages/designer/src/presets.js')));
-const preset={id:'company-paper',name:'Company letter paper',scope:'company',target:'view',profile:'ddn@1',properties:{'background.color':'#fff8ea','background.texture':{kind:'paper',scale:24,seed:17},'style.font':'Inter'}};
+const {parsePresetPack,serializePresetPack,mergePresetPacks,standardPresets,readLocalPresets,writeLocalPresets}=await import(pathToFileURL(join(root,'.work/builds/sbn/sbn/packages/designer/src/presets.js')));
+const preset={id:'company-paper',name:'Company letter paper',scope:'company',target:'view',profile:'sbn@1',properties:{'background.color':'#fff8ea','background.texture':{kind:'paper',scale:24,seed:17},'style.font':'Inter'}};
 test('portable company/user presets round trip only declared appearance properties',()=>{
  const text=serializePresetPack([preset]),parsed=parsePresetPack(text);assert.deepEqual(parsed.presets,[preset]);parsed.presets[0].properties['background.color']='#000';assert.equal(preset.properties['background.color'],'#fff8ea');
  const combined=mergePresetPacks([preset],[{...preset,id:'personal-copy',scope:'user'}]);assert.equal(combined.length,2);assert.equal(combined[0].scope,'company');
  assert.throws(()=>mergePresetPacks([preset],[preset]),/already exists/);
 });
 test('preset imports reject semantic, executable, oversized and invalid data atomically',()=>{
- const input=properties=>JSON.stringify({format:'ddn-appearance-presets',version:1,presets:[{...preset,properties}]});
+ const input=properties=>JSON.stringify({format:'sbn-appearance-presets',version:1,presets:[{...preset,properties}]});
  for(const value of [{'design.state':'accepted'},{'background.image':'https://evil.invalid/image'},{'background.texture':{kind:'paper',scale:999}},{'style.font_size':-1},{'background.color':'url(https://evil.invalid/)'}])assert.throws(()=>parsePresetPack(input(value)));
  assert.throws(()=>parsePresetPack(' '.repeat(262145)),/limited/);
  assert.throws(()=>serializePresetPack([{...preset,id:'standard-impersonation'}]),/reserved/);

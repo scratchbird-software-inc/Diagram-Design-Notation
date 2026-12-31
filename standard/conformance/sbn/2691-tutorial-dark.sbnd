@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 element "conf::t1" as "container"
     with
@@ -48,7 +48,7 @@ element "conf::t1s1" as "object"
                 action "Click the plus in the To do column and type a short title for a task."
                 outcome "The new card sits at the top of the To do column."
                 state "After step 2 the board has one card."
-                diagram "board-one-card.ddn"
+                diagram "board-one-card.sbnd"
 
 element "conf::t1s2" as "object"
     with

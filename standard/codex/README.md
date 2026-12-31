@@ -1,11 +1,11 @@
-# DDN property/default codex
+# SBN property/default codex
 
-**Public ddn-next-1 edition.** These adopted contracts accompany the implemented standalone utilities. Earlier planning/baseline descriptions below preserve design provenance; they are not the current implementation status. Use [the maintained documentation](../../docs/README.md) and [qualification limits](../../docs/DDN/IMPLEMENTATION.md). Historical 0.8 source and evidence are not runtime dependencies.
+**Public sbnd_v1.00 edition.** These adopted contracts accompany the implemented standalone utilities. Earlier planning/baseline descriptions below preserve design provenance; they are not the current implementation status. Use [the maintained documentation](../../docs/README.md) and [qualification limits](../../docs/SBN/IMPLEMENTATION.md). Historical 0.8 source and evidence are not runtime dependencies.
 
 
-Contract `ddn-next-1`. Existing runtime 0.8.0 supplies the baseline. Owner decisions override it; additions are explicitly inferred. This is a specification, not implemented reader behavior.
+Contract `sbnd_v1.00`. Existing runtime 0.8.0 supplies the baseline. Owner decisions override it; additions are explicitly inferred. This is a specification, not implemented reader behavior.
 
-[Contract and schema use](CONTRACT.md) · [Examples and lookups](DEFAULT_EXAMPLES.md) · [Reconciliation](RECONCILIATION.md) · [Machine property codex](property-codex.json) · [JSON Schema](ddn.schema.json) · Validation (historical specification citation)
+[Contract and schema use](CONTRACT.md) · [Examples and lookups](DEFAULT_EXAMPLES.md) · [Reconciliation](RECONCILIATION.md) · [Machine property codex](property-codex.json) · [JSON Schema](sbn.schema.json) · Validation (historical specification citation)
 
 | Coverage | Count |
 |---|---:|
@@ -26,4 +26,4 @@ Presentation extensions: [paper and stationery](PAPER-AND-STATIONERY.md),
 [background textures](BACKGROUND-TEXTURES.md), [symbol presentation](SYMBOL-PRESENTATION.md), [view surfaces](VIEW-SURFACES.md).
 
 
-Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/Diagram-Design-Notation).
+Historical evidence/source snapshots cited in this chapter are excluded from the standalone distribution. Current behavior and qualification are documented in [the public project](https://github.com/scratchbird-software-inc/ScratchBird-Notation).

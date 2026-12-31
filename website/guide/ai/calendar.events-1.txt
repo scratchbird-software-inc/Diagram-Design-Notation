@@ -1,8 +1,8 @@
-DDN RECIPE calendar.events@1: Calendar of events
+SBN RECIPE calendar.events@1: Calendar of events
 USE FOR: Showing one month as a grid in which days and ranges are named, coloured by kind and marked by status, for planning.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view March as calendar.events@1
     with
@@ -31,4 +31,4 @@ NOTES:
 - `id` and `link` are text kept as data: the link is listed, the id is never drawn. Four lines to a day cell, the rest is +k more; 120 entries at most.
 - A missing start is a warning while drafting and an error in review; a wrong date, an end not after the start or a bad month is an error. Nothing is scheduled.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

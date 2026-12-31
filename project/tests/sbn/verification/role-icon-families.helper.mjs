@@ -4,19 +4,19 @@ import {readFileSync, readdirSync, statSync} from 'node:fs';
 import {resolve, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
-const mode = process.argv[2], output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}.js`)));
+const mode = process.argv[2], output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime/src/index');
 const {projectSnapshot, records} = await load('presentation/src/native');
 const {loadRoleIcons} = await load('presentation/src/role-icon-draw');
 for (const family of ['graphs', 'charts', 'geography', 'surfaces']) { const m = await load(`presentation/src/family-${family}`); m[`install${family[0].toUpperCase()}${family.slice(1)}Presentation`](); }
-const walk = (dir, out = []) => { for (const f of readdirSync(dir).sort()) { const p = join(dir, f); statSync(p).isDirectory() ? walk(p, out) : p.endsWith('.ddn') && out.push(p); } return out; };
-const files = [...walk('standard/conformance/ddn'), ...walk('website/examples')];
+const walk = (dir, out = []) => { for (const f of readdirSync(dir).sort()) { const p = join(dir, f); statSync(p).isDirectory() ? walk(p, out) : p.endsWith('.sbnd') && out.push(p); } return out; };
+const files = [...walk('standard/conformance/sbn'), ...walk('website/examples')];
 const result = {};
 for (const file of files) {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try {
-        const opened = await runtime.open({entry: 'main.ddn', files: [{id: 'main.ddn', text: readFileSync(file, 'utf8'), revision: '1', encoding: 'utf-8', writable: true}]});
+        const opened = await runtime.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text: readFileSync(file, 'utf8'), revision: '1', encoding: 'utf-8', writable: true}]});
         if (!opened.snapshot) continue;
         const snapshot = runtime.snapshot();
         if (mode === 'none') {} else if (mode === 'all') await loadRoleIcons(); else await loadRoleIcons(records(snapshot).map(entry => typeof entry.record.role === 'string' ? entry.record.role : ''));

@@ -18,7 +18,7 @@ export interface LoadResourceInput { readonly key: string; readonly title: strin
 /** The options `count` (`full` or `prorate`) and `calendar` (`none` or `business`), as written. */
 export interface LoadMode { readonly count?: unknown; readonly calendar?: unknown }
 /** `incomplete` marks something that is only missing (a capacity, a date, an amount, a resource): a warning while the file is a draft, an error in a review. */
-export interface LoadIssue { readonly code: 'DDN-LOAD-OVER' | 'DDN-LOAD-DATES' | 'DDN-LOAD-RANGE'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
+export interface LoadIssue { readonly code: 'SBN-LOAD-OVER' | 'SBN-LOAD-DATES' | 'SBN-LOAD-RANGE'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
 export type LoadStatus = 'ok' | 'invalid' | 'outside';
 export interface LoadAssignment {
     readonly key: string;
@@ -102,25 +102,25 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
     let bucket: LoadBucket = 'week';
     if (given(bucketText)) {
         if (typeof bucketText === 'string' && BUCKETS.includes(bucketText)) bucket = bucketText as LoadBucket;
-        else issues.push({ code: 'DDN-LOAD-DATES', message: 'The bucket must be day, week or month; week is used' });
+        else issues.push({ code: 'SBN-LOAD-DATES', message: 'The bucket must be day, week or month; week is used' });
     }
     const choice = <T extends string>(name: string, value: unknown, allowed: readonly T[]): T => {
-        if (given(value)) { if (typeof value === 'string' && (allowed as readonly string[]).includes(value)) return value as T; issues.push({ code: 'DDN-LOAD-DATES', message: `${name} must be ${allowed.join(' or ')}; ${allowed[0]} is used` }); }
+        if (given(value)) { if (typeof value === 'string' && (allowed as readonly string[]).includes(value)) return value as T; issues.push({ code: 'SBN-LOAD-DATES', message: `${name} must be ${allowed.join(' or ')}; ${allowed[0]} is used` }); }
         return allowed[0]!;
     };
     const count = choice('count', mode.count, ['full', 'prorate']), calendar = choice('calendar', mode.calendar, ['none', 'business']);
     const business = calendar === 'business';
-    if (!business && resourceInputs.some(r => given(r.daysOff) || given(r.weekdays))) issues.push({ code: 'DDN-LOAD-RANGE', message: 'days_off and weekdays are ignored: set calendar to business' });
+    if (!business && resourceInputs.some(r => given(r.daysOff) || given(r.weekdays))) issues.push({ code: 'SBN-LOAD-RANGE', message: 'days_off and weekdays are ignored: set calendar to business' });
     // Resources and their assignments, checked one by one.
     const seen = new Set<string>();
     const staged = resourceInputs.map(resource => {
         const capacity = hundredths(resource.capacity);
-        if (capacity === undefined) issues.push({ code: 'DDN-LOAD-DATES', message: given(resource.capacity) ? `${resource.title}: the capacity must be a number, 0 or more` : `${resource.title}: the capacity is missing (x_load.capacity, a number per bucket)`, key: resource.key, ...(given(resource.capacity) ? {} : { incomplete: true }) });
+        if (capacity === undefined) issues.push({ code: 'SBN-LOAD-DATES', message: given(resource.capacity) ? `${resource.title}: the capacity must be a number, 0 or more` : `${resource.title}: the capacity is missing (x_load.capacity, a number per bucket)`, key: resource.key, ...(given(resource.capacity) ? {} : { incomplete: true }) });
         const assignments = [] as { key: string; title: string; status: LoadStatus; from?: number; to?: number; amount?: number }[];
         for (const input of resource.assignments) {
-            if (seen.has(input.key)) { issues.push({ code: 'DDN-LOAD-DATES', message: 'An assignment can be under only one resource', key: input.key }); continue; }
+            if (seen.has(input.key)) { issues.push({ code: 'SBN-LOAD-DATES', message: 'An assignment can be under only one resource', key: input.key }); continue; }
             seen.add(input.key);
-            const bad = (message: string, incomplete = false) => issues.push({ code: 'DDN-LOAD-DATES', message: `${input.title}: ${message}`, key: input.key, ...(incomplete ? { incomplete: true } : {}) });
+            const bad = (message: string, incomplete = false) => issues.push({ code: 'SBN-LOAD-DATES', message: `${input.title}: ${message}`, key: input.key, ...(incomplete ? { incomplete: true } : {}) });
             let ok = true;
             const day = (name: string, value: unknown): number | undefined => {
                 if (!given(value)) { bad(`the ${name} date is missing (write YYYY-MM-DD)`, true); ok = false; return undefined; }
@@ -136,19 +136,19 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
         }
         let off: [number, number][] = [], days = [1, 2, 3, 4, 5];
         if (business) {
-            if (given(resource.daysOff)) { const runs = daysOffRuns(resource.daysOff); if (runs) off = runs; else issues.push({ code: 'DDN-LOAD-DATES', message: `${resource.title}: days_off must list dates YYYY-MM-DD or ranges YYYY-MM-DD/YYYY-MM-DD (end after start)`, key: resource.key }); }
+            if (given(resource.daysOff)) { const runs = daysOffRuns(resource.daysOff); if (runs) off = runs; else issues.push({ code: 'SBN-LOAD-DATES', message: `${resource.title}: days_off must list dates YYYY-MM-DD or ranges YYYY-MM-DD/YYYY-MM-DD (end after start)`, key: resource.key }); }
             const w = resource.weekdays;
-            if (given(w)) { if (Array.isArray(w) && w.every(d => Number.isInteger(d) && d >= 1 && d <= 7) && new Set(w).size === w.length) days = w as number[]; else issues.push({ code: 'DDN-LOAD-DATES', message: `${resource.title}: weekdays must be distinct whole numbers 1 (Monday) to 7 (Sunday)`, key: resource.key }); }
+            if (given(w)) { if (Array.isArray(w) && w.every(d => Number.isInteger(d) && d >= 1 && d <= 7) && new Set(w).size === w.length) days = w as number[]; else issues.push({ code: 'SBN-LOAD-DATES', message: `${resource.title}: weekdays must be distinct whole numbers 1 (Monday) to 7 (Sunday)`, key: resource.key }); }
         }
         return { resource, capacity, assignments, off, days };
     });
-    for (const l of looseInputs) issues.push({ code: 'DDN-LOAD-DATES', message: `${l.title}: an assignment must be under a resource`, key: l.key, incomplete: true });
+    for (const l of looseInputs) issues.push({ code: 'SBN-LOAD-DATES', message: `${l.title}: an assignment must be under a resource`, key: l.key, incomplete: true });
     // The range: the stated days, else the earliest from and the latest to.
     const valid = staged.flatMap(s => s.assignments.filter(a => a.status === 'ok'));
     const stated = (name: string, value: unknown): number | undefined => {
         if (!given(value)) return undefined;
         const day = parseDay(value);
-        if (day === undefined) issues.push({ code: 'DDN-LOAD-DATES', message: `The ${name} is not a real date (write YYYY-MM-DD)` });
+        if (day === undefined) issues.push({ code: 'SBN-LOAD-DATES', message: `The ${name} is not a real date (write YYYY-MM-DD)` });
         return day;
     };
     const statedStart = stated('range_start', startText), statedEnd = stated('range_end', endText);
@@ -156,10 +156,10 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
     let rangeEnd = statedEnd ?? (valid.length ? Math.max(...valid.map(a => a.to!)) : undefined);
     const buckets: LoadBucketSpan[] = [];
     if (rangeStart !== undefined && rangeEnd !== undefined) {
-        if (rangeEnd < rangeStart) { issues.push({ code: 'DDN-LOAD-DATES', message: 'The range ends before it starts' }); rangeStart = rangeEnd = undefined; }
+        if (rangeEnd < rangeStart) { issues.push({ code: 'SBN-LOAD-DATES', message: 'The range ends before it starts' }); rangeStart = rangeEnd = undefined; }
         else {
             for (let s = bucketStart(rangeStart, bucket); s <= rangeEnd && buckets.length <= MAX_BUCKETS; s = bucketNext(s, bucket)) buckets.push({ start: s, end: bucketNext(s, bucket) - 1 });
-            if (buckets.length > MAX_BUCKETS) { issues.push({ code: 'DDN-LOAD-DATES', message: `The range needs more than ${MAX_BUCKETS} ${bucket} buckets: use a larger bucket or a shorter range` }); buckets.length = 0; rangeStart = rangeEnd = undefined; }
+            if (buckets.length > MAX_BUCKETS) { issues.push({ code: 'SBN-LOAD-DATES', message: `The range needs more than ${MAX_BUCKETS} ${bucket} buckets: use a larger bucket or a shorter range` }); buckets.length = 0; rangeStart = rangeEnd = undefined; }
         }
     } else { rangeStart = rangeEnd = undefined; }
     const indexOf = (day: number) => buckets.findIndex(b => b.start <= day && day <= b.end);
@@ -172,14 +172,14 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
             if (a.status !== 'ok' || rangeStart === undefined || rangeEnd === undefined) { placed.push(a); continue; }
             const from = Math.max(a.from!, rangeStart), to = Math.min(a.to!, rangeEnd);
             if (from > to) {
-                issues.push({ code: 'DDN-LOAD-RANGE', message: `${a.title}: it is outside the stated range and is not drawn`, key: a.key });
+                issues.push({ code: 'SBN-LOAD-RANGE', message: `${a.title}: it is outside the stated range and is not drawn`, key: a.key });
                 placed.push({ ...a, status: 'outside' }); continue;
             }
-            if (from !== a.from || to !== a.to) issues.push({ code: 'DDN-LOAD-RANGE', message: `${a.title}: it is clipped to the stated range`, key: a.key });
+            if (from !== a.from || to !== a.to) issues.push({ code: 'SBN-LOAD-RANGE', message: `${a.title}: it is clipped to the stated range`, key: a.key });
             const first = indexOf(from), last = indexOf(to);
             // What counts: every day, or only the working days on a calendar. n is the days of the whole dated span, k the days of the kept span in a bucket.
             const test = business ? working : undefined, n = tally(a.from!, a.to!, test);
-            if (!n) issues.push({ code: 'DDN-LOAD-RANGE', message: `${a.title}: no working day, so it counts nowhere`, key: a.key });
+            if (!n) issues.push({ code: 'SBN-LOAD-RANGE', message: `${a.title}: no working day, so it counts nowhere`, key: a.key });
             else for (let i = first; i <= last; i++) {
                 const k = tally(Math.max(from, buckets[i]!.start), Math.min(to, buckets[i]!.end), test);
                 if (k) loads[i]! += count === 'full' ? a.amount! : share(a.amount! * k, n);
@@ -192,7 +192,7 @@ export function computeLoad(resourceInputs: readonly LoadResourceInput[], looseI
         // The capacity of each bucket: whole, or on a calendar scaled by the working days over the days of the resource's week in that bucket (0 when it has none).
         const capacities = capacity === undefined ? [] : buckets.map((_, i) => business ? (ref[i] ? share(capacity * open[i]!, ref[i]!) : 0) : capacity);
         buckets.forEach((b, i) => {
-            if (capacity !== undefined && loads[i]! > capacities[i]!) issues.push({ code: 'DDN-LOAD-OVER', message: `${resource.title} is booked ${formatUnits(loads[i]!)} against a capacity of ${formatUnits(capacities[i]!)}${unit ? ' ' + unit : ''} in the ${bucket} bucket starting ${formatDay(b.start)}`, key: resource.key });
+            if (capacity !== undefined && loads[i]! > capacities[i]!) issues.push({ code: 'SBN-LOAD-OVER', message: `${resource.title} is booked ${formatUnits(loads[i]!)} against a capacity of ${formatUnits(capacities[i]!)}${unit ? ' ' + unit : ''} in the ${bucket} bucket starting ${formatDay(b.start)}`, key: resource.key });
         });
         return { key: resource.key, title: resource.title, ...(capacity !== undefined ? { capacity } : {}), ...(unit ? { unit } : {}), assignments: placed, loads, capacities, off: open.map(o => business && !o), lanes: laneEnds.length };
     });

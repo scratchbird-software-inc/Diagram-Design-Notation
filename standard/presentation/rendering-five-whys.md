@@ -163,7 +163,7 @@ chapter, not from the code.
 ## Open points for the owner
 
 1. **Words in other languages.** `Deepest level`, `supported`, `rejected` and `Owner:` are fixed English words in the drawing. A reader's
-   language is not yet applied to them. DDN has no general way to translate words drawn inside a picture; this is the same open point as for
+   language is not yet applied to them. SBN has no general way to translate words drawn inside a picture; this is the same open point as for
    the SIPOC headings, the PDCA stage titles, the DMAIC phase names and the Eight Disciplines panel names.
 2. **A loop moves the picture.** When a link goes back, its connector can reach left of the first column and the view moves the picture right
    by a transform; the rule for the amount is not written here.

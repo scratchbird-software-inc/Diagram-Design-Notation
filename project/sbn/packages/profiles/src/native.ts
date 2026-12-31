@@ -5,5 +5,5 @@ import { rulesFor } from './rules.js';
 export const nativeRules = rulesFor(nativeProfileIds);
 /** Exact native descriptors and executable rules; presentation adapters register separately. */
 export function createNativePack(registrations: PackRegistrations = {}): Pack {
-    return freezeProfileData({ manifest: freezeProfileData({ id: 'ddn-native', version: '1.0.0', api: '1.0' as const, hash: codex.sourceHashes['ddn.schema.json'] ?? '', languages: [contractVersion], defaults: [contractVersion], profiles: [...nativeProfileIds], dependencies: [], capabilities: ['ddn.native.descriptors', 'ddn.native.verification'] }), registrations: { ...registrations, profiles: nativeProfileIds.map(id => profileDescriptor(id)!), rules: [...nativeRules, ...(registrations.rules ?? [])] } });
+    return freezeProfileData({ manifest: freezeProfileData({ id: 'sbn-native', version: '1.0.0', api: '1.0' as const, hash: codex.sourceHashes['sbn.schema.json'] ?? '', languages: [contractVersion], defaults: [contractVersion], profiles: [...nativeProfileIds], dependencies: [], capabilities: ['sbn.native.descriptors', 'sbn.native.verification'] }), registrations: { ...registrations, profiles: nativeProfileIds.map(id => profileDescriptor(id)!), rules: [...nativeRules, ...(registrations.rules ?? [])] } });
 }

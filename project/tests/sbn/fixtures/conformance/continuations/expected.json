@@ -1,10 +1,10 @@
 {
-  "description": "Conformance fixtures for continuation markers (ddn-next-1, item 1.14): outcome and diagnostic codes at review level, workarea scope, and for named views the continuation labels drawn.",
+  "description": "Conformance fixtures for continuation markers (sbnd_v1.00, item 1.14): outcome and diagnostic codes at review level, workarea scope, and for named views the continuation labels drawn.",
   "cases": [
-    {"entry": "continuations.ddn", "outcome": "valid", "codes": [], "views": {
+    {"entry": "continuations.sbnd", "outcome": "valid", "codes": [], "views": {
       "Customer view": {"connectors": 3, "labels": ["places → Order", "billed to → Invoice"]},
       "No continuations": {"connectors": 0, "labels": []}}},
-    {"entry": "warnings.ddn", "outcome": "valid", "codes": ["DDN-CONTINUE-TARGET", "DDN-CONTINUE-UNSUPPORTED"], "views": {
+    {"entry": "warnings.sbnd", "outcome": "valid", "codes": ["SBN-CONTINUE-TARGET", "SBN-CONTINUE-UNSUPPORTED"], "views": {
       "Customer view": {"connectors": 1, "labels": ["places → Order"]}}}
   ]
 }

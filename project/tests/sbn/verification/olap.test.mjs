@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/olap.js')));
-const example=readFileSync('website/examples/basics/209-olap-cube.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/olap.js')));
+const example=readFileSync('website/examples/basics/209-olap-cube.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -18,7 +18,7 @@ const dim=(id,title,members,x={})=>`    element ${id} as container : ${title}\n 
 const obj=(id,title,x)=>`    element ${id} as object${title?' : '+title:''}\n        with\n${meta(x,12)}\n`;
 const measure=(id,title,aggregation,x={})=>obj(id,title,{kind:'measure',aggregation,...x});
 const fact=(id,at,values,x={})=>obj(id,x.title,{kind:'fact',at,values,...(x.note?{note:x.note}:{})});
-const view=(o,...parts)=>`version ddn-next-1\n\nview V as olap.cube@1\n    with\n        id "v"\n${Object.keys(o).length?`        projection\n            options\n${Object.entries(o).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(o,...parts)=>`version sbnd_v1.00\n\nview V as olap.cube@1\n    with\n        id "v"\n${Object.keys(o).length?`        projection\n            options\n${Object.entries(o).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const REGION=dim('D1','Region',[['Europe'],['France','Europe'],['Germany','Europe'],['Canada']]),YEAR=dim('D2','Year',[['2025'],['2026']]),PRODUCT=dim('D3','Product',[['Laptop'],['Phone']]);
 const MEASURES=measure('M1','Revenue','sum',{unit:'USD'})+measure('M2','Orders','count')+measure('M3','Margin','none',{unit:'%'});
 const ok=REGION+YEAR+measure('M1','Revenue','sum')+fact('F1','Region=France, Year=2025','Revenue=10'),OPT={rows:'Region',columns:'Year'};
@@ -60,7 +60,7 @@ test('each aggregation word, and none with one fact and with several',()=>{
 test('a fact naming a parent counts in the parent and its ancestors, in none of its children; leaf names are expected',()=>{
  const r=worked({},[...F,['Europe','2025','Phone',1000,50]]),cell=(row,col)=>r.cells[r.rows.findIndex(x=>x.name===row)][r.columns.findIndex(x=>x.name===col)];
  assert.deepEqual(cell('Europe','2025'),['1230','4','n/a']);assert.deepEqual(cell('France','2025'),['150','2','n/a']);assert.deepEqual(cell('Germany','2025'),['80','1','22']);
- assert.ok(r.issues.some(i=>i.code==='DDN-OLAP-FACT'&&!i.error&&/has children/.test(i.message)));
+ assert.ok(r.issues.some(i=>i.code==='SBN-OLAP-FACT'&&!i.error&&/has children/.test(i.message)));
 });
 test('a blank is not a zero and a subtotal over only blanks is blank',()=>{
  const r=worked({},[['France','2025','Laptop',0,0]]),cell=(row,col)=>r.cells[r.rows.findIndex(x=>x.name===row)][r.columns.findIndex(x=>x.name===col)];
@@ -72,17 +72,17 @@ test('a fact with an error or lacking a pivot dimension is left out and written'
 test('hierarchy: a parent cycle, an unknown parent and a duplicate member are errors and the tree is still drawn',()=>{
  const r=q.computeOlap([{key:'d',title:'D',kind:'dimension',members:['a','b','c','d','e']}],[{key:'a',title:'A',parent:'B',members:[]},{key:'b',title:'B',parent:'A',members:[]},{key:'c',title:'C',parent:'Nowhere',members:[]},{key:'d',title:'D1',parent:'A',members:[]},{key:'e',title:'a',members:[]}],{});
  assert.deepEqual(r.dimensions[0].members.map(m=>[m.name,m.depth]),[['A',0],['D1',1],['B',0],['C',0]]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-OLAP-MEMBER').map(i=>i.error),[true,true,true,true]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-OLAP-MEMBER').map(i=>i.error),[true,true,true,true]);
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-OLAP-VIEW',{columns:'Year'},ok],
-  ['DDN-OLAP-VIEW',{rows:'Region'},ok],
-  ['DDN-OLAP-MEASURE',OPT,ok+measure('M2','Price',undefined)],
-  ['DDN-OLAP-MEASURE',OPT,ok+obj('X1','Unfinished',{note:'no kind'})],
-  ['DDN-OLAP-FACT',OPT,ok+fact('F2',undefined,'Revenue=1')],
-  ['DDN-OLAP-FACT',OPT,ok+fact('F2','Region=France, Year=2025',undefined)],
-  ['DDN-OLAP-MEMBER',OPT,ok+`    element D9 as container : Extra\n        with\n            metadata.x_olap.kind dimension\n        element D9M0 as object\n            with\n                metadata.x_olap.kind member\n`],
+  ['SBN-OLAP-VIEW',{columns:'Year'},ok],
+  ['SBN-OLAP-VIEW',{rows:'Region'},ok],
+  ['SBN-OLAP-MEASURE',OPT,ok+measure('M2','Price',undefined)],
+  ['SBN-OLAP-MEASURE',OPT,ok+obj('X1','Unfinished',{note:'no kind'})],
+  ['SBN-OLAP-FACT',OPT,ok+fact('F2',undefined,'Revenue=1')],
+  ['SBN-OLAP-FACT',OPT,ok+fact('F2','Region=France, Year=2025',undefined)],
+  ['SBN-OLAP-MEMBER',OPT,ok+`    element D9 as container : Extra\n        with\n            metadata.x_olap.kind dimension\n        element D9M0 as object\n            with\n                metadata.x_olap.kind member\n`],
  ];
  for(const [code,o,...parts] of cases){const d=await draft(o,...parts),r=await run(o,...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
@@ -90,49 +90,49 @@ test('each wrong value is an error and each other rule gives its code and severi
  assert.deepEqual(codes(await run(OPT,ok)),[]);
  const f=(at,values)=>ok+fact('F2',at,values);
  const cases=[
-  ['DDN-OLAP-DIMENSION','error',OPT,dim('D8','Zone',[['A']],{kind:'cube'})],
-  ['DDN-OLAP-DIMENSION','warning',OPT,ok+dim('D8','region',[['Asia']])],
-  ['DDN-OLAP-DIMENSION','warning',OPT,ok+dim('D8','Product',[])],
-  ['DDN-OLAP-MEMBER','error',OPT,dim('D1','Region',[['Europe'],['France','Spain']])+YEAR+measure('M1','Revenue','sum')],
-  ['DDN-OLAP-MEMBER','error',OPT,ok+dim('D8','Zone',[['A','B'],['B','A']])],
-  ['DDN-OLAP-MEMBER','error',OPT,ok+dim('D8','Zone',[['A'],['a']])],
-  ['DDN-OLAP-MEMBER','error',OPT,ok+obj('X1','Stray',{kind:'member'})],
-  ['DDN-OLAP-MEMBER','error',OPT,ok+dim('D8','Zone',[['A',undefined,{kind:'cell'}]])],
-  ['DDN-OLAP-MEASURE','error',OPT,ok+measure('M2','Price','average')],
-  ['DDN-OLAP-MEASURE','error',OPT,ok+obj('X1','Odd',{kind:'cell'})],
-  ['DDN-OLAP-MEASURE','warning',OPT,ok+measure('M2','revenue','max')],
-  ['DDN-OLAP-MEASURE','warning',OPT,REGION+YEAR+fact('F1','Region=France, Year=2025','Revenue=1')],
-  ['DDN-OLAP-FACT','error',OPT,f('Region France, Year=2025','Revenue=5')],
-  ['DDN-OLAP-FACT','error',OPT,f('Region=France, Year=2025','Revenue 5')],
-  ['DDN-OLAP-FACT','error',OPT,f('Country=France, Year=2025','Revenue=5')],
-  ['DDN-OLAP-FACT','error',OPT,f('Region=Spain, Year=2025','Revenue=5')],
-  ['DDN-OLAP-FACT','error',OPT,f('Region=Germany, Year=2025','Profit=5')],
-  ['DDN-OLAP-FACT','error',OPT,f('Region=Germany, Year=2025','Revenue=lots')],
-  ['DDN-OLAP-FACT','error',OPT,f('Region=Germany, Region=France, Year=2025','Revenue=5')],
-  ['DDN-OLAP-FACT','error',OPT,f('Region=Germany, Year=2025','Revenue=5, Revenue=6')],
-  ['DDN-OLAP-FACT','error',OPT,f('Year=2025, Region=France','Revenue=7')],
-  ['DDN-OLAP-FACT','warning',OPT,f('Region=Europe, Year=2025','Revenue=7')],
-  ['DDN-OLAP-FACT','warning',OPT,f('Region=Germany','Revenue=7')],
-  ['DDN-OLAP-VIEW','error',{rows:'Country',columns:'Year'},ok],
-  ['DDN-OLAP-VIEW','error',{rows:'Region',columns:'Region'},ok],
-  ['DDN-OLAP-VIEW','error',{...OPT,slice:'Shop=North'},ok],
-  ['DDN-OLAP-VIEW','error',{...OPT,slice:'Region=France'},ok],
-  ['DDN-OLAP-VIEW','error',{...OPT,slice:'Product Laptop'},ok],
-  ['DDN-OLAP-VIEW','error',{...OPT,measures:'Profit'},ok],
-  ['DDN-OLAP-VIEW','error',{...OPT,measures:'Revenue, Revenue'},ok],
-  ['DDN-OLAP-VIEW','error',{...OPT,show_totals:'sometimes'},ok],
-  ['DDN-OLAP-OUTSIDE','error',OPT,ok+dim('D8','Zone',[['A',undefined,{kind:'fact'}]])],
-  ['DDN-OLAP-OUTSIDE','error',OPT,ok+dim('D8','Zone',[['B',undefined,{kind:'measure'}]])],
-  ['DDN-OLAP-EMPTY','warning',OPT,REGION+YEAR+measure('M1','Revenue','sum')],
+  ['SBN-OLAP-DIMENSION','error',OPT,dim('D8','Zone',[['A']],{kind:'cube'})],
+  ['SBN-OLAP-DIMENSION','warning',OPT,ok+dim('D8','region',[['Asia']])],
+  ['SBN-OLAP-DIMENSION','warning',OPT,ok+dim('D8','Product',[])],
+  ['SBN-OLAP-MEMBER','error',OPT,dim('D1','Region',[['Europe'],['France','Spain']])+YEAR+measure('M1','Revenue','sum')],
+  ['SBN-OLAP-MEMBER','error',OPT,ok+dim('D8','Zone',[['A','B'],['B','A']])],
+  ['SBN-OLAP-MEMBER','error',OPT,ok+dim('D8','Zone',[['A'],['a']])],
+  ['SBN-OLAP-MEMBER','error',OPT,ok+obj('X1','Stray',{kind:'member'})],
+  ['SBN-OLAP-MEMBER','error',OPT,ok+dim('D8','Zone',[['A',undefined,{kind:'cell'}]])],
+  ['SBN-OLAP-MEASURE','error',OPT,ok+measure('M2','Price','average')],
+  ['SBN-OLAP-MEASURE','error',OPT,ok+obj('X1','Odd',{kind:'cell'})],
+  ['SBN-OLAP-MEASURE','warning',OPT,ok+measure('M2','revenue','max')],
+  ['SBN-OLAP-MEASURE','warning',OPT,REGION+YEAR+fact('F1','Region=France, Year=2025','Revenue=1')],
+  ['SBN-OLAP-FACT','error',OPT,f('Region France, Year=2025','Revenue=5')],
+  ['SBN-OLAP-FACT','error',OPT,f('Region=France, Year=2025','Revenue 5')],
+  ['SBN-OLAP-FACT','error',OPT,f('Country=France, Year=2025','Revenue=5')],
+  ['SBN-OLAP-FACT','error',OPT,f('Region=Spain, Year=2025','Revenue=5')],
+  ['SBN-OLAP-FACT','error',OPT,f('Region=Germany, Year=2025','Profit=5')],
+  ['SBN-OLAP-FACT','error',OPT,f('Region=Germany, Year=2025','Revenue=lots')],
+  ['SBN-OLAP-FACT','error',OPT,f('Region=Germany, Region=France, Year=2025','Revenue=5')],
+  ['SBN-OLAP-FACT','error',OPT,f('Region=Germany, Year=2025','Revenue=5, Revenue=6')],
+  ['SBN-OLAP-FACT','error',OPT,f('Year=2025, Region=France','Revenue=7')],
+  ['SBN-OLAP-FACT','warning',OPT,f('Region=Europe, Year=2025','Revenue=7')],
+  ['SBN-OLAP-FACT','warning',OPT,f('Region=Germany','Revenue=7')],
+  ['SBN-OLAP-VIEW','error',{rows:'Country',columns:'Year'},ok],
+  ['SBN-OLAP-VIEW','error',{rows:'Region',columns:'Region'},ok],
+  ['SBN-OLAP-VIEW','error',{...OPT,slice:'Shop=North'},ok],
+  ['SBN-OLAP-VIEW','error',{...OPT,slice:'Region=France'},ok],
+  ['SBN-OLAP-VIEW','error',{...OPT,slice:'Product Laptop'},ok],
+  ['SBN-OLAP-VIEW','error',{...OPT,measures:'Profit'},ok],
+  ['SBN-OLAP-VIEW','error',{...OPT,measures:'Revenue, Revenue'},ok],
+  ['SBN-OLAP-VIEW','error',{...OPT,show_totals:'sometimes'},ok],
+  ['SBN-OLAP-OUTSIDE','error',OPT,ok+dim('D8','Zone',[['A',undefined,{kind:'fact'}]])],
+  ['SBN-OLAP-OUTSIDE','error',OPT,ok+dim('D8','Zone',[['B',undefined,{kind:'measure'}]])],
+  ['SBN-OLAP-EMPTY','warning',OPT,REGION+YEAR+measure('M1','Revenue','sum')],
  ];
  for(const [code,severity,o,...parts] of cases){const r=await run(o,...parts),d=await draft(o,...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view({}),'review');assert.ok(codes(none).includes('DDN-OLAP-EMPTY'));
+ const none=await verify(view({}),'review');assert.ok(codes(none).includes('SBN-OLAP-EMPTY'));
 });
 test('a dimension in a dimension and an object in an object are reported',async()=>{
  const nested=`    element D as container : Outer\n        with\n${meta({kind:'dimension'},12)}\n        element E as container : Inner\n            with\n${meta({kind:'dimension'},16)}\n`;
- assert.ok(codes(await run({rows:'Outer'},nested)).includes('DDN-OLAP-OUTSIDE'));
+ assert.ok(codes(await run({rows:'Outer'},nested)).includes('SBN-OLAP-OUTSIDE'));
  const r=q.computeOlap([{key:'d',title:'D',kind:'dimension',members:['a']}],[{key:'a',title:'A',kind:'member',members:['b']},{key:'b',title:'B',kind:'member',members:[]}],{});
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-OLAP-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-OLAP-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
 });
 test('there is no diagnostic about the size, the sparsity or the design of a cube, and nothing is inferred',async()=>{
  const r=await run({...OPT,measures:'Revenue'},ok);assert.deepEqual(codes(r),[]);

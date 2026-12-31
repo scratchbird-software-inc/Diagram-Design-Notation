@@ -41,7 +41,7 @@ export interface PublishRefInput {
     readonly kind?: unknown;
     readonly note?: unknown;
 }
-export type PublishCode = 'DDN-PUBLISH-KIND' | 'DDN-PUBLISH-TOPIC' | 'DDN-PUBLISH-PROFILE' | 'DDN-PUBLISH-REQUIRED' | 'DDN-PUBLISH-POLICY' | 'DDN-PUBLISH-WORDS' | 'DDN-PUBLISH-LINK' | 'DDN-PUBLISH-LOSS' | 'DDN-PUBLISH-UNRESOLVED' | 'DDN-PUBLISH-DUPLICATE' | 'DDN-PUBLISH-UNUSED' | 'DDN-PUBLISH-OUTSIDE' | 'DDN-PUBLISH-EMPTY' | 'DDN-PUBLISH-LIMIT';
+export type PublishCode = 'SBN-PUBLISH-KIND' | 'SBN-PUBLISH-TOPIC' | 'SBN-PUBLISH-PROFILE' | 'SBN-PUBLISH-REQUIRED' | 'SBN-PUBLISH-POLICY' | 'SBN-PUBLISH-WORDS' | 'SBN-PUBLISH-LINK' | 'SBN-PUBLISH-LOSS' | 'SBN-PUBLISH-UNRESOLVED' | 'SBN-PUBLISH-DUPLICATE' | 'SBN-PUBLISH-UNUSED' | 'SBN-PUBLISH-OUTSIDE' | 'SBN-PUBLISH-EMPTY' | 'SBN-PUBLISH-LIMIT';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface PublishIssue {
     readonly code: PublishCode;

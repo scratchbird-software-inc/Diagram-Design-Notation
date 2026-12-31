@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:iso_bar"
     with
@@ -162,9 +162,9 @@ publication "publication:iso_multiseries_bar"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.iso-charts::capacity.web" as "record"
+element "sbn.examples.iso-charts::capacity.web" as "record"
     with
-        id "ddn.examples.iso-charts::capacity.web"
+        id "sbn.examples.iso-charts::capacity.web"
         title "Web tier"
         metadata
             x_record
@@ -174,9 +174,9 @@ element "ddn.examples.iso-charts::capacity.web" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::capacity.api" as "record"
+element "sbn.examples.iso-charts::capacity.api" as "record"
     with
-        id "ddn.examples.iso-charts::capacity.api"
+        id "sbn.examples.iso-charts::capacity.api"
         title "API tier"
         metadata
             x_record
@@ -186,9 +186,9 @@ element "ddn.examples.iso-charts::capacity.api" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::capacity.db" as "record"
+element "sbn.examples.iso-charts::capacity.db" as "record"
     with
-        id "ddn.examples.iso-charts::capacity.db"
+        id "sbn.examples.iso-charts::capacity.db"
         title "Database tier"
         metadata
             x_record
@@ -198,9 +198,9 @@ element "ddn.examples.iso-charts::capacity.db" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::capacity.cache" as "record"
+element "sbn.examples.iso-charts::capacity.cache" as "record"
     with
-        id "ddn.examples.iso-charts::capacity.cache"
+        id "sbn.examples.iso-charts::capacity.cache"
         title "Cache tier"
         metadata
             x_record
@@ -210,9 +210,9 @@ element "ddn.examples.iso-charts::capacity.cache" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.a_q1" as "record"
+element "sbn.examples.iso-charts::throughput.a_q1" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.a_q1"
+        id "sbn.examples.iso-charts::throughput.a_q1"
         title "Line A / Q1"
         metadata
             x_record
@@ -222,9 +222,9 @@ element "ddn.examples.iso-charts::throughput.a_q1" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.a_q2" as "record"
+element "sbn.examples.iso-charts::throughput.a_q2" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.a_q2"
+        id "sbn.examples.iso-charts::throughput.a_q2"
         title "Line A / Q2"
         metadata
             x_record
@@ -234,9 +234,9 @@ element "ddn.examples.iso-charts::throughput.a_q2" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.a_q3" as "record"
+element "sbn.examples.iso-charts::throughput.a_q3" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.a_q3"
+        id "sbn.examples.iso-charts::throughput.a_q3"
         title "Line A / Q3"
         metadata
             x_record
@@ -246,9 +246,9 @@ element "ddn.examples.iso-charts::throughput.a_q3" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.a_q4" as "record"
+element "sbn.examples.iso-charts::throughput.a_q4" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.a_q4"
+        id "sbn.examples.iso-charts::throughput.a_q4"
         title "Line A / Q4"
         metadata
             x_record
@@ -258,9 +258,9 @@ element "ddn.examples.iso-charts::throughput.a_q4" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.b_q1" as "record"
+element "sbn.examples.iso-charts::throughput.b_q1" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.b_q1"
+        id "sbn.examples.iso-charts::throughput.b_q1"
         title "Line B / Q1"
         metadata
             x_record
@@ -270,9 +270,9 @@ element "ddn.examples.iso-charts::throughput.b_q1" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.b_q2" as "record"
+element "sbn.examples.iso-charts::throughput.b_q2" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.b_q2"
+        id "sbn.examples.iso-charts::throughput.b_q2"
         title "Line B / Q2"
         metadata
             x_record
@@ -282,9 +282,9 @@ element "ddn.examples.iso-charts::throughput.b_q2" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.b_q3" as "record"
+element "sbn.examples.iso-charts::throughput.b_q3" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.b_q3"
+        id "sbn.examples.iso-charts::throughput.b_q3"
         title "Line B / Q3"
         metadata
             x_record
@@ -294,9 +294,9 @@ element "ddn.examples.iso-charts::throughput.b_q3" as "record"
                 unit "req/s"
 
 
-element "ddn.examples.iso-charts::throughput.b_q4" as "record"
+element "sbn.examples.iso-charts::throughput.b_q4" as "record"
     with
-        id "ddn.examples.iso-charts::throughput.b_q4"
+        id "sbn.examples.iso-charts::throughput.b_q4"
         title "Line B / Q4"
         metadata
             x_record
@@ -323,13 +323,13 @@ view "iso_bar" as "chart.basic@1"
             options
                 records
                     item
-                        id "ddn.examples.iso-charts::capacity.web"
+                        id "sbn.examples.iso-charts::capacity.web"
                     item
-                        id "ddn.examples.iso-charts::capacity.api"
+                        id "sbn.examples.iso-charts::capacity.api"
                     item
-                        id "ddn.examples.iso-charts::capacity.db"
+                        id "sbn.examples.iso-charts::capacity.db"
                     item
-                        id "ddn.examples.iso-charts::capacity.cache"
+                        id "sbn.examples.iso-charts::capacity.cache"
                 mark "bar"
                 x "metadata.x_record.tier"
                 y "metadata.x_record.value"
@@ -357,13 +357,13 @@ view "iso_pie" as "chart.basic@1"
             options
                 records
                     item
-                        id "ddn.examples.iso-charts::capacity.web"
+                        id "sbn.examples.iso-charts::capacity.web"
                     item
-                        id "ddn.examples.iso-charts::capacity.api"
+                        id "sbn.examples.iso-charts::capacity.api"
                     item
-                        id "ddn.examples.iso-charts::capacity.db"
+                        id "sbn.examples.iso-charts::capacity.db"
                     item
-                        id "ddn.examples.iso-charts::capacity.cache"
+                        id "sbn.examples.iso-charts::capacity.cache"
                 mark "pie"
                 x "metadata.x_record.tier"
                 y "metadata.x_record.value"
@@ -391,13 +391,13 @@ view "iso_donut" as "chart.basic@1"
             options
                 records
                     item
-                        id "ddn.examples.iso-charts::capacity.web"
+                        id "sbn.examples.iso-charts::capacity.web"
                     item
-                        id "ddn.examples.iso-charts::capacity.api"
+                        id "sbn.examples.iso-charts::capacity.api"
                     item
-                        id "ddn.examples.iso-charts::capacity.db"
+                        id "sbn.examples.iso-charts::capacity.db"
                     item
-                        id "ddn.examples.iso-charts::capacity.cache"
+                        id "sbn.examples.iso-charts::capacity.cache"
                 mark "donut"
                 x "metadata.x_record.tier"
                 y "metadata.x_record.value"
@@ -425,13 +425,13 @@ view "iso_area" as "chart.basic@1"
             options
                 records
                     item
-                        id "ddn.examples.iso-charts::capacity.web"
+                        id "sbn.examples.iso-charts::capacity.web"
                     item
-                        id "ddn.examples.iso-charts::capacity.api"
+                        id "sbn.examples.iso-charts::capacity.api"
                     item
-                        id "ddn.examples.iso-charts::capacity.db"
+                        id "sbn.examples.iso-charts::capacity.db"
                     item
-                        id "ddn.examples.iso-charts::capacity.cache"
+                        id "sbn.examples.iso-charts::capacity.cache"
                 mark "area"
                 x "metadata.x_record.tier"
                 y "metadata.x_record.value"
@@ -459,13 +459,13 @@ view "iso_treemap" as "chart.treemap@1"
             options
                 records
                     item
-                        id "ddn.examples.iso-charts::capacity.web"
+                        id "sbn.examples.iso-charts::capacity.web"
                     item
-                        id "ddn.examples.iso-charts::capacity.api"
+                        id "sbn.examples.iso-charts::capacity.api"
                     item
-                        id "ddn.examples.iso-charts::capacity.db"
+                        id "sbn.examples.iso-charts::capacity.db"
                     item
-                        id "ddn.examples.iso-charts::capacity.cache"
+                        id "sbn.examples.iso-charts::capacity.cache"
                 mark "treemap"
                 x "metadata.x_record.tier"
                 y "metadata.x_record.value"
@@ -493,21 +493,21 @@ view "iso_multiseries_bar" as "chart.quality@1"
             options
                 records
                     item
-                        id "ddn.examples.iso-charts::throughput.a_q1"
+                        id "sbn.examples.iso-charts::throughput.a_q1"
                     item
-                        id "ddn.examples.iso-charts::throughput.a_q2"
+                        id "sbn.examples.iso-charts::throughput.a_q2"
                     item
-                        id "ddn.examples.iso-charts::throughput.a_q3"
+                        id "sbn.examples.iso-charts::throughput.a_q3"
                     item
-                        id "ddn.examples.iso-charts::throughput.a_q4"
+                        id "sbn.examples.iso-charts::throughput.a_q4"
                     item
-                        id "ddn.examples.iso-charts::throughput.b_q1"
+                        id "sbn.examples.iso-charts::throughput.b_q1"
                     item
-                        id "ddn.examples.iso-charts::throughput.b_q2"
+                        id "sbn.examples.iso-charts::throughput.b_q2"
                     item
-                        id "ddn.examples.iso-charts::throughput.b_q3"
+                        id "sbn.examples.iso-charts::throughput.b_q3"
                     item
-                        id "ddn.examples.iso-charts::throughput.b_q4"
+                        id "sbn.examples.iso-charts::throughput.b_q4"
                 mark "bar"
                 x "metadata.x_record.quarter"
                 y "metadata.x_record.value"

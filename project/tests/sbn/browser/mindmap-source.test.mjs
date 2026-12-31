@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = file => import(pathToFileURL(resolve(output, 'ddn/packages', file)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = file => import(pathToFileURL(resolve(output, 'sbn/packages', file)));
 const { createRuntime, createNativeRuntimeOptions } = await load('runtime/src/native.js');
 const { createNativeCommandPack, createCommandService } = await load('runtime/src/commands.js');
 const { mindmapSource } = await load('designer/src/mindmap-source.js');
@@ -28,7 +28,7 @@ erd Sales
 `;
 async function fixture(text = source) {
     const options = createNativeRuntimeOptions(), runtime = createRuntime({ ...options, packs: [...options.packs, createNativeCommandPack()] });
-    const opened = await runtime.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: 'one', encoding: 'utf-8', writable: true }] });
+    const opened = await runtime.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: 'one', encoding: 'utf-8', writable: true }] });
     assert.ok(opened.snapshot, JSON.stringify(opened.diagnostics));
     const all = listRecords(opened.snapshot.normalized), view = all.find(item => item.kind === 'view' && item.record.name === 'Plan');
     const root = all.find(item => item.kind === 'definition' && item.record.title === 'Plan');
@@ -59,7 +59,7 @@ test('compact mindmap materialization preserves identities, note bodies, other v
 });
 test('an external view keeps its reference to the generated central topic after a fresh reload', async () => {
     const initial = await fixture(), id = initial.root.ref.id; initial.runtime.destroy();
-    const appended = source + '\nview Related as ddn@1\n    use ' + id + '\n';
+    const appended = source + '\nview Related as sbn@1\n    use ' + id + '\n';
     const f = await fixture(appended);
     try {
         const draft = mindmapSource(f.runtime, f.view.ref); draft.materialize();
@@ -82,15 +82,15 @@ test('materialization is staged and denied edits leave compact source untouched'
 test('qualified references and new note names use the actual destination file', async () => {
     const options = createNativeRuntimeOptions(), runtime = createRuntime(options);
     try {
-        const opened = await runtime.open({ entry: 'sub/map.ddn', files: [
-            { id: 'sub/map.ddn', text: 'include "../topics.ddn"\nmindmap Plan\n    Local\n    use "../topics.ddn"::Shared\n    connect Local to "../topics.ddn"::Shared as assoc\n', revision: 'one', encoding: 'utf-8', writable: true },
-            { id: 'topics.ddn', text: 'element Shared as object\nelement Note as object\nelement "mindmap-note" as object\n', revision: 'one', encoding: 'utf-8', writable: true },
+        const opened = await runtime.open({ entry: 'sub/map.sbnd', files: [
+            { id: 'sub/map.sbnd', text: 'include "../topics.sbnd"\nmindmap Plan\n    Local\n    use "../topics.sbnd"::Shared\n    connect Local to "../topics.sbnd"::Shared as assoc\n', revision: 'one', encoding: 'utf-8', writable: true },
+            { id: 'topics.sbnd', text: 'element Shared as object\nelement Note as object\nelement "mindmap-note" as object\n', revision: 'one', encoding: 'utf-8', writable: true },
         ] });
         assert.ok(opened.snapshot, JSON.stringify(opened.diagnostics));
         const all = listRecords(opened.snapshot.normalized), view = all.find(item => item.kind === 'view'), shared = all.find(item => item.record.name === 'Shared');
-        const draft = mindmapSource(runtime, view.ref); assert.equal(draft.reference(shared.ref), '"../topics.ddn"::"Shared"');
+        const draft = mindmapSource(runtime, view.ref); assert.equal(draft.reference(shared.ref), '"../topics.sbnd"::"Shared"');
         assert.equal(draft.unique('Note', shared.file), 'Note 2'); assert.equal(draft.unique('mindmap-note', shared.file), 'mindmap-note 2');
-        draft.materialize(); assert.match(draft.source.files[0].text, /use "\.\.\/topics\.ddn"::"Shared"/);
+        draft.materialize(); assert.match(draft.source.files[0].text, /use "\.\.\/topics\.sbnd"::"Shared"/);
         const fresh = decodeSources(draft.source); assert.ok(!fresh.diagnostics.some(item => item.code === 'reference.unresolved'), JSON.stringify(fresh.diagnostics));
     } finally { runtime.destroy(); }
 });

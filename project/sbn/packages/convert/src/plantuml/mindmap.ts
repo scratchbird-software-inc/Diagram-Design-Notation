@@ -1,4 +1,4 @@
-// PlantUML mindmap diagram → DDN mind map (mindmap.basic@1): one root topic, each branch joined to its parent by an association.
+// PlantUML mindmap diagram → SBN mind map (mindmap.basic@1): one root topic, each branch joined to its parent by an association.
 // The outline reader here is shared with the WBS converter (wbs.ts), which reads the same `*` / `+` / `-` level notation.
 import { Names, q, Writer, type ConversionResult, type Line, type Notes } from '../common.js';
 import type { Context } from './common.js';
@@ -49,7 +49,7 @@ export function readOutline(lines: Line[], notes: Notes, kind: string): Outline 
         if (!bullet && !/^\s/.test(rawLine)) { indentStack.length = 0; indentStack.push({ indent: 0, level }); }
         if (colour) notes.dropped(n, `Colour ${colour} not carried`);
         if (boxless) notes.dropped(n, 'Boxless topic (_) is drawn as a normal topic');
-        if (dir) kind === 'mindmap' ? notes.dropped(n, `"${dir}" direction mark not carried`) : notes.approximated(n, `"${dir}" direction mark not carried; a DDN work breakdown tree always grows downward`);
+        if (dir) kind === 'mindmap' ? notes.dropped(n, `"${dir}" direction mark not carried`) : notes.approximated(n, `"${dir}" direction mark not carried; a SBN work breakdown tree always grows downward`);
         if (multi) {
             const parts: string[] = [];
             let cur = body, endLine = n;
@@ -69,7 +69,7 @@ export function readOutline(lines: Line[], notes: Notes, kind: string): Outline 
         if (skipLevel !== undefined) { if (level > skipLevel) { notes.unsupported(n, `Skipped (it belongs to a second root): ${text}`); continue; } skipLevel = undefined; }
         while (stack.length && stack[stack.length - 1]!.level >= level) stack.pop();
         const parent = stack[stack.length - 1];
-        if (!parent && root) { notes.unsupported(n, `"${text}" is a second root; a DDN ${kind === 'mindmap' ? 'mind map' : 'work breakdown'} has one root, so it and its branches are left out`); skipLevel = level; continue; }
+        if (!parent && root) { notes.unsupported(n, `"${text}" is a second root; a SBN ${kind === 'mindmap' ? 'mind map' : 'work breakdown'} has one root, so it and its branches are left out`); skipLevel = level; continue; }
         const node: OutlineNode = { id: nodes.length, text, level, ...(parent ? { parent } : {}), line: n };
         if (parent && level > parent.level + 1) notes.approximated(n, `"${text}" skips a level; it is placed under "${parent.text}"`);
         if (!parent) {
@@ -91,7 +91,7 @@ export function readOutline(lines: Line[], notes: Notes, kind: string): Outline 
 export function fromPlantUmlMindmap(lines: Line[], context: Context): ConversionResult {
     const notes = context.notes;
     const { nodes, root } = readOutline(lines, notes, 'mindmap');
-    if (!root) return { ddn: '', diagram: 'mindmap', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The mindmap has no topics, so there is nothing to draw' }] };
+    if (!root) return { sbn: '', diagram: 'mindmap', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The mindmap has no topics, so there is nothing to draw' }] };
     if (context.header || context.footer) notes.dropped(lines[0]?.n ?? 0, 'Header or footer not carried');
     const names = new Names(), out = new Writer();
     const ids = new Map(nodes.map(t => [t, names.fresh(t.text)]));
@@ -110,5 +110,5 @@ export function fromPlantUmlMindmap(lines: Line[], context: Context): Conversion
         const id = routed.get(t);
         if (id) out.line(1, `use ${q(id)} named ${q('appearance:' + id)}`).line(2, 'with').block(3, { id: 'appearance:' + id, 'route.source_side': t.side === 'left' ? 'west' : 'east' });
     }
-    return { ddn: out.toString(), diagram: 'mindmap', profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram: 'mindmap', profile: PROFILE, report: notes.list };
 }

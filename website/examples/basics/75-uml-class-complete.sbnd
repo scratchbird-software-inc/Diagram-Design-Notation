@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:associations"
     with
@@ -32,26 +32,26 @@ publication "publication:classifiers"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.umlclass::fleet.company.name" as "field"
+element "sbn.examples.umlclass::fleet.company.name" as "field"
     with
-        id "ddn.examples.umlclass::fleet.company.name"
+        id "sbn.examples.umlclass::fleet.company.name"
         title "name"
         properties
             datatype "string"
         content
             parent
-                id "ddn.examples.umlclass::fleet.company"
+                id "sbn.examples.umlclass::fleet.company"
             ordinal 0
             datatype "string"
 
 
-element "ddn.examples.umlclass::fleet.company" as "uml.class"
+element "sbn.examples.umlclass::fleet.company" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.company"
+        id "sbn.examples.umlclass::fleet.company"
         title "Company"
         members
             item
-                id "ddn.examples.umlclass::fleet.company.name"
+                id "sbn.examples.umlclass::fleet.company.name"
         data
             columns
                 item
@@ -82,22 +82,22 @@ element "ddn.examples.umlclass::fleet.company" as "uml.class"
                     item null
 
 
-element "ddn.examples.umlclass::fleet.person.name" as "field"
+element "sbn.examples.umlclass::fleet.person.name" as "field"
     with
-        id "ddn.examples.umlclass::fleet.person.name"
+        id "sbn.examples.umlclass::fleet.person.name"
         title "name"
         properties
             datatype "string"
         content
             parent
-                id "ddn.examples.umlclass::fleet.person"
+                id "sbn.examples.umlclass::fleet.person"
             ordinal 0
             datatype "string"
 
 
-element "ddn.examples.umlclass::fleet.person.age" as "field"
+element "sbn.examples.umlclass::fleet.person.age" as "field"
     with
-        id "ddn.examples.umlclass::fleet.person.age"
+        id "sbn.examples.umlclass::fleet.person.age"
         title "age"
         metadata
             x_member
@@ -106,19 +106,19 @@ element "ddn.examples.umlclass::fleet.person.age" as "field"
                 visibility "private"
         content
             parent
-                id "ddn.examples.umlclass::fleet.person"
+                id "sbn.examples.umlclass::fleet.person"
             ordinal 1
 
 
-element "ddn.examples.umlclass::fleet.person" as "uml.class"
+element "sbn.examples.umlclass::fleet.person" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.person"
+        id "sbn.examples.umlclass::fleet.person"
         title "Person"
         members
             item
-                id "ddn.examples.umlclass::fleet.person.name"
+                id "sbn.examples.umlclass::fleet.person.name"
             item
-                id "ddn.examples.umlclass::fleet.person.age"
+                id "sbn.examples.umlclass::fleet.person.age"
         data
             columns
                 item
@@ -156,41 +156,41 @@ element "ddn.examples.umlclass::fleet.person" as "uml.class"
                     item null
 
 
-element "ddn.examples.umlclass::fleet.employment.started" as "field"
+element "sbn.examples.umlclass::fleet.employment.started" as "field"
     with
-        id "ddn.examples.umlclass::fleet.employment.started"
+        id "sbn.examples.umlclass::fleet.employment.started"
         title "started"
         properties
             datatype "date"
         content
             parent
-                id "ddn.examples.umlclass::fleet.employment"
+                id "sbn.examples.umlclass::fleet.employment"
             ordinal 0
             datatype "date"
 
 
-element "ddn.examples.umlclass::fleet.employment.grade" as "field"
+element "sbn.examples.umlclass::fleet.employment.grade" as "field"
     with
-        id "ddn.examples.umlclass::fleet.employment.grade"
+        id "sbn.examples.umlclass::fleet.employment.grade"
         title "grade"
         properties
             datatype "string"
         content
             parent
-                id "ddn.examples.umlclass::fleet.employment"
+                id "sbn.examples.umlclass::fleet.employment"
             ordinal 1
             datatype "string"
 
 
-element "ddn.examples.umlclass::fleet.employment" as "uml.class"
+element "sbn.examples.umlclass::fleet.employment" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.employment"
+        id "sbn.examples.umlclass::fleet.employment"
         title "Employment"
         members
             item
-                id "ddn.examples.umlclass::fleet.employment.started"
+                id "sbn.examples.umlclass::fleet.employment.started"
             item
-                id "ddn.examples.umlclass::fleet.employment.grade"
+                id "sbn.examples.umlclass::fleet.employment.grade"
         data
             columns
                 item
@@ -228,51 +228,51 @@ element "ddn.examples.umlclass::fleet.employment" as "uml.class"
                     item null
 
 
-element "ddn.examples.umlclass::fleet.vehicle" as "uml.class"
+element "sbn.examples.umlclass::fleet.vehicle" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.vehicle"
+        id "sbn.examples.umlclass::fleet.vehicle"
         title "Vehicle"
 
 
-element "ddn.examples.umlclass::fleet.car" as "uml.class"
+element "sbn.examples.umlclass::fleet.car" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.car"
+        id "sbn.examples.umlclass::fleet.car"
         title "Car"
 
 
-element "ddn.examples.umlclass::fleet.van" as "uml.class"
+element "sbn.examples.umlclass::fleet.van" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.van"
+        id "sbn.examples.umlclass::fleet.van"
         title "Van"
 
 
-element "ddn.examples.umlclass::fleet.engine" as "uml.class"
+element "sbn.examples.umlclass::fleet.engine" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.engine"
+        id "sbn.examples.umlclass::fleet.engine"
         title "Engine"
 
 
-element "ddn.examples.umlclass::fleet.shipment" as "uml.class"
+element "sbn.examples.umlclass::fleet.shipment" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.shipment"
+        id "sbn.examples.umlclass::fleet.shipment"
         title "Shipment"
 
 
-element "ddn.examples.umlclass::fleet.product" as "uml.class"
+element "sbn.examples.umlclass::fleet.product" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.product"
+        id "sbn.examples.umlclass::fleet.product"
         title "Product"
 
 
-element "ddn.examples.umlclass::fleet.warehouse" as "uml.class"
+element "sbn.examples.umlclass::fleet.warehouse" as "uml.class"
     with
-        id "ddn.examples.umlclass::fleet.warehouse"
+        id "sbn.examples.umlclass::fleet.warehouse"
         title "Warehouse"
 
 
-relation "ddn.examples.umlclass::fleet.employs" as "uml.association"
+relation "sbn.examples.umlclass::fleet.employs" as "uml.association"
     with
-        id "ddn.examples.umlclass::fleet.employs"
+        id "sbn.examples.umlclass::fleet.employs"
         title "employs"
         metadata
             x_endlabels
@@ -286,10 +286,10 @@ relation "ddn.examples.umlclass::fleet.employs" as "uml.association"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.company"
+                    id "sbn.examples.umlclass::fleet.company"
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.person"
+                    id "sbn.examples.umlclass::fleet.person"
         qualifiers
             target
                 mark "hollow-diamond"
@@ -303,9 +303,9 @@ relation "ddn.examples.umlclass::fleet.employs" as "uml.association"
                 format "plain"
 
 
-relation "ddn.examples.umlclass::fleet.powered" as "uml.association"
+relation "sbn.examples.umlclass::fleet.powered" as "uml.association"
     with
-        id "ddn.examples.umlclass::fleet.powered"
+        id "sbn.examples.umlclass::fleet.powered"
         title "powered by"
         properties
             source_mark "diamond"
@@ -313,10 +313,10 @@ relation "ddn.examples.umlclass::fleet.powered" as "uml.association"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.car"
+                    id "sbn.examples.umlclass::fleet.car"
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.engine"
+                    id "sbn.examples.umlclass::fleet.engine"
         qualifiers
             source
                 mark "diamond"
@@ -324,47 +324,47 @@ relation "ddn.examples.umlclass::fleet.powered" as "uml.association"
                 mark "open"
 
 
-relation "ddn.examples.umlclass::fleet.works" as "uml.association"
+relation "sbn.examples.umlclass::fleet.works" as "uml.association"
     with
-        id "ddn.examples.umlclass::fleet.works"
+        id "sbn.examples.umlclass::fleet.works"
         title "works in"
         metadata
             x_association_class
                 class
-                    id "ddn.examples.umlclass::fleet.employment"
+                    id "sbn.examples.umlclass::fleet.employment"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.person"
+                    id "sbn.examples.umlclass::fleet.person"
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.warehouse"
+                    id "sbn.examples.umlclass::fleet.warehouse"
 
 
-relation "ddn.examples.umlclass::fleet.stocks" as "uml.association"
+relation "sbn.examples.umlclass::fleet.stocks" as "uml.association"
     with
-        id "ddn.examples.umlclass::fleet.stocks"
+        id "sbn.examples.umlclass::fleet.stocks"
         title "stocks"
         metadata
             x_nary
                 ends
                     item
                         element
-                            id "ddn.examples.umlclass::fleet.warehouse"
+                            id "sbn.examples.umlclass::fleet.warehouse"
                         role "stocks"
                         multiplicity "1..*"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.shipment"
+                    id "sbn.examples.umlclass::fleet.shipment"
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.product"
+                    id "sbn.examples.umlclass::fleet.product"
 
 
-relation "ddn.examples.umlclass::fleet.gen_car" as "uml.generalization"
+relation "sbn.examples.umlclass::fleet.gen_car" as "uml.generalization"
     with
-        id "ddn.examples.umlclass::fleet.gen_car"
+        id "sbn.examples.umlclass::fleet.gen_car"
         title "Generalization"
         metadata
             x_genset
@@ -374,15 +374,15 @@ relation "ddn.examples.umlclass::fleet.gen_car" as "uml.generalization"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.car"
+                    id "sbn.examples.umlclass::fleet.car"
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.vehicle"
+                    id "sbn.examples.umlclass::fleet.vehicle"
 
 
-relation "ddn.examples.umlclass::fleet.gen_van" as "uml.generalization"
+relation "sbn.examples.umlclass::fleet.gen_van" as "uml.generalization"
     with
-        id "ddn.examples.umlclass::fleet.gen_van"
+        id "sbn.examples.umlclass::fleet.gen_van"
         title "Generalization"
         metadata
             x_genset
@@ -392,15 +392,15 @@ relation "ddn.examples.umlclass::fleet.gen_van" as "uml.generalization"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.van"
+                    id "sbn.examples.umlclass::fleet.van"
             item
                 definition
-                    id "ddn.examples.umlclass::fleet.vehicle"
+                    id "sbn.examples.umlclass::fleet.vehicle"
 
 
-element "ddn.examples.umlclass::library.catalog.size" as "field"
+element "sbn.examples.umlclass::library.catalog.size" as "field"
     with
-        id "ddn.examples.umlclass::library.catalog.size"
+        id "sbn.examples.umlclass::library.catalog.size"
         title "size"
         metadata
             x_member
@@ -408,13 +408,13 @@ element "ddn.examples.umlclass::library.catalog.size" as "field"
                 derived true
         content
             parent
-                id "ddn.examples.umlclass::library.catalog"
+                id "sbn.examples.umlclass::library.catalog"
             ordinal 0
 
 
-element "ddn.examples.umlclass::library.catalog.items" as "field"
+element "sbn.examples.umlclass::library.catalog.items" as "field"
     with
-        id "ddn.examples.umlclass::library.catalog.items"
+        id "sbn.examples.umlclass::library.catalog.items"
         title "items"
         metadata
             x_member
@@ -425,13 +425,13 @@ element "ddn.examples.umlclass::library.catalog.items" as "field"
                     item "unique"
         content
             parent
-                id "ddn.examples.umlclass::library.catalog"
+                id "sbn.examples.umlclass::library.catalog"
             ordinal 1
 
 
-element "ddn.examples.umlclass::library.catalog.find" as "field"
+element "sbn.examples.umlclass::library.catalog.find" as "field"
     with
-        id "ddn.examples.umlclass::library.catalog.find"
+        id "sbn.examples.umlclass::library.catalog.find"
         title "find"
         metadata
             x_member
@@ -439,13 +439,13 @@ element "ddn.examples.umlclass::library.catalog.find" as "field"
                 visibility "public"
         content
             parent
-                id "ddn.examples.umlclass::library.catalog"
+                id "sbn.examples.umlclass::library.catalog"
             ordinal 2
 
 
-element "ddn.examples.umlclass::library.catalog" as "uml.class"
+element "sbn.examples.umlclass::library.catalog" as "uml.class"
     with
-        id "ddn.examples.umlclass::library.catalog"
+        id "sbn.examples.umlclass::library.catalog"
         title "Catalog"
         metadata
             x_template
@@ -454,11 +454,11 @@ element "ddn.examples.umlclass::library.catalog" as "uml.class"
                     item "N: int"
         members
             item
-                id "ddn.examples.umlclass::library.catalog.size"
+                id "sbn.examples.umlclass::library.catalog.size"
             item
-                id "ddn.examples.umlclass::library.catalog.items"
+                id "sbn.examples.umlclass::library.catalog.items"
             item
-                id "ddn.examples.umlclass::library.catalog.find"
+                id "sbn.examples.umlclass::library.catalog.find"
         data
             columns
                 item
@@ -503,56 +503,56 @@ element "ddn.examples.umlclass::library.catalog" as "uml.class"
                     item null
 
 
-element "ddn.examples.umlclass::library.status.available" as "field"
+element "sbn.examples.umlclass::library.status.available" as "field"
     with
-        id "ddn.examples.umlclass::library.status.available"
+        id "sbn.examples.umlclass::library.status.available"
         title "available"
         metadata
             x_member
                 kind "literal"
         content
             parent
-                id "ddn.examples.umlclass::library.status"
+                id "sbn.examples.umlclass::library.status"
             ordinal 0
 
 
-element "ddn.examples.umlclass::library.status.on_loan" as "field"
+element "sbn.examples.umlclass::library.status.on_loan" as "field"
     with
-        id "ddn.examples.umlclass::library.status.on_loan"
+        id "sbn.examples.umlclass::library.status.on_loan"
         title "on_loan"
         metadata
             x_member
                 kind "literal"
         content
             parent
-                id "ddn.examples.umlclass::library.status"
+                id "sbn.examples.umlclass::library.status"
             ordinal 1
 
 
-element "ddn.examples.umlclass::library.status.lost" as "field"
+element "sbn.examples.umlclass::library.status.lost" as "field"
     with
-        id "ddn.examples.umlclass::library.status.lost"
+        id "sbn.examples.umlclass::library.status.lost"
         title "lost"
         metadata
             x_member
                 kind "literal"
         content
             parent
-                id "ddn.examples.umlclass::library.status"
+                id "sbn.examples.umlclass::library.status"
             ordinal 2
 
 
-element "ddn.examples.umlclass::library.status" as "uml.enumeration"
+element "sbn.examples.umlclass::library.status" as "uml.enumeration"
     with
-        id "ddn.examples.umlclass::library.status"
+        id "sbn.examples.umlclass::library.status"
         title "Loan status"
         members
             item
-                id "ddn.examples.umlclass::library.status.available"
+                id "sbn.examples.umlclass::library.status.available"
             item
-                id "ddn.examples.umlclass::library.status.on_loan"
+                id "sbn.examples.umlclass::library.status.on_loan"
             item
-                id "ddn.examples.umlclass::library.status.lost"
+                id "sbn.examples.umlclass::library.status.lost"
         data
             columns
                 item
@@ -597,21 +597,21 @@ element "ddn.examples.umlclass::library.status" as "uml.enumeration"
                     item null
 
 
-element "ddn.examples.umlclass::library.loans" as "uml.interface"
+element "sbn.examples.umlclass::library.loans" as "uml.interface"
     with
-        id "ddn.examples.umlclass::library.loans"
+        id "sbn.examples.umlclass::library.loans"
         title "Loan registry"
 
 
-element "ddn.examples.umlclass::library.desk" as "uml.component"
+element "sbn.examples.umlclass::library.desk" as "uml.component"
     with
-        id "ddn.examples.umlclass::library.desk"
+        id "sbn.examples.umlclass::library.desk"
         title "Desk service"
 
 
-relation "ddn.examples.umlclass::library.tracks" as "uml.association"
+relation "sbn.examples.umlclass::library.tracks" as "uml.association"
     with
-        id "ddn.examples.umlclass::library.tracks"
+        id "sbn.examples.umlclass::library.tracks"
         title "tracks"
         metadata
             x_endlabels
@@ -621,36 +621,36 @@ relation "ddn.examples.umlclass::library.tracks" as "uml.association"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::library.catalog"
+                    id "sbn.examples.umlclass::library.catalog"
             item
                 definition
-                    id "ddn.examples.umlclass::library.status"
+                    id "sbn.examples.umlclass::library.status"
 
 
-relation "ddn.examples.umlclass::library.provides" as "uml.provided"
+relation "sbn.examples.umlclass::library.provides" as "uml.provided"
     with
-        id "ddn.examples.umlclass::library.provides"
+        id "sbn.examples.umlclass::library.provides"
         title "provides"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::library.desk"
+                    id "sbn.examples.umlclass::library.desk"
             item
                 definition
-                    id "ddn.examples.umlclass::library.loans"
+                    id "sbn.examples.umlclass::library.loans"
 
 
-relation "ddn.examples.umlclass::library.requires" as "uml.required"
+relation "sbn.examples.umlclass::library.requires" as "uml.required"
     with
-        id "ddn.examples.umlclass::library.requires"
+        id "sbn.examples.umlclass::library.requires"
         title "requires"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlclass::library.catalog"
+                    id "sbn.examples.umlclass::library.catalog"
             item
                 definition
-                    id "ddn.examples.umlclass::library.loans"
+                    id "sbn.examples.umlclass::library.loans"
 
 
 view "associations" as "uml.structure@2"
@@ -660,44 +660,44 @@ view "associations" as "uml.structure@2"
         selection
             include
                 item
-                    id "ddn.examples.umlclass::fleet.company"
+                    id "sbn.examples.umlclass::fleet.company"
                 item
-                    id "ddn.examples.umlclass::fleet.person"
+                    id "sbn.examples.umlclass::fleet.person"
                 item
-                    id "ddn.examples.umlclass::fleet.employment"
+                    id "sbn.examples.umlclass::fleet.employment"
                 item
-                    id "ddn.examples.umlclass::fleet.vehicle"
+                    id "sbn.examples.umlclass::fleet.vehicle"
                 item
-                    id "ddn.examples.umlclass::fleet.car"
+                    id "sbn.examples.umlclass::fleet.car"
                 item
-                    id "ddn.examples.umlclass::fleet.van"
+                    id "sbn.examples.umlclass::fleet.van"
                 item
-                    id "ddn.examples.umlclass::fleet.engine"
+                    id "sbn.examples.umlclass::fleet.engine"
                 item
-                    id "ddn.examples.umlclass::fleet.shipment"
+                    id "sbn.examples.umlclass::fleet.shipment"
                 item
-                    id "ddn.examples.umlclass::fleet.product"
+                    id "sbn.examples.umlclass::fleet.product"
                 item
-                    id "ddn.examples.umlclass::fleet.warehouse"
+                    id "sbn.examples.umlclass::fleet.warehouse"
                 item
-                    id "ddn.examples.umlclass::fleet.employs"
+                    id "sbn.examples.umlclass::fleet.employs"
                 item
-                    id "ddn.examples.umlclass::fleet.powered"
+                    id "sbn.examples.umlclass::fleet.powered"
                 item
-                    id "ddn.examples.umlclass::fleet.works"
+                    id "sbn.examples.umlclass::fleet.works"
                 item
-                    id "ddn.examples.umlclass::fleet.stocks"
+                    id "sbn.examples.umlclass::fleet.stocks"
                 item
-                    id "ddn.examples.umlclass::fleet.gen_car"
+                    id "sbn.examples.umlclass::fleet.gen_car"
                 item
-                    id "ddn.examples.umlclass::fleet.gen_van"
+                    id "sbn.examples.umlclass::fleet.gen_van"
             exclude
                 item
-                    id "ddn.examples.umlclass::library.tracks"
+                    id "sbn.examples.umlclass::library.tracks"
                 item
-                    id "ddn.examples.umlclass::library.provides"
+                    id "sbn.examples.umlclass::library.provides"
                 item
-                    id "ddn.examples.umlclass::library.requires"
+                    id "sbn.examples.umlclass::library.requires"
         layout
             center "pins"
             algorithm "auto"
@@ -706,9 +706,9 @@ view "associations" as "uml.structure@2"
         publication
             id "publication:associations"
 
-    use "ddn.examples.umlclass::fleet.company" named "appearance:associations:ddn.examples.umlclass::fleet.company"
+    use "sbn.examples.umlclass::fleet.company" named "appearance:associations:sbn.examples.umlclass::fleet.company"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.company"
+            id "appearance:associations:sbn.examples.umlclass::fleet.company"
             body "columns"
             column_visibility
                 field "shown"
@@ -720,9 +720,9 @@ view "associations" as "uml.structure@2"
             table
                 header false
 
-    use "ddn.examples.umlclass::fleet.person" named "appearance:associations:ddn.examples.umlclass::fleet.person"
+    use "sbn.examples.umlclass::fleet.person" named "appearance:associations:sbn.examples.umlclass::fleet.person"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.person"
+            id "appearance:associations:sbn.examples.umlclass::fleet.person"
             body "columns"
             column_visibility
                 field "shown"
@@ -734,9 +734,9 @@ view "associations" as "uml.structure@2"
             table
                 header false
 
-    use "ddn.examples.umlclass::fleet.employment" named "appearance:associations:ddn.examples.umlclass::fleet.employment"
+    use "sbn.examples.umlclass::fleet.employment" named "appearance:associations:sbn.examples.umlclass::fleet.employment"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.employment"
+            id "appearance:associations:sbn.examples.umlclass::fleet.employment"
             body "columns"
             column_visibility
                 field "shown"
@@ -748,57 +748,57 @@ view "associations" as "uml.structure@2"
             table
                 header false
 
-    use "ddn.examples.umlclass::fleet.vehicle" named "appearance:associations:ddn.examples.umlclass::fleet.vehicle"
+    use "sbn.examples.umlclass::fleet.vehicle" named "appearance:associations:sbn.examples.umlclass::fleet.vehicle"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.vehicle"
+            id "appearance:associations:sbn.examples.umlclass::fleet.vehicle"
 
-    use "ddn.examples.umlclass::fleet.car" named "appearance:associations:ddn.examples.umlclass::fleet.car"
+    use "sbn.examples.umlclass::fleet.car" named "appearance:associations:sbn.examples.umlclass::fleet.car"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.car"
+            id "appearance:associations:sbn.examples.umlclass::fleet.car"
 
-    use "ddn.examples.umlclass::fleet.van" named "appearance:associations:ddn.examples.umlclass::fleet.van"
+    use "sbn.examples.umlclass::fleet.van" named "appearance:associations:sbn.examples.umlclass::fleet.van"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.van"
+            id "appearance:associations:sbn.examples.umlclass::fleet.van"
 
-    use "ddn.examples.umlclass::fleet.engine" named "appearance:associations:ddn.examples.umlclass::fleet.engine"
+    use "sbn.examples.umlclass::fleet.engine" named "appearance:associations:sbn.examples.umlclass::fleet.engine"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.engine"
+            id "appearance:associations:sbn.examples.umlclass::fleet.engine"
 
-    use "ddn.examples.umlclass::fleet.shipment" named "appearance:associations:ddn.examples.umlclass::fleet.shipment"
+    use "sbn.examples.umlclass::fleet.shipment" named "appearance:associations:sbn.examples.umlclass::fleet.shipment"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.shipment"
+            id "appearance:associations:sbn.examples.umlclass::fleet.shipment"
 
-    use "ddn.examples.umlclass::fleet.product" named "appearance:associations:ddn.examples.umlclass::fleet.product"
+    use "sbn.examples.umlclass::fleet.product" named "appearance:associations:sbn.examples.umlclass::fleet.product"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.product"
+            id "appearance:associations:sbn.examples.umlclass::fleet.product"
 
-    use "ddn.examples.umlclass::fleet.warehouse" named "appearance:associations:ddn.examples.umlclass::fleet.warehouse"
+    use "sbn.examples.umlclass::fleet.warehouse" named "appearance:associations:sbn.examples.umlclass::fleet.warehouse"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.warehouse"
+            id "appearance:associations:sbn.examples.umlclass::fleet.warehouse"
 
-    use "ddn.examples.umlclass::fleet.employs" named "appearance:associations:ddn.examples.umlclass::fleet.employs"
+    use "sbn.examples.umlclass::fleet.employs" named "appearance:associations:sbn.examples.umlclass::fleet.employs"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.employs"
+            id "appearance:associations:sbn.examples.umlclass::fleet.employs"
 
-    use "ddn.examples.umlclass::fleet.powered" named "appearance:associations:ddn.examples.umlclass::fleet.powered"
+    use "sbn.examples.umlclass::fleet.powered" named "appearance:associations:sbn.examples.umlclass::fleet.powered"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.powered"
+            id "appearance:associations:sbn.examples.umlclass::fleet.powered"
 
-    use "ddn.examples.umlclass::fleet.works" named "appearance:associations:ddn.examples.umlclass::fleet.works"
+    use "sbn.examples.umlclass::fleet.works" named "appearance:associations:sbn.examples.umlclass::fleet.works"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.works"
+            id "appearance:associations:sbn.examples.umlclass::fleet.works"
 
-    use "ddn.examples.umlclass::fleet.stocks" named "appearance:associations:ddn.examples.umlclass::fleet.stocks"
+    use "sbn.examples.umlclass::fleet.stocks" named "appearance:associations:sbn.examples.umlclass::fleet.stocks"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.stocks"
+            id "appearance:associations:sbn.examples.umlclass::fleet.stocks"
 
-    use "ddn.examples.umlclass::fleet.gen_car" named "appearance:associations:ddn.examples.umlclass::fleet.gen_car"
+    use "sbn.examples.umlclass::fleet.gen_car" named "appearance:associations:sbn.examples.umlclass::fleet.gen_car"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.gen_car"
+            id "appearance:associations:sbn.examples.umlclass::fleet.gen_car"
 
-    use "ddn.examples.umlclass::fleet.gen_van" named "appearance:associations:ddn.examples.umlclass::fleet.gen_van"
+    use "sbn.examples.umlclass::fleet.gen_van" named "appearance:associations:sbn.examples.umlclass::fleet.gen_van"
         with
-            id "appearance:associations:ddn.examples.umlclass::fleet.gen_van"
+            id "appearance:associations:sbn.examples.umlclass::fleet.gen_van"
 
 
 view "classifiers" as "uml.structure@2"
@@ -808,32 +808,32 @@ view "classifiers" as "uml.structure@2"
         selection
             include
                 item
-                    id "ddn.examples.umlclass::library.catalog"
+                    id "sbn.examples.umlclass::library.catalog"
                 item
-                    id "ddn.examples.umlclass::library.status"
+                    id "sbn.examples.umlclass::library.status"
                 item
-                    id "ddn.examples.umlclass::library.loans"
+                    id "sbn.examples.umlclass::library.loans"
                 item
-                    id "ddn.examples.umlclass::library.desk"
+                    id "sbn.examples.umlclass::library.desk"
                 item
-                    id "ddn.examples.umlclass::library.tracks"
+                    id "sbn.examples.umlclass::library.tracks"
                 item
-                    id "ddn.examples.umlclass::library.provides"
+                    id "sbn.examples.umlclass::library.provides"
                 item
-                    id "ddn.examples.umlclass::library.requires"
+                    id "sbn.examples.umlclass::library.requires"
             exclude
                 item
-                    id "ddn.examples.umlclass::fleet.employs"
+                    id "sbn.examples.umlclass::fleet.employs"
                 item
-                    id "ddn.examples.umlclass::fleet.powered"
+                    id "sbn.examples.umlclass::fleet.powered"
                 item
-                    id "ddn.examples.umlclass::fleet.works"
+                    id "sbn.examples.umlclass::fleet.works"
                 item
-                    id "ddn.examples.umlclass::fleet.stocks"
+                    id "sbn.examples.umlclass::fleet.stocks"
                 item
-                    id "ddn.examples.umlclass::fleet.gen_car"
+                    id "sbn.examples.umlclass::fleet.gen_car"
                 item
-                    id "ddn.examples.umlclass::fleet.gen_van"
+                    id "sbn.examples.umlclass::fleet.gen_van"
         layout
             center "pins"
             gap 112
@@ -844,9 +844,9 @@ view "classifiers" as "uml.structure@2"
         publication
             id "publication:classifiers"
 
-    use "ddn.examples.umlclass::library.catalog" named "appearance:classifiers:ddn.examples.umlclass::library.catalog"
+    use "sbn.examples.umlclass::library.catalog" named "appearance:classifiers:sbn.examples.umlclass::library.catalog"
         with
-            id "appearance:classifiers:ddn.examples.umlclass::library.catalog"
+            id "appearance:classifiers:sbn.examples.umlclass::library.catalog"
             body "columns"
             column_visibility
                 field "shown"
@@ -858,9 +858,9 @@ view "classifiers" as "uml.structure@2"
             table
                 header false
 
-    use "ddn.examples.umlclass::library.status" named "appearance:classifiers:ddn.examples.umlclass::library.status"
+    use "sbn.examples.umlclass::library.status" named "appearance:classifiers:sbn.examples.umlclass::library.status"
         with
-            id "appearance:classifiers:ddn.examples.umlclass::library.status"
+            id "appearance:classifiers:sbn.examples.umlclass::library.status"
             body "columns"
             column_visibility
                 field "shown"
@@ -872,22 +872,22 @@ view "classifiers" as "uml.structure@2"
             table
                 header false
 
-    use "ddn.examples.umlclass::library.loans" named "appearance:classifiers:ddn.examples.umlclass::library.loans"
+    use "sbn.examples.umlclass::library.loans" named "appearance:classifiers:sbn.examples.umlclass::library.loans"
         with
-            id "appearance:classifiers:ddn.examples.umlclass::library.loans"
+            id "appearance:classifiers:sbn.examples.umlclass::library.loans"
 
-    use "ddn.examples.umlclass::library.desk" named "appearance:classifiers:ddn.examples.umlclass::library.desk"
+    use "sbn.examples.umlclass::library.desk" named "appearance:classifiers:sbn.examples.umlclass::library.desk"
         with
-            id "appearance:classifiers:ddn.examples.umlclass::library.desk"
+            id "appearance:classifiers:sbn.examples.umlclass::library.desk"
 
-    use "ddn.examples.umlclass::library.tracks" named "appearance:classifiers:ddn.examples.umlclass::library.tracks"
+    use "sbn.examples.umlclass::library.tracks" named "appearance:classifiers:sbn.examples.umlclass::library.tracks"
         with
-            id "appearance:classifiers:ddn.examples.umlclass::library.tracks"
+            id "appearance:classifiers:sbn.examples.umlclass::library.tracks"
 
-    use "ddn.examples.umlclass::library.provides" named "appearance:classifiers:ddn.examples.umlclass::library.provides"
+    use "sbn.examples.umlclass::library.provides" named "appearance:classifiers:sbn.examples.umlclass::library.provides"
         with
-            id "appearance:classifiers:ddn.examples.umlclass::library.provides"
+            id "appearance:classifiers:sbn.examples.umlclass::library.provides"
 
-    use "ddn.examples.umlclass::library.requires" named "appearance:classifiers:ddn.examples.umlclass::library.requires"
+    use "sbn.examples.umlclass::library.requires" named "appearance:classifiers:sbn.examples.umlclass::library.requires"
         with
-            id "appearance:classifiers:ddn.examples.umlclass::library.requires"
+            id "appearance:classifiers:sbn.examples.umlclass::library.requires"

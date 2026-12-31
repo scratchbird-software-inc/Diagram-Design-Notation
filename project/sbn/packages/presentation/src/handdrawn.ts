@@ -1,6 +1,6 @@
 /** The hand-drawn look (`style.look handdrawn`): every drawn shape of a finished scene is redrawn with a small, repeatable wobble and a
  * second pass. Text, images and positions are not touched. The rules are written out in standard/presentation/rendering-handdrawn.md. */
-import type { Primitive } from '@ddn/types';
+import type { Primitive } from '@sbn/types';
 import { num } from './model.js';
 
 type Pt = readonly [number, number];
@@ -106,7 +106,7 @@ function pass(subs: readonly Sub[], seed: number, A: number, overshoot: boolean)
 
 /** One primitive: the primitives it becomes (itself when it stays). */
 export function sketchPrimitive(primitive: Primitive, layer: string, itemIndex: number, primitiveIndex: number, seed: number, roughness: number): Primitive[] {
-    if (layer === 'views' || primitive.kind === 'text' || primitive.kind === 'image' || primitive.paint['ddn-decoration'] !== undefined) return [primitive];
+    if (layer === 'views' || primitive.kind === 'text' || primitive.kind === 'image' || primitive.paint['sbn-decoration'] !== undefined) return [primitive];
     const paint = primitive.paint, stroked = paint.stroke !== undefined && paint.stroke !== 'none' && paint['stroke-width'] !== 0, filled = paint.fill !== undefined && paint.fill !== 'none';
     const R = Math.max(0, Math.min(3, roughness));
     if ((!stroked && !filled) || !(R > 0)) return [primitive];

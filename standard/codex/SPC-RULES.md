@@ -66,10 +66,10 @@ Take the points in the order written. A point is **valid** when its `value` is a
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-SPC-VALUE` | error; warning when the value is missing | a `value` that is present but not a finite number is an error; a point with no `value` is a warning. The point is not plotted either way |
-| `DDN-SPC-BASELINE` | error; or warning while drafting and error in a review | `spc_baseline` present but not a whole number of at least 2, or larger than the number of valid points: error (no limits are computed). Fewer than 2 valid points in the baseline, so no limits can be computed: warning while drafting, error in a review |
-| `DDN-SPC-EMPTY` | warning | no points |
-| `DDN-SPC-DUPLICATE` | warning | two points with the same label (ignoring capitals and the spaces at the ends); both are plotted |
+| `SBN-SPC-VALUE` | error; warning when the value is missing | a `value` that is present but not a finite number is an error; a point with no `value` is a warning. The point is not plotted either way |
+| `SBN-SPC-BASELINE` | error; or warning while drafting and error in a review | `spc_baseline` present but not a whole number of at least 2, or larger than the number of valid points: error (no limits are computed). Fewer than 2 valid points in the baseline, so no limits can be computed: warning while drafting, error in a review |
+| `SBN-SPC-EMPTY` | warning | no points |
+| `SBN-SPC-DUPLICATE` | warning | two points with the same label (ignoring capitals and the spaces at the ends); both are plotted |
 
 There is **deliberately no check on the number of points, the shape of the data, stability or the number of flagged points.**
 
@@ -83,4 +83,4 @@ There is **deliberately no check on the number of points, the shape of the data,
 - Sub-grouping, phases or recalculated limits, specification limits.
 - Dates parsed from labels.
 
-Gallery example: `website/examples/basics/183-spc-chart.ddn`.
+Gallery example: `website/examples/basics/183-spc-chart.sbnd`.

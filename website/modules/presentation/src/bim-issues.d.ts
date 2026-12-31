@@ -1,4 +1,4 @@
-import type { Bounds } from '@ddn/types';
+import type { Bounds } from '@sbn/types';
 import { type DataRecord, type LocatedRecord } from './model.js';
 import type { ProjectedRecord } from './project-core.js';
 /** The sentences under the caption: what the picture is and is not, and how the two derived values are made. */

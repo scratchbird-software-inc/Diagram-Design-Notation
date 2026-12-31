@@ -124,7 +124,7 @@ All come from the conformance cases `impact-*`, tested by `rendering-impact-map.
 ## Open points for the owner
 
 1. **Words in other languages.** The kind names, `Owner:`, `Measure:`, `Status:`, `Evidence:`, the margin words Goal, Who, How and What, and the caption words are fixed English words in the drawing. A reader's language is not yet applied to
-   them; DDN has no general way to translate words drawn inside a picture (the same open point as for the earlier process types).
+   them; SBN has no general way to translate words drawn inside a picture (the same open point as for the earlier process types).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
 3. **A tall row makes long rails.** Cards of a row are aligned at the top, so a short card above a tall row has a long vertical run to its bar; the bar is under the tallest card of the parent's row.
 4. **No routing around cards.** An error link is a straight line and may cross cards.

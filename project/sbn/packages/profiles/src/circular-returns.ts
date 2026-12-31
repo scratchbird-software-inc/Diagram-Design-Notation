@@ -13,7 +13,7 @@ export interface ReturnsProductInput {
     readonly key: string; readonly title: string; readonly kind?: unknown; readonly quantity?: unknown; readonly unit?: unknown; readonly assessment?: unknown; readonly disposition?: unknown;
     readonly recovered?: unknown; readonly recovered_unit?: unknown; readonly evidence?: unknown; readonly note?: unknown; readonly members?: readonly string[];
 }
-export type ReturnsCode = 'DDN-RETURNS-KIND' | 'DDN-RETURNS-REASON' | 'DDN-RETURNS-PRODUCT' | 'DDN-RETURNS-QUANTITY' | 'DDN-RETURNS-DISPOSITION' | 'DDN-RETURNS-RECOVERY' | 'DDN-RETURNS-DUPLICATE' | 'DDN-RETURNS-OUTSIDE' | 'DDN-RETURNS-EMPTY';
+export type ReturnsCode = 'SBN-RETURNS-KIND' | 'SBN-RETURNS-REASON' | 'SBN-RETURNS-PRODUCT' | 'SBN-RETURNS-QUANTITY' | 'SBN-RETURNS-DISPOSITION' | 'SBN-RETURNS-RECOVERY' | 'SBN-RETURNS-DUPLICATE' | 'SBN-RETURNS-OUTSIDE' | 'SBN-RETURNS-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface ReturnsIssue { readonly code: ReturnsCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 /** One line of a table of quantities: the unit as first written, the quantity, and the share of the total of the same unit ('n/a' when that total is 0). */
@@ -53,10 +53,10 @@ export function computeReturns(reasonsIn: readonly ReturnsReasonInput[], product
     const issues: ReturnsIssue[] = [], add = (code: ReturnsCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const reasonKeys = new Set(reasonsIn.map(c => c.key)), productKeys = new Set(productsIn.map(o => o.key));
     const notDrawn: string[] = [], notProduct = new Set<string>();
-    for (const c of reasonsIn) { const kind = clean(c.kind); if (kind && kind !== RETURNS_REASON_KIND) add('DDN-RETURNS-KIND', 'A reason kind must be reason', c.key, true); }
-    for (const o of productsIn) { const kind = clean(o.kind); if (kind && kind !== RETURNS_PRODUCT_KIND) { add('DDN-RETURNS-KIND', 'A product kind must be product', o.key, true); notProduct.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a product, not counted`); } }
+    for (const c of reasonsIn) { const kind = clean(c.kind); if (kind && kind !== RETURNS_REASON_KIND) add('SBN-RETURNS-KIND', 'A reason kind must be reason', c.key, true); }
+    for (const o of productsIn) { const kind = clean(o.kind); if (kind && kind !== RETURNS_PRODUCT_KIND) { add('SBN-RETURNS-KIND', 'A product kind must be product', o.key, true); notProduct.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a product, not counted`); } }
     // The nesting: a reason inside a reason, an object inside an object (errors, flagged once). The first reason that lists an object holds it.
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-RETURNS-OUTSIDE', message, k, true); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-RETURNS-OUTSIDE', message, k, true); } };
     for (const c of reasonsIn) for (const m of c.members) if (reasonKeys.has(m)) flag(m, 'No reason inside a reason');
     for (const o of productsIn) for (const m of o.members ?? []) if (reasonKeys.has(m) || productKeys.has(m)) flag(m, 'No object inside a product');
     const holder = new Map<string, string>();
@@ -70,8 +70,8 @@ export function computeReturns(reasonsIn: readonly ReturnsReasonInput[], product
     for (const c of reasonsIn) {
         reasonNumber++;
         const raw = clean(c.title), id = same(raw), title = raw || `Reason ${reasonNumber}`;
-        if (!raw) add('DDN-RETURNS-REASON', 'This reason has no title', c.key, false, true);
-        else if (titles.has(id)) add('DDN-RETURNS-DUPLICATE', `Two reasons have the same title: ${raw}`, c.key); else titles.add(id);
+        if (!raw) add('SBN-RETURNS-REASON', 'This reason has no title', c.key, false, true);
+        else if (titles.has(id)) add('SBN-RETURNS-DUPLICATE', `Two reasons have the same title: ${raw}`, c.key); else titles.add(id);
         reasonTitles.push(title);
         const mine: Counted[] = [], seen = new Set<string>();
         for (const m of c.members) {
@@ -79,35 +79,35 @@ export function computeReturns(reasonsIn: readonly ReturnsReasonInput[], product
             if (!o || notProduct.has(m) || holder.get(m) !== c.key) continue;
             productNumber++;
             const rawProduct = clean(o.title), ptitle = rawProduct || `Product ${productNumber}`;
-            if (!rawProduct) add('DDN-RETURNS-PRODUCT', 'This product has no title', o.key, false, true);
-            else if (seen.has(same(rawProduct))) add('DDN-RETURNS-DUPLICATE', `The product ${rawProduct} is written twice in this reason`, o.key); else seen.add(same(rawProduct));
+            if (!rawProduct) add('SBN-RETURNS-PRODUCT', 'This product has no title', o.key, false, true);
+            else if (seen.has(same(rawProduct))) add('SBN-RETURNS-DUPLICATE', `The product ${rawProduct} is written twice in this reason`, o.key); else seen.add(same(rawProduct));
             // The quantity and its unit.
             let qty: bigint | undefined, unit = clean(o.unit);
-            if (missing(o.quantity)) add('DDN-RETURNS-QUANTITY', 'This product has no quantity', o.key, false, true);
+            if (missing(o.quantity)) add('SBN-RETURNS-QUANTITY', 'This product has no quantity', o.key, false, true);
             else {
                 qty = returnsQuantity(o.quantity);
-                if (qty === undefined) add('DDN-RETURNS-QUANTITY', `The quantity must be a number, not negative, with at most 9 digits before and 3 after the point, not ${written(o.quantity)}`, o.key, true);
-                else if (qty === 0n) add('DDN-RETURNS-QUANTITY', 'The quantity is 0', o.key);
-                if (qty !== undefined && !unit) { add('DDN-RETURNS-QUANTITY', 'This product has a quantity but no unit', o.key, false, true); }
+                if (qty === undefined) add('SBN-RETURNS-QUANTITY', `The quantity must be a number, not negative, with at most 9 digits before and 3 after the point, not ${written(o.quantity)}`, o.key, true);
+                else if (qty === 0n) add('SBN-RETURNS-QUANTITY', 'The quantity is 0', o.key);
+                if (qty !== undefined && !unit) { add('SBN-RETURNS-QUANTITY', 'This product has a quantity but no unit', o.key, false, true); }
             }
             // The disposition.
             let disposition = '';
-            if (missing(o.disposition)) add('DDN-RETURNS-DISPOSITION', 'This product has no disposition', o.key, false, true);
-            else { const word = same(written(o.disposition)); if (RETURNS_DISPOSITIONS.includes(word)) disposition = word; else add('DDN-RETURNS-DISPOSITION', `The disposition must be one of ${RETURNS_DISPOSITIONS.join(', ')}, not ${written(o.disposition)}`, o.key, true); }
+            if (missing(o.disposition)) add('SBN-RETURNS-DISPOSITION', 'This product has no disposition', o.key, false, true);
+            else { const word = same(written(o.disposition)); if (RETURNS_DISPOSITIONS.includes(word)) disposition = word; else add('SBN-RETURNS-DISPOSITION', `The disposition must be one of ${RETURNS_DISPOSITIONS.join(', ')}, not ${written(o.disposition)}`, o.key, true); }
             // The recovery evidence: a quantity, its unit and the text.
             const hasRecovered = !missing(o.recovered), hasUnit = !missing(o.recovered_unit), hasEvidence = !missing(o.evidence);
-            if (hasRecovered && returnsQuantity(o.recovered) === undefined) add('DDN-RETURNS-RECOVERY', `The recovered quantity must be a number, not negative, with at most 9 digits before and 3 after the point, not ${written(o.recovered)}`, o.key, true);
-            else if (hasRecovered) { if (!hasUnit) add('DDN-RETURNS-RECOVERY', 'This recovered quantity has no unit', o.key, false, true); if (!hasEvidence) add('DDN-RETURNS-RECOVERY', 'This recovered quantity has no evidence text', o.key, false, true); }
-            else if (hasUnit) add('DDN-RETURNS-RECOVERY', 'A recovered unit is written without a recovered quantity', o.key, false, true);
+            if (hasRecovered && returnsQuantity(o.recovered) === undefined) add('SBN-RETURNS-RECOVERY', `The recovered quantity must be a number, not negative, with at most 9 digits before and 3 after the point, not ${written(o.recovered)}`, o.key, true);
+            else if (hasRecovered) { if (!hasUnit) add('SBN-RETURNS-RECOVERY', 'This recovered quantity has no unit', o.key, false, true); if (!hasEvidence) add('SBN-RETURNS-RECOVERY', 'This recovered quantity has no evidence text', o.key, false, true); }
+            else if (hasUnit) add('SBN-RETURNS-RECOVERY', 'A recovered unit is written without a recovered quantity', o.key, false, true);
             const item: Counted = { o, title: ptitle, reason: title, qty: qty !== undefined && unit ? qty : undefined, unit, unitKey: same(unit), disposition };
             mine.push(item); counted.push(item);
             // Whatever is not read of this product is drawn in the lists: nothing authored is dropped.
         }
         held.set(c.key, mine);
-        if (!mine.length) add('DDN-RETURNS-EMPTY', 'No product in this reason', c.key);
+        if (!mine.length) add('SBN-RETURNS-EMPTY', 'No product in this reason', c.key);
     }
     for (const o of productsIn) if (!holder.has(o.key) && !notProduct.has(o.key)) { flag(o.key, 'A product must be inside a reason'); notDrawn.push(`${detail(o)}: not inside a reason, not counted`); }
-    if (!reasonsIn.length) add('DDN-RETURNS-EMPTY', 'No reason is written');
+    if (!reasonsIn.length) add('SBN-RETURNS-EMPTY', 'No reason is written');
     // The units, in the order first written (by what is counted), compared ignoring capital letters and extra spaces.
     const units: { key: string; text: string }[] = [];
     for (const p of counted) if (p.qty !== undefined && !units.some(u => u.key === p.unitKey)) units.push({ key: p.unitKey, text: p.unit });

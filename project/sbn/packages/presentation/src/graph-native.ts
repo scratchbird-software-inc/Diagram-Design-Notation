@@ -1,11 +1,11 @@
-import type { Bounds, Diagnostic, ModelSnapshot } from '@ddn/types';
+import type { Bounds, Diagnostic, ModelSnapshot } from '@sbn/types';
 import type { ProjectedRecord } from './project-core.js';
 import { str, pathValue, records, type LocatedRecord } from './model.js';
 import { layoutNative, decorateEdge, planRoutes, routingScore, graphAdornments, inlineInteractions, resolvedText, provisionalNodes, type GraphProjectionResult, type GraphProjectionOptions } from './graph-common.js';
 import type { Point } from './graph-glyphs.js';
 import { mindmapEdges } from './mindmap.js';
 import { prepareRelationPresentation } from './relation-presentation.js';
-/** Native DDN uses the common geometry engine without importing foreign methods. */
+/** Native SBN uses the common geometry engine without importing foreign methods. */
 export function projectNativeGraph(snapshot: ModelSnapshot, view: LocatedRecord, entries: readonly ProjectedRecord[], options: GraphProjectionOptions = {}, fallback?: (snapshot: ModelSnapshot, view: LocatedRecord, entries: readonly ProjectedRecord[], options: GraphProjectionOptions) => GraphProjectionResult, supportsFallback?: (profile: string) => boolean): GraphProjectionResult {
     const profile = str(view.record.profile), diagnostics: Diagnostic[] = [], unavailable: string[] = [], frame = options.bounds ?? { x: 0, y: 0, width: 960, height: 680 }, all = records(snapshot);
     entries = prepareRelationPresentation(entries, all, options.viewProperties ?? view.record);

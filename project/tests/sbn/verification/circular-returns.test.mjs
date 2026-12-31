@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/circular-returns.js')));
-const example=readFileSync('website/examples/basics/216-circular-returns.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/circular-returns.js')));
+const example=readFileSync('website/examples/basics/216-circular-returns.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -16,7 +16,7 @@ const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=(x,pad)=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`${' '.repeat(pad)}metadata.x_returns.${k} ${val(v)}`).join('\n');
 const product=(id,title,x,pad=8)=>`${' '.repeat(pad)}element ${id} as object${title?' : '+title:''}\n${' '.repeat(pad+4)}with\n${meta({kind:'product',...x},pad+8)}\n`;
 const reason=(id,title,products,x={})=>`    element ${id} as container${title?' : '+title:''}\n        with\n${meta({kind:'reason',...x},12)}\n`+products.map(([t,p],k)=>product(`${id}P${k}`,t,p)).join('');
-const view=(...parts)=>`version ddn-next-1\n\nview V as circular.returns@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as circular.returns@1\n    with\n        id "v"\n${parts.join('')}`;
 const P=(quantity,unit,disposition,x={})=>({quantity,unit,disposition,...x});
 const ok=reason('R1','Faulty',[['Kettle',P(30,'pcs','repair')]]);
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
@@ -50,14 +50,14 @@ test('units are never converted or added together; a unit with no quantity or a 
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-RETURNS-REASON',reason('R1',undefined,[['Kettle',P(30,'pcs','repair')]])],
-  ['DDN-RETURNS-PRODUCT',reason('R1','Faulty',[[undefined,P(30,'pcs','repair')]])],
-  ['DDN-RETURNS-QUANTITY',reason('R1','Faulty',[['Kettle',P(undefined,'pcs','repair')]])],
-  ['DDN-RETURNS-QUANTITY',reason('R1','Faulty',[['Kettle',P(30,undefined,'repair')]])],
-  ['DDN-RETURNS-DISPOSITION',reason('R1','Faulty',[['Kettle',P(30,'pcs',undefined)]])],
-  ['DDN-RETURNS-RECOVERY',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{recovered:20,evidence:'Log'})]])],
-  ['DDN-RETURNS-RECOVERY',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{recovered:20,recovered_unit:'pcs'})]])],
-  ['DDN-RETURNS-RECOVERY',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{recovered_unit:'pcs'})]])],
+  ['SBN-RETURNS-REASON',reason('R1',undefined,[['Kettle',P(30,'pcs','repair')]])],
+  ['SBN-RETURNS-PRODUCT',reason('R1','Faulty',[[undefined,P(30,'pcs','repair')]])],
+  ['SBN-RETURNS-QUANTITY',reason('R1','Faulty',[['Kettle',P(undefined,'pcs','repair')]])],
+  ['SBN-RETURNS-QUANTITY',reason('R1','Faulty',[['Kettle',P(30,undefined,'repair')]])],
+  ['SBN-RETURNS-DISPOSITION',reason('R1','Faulty',[['Kettle',P(30,'pcs',undefined)]])],
+  ['SBN-RETURNS-RECOVERY',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{recovered:20,evidence:'Log'})]])],
+  ['SBN-RETURNS-RECOVERY',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{recovered:20,recovered_unit:'pcs'})]])],
+  ['SBN-RETURNS-RECOVERY',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{recovered_unit:'pcs'})]])],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
@@ -65,27 +65,27 @@ test('each wrong value is an error and each other rule gives its code and severi
  assert.deepEqual(codes(await run(ok)),[]);
  const one=(p,x)=>reason('R1','Faulty',[['Kettle',P(30,'pcs','repair')],['Toaster',p]],x);
  const cases=[
-  ['DDN-RETURNS-KIND','error',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair')]],{kind:'batch'})],
-  ['DDN-RETURNS-KIND','error',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{kind:'service'})]])],
-  ['DDN-RETURNS-QUANTITY','error',one(P('lots','pcs','repair'))],
-  ['DDN-RETURNS-QUANTITY','error',one(P(-5,'pcs','repair'))],
-  ['DDN-RETURNS-QUANTITY','error',one(P('1.2345','pcs','repair'))],
-  ['DDN-RETURNS-QUANTITY','warning',one(P(0,'pcs','repair'))],
-  ['DDN-RETURNS-DISPOSITION','error',one(P(20,'pcs','give-away'))],
-  ['DDN-RETURNS-RECOVERY','error',one(P(20,'pcs','repair',{recovered:'most',recovered_unit:'pcs',evidence:'Log'}))],
-  ['DDN-RETURNS-DUPLICATE','warning',ok+reason('R2','faulty',[['Toaster',P(20,'pcs','recycle')]])],
-  ['DDN-RETURNS-DUPLICATE','warning',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair')],['kettle',P(10,'pcs','repair')]])],
-  ['DDN-RETURNS-OUTSIDE','error',ok+product('X1','Stray',P(4,'pcs','recycle'),4)],
-  ['DDN-RETURNS-EMPTY','warning',ok+reason('R2','Wrong size',[])],
+  ['SBN-RETURNS-KIND','error',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair')]],{kind:'batch'})],
+  ['SBN-RETURNS-KIND','error',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair',{kind:'service'})]])],
+  ['SBN-RETURNS-QUANTITY','error',one(P('lots','pcs','repair'))],
+  ['SBN-RETURNS-QUANTITY','error',one(P(-5,'pcs','repair'))],
+  ['SBN-RETURNS-QUANTITY','error',one(P('1.2345','pcs','repair'))],
+  ['SBN-RETURNS-QUANTITY','warning',one(P(0,'pcs','repair'))],
+  ['SBN-RETURNS-DISPOSITION','error',one(P(20,'pcs','give-away'))],
+  ['SBN-RETURNS-RECOVERY','error',one(P(20,'pcs','repair',{recovered:'most',recovered_unit:'pcs',evidence:'Log'}))],
+  ['SBN-RETURNS-DUPLICATE','warning',ok+reason('R2','faulty',[['Toaster',P(20,'pcs','recycle')]])],
+  ['SBN-RETURNS-DUPLICATE','warning',reason('R1','Faulty',[['Kettle',P(30,'pcs','repair')],['kettle',P(10,'pcs','repair')]])],
+  ['SBN-RETURNS-OUTSIDE','error',ok+product('X1','Stray',P(4,'pcs','recycle'),4)],
+  ['SBN-RETURNS-EMPTY','warning',ok+reason('R2','Wrong size',[])],
  ];
  for(const [code,severity,...parts] of cases){const r=await run(...parts),d=await draft(...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view(''),'review');assert.ok(codes(none).includes('DDN-RETURNS-EMPTY'));
+ const none=await verify(view(''),'review');assert.ok(codes(none).includes('SBN-RETURNS-EMPTY'));
 });
 test('a reason inside a reason and an object inside a product are reported',async()=>{
  const nested=`    element D as container : Outer\n        with\n${meta({kind:'reason'},12)}\n        element E as container : Inner\n            with\n${meta({kind:'reason'},16)}\n`;
- assert.ok(codes(await run(nested)).includes('DDN-RETURNS-OUTSIDE'));
+ assert.ok(codes(await run(nested)).includes('SBN-RETURNS-OUTSIDE'));
  const r=q.computeReturns([mk('r','R','reason',{},['a'])],[mk('a','A','product',{quantity:1,unit:'pcs',disposition:'resell'},['b']),mk('b','B','product',{quantity:1,unit:'pcs',disposition:'resell'})]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-RETURNS-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);assert.equal(r.productCount,1);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-RETURNS-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);assert.equal(r.productCount,1);
 });
 test('there is no diagnostic about quantities, units or dispositions chosen, and no score',async()=>{
  const r=await run(reason('R1','Faulty',[['Kettle',P(1,'pcs','dispose',{recovered:500,recovered_unit:'kg',evidence:'More than was returned'})]]));assert.deepEqual(codes(r),[]);

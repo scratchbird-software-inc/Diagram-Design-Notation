@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:tidytree"
     with
@@ -80,9 +80,9 @@ publication "publication:packedbubble"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.tree-charts::sales.n1" as "record"
+element "sbn.examples.tree-charts::sales.n1" as "record"
     with
-        id "ddn.examples.tree-charts::sales.n1"
+        id "sbn.examples.tree-charts::sales.n1"
         title "North.Hardware.Tools"
         metadata
             x_record
@@ -91,9 +91,9 @@ element "ddn.examples.tree-charts::sales.n1" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.n2" as "record"
+element "sbn.examples.tree-charts::sales.n2" as "record"
     with
-        id "ddn.examples.tree-charts::sales.n2"
+        id "sbn.examples.tree-charts::sales.n2"
         title "North.Hardware.Parts"
         metadata
             x_record
@@ -102,9 +102,9 @@ element "ddn.examples.tree-charts::sales.n2" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.n3" as "record"
+element "sbn.examples.tree-charts::sales.n3" as "record"
     with
-        id "ddn.examples.tree-charts::sales.n3"
+        id "sbn.examples.tree-charts::sales.n3"
         title "North.Software.Licenses"
         metadata
             x_record
@@ -113,9 +113,9 @@ element "ddn.examples.tree-charts::sales.n3" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.n4" as "record"
+element "sbn.examples.tree-charts::sales.n4" as "record"
     with
-        id "ddn.examples.tree-charts::sales.n4"
+        id "sbn.examples.tree-charts::sales.n4"
         title "North.Software.Support"
         metadata
             x_record
@@ -124,9 +124,9 @@ element "ddn.examples.tree-charts::sales.n4" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.s1" as "record"
+element "sbn.examples.tree-charts::sales.s1" as "record"
     with
-        id "ddn.examples.tree-charts::sales.s1"
+        id "sbn.examples.tree-charts::sales.s1"
         title "South.Hardware.Tools"
         metadata
             x_record
@@ -135,9 +135,9 @@ element "ddn.examples.tree-charts::sales.s1" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.s2" as "record"
+element "sbn.examples.tree-charts::sales.s2" as "record"
     with
-        id "ddn.examples.tree-charts::sales.s2"
+        id "sbn.examples.tree-charts::sales.s2"
         title "South.Hardware.Parts"
         metadata
             x_record
@@ -146,9 +146,9 @@ element "ddn.examples.tree-charts::sales.s2" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.s3" as "record"
+element "sbn.examples.tree-charts::sales.s3" as "record"
     with
-        id "ddn.examples.tree-charts::sales.s3"
+        id "sbn.examples.tree-charts::sales.s3"
         title "South.Software.Licenses"
         metadata
             x_record
@@ -157,9 +157,9 @@ element "ddn.examples.tree-charts::sales.s3" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.s4" as "record"
+element "sbn.examples.tree-charts::sales.s4" as "record"
     with
-        id "ddn.examples.tree-charts::sales.s4"
+        id "sbn.examples.tree-charts::sales.s4"
         title "South.Software.Support"
         metadata
             x_record
@@ -168,9 +168,9 @@ element "ddn.examples.tree-charts::sales.s4" as "record"
                 unit "kEUR"
 
 
-element "ddn.examples.tree-charts::sales.s5" as "record"
+element "sbn.examples.tree-charts::sales.s5" as "record"
     with
-        id "ddn.examples.tree-charts::sales.s5"
+        id "sbn.examples.tree-charts::sales.s5"
         title "South.Services"
         metadata
             x_record
@@ -194,23 +194,23 @@ view "tidytree" as "chart.tidytree@1"
             options
                 records
                     item
-                        id "ddn.examples.tree-charts::sales.n1"
+                        id "sbn.examples.tree-charts::sales.n1"
                     item
-                        id "ddn.examples.tree-charts::sales.n2"
+                        id "sbn.examples.tree-charts::sales.n2"
                     item
-                        id "ddn.examples.tree-charts::sales.n3"
+                        id "sbn.examples.tree-charts::sales.n3"
                     item
-                        id "ddn.examples.tree-charts::sales.n4"
+                        id "sbn.examples.tree-charts::sales.n4"
                     item
-                        id "ddn.examples.tree-charts::sales.s1"
+                        id "sbn.examples.tree-charts::sales.s1"
                     item
-                        id "ddn.examples.tree-charts::sales.s2"
+                        id "sbn.examples.tree-charts::sales.s2"
                     item
-                        id "ddn.examples.tree-charts::sales.s3"
+                        id "sbn.examples.tree-charts::sales.s3"
                     item
-                        id "ddn.examples.tree-charts::sales.s4"
+                        id "sbn.examples.tree-charts::sales.s4"
                     item
-                        id "ddn.examples.tree-charts::sales.s5"
+                        id "sbn.examples.tree-charts::sales.s5"
                 mark "tidytree"
                 x "metadata.x_record.path"
                 y "metadata.x_record.sales"
@@ -234,23 +234,23 @@ view "radialtree" as "chart.radialtree@1"
             options
                 records
                     item
-                        id "ddn.examples.tree-charts::sales.n1"
+                        id "sbn.examples.tree-charts::sales.n1"
                     item
-                        id "ddn.examples.tree-charts::sales.n2"
+                        id "sbn.examples.tree-charts::sales.n2"
                     item
-                        id "ddn.examples.tree-charts::sales.n3"
+                        id "sbn.examples.tree-charts::sales.n3"
                     item
-                        id "ddn.examples.tree-charts::sales.n4"
+                        id "sbn.examples.tree-charts::sales.n4"
                     item
-                        id "ddn.examples.tree-charts::sales.s1"
+                        id "sbn.examples.tree-charts::sales.s1"
                     item
-                        id "ddn.examples.tree-charts::sales.s2"
+                        id "sbn.examples.tree-charts::sales.s2"
                     item
-                        id "ddn.examples.tree-charts::sales.s3"
+                        id "sbn.examples.tree-charts::sales.s3"
                     item
-                        id "ddn.examples.tree-charts::sales.s4"
+                        id "sbn.examples.tree-charts::sales.s4"
                     item
-                        id "ddn.examples.tree-charts::sales.s5"
+                        id "sbn.examples.tree-charts::sales.s5"
                 mark "radialtree"
                 x "metadata.x_record.path"
                 y "metadata.x_record.sales"
@@ -274,23 +274,23 @@ view "circlepack" as "chart.circlepack@1"
             options
                 records
                     item
-                        id "ddn.examples.tree-charts::sales.n1"
+                        id "sbn.examples.tree-charts::sales.n1"
                     item
-                        id "ddn.examples.tree-charts::sales.n2"
+                        id "sbn.examples.tree-charts::sales.n2"
                     item
-                        id "ddn.examples.tree-charts::sales.n3"
+                        id "sbn.examples.tree-charts::sales.n3"
                     item
-                        id "ddn.examples.tree-charts::sales.n4"
+                        id "sbn.examples.tree-charts::sales.n4"
                     item
-                        id "ddn.examples.tree-charts::sales.s1"
+                        id "sbn.examples.tree-charts::sales.s1"
                     item
-                        id "ddn.examples.tree-charts::sales.s2"
+                        id "sbn.examples.tree-charts::sales.s2"
                     item
-                        id "ddn.examples.tree-charts::sales.s3"
+                        id "sbn.examples.tree-charts::sales.s3"
                     item
-                        id "ddn.examples.tree-charts::sales.s4"
+                        id "sbn.examples.tree-charts::sales.s4"
                     item
-                        id "ddn.examples.tree-charts::sales.s5"
+                        id "sbn.examples.tree-charts::sales.s5"
                 mark "circlepack"
                 x "metadata.x_record.path"
                 y "metadata.x_record.sales"
@@ -314,23 +314,23 @@ view "sunburst" as "chart.sunburst@1"
             options
                 records
                     item
-                        id "ddn.examples.tree-charts::sales.n1"
+                        id "sbn.examples.tree-charts::sales.n1"
                     item
-                        id "ddn.examples.tree-charts::sales.n2"
+                        id "sbn.examples.tree-charts::sales.n2"
                     item
-                        id "ddn.examples.tree-charts::sales.n3"
+                        id "sbn.examples.tree-charts::sales.n3"
                     item
-                        id "ddn.examples.tree-charts::sales.n4"
+                        id "sbn.examples.tree-charts::sales.n4"
                     item
-                        id "ddn.examples.tree-charts::sales.s1"
+                        id "sbn.examples.tree-charts::sales.s1"
                     item
-                        id "ddn.examples.tree-charts::sales.s2"
+                        id "sbn.examples.tree-charts::sales.s2"
                     item
-                        id "ddn.examples.tree-charts::sales.s3"
+                        id "sbn.examples.tree-charts::sales.s3"
                     item
-                        id "ddn.examples.tree-charts::sales.s4"
+                        id "sbn.examples.tree-charts::sales.s4"
                     item
-                        id "ddn.examples.tree-charts::sales.s5"
+                        id "sbn.examples.tree-charts::sales.s5"
                 mark "sunburst"
                 x "metadata.x_record.path"
                 y "metadata.x_record.sales"
@@ -354,23 +354,23 @@ view "packedbubble" as "chart.packedbubble@1"
             options
                 records
                     item
-                        id "ddn.examples.tree-charts::sales.n1"
+                        id "sbn.examples.tree-charts::sales.n1"
                     item
-                        id "ddn.examples.tree-charts::sales.n2"
+                        id "sbn.examples.tree-charts::sales.n2"
                     item
-                        id "ddn.examples.tree-charts::sales.n3"
+                        id "sbn.examples.tree-charts::sales.n3"
                     item
-                        id "ddn.examples.tree-charts::sales.n4"
+                        id "sbn.examples.tree-charts::sales.n4"
                     item
-                        id "ddn.examples.tree-charts::sales.s1"
+                        id "sbn.examples.tree-charts::sales.s1"
                     item
-                        id "ddn.examples.tree-charts::sales.s2"
+                        id "sbn.examples.tree-charts::sales.s2"
                     item
-                        id "ddn.examples.tree-charts::sales.s3"
+                        id "sbn.examples.tree-charts::sales.s3"
                     item
-                        id "ddn.examples.tree-charts::sales.s4"
+                        id "sbn.examples.tree-charts::sales.s4"
                     item
-                        id "ddn.examples.tree-charts::sales.s5"
+                        id "sbn.examples.tree-charts::sales.s5"
                 mark "packedbubble"
                 x "metadata.x_record.path"
                 y "metadata.x_record.sales"

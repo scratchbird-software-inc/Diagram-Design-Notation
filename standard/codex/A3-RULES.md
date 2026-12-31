@@ -83,16 +83,16 @@ The drawing arithmetic is in `standard/presentation/rendering-a3.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-A3-SECTION` | error; for a name or placing that is only missing, an error in a review and a warning while drafting | a container has no `x_a3.section` (missing), or a value that is not one of the seven (error), or two containers name the same section (error; their entries are drawn together in that section), or an entry is in two sections (error), or an entry is in no container (missing) |
-| `DDN-A3-EMPTY` | warning | a section has no entries, or no container names it |
-| `DDN-A3-TARGET` | warning | the Target section has a container but no entry of kind `measure` with a numeric `target` |
-| `DDN-A3-ANALYSIS` | warning | Countermeasures has entries while Analysis has none: countermeasures need some analysis behind them |
-| `DDN-A3-OWNER` | warning | an entry of kind `action`, in any section, has no owner |
-| `DDN-A3-DATE` | error | the `due` of an action is not a real date written `YYYY-MM-DD` |
-| `DDN-A3-NUMBER` | error | the `baseline` or `target` of a measure is written but is not a number |
+| `SBN-A3-SECTION` | error; for a name or placing that is only missing, an error in a review and a warning while drafting | a container has no `x_a3.section` (missing), or a value that is not one of the seven (error), or two containers name the same section (error; their entries are drawn together in that section), or an entry is in two sections (error), or an entry is in no container (missing) |
+| `SBN-A3-EMPTY` | warning | a section has no entries, or no container names it |
+| `SBN-A3-TARGET` | warning | the Target section has a container but no entry of kind `measure` with a numeric `target` |
+| `SBN-A3-ANALYSIS` | warning | Countermeasures has entries while Analysis has none: countermeasures need some analysis behind them |
+| `SBN-A3-OWNER` | warning | an entry of kind `action`, in any section, has no owner |
+| `SBN-A3-DATE` | error | the `due` of an action is not a real date written `YYYY-MM-DD` |
+| `SBN-A3-NUMBER` | error | the `baseline` or `target` of a measure is written but is not a number |
 
-A `kind` other than the four words is an error of the file's schema. An empty Target section gives both `DDN-A3-EMPTY` and
-`DDN-A3-TARGET`; a Target section that no container names gives only `DDN-A3-EMPTY`.
+A `kind` other than the four words is an error of the file's schema. An empty Target section gives both `SBN-A3-EMPTY` and
+`SBN-A3-TARGET`; a Target section that no container names gives only `SBN-A3-EMPTY`.
 
 **Drafts.** A section name or placing that is missing is an **error when the file is checked as finished** (review level) and a
 **warning while it is a draft** (the convention of `flow.metrics@1`, `resource.load@1`, `lineage.dataset@1`, `incident.timeline@1`,
@@ -108,4 +108,4 @@ warnings are never errors, and the drawing is the same with or without them.
 - **Several sheets on one page.** One view is one sheet.
 - **Effectiveness scoring.** Nothing measures whether a countermeasure worked.
 
-Gallery example: `website/examples/basics/160-a3-sheet.ddn`.
+Gallery example: `website/examples/basics/160-a3-sheet.sbnd`.

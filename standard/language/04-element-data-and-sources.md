@@ -1,6 +1,6 @@
 # Element data, first-row headings and separate sources
 
-**Status (2026-12-03): adopted.** This chapter is part of the data and source contract of `ddn-next-1`. A DDN file is a snapshot of the data: it records datasets, their origin, mapping, persistence and bindings as they stood when the file was written. Refreshing, updating, editing and writing back are behaviours of the software that works with the file; they are collected, as guidance only, under [Software behaviour, outside the format](#software-behaviour-outside-the-format). *(Until 2026-12-03 this chapter was marked as planning.)*
+**Status (2026-12-03): adopted.** This chapter is part of the data and source contract of `sbnd_v1.00`. A SBN file is a snapshot of the data: it records datasets, their origin, mapping, persistence and bindings as they stood when the file was written. Refreshing, updating, editing and writing back are behaviours of the software that works with the file; they are collected, as guidance only, under [Software behaviour, outside the format](#software-behaviour-outside-the-format). *(Until 2026-12-03 this chapter was marked as planning.)*
 
 Current notation is consolidated in [the language reference](09-language-reference.md) under the owner's delegation. Its concrete syntax/interpretation choices supersede unresolved notation statements below; confirmed owner requirements and remaining semantic/default-codex work still apply.
 
@@ -8,7 +8,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 The owner clarified that some elements, including ERD tables, can contain different data. In design/whiteboard use the body is a multiline editor, and the right-click menu for choosing displayed columns is populated from the first row's column names. The owner then required a way to define data separately for dynamic data.
 
-These directions extend the confirmed dot-separated cells, optional quoted values, empty cells and LF row boundary. They supersede any assumption that every ERD table must use one fixed list of field/type/domain/key/comment details. The exact DDN serialization and source declaration spellings below remain proposals. No parser or reader software is implemented here. *(2026-12-03: the spellings are now settled in [the language reference](09-language-reference.md#named-data-and-live-sources) and implemented by the reference tools.)*
+These directions extend the confirmed dot-separated cells, optional quoted values, empty cells and LF row boundary. They supersede any assumption that every ERD table must use one fixed list of field/type/domain/key/comment details. The exact SBN serialization and source declaration spellings below remain proposals. No parser or reader software is implemented here. *(2026-12-03: the spellings are now settled in [the language reference](09-language-reference.md#named-data-and-live-sources) and implemented by the reference tools.)*
 
 ## A table defines its own columns
 
@@ -93,7 +93,7 @@ The diagram binds to CustomerFields, so changing its source or receiving a new r
 | Persistence | Whether data is embedded, referenced or captured as a snapshot, including the source revision label and capture time of a saved snapshot |
 | Bindings | Which elements or members show which fields, columns or datasets (`bind`; see [Identity and data bindings](09-language-reference.md#identity-and-data-bindings)). A binding names only columns the file declares |
 
-These are carried by the `data_record` schema in `standard/codex/ddn.schema.json` (`id`, `name`, `columns`, `rows`, `source`, `mapping`, `key`, `persist`, `snapshot`, `revision`, `captured_at`). A dataset supplied `from` a source declares at least the header of every column a binding targets.
+These are carried by the `data_record` schema in `standard/codex/sbn.schema.json` (`id`, `name`, `columns`, `rows`, `source`, `mapping`, `key`, `persist`, `snapshot`, `revision`, `captured_at`). A dataset supplied `from` a source declares at least the header of every column a binding targets.
 
 ### Moved to software behaviour (2026-12-03)
 
@@ -109,7 +109,7 @@ Three rows of the earlier requirements table describe what software does, not wh
 
 ## Software behaviour, outside the format
 
-The paragraphs in this section describe how software may present changing data. The file records none of it: a DDN file is a snapshot, and whether and how software refreshes, edits or writes back is its own business (owner direction, 2026-12-03). They are kept as guidance. *(Earlier heading: "Proposed update behavior".)*
+The paragraphs in this section describe how software may present changing data. The file records none of it: a SBN file is a snapshot, and whether and how software refreshes, edits or writes back is its own business (owner direction, 2026-12-03). They are kept as guidance. *(Earlier heading: "Proposed update behavior".)*
 
 Apply a coherent column-and-row revision together. Preserve the element's placement, style and surviving column selections. Derive menu entries from the current dataset's columns, so new columns become available and removed columns do not remain available as if they still existed. Preserve unresolved display preferences for explanation/recovery rather than silently rebinding them to a different ordinal. Exact automatic visibility for new columns belongs to the display default contract.
 

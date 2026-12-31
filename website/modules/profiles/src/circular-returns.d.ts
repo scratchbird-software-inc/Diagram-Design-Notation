@@ -29,7 +29,7 @@ export interface ReturnsProductInput {
     readonly note?: unknown;
     readonly members?: readonly string[];
 }
-export type ReturnsCode = 'DDN-RETURNS-KIND' | 'DDN-RETURNS-REASON' | 'DDN-RETURNS-PRODUCT' | 'DDN-RETURNS-QUANTITY' | 'DDN-RETURNS-DISPOSITION' | 'DDN-RETURNS-RECOVERY' | 'DDN-RETURNS-DUPLICATE' | 'DDN-RETURNS-OUTSIDE' | 'DDN-RETURNS-EMPTY';
+export type ReturnsCode = 'SBN-RETURNS-KIND' | 'SBN-RETURNS-REASON' | 'SBN-RETURNS-PRODUCT' | 'SBN-RETURNS-QUANTITY' | 'SBN-RETURNS-DISPOSITION' | 'SBN-RETURNS-RECOVERY' | 'SBN-RETURNS-DUPLICATE' | 'SBN-RETURNS-OUTSIDE' | 'SBN-RETURNS-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface ReturnsIssue {
     readonly code: ReturnsCode;

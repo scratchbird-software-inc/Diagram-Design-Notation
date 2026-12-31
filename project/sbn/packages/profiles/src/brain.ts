@@ -14,7 +14,7 @@ export const BRAIN_PER_ROW = 4;
 
 export interface BrainRoundInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly members: readonly string[] }
 export interface BrainIdeaInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly contributor?: unknown; readonly round?: unknown; readonly note?: unknown; readonly status?: unknown; readonly members?: readonly string[] }
-export type BrainCode = 'DDN-BRAIN-PROMPT' | 'DDN-BRAIN-KIND' | 'DDN-BRAIN-STATUS' | 'DDN-BRAIN-EMPTY' | 'DDN-BRAIN-DUPLICATE' | 'DDN-BRAIN-NEST';
+export type BrainCode = 'SBN-BRAIN-PROMPT' | 'SBN-BRAIN-KIND' | 'SBN-BRAIN-STATUS' | 'SBN-BRAIN-EMPTY' | 'SBN-BRAIN-DUPLICATE' | 'SBN-BRAIN-NEST';
 /** `incomplete` marks something that is only missing (the prompt): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface BrainIssue { readonly code: BrainCode; readonly message: string; readonly key?: string; readonly incomplete?: boolean; readonly error?: boolean }
 
@@ -56,17 +56,17 @@ export const brainCaption = (ideas: number, rounds: number, parked: number): str
 export function computeBrain(roundsIn: readonly BrainRoundInput[], ideasIn: readonly BrainIdeaInput[], promptIn: unknown): BrainResult {
     const issues: BrainIssue[] = [];
     const prompt = clean(promptIn);
-    if (!prompt) issues.push({ code: 'DDN-BRAIN-PROMPT', message: 'This record has no prompt: write the question the group was asked as the view option prompt', incomplete: true });
+    if (!prompt) issues.push({ code: 'SBN-BRAIN-PROMPT', message: 'This record has no prompt: write the question the group was asked as the view option prompt', incomplete: true });
     const roundKeys = new Set(roundsIn.map(r => r.key)), ideaKeys = new Set(ideasIn.map(i => i.key)), byKey = new Map(ideasIn.map(i => [i.key, i] as const));
     // The kinds.
-    for (const r of roundsIn) { const kind = clean(r.kind); if (kind && kind !== BRAIN_ROUND_KIND) issues.push({ code: 'DDN-BRAIN-KIND', message: `The kind of a round must be ${BRAIN_ROUND_KIND}, and "${kind}" is not`, key: r.key, error: true }); }
-    for (const i of ideasIn) { const kind = clean(i.kind); if (kind && kind !== BRAIN_IDEA_KIND) issues.push({ code: 'DDN-BRAIN-KIND', message: `The kind of an idea must be ${BRAIN_IDEA_KIND}, and "${kind}" is not`, key: i.key, error: true }); }
+    for (const r of roundsIn) { const kind = clean(r.kind); if (kind && kind !== BRAIN_ROUND_KIND) issues.push({ code: 'SBN-BRAIN-KIND', message: `The kind of a round must be ${BRAIN_ROUND_KIND}, and "${kind}" is not`, key: r.key, error: true }); }
+    for (const i of ideasIn) { const kind = clean(i.kind); if (kind && kind !== BRAIN_IDEA_KIND) issues.push({ code: 'SBN-BRAIN-KIND', message: `The kind of an idea must be ${BRAIN_IDEA_KIND}, and "${kind}" is not`, key: i.key, error: true }); }
     // The nesting: a round inside a round or inside an idea, an idea inside an idea.
     const nested = new Set<string>();
-    for (const r of roundsIn) for (const m of r.members) if (roundKeys.has(m) && !nested.has(m)) { nested.add(m); issues.push({ code: 'DDN-BRAIN-NEST', message: 'A round cannot be inside another round: it is drawn as a round of its own, after the others; write it at the top level', key: m, error: true }); }
+    for (const r of roundsIn) for (const m of r.members) if (roundKeys.has(m) && !nested.has(m)) { nested.add(m); issues.push({ code: 'SBN-BRAIN-NEST', message: 'A round cannot be inside another round: it is drawn as a round of its own, after the others; write it at the top level', key: m, error: true }); }
     for (const i of ideasIn) for (const m of i.members ?? []) {
-        if (ideaKeys.has(m) && !nested.has(m)) { nested.add(m); issues.push({ code: 'DDN-BRAIN-NEST', message: 'An idea cannot be inside another idea: it is drawn after its holder; write it beside it', key: m, error: true }); }
-        else if (roundKeys.has(m) && !nested.has(m)) { nested.add(m); issues.push({ code: 'DDN-BRAIN-NEST', message: 'A round cannot be inside an idea: it is drawn as a round of its own; write it at the top level', key: m, error: true }); }
+        if (ideaKeys.has(m) && !nested.has(m)) { nested.add(m); issues.push({ code: 'SBN-BRAIN-NEST', message: 'An idea cannot be inside another idea: it is drawn after its holder; write it beside it', key: m, error: true }); }
+        else if (roundKeys.has(m) && !nested.has(m)) { nested.add(m); issues.push({ code: 'SBN-BRAIN-NEST', message: 'A round cannot be inside an idea: it is drawn as a round of its own; write it at the top level', key: m, error: true }); }
     }
     // Which round holds which idea: the first round that lists it.
     const holder = new Map<string, string>();
@@ -98,14 +98,14 @@ export function computeBrain(roundsIn: readonly BrainRoundInput[], ideasIn: read
     const blocks = [...loose, ...containerBlocks];
     const all = blocks.flatMap(b => b.ideas);
     // The checks.
-    for (const idea of all) if (idea.status && !BRAIN_STATUSES.includes(idea.status)) issues.push({ code: 'DDN-BRAIN-STATUS', message: `The status "${idea.status}" is not kept or parked: it is drawn as written`, key: idea.key });
-    if (!all.length) issues.push({ code: 'DDN-BRAIN-EMPTY', message: 'This record has no idea yet: add the ideas that were written' });
-    for (const b of containerBlocks) if (!b.ideas.length && b.key) issues.push({ code: 'DDN-BRAIN-EMPTY', message: 'This round has no idea: put the ideas written in this round inside it', key: b.key });
+    for (const idea of all) if (idea.status && !BRAIN_STATUSES.includes(idea.status)) issues.push({ code: 'SBN-BRAIN-STATUS', message: `The status "${idea.status}" is not kept or parked: it is drawn as written`, key: idea.key });
+    if (!all.length) issues.push({ code: 'SBN-BRAIN-EMPTY', message: 'This record has no idea yet: add the ideas that were written' });
+    for (const b of containerBlocks) if (!b.ideas.length && b.key) issues.push({ code: 'SBN-BRAIN-EMPTY', message: 'This round has no idea: put the ideas written in this round inside it', key: b.key });
     const seen = new Set<string>();
     for (const idea of all) {
         const same = idea.text.toLowerCase();
         if (!same) continue;
-        if (seen.has(same)) issues.push({ code: 'DDN-BRAIN-DUPLICATE', message: 'This idea has the same text as an earlier idea (ignoring capitals)', key: idea.key });
+        if (seen.has(same)) issues.push({ code: 'SBN-BRAIN-DUPLICATE', message: 'This idea has the same text as an earlier idea (ignoring capitals)', key: idea.key });
         seen.add(same);
     }
     return { prompt, blocks, ideas: all.length, rounds: blocks.filter(b => b.source !== 'unlabelled').length, parked: all.filter(i => i.parked).length, issues };

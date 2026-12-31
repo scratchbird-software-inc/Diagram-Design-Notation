@@ -1,8 +1,8 @@
-/* The symbol library (website review trial, agent A). Reads window.DDN_ICON_LIBRARY (assets/icons-library-data.js, written by the build from the
+/* The symbol library (website review trial, agent A). Reads window.SBN_ICON_LIBRARY (assets/icons-library-data.js, written by the build from the
    adopted codex, the mark reference and the icon manifest). It shows only what that data holds: a field the data does not have is left out. */
 (() => {
     'use strict';
-    const lib = window.DDN_ICON_LIBRARY;
+    const lib = window.SBN_ICON_LIBRARY;
     const host = document.querySelector('[data-icon-library]');
     if (!lib || !host) return;
     const root = document.body.dataset.siteRoot || '';

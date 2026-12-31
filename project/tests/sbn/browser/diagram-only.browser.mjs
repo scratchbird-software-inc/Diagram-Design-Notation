@@ -21,9 +21,9 @@ async function open(query) {
 const visibleControls = page => page.locator('button, select, textarea, input, [role=menubar], nav').evaluateAll(list => list.filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length);
 
 test('display=diagram shows only the diagram, still focusable, zoomable and labelled', async () => {
-    const s = await open('mode=view&display=diagram&example=examples/basics/37-crows-foot-erd.ddn&view=erd');
+    const s = await open('mode=view&display=diagram&example=examples/basics/37-crows-foot-erd.sbnd&view=erd');
     assert.equal(await visibleControls(s.page), 0, 'no buttons, menus, panels or source text');
-    const stage = s.page.locator('.ddn-viewer-stage > svg');
+    const stage = s.page.locator('.sbn-viewer-stage > svg');
     assert.ok(await stage.locator('[data-ref][aria-label="Customer"]').count());
     const box = await stage.boundingBox();
     assert.ok(box.width > 1000 && box.height > 700, 'the diagram fills the window');
@@ -41,10 +41,10 @@ test('display=diagram is a viewer option; the designer keeps its controls', asyn
 });
 
 test('animation controls appear only when the file has an animation', async () => {
-    const plain = await open('mode=view&example=examples/basics/37-crows-foot-erd.ddn&view=erd');
+    const plain = await open('mode=view&example=examples/basics/37-crows-foot-erd.sbnd&view=erd');
     assert.equal(await plain.page.getByRole('group', {name: 'Animation', exact: true}).isVisible(), false);
     await plain.close();
-    const animated = await open('mode=view&example=examples/basics/128-ddna-animation.ddn');
+    const animated = await open('mode=view&example=examples/basics/128-sbna-animation.sbnd');
     await animated.page.getByRole('group', {name: 'Animation', exact: true}).waitFor();
     await animated.close();
 });

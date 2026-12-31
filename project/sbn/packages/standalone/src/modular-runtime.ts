@@ -77,7 +77,7 @@ export function attachModularRuntime(runtime: Runtime, drawing = true): Runtime 
     runtime.verifier.checkTransition = async (input, request, task) => {
         const started = Date.now(), budget = effective(task);
         try { await ensure(input, budget); return transition(input, request, remainingTask(budget, started, scanUnits(input))); }
-        catch (error) { return { allowed: false, diagnostics: [loadingDiagnostic(error, 'DDN-PROFILE-LOAD')] }; }
+        catch (error) { return { allowed: false, diagnostics: [loadingDiagnostic(error, 'SBN-PROFILE-LOAD')] }; }
     };
     runtime.destroy = () => { if (state.disposed) return; state.disposed = true; state.sequence++; destroy(); };
     return runtime;

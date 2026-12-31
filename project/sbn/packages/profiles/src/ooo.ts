@@ -13,7 +13,7 @@ export const OOO_KIND = 'stage';
 export interface OooStageInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly stage?: unknown; readonly note?: unknown; readonly members: readonly string[] }
 export interface OooEntryInput { readonly key: string; readonly title: string; readonly who?: unknown; readonly note?: unknown }
 export interface OooLinkInput { readonly key?: string; readonly from: string; readonly to: string }
-export type OooCode = 'DDN-OOO-PROMPT' | 'DDN-OOO-STAGE' | 'DDN-OOO-KIND' | 'DDN-OOO-LINK' | 'DDN-OOO-SELF' | 'DDN-OOO-DUPLICATE' | 'DDN-OOO-ORPHAN' | 'DDN-OOO-EMPTY';
+export type OooCode = 'SBN-OOO-PROMPT' | 'SBN-OOO-STAGE' | 'SBN-OOO-KIND' | 'SBN-OOO-LINK' | 'SBN-OOO-SELF' | 'SBN-OOO-DUPLICATE' | 'SBN-OOO-ORPHAN' | 'SBN-OOO-EMPTY';
 /** `incomplete` marks something that is only missing (the prompt, a stage word): a warning while the file is a draft, an error in a review. `error` marks a wrong value: always an error. An issue with no key belongs to the whole view. */
 export interface OooIssue { readonly code: OooCode; readonly message: string; readonly key?: string | undefined; readonly incomplete?: boolean | undefined; readonly error?: boolean | undefined }
 
@@ -74,7 +74,7 @@ export function computeOoo(stages: readonly OooStageInput[], inputs: readonly Oo
     const columns: OooColumn[] = [];
     for (const stage of stages) {
         const kind = typeof stage.kind === 'string' ? stage.kind.trim() : stage.kind;
-        if (kind !== undefined && kind !== null && kind !== '' && kind !== OOO_KIND) issues.push({ code: 'DDN-OOO-KIND', message: 'The kind of a stage must be stage', key: stage.key, error: true });
+        if (kind !== undefined && kind !== null && kind !== '' && kind !== OOO_KIND) issues.push({ code: 'SBN-OOO-KIND', message: 'The kind of a stage must be stage', key: stage.key, error: true });
         const mine: string[] = [];
         for (const member of stage.members) {
             if (!keys.has(member) || taken.has(member)) continue;
@@ -82,8 +82,8 @@ export function computeOoo(stages: readonly OooStageInput[], inputs: readonly Oo
             taken.add(member); mine.push(member);
         }
         const word = clean(stage.stage), word_ = (OOO_STAGES as readonly string[]).includes(word) ? word as OooStage : undefined;
-        if (!word_) { issues.push(word ? { code: 'DDN-OOO-STAGE', message: `The stage word "${word}" is not solo, pairs, fours or all: this stage is drawn after the four`, key: stage.key, error: true } : { code: 'DDN-OOO-STAGE', message: 'This stage has no x_ooo.stage: write solo, pairs, fours or all; it is drawn after the four', key: stage.key, incomplete: true }); extras.push({ input: stage, role: 'unknown', stage: undefined, entries: mine }); continue; }
-        if (fixed.has(word_)) { issues.push({ code: 'DDN-OOO-STAGE', message: `The stage ${word_} is written twice: the second one is drawn after the four`, key: stage.key, error: true }); extras.push({ input: stage, role: 'repeat', stage: word_, entries: mine }); continue; }
+        if (!word_) { issues.push(word ? { code: 'SBN-OOO-STAGE', message: `The stage word "${word}" is not solo, pairs, fours or all: this stage is drawn after the four`, key: stage.key, error: true } : { code: 'SBN-OOO-STAGE', message: 'This stage has no x_ooo.stage: write solo, pairs, fours or all; it is drawn after the four', key: stage.key, incomplete: true }); extras.push({ input: stage, role: 'unknown', stage: undefined, entries: mine }); continue; }
+        if (fixed.has(word_)) { issues.push({ code: 'SBN-OOO-STAGE', message: `The stage ${word_} is written twice: the second one is drawn after the four`, key: stage.key, error: true }); extras.push({ input: stage, role: 'repeat', stage: word_, entries: mine }); continue; }
         fixed.set(word_, { input: stage, entries: mine });
     }
     for (const word of OOO_STAGES) {
@@ -96,27 +96,27 @@ export function computeOoo(stages: readonly OooStageInput[], inputs: readonly Oo
     const holder = new Map<string, number>();
     columns.forEach((column, index) => { for (const k of column.entries) holder.set(k, index); });
     const entries: OooEntry[] = inputs.map((n, index) => { const column = holder.get(n.key) ?? columns.length - 1, stage = columns[column]!.stage; return { key: n.key, title: n.title, who: clean(n.who), note: clean(n.note), column, rank: stage ? OOO_STAGES.indexOf(stage) : undefined, index }; });
-    for (const n of inputs) if (!taken.has(n.key)) issues.push({ code: 'DDN-OOO-STAGE', message: 'This entry is in no stage: put it inside one; it is drawn in a column marked No stage', key: n.key, error: true });
+    for (const n of inputs) if (!taken.has(n.key)) issues.push({ code: 'SBN-OOO-STAGE', message: 'This entry is in no stage: put it inside one; it is drawn in a column marked No stage', key: n.key, error: true });
     const rankOf = new Map(entries.map(e => [e.key, e.rank] as const));
     const seen = new Set<string>(), kept: OooLink[] = [];
     for (const link of links) {
         const at = link.key ?? link.from;
         if (!keys.has(link.from) || !keys.has(link.to)) {
-            if (known.has(link.from) && known.has(link.to)) issues.push({ code: 'DDN-OOO-LINK', message: 'A link must join two entries: this link is not drawn and not counted', key: at, error: true });
+            if (known.has(link.from) && known.has(link.to)) issues.push({ code: 'SBN-OOO-LINK', message: 'A link must join two entries: this link is not drawn and not counted', key: at, error: true });
             continue;
         }
-        if (link.from === link.to) { issues.push({ code: 'DDN-OOO-SELF', message: 'An entry cannot feed itself: this link is not drawn and not counted', key: at, error: true }); continue; }
+        if (link.from === link.to) { issues.push({ code: 'SBN-OOO-SELF', message: 'An entry cannot feed itself: this link is not drawn and not counted', key: at, error: true }); continue; }
         const id = link.from + '\u0000' + link.to;
-        if (seen.has(id)) { issues.push({ code: 'DDN-OOO-DUPLICATE', message: 'This link is written twice; it is drawn and counted once', key: at }); continue; }
+        if (seen.has(id)) { issues.push({ code: 'SBN-OOO-DUPLICATE', message: 'This link is written twice; it is drawn and counted once', key: at }); continue; }
         seen.add(id);
         const a = rankOf.get(link.from), z = rankOf.get(link.to);
-        if (a !== undefined && z !== undefined && a >= z) issues.push({ code: 'DDN-OOO-LINK', message: 'A link must go from an earlier stage to a later one: this one goes to the same stage or back', key: at, error: true });
+        if (a !== undefined && z !== undefined && a >= z) issues.push({ code: 'SBN-OOO-LINK', message: 'A link must go from an earlier stage to a later one: this one goes to the same stage or back', key: at, error: true });
         kept.push({ key: link.key ?? id, from: link.from, to: link.to, number: kept.length + 1 });
     }
     const fed = new Set(kept.map(l => l.to));
-    for (const e of entries) if (e.rank !== undefined && e.rank > 0 && !fed.has(e.key)) issues.push({ code: 'DDN-OOO-ORPHAN', message: 'Output with no recorded input: no link comes into this entry', key: e.key });
-    if (!inputs.length) issues.push({ code: 'DDN-OOO-EMPTY', message: 'No entry is written' });
-    if (!clean(prompt)) issues.push({ code: 'DDN-OOO-PROMPT', message: 'No prompt is written', incomplete: true });
+    for (const e of entries) if (e.rank !== undefined && e.rank > 0 && !fed.has(e.key)) issues.push({ code: 'SBN-OOO-ORPHAN', message: 'Output with no recorded input: no link comes into this entry', key: e.key });
+    if (!inputs.length) issues.push({ code: 'SBN-OOO-EMPTY', message: 'No entry is written' });
+    if (!clean(prompt)) issues.push({ code: 'SBN-OOO-PROMPT', message: 'No prompt is written', incomplete: true });
     return { columns, entries, links: kept, issues };
 }
 

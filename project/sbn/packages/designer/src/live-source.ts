@@ -1,9 +1,9 @@
-// The one implementation of the live DDN text area, used by the designer's own
-// "DDN source" drawer and by the standalone shell. Valid text applies after a pause as one undoable
+// The one implementation of the live SBN text area, used by the designer's own
+// "SBN source" drawer and by the standalone shell. Valid text applies after a pause as one undoable
 // edit-source command; invalid text only reports diagnostics; diagram edits rewrite the text while
 // keeping the caret; typing during an apply queues the next apply.
-import type { Diagnostic, Runtime, SourceSet, TaskOptions } from '@ddn/types';
-import type { Designer } from '@ddn/types/browser';
+import type { Diagnostic, Runtime, SourceSet, TaskOptions } from '@sbn/types';
+import type { Designer } from '@sbn/types/browser';
 import { decodeSources } from '../../language/src/index.js';
 
 export { replaceKeepingCaret } from '../../viewer/src/text-area.js';

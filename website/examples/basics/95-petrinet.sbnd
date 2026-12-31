@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:net"
     with
@@ -16,61 +16,61 @@ publication "publication:net"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.petri::m.idle" as "petri.place"
+element "sbn.examples.petri::m.idle" as "petri.place"
     with
-        id "ddn.examples.petri::m.idle"
+        id "sbn.examples.petri::m.idle"
         title "Idle producers"
         metadata
             x_petri
                 tokens 3
 
 
-element "ddn.examples.petri::m.produce" as "petri.transition"
+element "sbn.examples.petri::m.produce" as "petri.transition"
     with
-        id "ddn.examples.petri::m.produce"
+        id "sbn.examples.petri::m.produce"
         title "Produce"
 
 
-element "ddn.examples.petri::m.buf" as "petri.place"
+element "sbn.examples.petri::m.buf" as "petri.place"
     with
-        id "ddn.examples.petri::m.buf"
+        id "sbn.examples.petri::m.buf"
         title "Buffer"
         metadata
             x_petri
                 tokens 1
 
 
-element "ddn.examples.petri::m.consume" as "petri.transition"
+element "sbn.examples.petri::m.consume" as "petri.transition"
     with
-        id "ddn.examples.petri::m.consume"
+        id "sbn.examples.petri::m.consume"
         title "Consume"
 
 
-element "ddn.examples.petri::m.done" as "petri.place"
+element "sbn.examples.petri::m.done" as "petri.place"
     with
-        id "ddn.examples.petri::m.done"
+        id "sbn.examples.petri::m.done"
         title "Done items"
         metadata
             x_petri
                 tokens 7
 
 
-relation "ddn.examples.petri::m.a1" as "petri.arc"
+relation "sbn.examples.petri::m.a1" as "petri.arc"
     with
-        id "ddn.examples.petri::m.a1"
+        id "sbn.examples.petri::m.a1"
         title "Arc"
         endpoints
             item
                 definition
-                    id "ddn.examples.petri::m.idle"
+                    id "sbn.examples.petri::m.idle"
             item
                 definition
-                    id "ddn.examples.petri::m.produce"
+                    id "sbn.examples.petri::m.produce"
 
 
-relation "ddn.examples.petri::m.a2" as "petri.arc"
+relation "sbn.examples.petri::m.a2" as "petri.arc"
     with
-        id "ddn.examples.petri::m.a2"
+        id "sbn.examples.petri::m.a2"
         title "Arc"
         metadata
             x_petri
@@ -78,62 +78,62 @@ relation "ddn.examples.petri::m.a2" as "petri.arc"
         endpoints
             item
                 definition
-                    id "ddn.examples.petri::m.produce"
+                    id "sbn.examples.petri::m.produce"
             item
                 definition
-                    id "ddn.examples.petri::m.buf"
+                    id "sbn.examples.petri::m.buf"
 
 
-relation "ddn.examples.petri::m.a3" as "petri.arc"
+relation "sbn.examples.petri::m.a3" as "petri.arc"
     with
-        id "ddn.examples.petri::m.a3"
+        id "sbn.examples.petri::m.a3"
         title "Arc"
         endpoints
             item
                 definition
-                    id "ddn.examples.petri::m.buf"
+                    id "sbn.examples.petri::m.buf"
             item
                 definition
-                    id "ddn.examples.petri::m.consume"
+                    id "sbn.examples.petri::m.consume"
 
 
-relation "ddn.examples.petri::m.a4" as "petri.arc"
+relation "sbn.examples.petri::m.a4" as "petri.arc"
     with
-        id "ddn.examples.petri::m.a4"
+        id "sbn.examples.petri::m.a4"
         title "Arc"
         endpoints
             item
                 definition
-                    id "ddn.examples.petri::m.consume"
+                    id "sbn.examples.petri::m.consume"
             item
                 definition
-                    id "ddn.examples.petri::m.done"
+                    id "sbn.examples.petri::m.done"
 
 
-relation "ddn.examples.petri::m.inh" as "petri.inhibitor"
+relation "sbn.examples.petri::m.inh" as "petri.inhibitor"
     with
-        id "ddn.examples.petri::m.inh"
+        id "sbn.examples.petri::m.inh"
         title "Inhibits"
         endpoints
             item
                 definition
-                    id "ddn.examples.petri::m.buf"
+                    id "sbn.examples.petri::m.buf"
             item
                 definition
-                    id "ddn.examples.petri::m.produce"
+                    id "sbn.examples.petri::m.produce"
 
 
-relation "ddn.examples.petri::m.rd" as "petri.testarc"
+relation "sbn.examples.petri::m.rd" as "petri.testarc"
     with
-        id "ddn.examples.petri::m.rd"
+        id "sbn.examples.petri::m.rd"
         title "Reads"
         endpoints
             item
                 definition
-                    id "ddn.examples.petri::m.idle"
+                    id "sbn.examples.petri::m.idle"
             item
                 definition
-                    id "ddn.examples.petri::m.consume"
+                    id "sbn.examples.petri::m.consume"
 
 
 view "net" as "petri.basic@1"
@@ -143,27 +143,27 @@ view "net" as "petri.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.petri::m.idle"
+                    id "sbn.examples.petri::m.idle"
                 item
-                    id "ddn.examples.petri::m.produce"
+                    id "sbn.examples.petri::m.produce"
                 item
-                    id "ddn.examples.petri::m.buf"
+                    id "sbn.examples.petri::m.buf"
                 item
-                    id "ddn.examples.petri::m.consume"
+                    id "sbn.examples.petri::m.consume"
                 item
-                    id "ddn.examples.petri::m.done"
+                    id "sbn.examples.petri::m.done"
                 item
-                    id "ddn.examples.petri::m.a1"
+                    id "sbn.examples.petri::m.a1"
                 item
-                    id "ddn.examples.petri::m.a2"
+                    id "sbn.examples.petri::m.a2"
                 item
-                    id "ddn.examples.petri::m.a3"
+                    id "sbn.examples.petri::m.a3"
                 item
-                    id "ddn.examples.petri::m.a4"
+                    id "sbn.examples.petri::m.a4"
                 item
-                    id "ddn.examples.petri::m.inh"
+                    id "sbn.examples.petri::m.inh"
                 item
-                    id "ddn.examples.petri::m.rd"
+                    id "sbn.examples.petri::m.rd"
         layout
             algorithm "layered"
             gap 112
@@ -173,46 +173,46 @@ view "net" as "petri.basic@1"
         publication
             id "publication:net"
 
-    use "ddn.examples.petri::m.idle" named "appearance:net:ddn.examples.petri::m.idle"
+    use "sbn.examples.petri::m.idle" named "appearance:net:sbn.examples.petri::m.idle"
         with
-            id "appearance:net:ddn.examples.petri::m.idle"
+            id "appearance:net:sbn.examples.petri::m.idle"
 
-    use "ddn.examples.petri::m.produce" named "appearance:net:ddn.examples.petri::m.produce"
+    use "sbn.examples.petri::m.produce" named "appearance:net:sbn.examples.petri::m.produce"
         with
-            id "appearance:net:ddn.examples.petri::m.produce"
+            id "appearance:net:sbn.examples.petri::m.produce"
 
-    use "ddn.examples.petri::m.buf" named "appearance:net:ddn.examples.petri::m.buf"
+    use "sbn.examples.petri::m.buf" named "appearance:net:sbn.examples.petri::m.buf"
         with
-            id "appearance:net:ddn.examples.petri::m.buf"
+            id "appearance:net:sbn.examples.petri::m.buf"
 
-    use "ddn.examples.petri::m.consume" named "appearance:net:ddn.examples.petri::m.consume"
+    use "sbn.examples.petri::m.consume" named "appearance:net:sbn.examples.petri::m.consume"
         with
-            id "appearance:net:ddn.examples.petri::m.consume"
+            id "appearance:net:sbn.examples.petri::m.consume"
 
-    use "ddn.examples.petri::m.done" named "appearance:net:ddn.examples.petri::m.done"
+    use "sbn.examples.petri::m.done" named "appearance:net:sbn.examples.petri::m.done"
         with
-            id "appearance:net:ddn.examples.petri::m.done"
+            id "appearance:net:sbn.examples.petri::m.done"
 
-    use "ddn.examples.petri::m.a1" named "appearance:net:ddn.examples.petri::m.a1"
+    use "sbn.examples.petri::m.a1" named "appearance:net:sbn.examples.petri::m.a1"
         with
-            id "appearance:net:ddn.examples.petri::m.a1"
+            id "appearance:net:sbn.examples.petri::m.a1"
 
-    use "ddn.examples.petri::m.a2" named "appearance:net:ddn.examples.petri::m.a2"
+    use "sbn.examples.petri::m.a2" named "appearance:net:sbn.examples.petri::m.a2"
         with
-            id "appearance:net:ddn.examples.petri::m.a2"
+            id "appearance:net:sbn.examples.petri::m.a2"
 
-    use "ddn.examples.petri::m.a3" named "appearance:net:ddn.examples.petri::m.a3"
+    use "sbn.examples.petri::m.a3" named "appearance:net:sbn.examples.petri::m.a3"
         with
-            id "appearance:net:ddn.examples.petri::m.a3"
+            id "appearance:net:sbn.examples.petri::m.a3"
 
-    use "ddn.examples.petri::m.a4" named "appearance:net:ddn.examples.petri::m.a4"
+    use "sbn.examples.petri::m.a4" named "appearance:net:sbn.examples.petri::m.a4"
         with
-            id "appearance:net:ddn.examples.petri::m.a4"
+            id "appearance:net:sbn.examples.petri::m.a4"
 
-    use "ddn.examples.petri::m.inh" named "appearance:net:ddn.examples.petri::m.inh"
+    use "sbn.examples.petri::m.inh" named "appearance:net:sbn.examples.petri::m.inh"
         with
-            id "appearance:net:ddn.examples.petri::m.inh"
+            id "appearance:net:sbn.examples.petri::m.inh"
 
-    use "ddn.examples.petri::m.rd" named "appearance:net:ddn.examples.petri::m.rd"
+    use "sbn.examples.petri::m.rd" named "appearance:net:sbn.examples.petri::m.rd"
         with
-            id "appearance:net:ddn.examples.petri::m.rd"
+            id "appearance:net:sbn.examples.petri::m.rd"

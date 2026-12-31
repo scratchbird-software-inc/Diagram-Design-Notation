@@ -4,7 +4,7 @@
   "requirements": [
     {
       "id": "UTIL-VW01",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Offline open",
       "scenario": "Open selected entry/include files from bundled HTML with network disabled.",
@@ -14,7 +14,7 @@
     },
     {
       "id": "UTIL-VW02",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Spatial workarea",
       "scenario": "Navigate W4, expand/restore a view and follow an offscreen link.",
@@ -24,7 +24,7 @@
     },
     {
       "id": "UTIL-VW03",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Qualified names",
       "scenario": "Two included files define the same reference name and repeated display labels.",
@@ -34,7 +34,7 @@
     },
     {
       "id": "UTIL-VW04",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Progressive drafts",
       "scenario": "Display unnamed/title-only/freeform and structured native ERD in one workarea.",
@@ -44,7 +44,7 @@
     },
     {
       "id": "UTIL-VW05",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Shared occurrences",
       "scenario": "Show two appearances of one definition with different local presentation.",
@@ -54,7 +54,7 @@
     },
     {
       "id": "UTIL-VW06",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Passive revisions",
       "scenario": "Stream replacement and ordered keyed updates with a schema change.",
@@ -64,7 +64,7 @@
     },
     {
       "id": "UTIL-VW07",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Stale evidence",
       "scenario": "Update data used by an Accepted scope while its verifier job is outstanding.",
@@ -74,7 +74,7 @@
     },
     {
       "id": "UTIL-VW08",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Missing capability",
       "scenario": "Open an unsupported profile, then install its trusted compatible pack.",
@@ -84,7 +84,7 @@
     },
     {
       "id": "UTIL-VW09",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Accessible inspection",
       "scenario": "Keyboard/search to an offscreen entity and inspect truncated cell/hidden field.",
@@ -94,7 +94,7 @@
     },
     {
       "id": "UTIL-VW10",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Coherent capture",
       "scenario": "Export whole document while viewport is a small corner; then request missing adapter.",
@@ -104,7 +104,7 @@
     },
     {
       "id": "UTIL-VW11",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Instance isolation",
       "scenario": "Two viewers share a runtime; a third uses another runtime with different packs.",
@@ -114,7 +114,7 @@
     },
     {
       "id": "UTIL-VW12",
-      "owner": "ddn-viewer",
+      "owner": "sbn-viewer",
       "specification": "02-viewer.md",
       "title": "Read-only disposal",
       "scenario": "Navigate/select/preview/capture then destroy twice.",
@@ -124,7 +124,7 @@
     },
     {
       "id": "UTIL-DS01",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Composition",
       "scenario": "Attach and detach designer on an existing populated viewer.",
@@ -134,17 +134,17 @@
     },
     {
       "id": "UTIL-DS02",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Native creation",
-      "scenario": "Select DDN/ERD, Draft and handdrawn; add first entity without coordinates.",
+      "scenario": "Select SBN/ERD, Draft and handdrawn; add first entity without coordinates.",
       "expected": "Centered in active viewport; <table> placeholder; independent status/style.",
       "implementation_state": "not-implemented",
       "product_evidence": []
     },
     {
       "id": "UTIL-DS03",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Provisional title",
       "scenario": "Edit display title and reference name separately; choose scoped font.",
@@ -154,7 +154,7 @@
     },
     {
       "id": "UTIL-DS04",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Draft conversion",
       "scenario": "Convert field-list and explicit header-table drafts with empty/quoted cells.",
@@ -164,7 +164,7 @@
     },
     {
       "id": "UTIL-DS05",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Field visibility",
       "scenario": "Select Name/Domain/Key then change local table headers.",
@@ -174,7 +174,7 @@
     },
     {
       "id": "UTIL-DS06",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Defaults",
       "scenario": "Change and reset an inherited typed setting under two different methods.",
@@ -184,7 +184,7 @@
     },
     {
       "id": "UTIL-DS07",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Relations",
       "scenario": "Create/reconnect members and attempt a disallowed role/endpoint.",
@@ -194,7 +194,7 @@
     },
     {
       "id": "UTIL-DS08",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Atomic edit",
       "scenario": "Prepare a multi-file rename then change a read dependency before commit.",
@@ -204,7 +204,7 @@
     },
     {
       "id": "UTIL-DS09",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Source preservation",
       "scenario": "Edit visually around notes/comments/quotes/skipped cells; type broken source.",
@@ -214,7 +214,7 @@
     },
     {
       "id": "UTIL-DS10",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Gesture transaction",
       "scenario": "Drag/resize with pointer cancellation and IME text entry while data updates.",
@@ -224,7 +224,7 @@
     },
     {
       "id": "UTIL-DS11",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "History",
       "scenario": "Undo/redo content edits to budget then attempt undo of lifecycle transition.",
@@ -234,7 +234,7 @@
     },
     {
       "id": "UTIL-DS12",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Lifecycle",
       "scenario": "Review incomplete/complete scopes, accept with event, reopen with and without authority.",
@@ -244,7 +244,7 @@
     },
     {
       "id": "UTIL-DS13",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Local save/recovery",
       "scenario": "Save dirty multi-file state, deny optional storage, exhaust recovery quota.",
@@ -254,7 +254,7 @@
     },
     {
       "id": "UTIL-DS14",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "Profile editing",
       "scenario": "For every route create/edit its admitted roles, metadata and relations.",
@@ -264,7 +264,7 @@
     },
     {
       "id": "UTIL-DS15",
-      "owner": "ddn-visual-designer",
+      "owner": "sbn-visual-designer",
       "specification": "03-visual-designer.md",
       "title": "AI/host proposal",
       "scenario": "Supply a proposed source or model command through a host adapter.",
@@ -274,7 +274,7 @@
     },
     {
       "id": "UTIL-VF01",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Headless",
       "scenario": "Import verifier under Node/cooperative executor without DOM or browser globals.",
@@ -284,7 +284,7 @@
     },
     {
       "id": "UTIL-VF02",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Input equivalence",
       "scenario": "Check decoded source set and equivalent normalized snapshot.",
@@ -294,7 +294,7 @@
     },
     {
       "id": "UTIL-VF03",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Diagnostics",
       "scenario": "Supply malformed indentation, duplicate names, wrong endpoints and invalid values.",
@@ -304,7 +304,7 @@
     },
     {
       "id": "UTIL-VF04",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Draft distinction",
       "scenario": "Verify sparse native draft structurally, then request physical-schema review.",
@@ -314,7 +314,7 @@
     },
     {
       "id": "UTIL-VF05",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Stage coverage",
       "scenario": "Request structure only, full review and publication with missing metrics.",
@@ -324,7 +324,7 @@
     },
     {
       "id": "UTIL-VF06",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Exact profiles",
       "scenario": "Replay positive/negative witnesses for all 151 retained profiles.",
@@ -334,7 +334,7 @@
     },
     {
       "id": "UTIL-VF07",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Global scope",
       "scenario": "Hide/offload a graph node participating in a cycle or second root.",
@@ -344,7 +344,7 @@
     },
     {
       "id": "UTIL-VF08",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Dependency cache",
       "scenario": "Change comment, cell, shared domain and profile version in turn.",
@@ -354,7 +354,7 @@
     },
     {
       "id": "UTIL-VF09",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Stale reports",
       "scenario": "Complete old work after relevant revision/font/purpose change.",
@@ -364,7 +364,7 @@
     },
     {
       "id": "UTIL-VF10",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Transition eligibility",
       "scenario": "Ask about Draft exit, review, acceptance and authorized reopening.",
@@ -374,7 +374,7 @@
     },
     {
       "id": "UTIL-VF11",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Budget/cancel",
       "scenario": "Interrupt expensive check or exceed a work/memory budget.",
@@ -384,7 +384,7 @@
     },
     {
       "id": "UTIL-VF12",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Unknown pack",
       "scenario": "Load unsupported language/profile/default or partial provider.",
@@ -394,7 +394,7 @@
     },
     {
       "id": "UTIL-VF13",
-      "owner": "ddn-verifier",
+      "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Publication independence",
       "scenario": "Check semantic model without renderer; later supply explicit metric evidence.",

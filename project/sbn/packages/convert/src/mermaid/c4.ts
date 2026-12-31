@@ -1,4 +1,4 @@
-// Mermaid C4Context / C4Container / C4Component / C4Dynamic / C4Deployment → DDN C4 views (c4.context@1, c4.container@1, c4.component@1, c4.dynamic@1, c4.deployment@1).
+// Mermaid C4Context / C4Container / C4Component / C4Dynamic / C4Deployment → SBN C4 views (c4.context@1, c4.container@1, c4.component@1, c4.dynamic@1, c4.deployment@1).
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 export type Mode = 'context' | 'container' | 'component' | 'dynamic' | 'deployment';
@@ -46,7 +46,7 @@ export function c4(lines: Line[], title: string | undefined, notes: Notes): Conv
         const fn = m[1]!, { positional: a, named } = args(m[2]!), opens = !!m[3];
         const parent = stack[stack.length - 1];
         let e: RegExpExecArray | null;
-        if (IGNORED.test(fn)) { notes.dropped(n, `"${fn}" is styling or layout; DDN lays the diagram out itself`); continue; }
+        if (IGNORED.test(fn)) { notes.dropped(n, `"${fn}" is styling or layout; SBN lays the diagram out itself`); continue; }
         if (named) notes.dropped(n, `${fn}: named arguments ($tags, $link, $sprite...) not carried`);
         if ((e = ELEMENT.exec(fn))) {
             const alias = a[0] ?? '';
@@ -88,17 +88,17 @@ export function c4(lines: Line[], title: string | undefined, notes: Notes): Conv
 
     // Anonymous scopes made by "Container(...) {" are not boundaries.
     for (const nd of nodes.values()) if (nd.parent && nd.parent.alias.endsWith('#')) { notes.unsupported(nd.line, `${nd.alias}: a container opened with "{" is not a boundary; it is treated as the enclosing level`); delete (nd as { parent?: Boundary }).parent; }
-    if (!nodes.size && !boundaries.size) return { ddn: '', diagram: header || 'C4Context', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: `The ${header || 'C4'} diagram has no elements to convert` }] };
+    if (!nodes.size && !boundaries.size) return { sbn: '', diagram: header || 'C4Context', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: `The ${header || 'C4'} diagram has no elements to convert` }] };
 
     return writeC4(mode, profile, header, heading, nodes, boundaries, rels, notes);
 }
 
-/** Write the DDN for a C4 model (elements, boundaries, relationships); shared with the PlantUML converter. */
+/** Write the SBN for a C4 model (elements, boundaries, relationships); shared with the PlantUML converter. */
 export function writeC4(mode: Mode, profile: string, header: string, heading: string | undefined, nodes: Map<string, Node>, boundaries: Map<string, Boundary>, rels: Rel[], notes: Notes): ConversionResult {
     const names = new Names(), out = new Writer();
     const viewName = names.fresh(heading ?? 'C4 view');
-    const roleOf = new Map<string, string>();      // alias → DDN role
-    const nameOf = new Map<string, string>();      // alias → DDN element name
+    const roleOf = new Map<string, string>();      // alias → SBN role
+    const nameOf = new Map<string, string>();      // alias → SBN element name
     const approx = (nd: Node, what: string) => notes.approximated(nd.line, `${nd.alias}: ${what}`);
 
     const roleFor = (nd: Node): string | undefined => {
@@ -157,7 +157,7 @@ export function writeC4(mode: Mode, profile: string, header: string, heading: st
             const members = [...nodes.values()].filter(nd => nd !== owner && nd.parent && inside(nd.parent) && roleOf.has(nd.alias)).map(nd => nd.alias);
             frames.push({ owner: owner.alias, label: chosen.label, members, scoped: true });
             members.forEach(x => framed.add(x));
-            // DDN's frame must cover every interior element, so anything outside it is drawn as an external element of the next level up.
+            // SBN's frame must cover every interior element, so anything outside it is drawn as an external element of the next level up.
             for (const nd of nodes.values()) {
                 if (nd === owner || framed.has(nd.alias) || !roleOf.has(nd.alias)) continue;
                 const role = roleOf.get(nd.alias)!;
@@ -219,7 +219,7 @@ export function writeC4(mode: Mode, profile: string, header: string, heading: st
             const ra = roleOf.get(a.alias), rb = roleOf.get(b.alias);
             if (ra === 'uml.node' && rb === 'uml.node') relRole = 'uml.commpath';
             else if (ra === 'uml.component' && rb === 'uml.component') relRole = 'uml.dependency';
-            else { notes.unsupported(r.line, `${r.from} to ${r.to}: DDN deployment views connect node to node or component to component only`); continue; }
+            else { notes.unsupported(r.line, `${r.from} to ${r.to}: SBN deployment views connect node to node or component to component only`); continue; }
         }
         const key = `${r.from}>${r.to}>${r.label ?? ''}`;
         if (done.has(key) && mode !== 'dynamic') { notes.approximated(r.line, `${r.from} to ${r.to}: a repeated relationship with the same label is shown once`); continue; }
@@ -238,5 +238,5 @@ export function writeC4(mode: Mode, profile: string, header: string, heading: st
         }
         if (lines.length) { out.line(2, 'with'); lines.forEach(f => f()); }
     }
-    return { ddn: out.toString(), diagram: header || 'C4Context', profile, report: notes.list };
+    return { sbn: out.toString(), diagram: header || 'C4Context', profile, report: notes.list };
 }

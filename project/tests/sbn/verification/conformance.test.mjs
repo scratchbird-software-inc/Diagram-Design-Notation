@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const compiled = path.join(process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn'), 'ddn/packages');
+const compiled = path.join(process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn'), 'sbn/packages');
 const set = path.join(root, 'standard/conformance');
 
 test('the conformance set is current with the reference code', () => {
@@ -14,10 +14,10 @@ test('the conformance set is current with the reference code', () => {
     assert.equal(result.status, 0, result.stderr);
 });
 
-test('the set has 2895 cases, each with a DDN file and a scene that draws something', () => {
+test('the set has 2895 cases, each with a SBN file and a scene that draws something', () => {
     const list = JSON.parse(readFileSync(path.join(set, 'cases.json'), 'utf8'));
     assert.equal(list.count, 2895);
-    assert.equal(readdirSync(path.join(set, 'ddn')).length, 2895);
+    assert.equal(readdirSync(path.join(set, 'sbn')).length, 2895);
     for (const c of list.cases) {
         const scene = JSON.parse(readFileSync(path.join(set, 'scenes', c.name + '.scene.json'), 'utf8'));
         assert.ok(scene.items.length >= 2, c.name);

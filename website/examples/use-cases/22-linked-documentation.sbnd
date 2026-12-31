@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -78,46 +78,46 @@ publication "publication:business_detail"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.commerce::tables.customer.customer_id" as "field"
+element "sbn.usecases.commerce::tables.customer.customer_id" as "field"
     with
-        id "ddn.usecases.commerce::tables.customer.customer_id"
+        id "sbn.usecases.commerce::tables.customer.customer_id"
         title "customer_id"
         properties
             key "primary"
             domain
-                id "ddn.usecases.commerce::domains.customer_id"
+                id "sbn.usecases.commerce::domains.customer_id"
         content
             parent
-                id "ddn.usecases.commerce::tables.customer"
+                id "sbn.usecases.commerce::tables.customer"
             ordinal 0
             domain
-                id "ddn.usecases.commerce::domains.customer_id"
+                id "sbn.usecases.commerce::domains.customer_id"
             key "primary"
 
 
-element "ddn.usecases.commerce::tables.customer.display_name" as "field"
+element "sbn.usecases.commerce::tables.customer.display_name" as "field"
     with
-        id "ddn.usecases.commerce::tables.customer.display_name"
+        id "sbn.usecases.commerce::tables.customer.display_name"
         title "display_name"
         content
             parent
-                id "ddn.usecases.commerce::tables.customer"
+                id "sbn.usecases.commerce::tables.customer"
             ordinal 1
 
 
-element "ddn.usecases.commerce::tables.customer.status" as "field"
+element "sbn.usecases.commerce::tables.customer.status" as "field"
     with
-        id "ddn.usecases.commerce::tables.customer.status"
+        id "sbn.usecases.commerce::tables.customer.status"
         title "status"
         content
             parent
-                id "ddn.usecases.commerce::tables.customer"
+                id "sbn.usecases.commerce::tables.customer"
             ordinal 2
 
 
-element "ddn.usecases.commerce::tables.customer" as "table"
+element "sbn.usecases.commerce::tables.customer" as "table"
     with
-        id "ddn.usecases.commerce::tables.customer"
+        id "sbn.usecases.commerce::tables.customer"
         title "Customer"
         description "Authority for the customer registry, not for every customer attribute in all systems."
         facets
@@ -135,11 +135,11 @@ element "ddn.usecases.commerce::tables.customer" as "table"
                 layout_group "authoritative"
         members
             item
-                id "ddn.usecases.commerce::tables.customer.customer_id"
+                id "sbn.usecases.commerce::tables.customer.customer_id"
             item
-                id "ddn.usecases.commerce::tables.customer.display_name"
+                id "sbn.usecases.commerce::tables.customer.display_name"
             item
-                id "ddn.usecases.commerce::tables.customer.status"
+                id "sbn.usecases.commerce::tables.customer.status"
         data
             columns
                 item
@@ -165,7 +165,7 @@ element "ddn.usecases.commerce::tables.customer" as "table"
                     item "customer_id"
                     item null
                     item
-                        id "ddn.usecases.commerce::domains.customer_id"
+                        id "sbn.usecases.commerce::domains.customer_id"
                     item null
                     item "primary"
                     item null
@@ -185,51 +185,51 @@ element "ddn.usecases.commerce::tables.customer" as "table"
                     item null
 
 
-element "ddn.usecases.commerce::tables.orders.order_id" as "field"
+element "sbn.usecases.commerce::tables.orders.order_id" as "field"
     with
-        id "ddn.usecases.commerce::tables.orders.order_id"
+        id "sbn.usecases.commerce::tables.orders.order_id"
         title "order_id"
         properties
             key "primary"
             domain
-                id "ddn.usecases.commerce::domains.order_id"
+                id "sbn.usecases.commerce::domains.order_id"
         content
             parent
-                id "ddn.usecases.commerce::tables.orders"
+                id "sbn.usecases.commerce::tables.orders"
             ordinal 0
             domain
-                id "ddn.usecases.commerce::domains.order_id"
+                id "sbn.usecases.commerce::domains.order_id"
             key "primary"
 
 
-element "ddn.usecases.commerce::tables.orders.customer_id" as "field"
+element "sbn.usecases.commerce::tables.orders.customer_id" as "field"
     with
-        id "ddn.usecases.commerce::tables.orders.customer_id"
+        id "sbn.usecases.commerce::tables.orders.customer_id"
         title "customer_id"
         properties
             domain
-                id "ddn.usecases.commerce::domains.customer_id"
+                id "sbn.usecases.commerce::domains.customer_id"
         content
             parent
-                id "ddn.usecases.commerce::tables.orders"
+                id "sbn.usecases.commerce::tables.orders"
             ordinal 1
             domain
-                id "ddn.usecases.commerce::domains.customer_id"
+                id "sbn.usecases.commerce::domains.customer_id"
 
 
-element "ddn.usecases.commerce::tables.orders.ordered_at" as "field"
+element "sbn.usecases.commerce::tables.orders.ordered_at" as "field"
     with
-        id "ddn.usecases.commerce::tables.orders.ordered_at"
+        id "sbn.usecases.commerce::tables.orders.ordered_at"
         title "ordered_at"
         content
             parent
-                id "ddn.usecases.commerce::tables.orders"
+                id "sbn.usecases.commerce::tables.orders"
             ordinal 2
 
 
-element "ddn.usecases.commerce::tables.orders" as "table"
+element "sbn.usecases.commerce::tables.orders" as "table"
     with
-        id "ddn.usecases.commerce::tables.orders"
+        id "sbn.usecases.commerce::tables.orders"
         title "Orders"
         facets
             workload
@@ -240,11 +240,11 @@ element "ddn.usecases.commerce::tables.orders" as "table"
                 item "oltp"
         members
             item
-                id "ddn.usecases.commerce::tables.orders.order_id"
+                id "sbn.usecases.commerce::tables.orders.order_id"
             item
-                id "ddn.usecases.commerce::tables.orders.customer_id"
+                id "sbn.usecases.commerce::tables.orders.customer_id"
             item
-                id "ddn.usecases.commerce::tables.orders.ordered_at"
+                id "sbn.usecases.commerce::tables.orders.ordered_at"
         data
             columns
                 item
@@ -270,7 +270,7 @@ element "ddn.usecases.commerce::tables.orders" as "table"
                     item "order_id"
                     item null
                     item
-                        id "ddn.usecases.commerce::domains.order_id"
+                        id "sbn.usecases.commerce::domains.order_id"
                     item null
                     item "primary"
                     item null
@@ -278,7 +278,7 @@ element "ddn.usecases.commerce::tables.orders" as "table"
                     item "customer_id"
                     item null
                     item
-                        id "ddn.usecases.commerce::domains.customer_id"
+                        id "sbn.usecases.commerce::domains.customer_id"
                     item null
                     item null
                     item null
@@ -291,52 +291,52 @@ element "ddn.usecases.commerce::tables.orders" as "table"
                     item null
 
 
-element "ddn.usecases.commerce::tables.line.line_id" as "field"
+element "sbn.usecases.commerce::tables.line.line_id" as "field"
     with
-        id "ddn.usecases.commerce::tables.line.line_id"
+        id "sbn.usecases.commerce::tables.line.line_id"
         title "line_id"
         properties
             key "primary"
         content
             parent
-                id "ddn.usecases.commerce::tables.line"
+                id "sbn.usecases.commerce::tables.line"
             ordinal 0
             key "primary"
 
 
-element "ddn.usecases.commerce::tables.line.order_id" as "field"
+element "sbn.usecases.commerce::tables.line.order_id" as "field"
     with
-        id "ddn.usecases.commerce::tables.line.order_id"
+        id "sbn.usecases.commerce::tables.line.order_id"
         title "order_id"
         content
             parent
-                id "ddn.usecases.commerce::tables.line"
+                id "sbn.usecases.commerce::tables.line"
             ordinal 1
 
 
-element "ddn.usecases.commerce::tables.line.sku" as "field"
+element "sbn.usecases.commerce::tables.line.sku" as "field"
     with
-        id "ddn.usecases.commerce::tables.line.sku"
+        id "sbn.usecases.commerce::tables.line.sku"
         title "sku"
         content
             parent
-                id "ddn.usecases.commerce::tables.line"
+                id "sbn.usecases.commerce::tables.line"
             ordinal 2
 
 
-element "ddn.usecases.commerce::tables.line.quantity" as "field"
+element "sbn.usecases.commerce::tables.line.quantity" as "field"
     with
-        id "ddn.usecases.commerce::tables.line.quantity"
+        id "sbn.usecases.commerce::tables.line.quantity"
         title "quantity"
         content
             parent
-                id "ddn.usecases.commerce::tables.line"
+                id "sbn.usecases.commerce::tables.line"
             ordinal 3
 
 
-element "ddn.usecases.commerce::tables.line" as "table"
+element "sbn.usecases.commerce::tables.line" as "table"
     with
-        id "ddn.usecases.commerce::tables.line"
+        id "sbn.usecases.commerce::tables.line"
         title "Order line"
         facets
             workload
@@ -347,13 +347,13 @@ element "ddn.usecases.commerce::tables.line" as "table"
                 item "oltp"
         members
             item
-                id "ddn.usecases.commerce::tables.line.line_id"
+                id "sbn.usecases.commerce::tables.line.line_id"
             item
-                id "ddn.usecases.commerce::tables.line.order_id"
+                id "sbn.usecases.commerce::tables.line.order_id"
             item
-                id "ddn.usecases.commerce::tables.line.sku"
+                id "sbn.usecases.commerce::tables.line.sku"
             item
-                id "ddn.usecases.commerce::tables.line.quantity"
+                id "sbn.usecases.commerce::tables.line.quantity"
         data
             columns
                 item
@@ -405,9 +405,9 @@ element "ddn.usecases.commerce::tables.line" as "table"
                     item null
 
 
-element "ddn.usecases.commerce::domains.customer_id" as "domain"
+element "sbn.usecases.commerce::domains.customer_id" as "domain"
     with
-        id "ddn.usecases.commerce::domains.customer_id"
+        id "sbn.usecases.commerce::domains.customer_id"
         title "Customer identifier"
         content
             meaning "Identifies a customer in the registry."
@@ -421,9 +421,9 @@ element "ddn.usecases.commerce::domains.customer_id" as "domain"
                 format "plain"
 
 
-element "ddn.usecases.commerce::domains.order_id" as "domain"
+element "sbn.usecases.commerce::domains.order_id" as "domain"
     with
-        id "ddn.usecases.commerce::domains.order_id"
+        id "sbn.usecases.commerce::domains.order_id"
         title "Order identifier"
         content
             meaning "Identifies an order in the order book."
@@ -437,9 +437,9 @@ element "ddn.usecases.commerce::domains.order_id" as "domain"
                 format "plain"
 
 
-relation "ddn.usecases.commerce::tables.r_line_order" as "ref"
+relation "sbn.usecases.commerce::tables.r_line_order" as "ref"
     with
-        id "ddn.usecases.commerce::tables.r_line_order"
+        id "sbn.usecases.commerce::tables.r_line_order"
         title "references"
         properties
             source_mark "many"
@@ -447,19 +447,19 @@ relation "ddn.usecases.commerce::tables.r_line_order" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.usecases.commerce::tables.line"
+                    id "sbn.usecases.commerce::tables.line"
                 member
-                    id "ddn.usecases.commerce::tables.line.order_id"
+                    id "sbn.usecases.commerce::tables.line.order_id"
             item
                 definition
-                    id "ddn.usecases.commerce::tables.orders"
+                    id "sbn.usecases.commerce::tables.orders"
                 member
-                    id "ddn.usecases.commerce::tables.orders.order_id"
+                    id "sbn.usecases.commerce::tables.orders.order_id"
 
 
-relation "ddn.usecases.commerce::tables.r_order_customer" as "ref"
+relation "sbn.usecases.commerce::tables.r_order_customer" as "ref"
     with
-        id "ddn.usecases.commerce::tables.r_order_customer"
+        id "sbn.usecases.commerce::tables.r_order_customer"
         title "references"
         properties
             source_mark "zeromany"
@@ -467,19 +467,19 @@ relation "ddn.usecases.commerce::tables.r_order_customer" as "ref"
         endpoints
             item
                 definition
-                    id "ddn.usecases.commerce::tables.orders"
+                    id "sbn.usecases.commerce::tables.orders"
                 member
-                    id "ddn.usecases.commerce::tables.orders.customer_id"
+                    id "sbn.usecases.commerce::tables.orders.customer_id"
             item
                 definition
-                    id "ddn.usecases.commerce::tables.customer"
+                    id "sbn.usecases.commerce::tables.customer"
                 member
-                    id "ddn.usecases.commerce::tables.customer.customer_id"
+                    id "sbn.usecases.commerce::tables.customer.customer_id"
 
 
-element "ddn.usecases.views.linked-documentation::diagram.logical" as "object"
+element "sbn.usecases.views.linked-documentation::diagram.logical" as "object"
     with
-        id "ddn.usecases.views.linked-documentation::diagram.logical"
+        id "sbn.usecases.views.linked-documentation::diagram.logical"
         title "Logical detail"
         metadata
             x_subdiagram
@@ -487,9 +487,9 @@ element "ddn.usecases.views.linked-documentation::diagram.logical" as "object"
                 display "badge"
 
 
-element "ddn.usecases.views.linked-documentation::diagram.business" as "object"
+element "sbn.usecases.views.linked-documentation::diagram.business" as "object"
     with
-        id "ddn.usecases.views.linked-documentation::diagram.business"
+        id "sbn.usecases.views.linked-documentation::diagram.business"
         title "Business concepts"
         metadata
             x_subdiagram
@@ -497,27 +497,27 @@ element "ddn.usecases.views.linked-documentation::diagram.business" as "object"
                 display "badge"
 
 
-element "ddn.usecases.commerce::concepts.customer" as "entity"
+element "sbn.usecases.commerce::concepts.customer" as "entity"
     with
-        id "ddn.usecases.commerce::concepts.customer"
+        id "sbn.usecases.commerce::concepts.customer"
         title "Customer"
 
 
-element "ddn.usecases.commerce::concepts.order" as "entity"
+element "sbn.usecases.commerce::concepts.order" as "entity"
     with
-        id "ddn.usecases.commerce::concepts.order"
+        id "sbn.usecases.commerce::concepts.order"
         title "Order"
 
 
-element "ddn.usecases.commerce::concepts.shipment" as "entity"
+element "sbn.usecases.commerce::concepts.shipment" as "entity"
     with
-        id "ddn.usecases.commerce::concepts.shipment"
+        id "sbn.usecases.commerce::concepts.shipment"
         title "Shipment"
 
 
-relation "ddn.usecases.commerce::concepts.r_places" as "assoc"
+relation "sbn.usecases.commerce::concepts.r_places" as "assoc"
     with
-        id "ddn.usecases.commerce::concepts.r_places"
+        id "sbn.usecases.commerce::concepts.r_places"
         title "places"
         properties
             source_mark "one"
@@ -525,15 +525,15 @@ relation "ddn.usecases.commerce::concepts.r_places" as "assoc"
         endpoints
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.customer"
+                    id "sbn.usecases.commerce::concepts.customer"
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.order"
+                    id "sbn.usecases.commerce::concepts.order"
 
 
-relation "ddn.usecases.commerce::concepts.r_ships" as "assoc"
+relation "sbn.usecases.commerce::concepts.r_ships" as "assoc"
     with
-        id "ddn.usecases.commerce::concepts.r_ships"
+        id "sbn.usecases.commerce::concepts.r_ships"
         title "fulfilled by"
         properties
             source_mark "one"
@@ -541,35 +541,35 @@ relation "ddn.usecases.commerce::concepts.r_ships" as "assoc"
         endpoints
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.order"
+                    id "sbn.usecases.commerce::concepts.order"
             item
                 definition
-                    id "ddn.usecases.commerce::concepts.shipment"
+                    id "sbn.usecases.commerce::concepts.shipment"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "22 / Navigable design documentation"
         selection
             include
                 item
-                    id "ddn.usecases.commerce::tables.orders"
+                    id "sbn.usecases.commerce::tables.orders"
                 item
-                    id "ddn.usecases.commerce::tables.customer"
+                    id "sbn.usecases.commerce::tables.customer"
                 item
-                    id "ddn.usecases.commerce::tables.r_order_customer"
+                    id "sbn.usecases.commerce::tables.r_order_customer"
                 item
-                    id "ddn.usecases.views.linked-documentation::diagram.logical"
+                    id "sbn.usecases.views.linked-documentation::diagram.logical"
                 item
-                    id "ddn.usecases.views.linked-documentation::diagram.business"
+                    id "sbn.usecases.views.linked-documentation::diagram.business"
             exclude
                 item
-                    id "ddn.usecases.commerce::tables.r_line_order"
+                    id "sbn.usecases.commerce::tables.r_line_order"
                 item
-                    id "ddn.usecases.commerce::concepts.r_places"
+                    id "sbn.usecases.commerce::concepts.r_places"
                 item
-                    id "ddn.usecases.commerce::concepts.r_ships"
+                    id "sbn.usecases.commerce::concepts.r_ships"
         layout
             algorithm "grid"
             gap 120
@@ -586,9 +586,9 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.commerce::tables.orders" named "appearance:diagram:ddn.usecases.commerce::tables.orders"
+    use "sbn.usecases.commerce::tables.orders" named "appearance:diagram:sbn.usecases.commerce::tables.orders"
         with
-            id "appearance:diagram:ddn.usecases.commerce::tables.orders"
+            id "appearance:diagram:sbn.usecases.commerce::tables.orders"
             body "title"
             column_visibility
                 field "shown"
@@ -600,9 +600,9 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.commerce::tables.customer" named "appearance:diagram:ddn.usecases.commerce::tables.customer"
+    use "sbn.usecases.commerce::tables.customer" named "appearance:diagram:sbn.usecases.commerce::tables.customer"
         with
-            id "appearance:diagram:ddn.usecases.commerce::tables.customer"
+            id "appearance:diagram:sbn.usecases.commerce::tables.customer"
             body "title"
             column_visibility
                 field "shown"
@@ -614,38 +614,38 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.commerce::tables.r_order_customer" named "appearance:diagram:ddn.usecases.commerce::tables.r_order_customer"
+    use "sbn.usecases.commerce::tables.r_order_customer" named "appearance:diagram:sbn.usecases.commerce::tables.r_order_customer"
         with
-            id "appearance:diagram:ddn.usecases.commerce::tables.r_order_customer"
+            id "appearance:diagram:sbn.usecases.commerce::tables.r_order_customer"
 
-    use "ddn.usecases.views.linked-documentation::diagram.logical" named "appearance:diagram:ddn.usecases.views.linked-documentation::diagram.logical"
+    use "sbn.usecases.views.linked-documentation::diagram.logical" named "appearance:diagram:sbn.usecases.views.linked-documentation::diagram.logical"
         with
-            id "appearance:diagram:ddn.usecases.views.linked-documentation::diagram.logical"
+            id "appearance:diagram:sbn.usecases.views.linked-documentation::diagram.logical"
 
-    use "ddn.usecases.views.linked-documentation::diagram.business" named "appearance:diagram:ddn.usecases.views.linked-documentation::diagram.business"
+    use "sbn.usecases.views.linked-documentation::diagram.business" named "appearance:diagram:sbn.usecases.views.linked-documentation::diagram.business"
         with
-            id "appearance:diagram:ddn.usecases.views.linked-documentation::diagram.business"
+            id "appearance:diagram:sbn.usecases.views.linked-documentation::diagram.business"
 
 
-view "logical_detail" as "ddn@1"
+view "logical_detail" as "sbn@1"
     with
         id "logical_detail"
         title "22b / Logical detail"
         selection
             include
                 item
-                    id "ddn.usecases.commerce::tables.orders"
+                    id "sbn.usecases.commerce::tables.orders"
                 item
-                    id "ddn.usecases.commerce::tables.customer"
+                    id "sbn.usecases.commerce::tables.customer"
                 item
-                    id "ddn.usecases.commerce::tables.r_order_customer"
+                    id "sbn.usecases.commerce::tables.r_order_customer"
             exclude
                 item
-                    id "ddn.usecases.commerce::tables.r_line_order"
+                    id "sbn.usecases.commerce::tables.r_line_order"
                 item
-                    id "ddn.usecases.commerce::concepts.r_places"
+                    id "sbn.usecases.commerce::concepts.r_places"
                 item
-                    id "ddn.usecases.commerce::concepts.r_ships"
+                    id "sbn.usecases.commerce::concepts.r_ships"
         layout
             algorithm "grid"
             gap 120
@@ -659,9 +659,9 @@ view "logical_detail" as "ddn@1"
         publication
             id "publication:logical_detail"
 
-    use "ddn.usecases.commerce::tables.orders" named "appearance:logical_detail:ddn.usecases.commerce::tables.orders"
+    use "sbn.usecases.commerce::tables.orders" named "appearance:logical_detail:sbn.usecases.commerce::tables.orders"
         with
-            id "appearance:logical_detail:ddn.usecases.commerce::tables.orders"
+            id "appearance:logical_detail:sbn.usecases.commerce::tables.orders"
             body "columns"
             column_visibility
                 field "shown"
@@ -673,9 +673,9 @@ view "logical_detail" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.commerce::tables.customer" named "appearance:logical_detail:ddn.usecases.commerce::tables.customer"
+    use "sbn.usecases.commerce::tables.customer" named "appearance:logical_detail:sbn.usecases.commerce::tables.customer"
         with
-            id "appearance:logical_detail:ddn.usecases.commerce::tables.customer"
+            id "appearance:logical_detail:sbn.usecases.commerce::tables.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -687,30 +687,30 @@ view "logical_detail" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.commerce::tables.r_order_customer" named "appearance:logical_detail:ddn.usecases.commerce::tables.r_order_customer"
+    use "sbn.usecases.commerce::tables.r_order_customer" named "appearance:logical_detail:sbn.usecases.commerce::tables.r_order_customer"
         with
-            id "appearance:logical_detail:ddn.usecases.commerce::tables.r_order_customer"
+            id "appearance:logical_detail:sbn.usecases.commerce::tables.r_order_customer"
 
 
-view "business_detail" as "ddn@1"
+view "business_detail" as "sbn@1"
     with
         id "business_detail"
         title "22c / Business concepts"
         selection
             include
                 item
-                    id "ddn.usecases.commerce::concepts.customer"
+                    id "sbn.usecases.commerce::concepts.customer"
                 item
-                    id "ddn.usecases.commerce::concepts.order"
+                    id "sbn.usecases.commerce::concepts.order"
                 item
-                    id "ddn.usecases.commerce::concepts.r_places"
+                    id "sbn.usecases.commerce::concepts.r_places"
             exclude
                 item
-                    id "ddn.usecases.commerce::tables.r_line_order"
+                    id "sbn.usecases.commerce::tables.r_line_order"
                 item
-                    id "ddn.usecases.commerce::tables.r_order_customer"
+                    id "sbn.usecases.commerce::tables.r_order_customer"
                 item
-                    id "ddn.usecases.commerce::concepts.r_ships"
+                    id "sbn.usecases.commerce::concepts.r_ships"
         layout
             algorithm "grid"
             gap 120
@@ -724,14 +724,14 @@ view "business_detail" as "ddn@1"
         publication
             id "publication:business_detail"
 
-    use "ddn.usecases.commerce::concepts.customer" named "appearance:business_detail:ddn.usecases.commerce::concepts.customer"
+    use "sbn.usecases.commerce::concepts.customer" named "appearance:business_detail:sbn.usecases.commerce::concepts.customer"
         with
-            id "appearance:business_detail:ddn.usecases.commerce::concepts.customer"
+            id "appearance:business_detail:sbn.usecases.commerce::concepts.customer"
 
-    use "ddn.usecases.commerce::concepts.order" named "appearance:business_detail:ddn.usecases.commerce::concepts.order"
+    use "sbn.usecases.commerce::concepts.order" named "appearance:business_detail:sbn.usecases.commerce::concepts.order"
         with
-            id "appearance:business_detail:ddn.usecases.commerce::concepts.order"
+            id "appearance:business_detail:sbn.usecases.commerce::concepts.order"
 
-    use "ddn.usecases.commerce::concepts.r_places" named "appearance:business_detail:ddn.usecases.commerce::concepts.r_places"
+    use "sbn.usecases.commerce::concepts.r_places" named "appearance:business_detail:sbn.usecases.commerce::concepts.r_places"
         with
-            id "appearance:business_detail:ddn.usecases.commerce::concepts.r_places"
+            id "appearance:business_detail:sbn.usecases.commerce::concepts.r_places"

@@ -2,7 +2,7 @@
 
 ## Public utilities and shared services
 
-Three public modules expose stable APIs: `ddn-viewer`, `ddn-visual-designer` and `ddn-verifier`. A visual designer instance composes an existing viewer instance. It must not create a second renderer, parser or competing model. A verifier can run without the viewer, designer, DOM, canvas, font loading or a browser UI.
+Three public modules expose stable APIs: `sbn-viewer`, `sbn-visual-designer` and `sbn-verifier`. A visual designer instance composes an existing viewer instance. It must not create a second renderer, parser or competing model. A verifier can run without the viewer, designer, DOM, canvas, font loading or a browser UI.
 
 The internal services are separately testable modules. Modules are boundaries for dependencies and ownership, not a requirement to ship dozens of HTTP requests.
 
@@ -20,7 +20,7 @@ The internal services are separately testable modules. Modules are boundaries fo
 
 ```mermaid
 flowchart TD
-  Files[DDN files and supplied data] --> Language[Language and source mapping]
+  Files[SBN files and supplied data] --> Language[Language and source mapping]
   Language --> Model[Revisioned shared model]
   Model --> Verify[Verifier and rule packs]
   Model --> Defaults[Versioned defaults and scoped CSS]

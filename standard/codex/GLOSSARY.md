@@ -1,12 +1,12 @@
 # Glossary of element and relation roles
 
-Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packages/profiles/tools/generate.py`; do not edit by hand. Each role has one meaning. For a relation, the meaning says what one drawn connector claims, from its source to its target. The core pattern is the shared contract the role is built on ([CORE.md](CORE.md), [RELATIONS.md](RELATIONS.md)); roles on the same pattern can still mean different things.
+Generated from [role-contracts.json](role-contracts.json) by `project/sbn/packages/profiles/tools/generate.py`; do not edit by hand. Each role has one meaning. For a relation, the meaning says what one drawn connector claims, from its source to its target. The core pattern is the shared contract the role is built on ([CORE.md](CORE.md), [RELATIONS.md](RELATIONS.md)); roles on the same pattern can still mean different things.
 
 586 roles: 393 element roles and 193 relation roles.
 
 ## Families
 
-- [Native DDN](#native-ddn)
+- [Native SBN](#native-sbn)
 - [Agent flow](#agent-flow)
 - [Analysis](#analysis)
 - [ArchiMate](#archimate)
@@ -42,7 +42,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 - [Value stream map](#value-stream-map)
 - [Wireframe](#wireframe)
 
-## Native DDN
+## Native SBN
 
 ### Elements
 
@@ -94,7 +94,7 @@ Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packag
 | `environment` | Environment | A separate setup for one stage of work, such as development, testing or live production. | EL16 Resource | 69 |
 | `export` | Extract / export definition | A definition of data to be extracted or exported for someone to use; each file actually produced is a separate thing. | EL42 Publication | 69 |
 | `ext` | Database extension | An add-on installed into a database that brings extra types, functions or features, along with what it depends on. | EL16 Resource | 69 |
-| `extension` | Extension / unknown-kind fallback | A custom kind of item not built into DDN, shown with a label so readers know what it is. | EL07 Subject | 69 |
+| `extension` | Extension / unknown-kind fallback | A custom kind of item not built into SBN, shown with a label so readers know what it is. | EL07 Subject | 69 |
 | `fact` | Fact representation | In analytics, a table of recorded events such as sales, holding the numbers to add up at a stated level of detail. | EL07 Subject | 70 |
 | `feature` | Feature definition / feature view | In machine learning, a computed input value, such as a customer's average spend, tied to what it describes and to a point in time. | EL12 Dataset | 69 |
 | `federation` | Federation / query interface | A single place to ask questions across several data sources at once, without copying their data together. | EL16 Resource | 69 |

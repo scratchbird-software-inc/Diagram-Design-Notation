@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::network-generic@1:cloud" as resource from "../../assets/icons/network-generic-1/cloud.svg"
     with
@@ -97,15 +97,15 @@ publication "publication:net"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.tabler::m.wan" as "network.bus"
+element "sbn.examples.tabler::m.wan" as "network.bus"
     with
-        id "ddn.examples.tabler::m.wan"
+        id "sbn.examples.tabler::m.wan"
         title "WAN"
 
 
-element "ddn.examples.tabler::m.rtr" as "network.server"
+element "sbn.examples.tabler::m.rtr" as "network.server"
     with
-        id "ddn.examples.tabler::m.rtr"
+        id "sbn.examples.tabler::m.rtr"
         title "Core router"
         metadata
             x_icon
@@ -113,9 +113,9 @@ element "ddn.examples.tabler::m.rtr" as "network.server"
                 icon "router"
 
 
-element "ddn.examples.tabler::m.sw" as "network.server"
+element "sbn.examples.tabler::m.sw" as "network.server"
     with
-        id "ddn.examples.tabler::m.sw"
+        id "sbn.examples.tabler::m.sw"
         title "Distribution switch"
         metadata
             x_icon
@@ -123,9 +123,9 @@ element "ddn.examples.tabler::m.sw" as "network.server"
                 icon "network"
 
 
-element "ddn.examples.tabler::m.srv" as "network.server"
+element "sbn.examples.tabler::m.srv" as "network.server"
     with
-        id "ddn.examples.tabler::m.srv"
+        id "sbn.examples.tabler::m.srv"
         title "App server"
         metadata
             x_icon
@@ -133,9 +133,9 @@ element "ddn.examples.tabler::m.srv" as "network.server"
                 icon "server"
 
 
-element "ddn.examples.tabler::m.db" as "network.server"
+element "sbn.examples.tabler::m.db" as "network.server"
     with
-        id "ddn.examples.tabler::m.db"
+        id "sbn.examples.tabler::m.db"
         title "Database"
         metadata
             x_icon
@@ -143,9 +143,9 @@ element "ddn.examples.tabler::m.db" as "network.server"
                 icon "database"
 
 
-element "ddn.examples.tabler::m.mon" as "network.server"
+element "sbn.examples.tabler::m.mon" as "network.server"
     with
-        id "ddn.examples.tabler::m.mon"
+        id "sbn.examples.tabler::m.mon"
         title "Operator workstation"
         metadata
             x_icon
@@ -153,9 +153,9 @@ element "ddn.examples.tabler::m.mon" as "network.server"
                 icon "device-desktop"
 
 
-element "ddn.examples.tabler::m.lap" as "network.server"
+element "sbn.examples.tabler::m.lap" as "network.server"
     with
-        id "ddn.examples.tabler::m.lap"
+        id "sbn.examples.tabler::m.lap"
         title "Field laptop"
         metadata
             x_icon
@@ -163,9 +163,9 @@ element "ddn.examples.tabler::m.lap" as "network.server"
                 icon "device-laptop"
 
 
-element "ddn.examples.tabler::m.sec" as "network.server"
+element "sbn.examples.tabler::m.sec" as "network.server"
     with
-        id "ddn.examples.tabler::m.sec"
+        id "sbn.examples.tabler::m.sec"
         title "Secrets vault"
         metadata
             x_icon
@@ -173,9 +173,9 @@ element "ddn.examples.tabler::m.sec" as "network.server"
                 icon "shield-lock"
 
 
-element "ddn.examples.tabler::m.api" as "network.server"
+element "sbn.examples.tabler::m.api" as "network.server"
     with
-        id "ddn.examples.tabler::m.api"
+        id "sbn.examples.tabler::m.api"
         title "Public API"
         metadata
             x_icon
@@ -183,108 +183,108 @@ element "ddn.examples.tabler::m.api" as "network.server"
                 icon "api"
 
 
-relation "ddn.examples.tabler::m.a1" as "network.attaches"
+relation "sbn.examples.tabler::m.a1" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a1"
+        id "sbn.examples.tabler::m.a1"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.rtr"
+                    id "sbn.examples.tabler::m.rtr"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
-relation "ddn.examples.tabler::m.a2" as "network.attaches"
+relation "sbn.examples.tabler::m.a2" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a2"
+        id "sbn.examples.tabler::m.a2"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.sw"
+                    id "sbn.examples.tabler::m.sw"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
-relation "ddn.examples.tabler::m.a3" as "network.attaches"
+relation "sbn.examples.tabler::m.a3" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a3"
+        id "sbn.examples.tabler::m.a3"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.srv"
+                    id "sbn.examples.tabler::m.srv"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
-relation "ddn.examples.tabler::m.a4" as "network.attaches"
+relation "sbn.examples.tabler::m.a4" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a4"
+        id "sbn.examples.tabler::m.a4"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.db"
+                    id "sbn.examples.tabler::m.db"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
-relation "ddn.examples.tabler::m.a5" as "network.attaches"
+relation "sbn.examples.tabler::m.a5" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a5"
+        id "sbn.examples.tabler::m.a5"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.mon"
+                    id "sbn.examples.tabler::m.mon"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
-relation "ddn.examples.tabler::m.a6" as "network.attaches"
+relation "sbn.examples.tabler::m.a6" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a6"
+        id "sbn.examples.tabler::m.a6"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.lap"
+                    id "sbn.examples.tabler::m.lap"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
-relation "ddn.examples.tabler::m.a7" as "network.attaches"
+relation "sbn.examples.tabler::m.a7" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a7"
+        id "sbn.examples.tabler::m.a7"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.sec"
+                    id "sbn.examples.tabler::m.sec"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
-relation "ddn.examples.tabler::m.a8" as "network.attaches"
+relation "sbn.examples.tabler::m.a8" as "network.attaches"
     with
-        id "ddn.examples.tabler::m.a8"
+        id "sbn.examples.tabler::m.a8"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.tabler::m.api"
+                    id "sbn.examples.tabler::m.api"
             item
                 definition
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
 
 
 view "net" as "network.basic@1"
@@ -294,39 +294,39 @@ view "net" as "network.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.tabler::m.wan"
+                    id "sbn.examples.tabler::m.wan"
                 item
-                    id "ddn.examples.tabler::m.rtr"
+                    id "sbn.examples.tabler::m.rtr"
                 item
-                    id "ddn.examples.tabler::m.sw"
+                    id "sbn.examples.tabler::m.sw"
                 item
-                    id "ddn.examples.tabler::m.srv"
+                    id "sbn.examples.tabler::m.srv"
                 item
-                    id "ddn.examples.tabler::m.db"
+                    id "sbn.examples.tabler::m.db"
                 item
-                    id "ddn.examples.tabler::m.mon"
+                    id "sbn.examples.tabler::m.mon"
                 item
-                    id "ddn.examples.tabler::m.lap"
+                    id "sbn.examples.tabler::m.lap"
                 item
-                    id "ddn.examples.tabler::m.sec"
+                    id "sbn.examples.tabler::m.sec"
                 item
-                    id "ddn.examples.tabler::m.api"
+                    id "sbn.examples.tabler::m.api"
                 item
-                    id "ddn.examples.tabler::m.a1"
+                    id "sbn.examples.tabler::m.a1"
                 item
-                    id "ddn.examples.tabler::m.a2"
+                    id "sbn.examples.tabler::m.a2"
                 item
-                    id "ddn.examples.tabler::m.a3"
+                    id "sbn.examples.tabler::m.a3"
                 item
-                    id "ddn.examples.tabler::m.a4"
+                    id "sbn.examples.tabler::m.a4"
                 item
-                    id "ddn.examples.tabler::m.a5"
+                    id "sbn.examples.tabler::m.a5"
                 item
-                    id "ddn.examples.tabler::m.a6"
+                    id "sbn.examples.tabler::m.a6"
                 item
-                    id "ddn.examples.tabler::m.a7"
+                    id "sbn.examples.tabler::m.a7"
                 item
-                    id "ddn.examples.tabler::m.a8"
+                    id "sbn.examples.tabler::m.a8"
         layout
             center "pins"
             algorithm "manual"
@@ -336,9 +336,9 @@ view "net" as "network.basic@1"
         publication
             id "publication:net"
 
-    use "ddn.examples.tabler::m.wan" named "appearance:net:ddn.examples.tabler::m.wan"
+    use "sbn.examples.tabler::m.wan" named "appearance:net:sbn.examples.tabler::m.wan"
         with
-            id "appearance:net:ddn.examples.tabler::m.wan"
+            id "appearance:net:sbn.examples.tabler::m.wan"
             position.x 500
             position.y 370
             size.width 96
@@ -348,9 +348,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:cloud"
 
-    use "ddn.examples.tabler::m.rtr" named "appearance:net:ddn.examples.tabler::m.rtr"
+    use "sbn.examples.tabler::m.rtr" named "appearance:net:sbn.examples.tabler::m.rtr"
         with
-            id "appearance:net:ddn.examples.tabler::m.rtr"
+            id "appearance:net:sbn.examples.tabler::m.rtr"
             position.x 140
             position.y 100
             size.width 96
@@ -360,9 +360,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:router"
 
-    use "ddn.examples.tabler::m.sw" named "appearance:net:ddn.examples.tabler::m.sw"
+    use "sbn.examples.tabler::m.sw" named "appearance:net:sbn.examples.tabler::m.sw"
         with
-            id "appearance:net:ddn.examples.tabler::m.sw"
+            id "appearance:net:sbn.examples.tabler::m.sw"
             position.x 500
             position.y 100
             size.width 96
@@ -372,9 +372,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:network"
 
-    use "ddn.examples.tabler::m.srv" named "appearance:net:ddn.examples.tabler::m.srv"
+    use "sbn.examples.tabler::m.srv" named "appearance:net:sbn.examples.tabler::m.srv"
         with
-            id "appearance:net:ddn.examples.tabler::m.srv"
+            id "appearance:net:sbn.examples.tabler::m.srv"
             position.x 860
             position.y 100
             size.width 96
@@ -384,9 +384,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:server"
 
-    use "ddn.examples.tabler::m.db" named "appearance:net:ddn.examples.tabler::m.db"
+    use "sbn.examples.tabler::m.db" named "appearance:net:sbn.examples.tabler::m.db"
         with
-            id "appearance:net:ddn.examples.tabler::m.db"
+            id "appearance:net:sbn.examples.tabler::m.db"
             position.x 140
             position.y 370
             size.width 96
@@ -396,9 +396,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:database"
 
-    use "ddn.examples.tabler::m.mon" named "appearance:net:ddn.examples.tabler::m.mon"
+    use "sbn.examples.tabler::m.mon" named "appearance:net:sbn.examples.tabler::m.mon"
         with
-            id "appearance:net:ddn.examples.tabler::m.mon"
+            id "appearance:net:sbn.examples.tabler::m.mon"
             position.x 860
             position.y 370
             size.width 96
@@ -408,9 +408,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:device-desktop"
 
-    use "ddn.examples.tabler::m.lap" named "appearance:net:ddn.examples.tabler::m.lap"
+    use "sbn.examples.tabler::m.lap" named "appearance:net:sbn.examples.tabler::m.lap"
         with
-            id "appearance:net:ddn.examples.tabler::m.lap"
+            id "appearance:net:sbn.examples.tabler::m.lap"
             position.x 140
             position.y 640
             size.width 96
@@ -420,9 +420,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:device-laptop"
 
-    use "ddn.examples.tabler::m.sec" named "appearance:net:ddn.examples.tabler::m.sec"
+    use "sbn.examples.tabler::m.sec" named "appearance:net:sbn.examples.tabler::m.sec"
         with
-            id "appearance:net:ddn.examples.tabler::m.sec"
+            id "appearance:net:sbn.examples.tabler::m.sec"
             position.x 500
             position.y 640
             size.width 96
@@ -432,9 +432,9 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:shield-lock"
 
-    use "ddn.examples.tabler::m.api" named "appearance:net:ddn.examples.tabler::m.api"
+    use "sbn.examples.tabler::m.api" named "appearance:net:sbn.examples.tabler::m.api"
         with
-            id "appearance:net:ddn.examples.tabler::m.api"
+            id "appearance:net:sbn.examples.tabler::m.api"
             position.x 860
             position.y 640
             size.width 96
@@ -444,58 +444,58 @@ view "net" as "network.basic@1"
                 image
                     id "artwork::tabler-infra@1:api"
 
-    use "ddn.examples.tabler::m.a1" named "appearance:net:ddn.examples.tabler::m.a1"
+    use "sbn.examples.tabler::m.a1" named "appearance:net:sbn.examples.tabler::m.a1"
         with
-            id "appearance:net:ddn.examples.tabler::m.a1"
+            id "appearance:net:sbn.examples.tabler::m.a1"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.2
 
-    use "ddn.examples.tabler::m.a2" named "appearance:net:ddn.examples.tabler::m.a2"
+    use "sbn.examples.tabler::m.a2" named "appearance:net:sbn.examples.tabler::m.a2"
         with
-            id "appearance:net:ddn.examples.tabler::m.a2"
+            id "appearance:net:sbn.examples.tabler::m.a2"
             route.source_side "south"
             route.target_side "north"
             route.target_fraction 0.5
 
-    use "ddn.examples.tabler::m.a3" named "appearance:net:ddn.examples.tabler::m.a3"
+    use "sbn.examples.tabler::m.a3" named "appearance:net:sbn.examples.tabler::m.a3"
         with
-            id "appearance:net:ddn.examples.tabler::m.a3"
+            id "appearance:net:sbn.examples.tabler::m.a3"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.2
 
-    use "ddn.examples.tabler::m.a4" named "appearance:net:ddn.examples.tabler::m.a4"
+    use "sbn.examples.tabler::m.a4" named "appearance:net:sbn.examples.tabler::m.a4"
         with
-            id "appearance:net:ddn.examples.tabler::m.a4"
+            id "appearance:net:sbn.examples.tabler::m.a4"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.5
 
-    use "ddn.examples.tabler::m.a5" named "appearance:net:ddn.examples.tabler::m.a5"
+    use "sbn.examples.tabler::m.a5" named "appearance:net:sbn.examples.tabler::m.a5"
         with
-            id "appearance:net:ddn.examples.tabler::m.a5"
+            id "appearance:net:sbn.examples.tabler::m.a5"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.5
 
-    use "ddn.examples.tabler::m.a6" named "appearance:net:ddn.examples.tabler::m.a6"
+    use "sbn.examples.tabler::m.a6" named "appearance:net:sbn.examples.tabler::m.a6"
         with
-            id "appearance:net:ddn.examples.tabler::m.a6"
+            id "appearance:net:sbn.examples.tabler::m.a6"
             route.source_side "east"
             route.target_side "west"
             route.target_fraction 0.8
 
-    use "ddn.examples.tabler::m.a7" named "appearance:net:ddn.examples.tabler::m.a7"
+    use "sbn.examples.tabler::m.a7" named "appearance:net:sbn.examples.tabler::m.a7"
         with
-            id "appearance:net:ddn.examples.tabler::m.a7"
+            id "appearance:net:sbn.examples.tabler::m.a7"
             route.source_side "north"
             route.target_side "south"
             route.target_fraction 0.5
 
-    use "ddn.examples.tabler::m.a8" named "appearance:net:ddn.examples.tabler::m.a8"
+    use "sbn.examples.tabler::m.a8" named "appearance:net:sbn.examples.tabler::m.a8"
         with
-            id "appearance:net:ddn.examples.tabler::m.a8"
+            id "appearance:net:sbn.examples.tabler::m.a8"
             route.source_side "west"
             route.target_side "east"
             route.target_fraction 0.8

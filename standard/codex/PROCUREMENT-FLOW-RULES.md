@@ -42,23 +42,23 @@ A half: two criteria of weight 1 scoring 3.01 and 3.02 give N = 100 x 301 + 100 
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-PROCUREMENT-KIND` | error | a handoff kind other than `handoff`; an object kind that is not one of the five |
-| `DDN-PROCUREMENT-KIND` | draft warning, review error | an object with no kind (it is not read and is written under the picture) |
-| `DDN-PROCUREMENT-OUTSIDE` | error | a handoff inside a handoff, an object inside an object, an order outside every handoff, a need, plan, alternative or criterion inside a handoff |
-| `DDN-PROCUREMENT-TITLE` | draft warning, review error | an element with no title |
-| `DDN-PROCUREMENT-DUPLICATE` | warning | two elements of one kind with the same title ignoring capital letters |
-| `DDN-PROCUREMENT-LINK` | error | a plan's `need` that is not a written need; a handoff's `alternative` that is not a written alternative |
-| `DDN-PROCUREMENT-LINK` | draft warning, review error | a plan with no `need`; a handoff with no `alternative` |
-| `DDN-PROCUREMENT-WEIGHT` | error | a weight that is not a number from 0 to 1000 with at most two decimals |
-| `DDN-PROCUREMENT-WEIGHT` | draft warning, review error | a criterion with no weight |
-| `DDN-PROCUREMENT-WEIGHT` | warning | every weight is 0, so no weighted score can be worked out |
-| `DDN-PROCUREMENT-SCORE` | error | a part of `scores` with no equals sign; an alternative that is not written; an alternative scored twice in one criterion; a score that does not read; an alternative whose title holds a comma or an equals sign |
-| `DDN-PROCUREMENT-SCORE` | draft warning, review error | a criterion that does not score every alternative |
-| `DDN-PROCUREMENT-STATUS` | error | a word that is not one of the seven (capital letters included) |
-| `DDN-PROCUREMENT-STATUS` | draft warning, review error | an order with no status |
-| `DDN-PROCUREMENT-ASOF` | error | a date that is not a real date written `YYYY-MM-DD` (2026-02-30 is one) |
-| `DDN-PROCUREMENT-ASOF` | draft warning, review error | an order with no date |
-| `DDN-PROCUREMENT-EMPTY` | warning | nothing written; criteria with no alternative; alternatives with no criterion; a handoff with no order |
+| `SBN-PROCUREMENT-KIND` | error | a handoff kind other than `handoff`; an object kind that is not one of the five |
+| `SBN-PROCUREMENT-KIND` | draft warning, review error | an object with no kind (it is not read and is written under the picture) |
+| `SBN-PROCUREMENT-OUTSIDE` | error | a handoff inside a handoff, an object inside an object, an order outside every handoff, a need, plan, alternative or criterion inside a handoff |
+| `SBN-PROCUREMENT-TITLE` | draft warning, review error | an element with no title |
+| `SBN-PROCUREMENT-DUPLICATE` | warning | two elements of one kind with the same title ignoring capital letters |
+| `SBN-PROCUREMENT-LINK` | error | a plan's `need` that is not a written need; a handoff's `alternative` that is not a written alternative |
+| `SBN-PROCUREMENT-LINK` | draft warning, review error | a plan with no `need`; a handoff with no `alternative` |
+| `SBN-PROCUREMENT-WEIGHT` | error | a weight that is not a number from 0 to 1000 with at most two decimals |
+| `SBN-PROCUREMENT-WEIGHT` | draft warning, review error | a criterion with no weight |
+| `SBN-PROCUREMENT-WEIGHT` | warning | every weight is 0, so no weighted score can be worked out |
+| `SBN-PROCUREMENT-SCORE` | error | a part of `scores` with no equals sign; an alternative that is not written; an alternative scored twice in one criterion; a score that does not read; an alternative whose title holds a comma or an equals sign |
+| `SBN-PROCUREMENT-SCORE` | draft warning, review error | a criterion that does not score every alternative |
+| `SBN-PROCUREMENT-STATUS` | error | a word that is not one of the seven (capital letters included) |
+| `SBN-PROCUREMENT-STATUS` | draft warning, review error | an order with no status |
+| `SBN-PROCUREMENT-ASOF` | error | a date that is not a real date written `YYYY-MM-DD` (2026-02-30 is one) |
+| `SBN-PROCUREMENT-ASOF` | draft warning, review error | an order with no date |
+| `SBN-PROCUREMENT-EMPTY` | warning | nothing written; criteria with no alternative; alternatives with no criterion; a handoff with no order |
 
 There is no diagnostic about a supplier, a price, a weight that is too high or low, an order that is late or old, or a missing winner.
 

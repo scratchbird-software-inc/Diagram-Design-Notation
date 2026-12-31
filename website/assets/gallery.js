@@ -2,7 +2,7 @@
 (() => {
     'use strict';
     const root = document.body.dataset.siteRoot || '../';
-    const catalogue = window.DDN_WEBSITE_CATALOGUE;
+    const catalogue = window.SBN_WEBSITE_CATALOGUE;
     const host = document.querySelector('#gallery-results');
     const search = document.querySelector('#gallery-search');
     const family = document.querySelector('#gallery-family');
@@ -19,7 +19,7 @@
     const lookNames = { standard: 'Standard', night: 'Night', sketch: 'Sketch', forest: 'Forest' };
     const lookSvg = (item, look) => look === 'standard' ? item.svg : item.svg.replace(/\.svg$/, `--${look}.svg`);
     // Text that has a translation key (page text the language pack can replace): the card's name and summary, the groups and the looks.
-    const tr = (node, key) => { node.dataset.ddnI18n = key; return node; };
+    const tr = (node, key) => { node.dataset.sbnI18n = key; return node; };
     const tool = (entry, view, mode) => `${root}tools/index.html?${new URLSearchParams({ example: entry, view: view || '', mode })}`;
     if (!catalogue) {
         status.textContent = 'The converted example catalogue has not been loaded. Rebuild the review website to install its catalogue and previews.';
@@ -48,7 +48,7 @@
     const audienceTotal = document.querySelector('#audience-total');
     if (audienceTotal) audienceTotal.textContent = String(audiences.length);
     document.querySelector('#corpus-total').textContent = String(corpus.length);
-    status.textContent = 'Previews and source use the new DDN implementation. Open a view to inspect it, edit a copy, or run verification.';
+    status.textContent = 'Previews and source use the new SBN implementation. Open a view to inspect it, edit a copy, or run verification.';
     // Quick inspection (review trial): a larger picture with the names, what it is for and the ways to open it.
     function openInspector(item) {
         let dialog = document.getElementById('gallery-inspector');
@@ -88,7 +88,7 @@
             img.src = root + item.svg;
             img.alt = item.title || item.id;
             img.loading = 'lazy';
-            window.DDN_GALLERY_ASPECT?.(item, figure, img);
+            window.SBN_GALLERY_ASPECT?.(item, figure, img);
             picture.append(img);
         } else picture.append(element('span', 'Open live preview', 'muted'));
         let switcher = null;
@@ -117,7 +117,7 @@
         if (item.audience) { tr(plain, `gallery.${item.profile}.name`); if (summary) tr(summary, `gallery.${item.profile}.summary`); }
         caption.append(heading);
         if (summary) caption.append(summary);
-        caption.append(element('span', item.profile || item.group || 'DDN example', 'profile-id'));
+        caption.append(element('span', item.profile || item.group || 'SBN example', 'profile-id'));
         if (item.views?.length > 1) {
             const label = element('label', 'View ');
             label.className = 'count';
@@ -148,7 +148,7 @@
         inspect.className = 'inspect-button';
         inspect.addEventListener('click', () => openInspector(item));
         actions.prepend(inspect);
-        const source = element('a', 'DDN source');
+        const source = element('a', 'SBN source');
         source.href = root + item.entry;
         source.setAttribute('download', item.entry.split('/').at(-1));
         actions.append(source);
@@ -277,13 +277,13 @@
             grid.append(...members.map(card));
             section.append(grid);
             host.append(section);
-            window.DDN_FIT_GRID?.(grid);
+            window.SBN_FIT_GRID?.(grid);
         }
     }
     function render(scroll) {
         draw(scroll);
         syncTree();
-        window.DDN_APPLY_LANGUAGE?.();
+        window.SBN_APPLY_LANGUAGE?.();
     }
     function draw(scroll) {
         if (tab === 'audience' && !search.value.trim() && !family.value) {
@@ -302,7 +302,7 @@
         const grid = element('div', undefined, 'gallery-grid');
         grid.append(...items.slice(page * pageSize, (page + 1) * pageSize).map(card));
         host.append(grid);
-        window.DDN_FIT_GRID?.(grid);
+        window.SBN_FIT_GRID?.(grid);
         count.textContent = `${items.length} matching ${source === 'profiles' ? 'diagram types' : source === 'sheets' ? 'variations' : 'examples'}${items.length > pageSize ? ` · showing ${page * pageSize + 1}–${Math.min(items.length, (page + 1) * pageSize)}` : ''}`;
         if (items.length > pageSize) {
             const paging = element('nav', undefined, 'pagination');
@@ -361,7 +361,7 @@
     }
     // Tree width is the reader's to set (review trial): drag the grip on the tree's right edge, or use the arrow keys on it; the width is kept for the next visit.
     if (tree) {
-        const KEY = 'ddn.gallery.tree.v1', MIN = 224, MAX = 560;
+        const KEY = 'sbn.gallery.tree.v1', MIN = 224, MAX = 560;
         const setWidth = (w, save) => { w = Math.max(MIN, Math.min(MAX, Math.round(w))); tree.style.width = w + 'px'; grip.setAttribute('aria-valuenow', String(w)); if (save) localStorage.setItem(KEY, String(w)); };
         const grip = document.createElement('div');
         grip.className = 'tree-grip';

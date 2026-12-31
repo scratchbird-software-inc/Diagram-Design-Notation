@@ -5,9 +5,9 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Recomputes the worked examples of standard/presentation/rendering-planner.md with the reference code.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const router = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/connector-router.js')));
-const g = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/graph-common.js')));
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const router = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/connector-router.js')));
+const g = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/graph-common.js')));
 const B = (x, y, width = 100, height = 50) => ({x, y, width, height});
 const route = (boxes, connectors, options) => router.routeConnectors(boxes, connectors, options)?.map(r => r.points.map(p => p.map(v => Math.round(v * 100) / 100)));
 const AB = {source: {box: 0}, target: {box: 1}};

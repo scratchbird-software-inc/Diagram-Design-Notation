@@ -1,8 +1,8 @@
-DDN RECIPE a3.sheet@1: A3 problem-solving sheet
+SBN RECIPE a3.sheet@1: A3 problem-solving sheet
 USE FOR: What is the problem, what do we want, why is it happening and what will we do, on one page?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Sheet as a3.sheet@1
     with
@@ -42,4 +42,4 @@ NOTES:
 - Warnings: empty section, no numeric target, countermeasures without analysis, action without owner. Errors: bad date or number, repeated section.
 - Left out: root-cause claims, sign-off, images, scores.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

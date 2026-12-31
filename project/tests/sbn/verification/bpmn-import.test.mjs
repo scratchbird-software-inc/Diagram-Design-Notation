@@ -1,13 +1,13 @@
-// Converters: BPMN 2.0 XML into DDN (bpmn.process@1, bpmn.choreography@1, bpmn.conversation@1).
+// Converters: BPMN 2.0 XML into SBN (bpmn.process@1, bpmn.choreography@1, bpmn.conversation@1).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const mod = rel => import(pathToFileURL(path.join(build, 'ddn/packages', rel)));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const mod = rel => import(pathToFileURL(path.join(build, 'sbn/packages', rel)));
 const {fromBpmn} = await mod('convert/src/bpmn/bpmn.js');
 const {verifyText} = await mod('runtime/src/index.js');
-const errors = async ddn => { const out = []; for (const level of ['structural', 'semantic', 'review']) out.push(...(await verifyText(ddn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => level + ' ' + d.code + ': ' + d.message)); return out; };
+const errors = async sbn => { const out = []; for (const level of ['structural', 'semantic', 'review']) out.push(...(await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => level + ' ' + d.code + ': ' + d.message)); return out; };
 const notes = (r, kind) => r.report.filter(n => !kind || n.kind === kind);
 const said = (r, re, kind) => notes(r, kind).some(n => re.test(n.message));
 const NS = 'xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI"';
@@ -16,8 +16,8 @@ const proc = (body, attrs = 'id="P" name="Order"') => `<process ${attrs}>\n${bod
 const flow = (id, a, b, inner = '', attrs = '') => `<sequenceFlow id="${id}" sourceRef="${a}" targetRef="${b}" ${attrs}>${inner}</sequenceFlow>`;
 const shape = (el, x, y, w, h, attrs = '') => `<bpmndi:BPMNShape bpmnElement="${el}" ${attrs}><dc:Bounds x="${x}" y="${y}" width="${w}" height="${h}"/></bpmndi:BPMNShape>`;
 const plane = (el, shapes) => `<bpmndi:BPMNDiagram id="DG"><bpmndi:BPMNPlane id="PL" bpmnElement="${el}">${shapes}</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>`;
-const element = (ddn, name) => new RegExp(`    element "${name}" as [\\s\\S]*?(?=\\n    (?:element|connect|use) |\\s*$)`).exec(ddn)?.[0] ?? '';
-const ok = async (r, profile) => { assert.ok(r.ddn, JSON.stringify(r.report)); if (profile) assert.equal(r.profile, profile); assert.deepEqual(await errors(r.ddn), []); };
+const element = (sbn, name) => new RegExp(`    element "${name}" as [\\s\\S]*?(?=\\n    (?:element|connect|use) |\\s*$)`).exec(sbn)?.[0] ?? '';
+const ok = async (r, profile) => { assert.ok(r.sbnd, JSON.stringify(r.report)); if (profile) assert.equal(r.profile, profile); assert.deepEqual(await errors(r.sbnd), []); };
 
 const SIMPLE = defs(proc(`<startEvent id="s" name="Order received"/>
 <userTask id="t1" name="Check stock"><documentation>Look at the shelf</documentation></userTask>
@@ -31,14 +31,14 @@ test('a simple process: profile, roles, flows, labels; task kinds go in the desc
     assert.equal(r.diagram, 'process');
     for (const line of ['view "Order" as bpmn.process@1', 'element "Order received" as flow.start', 'element "Check stock" as flow.process', 'element "In stock?" as flow.gateway', 'element "Done" as flow.end',
         'connect "Order received" to "Check stock" as uml.flow', 'connect "In stock?" to "Ship" as uml.flow : "yes"', 'connect "In stock?" to "Order from supplier" as uml.flow : "no"'])
-        assert.ok(r.ddn.includes(line), line + '\n' + r.ddn);
-    assert.match(element(r.ddn, 'Check stock'), /description "User task\. Look at the shelf"/);
-    assert.match(element(r.ddn, 'Ship'), /description "Service task"/);
-    assert.match(r.ddn, /connect "In stock\?" to "Order from supplier"[\s\S]*?mark "slash"/);
-    assert.match(r.ddn, /description "Condition: \$\{stock > 0\}"/);
-    assert.ok(!/use "|layout|pinned/.test(r.ddn), 'a file without diagram interchange gets DDN\'s own layout, with nothing pinned');
+        assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd);
+    assert.match(element(r.sbnd, 'Check stock'), /description "User task\. Look at the shelf"/);
+    assert.match(element(r.sbnd, 'Ship'), /description "Service task"/);
+    assert.match(r.sbnd, /connect "In stock\?" to "Order from supplier"[\s\S]*?mark "slash"/);
+    assert.match(r.sbnd, /description "Condition: \$\{stock > 0\}"/);
+    assert.ok(!/use "|layout|pinned/.test(r.sbnd), 'a file without diagram interchange gets SBN\'s own layout, with nothing pinned');
     assert.deepEqual(notes(r).map(n => n.message), ['Condition expressions on named flows are kept in the flow description, not drawn'], 'nothing else to report for a plain semantic model');
-    assert.equal(fromBpmn(SIMPLE).ddn, r.ddn, 'deterministic');
+    assert.equal(fromBpmn(SIMPLE).sbnd, r.sbnd, 'deterministic');
 });
 
 test('every event kind and trigger; boundary events attach to their activity; illegal triggers are repaired and reported', async () => {
@@ -53,20 +53,20 @@ test('every event kind and trigger; boundary events attach to their activity; il
         `<boundaryEvent id="lost" attachedToRef="Nowhere">${trig.message}</boundaryEvent>`, `<endEvent id="e_timer">${trig.timer}</endEvent>`].join('\n');
     const r = fromBpmn(defs(proc(body)));
     await ok(r, 'bpmn.process@1');
-    const type = (name, t) => assert.match(element(r.ddn, name), new RegExp(`x_event\\s+type "${t}"`), name);
+    const type = (name, t) => assert.match(element(r.sbnd, name), new RegExp(`x_event\\s+type "${t}"`), name);
     type('s_message', 'message'); type('s_timer', 'timer'); type('c_link', 'link'); type('c_compensate', 'compensation'); type('e_error', 'error'); type('e_terminate', 'terminate'); type('e_cancel', 'cancel');
     type('s_multi', 'multiple'); type('s_par', 'parallel_multiple');
-    assert.match(element(r.ddn, 'Late'), /type "timer"\s+position "boundary"\s+interrupting false\s+on\s+id "Work"/);
-    assert.match(element(r.ddn, 'b2'), /position "boundary"\s+on\s+id "Work"/);
-    assert.match(element(r.ddn, 'c_timer'), /description "Timer: duration PT5M"/);
-    assert.match(element(r.ddn, 'On error'), /as flow\.start/);
-    // An error start event inside an event subprocess is legal BPMN, and DDN accepts it there: carried with its trigger, in a region scoped to the subprocess.
-    assert.match(element(r.ddn, 'On error'), /x_event\s+type "error"\s+interrupting false/);
-    assert.doesNotMatch(element(r.ddn, 'On error'), /trigger not drawn/);
-    assert.match(r.ddn, /id "[^"]*contents"[\s\S]*?scope\s+id "Timeout handler|id "[^"]*contents"[\s\S]*?scope\s+id "[^"]+"/);
-    assert.ok(!said(r, /On error: DDN does not allow/, 'approximated'));
-    assert.match(element(r.ddn, 'e_timer'), /trigger not drawn/);
-    assert.ok(!r.ddn.includes('"lost"'), 'a boundary event on an unknown activity is left out');
+    assert.match(element(r.sbnd, 'Late'), /type "timer"\s+position "boundary"\s+interrupting false\s+on\s+id "Work"/);
+    assert.match(element(r.sbnd, 'b2'), /position "boundary"\s+on\s+id "Work"/);
+    assert.match(element(r.sbnd, 'c_timer'), /description "Timer: duration PT5M"/);
+    assert.match(element(r.sbnd, 'On error'), /as flow\.start/);
+    // An error start event inside an event subprocess is legal BPMN, and SBN accepts it there: carried with its trigger, in a region scoped to the subprocess.
+    assert.match(element(r.sbnd, 'On error'), /x_event\s+type "error"\s+interrupting false/);
+    assert.doesNotMatch(element(r.sbnd, 'On error'), /trigger not drawn/);
+    assert.match(r.sbnd, /id "[^"]*contents"[\s\S]*?scope\s+id "Timeout handler|id "[^"]*contents"[\s\S]*?scope\s+id "[^"]+"/);
+    assert.ok(!said(r, /On error: SBN does not allow/, 'approximated'));
+    assert.match(element(r.sbnd, 'e_timer'), /trigger not drawn/);
+    assert.ok(!r.sbnd.includes('"lost"'), 'a boundary event on an unknown activity is left out');
     assert.ok(said(r, /lost: the activity it is attached to \("Nowhere"\)/, 'unsupported'));
 });
 
@@ -80,12 +80,12 @@ test('gateways: all six types; a gateway that neither splits nor joins is remove
     const r = fromBpmn(defs(proc(body)));
     await ok(r);
     for (const [name, t] of [['exclusive', 'exclusive'], ['inclusive', 'inclusive'], ['parallel', 'parallel'], ['complex', 'complex'], ['g_event', 'event_exclusive'], ['g_par', 'event']])
-        assert.match(element(r.ddn, name.startsWith('g_') ? name : name), new RegExp(`x_gateway\\s+type "${t}"`), name);
-    assert.ok(!r.ddn.includes('as flow.gateway\n        with\n            id "Pass"'), 'a pass-through gateway is removed');
-    assert.match(r.ddn, /connect "p1" to "p2" as uml\.flow : "kept"/);
+        assert.match(element(r.sbnd, name.startsWith('g_') ? name : name), new RegExp(`x_gateway\\s+type "${t}"`), name);
+    assert.ok(!r.sbnd.includes('as flow.gateway\n        with\n            id "Pass"'), 'a pass-through gateway is removed');
+    assert.match(r.sbnd, /connect "p1" to "p2" as uml\.flow : "kept"/);
     assert.ok(said(r, /Pass: this exclusive gateway has one flow in and one out/, 'approximated'));
     assert.ok(said(r, /Lonely: a gateway needs flow coming in and going out/, 'unsupported'));
-    assert.ok(said(r, /Bad: DDN requires an event-based gateway/, 'unsupported'));
+    assert.ok(said(r, /Bad: SBN requires an event-based gateway/, 'unsupported'));
 });
 
 test('sub-processes, activity kinds and markers', async () => {
@@ -96,13 +96,13 @@ test('sub-processes, activity kinds and markers', async () => {
 <startEvent id="s"/><endEvent id="e"/>${flow('f1', 's', 'sub')}${flow('f2', 'sub', 'tx')}${flow('f3', 'tx', 'ah')}${flow('f4', 'ah', 'call')}${flow('f5', 'call', 'e')}`;
     const r = fromBpmn(defs(proc(body)));
     await ok(r);
-    assert.match(element(r.ddn, 'Prepare'), /as flow\.subprocess/);
-    assert.match(r.ddn, /regions\s+item\s+id "Prepare contents"[\s\S]*?members\s+item\s+id "ss"/);
-    assert.match(r.ddn, /id "Prepare contents"\s+name "Prepare"\s+title\s+side "top"/, 'the contents of a sub-process keep their title on top');
-    assert.match(element(r.ddn, 'Pay'), /transaction true/); assert.match(element(r.ddn, 'Fix'), /adhoc true/);
-    assert.match(element(r.ddn, 'Billing'), /call true[\s\S]*markers\s+item "loop"/);
-    assert.match(element(r.ddn, 'Each'), /item "sequential"/); assert.match(element(r.ddn, 'All'), /item "parallel"/); assert.match(element(r.ddn, 'Undo'), /item "compensation"/);
-    assert.match(element(r.ddn, 'Calc'), /description "Script task"/);
+    assert.match(element(r.sbnd, 'Prepare'), /as flow\.subprocess/);
+    assert.match(r.sbnd, /regions\s+item\s+id "Prepare contents"[\s\S]*?members\s+item\s+id "ss"/);
+    assert.match(r.sbnd, /id "Prepare contents"\s+name "Prepare"\s+title\s+side "top"/, 'the contents of a sub-process keep their title on top');
+    assert.match(element(r.sbnd, 'Pay'), /transaction true/); assert.match(element(r.sbnd, 'Fix'), /adhoc true/);
+    assert.match(element(r.sbnd, 'Billing'), /call true[\s\S]*markers\s+item "loop"/);
+    assert.match(element(r.sbnd, 'Each'), /item "sequential"/); assert.match(element(r.sbnd, 'All'), /item "parallel"/); assert.match(element(r.sbnd, 'Undo'), /item "compensation"/);
+    assert.match(element(r.sbnd, 'Calc'), /description "Script task"/);
     assert.ok(said(r, /Script bodies are not carried/, 'dropped') && said(r, /Loop conditions/, 'dropped'));
 });
 
@@ -119,21 +119,21 @@ test('a collaboration: pools and lanes are regions with their bounds, message fl
     const r = fromBpmn(COLLAB);
     await ok(r, 'bpmn.process@1');
     assert.equal(r.diagram, 'collaboration');
-    assert.match(r.ddn, /id "Buyer pool"\s+name "Buyer"\s+bounds\s+x 100\s+y 40\s+width 600\s+height 300/);
-    assert.match(r.ddn, /id "Requester lane"\s+name "Requester"\s+parent "Buyer pool"\s+bounds\s+x 130\s+y 40\s+width 570\s+height 150\s+members\s+item\s+id "st"/);
-    assert.match(r.ddn, /id "Bank pool"[\s\S]*?members\s+item\s+id "Bank"/, 'the collapsed pool holds one box named like the pool');
-    assert.match(r.ddn, /connect "Send order" to "ps" as bpmn\.messageflow : "Order"/);
-    assert.match(r.ddn, /connect "Send order" to "Bank" as bpmn\.messageflow/);
+    assert.match(r.sbnd, /id "Buyer pool"\s+name "Buyer"\s+bounds\s+x 100\s+y 40\s+width 600\s+height 300/);
+    assert.match(r.sbnd, /id "Requester lane"\s+name "Requester"\s+parent "Buyer pool"\s+bounds\s+x 130\s+y 40\s+width 570\s+height 150\s+members\s+item\s+id "st"/);
+    assert.match(r.sbnd, /id "Bank pool"[\s\S]*?members\s+item\s+id "Bank"/, 'the collapsed pool holds one box named like the pool');
+    assert.match(r.sbnd, /connect "Send order" to "ps" as bpmn\.messageflow : "Order"/);
+    assert.match(r.sbnd, /connect "Send order" to "Bank" as bpmn\.messageflow/);
     assert.ok(said(r, /Collapsed pool "Bank" is drawn as a pool holding one box/, 'approximated'));
     // BPMN views default group titles to the left, so a pool and a lane say nothing; a collapsed pool is a short bar, so its title stays on top.
-    assert.match(r.ddn, /id "Bank pool"\s+name "[^"]*"\s+title\s+side "top"/);
-    assert.doesNotMatch(r.ddn, /id "Buyer pool"\s+name "Buyer"\s+title/);
-    assert.doesNotMatch(r.ddn, /id "Requester lane"[^\n]*\n\s+name "Requester"\s+parent "Buyer pool"\s+title/);
+    assert.match(r.sbnd, /id "Bank pool"\s+name "[^"]*"\s+title\s+side "top"/);
+    assert.doesNotMatch(r.sbnd, /id "Buyer pool"\s+name "Buyer"\s+title/);
+    assert.doesNotMatch(r.sbnd, /id "Requester lane"[^\n]*\n\s+name "Requester"\s+parent "Buyer pool"\s+title/);
     assert.ok(said(r, /Message flow "mf3" stays inside one pool/, 'unsupported'), 'catch is in the same pool as send');
     assert.ok(said(r, /Message flow "mf4" stays inside one pool/, 'unsupported'));
     assert.ok(said(r, /Sequence flow "x" crosses from the pool/, 'unsupported'));
     assert.ok(!said(r, /association line between an annotation/), 'an association to an annotation is drawn');
-    assert.match(r.ddn, /as bpmn\.association/);
+    assert.match(r.sbnd, /as bpmn\.association/);
 });
 
 test('positions are pinned: the source x, y, width and height are written on the element; events and gateways keep their centre', async () => {
@@ -142,22 +142,22 @@ test('positions are pinned: the source x, y, width and height are written on the
         '<bpmndi:BPMNEdge bpmnElement="f1"><di:waypoint x="188" y="120"/><di:waypoint x="240" y="120"/></bpmndi:BPMNEdge>');
     const r = fromBpmn(defs(body));
     await ok(r);
-    assert.match(r.ddn, /layout\s+algorithm "manual"\s+routing "orthogonal"/);
-    assert.match(element(r.ddn, 'Check stock'), /position\s+x 240\s+y 80\s+size\s+width 100\s+height 80\s+pinned true/);
-    assert.match(element(r.ddn, 'Go'), /position\s+x 143\s+y 93\s+pinned true/, 'centre (170,120) kept at DDN\'s 54 x 54');
-    assert.ok(!/size/.test(element(r.ddn, 'Go')) && !/size/.test(element(r.ddn, 'Ok\\?')));
-    assert.match(element(r.ddn, 'Ok\\?'), /position\s+x 376\s+y 80\s+pinned true/);
-    assert.match(element(r.ddn, 'Stock'), /position[\s\S]*pinned true/);
-    assert.ok(!/^    use /m.test(r.ddn), 'no separate use occurrence: that would add a second, automatically placed one');
+    assert.match(r.sbnd, /layout\s+algorithm "manual"\s+routing "orthogonal"/);
+    assert.match(element(r.sbnd, 'Check stock'), /position\s+x 240\s+y 80\s+size\s+width 100\s+height 80\s+pinned true/);
+    assert.match(element(r.sbnd, 'Go'), /position\s+x 143\s+y 93\s+pinned true/, 'centre (170,120) kept at SBN\'s 54 x 54');
+    assert.ok(!/size/.test(element(r.sbnd, 'Go')) && !/size/.test(element(r.sbnd, 'Ok\\?')));
+    assert.match(element(r.sbnd, 'Ok\\?'), /position\s+x 376\s+y 80\s+pinned true/);
+    assert.match(element(r.sbnd, 'Stock'), /position[\s\S]*pinned true/);
+    assert.ok(!/^    use /m.test(r.sbnd), 'no separate use occurrence: that would add a second, automatically placed one');
     assert.ok(said(r, /Connection routes \(waypoints\) are not carried/, 'approximated'));
-    assert.ok(said(r, /Events and gateways are drawn at DDN's own size/, 'approximated'));
+    assert.ok(said(r, /Events and gateways are drawn at SBN's own size/, 'approximated'));
 });
 
-test('mixed positions: shapes with bounds are pinned, the rest left to DDN, and the report says so', async () => {
+test('mixed positions: shapes with bounds are pinned, the rest left to SBN, and the report says so', async () => {
     const r = fromBpmn(defs(proc(`<startEvent id="s"/><task id="a" name="A"/><task id="b" name="B"/><endEvent id="e"/>${flow('f1', 's', 'a')}${flow('f2', 'a', 'b')}${flow('f3', 'b', 'e')}`) + plane('P', shape('a', 100, 100, 100, 80) + shape('b', 260, 100, 100, 80))));
     await ok(r);
-    assert.match(element(r.ddn, 'A'), /position\s+x 100\s+y 100\s+size\s+width 100\s+height 80\s+pinned true/); assert.match(element(r.ddn, 'B'), /pinned true/);
-    assert.ok(element(r.ddn, 'e') && !/pinned|position/.test(element(r.ddn, 'e')), 'an element without a shape is left to DDN');
+    assert.match(element(r.sbnd, 'A'), /position\s+x 100\s+y 100\s+size\s+width 100\s+height 80\s+pinned true/); assert.match(element(r.sbnd, 'B'), /pinned true/);
+    assert.ok(element(r.sbnd, 'e') && !/pinned|position/.test(element(r.sbnd, 'e')), 'an element without a shape is left to SBN');
     assert.ok(said(r, /2 elements have no position in the file/, 'approximated'));
 });
 
@@ -168,10 +168,10 @@ test('data objects, stores, associations, annotations and groups', async () => {
   amounts</text></textAnnotation><association id="as" sourceRef="t" targetRef="ta"/><group id="g" categoryValueRef="cv"/>${flow('f1', 's', 't')}${flow('f2', 't', 'e')}`);
     const r = fromBpmn(defs(body));
     await ok(r);
-    assert.match(element(r.ddn, 'Invoice'), /as flow\.dataobject[\s\S]*description "State: approved"/);
-    assert.match(r.ddn, /element "Orders DB" as flow\.datastore/);
-    assert.match(r.ddn, /connect "Create" to "Invoice" as bpmn\.association/); assert.match(r.ddn, /connect "Orders DB" to "Create" as bpmn\.association/);
-    assert.match(r.ddn, /connect "Create" to "Check amounts" as bpmn\.association/); assert.match(r.ddn, /element "Check amounts" as flow\.annotation/); assert.match(r.ddn, /element "Phase one" as flow\.group/);
+    assert.match(element(r.sbnd, 'Invoice'), /as flow\.dataobject[\s\S]*description "State: approved"/);
+    assert.match(r.sbnd, /element "Orders DB" as flow\.datastore/);
+    assert.match(r.sbnd, /connect "Create" to "Invoice" as bpmn\.association/); assert.match(r.sbnd, /connect "Orders DB" to "Create" as bpmn\.association/);
+    assert.match(r.sbnd, /connect "Create" to "Check amounts" as bpmn\.association/); assert.match(r.sbnd, /element "Check amounts" as flow\.annotation/); assert.match(r.sbnd, /element "Phase one" as flow\.group/);
 });
 
 test('extensions and styling are reported once per kind, with the first line', async () => {
@@ -187,11 +187,11 @@ test('extensions and styling are reported once per kind, with the first line', a
 test('several diagrams in one file: the option picks one by number or id, the others are reported', async () => {
     const file = defs(proc('<startEvent id="s1"/><endEvent id="e1"/>' + flow('f', 's1', 'e1'), 'id="P1" name="First"') + proc('<startEvent id="s2" name="Second start"/><endEvent id="e2"/>' + flow('g', 's2', 'e2'), 'id="P2" name="Second"'));
     const first = fromBpmn(file), second = fromBpmn(file, {diagram: 2}), byId = fromBpmn(file, {diagram: 'P2'});
-    assert.ok(first.ddn.includes('view "First"') && !first.ddn.includes('Second start'));
-    assert.ok(second.ddn.includes('view "Second"') && byId.ddn === second.ddn);
+    assert.ok(first.sbnd.includes('view "First"') && !first.sbnd.includes('Second start'));
+    assert.ok(second.sbnd.includes('view "Second"') && byId.sbnd === second.sbnd);
     assert.ok(said(first, /process "Second" \(P2\) was not converted; choose it with the diagram option \(2\)/, 'dropped'));
     const none = fromBpmn(file, {diagram: 7});
-    assert.equal(none.ddn, ''); assert.ok(said(none, /Diagram 7 does not exist; the file has 2/, 'unsupported'));
+    assert.equal(none.sbnd, ''); assert.ok(said(none, /Diagram 7 does not exist; the file has 2/, 'unsupported'));
     await ok(second);
 });
 
@@ -202,38 +202,38 @@ test('a choreography and a conversation use their own profiles', async () => {
 <choreographyTask id="t3" name="Alone"><participantRef>a</participantRef></choreographyTask><endEvent id="e"/>${flow('f1', 's', 't1')}${flow('f2', 't1', 't2')}${flow('f3', 't2', 'e')}${flow('f4', 't1', 't3')}</choreography>`));
     await ok(ch, 'bpmn.choreography@1');
     assert.equal(ch.diagram, 'choreography');
-    assert.match(element(ch.ddn, 'Ship order'), /as flow\.choreotask[\s\S]*x_bands\s+item "Shop"\s+item "Carrier"/);
-    assert.ok(!ch.ddn.includes('"Alone"') && said(ch, /Alone: a choreography task needs at least two participants/, 'unsupported'));
+    assert.match(element(ch.sbnd, 'Ship order'), /as flow\.choreotask[\s\S]*x_bands\s+item "Shop"\s+item "Carrier"/);
+    assert.ok(!ch.sbnd.includes('"Alone"') && said(ch, /Alone: a choreography task needs at least two participants/, 'unsupported'));
     const cv = fromBpmn(defs(`<collaboration id="Cv"><participant id="p1" name="Shop"/><participant id="p2" name="Supplier"/><conversation id="c1" name="Ordering"/><subConversation id="c2" name="Payment"/><callConversation id="c3" name="Billing"/>
 <conversationLink id="l1" sourceRef="p1" targetRef="c1"/><conversationLink id="l2" sourceRef="c1" targetRef="p2"/><conversationLink id="l3" sourceRef="p2" targetRef="c3"/><conversationLink id="l4" sourceRef="c1" targetRef="c2"/></collaboration>` + plane('Cv', shape('p1', 60, 100, 100, 116) + shape('c1', 285, 120, 90, 80))));
     await ok(cv, 'bpmn.conversation@1');
     assert.equal(cv.diagram, 'conversation');
     for (const line of ['element "Shop" as uml.actor', 'element "Ordering" as flow.conversation', 'element "Payment" as flow.subconversation', 'element "Billing" as flow.callconversation', 'connect "Shop" to "Ordering" as bpmn.conversationlink', 'connect "Supplier" to "Ordering" as bpmn.conversationlink'])
-        assert.ok(cv.ddn.includes(line), line);
+        assert.ok(cv.sbnd.includes(line), line);
     assert.ok(said(cv, /Conversation link "l4" does not join a participant and a conversation/, 'unsupported'));
 });
 
 test('robust input: malformed XML, bad encodings, DOCTYPE with entities, deep and huge files never throw', async () => {
     const small = defs(proc(`<startEvent id="s"/><task id="t" name="x &xxe; &#65;&#x42; &amp; &lt;"/><endEvent id="e"/>${flow('f', 's', 't')}${flow('g', 't', 'e')}`));
     for (const [name, text] of [['empty', ''], ['spaces', '  \n'], ['text', 'not xml'], ['svg', '<svg xmlns="x"/>'], ['null', null], ['undefined', undefined]]) {
-        const r = fromBpmn(text); assert.equal(r.ddn, '', name); assert.equal(r.report.length, 1, name);
+        const r = fromBpmn(text); assert.equal(r.sbnd, '', name); assert.equal(r.report.length, 1, name);
     }
     assert.match(fromBpmn('<svg/>').report[0].message, /Not a BPMN 2\.0 file/);
     const bom = fromBpmn('﻿' + small.replace('UTF-8', 'ISO-8859-1'));
-    await ok(bom); assert.ok(bom.ddn.includes('x &xxe; AB & <'), 'only predefined and numeric entities are decoded');
+    await ok(bom); assert.ok(bom.sbnd.includes('x &xxe; AB & <'), 'only predefined and numeric entities are decoded');
     const dt = fromBpmn(small.replace('<definitions', '<!DOCTYPE definitions [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>\n<definitions'));
-    await ok(dt); assert.ok(!dt.ddn.includes('root:') && said(dt, /DOCTYPE with entity declarations was ignored/, 'dropped'));
+    await ok(dt); assert.ok(!dt.sbnd.includes('root:') && said(dt, /DOCTYPE with entity declarations was ignored/, 'dropped'));
     assert.ok(said(dt, /Entity &xxe; is not defined/, 'unsupported'));
-    for (const cut of [30, 120, 260, small.length - 40]) { const r = fromBpmn(small.slice(0, cut)); assert.ok(r.report.length > 0); if (r.ddn) assert.deepEqual(await errors(r.ddn), [], 'cut at ' + cut); }
+    for (const cut of [30, 120, 260, small.length - 40]) { const r = fromBpmn(small.slice(0, cut)); assert.ok(r.report.length > 0); if (r.sbnd) assert.deepEqual(await errors(r.sbnd), [], 'cut at ' + cut); }
     const partial = fromBpmn(small.slice(0, small.indexOf('<endEvent')));
-    assert.ok(partial.ddn.includes('element "s"') && said(partial, /is not closed/, 'unsupported'));
+    assert.ok(partial.sbnd.includes('element "s"') && said(partial, /is not closed/, 'unsupported'));
     let deep = '<definitions ' + NS + '><process id="p"><startEvent id="s"/>'; for (let i = 0; i < 400; i++) deep += '<subProcess id="x' + i + '">'; deep += '</process></definitions>';
     const d = fromBpmn(deep); assert.ok(said(d, /deeper than 100 levels/, 'unsupported'));
     let many = '<definitions ' + NS + '><process id="p">'; for (let i = 0; i < 25000; i++) many += `<task id="t${i}"/>`; many += '</process></definitions>';
     assert.ok(said(fromBpmn(many), /more than 20000 elements/, 'unsupported'));
     assert.ok(said(fromBpmn('<definitions ' + NS + '><process id="p"><task id="t" name="' + 'x'.repeat(6e6) + '"/></process></definitions>'), /larger than 5 MB/, 'unsupported'));
     const proto = fromBpmn(defs(proc(`<task id="t" name="&constructor; &__proto__; &toString;" toString="x" constructor="y"/><constructor id="x"/><startEvent id="s"/><endEvent id="e"/>${flow('f', 's', 't')}${flow('g', 't', 'e')}`)));
-    await ok(proto); assert.ok(proto.ddn.includes('&constructor; &__proto__; &toString;') && !/function|\[object/.test(proto.ddn), 'names from the file are never looked up as object properties');
+    await ok(proto); assert.ok(proto.sbnd.includes('&constructor; &__proto__; &toString;') && !/function|\[object/.test(proto.sbnd), 'names from the file are never looked up as object properties');
     const twice = fromBpmn(defs(proc('<task id="a" name="A"/><task id="a" name="B"/>')));
     assert.ok(said(twice, /id "a" is used twice/, 'unsupported'));
     const flowless = fromBpmn(defs(proc('<task id="a" name="A"/>' + flow('f', 'a', 'gone'))));
@@ -245,8 +245,8 @@ test('the "Coming from BPMN tools?" page shows exactly what the converter writes
     const pairs = JSON.parse(readFileSync('tooling/website/content/from-bpmn.json', 'utf8'));
     assert.ok(pairs.length >= 3);
     for (const pair of pairs) {
-        assert.equal(fromBpmn(pair.bpmn).ddn, pair.ddn, pair.title + ': regenerate tooling/website/content/from-bpmn.json');
-        const found = (await verifyText(pair.ddn, {level: 'review'})).diagnostics.filter(d => d.severity === 'error');
+        assert.equal(fromBpmn(pair.bpmn).sbnd, pair.sbnd, pair.title + ': regenerate tooling/website/content/from-bpmn.json');
+        const found = (await verifyText(pair.sbnd, {level: 'review'})).diagnostics.filter(d => d.severity === 'error');
         assert.deepEqual(found.map(d => d.code), [], pair.title);
     }
 });
@@ -254,16 +254,16 @@ test('the "Coming from BPMN tools?" page shows exactly what the converter writes
 test('an error start event outside an event subprocess is still drawn without its trigger, and reported', async () => {
     const r = fromBpmn(defs(proc(`<startEvent id="s" name="Failed"><errorEventDefinition id="x"/></startEvent><task id="t" name="Fix"/><endEvent id="e"/>${flow('a', 's', 't')}${flow('b', 't', 'e')}`)));
     await ok(r, 'bpmn.process@1');
-    assert.ok(said(r, /Failed: DDN does not allow a error trigger on a start event/, 'approximated'));
+    assert.ok(said(r, /Failed: SBN does not allow a error trigger on a start event/, 'approximated'));
 });
 
-test('a message flow may end at, and start from, an intermediate event in the other pool (DDN accepts it now)', async () => {
+test('a message flow may end at, and start from, an intermediate event in the other pool (SBN accepts it now)', async () => {
     const r = fromBpmn(defs(`<collaboration id="C"><participant id="pa" name="Buyer" processRef="PA"/><participant id="pb" name="Seller" processRef="PB"/>
 <messageFlow id="m1" sourceRef="send" targetRef="catch"/><messageFlow id="m2" sourceRef="throw" targetRef="wait"/></collaboration>
 <process id="PA"><startEvent id="s1"/><task id="send" name="Send order"/><intermediateCatchEvent id="wait" name="Wait for reply"><messageEventDefinition/></intermediateCatchEvent><endEvent id="e1"/>${flow('a1', 's1', 'send')}${flow('a2', 'send', 'wait')}${flow('a3', 'wait', 'e1')}</process>
 <process id="PB"><startEvent id="s2"/><intermediateCatchEvent id="catch" name="Order arrives"><messageEventDefinition/></intermediateCatchEvent><intermediateThrowEvent id="throw" name="Reply"><messageEventDefinition/></intermediateThrowEvent><endEvent id="e2"/>${flow('b1', 's2', 'catch')}${flow('b2', 'catch', 'throw')}${flow('b3', 'throw', 'e2')}</process>`));
     await ok(r, 'bpmn.process@1');
-    assert.match(r.ddn, /connect "Send order" to "Order arrives" as bpmn\.messageflow/);
-    assert.match(r.ddn, /connect "Reply" to "Wait for reply" as bpmn\.messageflow/);
+    assert.match(r.sbnd, /connect "Send order" to "Order arrives" as bpmn\.messageflow/);
+    assert.match(r.sbnd, /connect "Reply" to "Wait for reply" as bpmn\.messageflow/);
     assert.ok(!notes(r, 'unsupported').some(n => /Message flow/.test(n.message)));
 });

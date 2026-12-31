@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 element "conf::v1" as "object"
     with
@@ -308,7 +308,7 @@ relation "conf::l5-4" as "assoc"
 view "view" as "causal.loop@1"
     with
         id "view"
-        title "The loop limit: five variables, every pair linked both ways (20 links) form exactly 84 loops; the list stops at 64 (the first 64 in the fixed order), a line says more loops exist than are listed (limit 64), DDN-CAUSAL-LIMIT is a warning and the caption says loops listed"
+        title "The loop limit: five variables, every pair linked both ways (20 links) form exactly 84 loops; the list stops at 64 (the first 64 in the fixed order), a line says more loops exist than are listed (limit 64), SBN-CAUSAL-LIMIT is a warning and the caption says loops listed"
         selection
             include
                 item

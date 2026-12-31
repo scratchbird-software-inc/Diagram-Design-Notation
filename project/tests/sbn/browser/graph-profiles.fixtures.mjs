@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 const contracts = JSON.parse(readFileSync(new URL('../../../../standard/codex/profile-contracts.json', import.meta.url), 'utf8'));
-export const graphFixtureProfiles = Object.keys(contracts).filter(id => ['graph', 'chen', 'sequence', 'timing', 'fishbone'].includes(contracts[id].projection) && !['ddn@1', 'mindmap.basic@1', 'concept.map@1'].includes(id));
-const ref = id => ({ file: 'main.ddn', id });
+export const graphFixtureProfiles = Object.keys(contracts).filter(id => ['graph', 'chen', 'sequence', 'timing', 'fishbone'].includes(contracts[id].projection) && !['sbn@1', 'mindmap.basic@1', 'concept.map@1'].includes(id));
+const ref = id => ({ file: 'main.sbnd', id });
 export const graphSemanticEndpointSource = `view Structure as uml.structure@2
     element House as uml.class
     element Room as uml.class
@@ -157,7 +157,7 @@ export function createGraphFixture(profile) {
     if (profile === 'doc.topicmap@1') { definitions[0].metadata = { x_topicmap: { kind: 'map', id: 'guide' } }; definitions[1].metadata = { x_topicmap: { kind: 'topic', id: 'intro', body: 'Text.' } }; }
 
     if (profile === 'decision.history@1') { definitions[0].title = 'Move the list'; definitions[0].metadata = { x_decision: { kind: 'decision', date: '2026-01-14', status: 'proposed', question: 'Should the list move?' } }; definitions[1].title = 'Keep the list'; definitions[1].metadata = { x_decision: { kind: 'decision', date: '2025-06-02', status: 'superseded', question: 'Where does the list live?' } }; }
-    const document = { version: 'ddn-next-1', definitions, views: [view], appearances: [] };
-    const snapshot = { contract: 'ddn-next-1', rootFile: 'main.ddn', revision: { model: '1', sources: { 'main.ddn': '1' }, data: {} }, versions: { api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {} }, semanticFingerprint: 'graph-fixture-' + profile, coverage: { scope: { kind: 'workarea' }, complete: true, checked: [], unavailable: [] }, normalized: { version: 'ddn-next-1', entry: 'main.ddn', files: [{ location: 'main.ddn', document }] } };
+    const document = { version: 'sbnd_v1.00', definitions, views: [view], appearances: [] };
+    const snapshot = { contract: 'sbnd_v1.00', rootFile: 'main.sbnd', revision: { model: '1', sources: { 'main.sbnd': '1' }, data: {} }, versions: { api: '1.0', language: 'sbnd_v1.00', defaults: 'sbnd_v1.00', packs: {} }, semanticFingerprint: 'graph-fixture-' + profile, coverage: { scope: { kind: 'workarea' }, complete: true, checked: [], unavailable: [] }, normalized: { version: 'sbnd_v1.00', entry: 'main.sbnd', files: [{ location: 'main.sbnd', document }] } };
     return { snapshot, document, view, definitions };
 }

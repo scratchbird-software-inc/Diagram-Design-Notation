@@ -1,4 +1,4 @@
-// Mermaid flowchart / graph → DDN documented flowchart (flow.documented@2). Meaning is carried; layout is DDN's.
+// Mermaid flowchart / graph → SBN documented flowchart (flow.documented@2). Meaning is carried; layout is SBN's.
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 const PROFILE = 'flow.documented@2';
@@ -146,7 +146,7 @@ export function writeFlowchart(nodes: Map<string, Node>, edges: Edge[], groups: 
     const groupIds = new Set(groups.map(g => g.id));
     const kept = edges.filter(edge => {
         if (groupIds.has(edge.from) || groupIds.has(edge.to)) { notes.dropped(edge.line, `Link to or from the subgraph "${groupIds.has(edge.from) ? edge.from : edge.to}" not carried`); return false; }
-        if (edge.kind === 'invisible') { notes.dropped(edge.line, `Invisible link ${edge.from} ~~~ ${edge.to} not carried (DDN does the layout)`); return false; }
+        if (edge.kind === 'invisible') { notes.dropped(edge.line, `Invisible link ${edge.from} ~~~ ${edge.to} not carried (SBN does the layout)`); return false; }
         return true;
     });
     for (const id of groupIds) { const node = nodes.get(id); if (node && !node.shape && node.text === undefined) nodes.delete(id); }
@@ -186,10 +186,10 @@ export function writeFlowchart(nodes: Map<string, Node>, edges: Edge[], groups: 
         const name = ids.get(node.id)!, text = node.text ?? node.id;
         const kind = role(node);
         out.line(1, `element ${q(name)} as ${kind}` + (text !== name ? ' : ' + q(text) : ''));
-        // DDN's review check asks more of a finished flowchart than Mermaid does; say where this one falls short.
-        if (kind !== 'flow.end' && !outgoing.get(node.id)) notes.approximated(node.line, `${node.id} leads nowhere; DDN's review check asks every step to reach an end`);
-        if (kind !== 'flow.start' && !incoming.get(node.id)) notes.approximated(node.line, `Nothing leads to ${node.id}; DDN's review check asks every step to be reachable from a start`);
-        if (kind === 'flow.decision') { const branches = kept.filter(e => e.from === node.id); if (branches.length < 2 || branches.some(e => !e.text)) notes.approximated(node.line, `${node.id}: DDN's review check asks a decision for two or more labelled branches`); }
+        // SBN's review check asks more of a finished flowchart than Mermaid does; say where this one falls short.
+        if (kind !== 'flow.end' && !outgoing.get(node.id)) notes.approximated(node.line, `${node.id} leads nowhere; SBN's review check asks every step to reach an end`);
+        if (kind !== 'flow.start' && !incoming.get(node.id)) notes.approximated(node.line, `Nothing leads to ${node.id}; SBN's review check asks every step to be reachable from a start`);
+        if (kind === 'flow.decision') { const branches = kept.filter(e => e.from === node.id); if (branches.length < 2 || branches.some(e => !e.text)) notes.approximated(node.line, `${node.id}: SBN's review check asks a decision for two or more labelled branches`); }
         if (inGroup.has(node.id)) out.line(2, 'with').block(3, { id: name });
     }
     for (const edge of kept) {
@@ -199,5 +199,5 @@ export function writeFlowchart(nodes: Map<string, Node>, edges: Edge[], groups: 
         else if (edge.kind === 'dotted' || edge.kind === 'thick') notes.dropped(edge.line, `${edge.from} → ${edge.to}: ${edge.kind} line style not carried`);
         out.line(1, `connect ${q(ids.get(edge.from)!)} to ${q(ids.get(edge.to)!)} as flow.next` + (edge.text ? ' : ' + q(edge.text) : ''));
     }
-    return { ddn: out.toString(), diagram, profile: PROFILE, report: notes.list };
+    return { sbn: out.toString(), diagram, profile: PROFILE, report: notes.list };
 }

@@ -41,18 +41,18 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
     // The view options: the two dimensions and the scale.
     const xName = clean(options.x_axis) || STAKEHOLDER_DEFAULTS.x_axis, yName = clean(options.y_axis) || STAKEHOLDER_DEFAULTS.y_axis;
     if (same(xName) === same(yName))
-        add('DDN-STAKEHOLDER-AXIS', `The two dimensions have the same name, ${xName}`);
+        add('SBN-STAKEHOLDER-AXIS', `The two dimensions have the same name, ${xName}`);
     let min = STAKEHOLDER_DEFAULTS.scale_min, max = STAKEHOLDER_DEFAULTS.scale_max;
     const rawMin = written(options.scale_min), rawMax = written(options.scale_max);
     const gotMin = rawMin === '' ? min : stakeholderWhole(options.scale_min), gotMax = rawMax === '' ? max : stakeholderWhole(options.scale_max);
     if (gotMin === undefined)
-        add('DDN-STAKEHOLDER-SCALE', `scale_min must be a whole number of at most 4 digits, not ${rawMin}: the scale ${min} to ${max} is used`, undefined, true);
+        add('SBN-STAKEHOLDER-SCALE', `scale_min must be a whole number of at most 4 digits, not ${rawMin}: the scale ${min} to ${max} is used`, undefined, true);
     else if (gotMax === undefined)
-        add('DDN-STAKEHOLDER-SCALE', `scale_max must be a whole number of at most 4 digits, not ${rawMax}: the scale ${min} to ${max} is used`, undefined, true);
+        add('SBN-STAKEHOLDER-SCALE', `scale_max must be a whole number of at most 4 digits, not ${rawMax}: the scale ${min} to ${max} is used`, undefined, true);
     else if (gotMin >= gotMax)
-        add('DDN-STAKEHOLDER-SCALE', `scale_min ${gotMin} must be less than scale_max ${gotMax}: the scale ${min} to ${max} is used`, undefined, true);
+        add('SBN-STAKEHOLDER-SCALE', `scale_min ${gotMin} must be less than scale_max ${gotMax}: the scale ${min} to ${max} is used`, undefined, true);
     else if (gotMax - gotMin > STAKEHOLDER_MAX_STEPS)
-        add('DDN-STAKEHOLDER-SCALE', `The scale ${gotMin} to ${gotMax} has more than ${STAKEHOLDER_MAX_STEPS} steps: the scale ${min} to ${max} is used`, undefined, true);
+        add('SBN-STAKEHOLDER-SCALE', `The scale ${gotMin} to ${gotMax} has more than ${STAKEHOLDER_MAX_STEPS} steps: the scale ${min} to ${max} is used`, undefined, true);
     else {
         min = gotMin;
         max = gotMax;
@@ -62,7 +62,7 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
     for (const s of stakeholdersIn) {
         const kind = clean(s.kind);
         if (kind && kind !== STAKEHOLDER_KIND) {
-            add('DDN-STAKEHOLDER-KIND', 'A stakeholder kind must be stakeholder', s.key, true);
+            add('SBN-STAKEHOLDER-KIND', 'A stakeholder kind must be stakeholder', s.key, true);
             notDrawn.push(`${clean(s.title) || 'Untitled'}, kind ${kind}: not a stakeholder, not counted`);
         }
         else
@@ -73,21 +73,21 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
         for (const m of s.members ?? [])
             if (keys.has(m) && !flagged.has(m)) {
                 flagged.add(m);
-                add('DDN-STAKEHOLDER-OUTSIDE', 'No stakeholder inside a stakeholder', m, true);
+                add('SBN-STAKEHOLDER-OUTSIDE', 'No stakeholder inside a stakeholder', m, true);
             }
     const index = new Map(counted.map((s, i) => [s.key, i])), titles = new Set();
     const read = (s, name, v) => {
         if (written(v) === '') {
-            add('DDN-STAKEHOLDER-VALUE', `This stakeholder has no value for ${name}`, s.key, false, true);
+            add('SBN-STAKEHOLDER-VALUE', `This stakeholder has no value for ${name}`, s.key, false, true);
             return { h: undefined, text: 'not written' };
         }
         const h = stakeholderValue(v);
         if (h === undefined) {
-            add('DDN-STAKEHOLDER-VALUE', `The value for ${name} must be a number with at most 2 decimals, not ${written(v)}`, s.key, true);
+            add('SBN-STAKEHOLDER-VALUE', `The value for ${name} must be a number with at most 2 decimals, not ${written(v)}`, s.key, true);
             return { h: undefined, text: `not read: ${written(v)}` };
         }
         if (h < min * 100 || h > max * 100) {
-            add('DDN-STAKEHOLDER-VALUE', `The value ${stakeholderFormat(h)} for ${name} is outside the scale ${min} to ${max}`, s.key, true);
+            add('SBN-STAKEHOLDER-VALUE', `The value ${stakeholderFormat(h)} for ${name} is outside the scale ${min} to ${max}`, s.key, true);
             return { h: undefined, text: `${stakeholderFormat(h)} (outside the scale)` };
         }
         return { h, text: stakeholderFormat(h) };
@@ -95,9 +95,9 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
     const base = counted.map((s, i) => {
         const raw = clean(s.title), title = raw || `Stakeholder ${i + 1}`;
         if (!raw)
-            add('DDN-STAKEHOLDER-NAME', 'This stakeholder has no title', s.key, false, true);
+            add('SBN-STAKEHOLDER-NAME', 'This stakeholder has no title', s.key, false, true);
         else if (titles.has(same(raw)))
-            add('DDN-STAKEHOLDER-DUPLICATE', `Two stakeholders have the same title: ${raw}`, s.key);
+            add('SBN-STAKEHOLDER-DUPLICATE', `Two stakeholders have the same title: ${raw}`, s.key);
         else
             titles.add(same(raw));
         const x = read(s, xName, s.x), y = read(s, yName, s.y);
@@ -110,18 +110,18 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
     for (const r of relationsIn) {
         const kind = clean(r.kind), type = clean(r.type), note = clean(r.note);
         if (kind && kind !== STAKEHOLDER_RELATION_KIND) {
-            add('DDN-STAKEHOLDER-KIND', 'A relationship kind must be relation', r.key, true);
+            add('SBN-STAKEHOLDER-KIND', 'A relationship kind must be relation', r.key, true);
             notDrawn.push(`Relationship of kind ${kind}${type ? ', type ' + type : ''}: not a relationship, not counted${note ? ': ' + note : ''}`);
             continue;
         }
         const a = index.get(r.from), b = index.get(r.to);
         if (a === undefined || b === undefined) {
-            add('DDN-STAKEHOLDER-RELATION', 'Both ends of a relationship must be stakeholders: it is not drawn', r.key, true);
+            add('SBN-STAKEHOLDER-RELATION', 'Both ends of a relationship must be stakeholders: it is not drawn', r.key, true);
             notDrawn.push(`Relationship not drawn, an end is not a stakeholder${type ? ', type ' + type : ''}${note ? ': ' + note : ''}`);
             continue;
         }
         if (a === b) {
-            add('DDN-STAKEHOLDER-RELATION', 'A relationship must join two different stakeholders: it is not drawn', r.key, true);
+            add('SBN-STAKEHOLDER-RELATION', 'A relationship must join two different stakeholders: it is not drawn', r.key, true);
             notDrawn.push(`Relationship not drawn, both ends are ${name(a)}${type ? ', type ' + type : ''}${note ? ': ' + note : ''}`);
             continue;
         }
@@ -130,12 +130,12 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
         if (word === 'directed')
             directed = true;
         else if (word !== '' && word !== 'undirected')
-            add('DDN-STAKEHOLDER-DIRECTION', `The direction must be directed or undirected, not ${written(r.direction)}: it is drawn as undirected`, r.key, true);
+            add('SBN-STAKEHOLDER-DIRECTION', `The direction must be directed or undirected, not ${written(r.direction)}: it is drawn as undirected`, r.key, true);
         if (!type)
-            add('DDN-STAKEHOLDER-TYPE', 'This relationship has no type', r.key, false, true);
+            add('SBN-STAKEHOLDER-TYPE', 'This relationship has no type', r.key, false, true);
         const id = (directed ? a + '>' + b : Math.min(a, b) + '-' + Math.max(a, b)) + '|' + (directed ? 'd' : 'u') + '|' + same(type);
         if (type && seen.has(id))
-            add('DDN-STAKEHOLDER-DUPLICATE', `The same relationship is written twice: ${name(a)} and ${name(b)}, ${type}`, r.key);
+            add('SBN-STAKEHOLDER-DUPLICATE', `The same relationship is written twice: ${name(a)} and ${name(b)}, ${type}`, r.key);
         else
             seen.add(id);
         valid.push({ r, a, b, type, directed });
@@ -151,7 +151,7 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
         const id = Math.min(v.a, v.b) + '-' + Math.max(v.a, v.b), j = taken.get(id) ?? 0, total = Math.min(pairSize.get(id), STAKEHOLDER_MAX_LINES);
         taken.set(id, j + 1);
         if (j >= STAKEHOLDER_MAX_LINES) {
-            add('DDN-STAKEHOLDER-LIMIT', `More than ${STAKEHOLDER_MAX_LINES} relationships join ${name(Math.min(v.a, v.b))} and ${name(Math.max(v.a, v.b))}: this one is in the table and is not drawn as a line`, v.r.key);
+            add('SBN-STAKEHOLDER-LIMIT', `More than ${STAKEHOLDER_MAX_LINES} relationships join ${name(Math.min(v.a, v.b))} and ${name(Math.max(v.a, v.b))}: this one is in the table and is not drawn as a line`, v.r.key);
             slots.push([-1, -1]);
         }
         else
@@ -174,7 +174,7 @@ export function computeStakeholders(stakeholdersIn, relationsIn, options) {
     });
     const relations = valid.map((v, k) => ({ key: v.r.key, number: k + 1, from: v.a, to: v.b, type: v.type, directed: v.directed, note: clean(v.r.note), slot: slots[k][0], lines: slots[k][1] }));
     if (!stakeholdersIn.length)
-        add('DDN-STAKEHOLDER-EMPTY', 'No stakeholder is written');
+        add('SBN-STAKEHOLDER-EMPTY', 'No stakeholder is written');
     const concerns = stakeholders.filter(s => s.concerns).map(s => `${s.number}. ${s.title}: ${s.concerns}`);
     const notes = [];
     for (const s of stakeholders)

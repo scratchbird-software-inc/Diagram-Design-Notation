@@ -1,4 +1,4 @@
-// PlantUML state diagram → DDN UML state machine (uml.statemachine@1): states, composite and concurrent states, pseudostates
+// PlantUML state diagram → SBN UML state machine (uml.statemachine@1): states, composite and concurrent states, pseudostates
 // (start/end, choice, fork/join, history, entry/exit points), transitions with event [guard] / effect, and state descriptions.
 import type { ConversionResult, Line } from '../common.js';
 import { writeState, type State, type StateKind, type Transition } from '../mermaid/state.js';
@@ -60,13 +60,13 @@ export function fromPlantUmlState(lines: Line[], context: Context): ConversionRe
     const addNote = (id: string, text: string, line: number): void => {
         const s = states.get(id);
         if (s) { s.description = join(s.description, 'Note: ' + text); notes.approximated(line, `Note on ${id} kept in its description`); }
-        else { comments.push(`Note on ${id}: ${text}`); notes.approximated(line, `Note on ${id}, which is not a state of this diagram, kept as a comment in the DDN text`); }
+        else { comments.push(`Note on ${id}: ${text}`); notes.approximated(line, `Note on ${id}, which is not a state of this diagram, kept as a comment in the SBN text`); }
     };
     const finishNote = (): void => {
         if (!block) return;
         const text = block.text.join(' ').trim();
         if (block.target) addNote(block.target, text, block.line);
-        else { comments.push((block.prefix ?? 'Note:') + ' ' + text); notes.approximated(block.line, 'Note kept as a comment in the DDN text'); }
+        else { comments.push((block.prefix ?? 'Note:') + ' ' + text); notes.approximated(block.line, 'Note kept as a comment in the SBN text'); }
         block = undefined;
     };
     /** The state a name in a transition stands for; undefined when it cannot be placed. */
@@ -136,12 +136,12 @@ export function fromPlantUmlState(lines: Line[], context: Context): ConversionRe
         }
         if ((m = /^note\s+on\s+link\s*(?::\s*(.*))?$/i.exec(t))) {
             const prefix = `Note on the link${lastLink ? ' "' + lastLink + '"' : ''}:`;
-            if (m[1] !== undefined) { comments.push(prefix + ' ' + plain(m[1])); notes.approximated(n, 'Note on a link kept as a comment in the DDN text'); }
+            if (m[1] !== undefined) { comments.push(prefix + ' ' + plain(m[1])); notes.approximated(n, 'Note on a link kept as a comment in the SBN text'); }
             else block = { prefix, text: [], line: n };
             continue;
         }
-        if ((m = /^(?:floating\s+)?note\s+"([^"]*)"\s+as\s+\S+$/i.exec(t))) { comments.push('Note: ' + plain(m[1]!)); notes.approximated(n, 'Floating note kept as a comment in the DDN text'); continue; }
-        if ((m = /^(?:floating\s+)?note\s*:\s*(.*)$/i.exec(t))) { comments.push('Note: ' + plain(m[1]!)); notes.approximated(n, 'Floating note kept as a comment in the DDN text'); continue; }
+        if ((m = /^(?:floating\s+)?note\s+"([^"]*)"\s+as\s+\S+$/i.exec(t))) { comments.push('Note: ' + plain(m[1]!)); notes.approximated(n, 'Floating note kept as a comment in the SBN text'); continue; }
+        if ((m = /^(?:floating\s+)?note\s*:\s*(.*)$/i.exec(t))) { comments.push('Note: ' + plain(m[1]!)); notes.approximated(n, 'Floating note kept as a comment in the SBN text'); continue; }
         if (/^note\s+as\s+\S+\s*$/i.test(t)) { block = { text: [], line: n }; continue; }
         if (/^(skinparam|hide|show|scale)\b/i.test(t)) { notes.dropped(n, `"${t.split(/\s/)[0]}" not carried`); continue; }
         if (t === '}') { if (!frames.pop()) notes.unsupported(n, '"}" with no open composite state'); continue; }
@@ -149,7 +149,7 @@ export function fromPlantUmlState(lines: Line[], context: Context): ConversionRe
             const f = frame();
             if (!f) { notes.unsupported(n, 'A concurrent-region separator outside a composite state'); continue; }
             f.section++;
-            notes.approximated(n, `Concurrent regions of "${f.owner}" are drawn as separate groups inside it; DDN has no dashed region divider`);
+            notes.approximated(n, `Concurrent regions of "${f.owner}" are drawn as separate groups inside it; SBN has no dashed region divider`);
             continue;
         }
         if (/^state\s/i.test(t) && stateStatement(t, n)) continue;
@@ -180,6 +180,6 @@ export function fromPlantUmlState(lines: Line[], context: Context): ConversionRe
     finishNote();
     const open = frames.at(-1);
     if (open) notes.unsupported(lines.at(-1)?.n ?? 0, `The composite state "${open.owner}" is not closed with "}"`);
-    if (!states.size) return { ddn: '', diagram: 'state', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The state diagram has no states' }] };
+    if (!states.size) return { sbn: '', diagram: 'state', report: [...notes.list, { line: lines[0]?.n ?? 0, kind: 'unsupported', message: 'The state diagram has no states' }] };
     return writeState(states, transitions, comments, context.direction, context.title, notes, { profile: PROFILE, diagram: 'state', tree: true });
 }

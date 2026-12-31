@@ -1,17 +1,17 @@
-# DDN — Diagram Design Notation
+# SBN — ScratchBird Notation
 
-DDN is a plain-text file format for diagrams. This repository holds the standard for the format, which anyone may implement, and free proof-of-concept tools that read, check, edit and convert it.
+SBN is a plain-text file format for diagrams. This repository holds the standard for the format, which anyone may implement, and free proof-of-concept tools that read, check, edit and convert it.
 
-[Website](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/) · [Try the designer](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/tools/index.html?mode=design) · [Downloads](https://scratchbird-software-inc.github.io/Diagram-Design-Notation/download/) · [Wiki](https://github.com/scratchbird-software-inc/Diagram-Design-Notation/wiki)
+[Website](https://scratchbird-software-inc.github.io/ScratchBird-Notation/) · [Try the designer](https://scratchbird-software-inc.github.io/ScratchBird-Notation/tools/index.html?mode=design) · [Downloads](https://scratchbird-software-inc.github.io/ScratchBird-Notation/download/) · [Wiki](https://github.com/scratchbird-software-inc/ScratchBird-Notation/wiki)
 
 ## What is here
 
 | Path | Contents |
 | --- | --- |
 | [`standard/`](standard/README.md) | The notation: language, codex, rendering rules, conformance set, tool contracts |
-| [`project/ddn/`](project/ddn/README.md) | The proof-of-concept tools: viewer, visual designer, verifier, converter |
+| [`project/sbn/`](project/sbn/README.md) | The proof-of-concept tools: viewer, visual designer, verifier, converter |
 | [`website/`](website/README.md) | The generated site: guides, gallery, reference, downloads |
-| [`docs/`](docs/README.md) | Documentation, [build notes](docs/DDN/BUILDING.md) and [design criteria](docs/DDN/DESIGN-CRITERIA.md) |
+| [`docs/`](docs/README.md) | Documentation, [build notes](docs/SBN/BUILDING.md) and [design criteria](docs/SBN/DESIGN-CRITERIA.md) |
 | [`examples/embed/`](examples/embed/README.md) | Small examples that show a diagram, check a file and convert a file |
 
 ## See it working
@@ -35,16 +35,16 @@ The tools are browser modules. They have no server code, and they do not fetch a
 
 ## Status
 
-DDN is stabilising. `ddn-next-1` is the baseline for the notation. The tools are pre-release (version 0.0.0) and are not published to any package registry. Stability tags for the tool APIs are being added. Not everything is final; [implementation and its limits](docs/DDN/IMPLEMENTATION.md) says what is open. The 0.8 proof of concept is retired and has no compatibility mode.
+SBN is stabilising. `sbnd_v1.00` is the baseline for the notation. The tools are pre-release (version 0.0.0) and are not published to any package registry. Stability tags for the tool APIs are being added. Not everything is final; [implementation and its limits](docs/SBN/IMPLEMENTATION.md) says what is open. The 0.8 proof of concept is retired and has no compatibility mode.
 
 ## Build and test
 
-You only need this to change the project. See [docs/DDN/BUILDING.md](docs/DDN/BUILDING.md). Build in a disposable clone. [AGENTS.md](AGENTS.md) holds the rules for AI agents.
+You only need this to change the project. See [docs/SBN/BUILDING.md](docs/SBN/BUILDING.md). Build in a disposable clone. [AGENTS.md](AGENTS.md) holds the rules for AI agents.
 
 ## Licences
 
-Two licences apply. The notation ([`standard/`](standard/LICENSE)) and the how-to-build and how-to-use documentation (this README, [CONTRIBUTING.md](CONTRIBUTING.md), [`docs/`](docs/LICENSE), the package and example READMEs and the guide pages of the website) are under the PostgreSQL License (`PostgreSQL`). The source code, the converters, the website code, the gallery pictures and the `.ddn` sample files are [GPL-2.0-or-later](LICENSE). Fonts and icons keep their own licences. [NOTICE.md](NOTICE.md) has the full licence map. This is not legal advice.
+Two licences apply. The notation ([`standard/`](standard/LICENSE)) and the how-to-build and how-to-use documentation (this README, [CONTRIBUTING.md](CONTRIBUTING.md), [`docs/`](docs/LICENSE), the package and example READMEs and the guide pages of the website) are under the PostgreSQL License (`PostgreSQL`). The source code, the converters, the website code, the gallery pictures and the `.sbnd` sample files are [GPL-2.0-or-later](LICENSE). Fonts and icons keep their own licences. [NOTICE.md](NOTICE.md) has the full licence map. This is not legal advice.
 
 ## Help and contributing
 
-Ask questions and report problems in the repository's issues. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you send a change, and see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca)
+Ask questions and report problems in the repository's issues. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you send a change, and see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). SBN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca)

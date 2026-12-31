@@ -1,5 +1,5 @@
-import type { Json, Ref } from '@ddn/types';
-import type { Viewer } from '@ddn/types/browser';
+import type { Json, Ref } from '@sbn/types';
+import type { Viewer } from '@sbn/types/browser';
 import { getViewerHandle } from '../../viewer/src/native.js';
 import { codex, setPath, type PropertyDefinition } from '../../profiles/src/schema-core.js';
 import { getProfile } from '../../profiles/src/core.js';
@@ -66,7 +66,7 @@ export function openProperties(viewer: Viewer, panel: Panel, commit: Commit): vo
         body.append(editing);
         const makeSelect = (label: string) => {
             const wrap = document.createElement('label'), select = document.createElement('select');
-            wrap.textContent = label; select.setAttribute('aria-label', label); select.dataset.ddnLiveIgnore=''; wrap.append(select); body.append(wrap); return select;
+            wrap.textContent = label; select.setAttribute('aria-label', label); select.dataset.sbnLiveIgnore=''; wrap.append(select); body.append(wrap); return select;
         };
         const scope = makeSelect(t('properties.applyTo'));
         scopes.forEach((item, index) => scope.add(new Option(item.label, String(index))));
@@ -74,7 +74,7 @@ export function openProperties(viewer: Viewer, panel: Panel, commit: Commit): vo
         body.append(editorArea);
         const resetLabel = document.createElement('label'), reset = document.createElement('input');
         reset.type = 'checkbox'; resetLabel.append(reset, t('properties.reset')); body.append(resetLabel);
-        const hint = document.createElement('p'); hint.className = 'ddn-appearance-message'; body.append(hint);
+        const hint = document.createElement('p'); hint.className = 'sbn-appearance-message'; body.append(hint);
         const advanced = document.createElement('details'), summary = document.createElement('summary');
         summary.textContent = t('properties.advanced'); advanced.append(summary); body.append(advanced);
         const advancedField = (label: string, multiline = false) => {
@@ -82,7 +82,7 @@ export function openProperties(viewer: Viewer, panel: Panel, commit: Commit): vo
             wrap.textContent = label; input.setAttribute('aria-label', label); wrap.append(input); advanced.append(wrap); return input;
         };
         const advancedPath = advancedField(t('properties.path')), advancedValue = advancedField(t('properties.value'), true);
-        advancedPath.dataset.ddnLiveIgnore='';
+        advancedPath.dataset.sbnLiveIgnore='';
         const advancedResetLabel = document.createElement('label'), advancedReset = document.createElement('input');
         advancedReset.type = 'checkbox'; advancedResetLabel.append(advancedReset, t('properties.advancedReset')); advanced.append(advancedResetLabel);
         const message = document.createElement('p'); message.setAttribute('role', 'status'); body.append(message);
@@ -143,7 +143,7 @@ export function openProperties(viewer: Viewer, panel: Panel, commit: Commit): vo
         editorArea.addEventListener('change', () => { dirty = true; });
         editorArea.addEventListener('click', event => { if ((event.target as Element).closest('button')) dirty = true; });
         reset.addEventListener('change', () => { dirty = true; editorArea.inert = reset.checked; });
-        editorArea.addEventListener('ddn-settings-change',()=>{dirty=true;});
+        editorArea.addEventListener('sbn-settings-change',()=>{dirty=true;});
         property.addEventListener('change', event => {
             event.stopPropagation();const next=property.value;property.value=selectedPath;property.disabled=true;editorArea.inert=true;
             void flushLiveSettings(body).then(()=>{if(!body.isConnected)return;property.value=next;render();message.textContent='';}).catch(error=>{message.textContent=error.message;}).finally(()=>{property.disabled=false;editorArea.inert=reset.checked;});

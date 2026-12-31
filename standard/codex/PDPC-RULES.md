@@ -37,7 +37,7 @@ On a node (`metadata.x_pdpc`), all optional:
 | `feasible` | `yes` or `no` | Read on a `countermeasure` only: the author's own judgement, drawn as O (yes) or X (no). Absent means no mark |
 
 A `feasible` on a node that is not a countermeasure is not drawn, and a value other than `yes` or `no` is not drawn; both are the
-warning `DDN-PDPC-FEASIBLE`.
+warning `SBN-PDPC-FEASIBLE`.
 
 ## What is drawn
 
@@ -61,12 +61,12 @@ The drawing arithmetic is in `standard/presentation/rendering-pdpc.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-PDPC-OBJECTIVE` | error; for none, an error in a review and a warning while drafting | there are two or more nodes of kind `objective` (error), or none (missing) |
-| `DDN-PDPC-PARENT` | error | a node has the wrong kind of parent (a step under anything but the objective, a failure under anything but a step, a countermeasure under anything but a failure, the objective under anything), or has two or more different parents |
-| `DDN-PDPC-CYCLE` | error | the links go round in a circle: a node can be reached again from itself |
-| `DDN-PDPC-UNCOVERED` | warning | a failure has no countermeasure under it |
-| `DDN-PDPC-FEASIBLE` | warning | `feasible` is set on a node that is not a countermeasure, or is not `yes` or `no` |
-| `DDN-PDPC-ORPHAN` | warning | a node other than the objective has no parent |
+| `SBN-PDPC-OBJECTIVE` | error; for none, an error in a review and a warning while drafting | there are two or more nodes of kind `objective` (error), or none (missing) |
+| `SBN-PDPC-PARENT` | error | a node has the wrong kind of parent (a step under anything but the objective, a failure under anything but a step, a countermeasure under anything but a failure, the objective under anything), or has two or more different parents |
+| `SBN-PDPC-CYCLE` | error | the links go round in a circle: a node can be reached again from itself |
+| `SBN-PDPC-UNCOVERED` | warning | a failure has no countermeasure under it |
+| `SBN-PDPC-FEASIBLE` | warning | `feasible` is set on a node that is not a countermeasure, or is not `yes` or `no` |
+| `SBN-PDPC-ORPHAN` | warning | a node other than the objective has no parent |
 
 A `kind` other than the four words is an error of the file's schema. There is **deliberately no check for a step with no failures**,
 and no check that the failures listed are enough.
@@ -84,4 +84,4 @@ it is a draft** (the convention of `flow.metrics@1`, `resource.load@1`, `lineage
 - **Several objectives on one page.** One view is one chart.
 - **Linking countermeasures back into steps.** A countermeasure that changes the plan is written as a change to the plan.
 
-Gallery example: `website/examples/basics/163-pdpc.ddn`.
+Gallery example: `website/examples/basics/163-pdpc.sbnd`.

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:iso_map"
     with
@@ -28,9 +28,9 @@ publication "publication:iso_map"
             overflow "report"
 
 
-element "ddn.examples.iso-architecture::platform.client" as "activity"
+element "sbn.examples.iso-architecture::platform.client" as "activity"
     with
-        id "ddn.examples.iso-architecture::platform.client"
+        id "sbn.examples.iso-architecture::platform.client"
         title "Client app"
         facets
             workload
@@ -48,9 +48,9 @@ element "ddn.examples.iso-architecture::platform.client" as "activity"
                 format "plain"
 
 
-element "ddn.examples.iso-architecture::platform.cdn" as "queue"
+element "sbn.examples.iso-architecture::platform.cdn" as "queue"
     with
-        id "ddn.examples.iso-architecture::platform.cdn"
+        id "sbn.examples.iso-architecture::platform.cdn"
         title "Edge CDN"
         properties
             depth 22
@@ -65,9 +65,9 @@ element "ddn.examples.iso-architecture::platform.cdn" as "queue"
                 format "plain"
 
 
-element "ddn.examples.iso-architecture::platform.gateway" as "topic"
+element "sbn.examples.iso-architecture::platform.gateway" as "topic"
     with
-        id "ddn.examples.iso-architecture::platform.gateway"
+        id "sbn.examples.iso-architecture::platform.gateway"
         title "API gateway"
         properties
             depth 34
@@ -82,9 +82,9 @@ element "ddn.examples.iso-architecture::platform.gateway" as "topic"
                 format "plain"
 
 
-element "ddn.examples.iso-architecture::platform.orders" as "activity"
+element "sbn.examples.iso-architecture::platform.orders" as "activity"
     with
-        id "ddn.examples.iso-architecture::platform.orders"
+        id "sbn.examples.iso-architecture::platform.orders"
         title "Orders service"
         properties
             depth 46
@@ -99,9 +99,9 @@ element "ddn.examples.iso-architecture::platform.orders" as "activity"
                 format "plain"
 
 
-element "ddn.examples.iso-architecture::platform.ledger" as "table"
+element "sbn.examples.iso-architecture::platform.ledger" as "table"
     with
-        id "ddn.examples.iso-architecture::platform.ledger"
+        id "sbn.examples.iso-architecture::platform.ledger"
         title "Ledger store"
         properties
             depth 58
@@ -116,82 +116,82 @@ element "ddn.examples.iso-architecture::platform.ledger" as "table"
                 format "plain"
 
 
-relation "ddn.examples.iso-architecture::platform.r1" as "flow"
+relation "sbn.examples.iso-architecture::platform.r1" as "flow"
     with
-        id "ddn.examples.iso-architecture::platform.r1"
+        id "sbn.examples.iso-architecture::platform.r1"
         title "HTTPS"
         endpoints
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.client"
+                    id "sbn.examples.iso-architecture::platform.client"
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.cdn"
+                    id "sbn.examples.iso-architecture::platform.cdn"
 
 
-relation "ddn.examples.iso-architecture::platform.r2" as "flow"
+relation "sbn.examples.iso-architecture::platform.r2" as "flow"
     with
-        id "ddn.examples.iso-architecture::platform.r2"
+        id "sbn.examples.iso-architecture::platform.r2"
         title "forwards"
         endpoints
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.cdn"
+                    id "sbn.examples.iso-architecture::platform.cdn"
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.gateway"
+                    id "sbn.examples.iso-architecture::platform.gateway"
 
 
-relation "ddn.examples.iso-architecture::platform.r3" as "flow"
+relation "sbn.examples.iso-architecture::platform.r3" as "flow"
     with
-        id "ddn.examples.iso-architecture::platform.r3"
+        id "sbn.examples.iso-architecture::platform.r3"
         title "routes"
         endpoints
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.gateway"
+                    id "sbn.examples.iso-architecture::platform.gateway"
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.orders"
+                    id "sbn.examples.iso-architecture::platform.orders"
 
 
-relation "ddn.examples.iso-architecture::platform.r4" as "flow"
+relation "sbn.examples.iso-architecture::platform.r4" as "flow"
     with
-        id "ddn.examples.iso-architecture::platform.r4"
+        id "sbn.examples.iso-architecture::platform.r4"
         title "persists"
         endpoints
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.orders"
+                    id "sbn.examples.iso-architecture::platform.orders"
             item
                 definition
-                    id "ddn.examples.iso-architecture::platform.ledger"
+                    id "sbn.examples.iso-architecture::platform.ledger"
 
 
-view "iso_map" as "ddn@1"
+view "iso_map" as "sbn@1"
     with
         id "iso_map"
         title "Synthetic platform tiers / isometric"
         selection
             include
                 item
-                    id "ddn.examples.iso-architecture::platform.client"
+                    id "sbn.examples.iso-architecture::platform.client"
                 item
-                    id "ddn.examples.iso-architecture::platform.cdn"
+                    id "sbn.examples.iso-architecture::platform.cdn"
                 item
-                    id "ddn.examples.iso-architecture::platform.gateway"
+                    id "sbn.examples.iso-architecture::platform.gateway"
                 item
-                    id "ddn.examples.iso-architecture::platform.orders"
+                    id "sbn.examples.iso-architecture::platform.orders"
                 item
-                    id "ddn.examples.iso-architecture::platform.ledger"
+                    id "sbn.examples.iso-architecture::platform.ledger"
                 item
-                    id "ddn.examples.iso-architecture::platform.r1"
+                    id "sbn.examples.iso-architecture::platform.r1"
                 item
-                    id "ddn.examples.iso-architecture::platform.r2"
+                    id "sbn.examples.iso-architecture::platform.r2"
                 item
-                    id "ddn.examples.iso-architecture::platform.r3"
+                    id "sbn.examples.iso-architecture::platform.r3"
                 item
-                    id "ddn.examples.iso-architecture::platform.r4"
+                    id "sbn.examples.iso-architecture::platform.r4"
         layout
             algorithm "grid"
             gap 80
@@ -206,38 +206,38 @@ view "iso_map" as "ddn@1"
         publication
             id "publication:iso_map"
 
-    use "ddn.examples.iso-architecture::platform.client" named "appearance:iso_map:ddn.examples.iso-architecture::platform.client"
+    use "sbn.examples.iso-architecture::platform.client" named "appearance:iso_map:sbn.examples.iso-architecture::platform.client"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.client"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.client"
 
-    use "ddn.examples.iso-architecture::platform.cdn" named "appearance:iso_map:ddn.examples.iso-architecture::platform.cdn"
+    use "sbn.examples.iso-architecture::platform.cdn" named "appearance:iso_map:sbn.examples.iso-architecture::platform.cdn"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.cdn"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.cdn"
 
-    use "ddn.examples.iso-architecture::platform.gateway" named "appearance:iso_map:ddn.examples.iso-architecture::platform.gateway"
+    use "sbn.examples.iso-architecture::platform.gateway" named "appearance:iso_map:sbn.examples.iso-architecture::platform.gateway"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.gateway"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.gateway"
 
-    use "ddn.examples.iso-architecture::platform.orders" named "appearance:iso_map:ddn.examples.iso-architecture::platform.orders"
+    use "sbn.examples.iso-architecture::platform.orders" named "appearance:iso_map:sbn.examples.iso-architecture::platform.orders"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.orders"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.orders"
 
-    use "ddn.examples.iso-architecture::platform.ledger" named "appearance:iso_map:ddn.examples.iso-architecture::platform.ledger"
+    use "sbn.examples.iso-architecture::platform.ledger" named "appearance:iso_map:sbn.examples.iso-architecture::platform.ledger"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.ledger"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.ledger"
 
-    use "ddn.examples.iso-architecture::platform.r1" named "appearance:iso_map:ddn.examples.iso-architecture::platform.r1"
+    use "sbn.examples.iso-architecture::platform.r1" named "appearance:iso_map:sbn.examples.iso-architecture::platform.r1"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.r1"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.r1"
 
-    use "ddn.examples.iso-architecture::platform.r2" named "appearance:iso_map:ddn.examples.iso-architecture::platform.r2"
+    use "sbn.examples.iso-architecture::platform.r2" named "appearance:iso_map:sbn.examples.iso-architecture::platform.r2"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.r2"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.r2"
 
-    use "ddn.examples.iso-architecture::platform.r3" named "appearance:iso_map:ddn.examples.iso-architecture::platform.r3"
+    use "sbn.examples.iso-architecture::platform.r3" named "appearance:iso_map:sbn.examples.iso-architecture::platform.r3"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.r3"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.r3"
 
-    use "ddn.examples.iso-architecture::platform.r4" named "appearance:iso_map:ddn.examples.iso-architecture::platform.r4"
+    use "sbn.examples.iso-architecture::platform.r4" named "appearance:iso_map:sbn.examples.iso-architecture::platform.r4"
         with
-            id "appearance:iso_map:ddn.examples.iso-architecture::platform.r4"
+            id "appearance:iso_map:sbn.examples.iso-architecture::platform.r4"

@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {convertGraph} from '../../../../tooling/website/migrate-graphs.mjs';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {resolveProperties}=await load('defaults');
 const {projectSnapshot,publicationScene,loadHanddrawn}=await load('presentation');
 const labels=item=>item.primitives.flatMap(p=>p.kind==='text'?p.runs.map(r=>r.text):[]);
-async function scene(source){const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));const project=()=>projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});let projection=project();if(projection.needsSketch){await loadHanddrawn();projection=project();}return projection;}finally{runtime.destroy();}}
+async function scene(source){const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));const project=()=>projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});let projection=project();if(projection.needsSketch){await loadHanddrawn();projection=project();}return projection;}finally{runtime.destroy();}}
 
 test('native descriptions are visible by default and explicit title-only occurrences remain compact',async()=>{
  const s=await scene(`element Topic as object
@@ -46,7 +46,7 @@ element Record as document
             item Id
             item Address
             item Street
-view Main as ddn@1
+view Main as sbn@1
     use Record
 `);
  const item=s.entries.find(e=>e.definition.record.name==='Record').item,text=labels(item).join(' ');
@@ -59,7 +59,7 @@ element Process as flow.process
 element Topic as object
     with
         background.color "#123456"
-view Main as ddn@1
+view Main as sbn@1
     with
         style.look handdrawn
     use Person
@@ -75,7 +75,7 @@ view Main as ddn@1
 test('manual native positions retain relative geometry below visible view chrome',async()=>{
  const s=await scene(`element A as object
 element B as object
-view Main as ddn@1
+view Main as sbn@1
     with
         layout.algorithm manual
     use A
@@ -93,7 +93,7 @@ view Main as ddn@1
 });
 
 test('migration only creates occurrences for selected items, keeps order, and retains sticky bodies',()=>{
- const converted=convertGraph({resolved:{view:{id:'v',local:'v',name:'v',selected:['B','A'],relations:[],profiles:{projection:{kind:'graph',profile:'ddn@1'}}},elements:[{id:'A',name:'A',kind:'table',fields:[{id:'f',name:'f',properties:{}}],properties:{}},{id:'B',name:'B',kind:'note.sticky',properties:{description:'Discuss this proposal.',x_sticky:{colour:'pink',pin:true}}},{id:'Hidden',name:'Hidden',kind:'table',fields:[{id:'h',name:'h',properties:{}}],properties:{}}],relations:[]}});
+ const converted=convertGraph({resolved:{view:{id:'v',local:'v',name:'v',selected:['B','A'],relations:[],profiles:{projection:{kind:'graph',profile:'sbn@1'}}},elements:[{id:'A',name:'A',kind:'table',fields:[{id:'f',name:'f',properties:{}}],properties:{}},{id:'B',name:'B',kind:'note.sticky',properties:{description:'Discuss this proposal.',x_sticky:{colour:'pink',pin:true}}},{id:'Hidden',name:'Hidden',kind:'table',fields:[{id:'h',name:'h',properties:{}}],properties:{}}],relations:[]}});
  assert.deepEqual(converted.appearances.map(a=>a.target.id),['B','A']);assert.equal(converted.definitions.find(d=>d.id==='B').draft.text,'Discuss this proposal.');assert.equal(converted.appearances[0].decorations[0].kind,'push-pin');
 });
 
@@ -108,7 +108,7 @@ test('bounded text fitting marks residual overflow and retains clipping after la
  const s=await scene(`element Note as note
     with
         title "This deliberately long note cannot fit in its small declared box without an overflow indication."
-view Main as ddn@1
+view Main as sbn@1
     use Note
         with
             text.fit wrap

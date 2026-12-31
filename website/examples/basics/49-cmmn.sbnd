@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:case"
     with
@@ -27,63 +27,63 @@ publication "publication:case"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.cmmn::claim.review" as "cmmn.stage"
+element "sbn.examples.cmmn::claim.review" as "cmmn.stage"
     with
-        id "ddn.examples.cmmn::claim.review"
+        id "sbn.examples.cmmn::claim.review"
         title "Review"
 
 
-element "ddn.examples.cmmn::claim.gather_documents" as "analysis.task"
+element "sbn.examples.cmmn::claim.gather_documents" as "analysis.task"
     with
-        id "ddn.examples.cmmn::claim.gather_documents"
+        id "sbn.examples.cmmn::claim.gather_documents"
         title "Gather documents"
 
 
-element "ddn.examples.cmmn::claim.assess_claim" as "analysis.task"
+element "sbn.examples.cmmn::claim.assess_claim" as "analysis.task"
     with
-        id "ddn.examples.cmmn::claim.assess_claim"
+        id "sbn.examples.cmmn::claim.assess_claim"
         title "Assess claim"
 
 
-element "ddn.examples.cmmn::claim.docs_received" as "cmmn.sentry"
+element "sbn.examples.cmmn::claim.docs_received" as "cmmn.sentry"
     with
-        id "ddn.examples.cmmn::claim.docs_received"
+        id "sbn.examples.cmmn::claim.docs_received"
         title "Docs received?"
         metadata
             x_sentry
                 on "entry"
 
 
-element "ddn.examples.cmmn::claim.claim_decided" as "cmmn.milestone"
+element "sbn.examples.cmmn::claim.claim_decided" as "cmmn.milestone"
     with
-        id "ddn.examples.cmmn::claim.claim_decided"
+        id "sbn.examples.cmmn::claim.claim_decided"
         title "Claim decided"
 
 
-relation "ddn.examples.cmmn::claim.order" as "analysis.precedes"
+relation "sbn.examples.cmmn::claim.order" as "analysis.precedes"
     with
-        id "ddn.examples.cmmn::claim.order"
+        id "sbn.examples.cmmn::claim.order"
         title "order"
         endpoints
             item
                 definition
-                    id "ddn.examples.cmmn::claim.gather_documents"
+                    id "sbn.examples.cmmn::claim.gather_documents"
             item
                 definition
-                    id "ddn.examples.cmmn::claim.assess_claim"
+                    id "sbn.examples.cmmn::claim.assess_claim"
 
 
-relation "ddn.examples.cmmn::claim.done" as "assoc"
+relation "sbn.examples.cmmn::claim.done" as "assoc"
     with
-        id "ddn.examples.cmmn::claim.done"
+        id "sbn.examples.cmmn::claim.done"
         title "done"
         endpoints
             item
                 definition
-                    id "ddn.examples.cmmn::claim.assess_claim"
+                    id "sbn.examples.cmmn::claim.assess_claim"
             item
                 definition
-                    id "ddn.examples.cmmn::claim.claim_decided"
+                    id "sbn.examples.cmmn::claim.claim_decided"
 
 
 view "case" as "cmmn.basic@1"
@@ -93,19 +93,19 @@ view "case" as "cmmn.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.cmmn::claim.review"
+                    id "sbn.examples.cmmn::claim.review"
                 item
-                    id "ddn.examples.cmmn::claim.gather_documents"
+                    id "sbn.examples.cmmn::claim.gather_documents"
                 item
-                    id "ddn.examples.cmmn::claim.assess_claim"
+                    id "sbn.examples.cmmn::claim.assess_claim"
                 item
-                    id "ddn.examples.cmmn::claim.docs_received"
+                    id "sbn.examples.cmmn::claim.docs_received"
                 item
-                    id "ddn.examples.cmmn::claim.claim_decided"
+                    id "sbn.examples.cmmn::claim.claim_decided"
                 item
-                    id "ddn.examples.cmmn::claim.order"
+                    id "sbn.examples.cmmn::claim.order"
                 item
-                    id "ddn.examples.cmmn::claim.done"
+                    id "sbn.examples.cmmn::claim.done"
         layout
             algorithm "layered"
             gap 80
@@ -115,44 +115,44 @@ view "case" as "cmmn.basic@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.cmmn::case.review_frame"
+                id "sbn.examples.cmmn::case.review_frame"
                 name "Review"
                 scope
-                    id "ddn.examples.cmmn::claim.review"
+                    id "sbn.examples.cmmn::claim.review"
                 members
                     item
-                        id "ddn.examples.cmmn::claim.gather_documents"
+                        id "sbn.examples.cmmn::claim.gather_documents"
                     item
-                        id "ddn.examples.cmmn::claim.assess_claim"
+                        id "sbn.examples.cmmn::claim.assess_claim"
                     item
-                        id "ddn.examples.cmmn::claim.docs_received"
+                        id "sbn.examples.cmmn::claim.docs_received"
         publication
             id "publication:case"
 
-    use "ddn.examples.cmmn::claim.review" named "appearance:case:ddn.examples.cmmn::claim.review"
+    use "sbn.examples.cmmn::claim.review" named "appearance:case:sbn.examples.cmmn::claim.review"
         with
-            id "appearance:case:ddn.examples.cmmn::claim.review"
+            id "appearance:case:sbn.examples.cmmn::claim.review"
 
-    use "ddn.examples.cmmn::claim.gather_documents" named "appearance:case:ddn.examples.cmmn::claim.gather_documents"
+    use "sbn.examples.cmmn::claim.gather_documents" named "appearance:case:sbn.examples.cmmn::claim.gather_documents"
         with
-            id "appearance:case:ddn.examples.cmmn::claim.gather_documents"
+            id "appearance:case:sbn.examples.cmmn::claim.gather_documents"
 
-    use "ddn.examples.cmmn::claim.assess_claim" named "appearance:case:ddn.examples.cmmn::claim.assess_claim"
+    use "sbn.examples.cmmn::claim.assess_claim" named "appearance:case:sbn.examples.cmmn::claim.assess_claim"
         with
-            id "appearance:case:ddn.examples.cmmn::claim.assess_claim"
+            id "appearance:case:sbn.examples.cmmn::claim.assess_claim"
 
-    use "ddn.examples.cmmn::claim.docs_received" named "appearance:case:ddn.examples.cmmn::claim.docs_received"
+    use "sbn.examples.cmmn::claim.docs_received" named "appearance:case:sbn.examples.cmmn::claim.docs_received"
         with
-            id "appearance:case:ddn.examples.cmmn::claim.docs_received"
+            id "appearance:case:sbn.examples.cmmn::claim.docs_received"
 
-    use "ddn.examples.cmmn::claim.claim_decided" named "appearance:case:ddn.examples.cmmn::claim.claim_decided"
+    use "sbn.examples.cmmn::claim.claim_decided" named "appearance:case:sbn.examples.cmmn::claim.claim_decided"
         with
-            id "appearance:case:ddn.examples.cmmn::claim.claim_decided"
+            id "appearance:case:sbn.examples.cmmn::claim.claim_decided"
 
-    use "ddn.examples.cmmn::claim.order" named "appearance:case:ddn.examples.cmmn::claim.order"
+    use "sbn.examples.cmmn::claim.order" named "appearance:case:sbn.examples.cmmn::claim.order"
         with
-            id "appearance:case:ddn.examples.cmmn::claim.order"
+            id "appearance:case:sbn.examples.cmmn::claim.order"
 
-    use "ddn.examples.cmmn::claim.done" named "appearance:case:ddn.examples.cmmn::claim.done"
+    use "sbn.examples.cmmn::claim.done" named "appearance:case:sbn.examples.cmmn::claim.done"
         with
-            id "appearance:case:ddn.examples.cmmn::claim.done"
+            id "appearance:case:sbn.examples.cmmn::claim.done"

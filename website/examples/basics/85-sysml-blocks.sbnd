@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:bdd"
     with
@@ -48,9 +48,9 @@ publication "publication:parametric"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.sysmlblocks::m.pump.capacity" as "field"
+element "sbn.examples.sysmlblocks::m.pump.capacity" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.pump.capacity"
+        id "sbn.examples.sysmlblocks::m.pump.capacity"
         title "capacity"
         metadata
             x_block
@@ -59,13 +59,13 @@ element "ddn.examples.sysmlblocks::m.pump.capacity" as "field"
                 unit "L/min"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.pump"
+                id "sbn.examples.sysmlblocks::m.pump"
             ordinal 0
 
 
-element "ddn.examples.sysmlblocks::m.pump.mass" as "field"
+element "sbn.examples.sysmlblocks::m.pump.mass" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.pump.mass"
+        id "sbn.examples.sysmlblocks::m.pump.mass"
         title "mass"
         metadata
             x_block
@@ -74,65 +74,65 @@ element "ddn.examples.sysmlblocks::m.pump.mass" as "field"
                 unit "kg"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.pump"
+                id "sbn.examples.sysmlblocks::m.pump"
             ordinal 1
 
 
-element "ddn.examples.sysmlblocks::m.pump.impeller" as "field"
+element "sbn.examples.sysmlblocks::m.pump.impeller" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.pump.impeller"
+        id "sbn.examples.sysmlblocks::m.pump.impeller"
         title "impeller"
         metadata
             x_block
                 compartment "parts"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.pump"
+                id "sbn.examples.sysmlblocks::m.pump"
             ordinal 2
 
 
-element "ddn.examples.sysmlblocks::m.pump.mount" as "field"
+element "sbn.examples.sysmlblocks::m.pump.mount" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.pump.mount"
+        id "sbn.examples.sysmlblocks::m.pump.mount"
         title "mounting"
         metadata
             x_block
                 compartment "references"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.pump"
+                id "sbn.examples.sysmlblocks::m.pump"
             ordinal 3
 
 
-element "ddn.examples.sysmlblocks::m.pump.prime" as "field"
+element "sbn.examples.sysmlblocks::m.pump.prime" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.pump.prime"
+        id "sbn.examples.sysmlblocks::m.pump.prime"
         title "prime()"
         metadata
             x_block
                 compartment "operations"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.pump"
+                id "sbn.examples.sysmlblocks::m.pump"
             ordinal 4
 
 
-element "ddn.examples.sysmlblocks::m.pump.cav" as "field"
+element "sbn.examples.sysmlblocks::m.pump.cav" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.pump.cav"
+        id "sbn.examples.sysmlblocks::m.pump.cav"
         title "cavitation free"
         metadata
             x_block
                 compartment "constraints"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.pump"
+                id "sbn.examples.sysmlblocks::m.pump"
             ordinal 5
 
 
-element "ddn.examples.sysmlblocks::m.pump.outlet" as "core::Port"
+element "sbn.examples.sysmlblocks::m.pump.outlet" as "core::Port"
     with
-        id "ddn.examples.sysmlblocks::m.pump.outlet"
+        id "sbn.examples.sysmlblocks::m.pump.outlet"
         title "outlet"
         metadata
             x_port
@@ -144,29 +144,29 @@ element "ddn.examples.sysmlblocks::m.pump.outlet" as "core::Port"
                         direction "out"
         content
             owner
-                id "ddn.examples.sysmlblocks::m.pump"
+                id "sbn.examples.sysmlblocks::m.pump"
             direction "output"
 
 
-element "ddn.examples.sysmlblocks::m.pump" as "sysml.block"
+element "sbn.examples.sysmlblocks::m.pump" as "sysml.block"
     with
-        id "ddn.examples.sysmlblocks::m.pump"
+        id "sbn.examples.sysmlblocks::m.pump"
         title "Pump"
         members
             item
-                id "ddn.examples.sysmlblocks::m.pump.capacity"
+                id "sbn.examples.sysmlblocks::m.pump.capacity"
             item
-                id "ddn.examples.sysmlblocks::m.pump.mass"
+                id "sbn.examples.sysmlblocks::m.pump.mass"
             item
-                id "ddn.examples.sysmlblocks::m.pump.impeller"
+                id "sbn.examples.sysmlblocks::m.pump.impeller"
             item
-                id "ddn.examples.sysmlblocks::m.pump.mount"
+                id "sbn.examples.sysmlblocks::m.pump.mount"
             item
-                id "ddn.examples.sysmlblocks::m.pump.prime"
+                id "sbn.examples.sysmlblocks::m.pump.prime"
             item
-                id "ddn.examples.sysmlblocks::m.pump.cav"
+                id "sbn.examples.sysmlblocks::m.pump.cav"
             item
-                id "ddn.examples.sysmlblocks::m.pump.outlet"
+                id "sbn.examples.sysmlblocks::m.pump.outlet"
         data
             columns
                 item
@@ -232,9 +232,9 @@ element "ddn.examples.sysmlblocks::m.pump" as "sysml.block"
                     item null
 
 
-element "ddn.examples.sysmlblocks::m.reservoir.inlet" as "core::Port"
+element "sbn.examples.sysmlblocks::m.reservoir.inlet" as "core::Port"
     with
-        id "ddn.examples.sysmlblocks::m.reservoir.inlet"
+        id "sbn.examples.sysmlblocks::m.reservoir.inlet"
         title "inlet"
         metadata
             x_port
@@ -242,143 +242,143 @@ element "ddn.examples.sysmlblocks::m.reservoir.inlet" as "core::Port"
                 conjugated true
         content
             owner
-                id "ddn.examples.sysmlblocks::m.reservoir"
+                id "sbn.examples.sysmlblocks::m.reservoir"
             direction "input"
 
 
-element "ddn.examples.sysmlblocks::m.reservoir" as "sysml.block"
+element "sbn.examples.sysmlblocks::m.reservoir" as "sysml.block"
     with
-        id "ddn.examples.sysmlblocks::m.reservoir"
+        id "sbn.examples.sysmlblocks::m.reservoir"
         title "Reservoir"
         members
             item
-                id "ddn.examples.sysmlblocks::m.reservoir.inlet"
+                id "sbn.examples.sysmlblocks::m.reservoir.inlet"
 
 
-element "ddn.examples.sysmlblocks::m.pumpBase" as "sysml.block"
+element "sbn.examples.sysmlblocks::m.pumpBase" as "sysml.block"
     with
-        id "ddn.examples.sysmlblocks::m.pumpBase"
+        id "sbn.examples.sysmlblocks::m.pumpBase"
         title "Fluid mover"
 
 
-element "ddn.examples.sysmlblocks::m.litres" as "sysml.valuetype"
+element "sbn.examples.sysmlblocks::m.litres" as "sysml.valuetype"
     with
-        id "ddn.examples.sysmlblocks::m.litres"
+        id "sbn.examples.sysmlblocks::m.litres"
         title "Litres per minute"
 
 
-element "ddn.examples.sysmlblocks::m.pumpIf.flowOut" as "core::Port"
+element "sbn.examples.sysmlblocks::m.pumpIf.flowOut" as "core::Port"
     with
-        id "ddn.examples.sysmlblocks::m.pumpIf.flowOut"
+        id "sbn.examples.sysmlblocks::m.pumpIf.flowOut"
         title "flowOut"
         content
             owner
-                id "ddn.examples.sysmlblocks::m.pumpIf"
+                id "sbn.examples.sysmlblocks::m.pumpIf"
             direction "output"
 
 
-element "ddn.examples.sysmlblocks::m.pumpIf.cmd" as "core::Port"
+element "sbn.examples.sysmlblocks::m.pumpIf.cmd" as "core::Port"
     with
-        id "ddn.examples.sysmlblocks::m.pumpIf.cmd"
+        id "sbn.examples.sysmlblocks::m.pumpIf.cmd"
         title "cmd"
         content
             owner
-                id "ddn.examples.sysmlblocks::m.pumpIf"
+                id "sbn.examples.sysmlblocks::m.pumpIf"
             direction "input"
 
 
-element "ddn.examples.sysmlblocks::m.pumpIf" as "sysml.interfaceblock"
+element "sbn.examples.sysmlblocks::m.pumpIf" as "sysml.interfaceblock"
     with
-        id "ddn.examples.sysmlblocks::m.pumpIf"
+        id "sbn.examples.sysmlblocks::m.pumpIf"
         title "Pump interface"
         members
             item
-                id "ddn.examples.sysmlblocks::m.pumpIf.flowOut"
+                id "sbn.examples.sysmlblocks::m.pumpIf.flowOut"
             item
-                id "ddn.examples.sysmlblocks::m.pumpIf.cmd"
+                id "sbn.examples.sysmlblocks::m.pumpIf.cmd"
 
 
-element "ddn.examples.sysmlblocks::m.waterSpec.flowRate" as "core::Port"
+element "sbn.examples.sysmlblocks::m.waterSpec.flowRate" as "core::Port"
     with
-        id "ddn.examples.sysmlblocks::m.waterSpec.flowRate"
+        id "sbn.examples.sysmlblocks::m.waterSpec.flowRate"
         title "flowRate"
         content
             owner
-                id "ddn.examples.sysmlblocks::m.waterSpec"
+                id "sbn.examples.sysmlblocks::m.waterSpec"
             direction "output"
 
 
-element "ddn.examples.sysmlblocks::m.waterSpec.temperature" as "core::Port"
+element "sbn.examples.sysmlblocks::m.waterSpec.temperature" as "core::Port"
     with
-        id "ddn.examples.sysmlblocks::m.waterSpec.temperature"
+        id "sbn.examples.sysmlblocks::m.waterSpec.temperature"
         title "temperature"
         content
             owner
-                id "ddn.examples.sysmlblocks::m.waterSpec"
+                id "sbn.examples.sysmlblocks::m.waterSpec"
             direction "inout"
 
 
-element "ddn.examples.sysmlblocks::m.waterSpec" as "sysml.flowspec"
+element "sbn.examples.sysmlblocks::m.waterSpec" as "sysml.flowspec"
     with
-        id "ddn.examples.sysmlblocks::m.waterSpec"
+        id "sbn.examples.sysmlblocks::m.waterSpec"
         title "Water flow spec"
         members
             item
-                id "ddn.examples.sysmlblocks::m.waterSpec.flowRate"
+                id "sbn.examples.sysmlblocks::m.waterSpec.flowRate"
             item
-                id "ddn.examples.sysmlblocks::m.waterSpec.temperature"
+                id "sbn.examples.sysmlblocks::m.waterSpec.temperature"
 
 
-element "ddn.examples.sysmlblocks::m.balance.flow" as "field"
+element "sbn.examples.sysmlblocks::m.balance.flow" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.balance.flow"
+        id "sbn.examples.sysmlblocks::m.balance.flow"
         title "flow"
         metadata
             x_unit
                 unit "L/min"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.balance"
+                id "sbn.examples.sysmlblocks::m.balance"
             ordinal 0
 
 
-element "ddn.examples.sysmlblocks::m.balance.pressure" as "field"
+element "sbn.examples.sysmlblocks::m.balance.pressure" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.balance.pressure"
+        id "sbn.examples.sysmlblocks::m.balance.pressure"
         title "pressure"
         metadata
             x_unit
                 unit "bar"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.balance"
+                id "sbn.examples.sysmlblocks::m.balance"
             ordinal 1
 
 
-element "ddn.examples.sysmlblocks::m.balance.area" as "field"
+element "sbn.examples.sysmlblocks::m.balance.area" as "field"
     with
-        id "ddn.examples.sysmlblocks::m.balance.area"
+        id "sbn.examples.sysmlblocks::m.balance.area"
         title "area"
         metadata
             x_unit
                 unit "m3"
         content
             parent
-                id "ddn.examples.sysmlblocks::m.balance"
+                id "sbn.examples.sysmlblocks::m.balance"
             ordinal 2
 
 
-element "ddn.examples.sysmlblocks::m.balance" as "sysml.constraint"
+element "sbn.examples.sysmlblocks::m.balance" as "sysml.constraint"
     with
-        id "ddn.examples.sysmlblocks::m.balance"
+        id "sbn.examples.sysmlblocks::m.balance"
         title "{flow = pressure x area}"
         members
             item
-                id "ddn.examples.sysmlblocks::m.balance.flow"
+                id "sbn.examples.sysmlblocks::m.balance.flow"
             item
-                id "ddn.examples.sysmlblocks::m.balance.pressure"
+                id "sbn.examples.sysmlblocks::m.balance.pressure"
             item
-                id "ddn.examples.sysmlblocks::m.balance.area"
+                id "sbn.examples.sysmlblocks::m.balance.area"
         data
             columns
                 item
@@ -423,99 +423,99 @@ element "ddn.examples.sysmlblocks::m.balance" as "sysml.constraint"
                     item null
 
 
-relation "ddn.examples.sysmlblocks::m.gen" as "uml.generalization"
+relation "sbn.examples.sysmlblocks::m.gen" as "uml.generalization"
     with
-        id "ddn.examples.sysmlblocks::m.gen"
+        id "sbn.examples.sysmlblocks::m.gen"
         title "Generalization"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.pumpBase"
+                    id "sbn.examples.sysmlblocks::m.pumpBase"
 
 
-relation "ddn.examples.sysmlblocks::m.comp" as "sysml.composition"
+relation "sbn.examples.sysmlblocks::m.comp" as "sysml.composition"
     with
-        id "ddn.examples.sysmlblocks::m.comp"
+        id "sbn.examples.sysmlblocks::m.comp"
         title "Composition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.reservoir"
+                    id "sbn.examples.sysmlblocks::m.reservoir"
 
 
-relation "ddn.examples.sysmlblocks::m.typed" as "assoc"
+relation "sbn.examples.sysmlblocks::m.typed" as "assoc"
     with
-        id "ddn.examples.sysmlblocks::m.typed"
+        id "sbn.examples.sysmlblocks::m.typed"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.litres"
+                    id "sbn.examples.sysmlblocks::m.litres"
 
 
-relation "ddn.examples.sysmlblocks::m.water" as "sysml.flow"
+relation "sbn.examples.sysmlblocks::m.water" as "sysml.flow"
     with
-        id "ddn.examples.sysmlblocks::m.water"
+        id "sbn.examples.sysmlblocks::m.water"
         title "water"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
                 member
-                    id "ddn.examples.sysmlblocks::m.pump.outlet"
+                    id "sbn.examples.sysmlblocks::m.pump.outlet"
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.reservoir"
+                    id "sbn.examples.sysmlblocks::m.reservoir"
                 member
-                    id "ddn.examples.sysmlblocks::m.reservoir.inlet"
+                    id "sbn.examples.sysmlblocks::m.reservoir.inlet"
 
 
-relation "ddn.examples.sysmlblocks::m.b1" as "assoc"
+relation "sbn.examples.sysmlblocks::m.b1" as "assoc"
     with
-        id "ddn.examples.sysmlblocks::m.b1"
+        id "sbn.examples.sysmlblocks::m.b1"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.balance"
+                    id "sbn.examples.sysmlblocks::m.balance"
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
 
 
-relation "ddn.examples.sysmlblocks::m.b2" as "assoc"
+relation "sbn.examples.sysmlblocks::m.b2" as "assoc"
     with
-        id "ddn.examples.sysmlblocks::m.b2"
+        id "sbn.examples.sysmlblocks::m.b2"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.balance"
+                    id "sbn.examples.sysmlblocks::m.balance"
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.reservoir"
+                    id "sbn.examples.sysmlblocks::m.reservoir"
 
 
-relation "ddn.examples.sysmlblocks::m.b3" as "assoc"
+relation "sbn.examples.sysmlblocks::m.b3" as "assoc"
     with
-        id "ddn.examples.sysmlblocks::m.b3"
+        id "sbn.examples.sysmlblocks::m.b3"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.balance"
+                    id "sbn.examples.sysmlblocks::m.balance"
             item
                 definition
-                    id "ddn.examples.sysmlblocks::m.pumpBase"
+                    id "sbn.examples.sysmlblocks::m.pumpBase"
 
 
 view "bdd" as "sysml.bdd@2"
@@ -525,32 +525,32 @@ view "bdd" as "sysml.bdd@2"
         selection
             include
                 item
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
                 item
-                    id "ddn.examples.sysmlblocks::m.reservoir"
+                    id "sbn.examples.sysmlblocks::m.reservoir"
                 item
-                    id "ddn.examples.sysmlblocks::m.pumpBase"
+                    id "sbn.examples.sysmlblocks::m.pumpBase"
                 item
-                    id "ddn.examples.sysmlblocks::m.litres"
+                    id "sbn.examples.sysmlblocks::m.litres"
                 item
-                    id "ddn.examples.sysmlblocks::m.pumpIf"
+                    id "sbn.examples.sysmlblocks::m.pumpIf"
                 item
-                    id "ddn.examples.sysmlblocks::m.waterSpec"
+                    id "sbn.examples.sysmlblocks::m.waterSpec"
                 item
-                    id "ddn.examples.sysmlblocks::m.gen"
+                    id "sbn.examples.sysmlblocks::m.gen"
                 item
-                    id "ddn.examples.sysmlblocks::m.comp"
+                    id "sbn.examples.sysmlblocks::m.comp"
                 item
-                    id "ddn.examples.sysmlblocks::m.typed"
+                    id "sbn.examples.sysmlblocks::m.typed"
                 item
-                    id "ddn.examples.sysmlblocks::m.water"
+                    id "sbn.examples.sysmlblocks::m.water"
             exclude
                 item
-                    id "ddn.examples.sysmlblocks::m.b1"
+                    id "sbn.examples.sysmlblocks::m.b1"
                 item
-                    id "ddn.examples.sysmlblocks::m.b2"
+                    id "sbn.examples.sysmlblocks::m.b2"
                 item
-                    id "ddn.examples.sysmlblocks::m.b3"
+                    id "sbn.examples.sysmlblocks::m.b3"
         layout
             algorithm "layered"
             direction "down"
@@ -559,9 +559,9 @@ view "bdd" as "sysml.bdd@2"
         publication
             id "publication:bdd"
 
-    use "ddn.examples.sysmlblocks::m.pump" named "appearance:bdd:ddn.examples.sysmlblocks::m.pump"
+    use "sbn.examples.sysmlblocks::m.pump" named "appearance:bdd:sbn.examples.sysmlblocks::m.pump"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.pump"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.pump"
             body "columns"
             column_visibility
                 field "shown"
@@ -573,41 +573,41 @@ view "bdd" as "sysml.bdd@2"
             table
                 header false
 
-    use "ddn.examples.sysmlblocks::m.reservoir" named "appearance:bdd:ddn.examples.sysmlblocks::m.reservoir"
+    use "sbn.examples.sysmlblocks::m.reservoir" named "appearance:bdd:sbn.examples.sysmlblocks::m.reservoir"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.reservoir"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.reservoir"
 
-    use "ddn.examples.sysmlblocks::m.pumpBase" named "appearance:bdd:ddn.examples.sysmlblocks::m.pumpBase"
+    use "sbn.examples.sysmlblocks::m.pumpBase" named "appearance:bdd:sbn.examples.sysmlblocks::m.pumpBase"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.pumpBase"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.pumpBase"
 
-    use "ddn.examples.sysmlblocks::m.litres" named "appearance:bdd:ddn.examples.sysmlblocks::m.litres"
+    use "sbn.examples.sysmlblocks::m.litres" named "appearance:bdd:sbn.examples.sysmlblocks::m.litres"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.litres"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.litres"
 
-    use "ddn.examples.sysmlblocks::m.pumpIf" named "appearance:bdd:ddn.examples.sysmlblocks::m.pumpIf"
+    use "sbn.examples.sysmlblocks::m.pumpIf" named "appearance:bdd:sbn.examples.sysmlblocks::m.pumpIf"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.pumpIf"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.pumpIf"
 
-    use "ddn.examples.sysmlblocks::m.waterSpec" named "appearance:bdd:ddn.examples.sysmlblocks::m.waterSpec"
+    use "sbn.examples.sysmlblocks::m.waterSpec" named "appearance:bdd:sbn.examples.sysmlblocks::m.waterSpec"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.waterSpec"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.waterSpec"
 
-    use "ddn.examples.sysmlblocks::m.gen" named "appearance:bdd:ddn.examples.sysmlblocks::m.gen"
+    use "sbn.examples.sysmlblocks::m.gen" named "appearance:bdd:sbn.examples.sysmlblocks::m.gen"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.gen"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.gen"
 
-    use "ddn.examples.sysmlblocks::m.comp" named "appearance:bdd:ddn.examples.sysmlblocks::m.comp"
+    use "sbn.examples.sysmlblocks::m.comp" named "appearance:bdd:sbn.examples.sysmlblocks::m.comp"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.comp"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.comp"
 
-    use "ddn.examples.sysmlblocks::m.typed" named "appearance:bdd:ddn.examples.sysmlblocks::m.typed"
+    use "sbn.examples.sysmlblocks::m.typed" named "appearance:bdd:sbn.examples.sysmlblocks::m.typed"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.typed"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.typed"
 
-    use "ddn.examples.sysmlblocks::m.water" named "appearance:bdd:ddn.examples.sysmlblocks::m.water"
+    use "sbn.examples.sysmlblocks::m.water" named "appearance:bdd:sbn.examples.sysmlblocks::m.water"
         with
-            id "appearance:bdd:ddn.examples.sysmlblocks::m.water"
+            id "appearance:bdd:sbn.examples.sysmlblocks::m.water"
 
 
 view "ibd" as "sysml.ibd@2"
@@ -617,28 +617,28 @@ view "ibd" as "sysml.ibd@2"
         selection
             include
                 item
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
                 item
-                    id "ddn.examples.sysmlblocks::m.reservoir"
+                    id "sbn.examples.sysmlblocks::m.reservoir"
                 item
-                    id "ddn.examples.sysmlblocks::m.pumpIf"
+                    id "sbn.examples.sysmlblocks::m.pumpIf"
                 item
-                    id "ddn.examples.sysmlblocks::m.waterSpec"
+                    id "sbn.examples.sysmlblocks::m.waterSpec"
                 item
-                    id "ddn.examples.sysmlblocks::m.comp"
+                    id "sbn.examples.sysmlblocks::m.comp"
                 item
-                    id "ddn.examples.sysmlblocks::m.water"
+                    id "sbn.examples.sysmlblocks::m.water"
             exclude
                 item
-                    id "ddn.examples.sysmlblocks::m.gen"
+                    id "sbn.examples.sysmlblocks::m.gen"
                 item
-                    id "ddn.examples.sysmlblocks::m.typed"
+                    id "sbn.examples.sysmlblocks::m.typed"
                 item
-                    id "ddn.examples.sysmlblocks::m.b1"
+                    id "sbn.examples.sysmlblocks::m.b1"
                 item
-                    id "ddn.examples.sysmlblocks::m.b2"
+                    id "sbn.examples.sysmlblocks::m.b2"
                 item
-                    id "ddn.examples.sysmlblocks::m.b3"
+                    id "sbn.examples.sysmlblocks::m.b3"
         layout
             algorithm "layered"
         background
@@ -646,9 +646,9 @@ view "ibd" as "sysml.ibd@2"
         publication
             id "publication:ibd"
 
-    use "ddn.examples.sysmlblocks::m.pump" named "appearance:ibd:ddn.examples.sysmlblocks::m.pump"
+    use "sbn.examples.sysmlblocks::m.pump" named "appearance:ibd:sbn.examples.sysmlblocks::m.pump"
         with
-            id "appearance:ibd:ddn.examples.sysmlblocks::m.pump"
+            id "appearance:ibd:sbn.examples.sysmlblocks::m.pump"
             body "columns"
             column_visibility
                 field "shown"
@@ -660,25 +660,25 @@ view "ibd" as "sysml.ibd@2"
             table
                 header false
 
-    use "ddn.examples.sysmlblocks::m.reservoir" named "appearance:ibd:ddn.examples.sysmlblocks::m.reservoir"
+    use "sbn.examples.sysmlblocks::m.reservoir" named "appearance:ibd:sbn.examples.sysmlblocks::m.reservoir"
         with
-            id "appearance:ibd:ddn.examples.sysmlblocks::m.reservoir"
+            id "appearance:ibd:sbn.examples.sysmlblocks::m.reservoir"
 
-    use "ddn.examples.sysmlblocks::m.pumpIf" named "appearance:ibd:ddn.examples.sysmlblocks::m.pumpIf"
+    use "sbn.examples.sysmlblocks::m.pumpIf" named "appearance:ibd:sbn.examples.sysmlblocks::m.pumpIf"
         with
-            id "appearance:ibd:ddn.examples.sysmlblocks::m.pumpIf"
+            id "appearance:ibd:sbn.examples.sysmlblocks::m.pumpIf"
 
-    use "ddn.examples.sysmlblocks::m.waterSpec" named "appearance:ibd:ddn.examples.sysmlblocks::m.waterSpec"
+    use "sbn.examples.sysmlblocks::m.waterSpec" named "appearance:ibd:sbn.examples.sysmlblocks::m.waterSpec"
         with
-            id "appearance:ibd:ddn.examples.sysmlblocks::m.waterSpec"
+            id "appearance:ibd:sbn.examples.sysmlblocks::m.waterSpec"
 
-    use "ddn.examples.sysmlblocks::m.comp" named "appearance:ibd:ddn.examples.sysmlblocks::m.comp"
+    use "sbn.examples.sysmlblocks::m.comp" named "appearance:ibd:sbn.examples.sysmlblocks::m.comp"
         with
-            id "appearance:ibd:ddn.examples.sysmlblocks::m.comp"
+            id "appearance:ibd:sbn.examples.sysmlblocks::m.comp"
 
-    use "ddn.examples.sysmlblocks::m.water" named "appearance:ibd:ddn.examples.sysmlblocks::m.water"
+    use "sbn.examples.sysmlblocks::m.water" named "appearance:ibd:sbn.examples.sysmlblocks::m.water"
         with
-            id "appearance:ibd:ddn.examples.sysmlblocks::m.water"
+            id "appearance:ibd:sbn.examples.sysmlblocks::m.water"
 
 
 view "parametric" as "sysml.parametric@2"
@@ -688,28 +688,28 @@ view "parametric" as "sysml.parametric@2"
         selection
             include
                 item
-                    id "ddn.examples.sysmlblocks::m.pump"
+                    id "sbn.examples.sysmlblocks::m.pump"
                 item
-                    id "ddn.examples.sysmlblocks::m.reservoir"
+                    id "sbn.examples.sysmlblocks::m.reservoir"
                 item
-                    id "ddn.examples.sysmlblocks::m.pumpBase"
+                    id "sbn.examples.sysmlblocks::m.pumpBase"
                 item
-                    id "ddn.examples.sysmlblocks::m.balance"
+                    id "sbn.examples.sysmlblocks::m.balance"
                 item
-                    id "ddn.examples.sysmlblocks::m.gen"
+                    id "sbn.examples.sysmlblocks::m.gen"
                 item
-                    id "ddn.examples.sysmlblocks::m.comp"
+                    id "sbn.examples.sysmlblocks::m.comp"
                 item
-                    id "ddn.examples.sysmlblocks::m.water"
+                    id "sbn.examples.sysmlblocks::m.water"
                 item
-                    id "ddn.examples.sysmlblocks::m.b1"
+                    id "sbn.examples.sysmlblocks::m.b1"
                 item
-                    id "ddn.examples.sysmlblocks::m.b2"
+                    id "sbn.examples.sysmlblocks::m.b2"
                 item
-                    id "ddn.examples.sysmlblocks::m.b3"
+                    id "sbn.examples.sysmlblocks::m.b3"
             exclude
                 item
-                    id "ddn.examples.sysmlblocks::m.typed"
+                    id "sbn.examples.sysmlblocks::m.typed"
         layout
             algorithm "layered"
             gap 112
@@ -719,9 +719,9 @@ view "parametric" as "sysml.parametric@2"
         publication
             id "publication:parametric"
 
-    use "ddn.examples.sysmlblocks::m.pump" named "appearance:parametric:ddn.examples.sysmlblocks::m.pump"
+    use "sbn.examples.sysmlblocks::m.pump" named "appearance:parametric:sbn.examples.sysmlblocks::m.pump"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.pump"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.pump"
             body "columns"
             column_visibility
                 field "shown"
@@ -733,17 +733,17 @@ view "parametric" as "sysml.parametric@2"
             table
                 header false
 
-    use "ddn.examples.sysmlblocks::m.reservoir" named "appearance:parametric:ddn.examples.sysmlblocks::m.reservoir"
+    use "sbn.examples.sysmlblocks::m.reservoir" named "appearance:parametric:sbn.examples.sysmlblocks::m.reservoir"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.reservoir"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.reservoir"
 
-    use "ddn.examples.sysmlblocks::m.pumpBase" named "appearance:parametric:ddn.examples.sysmlblocks::m.pumpBase"
+    use "sbn.examples.sysmlblocks::m.pumpBase" named "appearance:parametric:sbn.examples.sysmlblocks::m.pumpBase"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.pumpBase"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.pumpBase"
 
-    use "ddn.examples.sysmlblocks::m.balance" named "appearance:parametric:ddn.examples.sysmlblocks::m.balance"
+    use "sbn.examples.sysmlblocks::m.balance" named "appearance:parametric:sbn.examples.sysmlblocks::m.balance"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.balance"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.balance"
             body "columns"
             column_visibility
                 field "shown"
@@ -755,26 +755,26 @@ view "parametric" as "sysml.parametric@2"
             table
                 header false
 
-    use "ddn.examples.sysmlblocks::m.gen" named "appearance:parametric:ddn.examples.sysmlblocks::m.gen"
+    use "sbn.examples.sysmlblocks::m.gen" named "appearance:parametric:sbn.examples.sysmlblocks::m.gen"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.gen"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.gen"
 
-    use "ddn.examples.sysmlblocks::m.comp" named "appearance:parametric:ddn.examples.sysmlblocks::m.comp"
+    use "sbn.examples.sysmlblocks::m.comp" named "appearance:parametric:sbn.examples.sysmlblocks::m.comp"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.comp"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.comp"
 
-    use "ddn.examples.sysmlblocks::m.water" named "appearance:parametric:ddn.examples.sysmlblocks::m.water"
+    use "sbn.examples.sysmlblocks::m.water" named "appearance:parametric:sbn.examples.sysmlblocks::m.water"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.water"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.water"
 
-    use "ddn.examples.sysmlblocks::m.b1" named "appearance:parametric:ddn.examples.sysmlblocks::m.b1"
+    use "sbn.examples.sysmlblocks::m.b1" named "appearance:parametric:sbn.examples.sysmlblocks::m.b1"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.b1"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.b1"
 
-    use "ddn.examples.sysmlblocks::m.b2" named "appearance:parametric:ddn.examples.sysmlblocks::m.b2"
+    use "sbn.examples.sysmlblocks::m.b2" named "appearance:parametric:sbn.examples.sysmlblocks::m.b2"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.b2"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.b2"
 
-    use "ddn.examples.sysmlblocks::m.b3" named "appearance:parametric:ddn.examples.sysmlblocks::m.b3"
+    use "sbn.examples.sysmlblocks::m.b3" named "appearance:parametric:sbn.examples.sysmlblocks::m.b3"
         with
-            id "appearance:parametric:ddn.examples.sysmlblocks::m.b3"
+            id "appearance:parametric:sbn.examples.sysmlblocks::m.b3"

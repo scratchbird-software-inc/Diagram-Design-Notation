@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:radar"
     with
@@ -16,9 +16,9 @@ publication "publication:radar"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.radar::facts.a1" as "record"
+element "sbn.examples.radar::facts.a1" as "record"
     with
-        id "ddn.examples.radar::facts.a1"
+        id "sbn.examples.radar::facts.a1"
         title "Aurora / Battery"
         metadata
             x_record
@@ -28,9 +28,9 @@ element "ddn.examples.radar::facts.a1" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.a2" as "record"
+element "sbn.examples.radar::facts.a2" as "record"
     with
-        id "ddn.examples.radar::facts.a2"
+        id "sbn.examples.radar::facts.a2"
         title "Aurora / Camera"
         metadata
             x_record
@@ -40,9 +40,9 @@ element "ddn.examples.radar::facts.a2" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.a3" as "record"
+element "sbn.examples.radar::facts.a3" as "record"
     with
-        id "ddn.examples.radar::facts.a3"
+        id "sbn.examples.radar::facts.a3"
         title "Aurora / Display"
         metadata
             x_record
@@ -52,9 +52,9 @@ element "ddn.examples.radar::facts.a3" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.a4" as "record"
+element "sbn.examples.radar::facts.a4" as "record"
     with
-        id "ddn.examples.radar::facts.a4"
+        id "sbn.examples.radar::facts.a4"
         title "Aurora / Performance"
         metadata
             x_record
@@ -64,9 +64,9 @@ element "ddn.examples.radar::facts.a4" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.a5" as "record"
+element "sbn.examples.radar::facts.a5" as "record"
     with
-        id "ddn.examples.radar::facts.a5"
+        id "sbn.examples.radar::facts.a5"
         title "Aurora / Durability"
         metadata
             x_record
@@ -76,9 +76,9 @@ element "ddn.examples.radar::facts.a5" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.a6" as "record"
+element "sbn.examples.radar::facts.a6" as "record"
     with
-        id "ddn.examples.radar::facts.a6"
+        id "sbn.examples.radar::facts.a6"
         title "Aurora / Value"
         metadata
             x_record
@@ -88,9 +88,9 @@ element "ddn.examples.radar::facts.a6" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.n1" as "record"
+element "sbn.examples.radar::facts.n1" as "record"
     with
-        id "ddn.examples.radar::facts.n1"
+        id "sbn.examples.radar::facts.n1"
         title "Nimbus / Battery"
         metadata
             x_record
@@ -100,9 +100,9 @@ element "ddn.examples.radar::facts.n1" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.n2" as "record"
+element "sbn.examples.radar::facts.n2" as "record"
     with
-        id "ddn.examples.radar::facts.n2"
+        id "sbn.examples.radar::facts.n2"
         title "Nimbus / Camera"
         metadata
             x_record
@@ -112,9 +112,9 @@ element "ddn.examples.radar::facts.n2" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.n3" as "record"
+element "sbn.examples.radar::facts.n3" as "record"
     with
-        id "ddn.examples.radar::facts.n3"
+        id "sbn.examples.radar::facts.n3"
         title "Nimbus / Display"
         metadata
             x_record
@@ -124,9 +124,9 @@ element "ddn.examples.radar::facts.n3" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.n4" as "record"
+element "sbn.examples.radar::facts.n4" as "record"
     with
-        id "ddn.examples.radar::facts.n4"
+        id "sbn.examples.radar::facts.n4"
         title "Nimbus / Performance"
         metadata
             x_record
@@ -136,9 +136,9 @@ element "ddn.examples.radar::facts.n4" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.n5" as "record"
+element "sbn.examples.radar::facts.n5" as "record"
     with
-        id "ddn.examples.radar::facts.n5"
+        id "sbn.examples.radar::facts.n5"
         title "Nimbus / Durability"
         metadata
             x_record
@@ -148,9 +148,9 @@ element "ddn.examples.radar::facts.n5" as "record"
                 unit "points"
 
 
-element "ddn.examples.radar::facts.n6" as "record"
+element "sbn.examples.radar::facts.n6" as "record"
     with
-        id "ddn.examples.radar::facts.n6"
+        id "sbn.examples.radar::facts.n6"
         title "Nimbus / Value"
         metadata
             x_record
@@ -182,29 +182,29 @@ view "radar" as "chart.radar@1"
             options
                 records
                     item
-                        id "ddn.examples.radar::facts.a1"
+                        id "sbn.examples.radar::facts.a1"
                     item
-                        id "ddn.examples.radar::facts.a2"
+                        id "sbn.examples.radar::facts.a2"
                     item
-                        id "ddn.examples.radar::facts.a3"
+                        id "sbn.examples.radar::facts.a3"
                     item
-                        id "ddn.examples.radar::facts.a4"
+                        id "sbn.examples.radar::facts.a4"
                     item
-                        id "ddn.examples.radar::facts.a5"
+                        id "sbn.examples.radar::facts.a5"
                     item
-                        id "ddn.examples.radar::facts.a6"
+                        id "sbn.examples.radar::facts.a6"
                     item
-                        id "ddn.examples.radar::facts.n1"
+                        id "sbn.examples.radar::facts.n1"
                     item
-                        id "ddn.examples.radar::facts.n2"
+                        id "sbn.examples.radar::facts.n2"
                     item
-                        id "ddn.examples.radar::facts.n3"
+                        id "sbn.examples.radar::facts.n3"
                     item
-                        id "ddn.examples.radar::facts.n4"
+                        id "sbn.examples.radar::facts.n4"
                     item
-                        id "ddn.examples.radar::facts.n5"
+                        id "sbn.examples.radar::facts.n5"
                     item
-                        id "ddn.examples.radar::facts.n6"
+                        id "sbn.examples.radar::facts.n6"
                 mark "radar"
                 x "metadata.x_record.criterion"
                 y "metadata.x_record.score"

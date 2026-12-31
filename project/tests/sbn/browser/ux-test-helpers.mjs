@@ -1,7 +1,7 @@
 const escaped = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export async function fileAction(page, name, { replace = false } = {}) {
-    const dirty = await page.locator('html').getAttribute('data-ddn-dirty') === 'true';
+    const dirty = await page.locator('html').getAttribute('data-sbn-dirty') === 'true';
     // File is the first menu of the menu bar, which is visible at every width.
     await page.getByRole('menubar').getByRole('menuitem', { name: 'File', exact: true }).click();
     await page.getByRole('menuitem', { name: new RegExp('^' + escaped(name)) }).click();
@@ -33,7 +33,7 @@ export async function chooseNewDocument(page, {mode = 'standalone', name = 'Unti
 }
 
 /** New document → Create WorkArea → one view of `profile` named `view` → Create (designer plan D4). */
-export async function createWorkarea(page, {name = 'Untitled', view = 'View 1', profile = 'ddn@1', method = 'MT01'} = {}) {
+export async function createWorkarea(page, {name = 'Untitled', view = 'View 1', profile = 'sbn@1', method = 'MT01'} = {}) {
     const first = page.getByRole('dialog', {name: 'New document', exact: true});
     await first.getByLabel('Workarea name', {exact: true}).fill(name);
     await first.getByRole('button', {name: 'Create WorkArea', exact: true}).click();
@@ -66,14 +66,14 @@ export async function inlineName(scope, name) {
     const input = scope.getByRole('textbox', { name: 'Element name', exact: true });
     await input.fill(name); await input.press('Enter');
     await input.waitFor({ state: 'detached' });
-    await scope.locator('.ddn-viewer-stage [data-ref][aria-label=' + JSON.stringify(name) + ']').waitFor();
+    await scope.locator('.sbn-viewer-stage [data-ref][aria-label=' + JSON.stringify(name) + ']').waitFor();
 }
 
 export async function paletteElement(page, scope, role, name) {
     await scope.getByRole('button', { name: 'Add element', exact: true }).click();
     const palette = scope.getByRole('region', { name: 'Element palette', exact: true });
     await palette.getByRole('searchbox', { name: 'Find an element type' }).fill(role);
-    const tile = palette.locator('button').filter({ has: page.locator('.ddn-palette-id', { hasText: new RegExp('^' + escaped(role) + '$') }) });
+    const tile = palette.locator('button').filter({ has: page.locator('.sbn-palette-id', { hasText: new RegExp('^' + escaped(role) + '$') }) });
     await tile.dblclick(); await inlineName(scope, name);
     await palette.getByRole('button', { name: 'Close the palette', exact: true }).click();
 }
@@ -85,7 +85,7 @@ export async function chooseDiagramMethod(dialog, method = 'MT01') {
     await dialog.getByRole('group', {name: 'Diagram methods', exact: true}).locator(`button[data-method="${method}"]`).click();
 }
 
-export async function selectDiagramProfile(dialog, profile = 'ddn@1', method = 'MT01') {
+export async function selectDiagramProfile(dialog, profile = 'sbn@1', method = 'MT01') {
     await chooseDiagramMethod(dialog, method);
     await dialog.getByRole('group', {name: 'Diagram types', exact: true}).locator(`button[data-profile="${profile}"]`).click();
 }

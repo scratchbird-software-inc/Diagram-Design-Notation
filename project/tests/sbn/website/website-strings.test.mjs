@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-const root = fileURLToPath(new URL('../../../ddn/assets/languages/', import.meta.url));
+const root = fileURLToPath(new URL('../../../sbn/assets/languages/', import.meta.url));
 const read = locale => JSON.parse(readFileSync(join(root, locale, 'website.json'), 'utf8'));
 const english = read('en');
 // Hindi and Punjabi start as English seeds that translators replace; their keys on the untranslated list are excused here (indic-languages.test.mjs holds that list to account).

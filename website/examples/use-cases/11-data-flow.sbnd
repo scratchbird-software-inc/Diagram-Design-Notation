@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -26,67 +26,67 @@ publication "publication:diagram"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.flow::dfd.incoming" as "dataset"
+element "sbn.usecases.flow::dfd.incoming" as "dataset"
     with
-        id "ddn.usecases.flow::dfd.incoming"
+        id "sbn.usecases.flow::dfd.incoming"
         title "Incoming orders"
 
 
-element "ddn.usecases.flow::dfd.validate" as "activity"
+element "sbn.usecases.flow::dfd.validate" as "activity"
     with
-        id "ddn.usecases.flow::dfd.validate"
+        id "sbn.usecases.flow::dfd.validate"
         title "Validate orders"
         description "Transform and validate; no implied transaction boundary."
 
 
-element "ddn.usecases.flow::dfd.accepted" as "dataset"
+element "sbn.usecases.flow::dfd.accepted" as "dataset"
     with
-        id "ddn.usecases.flow::dfd.accepted"
+        id "sbn.usecases.flow::dfd.accepted"
         title "Accepted orders"
 
 
-relation "ddn.usecases.flow::dfd.r_input" as "read"
+relation "sbn.usecases.flow::dfd.r_input" as "read"
     with
-        id "ddn.usecases.flow::dfd.r_input"
+        id "sbn.usecases.flow::dfd.r_input"
         title "read produces input for"
         endpoints
             item
                 definition
-                    id "ddn.usecases.flow::dfd.incoming"
+                    id "sbn.usecases.flow::dfd.incoming"
             item
                 definition
-                    id "ddn.usecases.flow::dfd.validate"
+                    id "sbn.usecases.flow::dfd.validate"
 
 
-relation "ddn.usecases.flow::dfd.r_output" as "write"
+relation "sbn.usecases.flow::dfd.r_output" as "write"
     with
-        id "ddn.usecases.flow::dfd.r_output"
+        id "sbn.usecases.flow::dfd.r_output"
         title "writes output to"
         endpoints
             item
                 definition
-                    id "ddn.usecases.flow::dfd.validate"
+                    id "sbn.usecases.flow::dfd.validate"
             item
                 definition
-                    id "ddn.usecases.flow::dfd.accepted"
+                    id "sbn.usecases.flow::dfd.accepted"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "11 / Data-flow diagram"
         selection
             include
                 item
-                    id "ddn.usecases.flow::dfd.incoming"
+                    id "sbn.usecases.flow::dfd.incoming"
                 item
-                    id "ddn.usecases.flow::dfd.validate"
+                    id "sbn.usecases.flow::dfd.validate"
                 item
-                    id "ddn.usecases.flow::dfd.accepted"
+                    id "sbn.usecases.flow::dfd.accepted"
                 item
-                    id "ddn.usecases.flow::dfd.r_input"
+                    id "sbn.usecases.flow::dfd.r_input"
                 item
-                    id "ddn.usecases.flow::dfd.r_output"
+                    id "sbn.usecases.flow::dfd.r_output"
         layout
             algorithm "grid"
             gap 120
@@ -101,23 +101,23 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.flow::dfd.incoming" named "appearance:diagram:ddn.usecases.flow::dfd.incoming"
+    use "sbn.usecases.flow::dfd.incoming" named "appearance:diagram:sbn.usecases.flow::dfd.incoming"
         with
-            id "appearance:diagram:ddn.usecases.flow::dfd.incoming"
+            id "appearance:diagram:sbn.usecases.flow::dfd.incoming"
 
-    use "ddn.usecases.flow::dfd.validate" named "appearance:diagram:ddn.usecases.flow::dfd.validate"
+    use "sbn.usecases.flow::dfd.validate" named "appearance:diagram:sbn.usecases.flow::dfd.validate"
         with
-            id "appearance:diagram:ddn.usecases.flow::dfd.validate"
+            id "appearance:diagram:sbn.usecases.flow::dfd.validate"
             body "notes"
 
-    use "ddn.usecases.flow::dfd.accepted" named "appearance:diagram:ddn.usecases.flow::dfd.accepted"
+    use "sbn.usecases.flow::dfd.accepted" named "appearance:diagram:sbn.usecases.flow::dfd.accepted"
         with
-            id "appearance:diagram:ddn.usecases.flow::dfd.accepted"
+            id "appearance:diagram:sbn.usecases.flow::dfd.accepted"
 
-    use "ddn.usecases.flow::dfd.r_input" named "appearance:diagram:ddn.usecases.flow::dfd.r_input"
+    use "sbn.usecases.flow::dfd.r_input" named "appearance:diagram:sbn.usecases.flow::dfd.r_input"
         with
-            id "appearance:diagram:ddn.usecases.flow::dfd.r_input"
+            id "appearance:diagram:sbn.usecases.flow::dfd.r_input"
 
-    use "ddn.usecases.flow::dfd.r_output" named "appearance:diagram:ddn.usecases.flow::dfd.r_output"
+    use "sbn.usecases.flow::dfd.r_output" named "appearance:diagram:sbn.usecases.flow::dfd.r_output"
         with
-            id "appearance:diagram:ddn.usecases.flow::dfd.r_output"
+            id "appearance:diagram:sbn.usecases.flow::dfd.r_output"

@@ -158,7 +158,7 @@ All come from the conformance cases `okr-*`, tested by `rendering-okr.test.mjs`,
 ## Open points for the owner
 
 1. **Words in other languages.** `Review period:`, `Owner:`, `Status:`, `Progress:`, `start`, `now`, `target` and the caption words (`objective`, `key result`, `initiative`) are fixed English words in the drawing. A reader's language is not yet applied to
-   them; DDN has no general way to translate words drawn inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Eight Disciplines panel names, the Five whys words, the A3 section names, the force-field
+   them; SBN has no general way to translate words drawn inside a picture (the same open point as for the SIPOC headings, the PDCA stage titles, the DMAIC phase names, the Eight Disciplines panel names, the Five whys words, the A3 section names, the force-field
    words, the interrelationship words, the process decision program chart words and the burndown legend).
 2. **The picture is moved right when something lies left of the margin.** The rule for the amount belongs to the view and is not written here.
 3. **No routing around boxes.** The rails run inside the indent, so they do not cross boxes in a well-formed tree; a link the rules do not allow may cross boxes.

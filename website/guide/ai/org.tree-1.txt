@@ -1,8 +1,8 @@
-DDN RECIPE org.tree@1: Organisation chart
+SBN RECIPE org.tree@1: Organisation chart
 USE FOR: Who reports to whom?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Company as org.tree@1
     element Ana Rivera as analysis.role : Ana Rivera, Director
@@ -19,4 +19,4 @@ NOTES:
 - One top person only, and each person has one manager. No loops.
 - The layout is automatic: do not set positions.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -6,8 +6,8 @@ import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const reference=readFileSync(join(root,'website/guide/ddn-ai-reference.txt'),'utf8');
-const built=join(root,'.work/builds/ddn/ddn/packages');
+const reference=readFileSync(join(root,'website/guide/sbn-ai-reference.txt'),'utf8');
+const built=join(root,'.work/builds/sbn/sbn/packages');
 const {decodeSources}=await import(pathToFileURL(join(built,'language/src/index.js')));
 const {createVerifier}=await import(pathToFileURL(join(built,'verifier/src/index.js')));
 const {createCompleteRuntimeOptions}=await import(pathToFileURL(join(built,'runtime/src/index.js')));
@@ -17,7 +17,7 @@ const runtimeOptions=createCompleteRuntimeOptions();
 test('single AI authoring reference is reproducible and contains closed profile/type inventories',()=>{
     execFileSync('python3',['tooling/website/build-ai-reference.py','--check'],{cwd:root,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
     assert.doesNotMatch(reference,/#\/\$defs\//,'normalized schema references must resolve within the document');
-    const types=reference.split('\nTYPE DEFINITIONS\n')[1].split('\nEND DDN AUTHORING')[0];
+    const types=reference.split('\nTYPE DEFINITIONS\n')[1].split('\nEND SBN AUTHORING')[0];
     const labels=[...types.matchAll(/^([^=\s]+)=/gm)].map(m=>m[1]);
     assert.equal(labels.length,new Set(labels).size,'type labels are unique');
     for(const match of reference.matchAll(/"\$type":"([^"]+)"/g))assert.ok(labels.includes(match[1]),match[1]);
@@ -72,7 +72,7 @@ test('the AI reference teaches executable source examples and preserves unfinish
     const verifier=createVerifier(runtimeOptions);
     try{
         for(const [name,text] of Object.entries(cases)){
-            const input={entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]};
+            const input={entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]};
             const decoded=decodeSources(input);
             assert.equal(decoded.syntaxValid,true,name);
             assert.deepEqual(decoded.diagnostics,[],name);

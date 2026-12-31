@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one self-contained AI authoring document from the adopted DDN contracts."""
+"""Build one self-contained AI authoring document from the adopted SBN contracts."""
 import argparse
 import copy
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CODEX = ROOT / 'standard/codex'
-OUTPUT = ROOT / 'website/guide/ddn-ai-reference.txt'
+OUTPUT = ROOT / 'website/guide/sbn-ai-reference.txt'
 
 
 def read(name):
@@ -22,12 +22,12 @@ def compact(value):
 def build():
     profiles, roles = read('profile-contracts'), read('role-contracts')
     cores, relations = read('core-contracts'), read('relation-contracts')
-    original = read('ddn.schema')['$defs']
+    original = read('sbn.schema')['$defs']
     # The enormous normalized-document dispatch is represented by the exact
     # profile/role tables below, not repeated for each conditional schema arm.
     shapes = copy.deepcopy(original)
     # Source references are lexical names; file/id objects are normalization ABI.
-    shapes['reference'] = {'type': 'string', 'format': 'DDN-reference'}
+    shapes['reference'] = {'type': 'string', 'format': 'SBN-reference'}
     for name in ['definition', 'view_definition', 'document', 'workarea']:
         shapes[name].pop('allOf', None)
     for name, fields in {
@@ -182,7 +182,7 @@ def build():
         return describe({'$ref': '#/$defs/' + name})
 
     parts = [(ROOT / 'tooling/website/content/ai-authoring.txt').read_text().rstrip()]
-    parts.append('PROPERTY TYPES\nReference notation, NOT DDN: {key:Type;...} is a record; list<T> uses item statements. ! marks required fields; others optional. =value is an omission default. | means alternatives; *:T permits custom keys. ANY is arbitrary JSON expressed with DDN item/record syntax; value is a different typed-state record. Unlisted keys are forbidden. BASE+{fields} inherits BASE and overrides listed types; required flags are cumulative. Conditions use JSON Schema predicates with $type naming a type below. PROFILE-ID/ELEMENT-ROLE/RELATION-ROLE mean exactly the registered names in this document. Text limit is 1,000,000 characters unless tighter. References use Name or "file.ddn"::Name, never normalized file/id records. Omit generated IDs and declaration-supplied name/role/mode/format/target/containment. Do not copy reference braces, commas or type labels into DDN.')
+    parts.append('PROPERTY TYPES\nReference notation, NOT SBN: {key:Type;...} is a record; list<T> uses item statements. ! marks required fields; others optional. =value is an omission default. | means alternatives; *:T permits custom keys. ANY is arbitrary JSON expressed with SBN item/record syntax; value is a different typed-state record. Unlisted keys are forbidden. BASE+{fields} inherits BASE and overrides listed types; required flags are cumulative. Conditions use JSON Schema predicates with $type naming a type below. PROFILE-ID/ELEMENT-ROLE/RELATION-ROLE mean exactly the registered names in this document. Text limit is 1,000,000 characters unless tighter. References use Name or "file.sbnd"::Name, never normalized file/id records. Omit generated IDs and declaration-supplied name/role/mode/format/target/containment. Do not copy reference braces, commas or type labels into SBN.')
     owners = {'element/relation with': 'definition', 'use with': 'appearance', 'view with': 'view_definition', 'workarea with': 'workarea', 'document with': 'document', 'publication with': 'publication', 'data with': 'data_record', 'source with': 'source_record', 'asset with': 'asset_record', 'template with': 'template_record', 'endpoint with': 'endpoint'}
     parts.append('\n'.join(label + ': ' + typeref(name) for label, name in owners.items()))
 
@@ -264,7 +264,7 @@ def build():
         return '\n'.join(output)
     # Replace endpoint inventories using the same set-difference notation.
     endpoint_heading = next(i for i, p in enumerate(parts) if p.startswith('ENDPOINT SETS\n'))
-    parts[endpoint_heading] = 'ENDPOINT SETS\n+ adds names; - removes names. These are reference set expressions, never DDN.\n' + compact_sets([(label, values) for values, label in endpoint_sets.items()])
+    parts[endpoint_heading] = 'ENDPOINT SETS\n+ adds names; - removes names. These are reference set expressions, never SBN.\n' + compact_sets([(label, values) for values, label in endpoint_sets.items()])
     parts.append('ROLE SETS\n+ adds names; - removes names; recursively expand referenced sets.\n' + compact_sets([(label, values) for (_, values), label in sets.items()]))
     parts.append('PROFILE RULES\n' + '\n'.join(label + ' ' + text for text, label in rules.items()))
     rules_file = ROOT / 'tooling/website/content/ai-projection-rules.txt'
@@ -294,7 +294,7 @@ def build():
             if len(candidate) + 12 < len(rendered[name]):
                 rendered[name] = candidate
     parts.append('TYPE DEFINITIONS\n' + '\n'.join(type_name(name) + '=' + text for name, text in sorted(rendered.items(), key=lambda p: type_name(p[0]))))
-    parts.append('END DDN AUTHORING REFERENCE. Generate source from the user request using only the grammar, roles, values and constraints above. Omit unspecified settings. Do not claim verifier success unless it was actually run.')
+    parts.append('END SBN AUTHORING REFERENCE. Generate source from the user request using only the grammar, roles, values and constraints above. Omit unspecified settings. Do not claim verifier success unless it was actually run.')
     return '\n'.join(parts) + '\n'
 
 
@@ -305,7 +305,7 @@ if __name__ == '__main__':
     text = build()
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text() != text:
-            raise SystemExit('DDN AI reference is stale; run tooling/website/build-ai-reference.py')
+            raise SystemExit('SBN AI reference is stale; run tooling/website/build-ai-reference.py')
     else:
         OUTPUT.write_text(text)
-    print(f'DDN AI reference: {len(text.encode()):,} bytes, {len(text.splitlines()):,} lines; 249 profiles.')
+    print(f'SBN AI reference: {len(text.encode()):,} bytes, {len(text.splitlines()):,} lines; 249 profiles.')

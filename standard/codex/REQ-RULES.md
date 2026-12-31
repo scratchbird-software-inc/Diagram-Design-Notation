@@ -4,7 +4,7 @@ Catalogue entry C112, "Request management". `req.board@1` draws **one service re
 
 ## What this version covers, and what it does not
 
-The catalogue entry includes "Service-request records, required information, configurable progress, owners and fulfilment evidence" and excludes "A universal service catalogue or automated provisioning engine". DDN is a notation, so **this profile writes down requests; it decides nothing**. The identifiers, requests, names, information items and evidence are **text the author writes, drawn as written**.
+The catalogue entry includes "Service-request records, required information, configurable progress, owners and fulfilment evidence" and excludes "A universal service catalogue or automated provisioning engine". SBN is a notation, so **this profile writes down requests; it decides nothing**. The identifiers, requests, names, information items and evidence are **text the author writes, drawn as written**.
 
 **Not in version 1:** a service catalogue, request forms or templates, approvals, automated provisioning or fulfilment, service-level timers, due dates and ageing, queues or assignment rules, linking requests to changes or incidents.
 
@@ -46,15 +46,15 @@ The row **numbers** (1, 2, 3 in the order written), the **tally** `p of n` of ea
 
 | Code | When |
 |---|---|
-| `DDN-REQ-BOARD` | No `req_board`: a warning while drafting, an error in a review |
-| `DDN-REQ-STAGES` | Fewer than two different names or a repeated name: an error. Missing: a warning while drafting, an error in a review |
-| `DDN-REQ-STAGE` | A `stage` that is not one of the stages: an error (checked when the stages are written). A missing stage: a warning |
-| `DDN-REQ-KIND` | An unknown `x_req.kind`: an error. A missing kind is accepted |
-| `DDN-REQ-PROVIDED` | A `provided` item that matches no `needs` item: a warning |
-| `DDN-REQ-FULFILLED` | A request at the last stage with `needs` items that are not all provided (fulfilled with information outstanding): a warning. A request at the last stage with no evidence (fulfilled without evidence): a warning |
-| `DDN-REQ-OWNER` | A request with no owner: a warning |
-| `DDN-REQ-DUPLICATE` | Two requests with the same id text (compared as above): a warning |
-| `DDN-REQ-EMPTY` | No request: a warning |
+| `SBN-REQ-BOARD` | No `req_board`: a warning while drafting, an error in a review |
+| `SBN-REQ-STAGES` | Fewer than two different names or a repeated name: an error. Missing: a warning while drafting, an error in a review |
+| `SBN-REQ-STAGE` | A `stage` that is not one of the stages: an error (checked when the stages are written). A missing stage: a warning |
+| `SBN-REQ-KIND` | An unknown `x_req.kind`: an error. A missing kind is accepted |
+| `SBN-REQ-PROVIDED` | A `provided` item that matches no `needs` item: a warning |
+| `SBN-REQ-FULFILLED` | A request at the last stage with `needs` items that are not all provided (fulfilled with information outstanding): a warning. A request at the last stage with no evidence (fulfilled without evidence): a warning |
+| `SBN-REQ-OWNER` | A request with no owner: a warning |
+| `SBN-REQ-DUPLICATE` | Two requests with the same id text (compared as above): a warning |
+| `SBN-REQ-EMPTY` | No request: a warning |
 
 There is deliberately **no diagnostic about the number of requests, about age or due dates, or about service levels**.
 

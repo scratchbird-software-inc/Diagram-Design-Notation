@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:diagram"
     with
@@ -52,60 +52,60 @@ publication "publication:wide_column"
             minimum_text 10.666666666666666
 
 
-element "ddn.usecases.keyed::kv.key" as "identity"
+element "sbn.usecases.keyed::kv.key" as "identity"
     with
-        id "ddn.usecases.keyed::kv.key"
+        id "sbn.usecases.keyed::kv.key"
         title "Session key"
         description "Scope: one active login session."
 
 
-element "ddn.usecases.keyed::kv.sessions" as "key_value"
+element "sbn.usecases.keyed::kv.sessions" as "key_value"
     with
-        id "ddn.usecases.keyed::kv.sessions"
+        id "sbn.usecases.keyed::kv.sessions"
         title "Session store"
 
 
-element "ddn.usecases.keyed::kv.value.user_id" as "field"
+element "sbn.usecases.keyed::kv.value.user_id" as "field"
     with
-        id "ddn.usecases.keyed::kv.value.user_id"
+        id "sbn.usecases.keyed::kv.value.user_id"
         title "user_id"
         content
             parent
-                id "ddn.usecases.keyed::kv.value"
+                id "sbn.usecases.keyed::kv.value"
             ordinal 0
 
 
-element "ddn.usecases.keyed::kv.value.expires_at" as "field"
+element "sbn.usecases.keyed::kv.value.expires_at" as "field"
     with
-        id "ddn.usecases.keyed::kv.value.expires_at"
+        id "sbn.usecases.keyed::kv.value.expires_at"
         title "expires_at"
         content
             parent
-                id "ddn.usecases.keyed::kv.value"
+                id "sbn.usecases.keyed::kv.value"
             ordinal 1
 
 
-element "ddn.usecases.keyed::kv.value.cart_id" as "field"
+element "sbn.usecases.keyed::kv.value.cart_id" as "field"
     with
-        id "ddn.usecases.keyed::kv.value.cart_id"
+        id "sbn.usecases.keyed::kv.value.cart_id"
         title "cart_id"
         content
             parent
-                id "ddn.usecases.keyed::kv.value"
+                id "sbn.usecases.keyed::kv.value"
             ordinal 2
 
 
-element "ddn.usecases.keyed::kv.value" as "record"
+element "sbn.usecases.keyed::kv.value" as "record"
     with
-        id "ddn.usecases.keyed::kv.value"
+        id "sbn.usecases.keyed::kv.value"
         title "Session value"
         members
             item
-                id "ddn.usecases.keyed::kv.value.user_id"
+                id "sbn.usecases.keyed::kv.value.user_id"
             item
-                id "ddn.usecases.keyed::kv.value.expires_at"
+                id "sbn.usecases.keyed::kv.value.expires_at"
             item
-                id "ddn.usecases.keyed::kv.value.cart_id"
+                id "sbn.usecases.keyed::kv.value.cart_id"
         data
             columns
                 item
@@ -150,35 +150,35 @@ element "ddn.usecases.keyed::kv.value" as "record"
                     item null
 
 
-relation "ddn.usecases.keyed::kv.r_a" as "ident"
+relation "sbn.usecases.keyed::kv.r_a" as "ident"
     with
-        id "ddn.usecases.keyed::kv.r_a"
+        id "sbn.usecases.keyed::kv.r_a"
         title "identifies"
         endpoints
             item
                 definition
-                    id "ddn.usecases.keyed::kv.key"
+                    id "sbn.usecases.keyed::kv.key"
             item
                 definition
-                    id "ddn.usecases.keyed::kv.sessions"
+                    id "sbn.usecases.keyed::kv.sessions"
 
 
-relation "ddn.usecases.keyed::kv.r_b" as "mem"
+relation "sbn.usecases.keyed::kv.r_b" as "mem"
     with
-        id "ddn.usecases.keyed::kv.r_b"
+        id "sbn.usecases.keyed::kv.r_b"
         title "value shape"
         endpoints
             item
                 definition
-                    id "ddn.usecases.keyed::kv.sessions"
+                    id "sbn.usecases.keyed::kv.sessions"
             item
                 definition
-                    id "ddn.usecases.keyed::kv.value"
+                    id "sbn.usecases.keyed::kv.value"
 
 
-element "ddn.usecases.keyed::wide.key" as "domain"
+element "sbn.usecases.keyed::wide.key" as "domain"
     with
-        id "ddn.usecases.keyed::wide.key"
+        id "sbn.usecases.keyed::wide.key"
         title "Device identifier"
         content
             meaning "Identifies the producing sensor."
@@ -192,45 +192,45 @@ element "ddn.usecases.keyed::wide.key" as "domain"
                 format "plain"
 
 
-element "ddn.usecases.keyed::wide.readings.device_id" as "field"
+element "sbn.usecases.keyed::wide.readings.device_id" as "field"
     with
-        id "ddn.usecases.keyed::wide.readings.device_id"
+        id "sbn.usecases.keyed::wide.readings.device_id"
         title "device_id"
         properties
             key "partition"
         content
             parent
-                id "ddn.usecases.keyed::wide.readings"
+                id "sbn.usecases.keyed::wide.readings"
             ordinal 0
             key "partition"
 
 
-element "ddn.usecases.keyed::wide.readings.measured_at" as "field"
+element "sbn.usecases.keyed::wide.readings.measured_at" as "field"
     with
-        id "ddn.usecases.keyed::wide.readings.measured_at"
+        id "sbn.usecases.keyed::wide.readings.measured_at"
         title "measured_at"
         properties
             key "clustering"
         content
             parent
-                id "ddn.usecases.keyed::wide.readings"
+                id "sbn.usecases.keyed::wide.readings"
             ordinal 1
             key "clustering"
 
 
-element "ddn.usecases.keyed::wide.readings.value" as "field"
+element "sbn.usecases.keyed::wide.readings.value" as "field"
     with
-        id "ddn.usecases.keyed::wide.readings.value"
+        id "sbn.usecases.keyed::wide.readings.value"
         title "value"
         content
             parent
-                id "ddn.usecases.keyed::wide.readings"
+                id "sbn.usecases.keyed::wide.readings"
             ordinal 2
 
 
-element "ddn.usecases.keyed::wide.readings" as "wide_column"
+element "sbn.usecases.keyed::wide.readings" as "wide_column"
     with
-        id "ddn.usecases.keyed::wide.readings"
+        id "sbn.usecases.keyed::wide.readings"
         title "Readings by device"
         facets
             workload
@@ -240,11 +240,11 @@ element "ddn.usecases.keyed::wide.readings" as "wide_column"
                 item "streaming"
         members
             item
-                id "ddn.usecases.keyed::wide.readings.device_id"
+                id "sbn.usecases.keyed::wide.readings.device_id"
             item
-                id "ddn.usecases.keyed::wide.readings.measured_at"
+                id "sbn.usecases.keyed::wide.readings.measured_at"
             item
-                id "ddn.usecases.keyed::wide.readings.value"
+                id "sbn.usecases.keyed::wide.readings.value"
         data
             columns
                 item
@@ -289,62 +289,62 @@ element "ddn.usecases.keyed::wide.readings" as "wide_column"
                     item null
 
 
-element "ddn.usecases.keyed::wide.query" as "qry"
+element "sbn.usecases.keyed::wide.query" as "qry"
     with
-        id "ddn.usecases.keyed::wide.query"
+        id "sbn.usecases.keyed::wide.query"
         title "Latest device readings"
         description "Access pattern; not a claim that a database query has been executed."
 
 
-relation "ddn.usecases.keyed::wide.r_a" as "domain"
+relation "sbn.usecases.keyed::wide.r_a" as "domain"
     with
-        id "ddn.usecases.keyed::wide.r_a"
+        id "sbn.usecases.keyed::wide.r_a"
         title "uses semantic domain"
         endpoints
             item
                 definition
-                    id "ddn.usecases.keyed::wide.readings"
+                    id "sbn.usecases.keyed::wide.readings"
                 member
-                    id "ddn.usecases.keyed::wide.readings.device_id"
+                    id "sbn.usecases.keyed::wide.readings.device_id"
             item
                 definition
-                    id "ddn.usecases.keyed::wide.key"
+                    id "sbn.usecases.keyed::wide.key"
 
 
-relation "ddn.usecases.keyed::wide.r_b" as "depends"
+relation "sbn.usecases.keyed::wide.r_b" as "depends"
     with
-        id "ddn.usecases.keyed::wide.r_b"
+        id "sbn.usecases.keyed::wide.r_b"
         title "depends on"
         endpoints
             item
                 definition
-                    id "ddn.usecases.keyed::wide.query"
+                    id "sbn.usecases.keyed::wide.query"
             item
                 definition
-                    id "ddn.usecases.keyed::wide.readings"
+                    id "sbn.usecases.keyed::wide.readings"
 
 
-view "diagram" as "ddn@1"
+view "diagram" as "sbn@1"
     with
         id "diagram"
         title "07 / Key-value design"
         selection
             include
                 item
-                    id "ddn.usecases.keyed::kv.key"
+                    id "sbn.usecases.keyed::kv.key"
                 item
-                    id "ddn.usecases.keyed::kv.sessions"
+                    id "sbn.usecases.keyed::kv.sessions"
                 item
-                    id "ddn.usecases.keyed::kv.value"
+                    id "sbn.usecases.keyed::kv.value"
                 item
-                    id "ddn.usecases.keyed::kv.r_a"
+                    id "sbn.usecases.keyed::kv.r_a"
                 item
-                    id "ddn.usecases.keyed::kv.r_b"
+                    id "sbn.usecases.keyed::kv.r_b"
             exclude
                 item
-                    id "ddn.usecases.keyed::wide.r_a"
+                    id "sbn.usecases.keyed::wide.r_a"
                 item
-                    id "ddn.usecases.keyed::wide.r_b"
+                    id "sbn.usecases.keyed::wide.r_b"
         layout
             algorithm "grid"
             gap 120
@@ -359,18 +359,18 @@ view "diagram" as "ddn@1"
         publication
             id "publication:diagram"
 
-    use "ddn.usecases.keyed::kv.key" named "appearance:diagram:ddn.usecases.keyed::kv.key"
+    use "sbn.usecases.keyed::kv.key" named "appearance:diagram:sbn.usecases.keyed::kv.key"
         with
-            id "appearance:diagram:ddn.usecases.keyed::kv.key"
+            id "appearance:diagram:sbn.usecases.keyed::kv.key"
             body "notes"
 
-    use "ddn.usecases.keyed::kv.sessions" named "appearance:diagram:ddn.usecases.keyed::kv.sessions"
+    use "sbn.usecases.keyed::kv.sessions" named "appearance:diagram:sbn.usecases.keyed::kv.sessions"
         with
-            id "appearance:diagram:ddn.usecases.keyed::kv.sessions"
+            id "appearance:diagram:sbn.usecases.keyed::kv.sessions"
 
-    use "ddn.usecases.keyed::kv.value" named "appearance:diagram:ddn.usecases.keyed::kv.value"
+    use "sbn.usecases.keyed::kv.value" named "appearance:diagram:sbn.usecases.keyed::kv.value"
         with
-            id "appearance:diagram:ddn.usecases.keyed::kv.value"
+            id "appearance:diagram:sbn.usecases.keyed::kv.value"
             body "columns"
             column_visibility
                 field "shown"
@@ -382,36 +382,36 @@ view "diagram" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.keyed::kv.r_a" named "appearance:diagram:ddn.usecases.keyed::kv.r_a"
+    use "sbn.usecases.keyed::kv.r_a" named "appearance:diagram:sbn.usecases.keyed::kv.r_a"
         with
-            id "appearance:diagram:ddn.usecases.keyed::kv.r_a"
+            id "appearance:diagram:sbn.usecases.keyed::kv.r_a"
 
-    use "ddn.usecases.keyed::kv.r_b" named "appearance:diagram:ddn.usecases.keyed::kv.r_b"
+    use "sbn.usecases.keyed::kv.r_b" named "appearance:diagram:sbn.usecases.keyed::kv.r_b"
         with
-            id "appearance:diagram:ddn.usecases.keyed::kv.r_b"
+            id "appearance:diagram:sbn.usecases.keyed::kv.r_b"
 
 
-view "wide_column" as "ddn@1"
+view "wide_column" as "sbn@1"
     with
         id "wide_column"
         title "07b / Wide-column access pattern"
         selection
             include
                 item
-                    id "ddn.usecases.keyed::wide.query"
+                    id "sbn.usecases.keyed::wide.query"
                 item
-                    id "ddn.usecases.keyed::wide.readings"
+                    id "sbn.usecases.keyed::wide.readings"
                 item
-                    id "ddn.usecases.keyed::wide.key"
+                    id "sbn.usecases.keyed::wide.key"
                 item
-                    id "ddn.usecases.keyed::wide.r_a"
+                    id "sbn.usecases.keyed::wide.r_a"
                 item
-                    id "ddn.usecases.keyed::wide.r_b"
+                    id "sbn.usecases.keyed::wide.r_b"
             exclude
                 item
-                    id "ddn.usecases.keyed::kv.r_a"
+                    id "sbn.usecases.keyed::kv.r_a"
                 item
-                    id "ddn.usecases.keyed::kv.r_b"
+                    id "sbn.usecases.keyed::kv.r_b"
         layout
             algorithm "grid"
             gap 120
@@ -426,14 +426,14 @@ view "wide_column" as "ddn@1"
         publication
             id "publication:wide_column"
 
-    use "ddn.usecases.keyed::wide.query" named "appearance:wide_column:ddn.usecases.keyed::wide.query"
+    use "sbn.usecases.keyed::wide.query" named "appearance:wide_column:sbn.usecases.keyed::wide.query"
         with
-            id "appearance:wide_column:ddn.usecases.keyed::wide.query"
+            id "appearance:wide_column:sbn.usecases.keyed::wide.query"
             body "notes"
 
-    use "ddn.usecases.keyed::wide.readings" named "appearance:wide_column:ddn.usecases.keyed::wide.readings"
+    use "sbn.usecases.keyed::wide.readings" named "appearance:wide_column:sbn.usecases.keyed::wide.readings"
         with
-            id "appearance:wide_column:ddn.usecases.keyed::wide.readings"
+            id "appearance:wide_column:sbn.usecases.keyed::wide.readings"
             body "columns"
             column_visibility
                 field "shown"
@@ -445,15 +445,15 @@ view "wide_column" as "ddn@1"
             table
                 header false
 
-    use "ddn.usecases.keyed::wide.key" named "appearance:wide_column:ddn.usecases.keyed::wide.key"
+    use "sbn.usecases.keyed::wide.key" named "appearance:wide_column:sbn.usecases.keyed::wide.key"
         with
-            id "appearance:wide_column:ddn.usecases.keyed::wide.key"
+            id "appearance:wide_column:sbn.usecases.keyed::wide.key"
             body "notes"
 
-    use "ddn.usecases.keyed::wide.r_a" named "appearance:wide_column:ddn.usecases.keyed::wide.r_a"
+    use "sbn.usecases.keyed::wide.r_a" named "appearance:wide_column:sbn.usecases.keyed::wide.r_a"
         with
-            id "appearance:wide_column:ddn.usecases.keyed::wide.r_a"
+            id "appearance:wide_column:sbn.usecases.keyed::wide.r_a"
 
-    use "ddn.usecases.keyed::wide.r_b" named "appearance:wide_column:ddn.usecases.keyed::wide.r_b"
+    use "sbn.usecases.keyed::wide.r_b" named "appearance:wide_column:sbn.usecases.keyed::wide.r_b"
         with
-            id "appearance:wide_column:ddn.usecases.keyed::wide.r_b"
+            id "appearance:wide_column:sbn.usecases.keyed::wide.r_b"

@@ -1,10 +1,10 @@
-/* DDN converters (Mermaid and more), an optional pack. Loaded the first time one is used. */
+/* SBN converters (Mermaid and more), an optional pack. Loaded the first time one is used. */
 (function converterLoader(file) {
  const script=document.currentScript;
- if(!script?.src)throw Error('DDN converter pack needs a local script URL.');
+ if(!script?.src)throw Error('SBN converter pack needs a local script URL.');
  const base=new URL('.',script.src);let loaded,pending;
- Object.defineProperty(globalThis,'DDN_REGISTER_CONVERTER',{configurable:true,value:converters=>{loaded=Object.freeze({...converters});}});
- Object.defineProperty(globalThis,'DDN_LOAD_CONVERTER',{configurable:true,value:()=>{
+ Object.defineProperty(globalThis,'SBN_REGISTER_CONVERTER',{configurable:true,value:converters=>{loaded=Object.freeze({...converters});}});
+ Object.defineProperty(globalThis,'SBN_LOAD_CONVERTER',{configurable:true,value:()=>{
   if(loaded)return Promise.resolve(loaded);
   if(pending)return pending;
   pending=new Promise(resolve=>{

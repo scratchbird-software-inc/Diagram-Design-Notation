@@ -2,7 +2,7 @@
    already wrote into the page:
    1. [data-switch]  rows of buttons choose a state; the state's picture, source lines, note and link replace the shown ones.
    2. [data-lab]     a sheet of notes: choose a sheet, click a note on it, read the lines that make that note.
-   3. [data-convert] choose a format and an example; the original text and the DDN it becomes are shown side by side.
+   3. [data-convert] choose a format and an example; the original text and the SBN it becomes are shown side by side.
    Without script the first state of each widget stays on the page and the controls stay hidden. */
 (() => {
     'use strict';
@@ -97,7 +97,7 @@
         const formatSelect = box.querySelector('[data-conv-format]');
         const exampleSelect = box.querySelector('[data-conv-example]');
         const original = box.querySelector('[data-conv-original]');
-        const ddn = box.querySelector('[data-conv-ddn]');
+        const sbn = box.querySelector('[data-conv-sbn]');
         const guide = box.querySelector('[data-conv-guide]');
         const fillExamples = () => {
             const format = data.find(f => f.id === formatSelect.value);
@@ -114,7 +114,7 @@
             const format = data.find(f => f.id === formatSelect.value);
             const example = format.examples[Number(exampleSelect.value) || 0];
             original.textContent = example.original;
-            ddn.textContent = example.ddn;
+            sbn.textContent = example.sbnd;
         };
         controls.hidden = false;
         formatSelect.addEventListener('change', fillExamples);

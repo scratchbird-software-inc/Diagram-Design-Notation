@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const module = file => import(pathToFileURL(resolve(output, 'ddn/packages', file)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const module = file => import(pathToFileURL(resolve(output, 'sbn/packages', file)));
 const { createRuntime, createNativeRuntimeOptions } = await module('runtime/src/index.js');
 const { createCommandService, createCommandHistoryGroup, currentCommandHistoryGroup } = await module('runtime/src/commands.js');
 const { listRecords } = await module('model/src/index.js');
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'initial', encoding: 'utf-8', writable: true}]});
 const original = 'erd Sales\n    Customer\n    Order\n';
 async function setup(t, authorize = async action => ({allowed: true, principal: 'tester', grants: [action]})) {
     const runtime = createRuntime(createNativeRuntimeOptions()); t.after(() => runtime.destroy());

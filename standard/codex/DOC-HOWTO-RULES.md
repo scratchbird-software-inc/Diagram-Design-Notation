@@ -40,18 +40,18 @@ The counts are written under the procedure with the line `How this was counted: 
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-HOWTO-KIND` | error | a container kind other than `alternative` (the container is not read; it and what it holds are listed); an object kind other than `goal`, `prerequisite` or `step` outside every container; an object kind other than `step` inside an alternative |
-| `DDN-HOWTO-KIND` | draft warning, review error | an element with no kind (it is not read and is listed) |
-| `DDN-HOWTO-GOAL` | error | a second goal (the first with a text is the goal; the later one is left out and listed) |
-| `DDN-HOWTO-GOAL` | draft warning, review error | a goal with no text (it is left out and listed); no goal at all when anything else is written (the banner is drawn dashed with the words `no goal written`) |
-| `DDN-HOWTO-PREREQ` | draft warning, review error | a prerequisite with no text (it is left out and listed) |
-| `DDN-HOWTO-STEP` | error | an `order` that is not a whole number from 1 to 99 written in digits without a leading zero; an `order` already used in the same list (the step is left out and listed) |
-| `DDN-HOWTO-STEP` | draft warning, review error | a step with no `order` (it cannot be numbered: it is left out and listed); a step with no action (it is drawn with the words `no action written`) |
-| `DDN-HOWTO-ALT` | error | a `step` that is not a whole number from 1 to 99; a `step` that is **no step of the procedure** (the alternative points at no step); more than 5 steps in one alternative. The alternative is left out and listed with its `use_when` and its steps; for more than 5 steps, the first 5 in ascending order are read and the others are listed |
-| `DDN-HOWTO-ALT` | draft warning, review error | an alternative with no `step` (it is left out and listed); with no name or no `use_when` (it is drawn with the words `no name written` or `Use instead when: not written`) |
-| `DDN-HOWTO-ALT` | warning | an alternative with no steps (it is drawn with the words `no steps written`) |
-| `DDN-HOWTO-OUTSIDE` | error | an alternative inside an alternative; an object inside an object; a goal or a prerequisite inside an alternative |
-| `DDN-HOWTO-EMPTY` | warning | no step of the procedure is read |
+| `SBN-HOWTO-KIND` | error | a container kind other than `alternative` (the container is not read; it and what it holds are listed); an object kind other than `goal`, `prerequisite` or `step` outside every container; an object kind other than `step` inside an alternative |
+| `SBN-HOWTO-KIND` | draft warning, review error | an element with no kind (it is not read and is listed) |
+| `SBN-HOWTO-GOAL` | error | a second goal (the first with a text is the goal; the later one is left out and listed) |
+| `SBN-HOWTO-GOAL` | draft warning, review error | a goal with no text (it is left out and listed); no goal at all when anything else is written (the banner is drawn dashed with the words `no goal written`) |
+| `SBN-HOWTO-PREREQ` | draft warning, review error | a prerequisite with no text (it is left out and listed) |
+| `SBN-HOWTO-STEP` | error | an `order` that is not a whole number from 1 to 99 written in digits without a leading zero; an `order` already used in the same list (the step is left out and listed) |
+| `SBN-HOWTO-STEP` | draft warning, review error | a step with no `order` (it cannot be numbered: it is left out and listed); a step with no action (it is drawn with the words `no action written`) |
+| `SBN-HOWTO-ALT` | error | a `step` that is not a whole number from 1 to 99; a `step` that is **no step of the procedure** (the alternative points at no step); more than 5 steps in one alternative. The alternative is left out and listed with its `use_when` and its steps; for more than 5 steps, the first 5 in ascending order are read and the others are listed |
+| `SBN-HOWTO-ALT` | draft warning, review error | an alternative with no `step` (it is left out and listed); with no name or no `use_when` (it is drawn with the words `no name written` or `Use instead when: not written`) |
+| `SBN-HOWTO-ALT` | warning | an alternative with no steps (it is drawn with the words `no steps written`) |
+| `SBN-HOWTO-OUTSIDE` | error | an alternative inside an alternative; an object inside an object; a goal or a prerequisite inside an alternative |
+| `SBN-HOWTO-EMPTY` | warning | no step of the procedure is read |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** An alternative that points at no step is a wrong value, so it is an error even in a draft. There is no diagnostic about how good, full or clear a how-to is, about the length of a text or about the number of steps of the procedure. "Over a limit" means only the two limits written here: 99 for a number and 5 steps in an alternative.
 

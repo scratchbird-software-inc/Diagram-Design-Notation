@@ -3,17 +3,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'ddn/packages/runtime/src/index.js')));
-const schema=JSON.parse(readFileSync('standard/codex/ddn.schema.json','utf8'));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const {createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(resolve(output,'sbn/packages/runtime/src/index.js')));
+const schema=JSON.parse(readFileSync('standard/codex/sbn.schema.json','utf8'));
 const codex=JSON.parse(readFileSync('standard/codex/property-codex.json','utf8'));
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text){
  const runtime=createRuntime(createCompleteRuntimeOptions());
  try{return await runtime.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}
  finally{runtime.destroy();}
 }
-const screen=field=>`version ddn-next-1
+const screen=field=>`version sbnd_v1.00
 
 element Home as ui.frame
 element Save as ui.button

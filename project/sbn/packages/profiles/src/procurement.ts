@@ -10,7 +10,7 @@ export const PROC_STATUSES = ['planned', 'requested', 'ordered', 'shipped', 'rec
 export type ProcStatus = (typeof PROC_STATUSES)[number];
 export interface ProcHandoffInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly alternative?: unknown; readonly note?: unknown; readonly members: readonly string[] }
 export interface ProcObjectInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly need?: unknown; readonly weight?: unknown; readonly scores?: unknown; readonly status?: unknown; readonly as_of?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
-export type ProcCode = 'DDN-PROCUREMENT-KIND' | 'DDN-PROCUREMENT-OUTSIDE' | 'DDN-PROCUREMENT-TITLE' | 'DDN-PROCUREMENT-DUPLICATE' | 'DDN-PROCUREMENT-LINK' | 'DDN-PROCUREMENT-WEIGHT' | 'DDN-PROCUREMENT-SCORE' | 'DDN-PROCUREMENT-STATUS' | 'DDN-PROCUREMENT-ASOF' | 'DDN-PROCUREMENT-EMPTY';
+export type ProcCode = 'SBN-PROCUREMENT-KIND' | 'SBN-PROCUREMENT-OUTSIDE' | 'SBN-PROCUREMENT-TITLE' | 'SBN-PROCUREMENT-DUPLICATE' | 'SBN-PROCUREMENT-LINK' | 'SBN-PROCUREMENT-WEIGHT' | 'SBN-PROCUREMENT-SCORE' | 'SBN-PROCUREMENT-STATUS' | 'SBN-PROCUREMENT-ASOF' | 'SBN-PROCUREMENT-EMPTY';
 /** `error` marks a wrong value; `incomplete` a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface ProcIssue { readonly code: ProcCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface ProcItem { readonly key: string; readonly title: string; readonly note: string }
@@ -70,8 +70,8 @@ export function computeProcurement(handoffsIn: readonly ProcHandoffInput[], obje
     const issues: ProcIssue[] = [], add = (code: ProcCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const notDrawn: string[] = [], notes: string[] = [];
     const handoffKeys = new Set(handoffsIn.map(h => h.key)), objectKeys = new Set(objectsIn.map(o => o.key)), byKey = new Map(objectsIn.map(o => [o.key, o] as const));
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-PROCUREMENT-OUTSIDE', message, k, true); } };
-    for (const h of handoffsIn) { const kind = clean(h.kind); if (kind && kind !== PROC_HANDOFF_KIND) { add('DDN-PROCUREMENT-KIND', 'A handoff kind must be handoff', h.key, true); notDrawn.push(`${clean(h.title) || '(no title)'}: kind ${kind} is not read`); } }
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-PROCUREMENT-OUTSIDE', message, k, true); } };
+    for (const h of handoffsIn) { const kind = clean(h.kind); if (kind && kind !== PROC_HANDOFF_KIND) { add('SBN-PROCUREMENT-KIND', 'A handoff kind must be handoff', h.key, true); notDrawn.push(`${clean(h.title) || '(no title)'}: kind ${kind} is not read`); } }
     // The nesting: a handoff inside a handoff, an object inside an object (errors, flagged once). The first handoff that lists an object holds it.
     for (const h of handoffsIn) for (const m of h.members) if (handoffKeys.has(m)) flag(m, 'No handoff inside a handoff');
     for (const o of objectsIn) for (const m of o.members ?? []) if (handoffKeys.has(m) || objectKeys.has(m)) flag(m, 'No object inside an object');
@@ -80,8 +80,8 @@ export function computeProcurement(handoffsIn: readonly ProcHandoffInput[], obje
     const kindOf = new Map<string, string>(), label = (o: ProcObjectInput) => clean(o.title) || '(no title)';
     for (const o of objectsIn) {
         const kind = clean(o.kind);
-        if (!kind) { add('DDN-PROCUREMENT-KIND', 'An element needs a kind: need, plan, alternative, criterion or order', o.key, false, true); notDrawn.push(`${label(o)}: no kind written, so it is not read`); }
-        else if (!(PROC_OBJECT_KINDS as readonly string[]).includes(kind)) { add('DDN-PROCUREMENT-KIND', `The kind ${kind} is not one of need, plan, alternative, criterion, order`, o.key, true); notDrawn.push(`${label(o)}: kind ${kind} is not read`); }
+        if (!kind) { add('SBN-PROCUREMENT-KIND', 'An element needs a kind: need, plan, alternative, criterion or order', o.key, false, true); notDrawn.push(`${label(o)}: no kind written, so it is not read`); }
+        else if (!(PROC_OBJECT_KINDS as readonly string[]).includes(kind)) { add('SBN-PROCUREMENT-KIND', `The kind ${kind} is not one of need, plan, alternative, criterion, order`, o.key, true); notDrawn.push(`${label(o)}: kind ${kind} is not read`); }
         else kindOf.set(o.key, kind);
     }
     // Where an element stands: an order belongs inside a handoff, the others outside every handoff.
@@ -99,8 +99,8 @@ export function computeProcurement(handoffsIn: readonly ProcHandoffInput[], obje
         const seen = new Set<string>();
         for (const x of list) {
             const t = clean(x.title);
-            if (!t) { add('DDN-PROCUREMENT-TITLE', `A ${kind} needs a title`, x.key, false, true); continue; }
-            if (seen.has(same(t))) add('DDN-PROCUREMENT-DUPLICATE', `Two ${kind === 'criterion' ? 'criteria' : kind + 's'} have the same title: ${t}`, x.key); else seen.add(same(t));
+            if (!t) { add('SBN-PROCUREMENT-TITLE', `A ${kind} needs a title`, x.key, false, true); continue; }
+            if (seen.has(same(t))) add('SBN-PROCUREMENT-DUPLICATE', `Two ${kind === 'criterion' ? 'criteria' : kind + 's'} have the same title: ${t}`, x.key); else seen.add(same(t));
         }
     };
     const needsIn = ofKind('need'), plansIn = ofKind('plan'), altsIn = ofKind('alternative'), critIn = ofKind('criterion'), ordersIn = ofKind('order');
@@ -109,40 +109,40 @@ export function computeProcurement(handoffsIn: readonly ProcHandoffInput[], obje
     const needs = needsIn.map(item), alternatives = altsIn.map(item);
     const needIds = new Set(needs.map(n => same(n.title)).filter(Boolean)), altIndex = new Map<string, number>();
     alternatives.forEach((a, i) => { const id = same(a.title); if (id && !altIndex.has(id)) altIndex.set(id, i); });
-    for (const a of alternatives) if (/[,=]/.test(a.title)) add('DDN-PROCUREMENT-SCORE', `The title ${a.title} has a comma or an equals sign, so no score can name it`, a.key, true);
+    for (const a of alternatives) if (/[,=]/.test(a.title)) add('SBN-PROCUREMENT-SCORE', `The title ${a.title} has a comma or an equals sign, so no score can name it`, a.key, true);
     const plans: ProcPlan[] = plansIn.map(p => {
         const need = clean(p.need);
-        if (missing(p.need)) add('DDN-PROCUREMENT-LINK', 'A sourcing plan needs the need it is for', p.key, false, true);
-        else if (!needIds.has(same(need))) add('DDN-PROCUREMENT-LINK', `The need ${need} is not written`, p.key, true);
+        if (missing(p.need)) add('SBN-PROCUREMENT-LINK', 'A sourcing plan needs the need it is for', p.key, false, true);
+        else if (!needIds.has(same(need))) add('SBN-PROCUREMENT-LINK', `The need ${need} is not written`, p.key, true);
         return { ...item(p), need };
     });
     // The criteria and the scores.
     const criteria: ProcCriterion[] = critIn.map(c => {
         const base = item(c);
         let weight: number | undefined, weightText = '';
-        if (missing(c.weight)) add('DDN-PROCUREMENT-WEIGHT', 'A criterion needs a weight', c.key, false, true);
-        else { weight = procHundredths(c.weight); if (weight === undefined) { add('DDN-PROCUREMENT-WEIGHT', `The weight must be a number from 0 to 1000 with at most two decimals, not ${written(c.weight)}`, c.key, true); weightText = 'not read'; notDrawn.push(`${base.title || '(no title)'}: weight ${written(c.weight)} is not read`); } else weightText = procNumber(weight); }
+        if (missing(c.weight)) add('SBN-PROCUREMENT-WEIGHT', 'A criterion needs a weight', c.key, false, true);
+        else { weight = procHundredths(c.weight); if (weight === undefined) { add('SBN-PROCUREMENT-WEIGHT', `The weight must be a number from 0 to 1000 with at most two decimals, not ${written(c.weight)}`, c.key, true); weightText = 'not read'; notDrawn.push(`${base.title || '(no title)'}: weight ${written(c.weight)} is not read`); } else weightText = procNumber(weight); }
         const scores: ProcScore[] = alternatives.map(() => ({ value: undefined, text: '' }));
         const given = new Set<number>();
         if (!missing(c.scores)) for (const part of written(c.scores).split(',')) {
             const cut = part.indexOf('=');
-            if (cut < 0) { add('DDN-PROCUREMENT-SCORE', `The score part ${part.trim()} has no equals sign`, c.key, true); notDrawn.push(`${base.title || '(no title)'}: score part ${part.trim()} is not read`); continue; }
+            if (cut < 0) { add('SBN-PROCUREMENT-SCORE', `The score part ${part.trim()} has no equals sign`, c.key, true); notDrawn.push(`${base.title || '(no title)'}: score part ${part.trim()} is not read`); continue; }
             const name = part.slice(0, cut).trim(), raw = part.slice(cut + 1).trim(), i = altIndex.get(same(name));
-            if (i === undefined) { add('DDN-PROCUREMENT-SCORE', `No alternative is written with the title ${name}`, c.key, true); notDrawn.push(`${base.title || '(no title)'}: score ${part.trim()}, which is not for an alternative, is not read`); continue; }
-            if (given.has(i)) { add('DDN-PROCUREMENT-SCORE', `The alternative ${name} is scored twice`, c.key, true); notDrawn.push(`${base.title || '(no title)'}: the second score ${part.trim()} is not read (written twice)`); continue; }
+            if (i === undefined) { add('SBN-PROCUREMENT-SCORE', `No alternative is written with the title ${name}`, c.key, true); notDrawn.push(`${base.title || '(no title)'}: score ${part.trim()}, which is not for an alternative, is not read`); continue; }
+            if (given.has(i)) { add('SBN-PROCUREMENT-SCORE', `The alternative ${name} is scored twice`, c.key, true); notDrawn.push(`${base.title || '(no title)'}: the second score ${part.trim()} is not read (written twice)`); continue; }
             given.add(i);
             const value = procHundredths(raw);
-            if (value === undefined) { add('DDN-PROCUREMENT-SCORE', `The score for ${name} must be a number from 0 to 1000 with at most two decimals, not ${raw}`, c.key, true); scores[i] = { value: undefined, text: 'not read' }; notDrawn.push(`${base.title || '(no title)'}: score ${raw} for ${name} is not read`); }
+            if (value === undefined) { add('SBN-PROCUREMENT-SCORE', `The score for ${name} must be a number from 0 to 1000 with at most two decimals, not ${raw}`, c.key, true); scores[i] = { value: undefined, text: 'not read' }; notDrawn.push(`${base.title || '(no title)'}: score ${raw} for ${name} is not read`); }
             else scores[i] = { value, text: procNumber(value) };
         }
         const absent = alternatives.filter((_, i) => !given.has(i));
-        if (absent.length && alternatives.length) add('DDN-PROCUREMENT-SCORE', `This criterion has no score for ${absent.map(a => a.title || '(no title)').join(', ')}`, c.key, false, true);
+        if (absent.length && alternatives.length) add('SBN-PROCUREMENT-SCORE', `This criterion has no score for ${absent.map(a => a.title || '(no title)').join(', ')}`, c.key, false, true);
         return { ...base, weight, weightText, scores };
     });
     // The weighted score of an alternative needs every criterion to have a weight and a score that read, and a total weight above 0.
     const allWeights = criteria.length > 0 && criteria.every(c => c.weight !== undefined);
     const total = allWeights ? criteria.reduce((a, c) => a + c.weight!, 0) : undefined;
-    if (total === 0) add('DDN-PROCUREMENT-WEIGHT', 'Every weight is 0, so no weighted score can be worked out');
+    if (total === 0) add('SBN-PROCUREMENT-WEIGHT', 'Every weight is 0, so no weighted score can be worked out');
     const weighted = alternatives.map((_, i) => {
         if (!allWeights || !total || criteria.some(c => c.scores[i]!.value === undefined)) return 'n/a';
         return procFixed(procWeighted(criteria.map(c => c.weight!), criteria.map(c => c.scores[i]!.value!))!);
@@ -150,28 +150,28 @@ export function computeProcurement(handoffsIn: readonly ProcHandoffInput[], obje
     // The handoffs and their orders.
     const handoffs: ProcHandoff[] = handoffsIn.map(h => {
         const alt = clean(h.alternative);
-        if (missing(h.alternative)) add('DDN-PROCUREMENT-LINK', 'A handoff needs the alternative it follows', h.key, false, true);
-        else if (!altIndex.has(same(alt))) add('DDN-PROCUREMENT-LINK', `The alternative ${alt} is not written`, h.key, true);
+        if (missing(h.alternative)) add('SBN-PROCUREMENT-LINK', 'A handoff needs the alternative it follows', h.key, false, true);
+        else if (!altIndex.has(same(alt))) add('SBN-PROCUREMENT-LINK', `The alternative ${alt} is not written`, h.key, true);
         const orders: ProcOrder[] = [];
         for (const m of h.members) {
             const o = byKey.get(m); if (!o || holder.get(m) !== h.key || !drawn.has(m)) continue;
             let status: ProcStatus | undefined, statusText: string;
             const st = clean(o.status);
-            if (missing(o.status)) { add('DDN-PROCUREMENT-STATUS', 'An order needs a status', o.key, false, true); statusText = 'status not written'; }
+            if (missing(o.status)) { add('SBN-PROCUREMENT-STATUS', 'An order needs a status', o.key, false, true); statusText = 'status not written'; }
             else if ((PROC_STATUSES as readonly string[]).includes(st)) { status = st as ProcStatus; statusText = st; }
-            else { add('DDN-PROCUREMENT-STATUS', `The status ${st} is not one of ${PROC_STATUSES.join(', ')}`, o.key, true); statusText = `status not read: ${st}`; }
+            else { add('SBN-PROCUREMENT-STATUS', `The status ${st} is not one of ${PROC_STATUSES.join(', ')}`, o.key, true); statusText = `status not read: ${st}`; }
             const date = clean(o.as_of); let asOfText: string;
-            if (missing(o.as_of)) { add('DDN-PROCUREMENT-ASOF', 'An order needs the date its status is as of', o.key, false, true); asOfText = 'date not written'; }
+            if (missing(o.as_of)) { add('SBN-PROCUREMENT-ASOF', 'An order needs the date its status is as of', o.key, false, true); asOfText = 'date not written'; }
             else if (procDate(date)) asOfText = `as of ${date}`;
-            else { add('DDN-PROCUREMENT-ASOF', `The as-of date must be a real date written YYYY-MM-DD, not ${date}`, o.key, true); asOfText = `date not read: ${date}`; }
+            else { add('SBN-PROCUREMENT-ASOF', `The as-of date must be a real date written YYYY-MM-DD, not ${date}`, o.key, true); asOfText = `date not read: ${date}`; }
             orders.push({ ...item(o), status, statusText, asOf: procDate(date) ? date : '', asOfText });
         }
-        if (!orders.length) add('DDN-PROCUREMENT-EMPTY', 'No order in this handoff', h.key);
+        if (!orders.length) add('SBN-PROCUREMENT-EMPTY', 'No order in this handoff', h.key);
         return { ...item(h), alternative: alt, orders };
     });
-    if (!handoffsIn.length && !objectsIn.length) add('DDN-PROCUREMENT-EMPTY', 'Nothing is written');
-    else if (criteria.length && !alternatives.length) add('DDN-PROCUREMENT-EMPTY', 'Criteria are written but no alternative to score');
-    else if (alternatives.length && !criteria.length) add('DDN-PROCUREMENT-EMPTY', 'Alternatives are written but no criterion to score them by');
+    if (!handoffsIn.length && !objectsIn.length) add('SBN-PROCUREMENT-EMPTY', 'Nothing is written');
+    else if (criteria.length && !alternatives.length) add('SBN-PROCUREMENT-EMPTY', 'Criteria are written but no alternative to score');
+    else if (alternatives.length && !criteria.length) add('SBN-PROCUREMENT-EMPTY', 'Alternatives are written but no criterion to score them by');
     const noteOf = (kind: string, o: ProcItem) => { if (o.note) notes.push(`${kind} ${o.title || '(no title)'}: ${o.note}`); };
     needs.forEach(o => noteOf('Need', o)); plans.forEach(o => noteOf('Plan', o)); alternatives.forEach(o => noteOf('Alternative', o)); criteria.forEach(o => noteOf('Criterion', o));
     handoffs.forEach(h => { noteOf('Handoff', h); h.orders.forEach(o => noteOf('Order', o)); });

@@ -1,5 +1,5 @@
-// Converters into DDN. Each reads another notation and writes DDN text plus a report of what was approximated
-// or left out. Meaning is carried; positions are not, because DDN does its own layout.
+// Converters into SBN. Each reads another notation and writes SBN text plus a report of what was approximated
+// or left out. Meaning is carried; positions are not, because SBN does its own layout.
 import { Notes, prepare, type ConversionResult } from './common.js';
 import { flowchart } from './mermaid/flowchart.js';
 import { sequence } from './mermaid/sequence.js';
@@ -29,15 +29,15 @@ export type { ConversionNote, ConversionResult } from './common.js';
 export const MERMAID_TYPES = ['flowchart', 'graph', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'stateDiagram-v2', 'erDiagram',
     'pie', 'xychart-beta', 'xychart', 'sankey-beta', 'sankey', 'quadrantChart', 'radar-beta', 'treemap-beta', 'mindmap', 'timeline', 'journey', 'gantt', 'gitGraph',
     'block-beta', 'block', 'packet-beta', 'packet', 'requirementDiagram', 'C4Context', 'C4Container', 'C4Component', 'C4Dynamic', 'C4Deployment'] as const;
-/** Mermaid diagram types that have no DDN counterpart yet; they are reported, never guessed. */
+/** Mermaid diagram types that have no SBN counterpart yet; they are reported, never guessed. */
 export const MERMAID_UNSUPPORTED = ['architecture-beta', 'kanban', 'zenuml', 'info', 'ishikawa', 'venn', 'treeView', 'wardley-beta', 'eventmodeling'] as const;
 
-/** Convert one Mermaid diagram to DDN. Unsupported diagram types return empty DDN with an explanation. */
+/** Convert one Mermaid diagram to SBN. Unsupported diagram types return empty SBN with an explanation. */
 export function fromMermaid(text: string): ConversionResult {
     const notes = new Notes();
     const { lines, title } = prepare(String(text ?? ''), notes);
     const header = lines[0];
-    if (!header) return { ddn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'No Mermaid diagram found' }] };
+    if (!header) return { sbn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'No Mermaid diagram found' }] };
     const word = /^\s*([\w-]+)/.exec(header.text)?.[1] ?? '';
     switch (word) {
         case 'flowchart': case 'graph': return flowchart(lines, title, notes);
@@ -60,7 +60,7 @@ export function fromMermaid(text: string): ConversionResult {
         case 'packet-beta': case 'packet': return packet(lines, title, notes);
         case 'requirementDiagram': return requirement(lines, title, notes);
         case 'C4Context': case 'C4Container': case 'C4Component': case 'C4Dynamic': case 'C4Deployment': return c4(lines, title, notes);
-        default: return { ddn: '', diagram: word, report: [...notes.list, { line: header.n, kind: 'unsupported', message: `The Mermaid "${word}" diagram is not supported yet` }] };
+        default: return { sbn: '', diagram: word, report: [...notes.list, { line: header.n, kind: 'unsupported', message: `The Mermaid "${word}" diagram is not supported yet` }] };
     }
 }
 export { fromStructurizr, type StructurizrOptions } from './structurizr/structurizr.js';
@@ -70,6 +70,6 @@ export { fromDrawio, type DrawioOptions } from './drawio/drawio.js';
 export { fromIds, toIds } from './ids/ids.js';
 export { fromCsvEvents, toCsvEvents, CSV_COLUMNS, type CsvEventsOptions } from './eventlog/csv.js';
 export { fromXes, toXes, type XesOptions } from './eventlog/xes.js';
-export type { TextExport } from './ddn-read.js';
+export type { TextExport } from './sbn-read.js';
 export { fromBcf, toBcf, derivedGuid, type BcfExportOptions, type BcfExportResult } from './bcf/bcf.js';
 export { readZip, writeZip, crc32, ZIP_LIMITS, type ZipEntry, type ZipItem, type ZipRead } from './zip.js';

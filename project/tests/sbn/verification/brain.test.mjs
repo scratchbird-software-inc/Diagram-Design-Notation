@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const brain=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/brain.js')));
-const example=readFileSync('website/examples/basics/177-brainstorm-record.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const brain=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/brain.js')));
+const example=readFileSync('website/examples/basics/177-brainstorm-record.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='record'){
@@ -18,7 +18,7 @@ async function scene(text,id='record'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('brain.record@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -33,7 +33,7 @@ const meta=(x,d)=>Object.keys(x).length?`${ind(d+1)}with\n${Object.entries(x).ma
 const push=k=>k.split('\n').map(l=>l?'    '+l:l).join('\n');
 const idea=(id,title,x={},d=1,...kids)=>`${ind(d)}element ${id} as object : ${title}\n${meta(x,d)}${kids.map(push).join('')}`;
 const round=(id,title,x={kind:'round'},d=1,...kids)=>`${ind(d)}element ${id} as container : ${title}\n${meta(x,d)}${kids.map(push).join('')}`;
-const view=(prompt,...parts)=>`version ddn-next-1\n\nview record as brain.record@1\n    with\n        id "record"\n${prompt===undefined?'':`        projection\n            options\n                prompt ${JSON.stringify(prompt)}\n`}${parts.join('')}`;
+const view=(prompt,...parts)=>`version sbnd_v1.00\n\nview record as brain.record@1\n    with\n        id "record"\n${prompt===undefined?'':`        projection\n            options\n                prompt ${JSON.stringify(prompt)}\n`}${parts.join('')}`;
 const A=idea('A','Text them',{contributor:'Ana'}),B=idea('B','Card them',{contributor:'Sam'});
 const find=(items,word)=>items.find(i=>texts(i).includes(word));
 
@@ -54,36 +54,36 @@ test('a clean record has no diagnostic; a missing kind is accepted; the caption 
 test('a missing prompt is a warning in a draft and an error in a review; the header is not drawn',async()=>{
  const text=view(undefined,A);
  const d=await verify(text,'semantic'),r=await verify(text,'review');
- assert.equal(d.outcome,'valid');assert.equal(severity(d,'DDN-BRAIN-PROMPT'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'DDN-BRAIN-PROMPT'),'error');
+ assert.equal(d.outcome,'valid');assert.equal(severity(d,'SBN-BRAIN-PROMPT'),'warning');assert.equal(r.outcome,'invalid');assert.equal(severity(r,'SBN-BRAIN-PROMPT'),'error');
  assert.ok(!(await scene(text)).upsert.flatMap(texts).includes('Prompt'));
 });
 test('the kind words: an object kind other than idea and a container kind other than round are errors; both are drawn',async()=>{
  const text=view('Q',idea('A','One',{kind:'theme'}),round('R','Round',{kind:'phase'},1,idea('B','Two',{kind:'idea'})));
- const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['DDN-BRAIN-KIND','DDN-BRAIN-KIND']);
+ const r=await verify(text,'semantic');assert.equal(r.outcome,'invalid');assert.deepEqual(codes(r),['SBN-BRAIN-KIND','SBN-BRAIN-KIND']);
  const t=(await scene(text)).upsert.flatMap(texts);for(const s of ['One','Two','Round'])assert.ok(t.includes(s),s);
 });
 test('a status other than kept or parked is a warning and is drawn as written',async()=>{
  const text=view('Q',idea('A','One',{status:'maybe'}),idea('B','Two',{status:'kept'}));
- const r=await verify(text);assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['DDN-BRAIN-STATUS']);assert.equal(severity(r,'DDN-BRAIN-STATUS'),'warning');
+ const r=await verify(text);assert.equal(r.outcome,'valid');assert.deepEqual(codes(r),['SBN-BRAIN-STATUS']);assert.equal(severity(r,'SBN-BRAIN-STATUS'),'warning');
  const t=(await scene(text)).upsert.flatMap(texts);assert.ok(t.includes('maybe')&&t.includes('kept'));
 });
 test('no idea and a round with no idea are warnings; a record with an empty round still draws its heading and prompt',async()=>{
- const none=await verify(view('Q',round('R','Round one')));assert.deepEqual(codes(none).sort(),['DDN-BRAIN-EMPTY','DDN-BRAIN-EMPTY']);
+ const none=await verify(view('Q',round('R','Round one')));assert.deepEqual(codes(none).sort(),['SBN-BRAIN-EMPTY','SBN-BRAIN-EMPTY']);
  assert.ok(diagnostics(none).every(d=>d.severity==='warning'));
- const some=await verify(view('Q',round('R','Round one',{kind:'round'},1,A),round('S','Round two')));assert.deepEqual(codes(some),['DDN-BRAIN-EMPTY']);
+ const some=await verify(view('Q',round('R','Round one',{kind:'round'},1,A),round('S','Round two')));assert.deepEqual(codes(some),['SBN-BRAIN-EMPTY']);
  const t=(await scene(view('Q',round('R','Round one'))) ).upsert.flatMap(texts);assert.ok(t.includes('Round one')&&t.includes('Q')&&t.includes('0 ideas in 1 round (0 parked)'));
 });
 test('two ideas with the same text, ignoring capitals and spaces at the ends, are a warning on the later one',async()=>{
  const r=await verify(view('Q',idea('A','Send a text'),idea('B','  send a TEXT '),idea('C','Send a text now')));
- assert.deepEqual(codes(r),['DDN-BRAIN-DUPLICATE']);assert.equal(severity(r,'DDN-BRAIN-DUPLICATE'),'warning');assert.equal(diagnostics(r)[0].target?.id??diagnostics(r)[0].target,diagnostics(r)[0].target?.id??diagnostics(r)[0].target);
+ assert.deepEqual(codes(r),['SBN-BRAIN-DUPLICATE']);assert.equal(severity(r,'SBN-BRAIN-DUPLICATE'),'warning');assert.equal(diagnostics(r)[0].target?.id??diagnostics(r)[0].target,diagnostics(r)[0].target?.id??diagnostics(r)[0].target);
 });
 test('a round inside a round and an idea inside an idea are errors; the inner one is still drawn',async()=>{
  const rr=view('Q',round('R','Outer',{kind:'round'},1,round('S','Inner',{kind:'round'},1,A)),B);
- const a=await verify(rr,'semantic');assert.equal(a.outcome,'invalid');assert.deepEqual(codes(a).sort(),['DDN-BRAIN-EMPTY','DDN-BRAIN-NEST']);
+ const a=await verify(rr,'semantic');assert.equal(a.outcome,'invalid');assert.deepEqual(codes(a).sort(),['SBN-BRAIN-EMPTY','SBN-BRAIN-NEST']);
  const t=(await scene(rr)).upsert.flatMap(texts);for(const s of ['Outer','Inner','Text them','Card them'])assert.ok(t.includes(s),s);
  // The compact syntax cannot write an element inside an object, so the nesting is written in the long form: a members list on the outer object.
- const ii='version ddn-next-1\n\nelement "A" as "object"\n    with\n        id "A"\n        title "Outer idea"\n        members\n            item\n                id "B"\n\nelement "B" as "object"\n    with\n        id "B"\n        title "Inner idea"\n\nview "record" as "brain.record@1"\n    with\n        id "record"\n        selection\n            include\n                item\n                    id "A"\n                item\n                    id "B"\n        projection\n            options\n                prompt "Q"\n';
- const b=await verify(ii,'semantic');assert.equal(b.outcome,'invalid');assert.deepEqual(codes(b),['DDN-BRAIN-NEST']);
+ const ii='version sbnd_v1.00\n\nelement "A" as "object"\n    with\n        id "A"\n        title "Outer idea"\n        members\n            item\n                id "B"\n\nelement "B" as "object"\n    with\n        id "B"\n        title "Inner idea"\n\nview "record" as "brain.record@1"\n    with\n        id "record"\n        selection\n            include\n                item\n                    id "A"\n                item\n                    id "B"\n        projection\n            options\n                prompt "Q"\n';
+ const b=await verify(ii,'semantic');assert.equal(b.outcome,'invalid');assert.deepEqual(codes(b),['SBN-BRAIN-NEST']);
  const items=(await scene(ii)).upsert,o=find(items,'Outer idea'),i=find(items,'Inner idea');assert.ok(o&&i);assert.ok(i.bounds.x>o.bounds.x&&i.bounds.y===o.bounds.y,'the inner idea follows its holder in the same row');
 });
 test('the grid: four cards in a row, then the next row; a card is 200 wide; a row is as tall as its tallest card',async()=>{
@@ -121,5 +121,5 @@ test('the calculation: blocks, counts, order and nesting',()=>{
  assert.equal(BRAIN_PER_ROW,4);assert.equal(brainCaption(5,2,1),'5 ideas in 2 rounds (1 parked)');assert.equal(brainCaption(1,1,0),'1 idea in 1 round (0 parked)');
  const r=computeBrain([{key:'r1',title:'First',members:['a','b']},{key:'r2',title:'Second',members:['b','c']}],[{key:'a',title:'A',status:'parked'},{key:'b',title:'B'},{key:'c',title:'C',members:['d']},{key:'d',title:'D'},{key:'e',title:'E',round:' X '},{key:'f',title:'F',round:'X'},{key:'g',title:'G'}],' ask ');
  assert.equal(r.prompt,'ask');assert.deepEqual(r.blocks.map(b=>[b.source,b.heading,b.ideas.map(i=>i.key).join('')]),[['unlabelled','','g'],['text','X','ef'],['container','First','ab'],['container','Second','cd']]);
- assert.deepEqual([r.ideas,r.rounds,r.parked],[7,3,1]);assert.deepEqual(r.issues.map(i=>i.code),['DDN-BRAIN-NEST']);
+ assert.deepEqual([r.ideas,r.rounds,r.parked],[7,3,1]);assert.deepEqual(r.issues.map(i=>i.code),['SBN-BRAIN-NEST']);
 });

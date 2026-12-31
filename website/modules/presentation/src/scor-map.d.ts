@@ -1,6 +1,6 @@
 import { type LocatedRecord, type DataRecord } from './model.js';
 import type { ProjectedRecord } from './project-core.js';
-import type { Bounds } from '@ddn/types';
+import type { Bounds } from '@sbn/types';
 /**
  * scor.map@1 (catalogue C151): one SCOR DS high-level map. A caption strip (c categories used, s sub-processes, m measures) stands on top. Under it the seven categories in a fixed arrangement: Orchestrate as a band across the
  * top, Plan as a band under it, then the chain Order, Source, Transform and Fulfill from left to right (four blocks of one width joined by arrows), then Return as a band under the chain with an arrow that runs back along it.

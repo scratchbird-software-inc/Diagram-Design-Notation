@@ -78,11 +78,11 @@ The drawing arithmetic is in `standard/presentation/rendering-pdca.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-PDCA-STAGE` | error; for a stage name that is only missing, an error in a review and a warning while drafting | a container has no `x_pdca.stage` (missing), or a name that is not one of the four (error), or two containers name the same stage (error; their entries are drawn together in that stage), or an entry is in two stages (error), or an entry is in no container (missing) |
-| `DDN-PDCA-EMPTY` | warning | a stage has no entries, or no container names it |
-| `DDN-PDCA-MEASURE` | warning | a Check entry has a `target` but no `observed`, or the other way round. The mark met or not met needs both |
-| `DDN-PDCA-NUMBER` | error | a Check entry's `target` or `observed` is written but is not a number (a text such as `"80"` or `"about half"` is not a number) |
-| `DDN-PDCA-DECISION` | warning | an Act entry has a `decision` that is not `adopt`, `adapt` or `abandon` (the word is drawn as written) |
+| `SBN-PDCA-STAGE` | error; for a stage name that is only missing, an error in a review and a warning while drafting | a container has no `x_pdca.stage` (missing), or a name that is not one of the four (error), or two containers name the same stage (error; their entries are drawn together in that stage), or an entry is in two stages (error), or an entry is in no container (missing) |
+| `SBN-PDCA-EMPTY` | warning | a stage has no entries, or no container names it |
+| `SBN-PDCA-MEASURE` | warning | a Check entry has a `target` but no `observed`, or the other way round. The mark met or not met needs both |
+| `SBN-PDCA-NUMBER` | error | a Check entry's `target` or `observed` is written but is not a number (a text such as `"80"` or `"about half"` is not a number) |
+| `SBN-PDCA-DECISION` | warning | an Act entry has a `decision` that is not `adopt`, `adapt` or `abandon` (the word is drawn as written) |
 
 A `direction` other than `higher` or `lower`, and a `variant` other than `pdca` or `pdsa`, are errors of the file's schema.
 
@@ -99,4 +99,4 @@ either way.
 - **Automatic adopt, adapt or abandon advice.** The decision is written by the team.
 - **DMAIC and 8D.** They are separate catalogue entries; this profile is not generalised to cover them.
 
-Gallery example: `website/examples/basics/156-pdca-cycle.ddn`.
+Gallery example: `website/examples/basics/156-pdca-cycle.sbnd`.

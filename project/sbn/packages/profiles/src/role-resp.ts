@@ -15,7 +15,7 @@ export const ROLE_MAX_ROLES = 12, ROLE_MAX_RESPONSIBILITIES = 40;
 export interface RoleInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly purpose?: unknown; readonly note?: unknown; readonly members: readonly string[] }
 export interface ResponsibilityInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly decision?: unknown; readonly process?: unknown; readonly asset?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
 export interface AssignInput { readonly key: string; readonly from: string; readonly to: string; readonly kind?: unknown; readonly raci?: unknown; readonly note?: unknown }
-export type RoleCode = 'DDN-ROLE-KIND' | 'DDN-ROLE-ROLE' | 'DDN-ROLE-RESPONSIBILITY' | 'DDN-ROLE-DECISION' | 'DDN-ROLE-LINK' | 'DDN-ROLE-DUPLICATE' | 'DDN-ROLE-RACI' | 'DDN-ROLE-OUTSIDE' | 'DDN-ROLE-EMPTY' | 'DDN-ROLE-LIMIT';
+export type RoleCode = 'SBN-ROLE-KIND' | 'SBN-ROLE-ROLE' | 'SBN-ROLE-RESPONSIBILITY' | 'SBN-ROLE-DECISION' | 'SBN-ROLE-LINK' | 'SBN-ROLE-DUPLICATE' | 'SBN-ROLE-RACI' | 'SBN-ROLE-OUTSIDE' | 'SBN-ROLE-EMPTY' | 'SBN-ROLE-LIMIT';
 /** `error` marks a wrong value; `incomplete` marks a missing one (a warning while drafting, an error in a review); any other issue is a warning. An issue with no key belongs to the whole view. */
 export interface RoleIssue { readonly code: RoleCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface RoleColumn { readonly key: string; readonly title: string; readonly purpose: string; readonly cards: readonly RoleCard[] }
@@ -45,10 +45,10 @@ export function computeRoleResp(rolesIn: readonly RoleInput[], respIn: readonly 
     const issues: RoleIssue[] = [], add = (code: RoleCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const roleKeys = new Set(rolesIn.map(c => c.key)), respKeys = new Set(respIn.map(o => o.key));
     const notDrawn: string[] = [], notResp = new Set<string>();
-    for (const c of rolesIn) { const kind = clean(c.kind); if (kind && kind !== ROLE_KIND) add('DDN-ROLE-KIND', 'A role kind must be role', c.key, true); }
-    for (const o of respIn) { const kind = clean(o.kind); if (kind && kind !== RESPONSIBILITY_KIND) { add('DDN-ROLE-KIND', 'A responsibility kind must be responsibility', o.key, true); notResp.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a responsibility, not counted`); } }
+    for (const c of rolesIn) { const kind = clean(c.kind); if (kind && kind !== ROLE_KIND) add('SBN-ROLE-KIND', 'A role kind must be role', c.key, true); }
+    for (const o of respIn) { const kind = clean(o.kind); if (kind && kind !== RESPONSIBILITY_KIND) { add('SBN-ROLE-KIND', 'A responsibility kind must be responsibility', o.key, true); notResp.add(o.key); notDrawn.push(`${clean(o.title) || 'Untitled'}, kind ${kind}: not a responsibility, not counted`); } }
     // Nothing is written inside a role or inside a responsibility (errors, flagged once); what is written inside is still counted as what it is.
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-ROLE-OUTSIDE', message, k, true); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-ROLE-OUTSIDE', message, k, true); } };
     for (const c of rolesIn) for (const m of c.members) if (roleKeys.has(m)) flag(m, 'No role inside a role'); else if (respKeys.has(m)) flag(m, 'No responsibility inside a role');
     for (const o of respIn) for (const m of o.members ?? []) if (roleKeys.has(m) || respKeys.has(m)) flag(m, 'No element inside a responsibility');
     // The roles and responsibilities that are drawn: the first ROLE_MAX_ROLES roles and ROLE_MAX_RESPONSIBILITIES responsibilities, in the order written.
@@ -57,25 +57,25 @@ export function computeRoleResp(rolesIn: readonly RoleInput[], respIn: readonly 
     for (const c of rolesIn) {
         roleNo++;
         const raw = clean(c.title), id = same(raw), title = raw || `Role ${roleNo}`;
-        if (!raw) add('DDN-ROLE-ROLE', 'This role has no title', c.key, false, true);
-        else if (roleTitleSeen.has(id)) add('DDN-ROLE-DUPLICATE', `Two roles have the same title: ${raw}`, c.key); else roleTitleSeen.add(id);
+        if (!raw) add('SBN-ROLE-ROLE', 'This role has no title', c.key, false, true);
+        else if (roleTitleSeen.has(id)) add('SBN-ROLE-DUPLICATE', `Two roles have the same title: ${raw}`, c.key); else roleTitleSeen.add(id);
         roleTitles.push(title);
         if (drawnRoles.length < ROLE_MAX_ROLES) drawnRoles.push({ c, title, index: drawnRoles.length }); else notDrawn.push(`${title}, role number ${roleNo}: beyond the ${ROLE_MAX_ROLES} roles drawn, not drawn`);
     }
-    if (rolesIn.length > ROLE_MAX_ROLES) add('DDN-ROLE-LIMIT', `At most ${ROLE_MAX_ROLES} roles are drawn; ${rolesIn.length} are written`, undefined, true);
+    if (rolesIn.length > ROLE_MAX_ROLES) add('SBN-ROLE-LIMIT', `At most ${ROLE_MAX_ROLES} roles are drawn; ${rolesIn.length} are written`, undefined, true);
     const respTitleSeen = new Set<string>(); let respNo = 0;
     const drawnResp: { o: ResponsibilityInput; title: string; decision: string; index: number }[] = []; let respWritten = 0;
     for (const o of respIn) {
         if (notResp.has(o.key)) continue;
         respNo++; respWritten++;
         const raw = clean(o.title), id = same(raw), title = raw || `Responsibility ${respNo}`;
-        if (!raw) add('DDN-ROLE-RESPONSIBILITY', 'This responsibility has no title', o.key, false, true);
-        else if (respTitleSeen.has(id)) add('DDN-ROLE-DUPLICATE', `Two responsibilities have the same title: ${raw}`, o.key); else respTitleSeen.add(id);
+        if (!raw) add('SBN-ROLE-RESPONSIBILITY', 'This responsibility has no title', o.key, false, true);
+        else if (respTitleSeen.has(id)) add('SBN-ROLE-DUPLICATE', `Two responsibilities have the same title: ${raw}`, o.key); else respTitleSeen.add(id);
         let decision = '';
-        if (!missing(o.decision)) { const word = same(written(o.decision)); if (ROLE_DECISIONS.includes(word)) decision = word; else { add('DDN-ROLE-DECISION', `The decision right must be one of ${ROLE_DECISIONS.join(', ')}, not ${written(o.decision)}`, o.key, true); decision = `not read: ${written(o.decision)}`; } }
+        if (!missing(o.decision)) { const word = same(written(o.decision)); if (ROLE_DECISIONS.includes(word)) decision = word; else { add('SBN-ROLE-DECISION', `The decision right must be one of ${ROLE_DECISIONS.join(', ')}, not ${written(o.decision)}`, o.key, true); decision = `not read: ${written(o.decision)}`; } }
         if (drawnResp.length < ROLE_MAX_RESPONSIBILITIES) drawnResp.push({ o, title, decision, index: drawnResp.length }); else notDrawn.push(`${title}, responsibility number ${respNo}: beyond the ${ROLE_MAX_RESPONSIBILITIES} responsibilities drawn, not drawn`);
     }
-    if (respWritten > ROLE_MAX_RESPONSIBILITIES) add('DDN-ROLE-LIMIT', `At most ${ROLE_MAX_RESPONSIBILITIES} responsibilities are drawn; ${respWritten} are written`, undefined, true);
+    if (respWritten > ROLE_MAX_RESPONSIBILITIES) add('SBN-ROLE-LIMIT', `At most ${ROLE_MAX_RESPONSIBILITIES} responsibilities are drawn; ${respWritten} are written`, undefined, true);
     const roleAt = new Map(drawnRoles.map(r => [r.c.key, r] as const)), respAt = new Map(drawnResp.map(r => [r.o.key, r] as const));
     const roleName = (k: string) => roleTitles[rolesIn.findIndex(c => c.key === k)] ?? '';
     const respName = (k: string) => { const o = respIn.find(x => x.key === k); return o ? clean(o.title) || 'Untitled' : ''; };
@@ -87,15 +87,15 @@ export function computeRoleResp(rolesIn: readonly RoleInput[], respIn: readonly 
         const kind = clean(l.kind), a = roleKeys.has(l.from), b = respKeys.has(l.to);
         const ends = `${roleName(l.from) || respName(l.from) || 'Untitled'} to ${respName(l.to) || roleName(l.to) || 'Untitled'}`;
         const detail = `${ends}${missing(l.raci) ? '' : ', letter ' + written(l.raci)}${clean(l.note) ? ', note ' + clean(l.note) : ''}`;
-        if (kind && kind !== ASSIGN_KIND) { add('DDN-ROLE-KIND', 'An assignment kind must be assign', l.key, true); notDrawn.push(`${detail}: kind ${kind}, not an assignment, not counted`); continue; }
-        if (!a || !b || notResp.has(l.to)) { add('DDN-ROLE-LINK', 'An assignment must go from a role to a responsibility', l.key, true); notDrawn.push(`${detail}: not from a role to a responsibility, not counted`); continue; }
+        if (kind && kind !== ASSIGN_KIND) { add('SBN-ROLE-KIND', 'An assignment kind must be assign', l.key, true); notDrawn.push(`${detail}: kind ${kind}, not an assignment, not counted`); continue; }
+        if (!a || !b || notResp.has(l.to)) { add('SBN-ROLE-LINK', 'An assignment must go from a role to a responsibility', l.key, true); notDrawn.push(`${detail}: not from a role to a responsibility, not counted`); continue; }
         const letter = written(l.raci).toUpperCase();
-        if (!letter) { add('DDN-ROLE-LINK', 'This assignment has no letter (R, A, C or I)', l.key, false, true); notDrawn.push(`${detail}: no letter written, not counted`); continue; }
-        if (!ROLE_LETTERS.includes(letter) || written(l.raci).length !== 1) { add('DDN-ROLE-LINK', `The letter must be one of ${ROLE_LETTERS.join(', ')}, not ${written(l.raci)}`, l.key, true); notDrawn.push(`${detail}: letter not read, not counted`); continue; }
+        if (!letter) { add('SBN-ROLE-LINK', 'This assignment has no letter (R, A, C or I)', l.key, false, true); notDrawn.push(`${detail}: no letter written, not counted`); continue; }
+        if (!ROLE_LETTERS.includes(letter) || written(l.raci).length !== 1) { add('SBN-ROLE-LINK', `The letter must be one of ${ROLE_LETTERS.join(', ')}, not ${written(l.raci)}`, l.key, true); notDrawn.push(`${detail}: letter not read, not counted`); continue; }
         const r = roleAt.get(l.from), p = respAt.get(l.to);
         if (!r || !p) { notDrawn.push(`${detail}: its role or its responsibility is not drawn, not counted`); continue; }
         const s = slot(l.from, l.to);
-        if (s.has(letter)) add('DDN-ROLE-DUPLICATE', `${roleName(l.from)} holds ${letter} on ${respName(l.to)} twice`, l.key); else s.add(letter);
+        if (s.has(letter)) add('SBN-ROLE-DUPLICATE', `${roleName(l.from)} holds ${letter} on ${respName(l.to)} twice`, l.key); else s.add(letter);
         if (clean(l.note)) linkNotes.push({ role: r.index, resp: p.index, text: `${r.title}, ${p.title} (${letter}): ${clean(l.note)}` });
     }
     const lettersOf = (r: string, p: string) => ROLE_LETTERS.filter(x => held.get(r + '\0' + p)?.has(x)).join(' ');
@@ -106,15 +106,15 @@ export function computeRoleResp(rolesIn: readonly RoleInput[], respIn: readonly 
         const cells = drawnRoles.map(r => lettersOf(r.c.key, p.o.key));
         const holdA = drawnRoles.filter(r => held.get(r.c.key + '\0' + p.o.key)?.has('A')).length, holdR = drawnRoles.filter(r => held.get(r.c.key + '\0' + p.o.key)?.has('R')).length;
         const checks = roleChecks(holdA, holdR);
-        for (const c of checks) add('DDN-ROLE-RACI', `${p.title}: ${c}`, p.o.key);
+        for (const c of checks) add('SBN-ROLE-RACI', `${p.title}: ${c}`, p.o.key);
         assignments += cells.reduce((n, c) => n + (c ? c.split(' ').length : 0), 0);
         rows.push({ title: p.title, decision: p.decision, cells, checks: checks.join(', ') });
         drawnRoles.forEach((r, k) => { if (cells[k]) roleCols[k]!.cards.push({ title: p.title, letters: cells[k]!, decision: p.decision }); });
     }
     const counts: RoleCount[] = drawnRoles.map((r, k) => ({ title: r.title, counts: ROLE_LETTERS.map(x => drawnResp.filter(p => held.get(r.c.key + '\0' + p.o.key)?.has(x)).length), held: roleCols[k]!.cards.length }));
-    for (const [k, r] of drawnRoles.entries()) if (!roleCols[k]!.cards.length) add('DDN-ROLE-EMPTY', 'No assignment for this role', r.c.key);
-    if (!rolesIn.length) add('DDN-ROLE-EMPTY', 'No role is written');
-    if (!respWritten) add('DDN-ROLE-EMPTY', 'No responsibility is written');
+    for (const [k, r] of drawnRoles.entries()) if (!roleCols[k]!.cards.length) add('SBN-ROLE-EMPTY', 'No assignment for this role', r.c.key);
+    if (!rolesIn.length) add('SBN-ROLE-EMPTY', 'No role is written');
+    if (!respWritten) add('SBN-ROLE-EMPTY', 'No responsibility is written');
     // The lists: the links to processes and assets, and the notes.
     const references: string[] = [];
     for (const p of drawnResp) {

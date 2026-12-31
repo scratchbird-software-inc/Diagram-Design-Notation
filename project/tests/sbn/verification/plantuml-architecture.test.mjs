@@ -1,17 +1,17 @@
-// Converters: PlantUML use case, component, deployment and C4 diagrams into DDN.
+// Converters: PlantUML use case, component, deployment and C4 diagrams into SBN.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const mod = rel => import(pathToFileURL(path.join(build, 'ddn/packages', rel)));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const mod = rel => import(pathToFileURL(path.join(build, 'sbn/packages', rel)));
 const {fromPlantUml, fromMermaid} = await mod('convert/src/index.js');
 const {verifyText} = await mod('runtime/src/index.js');
-const errors = async (ddn, level = 'review') => (await verifyText(ddn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
+const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const notes = (result, kind) => result.report.filter(n => !kind || n.kind === kind).map(n => n.message);
-const has = (r, ...lines) => { for (const line of lines) assert.ok(r.ddn.includes(line), line + '\n' + r.ddn); };
-const lacks = (r, ...lines) => { for (const line of lines) assert.ok(!r.ddn.includes(line), 'unexpected: ' + line + '\n' + r.ddn); };
-const clean = async r => { assert.ok(r.ddn, JSON.stringify(r.report)); for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.ddn, level), [], level + '\n' + r.ddn); };
+const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd); };
+const lacks = (r, ...lines) => { for (const line of lines) assert.ok(!r.sbnd.includes(line), 'unexpected: ' + line + '\n' + r.sbnd); };
+const clean = async r => { assert.ok(r.sbnd, JSON.stringify(r.report)); for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbnd, level), [], level + '\n' + r.sbnd); };
 const said = (r, kind, re) => assert.ok(notes(r, kind).some(m => re.test(m)), `${kind} ${re}\n${notes(r).join('\n')}`);
 
 const SHOP_UC = `@startuml
@@ -53,7 +53,7 @@ test('use case: actors, use cases, frames, include / extend / generalization, as
     said(r, 'dropped', /skinparam/); said(r, 'dropped', /note/i);
     said(r, 'approximated', /"Visitor" is used in a link but not declared; drawn as an actor/);
     said(r, 'approximated', /plain frame.*not as the system boundary/);
-    said(r, 'unsupported', /Browse to Login: DDN joins two use cases only by include, extend or generalization/);
+    said(r, 'unsupported', /Browse to Login: SBN joins two use cases only by include, extend or generalization/);
 });
 
 test('use case: include and extend written as plain labels, a frame named like a use case, a business actor, cycles', async () => {
@@ -75,7 +75,7 @@ test('use case: edge cases do not throw and are reported', async () => {
     const note = fromPlantUml('@startuml\nactor A\n(U)\nnote "t" as N2\nA -- (U)\nN2 .. A\n@enduml');
     await clean(note); lacks(note, 'N2'); said(note, 'dropped', /link to the note "N2"/);
     const none = fromPlantUml('@startuml\nusecase\n@enduml');
-    assert.equal(none.ddn, ''); assert.ok(none.report.length >= 1);
+    assert.equal(none.sbnd, ''); assert.ok(none.report.length >= 1);
 });
 
 const SHOP_COMP = `@startuml
@@ -119,7 +119,7 @@ test('component: ports make a composite structure; assembly joins ports, connect
     await clean(r);
     has(r, 'element "orders" as core::Port', 'direction "input"', 'direction "output"', 'element "stock" as core::Port', 'connect "Shop" to "Warehouse" as uml.assembly', 'connect "Shop" to "Billing" as uml.provided',
         'connect "Cart" to "Warehouse" as uml.connector : "holds"', 'multiplicity "1"', 'multiplicity "*"');
-    assert.ok(r.ddn.indexOf('core::Port') < r.ddn.indexOf('view "Component diagram"'));
+    assert.ok(r.sbnd.indexOf('core::Port') < r.sbnd.indexOf('view "Component diagram"'));
     said(r, 'approximated', /assembly connector has no arrowhead/);
 });
 
@@ -131,7 +131,7 @@ test('component: a bare undeclared name is an interface, a bracketed one a compo
     const odd = fromPlantUml('@startuml\ncomponent A {\n component B {\n  component C\n }\n}\npackage P {\n}\nport lost\nA --> C\nP --> A\nA --> A\n[A] -- [B] : x\n@enduml');
     await clean(odd);
     said(odd, 'unsupported', /port "lost" is outside a component|The port "lost" is outside a component/); said(odd, 'unsupported', /the package "P" is a group/); said(odd, 'unsupported', /link from an element to itself/);
-    assert.equal(fromPlantUml('@startuml\ncomponent\n@enduml').ddn, '');
+    assert.equal(fromPlantUml('@startuml\ncomponent\n@enduml').sbnd, '');
     const note = fromPlantUml('@startuml\n[A]\nnote as N1\n x\nend note\nN1 .. [A]\n@enduml');
     await clean(note); lacks(note, 'N1', 'connect'); said(note, 'dropped', /link to the note "N1"/);
 });
@@ -168,7 +168,7 @@ test('deployment: nodes nest as scoped frames, artifacts and components, communi
     has(r, 'view "Shop deployment" as uml.deployment@1', 'element "Web Server" as uml.node', 'element "Tomcat" as uml.node', 'element "shop.war" as uml.artifact', 'element "Cart" as uml.component',
         'element "app.yml" as uml.artifact', 'element "Orders DB" as uml.node', 'connect "Internet" to "Load Balancer" as uml.commpath : "https"', 'multiplicity "*"',
         'connect "Load Balancer" to "Web Server" as uml.commpath : "«TCP»"', 'connect "shop.war" to "Web Server" as uml.deploy', 'connect "shop.war" to "app.yml" as uml.manifest');
-    assert.equal((r.ddn.match(/scope\n\s+id "(Web Server|Tomcat)"/g) ?? []).length, 2);
+    assert.equal((r.sbnd.match(/scope\n\s+id "(Web Server|Tomcat)"/g) ?? []).length, 2);
     said(r, 'approximated', /cloud "Internet" is drawn as a node/); said(r, 'approximated', /file "app.yml" is drawn as an artifact/); said(r, 'approximated', /communication path has no direction/);
     said(r, 'unsupported', /actor "Bob" has no shape in a deployment diagram/); said(r, 'unsupported', /shop.war to Orders DB: .*artifact and a node says none/);
     said(r, 'dropped', /Direction hint "down"/);
@@ -178,9 +178,9 @@ test('deployment: edge cases (body text, self links, cycles of groups, empty) do
     const r = fromPlantUml('@startuml\nnode N [\n line one\n line two\n]\ncard K\nN -- K\nN -> N\nN <-> K : both\nrectangle R {\n}\n@enduml');
     await clean(r);
     has(r, 'element "line one line two" as uml.node'); said(r, 'unsupported', /link from an element to itself/); said(r, 'approximated', /mark at both ends/); said(r, 'approximated', /rectangle "R" holds no element/);
-    assert.equal(fromPlantUml('@startuml\nnode\n@enduml').ddn, '');
+    assert.equal(fromPlantUml('@startuml\nnode\n@enduml').sbnd, '');
     const nothing = fromPlantUml('@startuml\nfolder F {\n actor A\n}\n@enduml');
-    assert.equal(nothing.ddn, ''); said(nothing, 'unsupported', /no element DDN can draw/);
+    assert.equal(nothing.sbnd, ''); said(nothing, 'unsupported', /no element SBN can draw/);
     assert.equal(fromPlantUml('@startuml\nnode A\nartifact B\nA .. B\n@enduml').profile, 'uml.deployment@1');
 });
 
@@ -214,7 +214,7 @@ test('C4: a container view; the level is read from the macros, named arguments c
     assert.ok(!r.report.some(n => /C4 level is not written|!include/.test(n.message)));
 });
 
-test('C4: context, component, deployment and dynamic levels pick their DDN profiles', async () => {
+test('C4: context, component, deployment and dynamic levels pick their SBN profiles', async () => {
     const ctx = fromPlantUml('@startuml\nPerson(u, "User")\nSystem(s, "Shop", "Sells things")\nSystemDb_Ext(erp, "ERP")\nRel(u, s, "uses")\nRel_Neighbor(s, erp, "syncs")\n@enduml');
     assert.equal(ctx.profile, 'c4.context@1'); await clean(ctx); has(ctx, 'connect "Shop" to "ERP" as c4.rel : "syncs"');
     const cmp = fromPlantUml('@startuml\nContainer_Boundary(api, "API") {\n  Component(c1, "Controller", "Spring MVC")\n  Component(c2, "Service", "Spring")\n}\nRel(c1, c2, "calls")\n@enduml');
@@ -232,10 +232,10 @@ test('C4: multi-line calls, unknown macros, unbalanced braces and empty diagrams
     const open = fromPlantUml('@startuml\nSystem_Boundary(a, "A") {\nContainer(b, "B")\n@enduml');
     said(open, 'unsupported', /boundary "A" is not closed/);
     const empty = fromPlantUml('@startuml\nPerson()\n@enduml');
-    assert.equal(empty.ddn, ''); said(empty, 'unsupported', /no elements to convert/);
+    assert.equal(empty.sbnd, ''); said(empty, 'unsupported', /no elements to convert/);
 });
 
-test('the Mermaid C4 converter still writes the same DDN after its writer was shared', async () => {
+test('the Mermaid C4 converter still writes the same SBN after its writer was shared', async () => {
     const r = fromMermaid('C4Context\n  title Banking\n  Person(c, "Customer", "A customer")\n  System(s, "Banking", "Holds accounts")\n  Rel(c, s, "Uses", "HTTPS")');
     assert.equal(r.profile, 'c4.context@1'); await clean(r);
     has(r, 'view "Banking" as c4.context@1', 'element "Customer" as c4.person', 'connect "Customer" to "Banking 2" as c4.rel : "Uses"');

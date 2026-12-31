@@ -1,4 +1,4 @@
-import type {Json} from '@ddn/types';
+import type {Json} from '@sbn/types';
 import {validateProperty} from '../../defaults/src/index.js';
 import {t} from '../../viewer/src/i18n.js';
 import './messages-parts-en.js';
@@ -12,7 +12,7 @@ export interface AppearancePreset {
     profile?: string;
     properties: Record<string, Json>;
 }
-export interface PresetPack { format: 'ddn-appearance-presets'; version: 1; presets: AppearancePreset[]; }
+export interface PresetPack { format: 'sbn-appearance-presets'; version: 1; presets: AppearancePreset[]; }
 // Element presets may include occurrence-only paint. The source command still
 // verifies compatibility with the exact scope selected when the preset is used.
 const owners = {workarea:'workarea',element:'appearance',view:'view_definition'};
@@ -25,8 +25,8 @@ const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 export function parsePresetPack(text: string): PresetPack {
     if (text.length > 262144 || new TextEncoder().encode(text).byteLength > 262144) throw Error('Preset files are limited to 256 KiB.');
     const pack: unknown = JSON.parse(text);
-    if (!record(pack) || pack.format !== 'ddn-appearance-presets' || pack.version !== 1 || !Array.isArray(pack.presets) || pack.presets.length > 100)
-        throw Error('Expected a version 1 DDN appearance preset pack with at most 100 presets.');
+    if (!record(pack) || pack.format !== 'sbn-appearance-presets' || pack.version !== 1 || !Array.isArray(pack.presets) || pack.presets.length > 100)
+        throw Error('Expected a version 1 SBN appearance preset pack with at most 100 presets.');
     const seen = new Set<string>();
     for (const preset of pack.presets) {
         if (!record(preset) || typeof preset.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(preset.id) || seen.has(preset.id)) throw Error('Preset IDs must be unique, short identifiers.');
@@ -47,7 +47,7 @@ export function parsePresetPack(text: string): PresetPack {
     return clone(pack) as unknown as PresetPack;
 }
 export function serializePresetPack(presets: readonly AppearancePreset[]): string {
-    const text=JSON.stringify({format:'ddn-appearance-presets',version:1,presets},null,2)+'\n';
+    const text=JSON.stringify({format:'sbn-appearance-presets',version:1,presets},null,2)+'\n';
     parsePresetPack(text);return text;
 }
 export function standardPresets(target: PresetTarget): AppearancePreset[] {
@@ -64,8 +64,8 @@ export function mergePresetPacks(existing: readonly AppearancePreset[], incoming
 }
 
 export function readLocalPresets(storage?: Pick<Storage,'getItem'>): AppearancePreset[] {
-    const text=storage?.getItem('ddn.appearance-presets.v1');return text?parsePresetPack(text).presets:[];
+    const text=storage?.getItem('sbn.appearance-presets.v1');return text?parsePresetPack(text).presets:[];
 }
 export function writeLocalPresets(storage: Pick<Storage,'setItem'>,presets: readonly AppearancePreset[]): void {
-    storage.setItem('ddn.appearance-presets.v1',serializePresetPack(presets));
+    storage.setItem('sbn.appearance-presets.v1',serializePresetPack(presets));
 }

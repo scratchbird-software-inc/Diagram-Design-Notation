@@ -1,8 +1,8 @@
-DDN RECIPE erd.crowfoot@1: Crow's-foot entity diagram
+SBN RECIPE erd.crowfoot@1: Crow's-foot entity diagram
 USE FOR: Which kinds of records exist and how many of one relate to how many of another.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Sales as erd.crowfoot@1 : Sales
     element Customer as table
@@ -25,4 +25,4 @@ NOTES:
 - source_mark is drawn at the first (from) end, target_mark at the second (to) end.
 - Commonest mistake: leaving the marks out. Do not invent columns the user did not give.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

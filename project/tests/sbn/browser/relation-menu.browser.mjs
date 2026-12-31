@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const output=process.env.DDN_DDN_DISTRIBUTION??resolve(root,'.work/builds/ddn-distribution');
-const {chromium}=await import(pathToFileURL(join(process.env.DDN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright'),'index.mjs')));
+const output=process.env.SBN_SBN_DISTRIBUTION??resolve(root,'.work/builds/sbn-distribution');
+const {chromium}=await import(pathToFileURL(join(process.env.SBN_PLAYWRIGHT_ROOT??join(root,'.work/tools/browser/node_modules/playwright'),'index.mjs')));
 let browser;
 before(async()=>{browser=await chromium.launch({headless:true});});
 after(async()=>{await browser?.close();});
@@ -13,12 +13,12 @@ async function session(t,{text=initial,writable=true,allowed=true,files=[]}={}){
  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];
  page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));await context.route(/^https?:\/\//,r=>r.abort());
  t.after(async()=>{await context.close();assert.deepEqual(errors,[]);});
- await page.goto(pathToFileURL(join(output,'modular/designer.html')).href);await page.waitForFunction(()=>!!window.DDN?.createDesigner);
+ await page.goto(pathToFileURL(join(output,'modular/designer.html')).href);await page.waitForFunction(()=>!!window.SBN?.createDesigner);
  await page.evaluate(async({text,writable,allowed,files})=>{
   const container=document.createElement('main');container.id='relation-fixture';container.style.cssText='position:fixed;inset:0;z-index:1000;background:white';document.body.append(container);
-  const runtime=DDN.createRuntime(DDN.createBrowserRuntimeOptions()),viewer=DDN.createViewer(container,{runtime});
-  const opened=await viewer.open({entry:'main.ddn',files:[{id:'main.ddn',text,encoding:'utf-8',revision:'one',writable},...files]});if(!opened.snapshot)throw Error(JSON.stringify(opened.diagnostics));
-  const designer=DDN.createDesigner(viewer,{authority:{authorize:async action=>({allowed,principal:'relation-test',grants:allowed?[action]:[]})}}),handle=DDN.getViewerHandle(viewer);
+  const runtime=SBN.createRuntime(SBN.createBrowserRuntimeOptions()),viewer=SBN.createViewer(container,{runtime});
+  const opened=await viewer.open({entry:'main.sbnd',files:[{id:'main.sbnd',text,encoding:'utf-8',revision:'one',writable},...files]});if(!opened.snapshot)throw Error(JSON.stringify(opened.diagnostics));
+  const designer=SBN.createDesigner(viewer,{authority:{authorize:async action=>({allowed,principal:'relation-test',grants:allowed?[action]:[]})}}),handle=SBN.getViewerHandle(viewer);
   window.relationFixture={runtime,viewer,designer,handle};await handle.whenRendered();await viewer.navigate({kind:'fit-workarea'});
  },{text,writable,allowed,files});
  return {page,fixture:page.locator('#relation-fixture')};
@@ -42,7 +42,7 @@ async function openMenu(page,name='Purchases',view='Sales'){
   if(!element)throw Error('Missing rendered relation');
   const b=h.surface.getBoundingClientRect();element.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:b.x+b.width/2,clientY:b.y+b.height/2}));
  },{name,view});
- const menu=page.locator('#relation-fixture .ddn-designer-menu');await menu.waitFor();return menu;
+ const menu=page.locator('#relation-fixture .sbn-designer-menu');await menu.waitFor();return menu;
 }
 async function toggle(page,label,{name='Purchases',view='Sales'}={}){
  const before=await source(page),menu=await openMenu(page,name,view);await menu.getByRole('menuitemcheckbox',{name:label,exact:true}).click();
@@ -75,11 +75,11 @@ test('each context toggle is one undoable source edit and the result survives sa
  const expected=(await state(page)).appearance;
  await page.evaluate(async()=>{
   const f=relationFixture,files=await Promise.all((await f.designer.save()).map(async a=>({id:a.name,text:await a.blob.text(),encoding:'utf-8',revision:'saved',writable:true})));
-  const opened=await f.viewer.open({entry:'main.ddn',files});if(!opened.snapshot)throw Error(JSON.stringify(opened.diagnostics));await f.handle.whenRendered();
+  const opened=await f.viewer.open({entry:'main.sbnd',files});if(!opened.snapshot)throw Error(JSON.stringify(opened.diagnostics));await f.handle.whenRendered();
  });
  const after=await state(page);assert.equal(after.caption,'');assert.deepEqual(after.appearance.label,expected.label);assert.deepEqual(after.appearance.legend,expected.legend);assert.match(after.legend,/Places order/);
  const svg=await page.evaluate(async()=>{const r=await relationFixture.viewer.capture({scope:{kind:'workarea'},format:'svg',extent:'content',stale:'reject',partial:'reject',includePreview:false});if(!r.ok)throw Error(JSON.stringify(r));return r.artifacts[0].blob.text();});
- assert.match(svg,/RELATIONSHIP KEY/);assert.match(svg,/Places order/);assert.doesNotMatch(svg,/ddn-designer-menu/);
+ assert.match(svg,/RELATIONSHIP KEY/);assert.match(svg,/Places order/);assert.doesNotMatch(svg,/sbn-designer-menu/);
 });
 
 test('toggles change only the selected appearance of a relation reused in another view',async t=>{
@@ -114,7 +114,7 @@ test('read-only occurrences disable the toggles and denied edits leave source un
  assert.equal(await source(readonly.page),initial);
  const denied=await session(t,{allowed:false}),deniedMenu=await openMenu(denied.page);
  await deniedMenu.getByRole('menuitemcheckbox',{name:'Label visible',exact:true}).click();
- await denied.fixture.locator('.ddn-viewer-status').filter({hasText:/not authorized|denied/i}).waitFor();
+ await denied.fixture.locator('.sbn-viewer-status').filter({hasText:/not authorized|denied/i}).waitFor();
  assert.equal(await source(denied.page),initial);assert.match((await state(denied.page)).caption,/Places order/);
 });
 
@@ -140,24 +140,24 @@ test('relation context menu supports arrow, Home/End and keyboard toggle activat
  await page.keyboard.press('End');assert.equal(await active(),'Delete');
  await page.keyboard.press('Home');assert.equal(await active(),'Label visible');assert.equal(await source(page),initial);
  await page.keyboard.press('Space');await page.waitForFunction(before=>relationFixture.runtime.sources().files[0].text!==before,initial);
- assert.equal((await state(page)).caption,'');assert.equal(await page.locator('#relation-fixture .ddn-designer-menu').count(),0);
+ assert.equal((await state(page)).caption,'');assert.equal(await page.locator('#relation-fixture .sbn-designer-menu').count(),0);
  const before=await source(page);await openMenu(page);await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
  await page.waitForFunction(before=>relationFixture.runtime.sources().files[0].text!==before,before);assert.equal((await state(page)).appearance.label.mode,'numbers');
- await openMenu(page);await page.keyboard.press('Escape');assert.equal(await page.locator('#relation-fixture .ddn-designer-menu').count(),0);
+ await openMenu(page);await page.keyboard.press('Escape');assert.equal(await page.locator('#relation-fixture .sbn-designer-menu').count(),0);
  assert.equal(await page.evaluate(()=>document.activeElement===relationFixture.handle.surface),true);
 });
 
 test('a selection-only relation in a nested view writes a relative reference and leaves the shared file untouched',async t=>{
  const shared='element Customer as entity\nelement Order as entity\nconnect Customer to Order as assoc named Purchases : Places order\n';
- const board='erd Sales\n    with\n        selection.include\n            item "../models/data.ddn"::Customer\n            item "../models/data.ddn"::Order\n            item "../models/data.ddn"::Purchases\n';
- const {page,fixture}=await session(t,{text:'include "models/data.ddn"\ninclude "views/board.ddn"\n',files:[{id:'models/data.ddn',text:shared,encoding:'utf-8',revision:'model',writable:false},{id:'views/board.ddn',text:board,encoding:'utf-8',revision:'view',writable:true}]});
+ const board='erd Sales\n    with\n        selection.include\n            item "../models/data.sbnd"::Customer\n            item "../models/data.sbnd"::Order\n            item "../models/data.sbnd"::Purchases\n';
+ const {page,fixture}=await session(t,{text:'include "models/data.sbnd"\ninclude "views/board.sbnd"\n',files:[{id:'models/data.sbnd',text:shared,encoding:'utf-8',revision:'model',writable:false},{id:'views/board.sbnd',text:board,encoding:'utf-8',revision:'view',writable:true}]});
  assert.equal((await state(page)).appearance,undefined);
  const menu=await openMenu(page);await menu.getByRole('menuitemcheckbox',{name:'Label visible',exact:true}).click();
- await page.waitForFunction(()=>relationFixture.runtime.sources().files.find(f=>f.id==='views/board.ddn').text.includes('label.visible'));
+ await page.waitForFunction(()=>relationFixture.runtime.sources().files.find(f=>f.id==='views/board.sbnd').text.includes('label.visible'));
  assert.equal((await state(page)).caption,'');
  const files=await page.evaluate(()=>relationFixture.runtime.sources().files);
- assert.equal(files.find(f=>f.id==='models/data.ddn').text,shared);
- assert.match(files.find(f=>f.id==='views/board.ddn').text,/use "\.\.\/models\/data.ddn"::"Purchases"/);
- await fixture.getByRole('button',{name:'Undo',exact:true}).click();await page.waitForFunction(board=>relationFixture.runtime.sources().files.find(f=>f.id==='views/board.ddn').text===board,board);
+ assert.equal(files.find(f=>f.id==='models/data.sbnd').text,shared);
+ assert.match(files.find(f=>f.id==='views/board.sbnd').text,/use "\.\.\/models\/data.sbnd"::"Purchases"/);
+ await fixture.getByRole('button',{name:'Undo',exact:true}).click();await page.waitForFunction(board=>relationFixture.runtime.sources().files.find(f=>f.id==='views/board.sbnd').text===board,board);
  assert.equal((await state(page)).appearance,undefined);
 });

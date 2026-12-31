@@ -1,8 +1,8 @@
-DDN RECIPE rrp.plan@1: Risk response plan
+SBN RECIPE rrp.plan@1: Risk response plan
 USE FOR: What will we do about each risk, who owns it, what starts it, and how far does the risk fall?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view ShopPlan as rrp.plan@1
     with
@@ -36,4 +36,4 @@ NOTES:
 - `actions` is one text with items separated by semicolons. `id`, `owner`, `trigger`, `accepted_by`, `evidence` are text, never checked.
 - Warnings: accept with no `accepted_by`, actions with no owner, no trigger, after above before, closed with no evidence. Nothing is scored or approved.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

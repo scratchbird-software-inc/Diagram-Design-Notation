@@ -4,13 +4,13 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGraphFixture, graphFixtureProfiles, graphSemanticEndpointSource } from './graph-profiles.fixtures.mjs';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const output = process.env.DDN_BUILD_ROOT ?? resolve(root, '.work/builds/ddn');
-const { records } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/model.js')));
-const { graphProfileIds, projectGraphProfile } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/graph-profiles.js')));
-const { validateSchema } = await import(pathToFileURL(join(output, 'ddn/packages/profiles/src/schema.js')));
-const { decodeSources } = await import(pathToFileURL(join(output, 'ddn/packages/language/src/index.js')));
-const { nodeGlyph, arrowMarker } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/graph-glyphs.js')));
-await (await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/role-icon-draw.js')))).loadRoleIcons();
+const output = process.env.SBN_BUILD_ROOT ?? resolve(root, '.work/builds/sbn');
+const { records } = await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/model.js')));
+const { graphProfileIds, projectGraphProfile } = await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/graph-profiles.js')));
+const { validateSchema } = await import(pathToFileURL(join(output, 'sbn/packages/profiles/src/schema.js')));
+const { decodeSources } = await import(pathToFileURL(join(output, 'sbn/packages/language/src/index.js')));
+const { nodeGlyph, arrowMarker } = await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/graph-glyphs.js')));
+await (await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/role-icon-draw.js')))).loadRoleIcons();
 function render(fixture, options = {}) {
     const all = records(fixture.snapshot), view = all.find(item => item.owner === 'view' && item.ref.id === fixture.view.id);
     const selected = new Set(fixture.view.selection.include.map(ref => ref.id));
@@ -117,7 +117,7 @@ test('inline interaction references display the target messages with original id
     fixture.document.views.push(child);
     fixture.definitions.push({ id: 'sender', name: 'Sender', role: 'object', category: 'element' }, { id: 'receiver', name: 'Receiver', role: 'object', category: 'element' }, { id: 'message', name: 'Call', title: 'Call', role: 'uml.message', category: 'relation', endpoints: [{ definition: { id: 'sender' } }, { definition: { id: 'receiver' } }], metadata: { x_message: { sort: 'synch' } } });
     const result = render(fixture), childMessage = result.entries.find(e => e.item.occurrence.includes(':inline:') && e.item.target.id === 'message');
-    assert.ok(childMessage); assert.ok(childMessage.item.transform[0] > 0); assert.ok(childMessage.item.clip); assert.equal(childMessage.item.target.file, 'main.ddn'); assert.ok(texts(result).includes('ref Interaction'));
+    assert.ok(childMessage); assert.ok(childMessage.item.transform[0] > 0); assert.ok(childMessage.item.clip); assert.equal(childMessage.item.target.file, 'main.sbnd'); assert.ok(texts(result).includes('ref Interaction'));
 });
 test('recursive inline references report incomplete coverage instead of recursing indefinitely', () => {
     const fixture = createGraphFixture('uml.interaction_overview@2'), owner = fixture.definitions.find(d => d.role === 'flow.process'); owner.metadata.x_subdiagram = { view: fixture.view.name, display: 'inline' };
@@ -126,7 +126,7 @@ test('recursive inline references report incomplete coverage instead of recursin
 test('inline projection delegates to the installed cross-family projector with recursion context', () => {
     const fixture = createGraphFixture('uml.interaction_overview@2'), owner = fixture.definitions.find(d => d.role === 'flow.process'); owner.metadata.x_subdiagram = { view: 'Records', display: 'inline' }; fixture.document.views.push({ id: 'records-view', name: 'Records', profile: 'table.records@1' });
     let called = false;
-    const result = render(fixture, { projectInline(snapshot, targetView, bounds, ancestors) { called = true; assert.equal(snapshot, fixture.snapshot); assert.equal(targetView.record.profile, 'table.records@1'); assert.ok(ancestors.includes(JSON.stringify(['main.ddn', 'view']))); const item = { occurrence: 'inline-table', target: targetView.ref, view: targetView.ref, layer: 'content', bounds: { x: 0, y: 0, width: 300, height: 100 }, transform: [1,0,0,1,0,0], primitives: [{ kind: 'text', runs: [{ text: 'Resolved table data', x: 5, y: 20, fontKey: 'sans', style: { 'font-size': 14 } }] }], hitTargets: [], accessible: { role: 'graphics-object', label: 'Resolved table data' }, evidence: 'current' }; return { entries: [{ item, definition: targetView, view: targetView, effective: {} }], diagnostics: [], unavailable: [] }; } });
+    const result = render(fixture, { projectInline(snapshot, targetView, bounds, ancestors) { called = true; assert.equal(snapshot, fixture.snapshot); assert.equal(targetView.record.profile, 'table.records@1'); assert.ok(ancestors.includes(JSON.stringify(['main.sbnd', 'view']))); const item = { occurrence: 'inline-table', target: targetView.ref, view: targetView.ref, layer: 'content', bounds: { x: 0, y: 0, width: 300, height: 100 }, transform: [1,0,0,1,0,0], primitives: [{ kind: 'text', runs: [{ text: 'Resolved table data', x: 5, y: 20, fontKey: 'sans', style: { 'font-size': 14 } }] }], hitTargets: [], accessible: { role: 'graphics-object', label: 'Resolved table data' }, evidence: 'current' }; return { entries: [{ item, definition: targetView, view: targetView, effective: {} }], diagnostics: [], unavailable: [] }; } });
     assert.equal(called, true); assert.equal(result.unavailable.length, 0); assert.ok(texts(result).includes('Resolved table data'));
 });
 test('frozen inline views use only declared image artifacts and never substitute live data', () => {
@@ -134,7 +134,7 @@ test('frozen inline views use only declared image artifacts and never substitute
     const missing = render(fixture); assert.ok(missing.unavailable.some(value => value.startsWith('inline-snapshot:')));
     fixture.document.assets = [{ id: 'snap', name: 'Snapshot', media_type: 'image/svg+xml', path: 'snap.svg' }];
     const result = render(fixture, { projectInline() { throw new Error('Frozen display must not project live data'); } });
-    const image = result.entries.flatMap(entry => entry.item.primitives).find(p => p.kind === 'image'); assert.equal(image.assetId, JSON.stringify(['main.ddn', 'snap'])); assert.ok(texts(result).includes('Frozen 2026-10-23T12:00:00Z'));
+    const image = result.entries.flatMap(entry => entry.item.primitives).find(p => p.kind === 'image'); assert.equal(image.assetId, JSON.stringify(['main.sbnd', 'snap'])); assert.ok(texts(result).includes('Frozen 2026-10-23T12:00:00Z'));
 });
 test('self relations retain visible loop geometry and matching bounds', () => {
     const fixture = createGraphFixture('state.flat@1'), node = fixture.definitions.find(d => d.role === 'state.state'), loop = { id: 'loop', name: 'tick', category: 'relation', role: 'state.transition', endpoints: [{ definition: { id: node.id } }, { definition: { id: node.id } }], metadata: { x_transition: { event: 'tick', guard: 'ready', effect: 'run' } } }; fixture.definitions.push(loop); fixture.view.selection.include.push({ id: loop.id });
@@ -152,8 +152,8 @@ test('ISO flow terminals differ from UML activity finals, and SDL timer markers 
     assert.equal(nodeGlyph('flow.end', {}, bounds, { title: 'End', profile: 'uml.activity@2' })[0].kind, 'ellipse');
     assert.ok(nodeGlyph('sdl.set', { metadata: { x_sdl: { duration: '10 ms' } } }, bounds, { title: 'Set', profile: 'sdl.process@1' }).some(p => p.kind === 'text' && p.runs.some(run => run.text.includes('10 ms'))));
 });
-test('new DDN source preserves semantic composition/navigation and explicit crowfoot property marks', () => {
-    const decoded = decodeSources({ entry: 'main.ddn', files: [{ id: 'main.ddn', text: graphSemanticEndpointSource, revision: '1', writable: true, encoding: 'utf-8' }] });
+test('new SBN source preserves semantic composition/navigation and explicit crowfoot property marks', () => {
+    const decoded = decodeSources({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text: graphSemanticEndpointSource, revision: '1', writable: true, encoding: 'utf-8' }] });
     assert.equal(decoded.syntaxValid, true, JSON.stringify(decoded.diagnostics)); assert.deepEqual(validateSchema('bundle', decoded.normalized), []);
     const fixture = createGraphFixture('uml.structure@2'); fixture.snapshot.normalized = decoded.normalized; fixture.document = decoded.normalized.files[0].document; fixture.definitions = fixture.document.definitions; fixture.view = fixture.document.views[0];
     const uml = render(fixture), composition = uml.entries.find(entry => entry.definition.record.name === 'Contains');

@@ -1,8 +1,8 @@
-DDN RECIPE panels.venn@1: Venn diagram
+SBN RECIPE panels.venn@1: Venn diagram
 USE FOR: Shows which items belong to one group, the other group, or both.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 element Chess as note : Chess club
     with
@@ -72,4 +72,4 @@ NOTES:
 - The view lists one panels item per set: target / id is the set note's id, kind text.
 - Set ids in x_sets must match the x_record id exactly. Do not place items by position.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

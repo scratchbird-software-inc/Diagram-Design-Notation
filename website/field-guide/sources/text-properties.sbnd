@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:main"
     with
@@ -30,9 +30,9 @@ publication "publication:main"
             visible true
 
 
-element "ddn.fieldguide.textprops::model.invoice" as "service"
+element "sbn.fieldguide.textprops::model.invoice" as "service"
     with
-        id "ddn.fieldguide.textprops::model.invoice"
+        id "sbn.fieldguide.textprops::model.invoice"
         title "Invoice gateway"
         notes
             item
@@ -47,9 +47,9 @@ element "ddn.fieldguide.textprops::model.invoice" as "service"
                 format "plain"
 
 
-element "ddn.fieldguide.textprops::model.ledger" as "database"
+element "sbn.fieldguide.textprops::model.ledger" as "database"
     with
-        id "ddn.fieldguide.textprops::model.ledger"
+        id "sbn.fieldguide.textprops::model.ledger"
         title "Ledger archive"
         notes
             item
@@ -64,9 +64,9 @@ element "ddn.fieldguide.textprops::model.ledger" as "database"
                 format "plain"
 
 
-element "ddn.fieldguide.textprops::model.legacy" as "queue"
+element "sbn.fieldguide.textprops::model.legacy" as "queue"
     with
-        id "ddn.fieldguide.textprops::model.legacy"
+        id "sbn.fieldguide.textprops::model.legacy"
         title "Legacy export (retired)"
         notes
             item
@@ -80,48 +80,48 @@ element "ddn.fieldguide.textprops::model.legacy" as "queue"
                 format "plain"
 
 
-relation "ddn.fieldguide.textprops::model.posts" as "flow"
+relation "sbn.fieldguide.textprops::model.posts" as "flow"
     with
-        id "ddn.fieldguide.textprops::model.posts"
+        id "sbn.fieldguide.textprops::model.posts"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.textprops::model.invoice"
+                    id "sbn.fieldguide.textprops::model.invoice"
             item
                 definition
-                    id "ddn.fieldguide.textprops::model.ledger"
+                    id "sbn.fieldguide.textprops::model.ledger"
 
 
-relation "ddn.fieldguide.textprops::model.fed" as "flow"
+relation "sbn.fieldguide.textprops::model.fed" as "flow"
     with
-        id "ddn.fieldguide.textprops::model.fed"
+        id "sbn.fieldguide.textprops::model.fed"
         title "transfers data to"
         endpoints
             item
                 definition
-                    id "ddn.fieldguide.textprops::model.legacy"
+                    id "sbn.fieldguide.textprops::model.legacy"
             item
                 definition
-                    id "ddn.fieldguide.textprops::model.invoice"
+                    id "sbn.fieldguide.textprops::model.invoice"
 
 
-view "main" as "ddn@1"
+view "main" as "sbn@1"
     with
         id "main"
         title "Portable text properties"
         selection
             include
                 item
-                    id "ddn.fieldguide.textprops::model.invoice"
+                    id "sbn.fieldguide.textprops::model.invoice"
                 item
-                    id "ddn.fieldguide.textprops::model.ledger"
+                    id "sbn.fieldguide.textprops::model.ledger"
                 item
-                    id "ddn.fieldguide.textprops::model.legacy"
+                    id "sbn.fieldguide.textprops::model.legacy"
                 item
-                    id "ddn.fieldguide.textprops::model.posts"
+                    id "sbn.fieldguide.textprops::model.posts"
                 item
-                    id "ddn.fieldguide.textprops::model.fed"
+                    id "sbn.fieldguide.textprops::model.fed"
         layout
             center "pins"
             algorithm "auto"
@@ -130,36 +130,36 @@ view "main" as "ddn@1"
         publication
             id "publication:main"
 
-    use "ddn.fieldguide.textprops::model.invoice" named "appearance:main:ddn.fieldguide.textprops::model.invoice"
+    use "sbn.fieldguide.textprops::model.invoice" named "appearance:main:sbn.fieldguide.textprops::model.invoice"
         with
-            id "appearance:main:ddn.fieldguide.textprops::model.invoice"
+            id "appearance:main:sbn.fieldguide.textprops::model.invoice"
             text
                 weight 700
                 variant "small_caps"
 
-    use "ddn.fieldguide.textprops::model.ledger" named "appearance:main:ddn.fieldguide.textprops::model.ledger"
+    use "sbn.fieldguide.textprops::model.ledger" named "appearance:main:sbn.fieldguide.textprops::model.ledger"
         with
-            id "appearance:main:ddn.fieldguide.textprops::model.ledger"
+            id "appearance:main:sbn.fieldguide.textprops::model.ledger"
             text
                 weight 500
                 color "#1a5fb4"
                 italic true
 
-    use "ddn.fieldguide.textprops::model.legacy" named "appearance:main:ddn.fieldguide.textprops::model.legacy"
+    use "sbn.fieldguide.textprops::model.legacy" named "appearance:main:sbn.fieldguide.textprops::model.legacy"
         with
-            id "appearance:main:ddn.fieldguide.textprops::model.legacy"
+            id "appearance:main:sbn.fieldguide.textprops::model.legacy"
             text
                 weight 500
                 decoration "strike"
 
-    use "ddn.fieldguide.textprops::model.posts" named "appearance:main:ddn.fieldguide.textprops::model.posts"
+    use "sbn.fieldguide.textprops::model.posts" named "appearance:main:sbn.fieldguide.textprops::model.posts"
         with
-            id "appearance:main:ddn.fieldguide.textprops::model.posts"
+            id "appearance:main:sbn.fieldguide.textprops::model.posts"
             text
                 weight 500
 
-    use "ddn.fieldguide.textprops::model.fed" named "appearance:main:ddn.fieldguide.textprops::model.fed"
+    use "sbn.fieldguide.textprops::model.fed" named "appearance:main:sbn.fieldguide.textprops::model.fed"
         with
-            id "appearance:main:ddn.fieldguide.textprops::model.fed"
+            id "appearance:main:sbn.fieldguide.textprops::model.fed"
             text
                 weight 500

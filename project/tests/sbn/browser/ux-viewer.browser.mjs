@@ -6,12 +6,12 @@ import { resolve, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const modules = join(process.env.DDN_BUILD_ROOT ?? resolve(root, '.work/builds/ddn'), 'ddn/packages');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const modules = join(process.env.SBN_BUILD_ROOT ?? resolve(root, '.work/builds/sbn'), 'sbn/packages');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const { chromium } = await import(pathToFileURL(join(tool, 'index.mjs')));
 let server, browser, page, origin;
 const errors = [];
-const source = `workarea Studio as ddn
+const source = `workarea Studio as sbn
     with
         background.color "#eee9df"
         background.texture
@@ -23,13 +23,13 @@ const source = `workarea Studio as ddn
 element Customer as object : Customer
 element Order as object : Order
 element Remote as note : Remote note
-view First as ddn@1 : First view
+view First as sbn@1 : First view
     with
         background.color "#fff1cc"
     use Customer
     use Order
     connect Customer to Order as assoc
-view Second as ddn@1 : Second view
+view Second as sbn@1 : Second view
     with
         background.color "#e0f2ff"
     use Remote
@@ -67,7 +67,7 @@ async function setup(text = source) {
             if (!result.ok) throw Error(JSON.stringify(result));
             return result.artifacts[0].blob.text();
         };
-        const result = await viewer.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true }] });
+        const result = await viewer.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true }] });
         await handle.whenRendered();
         return { loaded: !!result.snapshot, diagnostics: handle.diagnostics() };
     }, text);
@@ -76,22 +76,22 @@ async function setup(text = source) {
 }
 
 test('blank-canvas guidance stays read-only and requests host actions through DOM events', async () => {
-    await setup('view Main as ddn@1 : Untitled diagram\n');
+    await setup('view Main as sbn@1 : Untitled diagram\n');
     assert.equal(await page.getByRole('group', { name: 'Zoom', exact: true }).count(), 1);
-    assert.equal(await page.locator('.ddn-viewer-hint').getByRole('button', { name: 'Add an element', exact: true }).count(), 0);
-    assert.equal(await page.locator('.ddn-viewer-hint').getByRole('button', { name: 'Choose diagram type…', exact: true }).count(), 0);
+    assert.equal(await page.locator('.sbn-viewer-hint').getByRole('button', { name: 'Add an element', exact: true }).count(), 0);
+    assert.equal(await page.locator('.sbn-viewer-hint').getByRole('button', { name: 'Choose diagram type…', exact: true }).count(), 0);
     await page.evaluate(() => {
         window.actions = [];
-        fixture.handle.container.addEventListener('ddn:action', event => actions.push(event.detail.action));
-        document.addEventListener('ddn:open-sample', () => actions.push('sample-host'));
+        fixture.handle.container.addEventListener('sbn:action', event => actions.push(event.detail.action));
+        document.addEventListener('sbn:open-sample', () => actions.push('sample-host'));
     });
     await page.getByRole('button', { name: 'Open a sample…', exact: true }).click();
     assert.deepEqual(await page.evaluate(() => [...actions].sort()), ['open-sample', 'sample-host']);
-    await page.evaluate(() => fixture.handle.container.setAttribute('data-ddn-editing', ''));
+    await page.evaluate(() => fixture.handle.container.setAttribute('data-sbn-editing', ''));
     await page.getByRole('button', { name: 'Choose diagram type…', exact: true }).click();
     assert.equal(await page.evaluate(() => actions.at(-1)), 'choose-view-type');
-    assert.equal(await page.locator('.ddn-viewer-hint').getByRole('button', {name: 'Open a sample…', exact: true}).count(), 0);
-    assert.equal(await page.evaluate(() => fixture.runtime.sources().files[0].text), 'view Main as ddn@1 : Untitled diagram\n');
+    assert.equal(await page.locator('.sbn-viewer-hint').getByRole('button', {name: 'Open a sample…', exact: true}).count(), 0);
+    assert.equal(await page.evaluate(() => fixture.runtime.sources().files[0].text), 'view Main as sbn@1 : Untitled diagram\n');
 });
 
 test('expansion isolates view paper, restores navigation, and never changes semantic scene or exports', async () => {
@@ -101,14 +101,14 @@ test('expansion isolates view paper, restores navigation, and never changes sema
         const original = await capture(), before = handle.viewport(), scene = JSON.stringify(handle.scene()), text = runtime.sources().files[0].text;
         const [first, second] = handle.scene().views;
         await viewer.navigate({ kind: 'expand-view', target: first.ref });
-        const expanded = { ref: handle.expanded().id, paper: getComputedStyle(handle.stage).backgroundColor, texture: !!handle.surface.querySelector('[data-ddn-background]'), groups: [...handle.surface.querySelectorAll('[data-occurrence]')].filter(group => getComputedStyle(group).display !== 'none').map(group => group.getAttribute('data-in-expanded')) };
+        const expanded = { ref: handle.expanded().id, paper: getComputedStyle(handle.stage).backgroundColor, texture: !!handle.surface.querySelector('[data-sbn-background]'), groups: [...handle.surface.querySelectorAll('[data-occurrence]')].filter(group => getComputedStyle(group).display !== 'none').map(group => group.getAttribute('data-in-expanded')) };
         const exportExpanded = await capture();
         await viewer.navigate({ kind: 'fit-view', target: second.ref });
         const secondPaper = getComputedStyle(handle.stage).backgroundColor;
         await viewer.navigate({ kind: 'back' });
         const back = handle.expanded().id;
         await viewer.navigate({ kind: 'restore' });
-        return { original, exportExpanded, expanded, secondPaper, back, first: first.ref.id, sameScene: scene === JSON.stringify(handle.scene()), sameText: text === runtime.sources().files[0].text, restored: handle.viewport(), before, textureRestored: !!handle.surface.querySelector('[data-ddn-background]') };
+        return { original, exportExpanded, expanded, secondPaper, back, first: first.ref.id, sameScene: scene === JSON.stringify(handle.scene()), sameText: text === runtime.sources().files[0].text, restored: handle.viewport(), before, textureRestored: !!handle.surface.querySelector('[data-sbn-background]') };
     });
     assert.equal(evidence.expanded.ref, evidence.first);
     assert.equal(evidence.expanded.paper, 'rgb(255, 241, 204)');
@@ -125,15 +125,15 @@ test('expansion isolates view paper, restores navigation, and never changes sema
 test('mini-cards preserve complete export content and allow keyboard expansion', async () => {
     await setup();
     const before = await page.evaluate(async () => { const text = await capture(); fixture.viewer.setViewport({ ...fixture.handle.viewport(), zoom: .05 }); return text; });
-    assert.equal(await page.locator('.ddn-mini-card').count(), 2);
-    assert.equal(await page.locator('.ddn-viewer-stage > svg').getAttribute('data-lod'), 'mini');
+    assert.equal(await page.locator('.sbn-mini-card').count(), 2);
+    assert.equal(await page.locator('.sbn-viewer-stage > svg').getAttribute('data-lod'), 'mini');
     assert.equal(await page.evaluate(() => capture()), before);
-    assert.doesNotMatch(before, /ddn-mini-card|ddn-hit/);
-    await page.locator('.ddn-mini-card').first().focus(); await page.keyboard.press('Enter');
+    assert.doesNotMatch(before, /sbn-mini-card|sbn-hit/);
+    await page.locator('.sbn-mini-card').first().focus(); await page.keyboard.press('Enter');
     await page.getByRole('button', { name: 'Shrink to workarea', exact: true }).waitFor();
-    assert.equal(await page.locator('.ddn-mini-card').count(), 0);
+    assert.equal(await page.locator('.sbn-mini-card').count(), 0);
     await page.getByRole('button', { name: 'Shrink to workarea', exact: true }).click();
-    assert.equal(await page.locator('.ddn-mini-card').count(), 2);
+    assert.equal(await page.locator('.sbn-mini-card').count(), 2);
 });
 
 test('wheel and pinch anchor correctly in letterboxed SVGs and history restores the pre-gesture camera', async () => {
@@ -145,10 +145,10 @@ test('wheel and pinch anchor correctly in letterboxed SVGs and history restores 
         const anchor = handle.toWorld(x, y), before = handle.viewport();
         svg.dispatchEvent(new WheelEvent('wheel', { clientX: x, clientY: y, deltaY: -100, bubbles: true, cancelable: true }));
         const after = handle.toWorld(x, y), percentage = Math.round(Math.min(rect.width / 1000, rect.height / 100) * handle.viewport().zoom * 100) + '%';
-        const readout = document.querySelector('.ddn-zoom-readout').textContent;
+        const readout = document.querySelector('.sbn-zoom-readout').textContent;
         await viewer.navigate({ kind: 'back' }); const wheelBack = handle.viewport();
         const gestures = [];
-        handle.container.addEventListener('ddn:gesture', event => gestures.push(event.detail.gesture));
+        handle.container.addEventListener('sbn:gesture', event => gestures.push(event.detail.gesture));
         const pointer = (type, id, px, py) => svg.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', button: 0, clientX: px, clientY: py, bubbles: true }));
         const midX = x + 50, midY = y;
         const pinchAnchor = handle.toWorld(midX, midY);
@@ -170,11 +170,11 @@ test('wheel and pinch anchor correctly in letterboxed SVGs and history restores 
 
 test('connections have selectable hit paths and readable endpoint names, with status tooltips on elements', async () => {
     await setup();
-    assert.ok(await page.locator('.ddn-hit').count());
+    assert.ok(await page.locator('.sbn-hit').count());
     assert.ok(await page.locator('[data-status-dot] > title').count());
-    assert.equal(await page.locator('.ddn-viewer-outline').getByRole('button', { name: 'Customer → Order', exact: true }).count(), 1);
+    assert.equal(await page.locator('.sbn-viewer-outline').getByRole('button', { name: 'Customer → Order', exact: true }).count(), 1);
     const selected = await page.evaluate(() => {
-        const { handle, runtime } = fixture, hit = handle.surface.querySelector('.ddn-hit'), source = runtime.sources().files[0].text;
+        const { handle, runtime } = fixture, hit = handle.surface.querySelector('.sbn-hit'), source = runtime.sources().files[0].text;
         hit.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         return { relation: !!handle.selectedEntry().definition.record.endpoints, sameSource: source === runtime.sources().files[0].text, vectorEffect: hit.getAttribute('vector-effect') };
     });
@@ -183,7 +183,7 @@ test('connections have selectable hit paths and readable endpoint names, with st
 
 test('data views keep their full source values and do not show an empty graph prompt', async () => {
     await setup('data Report\n    id.description\n    1."A long description that remains complete in CSV output"\nview Records as table.records@1\n    with\n        projection.options\n            records Report\n            columns\n                item\n                    id id\n                    label Identifier\n                item\n                    id description\n                    label Description\n            missing gap\n');
-    assert.equal(await page.locator('.ddn-viewer-hint').count(), 0);
+    assert.equal(await page.locator('.sbn-viewer-hint').count(), 0);
     const evidence = await page.evaluate(async () => {
         const { viewer, handle } = fixture, view = handle.scene().views[0];
         await viewer.navigate({ kind: 'expand-view', target: view.ref });
@@ -193,5 +193,5 @@ test('data views keep their full source values and do not show an empty graph pr
     });
     assert.deepEqual(evidence.bounds, evidence.frame);
     assert.match(evidence.csv, /A long description that remains complete in CSV output/);
-    assert.equal(await page.locator('.ddn-viewer-hint').count(), 0);
+    assert.equal(await page.locator('.sbn-viewer-hint').count(), 0);
 });

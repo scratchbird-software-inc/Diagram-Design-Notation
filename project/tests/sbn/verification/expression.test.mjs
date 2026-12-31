@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const x=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/expression.js')));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const x=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/expression.js')));
 const {parseExpression,evaluate,freeSymbols,dependencyOrder,formatNumber}=x;
 
 const ast=t=>{const r=parseExpression(t);assert.equal(r.ok,true,t+' '+JSON.stringify(r.error));return r.ast;};

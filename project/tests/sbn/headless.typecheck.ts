@@ -1,5 +1,5 @@
 /** Checked separately with ES2022 only, no DOM or Node ambient libraries. */
-import type { Runtime, ModelSnapshot, Ref, ScenePatch } from '@ddn/types';
+import type { Runtime, ModelSnapshot, Ref, ScenePatch } from '@sbn/types';
 declare const runtime: Runtime;
 declare const snapshot: ModelSnapshot;
 declare const ref: Ref;

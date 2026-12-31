@@ -1,8 +1,8 @@
-DDN RECIPE spag.diagram@1: Spaghetti diagram
+SBN RECIPE spag.diagram@1: Spaghetti diagram
 USE FOR: Which way did people or goods travel over a floor plan, and how long is each route?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Room as spag.diagram@1
     with
@@ -48,4 +48,4 @@ NOTES:
 - `spag_scale` is how many `spag_unit` one drawing unit is. Without them lengths are in drawing units, uncalibrated.
 - A table gives steps, places and length per alternative. None is called best.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

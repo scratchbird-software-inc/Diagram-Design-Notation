@@ -24,7 +24,7 @@ export interface PdStray {
     readonly title: string;
     readonly what: 'container' | 'relation';
 }
-export type PdCode = 'DDN-PDISCOVERY-KIND' | 'DDN-PDISCOVERY-EVENT' | 'DDN-PDISCOVERY-OUTSIDE' | 'DDN-PDISCOVERY-SIMILAR' | 'DDN-PDISCOVERY-TIE' | 'DDN-PDISCOVERY-DUPLICATE' | 'DDN-PDISCOVERY-LIMIT' | 'DDN-PDISCOVERY-EMPTY';
+export type PdCode = 'SBN-PDISCOVERY-KIND' | 'SBN-PDISCOVERY-EVENT' | 'SBN-PDISCOVERY-OUTSIDE' | 'SBN-PDISCOVERY-SIMILAR' | 'SBN-PDISCOVERY-TIE' | 'SBN-PDISCOVERY-DUPLICATE' | 'SBN-PDISCOVERY-LIMIT' | 'SBN-PDISCOVERY-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface PdIssue {
     readonly code: PdCode;

@@ -134,7 +134,7 @@ All come from the conformance cases `cte-*`, tested by `rendering-control-eviden
 
 ## Open points for the owner
 
-1. **Words in other languages.** The words drawn inside the picture (`Controls`, `Evidence`, `Scope:`, the labels `Version`, `Scope`, `Date`, `Source`, `Owner` and `Note`, the words `evidenced by`, and the words of the caption) are fixed English words in the drawing. A reader's language is not yet applied to them; DDN has
+1. **Words in other languages.** The words drawn inside the picture (`Controls`, `Evidence`, `Scope:`, the labels `Version`, `Scope`, `Date`, `Source`, `Owner` and `Note`, the words `evidenced by`, and the words of the caption) are fixed English words in the drawing. A reader's language is not yet applied to them; SBN has
    no general way to translate words drawn inside a picture (the same open point as for the earlier types). The review words themselves are the fixed words of the notation.
 2. **No routing.** Straight lines may cross each other. The numbered list therefore always names every mapping.
 3. **A badge in a very crowded picture** may still touch another badge, a card or another line when every candidate place was taken (section 8).

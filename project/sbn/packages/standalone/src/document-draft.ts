@@ -2,7 +2,7 @@ import type {SourceSet} from '../../types/src/core.js';
 
 export interface DraftAsset {id: string; mime: string; base64: string}
 export interface DocumentDraft extends SourceSet {version: 1; savedAt: string; assets: readonly DraftAsset[]}
-export const DRAFT_KEY = 'ddn.designer.draft.v1';
+export const DRAFT_KEY = 'sbn.designer.draft.v1';
 
 export function encodeDraftAsset(id: string, mime: string, bytes: Uint8Array): DraftAsset {
     let binary = '';

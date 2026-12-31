@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:collaboration"
     with
@@ -27,139 +27,139 @@ publication "publication:collaboration"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.bpmn::quote.start" as "flow.start"
+element "sbn.examples.bpmn::quote.start" as "flow.start"
     with
-        id "ddn.examples.bpmn::quote.start"
+        id "sbn.examples.bpmn::quote.start"
         title "Start"
         metadata
             x_event
                 type "none"
 
 
-element "ddn.examples.bpmn::quote.request_quote" as "flow.process"
+element "sbn.examples.bpmn::quote.request_quote" as "flow.process"
     with
-        id "ddn.examples.bpmn::quote.request_quote"
+        id "sbn.examples.bpmn::quote.request_quote"
         title "Request quote"
 
 
-element "ddn.examples.bpmn::quote.decide" as "flow.gateway"
+element "sbn.examples.bpmn::quote.decide" as "flow.gateway"
     with
-        id "ddn.examples.bpmn::quote.decide"
+        id "sbn.examples.bpmn::quote.decide"
         title "Quote acceptable?"
         metadata
             x_gateway
                 type "exclusive"
 
 
-element "ddn.examples.bpmn::quote.failed" as "flow.end"
+element "sbn.examples.bpmn::quote.failed" as "flow.end"
     with
-        id "ddn.examples.bpmn::quote.failed"
+        id "sbn.examples.bpmn::quote.failed"
         title "Quote rejected"
         metadata
             x_event
                 type "error"
 
 
-element "ddn.examples.bpmn::quote.receive" as "flow.start"
+element "sbn.examples.bpmn::quote.receive" as "flow.start"
     with
-        id "ddn.examples.bpmn::quote.receive"
+        id "sbn.examples.bpmn::quote.receive"
         title "Request received"
         metadata
             x_event
                 type "message"
 
 
-element "ddn.examples.bpmn::quote.prepare_quote" as "flow.process"
+element "sbn.examples.bpmn::quote.prepare_quote" as "flow.process"
     with
-        id "ddn.examples.bpmn::quote.prepare_quote"
+        id "sbn.examples.bpmn::quote.prepare_quote"
         title "Prepare quote"
 
 
-element "ddn.examples.bpmn::quote.sent" as "flow.end"
+element "sbn.examples.bpmn::quote.sent" as "flow.end"
     with
-        id "ddn.examples.bpmn::quote.sent"
+        id "sbn.examples.bpmn::quote.sent"
         title "Quote sent"
         metadata
             x_event
                 type "message"
 
 
-relation "ddn.examples.bpmn::quote.begin" as "uml.flow"
+relation "sbn.examples.bpmn::quote.begin" as "uml.flow"
     with
-        id "ddn.examples.bpmn::quote.begin"
+        id "sbn.examples.bpmn::quote.begin"
         title "begin"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::quote.start"
+                    id "sbn.examples.bpmn::quote.start"
             item
                 definition
-                    id "ddn.examples.bpmn::quote.request_quote"
+                    id "sbn.examples.bpmn::quote.request_quote"
 
 
-relation "ddn.examples.bpmn::quote.review" as "uml.flow"
+relation "sbn.examples.bpmn::quote.review" as "uml.flow"
     with
-        id "ddn.examples.bpmn::quote.review"
+        id "sbn.examples.bpmn::quote.review"
         title "review"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::quote.request_quote"
+                    id "sbn.examples.bpmn::quote.request_quote"
             item
                 definition
-                    id "ddn.examples.bpmn::quote.decide"
+                    id "sbn.examples.bpmn::quote.decide"
 
 
-relation "ddn.examples.bpmn::quote.reject" as "uml.flow"
+relation "sbn.examples.bpmn::quote.reject" as "uml.flow"
     with
-        id "ddn.examples.bpmn::quote.reject"
+        id "sbn.examples.bpmn::quote.reject"
         title "reject"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::quote.decide"
+                    id "sbn.examples.bpmn::quote.decide"
             item
                 definition
-                    id "ddn.examples.bpmn::quote.failed"
+                    id "sbn.examples.bpmn::quote.failed"
 
 
-relation "ddn.examples.bpmn::quote.intake" as "uml.flow"
+relation "sbn.examples.bpmn::quote.intake" as "uml.flow"
     with
-        id "ddn.examples.bpmn::quote.intake"
+        id "sbn.examples.bpmn::quote.intake"
         title "intake"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::quote.receive"
+                    id "sbn.examples.bpmn::quote.receive"
             item
                 definition
-                    id "ddn.examples.bpmn::quote.prepare_quote"
+                    id "sbn.examples.bpmn::quote.prepare_quote"
 
 
-relation "ddn.examples.bpmn::quote.deliver" as "uml.flow"
+relation "sbn.examples.bpmn::quote.deliver" as "uml.flow"
     with
-        id "ddn.examples.bpmn::quote.deliver"
+        id "sbn.examples.bpmn::quote.deliver"
         title "deliver"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::quote.prepare_quote"
+                    id "sbn.examples.bpmn::quote.prepare_quote"
             item
                 definition
-                    id "ddn.examples.bpmn::quote.sent"
+                    id "sbn.examples.bpmn::quote.sent"
 
 
-relation "ddn.examples.bpmn::quote.request" as "bpmn.messageflow"
+relation "sbn.examples.bpmn::quote.request" as "bpmn.messageflow"
     with
-        id "ddn.examples.bpmn::quote.request"
+        id "sbn.examples.bpmn::quote.request"
         title "quote request"
         endpoints
             item
                 definition
-                    id "ddn.examples.bpmn::quote.request_quote"
+                    id "sbn.examples.bpmn::quote.request_quote"
             item
                 definition
-                    id "ddn.examples.bpmn::quote.prepare_quote"
+                    id "sbn.examples.bpmn::quote.prepare_quote"
 
 
 view "collaboration" as "bpmn.basic@1"
@@ -169,31 +169,31 @@ view "collaboration" as "bpmn.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.bpmn::quote.start"
+                    id "sbn.examples.bpmn::quote.start"
                 item
-                    id "ddn.examples.bpmn::quote.request_quote"
+                    id "sbn.examples.bpmn::quote.request_quote"
                 item
-                    id "ddn.examples.bpmn::quote.decide"
+                    id "sbn.examples.bpmn::quote.decide"
                 item
-                    id "ddn.examples.bpmn::quote.failed"
+                    id "sbn.examples.bpmn::quote.failed"
                 item
-                    id "ddn.examples.bpmn::quote.receive"
+                    id "sbn.examples.bpmn::quote.receive"
                 item
-                    id "ddn.examples.bpmn::quote.prepare_quote"
+                    id "sbn.examples.bpmn::quote.prepare_quote"
                 item
-                    id "ddn.examples.bpmn::quote.sent"
+                    id "sbn.examples.bpmn::quote.sent"
                 item
-                    id "ddn.examples.bpmn::quote.begin"
+                    id "sbn.examples.bpmn::quote.begin"
                 item
-                    id "ddn.examples.bpmn::quote.review"
+                    id "sbn.examples.bpmn::quote.review"
                 item
-                    id "ddn.examples.bpmn::quote.reject"
+                    id "sbn.examples.bpmn::quote.reject"
                 item
-                    id "ddn.examples.bpmn::quote.intake"
+                    id "sbn.examples.bpmn::quote.intake"
                 item
-                    id "ddn.examples.bpmn::quote.deliver"
+                    id "sbn.examples.bpmn::quote.deliver"
                 item
-                    id "ddn.examples.bpmn::quote.request"
+                    id "sbn.examples.bpmn::quote.request"
         layout
             algorithm "layered"
             gap 80
@@ -203,78 +203,78 @@ view "collaboration" as "bpmn.basic@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.bpmn::collaboration.buyer"
+                id "sbn.examples.bpmn::collaboration.buyer"
                 name "Buyer"
                 members
                     item
-                        id "ddn.examples.bpmn::quote.start"
+                        id "sbn.examples.bpmn::quote.start"
                     item
-                        id "ddn.examples.bpmn::quote.request_quote"
+                        id "sbn.examples.bpmn::quote.request_quote"
                     item
-                        id "ddn.examples.bpmn::quote.decide"
+                        id "sbn.examples.bpmn::quote.decide"
                     item
-                        id "ddn.examples.bpmn::quote.failed"
+                        id "sbn.examples.bpmn::quote.failed"
             item
-                id "ddn.examples.bpmn::collaboration.seller"
+                id "sbn.examples.bpmn::collaboration.seller"
                 name "Seller"
                 members
                     item
-                        id "ddn.examples.bpmn::quote.receive"
+                        id "sbn.examples.bpmn::quote.receive"
                     item
-                        id "ddn.examples.bpmn::quote.prepare_quote"
+                        id "sbn.examples.bpmn::quote.prepare_quote"
                     item
-                        id "ddn.examples.bpmn::quote.sent"
+                        id "sbn.examples.bpmn::quote.sent"
         publication
             id "publication:collaboration"
 
-    use "ddn.examples.bpmn::quote.start" named "appearance:collaboration:ddn.examples.bpmn::quote.start"
+    use "sbn.examples.bpmn::quote.start" named "appearance:collaboration:sbn.examples.bpmn::quote.start"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.start"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.start"
 
-    use "ddn.examples.bpmn::quote.request_quote" named "appearance:collaboration:ddn.examples.bpmn::quote.request_quote"
+    use "sbn.examples.bpmn::quote.request_quote" named "appearance:collaboration:sbn.examples.bpmn::quote.request_quote"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.request_quote"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.request_quote"
 
-    use "ddn.examples.bpmn::quote.decide" named "appearance:collaboration:ddn.examples.bpmn::quote.decide"
+    use "sbn.examples.bpmn::quote.decide" named "appearance:collaboration:sbn.examples.bpmn::quote.decide"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.decide"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.decide"
 
-    use "ddn.examples.bpmn::quote.failed" named "appearance:collaboration:ddn.examples.bpmn::quote.failed"
+    use "sbn.examples.bpmn::quote.failed" named "appearance:collaboration:sbn.examples.bpmn::quote.failed"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.failed"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.failed"
 
-    use "ddn.examples.bpmn::quote.receive" named "appearance:collaboration:ddn.examples.bpmn::quote.receive"
+    use "sbn.examples.bpmn::quote.receive" named "appearance:collaboration:sbn.examples.bpmn::quote.receive"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.receive"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.receive"
 
-    use "ddn.examples.bpmn::quote.prepare_quote" named "appearance:collaboration:ddn.examples.bpmn::quote.prepare_quote"
+    use "sbn.examples.bpmn::quote.prepare_quote" named "appearance:collaboration:sbn.examples.bpmn::quote.prepare_quote"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.prepare_quote"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.prepare_quote"
 
-    use "ddn.examples.bpmn::quote.sent" named "appearance:collaboration:ddn.examples.bpmn::quote.sent"
+    use "sbn.examples.bpmn::quote.sent" named "appearance:collaboration:sbn.examples.bpmn::quote.sent"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.sent"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.sent"
 
-    use "ddn.examples.bpmn::quote.begin" named "appearance:collaboration:ddn.examples.bpmn::quote.begin"
+    use "sbn.examples.bpmn::quote.begin" named "appearance:collaboration:sbn.examples.bpmn::quote.begin"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.begin"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.begin"
 
-    use "ddn.examples.bpmn::quote.review" named "appearance:collaboration:ddn.examples.bpmn::quote.review"
+    use "sbn.examples.bpmn::quote.review" named "appearance:collaboration:sbn.examples.bpmn::quote.review"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.review"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.review"
 
-    use "ddn.examples.bpmn::quote.reject" named "appearance:collaboration:ddn.examples.bpmn::quote.reject"
+    use "sbn.examples.bpmn::quote.reject" named "appearance:collaboration:sbn.examples.bpmn::quote.reject"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.reject"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.reject"
 
-    use "ddn.examples.bpmn::quote.intake" named "appearance:collaboration:ddn.examples.bpmn::quote.intake"
+    use "sbn.examples.bpmn::quote.intake" named "appearance:collaboration:sbn.examples.bpmn::quote.intake"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.intake"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.intake"
 
-    use "ddn.examples.bpmn::quote.deliver" named "appearance:collaboration:ddn.examples.bpmn::quote.deliver"
+    use "sbn.examples.bpmn::quote.deliver" named "appearance:collaboration:sbn.examples.bpmn::quote.deliver"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.deliver"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.deliver"
 
-    use "ddn.examples.bpmn::quote.request" named "appearance:collaboration:ddn.examples.bpmn::quote.request"
+    use "sbn.examples.bpmn::quote.request" named "appearance:collaboration:sbn.examples.bpmn::quote.request"
         with
-            id "appearance:collaboration:ddn.examples.bpmn::quote.request"
+            id "appearance:collaboration:sbn.examples.bpmn::quote.request"

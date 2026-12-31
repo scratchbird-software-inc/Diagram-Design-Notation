@@ -1,4 +1,4 @@
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { themeInfo } from '../../defaults/src/index.js';
 import { computeProcurement, procCaption, type ProcStatus } from '../../profiles/src/procurement.js';
 import { changed, mark, memberRecords, graphLabelBounds } from './graph-common.js';

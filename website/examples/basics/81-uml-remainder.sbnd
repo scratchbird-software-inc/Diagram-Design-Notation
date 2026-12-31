@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:objects"
     with
@@ -128,41 +128,41 @@ publication "publication:usecases"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.umlrem::obj.customer.customer_id" as "field"
+element "sbn.examples.umlrem::obj.customer.customer_id" as "field"
     with
-        id "ddn.examples.umlrem::obj.customer.customer_id"
+        id "sbn.examples.umlrem::obj.customer.customer_id"
         title "customer_id"
         properties
             datatype "string"
         content
             parent
-                id "ddn.examples.umlrem::obj.customer"
+                id "sbn.examples.umlrem::obj.customer"
             ordinal 0
             datatype "string"
 
 
-element "ddn.examples.umlrem::obj.customer.age" as "field"
+element "sbn.examples.umlrem::obj.customer.age" as "field"
     with
-        id "ddn.examples.umlrem::obj.customer.age"
+        id "sbn.examples.umlrem::obj.customer.age"
         title "age"
         properties
             datatype "number"
         content
             parent
-                id "ddn.examples.umlrem::obj.customer"
+                id "sbn.examples.umlrem::obj.customer"
             ordinal 1
             datatype "number"
 
 
-element "ddn.examples.umlrem::obj.customer" as "uml.class"
+element "sbn.examples.umlrem::obj.customer" as "uml.class"
     with
-        id "ddn.examples.umlrem::obj.customer"
+        id "sbn.examples.umlrem::obj.customer"
         title "Customer"
         members
             item
-                id "ddn.examples.umlrem::obj.customer.customer_id"
+                id "sbn.examples.umlrem::obj.customer.customer_id"
             item
-                id "ddn.examples.umlrem::obj.customer.age"
+                id "sbn.examples.umlrem::obj.customer.age"
         data
             columns
                 item
@@ -200,39 +200,39 @@ element "ddn.examples.umlrem::obj.customer" as "uml.class"
                     item null
 
 
-element "ddn.examples.umlrem::obj.ada.customer_id" as "field"
+element "sbn.examples.umlrem::obj.ada.customer_id" as "field"
     with
-        id "ddn.examples.umlrem::obj.ada.customer_id"
+        id "sbn.examples.umlrem::obj.ada.customer_id"
         title "C-1001"
         content
             parent
-                id "ddn.examples.umlrem::obj.ada"
+                id "sbn.examples.umlrem::obj.ada"
             ordinal 0
 
 
-element "ddn.examples.umlrem::obj.ada.age" as "field"
+element "sbn.examples.umlrem::obj.ada.age" as "field"
     with
-        id "ddn.examples.umlrem::obj.ada.age"
+        id "sbn.examples.umlrem::obj.ada.age"
         title "41"
         content
             parent
-                id "ddn.examples.umlrem::obj.ada"
+                id "sbn.examples.umlrem::obj.ada"
             ordinal 1
 
 
-element "ddn.examples.umlrem::obj.ada" as "record"
+element "sbn.examples.umlrem::obj.ada" as "record"
     with
-        id "ddn.examples.umlrem::obj.ada"
+        id "sbn.examples.umlrem::obj.ada"
         title "ada : Customer"
         metadata
             x_instance
                 classifier
-                    id "ddn.examples.umlrem::obj.customer"
+                    id "sbn.examples.umlrem::obj.customer"
         members
             item
-                id "ddn.examples.umlrem::obj.ada.customer_id"
+                id "sbn.examples.umlrem::obj.ada.customer_id"
             item
-                id "ddn.examples.umlrem::obj.ada.age"
+                id "sbn.examples.umlrem::obj.ada.age"
         data
             columns
                 item
@@ -270,39 +270,39 @@ element "ddn.examples.umlrem::obj.ada" as "record"
                     item null
 
 
-element "ddn.examples.umlrem::obj.bob.customer_id" as "field"
+element "sbn.examples.umlrem::obj.bob.customer_id" as "field"
     with
-        id "ddn.examples.umlrem::obj.bob.customer_id"
+        id "sbn.examples.umlrem::obj.bob.customer_id"
         title "C-1002"
         content
             parent
-                id "ddn.examples.umlrem::obj.bob"
+                id "sbn.examples.umlrem::obj.bob"
             ordinal 0
 
 
-element "ddn.examples.umlrem::obj.bob.age" as "field"
+element "sbn.examples.umlrem::obj.bob.age" as "field"
     with
-        id "ddn.examples.umlrem::obj.bob.age"
+        id "sbn.examples.umlrem::obj.bob.age"
         title "36"
         content
             parent
-                id "ddn.examples.umlrem::obj.bob"
+                id "sbn.examples.umlrem::obj.bob"
             ordinal 1
 
 
-element "ddn.examples.umlrem::obj.bob" as "record"
+element "sbn.examples.umlrem::obj.bob" as "record"
     with
-        id "ddn.examples.umlrem::obj.bob"
+        id "sbn.examples.umlrem::obj.bob"
         title "bob : Customer"
         metadata
             x_instance
                 classifier
-                    id "ddn.examples.umlrem::obj.customer"
+                    id "sbn.examples.umlrem::obj.customer"
         members
             item
-                id "ddn.examples.umlrem::obj.bob.customer_id"
+                id "sbn.examples.umlrem::obj.bob.customer_id"
             item
-                id "ddn.examples.umlrem::obj.bob.age"
+                id "sbn.examples.umlrem::obj.bob.age"
         data
             columns
                 item
@@ -340,9 +340,9 @@ element "ddn.examples.umlrem::obj.bob" as "record"
                     item null
 
 
-relation "ddn.examples.umlrem::obj.link1" as "uml.link"
+relation "sbn.examples.umlrem::obj.link1" as "uml.link"
     with
-        id "ddn.examples.umlrem::obj.link1"
+        id "sbn.examples.umlrem::obj.link1"
         title "knows"
         metadata
             x_endlabels
@@ -353,81 +353,81 @@ relation "ddn.examples.umlrem::obj.link1" as "uml.link"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::obj.ada"
+                    id "sbn.examples.umlrem::obj.ada"
             item
                 definition
-                    id "ddn.examples.umlrem::obj.bob"
+                    id "sbn.examples.umlrem::obj.bob"
 
 
-element "ddn.examples.umlrem::pkg.shop" as "uml.package"
+element "sbn.examples.umlrem::pkg.shop" as "uml.package"
     with
-        id "ddn.examples.umlrem::pkg.shop"
+        id "sbn.examples.umlrem::pkg.shop"
         title "shop"
 
 
-element "ddn.examples.umlrem::pkg.core" as "uml.package"
+element "sbn.examples.umlrem::pkg.core" as "uml.package"
     with
-        id "ddn.examples.umlrem::pkg.core"
+        id "sbn.examples.umlrem::pkg.core"
         title "core"
 
 
-element "ddn.examples.umlrem::pkg.domain_model" as "uml.class"
+element "sbn.examples.umlrem::pkg.domain_model" as "uml.class"
     with
-        id "ddn.examples.umlrem::pkg.domain_model"
+        id "sbn.examples.umlrem::pkg.domain_model"
         title "Domain model"
         metadata
             x_pack
                 visibility "public"
 
 
-element "ddn.examples.umlrem::pkg.helper" as "uml.class"
+element "sbn.examples.umlrem::pkg.helper" as "uml.class"
     with
-        id "ddn.examples.umlrem::pkg.helper"
+        id "sbn.examples.umlrem::pkg.helper"
         title "Helper"
         metadata
             x_pack
                 visibility "private"
 
 
-relation "ddn.examples.umlrem::pkg.imp" as "uml.import"
+relation "sbn.examples.umlrem::pkg.imp" as "uml.import"
     with
-        id "ddn.examples.umlrem::pkg.imp"
+        id "sbn.examples.umlrem::pkg.imp"
         title "«import»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::pkg.shop"
+                    id "sbn.examples.umlrem::pkg.shop"
             item
                 definition
-                    id "ddn.examples.umlrem::pkg.core"
+                    id "sbn.examples.umlrem::pkg.core"
 
 
-element "ddn.examples.umlrem::prof.meta" as "uml.metaclass"
+element "sbn.examples.umlrem::prof.meta" as "uml.metaclass"
     with
-        id "ddn.examples.umlrem::prof.meta"
+        id "sbn.examples.umlrem::prof.meta"
         title "Classifier"
 
 
-element "ddn.examples.umlrem::prof.stereo.audited_by" as "field"
+element "sbn.examples.umlrem::prof.stereo.audited_by" as "field"
     with
-        id "ddn.examples.umlrem::prof.stereo.audited_by"
+        id "sbn.examples.umlrem::prof.stereo.audited_by"
         title "audited_by"
         metadata
             x_member
                 kind "attribute"
         content
             parent
-                id "ddn.examples.umlrem::prof.stereo"
+                id "sbn.examples.umlrem::prof.stereo"
             ordinal 0
 
 
-element "ddn.examples.umlrem::prof.stereo" as "uml.stereotype"
+element "sbn.examples.umlrem::prof.stereo" as "uml.stereotype"
     with
-        id "ddn.examples.umlrem::prof.stereo"
+        id "sbn.examples.umlrem::prof.stereo"
         title "Audited"
         members
             item
-                id "ddn.examples.umlrem::prof.stereo.audited_by"
+                id "sbn.examples.umlrem::prof.stereo.audited_by"
         data
             columns
                 item
@@ -458,59 +458,59 @@ element "ddn.examples.umlrem::prof.stereo" as "uml.stereotype"
                     item null
 
 
-element "ddn.examples.umlrem::prof.base_pkg" as "uml.package"
+element "sbn.examples.umlrem::prof.base_pkg" as "uml.package"
     with
-        id "ddn.examples.umlrem::prof.base_pkg"
+        id "sbn.examples.umlrem::prof.base_pkg"
         title "base"
 
 
-element "ddn.examples.umlrem::prof.applied_pkg" as "uml.package"
+element "sbn.examples.umlrem::prof.applied_pkg" as "uml.package"
     with
-        id "ddn.examples.umlrem::prof.applied_pkg"
+        id "sbn.examples.umlrem::prof.applied_pkg"
         title "shop"
 
 
-relation "ddn.examples.umlrem::prof.ext" as "uml.extension"
+relation "sbn.examples.umlrem::prof.ext" as "uml.extension"
     with
-        id "ddn.examples.umlrem::prof.ext"
+        id "sbn.examples.umlrem::prof.ext"
         title "Extension"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::prof.stereo"
+                    id "sbn.examples.umlrem::prof.stereo"
             item
                 definition
-                    id "ddn.examples.umlrem::prof.meta"
+                    id "sbn.examples.umlrem::prof.meta"
 
 
-relation "ddn.examples.umlrem::prof.app" as "uml.application"
+relation "sbn.examples.umlrem::prof.app" as "uml.application"
     with
-        id "ddn.examples.umlrem::prof.app"
+        id "sbn.examples.umlrem::prof.app"
         title "«apply»"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::prof.applied_pkg"
+                    id "sbn.examples.umlrem::prof.applied_pkg"
             item
                 definition
-                    id "ddn.examples.umlrem::prof.base_pkg"
+                    id "sbn.examples.umlrem::prof.base_pkg"
 
 
-element "ddn.examples.umlrem::comm.ui" as "application"
+element "sbn.examples.umlrem::comm.ui" as "application"
     with
-        id "ddn.examples.umlrem::comm.ui"
+        id "sbn.examples.umlrem::comm.ui"
         title "UI"
 
 
-element "ddn.examples.umlrem::comm.svc" as "service"
+element "sbn.examples.umlrem::comm.svc" as "service"
     with
-        id "ddn.examples.umlrem::comm.svc"
+        id "sbn.examples.umlrem::comm.svc"
         title "Service"
 
 
-relation "ddn.examples.umlrem::comm.m1" as "uml.message"
+relation "sbn.examples.umlrem::comm.m1" as "uml.message"
     with
-        id "ddn.examples.umlrem::comm.m1"
+        id "sbn.examples.umlrem::comm.m1"
         title "request"
         metadata
             x_message
@@ -523,24 +523,24 @@ relation "ddn.examples.umlrem::comm.m1" as "uml.message"
                         guard "ok"
                         messages
                             item
-                                id "ddn.examples.umlrem::comm.m1"
+                                id "sbn.examples.umlrem::comm.m1"
                     item
                         guard "else"
                         messages
                             item
-                                id "ddn.examples.umlrem::comm.m2"
+                                id "sbn.examples.umlrem::comm.m2"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::comm.ui"
+                    id "sbn.examples.umlrem::comm.ui"
             item
                 definition
-                    id "ddn.examples.umlrem::comm.svc"
+                    id "sbn.examples.umlrem::comm.svc"
 
 
-relation "ddn.examples.umlrem::comm.m2" as "uml.message"
+relation "sbn.examples.umlrem::comm.m2" as "uml.message"
     with
-        id "ddn.examples.umlrem::comm.m2"
+        id "sbn.examples.umlrem::comm.m2"
         title "fail"
         metadata
             x_message
@@ -549,21 +549,21 @@ relation "ddn.examples.umlrem::comm.m2" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::comm.svc"
+                    id "sbn.examples.umlrem::comm.svc"
             item
                 definition
-                    id "ddn.examples.umlrem::comm.ui"
+                    id "sbn.examples.umlrem::comm.ui"
 
 
-element "ddn.examples.umlrem::io.start" as "flow.start"
+element "sbn.examples.umlrem::io.start" as "flow.start"
     with
-        id "ddn.examples.umlrem::io.start"
+        id "sbn.examples.umlrem::io.start"
         title "Start"
 
 
-element "ddn.examples.umlrem::io.pay" as "flow.process"
+element "sbn.examples.umlrem::io.pay" as "flow.process"
     with
-        id "ddn.examples.umlrem::io.pay"
+        id "sbn.examples.umlrem::io.pay"
         title "Pay"
         metadata
             x_subdiagram
@@ -576,66 +576,66 @@ element "ddn.examples.umlrem::io.pay" as "flow.process"
                     item "out"
 
 
-element "ddn.examples.umlrem::io.end" as "flow.end"
+element "sbn.examples.umlrem::io.end" as "flow.end"
     with
-        id "ddn.examples.umlrem::io.end"
+        id "sbn.examples.umlrem::io.end"
         title "End"
 
 
-relation "ddn.examples.umlrem::io.t1" as "flow.next"
+relation "sbn.examples.umlrem::io.t1" as "flow.next"
     with
-        id "ddn.examples.umlrem::io.t1"
+        id "sbn.examples.umlrem::io.t1"
         title "Control passes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::io.start"
+                    id "sbn.examples.umlrem::io.start"
             item
                 definition
-                    id "ddn.examples.umlrem::io.pay"
+                    id "sbn.examples.umlrem::io.pay"
 
 
-relation "ddn.examples.umlrem::io.t2" as "flow.next"
+relation "sbn.examples.umlrem::io.t2" as "flow.next"
     with
-        id "ddn.examples.umlrem::io.t2"
+        id "sbn.examples.umlrem::io.t2"
         title "Control passes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::io.pay"
+                    id "sbn.examples.umlrem::io.pay"
             item
                 definition
-                    id "ddn.examples.umlrem::io.end"
+                    id "sbn.examples.umlrem::io.end"
 
 
-element "ddn.examples.umlrem::detail_data.a" as "flow.process"
+element "sbn.examples.umlrem::detail_data.a" as "flow.process"
     with
-        id "ddn.examples.umlrem::detail_data.a"
+        id "sbn.examples.umlrem::detail_data.a"
         title "Authorize"
 
 
-element "ddn.examples.umlrem::detail_data.b" as "flow.process"
+element "sbn.examples.umlrem::detail_data.b" as "flow.process"
     with
-        id "ddn.examples.umlrem::detail_data.b"
+        id "sbn.examples.umlrem::detail_data.b"
         title "Capture"
 
 
-relation "ddn.examples.umlrem::detail_data.ab" as "flow.next"
+relation "sbn.examples.umlrem::detail_data.ab" as "flow.next"
     with
-        id "ddn.examples.umlrem::detail_data.ab"
+        id "sbn.examples.umlrem::detail_data.ab"
         title "Control passes to"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::detail_data.a"
+                    id "sbn.examples.umlrem::detail_data.a"
             item
                 definition
-                    id "ddn.examples.umlrem::detail_data.b"
+                    id "sbn.examples.umlrem::detail_data.b"
 
 
-element "ddn.examples.umlrem::tim.bus" as "service"
+element "sbn.examples.umlrem::tim.bus" as "service"
     with
-        id "ddn.examples.umlrem::tim.bus"
+        id "sbn.examples.umlrem::tim.bus"
         title "Bus"
         metadata
             x_timeconstraint
@@ -653,9 +653,9 @@ element "ddn.examples.umlrem::tim.bus" as "service"
                     duration "{20..30}"
 
 
-element "ddn.examples.umlrem::tim.card" as "application"
+element "sbn.examples.umlrem::tim.card" as "application"
     with
-        id "ddn.examples.umlrem::tim.card"
+        id "sbn.examples.umlrem::tim.card"
         title "Card"
         metadata
             x_states
@@ -668,9 +668,9 @@ element "ddn.examples.umlrem::tim.card" as "application"
                     state "in"
 
 
-relation "ddn.examples.umlrem::tim.tm" as "uml.message"
+relation "sbn.examples.umlrem::tim.tm" as "uml.message"
     with
-        id "ddn.examples.umlrem::tim.tm"
+        id "sbn.examples.umlrem::tim.tm"
         title "swipe"
         metadata
             x_message
@@ -678,64 +678,64 @@ relation "ddn.examples.umlrem::tim.tm" as "uml.message"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::tim.card"
+                    id "sbn.examples.umlrem::tim.card"
             item
                 definition
-                    id "ddn.examples.umlrem::tim.bus"
+                    id "sbn.examples.umlrem::tim.bus"
 
 
-element "ddn.examples.umlrem::uc.sys" as "uml.subject"
+element "sbn.examples.umlrem::uc.sys" as "uml.subject"
     with
-        id "ddn.examples.umlrem::uc.sys"
+        id "sbn.examples.umlrem::uc.sys"
         title "Shop"
 
 
-element "ddn.examples.umlrem::uc.buyer" as "uml.actor"
+element "sbn.examples.umlrem::uc.buyer" as "uml.actor"
     with
-        id "ddn.examples.umlrem::uc.buyer"
+        id "sbn.examples.umlrem::uc.buyer"
         title "Buyer"
 
 
-element "ddn.examples.umlrem::uc.checkout" as "uml.usecase"
+element "sbn.examples.umlrem::uc.checkout" as "uml.usecase"
     with
-        id "ddn.examples.umlrem::uc.checkout"
+        id "sbn.examples.umlrem::uc.checkout"
         title "Checkout"
         metadata
             x_usecase
                 subjects
                     item
-                        id "ddn.examples.umlrem::uc.sys"
+                        id "sbn.examples.umlrem::uc.sys"
                 extension_points
                     item "payment"
 
 
-element "ddn.examples.umlrem::uc.rush" as "uml.usecase"
+element "sbn.examples.umlrem::uc.rush" as "uml.usecase"
     with
-        id "ddn.examples.umlrem::uc.rush"
+        id "sbn.examples.umlrem::uc.rush"
         title "Rush order"
         metadata
             x_usecase
                 subjects
                     item
-                        id "ddn.examples.umlrem::uc.sys"
+                        id "sbn.examples.umlrem::uc.sys"
 
 
-relation "ddn.examples.umlrem::uc.u1" as "uml.uses"
+relation "sbn.examples.umlrem::uc.u1" as "uml.uses"
     with
-        id "ddn.examples.umlrem::uc.u1"
+        id "sbn.examples.umlrem::uc.u1"
         title "Participates in"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::uc.buyer"
+                    id "sbn.examples.umlrem::uc.buyer"
             item
                 definition
-                    id "ddn.examples.umlrem::uc.checkout"
+                    id "sbn.examples.umlrem::uc.checkout"
 
 
-relation "ddn.examples.umlrem::uc.u2" as "uml.extend"
+relation "sbn.examples.umlrem::uc.u2" as "uml.extend"
     with
-        id "ddn.examples.umlrem::uc.u2"
+        id "sbn.examples.umlrem::uc.u2"
         title "rush extends"
         metadata
             x_usecase
@@ -744,10 +744,10 @@ relation "ddn.examples.umlrem::uc.u2" as "uml.extend"
         endpoints
             item
                 definition
-                    id "ddn.examples.umlrem::uc.rush"
+                    id "sbn.examples.umlrem::uc.rush"
             item
                 definition
-                    id "ddn.examples.umlrem::uc.checkout"
+                    id "sbn.examples.umlrem::uc.checkout"
 
 
 view "objects" as "uml.object@2"
@@ -757,36 +757,36 @@ view "objects" as "uml.object@2"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::obj.customer"
+                    id "sbn.examples.umlrem::obj.customer"
                 item
-                    id "ddn.examples.umlrem::obj.ada"
+                    id "sbn.examples.umlrem::obj.ada"
                 item
-                    id "ddn.examples.umlrem::obj.bob"
+                    id "sbn.examples.umlrem::obj.bob"
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
             exclude
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
         layout
             center "pins"
             algorithm "auto"
@@ -795,9 +795,9 @@ view "objects" as "uml.object@2"
         publication
             id "publication:objects"
 
-    use "ddn.examples.umlrem::obj.customer" named "appearance:objects:ddn.examples.umlrem::obj.customer"
+    use "sbn.examples.umlrem::obj.customer" named "appearance:objects:sbn.examples.umlrem::obj.customer"
         with
-            id "appearance:objects:ddn.examples.umlrem::obj.customer"
+            id "appearance:objects:sbn.examples.umlrem::obj.customer"
             body "columns"
             column_visibility
                 field "shown"
@@ -809,9 +809,9 @@ view "objects" as "uml.object@2"
             table
                 header false
 
-    use "ddn.examples.umlrem::obj.ada" named "appearance:objects:ddn.examples.umlrem::obj.ada"
+    use "sbn.examples.umlrem::obj.ada" named "appearance:objects:sbn.examples.umlrem::obj.ada"
         with
-            id "appearance:objects:ddn.examples.umlrem::obj.ada"
+            id "appearance:objects:sbn.examples.umlrem::obj.ada"
             body "columns"
             column_visibility
                 field "shown"
@@ -823,9 +823,9 @@ view "objects" as "uml.object@2"
             table
                 header false
 
-    use "ddn.examples.umlrem::obj.bob" named "appearance:objects:ddn.examples.umlrem::obj.bob"
+    use "sbn.examples.umlrem::obj.bob" named "appearance:objects:sbn.examples.umlrem::obj.bob"
         with
-            id "appearance:objects:ddn.examples.umlrem::obj.bob"
+            id "appearance:objects:sbn.examples.umlrem::obj.bob"
             body "columns"
             column_visibility
                 field "shown"
@@ -837,9 +837,9 @@ view "objects" as "uml.object@2"
             table
                 header false
 
-    use "ddn.examples.umlrem::obj.link1" named "appearance:objects:ddn.examples.umlrem::obj.link1"
+    use "sbn.examples.umlrem::obj.link1" named "appearance:objects:sbn.examples.umlrem::obj.link1"
         with
-            id "appearance:objects:ddn.examples.umlrem::obj.link1"
+            id "appearance:objects:sbn.examples.umlrem::obj.link1"
 
 
 view "packages" as "uml.structure@2"
@@ -849,38 +849,38 @@ view "packages" as "uml.structure@2"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::pkg.shop"
+                    id "sbn.examples.umlrem::pkg.shop"
                 item
-                    id "ddn.examples.umlrem::pkg.core"
+                    id "sbn.examples.umlrem::pkg.core"
                 item
-                    id "ddn.examples.umlrem::pkg.domain_model"
+                    id "sbn.examples.umlrem::pkg.domain_model"
                 item
-                    id "ddn.examples.umlrem::pkg.helper"
+                    id "sbn.examples.umlrem::pkg.helper"
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
             exclude
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
         layout
             center "pins"
             algorithm "auto"
@@ -888,37 +888,37 @@ view "packages" as "uml.structure@2"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.umlrem::packages.shopf"
+                id "sbn.examples.umlrem::packages.shopf"
                 name "shop"
                 scope
-                    id "ddn.examples.umlrem::pkg.shop"
+                    id "sbn.examples.umlrem::pkg.shop"
                 members
                     item
-                        id "ddn.examples.umlrem::pkg.domain_model"
+                        id "sbn.examples.umlrem::pkg.domain_model"
                     item
-                        id "ddn.examples.umlrem::pkg.helper"
+                        id "sbn.examples.umlrem::pkg.helper"
         publication
             id "publication:packages"
 
-    use "ddn.examples.umlrem::pkg.shop" named "appearance:packages:ddn.examples.umlrem::pkg.shop"
+    use "sbn.examples.umlrem::pkg.shop" named "appearance:packages:sbn.examples.umlrem::pkg.shop"
         with
-            id "appearance:packages:ddn.examples.umlrem::pkg.shop"
+            id "appearance:packages:sbn.examples.umlrem::pkg.shop"
 
-    use "ddn.examples.umlrem::pkg.core" named "appearance:packages:ddn.examples.umlrem::pkg.core"
+    use "sbn.examples.umlrem::pkg.core" named "appearance:packages:sbn.examples.umlrem::pkg.core"
         with
-            id "appearance:packages:ddn.examples.umlrem::pkg.core"
+            id "appearance:packages:sbn.examples.umlrem::pkg.core"
 
-    use "ddn.examples.umlrem::pkg.domain_model" named "appearance:packages:ddn.examples.umlrem::pkg.domain_model"
+    use "sbn.examples.umlrem::pkg.domain_model" named "appearance:packages:sbn.examples.umlrem::pkg.domain_model"
         with
-            id "appearance:packages:ddn.examples.umlrem::pkg.domain_model"
+            id "appearance:packages:sbn.examples.umlrem::pkg.domain_model"
 
-    use "ddn.examples.umlrem::pkg.helper" named "appearance:packages:ddn.examples.umlrem::pkg.helper"
+    use "sbn.examples.umlrem::pkg.helper" named "appearance:packages:sbn.examples.umlrem::pkg.helper"
         with
-            id "appearance:packages:ddn.examples.umlrem::pkg.helper"
+            id "appearance:packages:sbn.examples.umlrem::pkg.helper"
 
-    use "ddn.examples.umlrem::pkg.imp" named "appearance:packages:ddn.examples.umlrem::pkg.imp"
+    use "sbn.examples.umlrem::pkg.imp" named "appearance:packages:sbn.examples.umlrem::pkg.imp"
         with
-            id "appearance:packages:ddn.examples.umlrem::pkg.imp"
+            id "appearance:packages:sbn.examples.umlrem::pkg.imp"
 
 
 view "profiles" as "uml.profile@1"
@@ -928,38 +928,38 @@ view "profiles" as "uml.profile@1"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::prof.meta"
+                    id "sbn.examples.umlrem::prof.meta"
                 item
-                    id "ddn.examples.umlrem::prof.stereo"
+                    id "sbn.examples.umlrem::prof.stereo"
                 item
-                    id "ddn.examples.umlrem::prof.base_pkg"
+                    id "sbn.examples.umlrem::prof.base_pkg"
                 item
-                    id "ddn.examples.umlrem::prof.applied_pkg"
+                    id "sbn.examples.umlrem::prof.applied_pkg"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
             exclude
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
         layout
             center "pins"
             algorithm "auto"
@@ -968,13 +968,13 @@ view "profiles" as "uml.profile@1"
         publication
             id "publication:profiles"
 
-    use "ddn.examples.umlrem::prof.meta" named "appearance:profiles:ddn.examples.umlrem::prof.meta"
+    use "sbn.examples.umlrem::prof.meta" named "appearance:profiles:sbn.examples.umlrem::prof.meta"
         with
-            id "appearance:profiles:ddn.examples.umlrem::prof.meta"
+            id "appearance:profiles:sbn.examples.umlrem::prof.meta"
 
-    use "ddn.examples.umlrem::prof.stereo" named "appearance:profiles:ddn.examples.umlrem::prof.stereo"
+    use "sbn.examples.umlrem::prof.stereo" named "appearance:profiles:sbn.examples.umlrem::prof.stereo"
         with
-            id "appearance:profiles:ddn.examples.umlrem::prof.stereo"
+            id "appearance:profiles:sbn.examples.umlrem::prof.stereo"
             body "columns"
             column_visibility
                 field "shown"
@@ -986,21 +986,21 @@ view "profiles" as "uml.profile@1"
             table
                 header false
 
-    use "ddn.examples.umlrem::prof.base_pkg" named "appearance:profiles:ddn.examples.umlrem::prof.base_pkg"
+    use "sbn.examples.umlrem::prof.base_pkg" named "appearance:profiles:sbn.examples.umlrem::prof.base_pkg"
         with
-            id "appearance:profiles:ddn.examples.umlrem::prof.base_pkg"
+            id "appearance:profiles:sbn.examples.umlrem::prof.base_pkg"
 
-    use "ddn.examples.umlrem::prof.applied_pkg" named "appearance:profiles:ddn.examples.umlrem::prof.applied_pkg"
+    use "sbn.examples.umlrem::prof.applied_pkg" named "appearance:profiles:sbn.examples.umlrem::prof.applied_pkg"
         with
-            id "appearance:profiles:ddn.examples.umlrem::prof.applied_pkg"
+            id "appearance:profiles:sbn.examples.umlrem::prof.applied_pkg"
 
-    use "ddn.examples.umlrem::prof.ext" named "appearance:profiles:ddn.examples.umlrem::prof.ext"
+    use "sbn.examples.umlrem::prof.ext" named "appearance:profiles:sbn.examples.umlrem::prof.ext"
         with
-            id "appearance:profiles:ddn.examples.umlrem::prof.ext"
+            id "appearance:profiles:sbn.examples.umlrem::prof.ext"
 
-    use "ddn.examples.umlrem::prof.app" named "appearance:profiles:ddn.examples.umlrem::prof.app"
+    use "sbn.examples.umlrem::prof.app" named "appearance:profiles:sbn.examples.umlrem::prof.app"
         with
-            id "appearance:profiles:ddn.examples.umlrem::prof.app"
+            id "appearance:profiles:sbn.examples.umlrem::prof.app"
 
 
 view "comms" as "uml.communication@2"
@@ -1010,34 +1010,34 @@ view "comms" as "uml.communication@2"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::comm.ui"
+                    id "sbn.examples.umlrem::comm.ui"
                 item
-                    id "ddn.examples.umlrem::comm.svc"
+                    id "sbn.examples.umlrem::comm.svc"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
             exclude
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
         layout
             center "pins"
             algorithm "auto"
@@ -1046,21 +1046,21 @@ view "comms" as "uml.communication@2"
         publication
             id "publication:comms"
 
-    use "ddn.examples.umlrem::comm.ui" named "appearance:comms:ddn.examples.umlrem::comm.ui"
+    use "sbn.examples.umlrem::comm.ui" named "appearance:comms:sbn.examples.umlrem::comm.ui"
         with
-            id "appearance:comms:ddn.examples.umlrem::comm.ui"
+            id "appearance:comms:sbn.examples.umlrem::comm.ui"
 
-    use "ddn.examples.umlrem::comm.svc" named "appearance:comms:ddn.examples.umlrem::comm.svc"
+    use "sbn.examples.umlrem::comm.svc" named "appearance:comms:sbn.examples.umlrem::comm.svc"
         with
-            id "appearance:comms:ddn.examples.umlrem::comm.svc"
+            id "appearance:comms:sbn.examples.umlrem::comm.svc"
 
-    use "ddn.examples.umlrem::comm.m1" named "appearance:comms:ddn.examples.umlrem::comm.m1"
+    use "sbn.examples.umlrem::comm.m1" named "appearance:comms:sbn.examples.umlrem::comm.m1"
         with
-            id "appearance:comms:ddn.examples.umlrem::comm.m1"
+            id "appearance:comms:sbn.examples.umlrem::comm.m1"
 
-    use "ddn.examples.umlrem::comm.m2" named "appearance:comms:ddn.examples.umlrem::comm.m2"
+    use "sbn.examples.umlrem::comm.m2" named "appearance:comms:sbn.examples.umlrem::comm.m2"
         with
-            id "appearance:comms:ddn.examples.umlrem::comm.m2"
+            id "appearance:comms:sbn.examples.umlrem::comm.m2"
 
 
 view "overview" as "uml.interaction_overview@2"
@@ -1070,36 +1070,36 @@ view "overview" as "uml.interaction_overview@2"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::io.start"
+                    id "sbn.examples.umlrem::io.start"
                 item
-                    id "ddn.examples.umlrem::io.pay"
+                    id "sbn.examples.umlrem::io.pay"
                 item
-                    id "ddn.examples.umlrem::io.end"
+                    id "sbn.examples.umlrem::io.end"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
             exclude
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
         layout
             center "pins"
             algorithm "auto"
@@ -1108,62 +1108,62 @@ view "overview" as "uml.interaction_overview@2"
         publication
             id "publication:overview"
 
-    use "ddn.examples.umlrem::io.start" named "appearance:overview:ddn.examples.umlrem::io.start"
+    use "sbn.examples.umlrem::io.start" named "appearance:overview:sbn.examples.umlrem::io.start"
         with
-            id "appearance:overview:ddn.examples.umlrem::io.start"
+            id "appearance:overview:sbn.examples.umlrem::io.start"
 
-    use "ddn.examples.umlrem::io.pay" named "appearance:overview:ddn.examples.umlrem::io.pay"
+    use "sbn.examples.umlrem::io.pay" named "appearance:overview:sbn.examples.umlrem::io.pay"
         with
-            id "appearance:overview:ddn.examples.umlrem::io.pay"
+            id "appearance:overview:sbn.examples.umlrem::io.pay"
 
-    use "ddn.examples.umlrem::io.end" named "appearance:overview:ddn.examples.umlrem::io.end"
+    use "sbn.examples.umlrem::io.end" named "appearance:overview:sbn.examples.umlrem::io.end"
         with
-            id "appearance:overview:ddn.examples.umlrem::io.end"
+            id "appearance:overview:sbn.examples.umlrem::io.end"
 
-    use "ddn.examples.umlrem::io.t1" named "appearance:overview:ddn.examples.umlrem::io.t1"
+    use "sbn.examples.umlrem::io.t1" named "appearance:overview:sbn.examples.umlrem::io.t1"
         with
-            id "appearance:overview:ddn.examples.umlrem::io.t1"
+            id "appearance:overview:sbn.examples.umlrem::io.t1"
 
-    use "ddn.examples.umlrem::io.t2" named "appearance:overview:ddn.examples.umlrem::io.t2"
+    use "sbn.examples.umlrem::io.t2" named "appearance:overview:sbn.examples.umlrem::io.t2"
         with
-            id "appearance:overview:ddn.examples.umlrem::io.t2"
+            id "appearance:overview:sbn.examples.umlrem::io.t2"
 
 
-view "detail" as "ddn@1"
+view "detail" as "sbn@1"
     with
         id "detail"
         title "Pay detail"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::detail_data.a"
+                    id "sbn.examples.umlrem::detail_data.a"
                 item
-                    id "ddn.examples.umlrem::detail_data.b"
+                    id "sbn.examples.umlrem::detail_data.b"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
             exclude
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
         layout
             center "pins"
             algorithm "auto"
@@ -1172,17 +1172,17 @@ view "detail" as "ddn@1"
         publication
             id "publication:detail"
 
-    use "ddn.examples.umlrem::detail_data.a" named "appearance:detail:ddn.examples.umlrem::detail_data.a"
+    use "sbn.examples.umlrem::detail_data.a" named "appearance:detail:sbn.examples.umlrem::detail_data.a"
         with
-            id "appearance:detail:ddn.examples.umlrem::detail_data.a"
+            id "appearance:detail:sbn.examples.umlrem::detail_data.a"
 
-    use "ddn.examples.umlrem::detail_data.b" named "appearance:detail:ddn.examples.umlrem::detail_data.b"
+    use "sbn.examples.umlrem::detail_data.b" named "appearance:detail:sbn.examples.umlrem::detail_data.b"
         with
-            id "appearance:detail:ddn.examples.umlrem::detail_data.b"
+            id "appearance:detail:sbn.examples.umlrem::detail_data.b"
 
-    use "ddn.examples.umlrem::detail_data.ab" named "appearance:detail:ddn.examples.umlrem::detail_data.ab"
+    use "sbn.examples.umlrem::detail_data.ab" named "appearance:detail:sbn.examples.umlrem::detail_data.ab"
         with
-            id "appearance:detail:ddn.examples.umlrem::detail_data.ab"
+            id "appearance:detail:sbn.examples.umlrem::detail_data.ab"
 
 
 view "timing" as "uml.timing@2"
@@ -1192,34 +1192,34 @@ view "timing" as "uml.timing@2"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::tim.bus"
+                    id "sbn.examples.umlrem::tim.bus"
                 item
-                    id "ddn.examples.umlrem::tim.card"
+                    id "sbn.examples.umlrem::tim.card"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
             exclude
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
         layout
             center "pins"
             algorithm "auto"
@@ -1228,17 +1228,17 @@ view "timing" as "uml.timing@2"
         publication
             id "publication:timing"
 
-    use "ddn.examples.umlrem::tim.bus" named "appearance:timing:ddn.examples.umlrem::tim.bus"
+    use "sbn.examples.umlrem::tim.bus" named "appearance:timing:sbn.examples.umlrem::tim.bus"
         with
-            id "appearance:timing:ddn.examples.umlrem::tim.bus"
+            id "appearance:timing:sbn.examples.umlrem::tim.bus"
 
-    use "ddn.examples.umlrem::tim.card" named "appearance:timing:ddn.examples.umlrem::tim.card"
+    use "sbn.examples.umlrem::tim.card" named "appearance:timing:sbn.examples.umlrem::tim.card"
         with
-            id "appearance:timing:ddn.examples.umlrem::tim.card"
+            id "appearance:timing:sbn.examples.umlrem::tim.card"
 
-    use "ddn.examples.umlrem::tim.tm" named "appearance:timing:ddn.examples.umlrem::tim.tm"
+    use "sbn.examples.umlrem::tim.tm" named "appearance:timing:sbn.examples.umlrem::tim.tm"
         with
-            id "appearance:timing:ddn.examples.umlrem::tim.tm"
+            id "appearance:timing:sbn.examples.umlrem::tim.tm"
 
 
 view "usecases" as "uml.usecase@3"
@@ -1248,38 +1248,38 @@ view "usecases" as "uml.usecase@3"
         selection
             include
                 item
-                    id "ddn.examples.umlrem::uc.sys"
+                    id "sbn.examples.umlrem::uc.sys"
                 item
-                    id "ddn.examples.umlrem::uc.buyer"
+                    id "sbn.examples.umlrem::uc.buyer"
                 item
-                    id "ddn.examples.umlrem::uc.checkout"
+                    id "sbn.examples.umlrem::uc.checkout"
                 item
-                    id "ddn.examples.umlrem::uc.rush"
+                    id "sbn.examples.umlrem::uc.rush"
                 item
-                    id "ddn.examples.umlrem::uc.u1"
+                    id "sbn.examples.umlrem::uc.u1"
                 item
-                    id "ddn.examples.umlrem::uc.u2"
+                    id "sbn.examples.umlrem::uc.u2"
             exclude
                 item
-                    id "ddn.examples.umlrem::obj.link1"
+                    id "sbn.examples.umlrem::obj.link1"
                 item
-                    id "ddn.examples.umlrem::pkg.imp"
+                    id "sbn.examples.umlrem::pkg.imp"
                 item
-                    id "ddn.examples.umlrem::prof.ext"
+                    id "sbn.examples.umlrem::prof.ext"
                 item
-                    id "ddn.examples.umlrem::prof.app"
+                    id "sbn.examples.umlrem::prof.app"
                 item
-                    id "ddn.examples.umlrem::comm.m1"
+                    id "sbn.examples.umlrem::comm.m1"
                 item
-                    id "ddn.examples.umlrem::comm.m2"
+                    id "sbn.examples.umlrem::comm.m2"
                 item
-                    id "ddn.examples.umlrem::io.t1"
+                    id "sbn.examples.umlrem::io.t1"
                 item
-                    id "ddn.examples.umlrem::io.t2"
+                    id "sbn.examples.umlrem::io.t2"
                 item
-                    id "ddn.examples.umlrem::detail_data.ab"
+                    id "sbn.examples.umlrem::detail_data.ab"
                 item
-                    id "ddn.examples.umlrem::tim.tm"
+                    id "sbn.examples.umlrem::tim.tm"
         layout
             center "pins"
             algorithm "auto"
@@ -1288,26 +1288,26 @@ view "usecases" as "uml.usecase@3"
         publication
             id "publication:usecases"
 
-    use "ddn.examples.umlrem::uc.sys" named "appearance:usecases:ddn.examples.umlrem::uc.sys"
+    use "sbn.examples.umlrem::uc.sys" named "appearance:usecases:sbn.examples.umlrem::uc.sys"
         with
-            id "appearance:usecases:ddn.examples.umlrem::uc.sys"
+            id "appearance:usecases:sbn.examples.umlrem::uc.sys"
 
-    use "ddn.examples.umlrem::uc.buyer" named "appearance:usecases:ddn.examples.umlrem::uc.buyer"
+    use "sbn.examples.umlrem::uc.buyer" named "appearance:usecases:sbn.examples.umlrem::uc.buyer"
         with
-            id "appearance:usecases:ddn.examples.umlrem::uc.buyer"
+            id "appearance:usecases:sbn.examples.umlrem::uc.buyer"
 
-    use "ddn.examples.umlrem::uc.checkout" named "appearance:usecases:ddn.examples.umlrem::uc.checkout"
+    use "sbn.examples.umlrem::uc.checkout" named "appearance:usecases:sbn.examples.umlrem::uc.checkout"
         with
-            id "appearance:usecases:ddn.examples.umlrem::uc.checkout"
+            id "appearance:usecases:sbn.examples.umlrem::uc.checkout"
 
-    use "ddn.examples.umlrem::uc.rush" named "appearance:usecases:ddn.examples.umlrem::uc.rush"
+    use "sbn.examples.umlrem::uc.rush" named "appearance:usecases:sbn.examples.umlrem::uc.rush"
         with
-            id "appearance:usecases:ddn.examples.umlrem::uc.rush"
+            id "appearance:usecases:sbn.examples.umlrem::uc.rush"
 
-    use "ddn.examples.umlrem::uc.u1" named "appearance:usecases:ddn.examples.umlrem::uc.u1"
+    use "sbn.examples.umlrem::uc.u1" named "appearance:usecases:sbn.examples.umlrem::uc.u1"
         with
-            id "appearance:usecases:ddn.examples.umlrem::uc.u1"
+            id "appearance:usecases:sbn.examples.umlrem::uc.u1"
 
-    use "ddn.examples.umlrem::uc.u2" named "appearance:usecases:ddn.examples.umlrem::uc.u2"
+    use "sbn.examples.umlrem::uc.u2" named "appearance:usecases:sbn.examples.umlrem::uc.u2"
         with
-            id "appearance:usecases:ddn.examples.umlrem::uc.u2"
+            id "appearance:usecases:sbn.examples.umlrem::uc.u2"

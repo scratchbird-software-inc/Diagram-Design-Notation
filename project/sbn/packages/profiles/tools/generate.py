@@ -8,10 +8,10 @@ def emit(path,text):
  if not CHECK:path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text)
 ROOT=Path(__file__).resolve().parents[5]
 SOURCE=ROOT/'standard/codex'
-TARGET=ROOT/'project/ddn/packages/profiles/src/generated.ts'
+TARGET=ROOT/'project/sbn/packages/profiles/src/generated.ts'
 def read(name):return json.loads((SOURCE/name).read_text())
-schema=read('ddn.schema.json')
-native=['ddn@1','mindmap.basic@1','concept.map@1','table.records@1']
+schema=read('sbn.schema.json')
+native=['sbn@1','mindmap.basic@1','concept.map@1','table.records@1']
 # The shared schema retains every adopted profile branch. Pack installation
 # controls semantic capability; schema availability never implies installed rules.
 nodes=[];intern={}
@@ -45,7 +45,7 @@ for name,entry in read('role-contracts.json').items():
  roles[name]={k:entry[k] for k in ['role','category','core','schema'] if k in entry}
  roles[name]['render']=entry.get('render_defaults',contract)
 roles={k:{**v,'render':{p['path'][7:]:p['default']['value'] for p in property_entries if p['owner']=='role:'+k and p['path'].startswith('render.') and p['default'].get('kind')=='literal'}} for k,v in roles.items()}
-native=['ddn@1','mindmap.basic@1','concept.map@1','table.records@1']
+native=['sbn@1','mindmap.basic@1','concept.map@1','table.records@1']
 profiles={}
 known_profiles={}
 for name,entry in read('profile-contracts.json').items():
@@ -67,8 +67,8 @@ for key,value in read('relation-contracts.json').items():
  core_types['core::'+value['name']]={'category':'relation','schema':value.get('payload_schema','qualifiers_'+key),'core':key}
 lexical_roots={'port_metadata','port_properties','column','default_rule','declaration_map','inclusion','notes_list','text','number','integer','boolean','bool','date','timestamp','json_value','base_font_size','font_size'}
 # Native and complete editions select their executable registrations separately.
-native=['ddn@1','mindmap.basic@1','concept.map@1','table.records@1']
-data={'nodes':nodes,'roots':roots,'properties':props,'roles':roles,'profiles':profiles,'knownProfiles':known_profiles,'core':core,'coreTypes':core_types,'nativeProfiles':native,'cssMap':read('css-map.json'),'version':'ddn-next-1','sourceHashes':{n:hashlib.sha256((SOURCE/n).read_bytes()).hexdigest() for n in ['ddn.schema.json','property-codex.json','role-contracts.json','profile-contracts.json','core-contracts.json','relation-contracts.json','css-map.json']}}
+native=['sbn@1','mindmap.basic@1','concept.map@1','table.records@1']
+data={'nodes':nodes,'roots':roots,'properties':props,'roles':roles,'profiles':profiles,'knownProfiles':known_profiles,'core':core,'coreTypes':core_types,'nativeProfiles':native,'cssMap':read('css-map.json'),'version':'sbnd_v1.00','sourceHashes':{n:hashlib.sha256((SOURCE/n).read_bytes()).hexdigest() for n in ['sbn.schema.json','property-codex.json','role-contracts.json','profile-contracts.json','core-contracts.json','relation-contracts.json','css-map.json']}}
 # Retain externally addressable owner/core/role schemas; prune orphan instructions.
 keep={'bundle','file','reference','instant','acceptance_entry','data_record','source_record','asset_record','template_record'}
 keep|={p['owner'] for p in props};keep|={r['schema'] for r in roles.values()}
@@ -247,7 +247,7 @@ families={name:{} for name in ['native','graphs','charts','geography','surfaces'
 for name,profile in profiles.items():families[family_for(profile)][name]=profile
 assert len({key for family in families.values() for key in family})==249
 assert {key:value for family in families.values() for key,value in family.items()}==profiles
-manifests={name:{'id':name,'version':'1.0.0','contract':data['version'],'codexHash':data['sourceHashes']['ddn.schema.json'],'hash':hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'profiles':list(value)} for name,value in families.items()}
+manifests={name:{'id':name,'version':'1.0.0','contract':data['version'],'codexHash':data['sourceHashes']['sbn.schema.json'],'hash':hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'profiles':list(value)} for name,value in families.items()}
 header='// Generated from the adopted codex; run profiles/tools/generate.py.\n'
 manifest_text=header+"import type { CatalogueFamilyManifest } from './catalogue-store.js';\n"+'export const catalogueFamilies: Readonly<Record<string,CatalogueFamilyManifest>> = '+json_text(manifests)+';\n'
 manifest_text+="for(const family of Object.values(catalogueFamilies)){Object.freeze(family.profiles);Object.freeze(family);}Object.freeze(catalogueFamilies);\n"
@@ -279,7 +279,7 @@ for name,profile in profiles.items():
  if key!='native':shards.setdefault(key,{})[name]=profile
 assert sum(map(len,shards.values()))==245
 assert {key:value for group in shards.values() for key,value in group.items()}=={key:value for key,value in profiles.items() if key not in native}
-shard_manifests={name:{'id':name,'parent':family_for(next(iter(value.values()))),'version':'1.0.0','contract':data['version'],'codexHash':data['sourceHashes']['ddn.schema.json'],'hash':hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'profiles':list(value)} for name,value in shards.items()}
+shard_manifests={name:{'id':name,'parent':family_for(next(iter(value.values()))),'version':'1.0.0','contract':data['version'],'codexHash':data['sourceHashes']['sbn.schema.json'],'hash':hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'profiles':list(value)} for name,value in shards.items()}
 shard_text=header+"import type { CatalogueFamilyManifest } from './catalogue-store.js';\n"+'export const catalogueShards:Readonly<Record<string,CatalogueFamilyManifest & {readonly parent:string}>>='+json_text(shard_manifests)+';\n'
 shard_text+="for(const value of Object.values(catalogueShards)){Object.freeze(value.profiles);Object.freeze(value);}Object.freeze(catalogueShards);\nconst owner=new Map(Object.values(catalogueShards).flatMap(group=>group.profiles.map(profile=>[profile,group.id] as const)));\nexport function profileCatalogueShard(profile:string):string|undefined{return owner.get(profile); }\n"
 emit(TARGET.with_name('generated-shards.ts'),shard_text)
@@ -288,13 +288,13 @@ for parent in ['graphs','charts','geography','surfaces']:
  names=[name for name,meta in shard_manifests.items() if meta['parent']==parent]
  imports=''.join("import './"+name+".js';\n" for name in names)
  emit(TARGET.parent/'shards'/('all-'+parent+'.ts'),header+imports)
- emit(ROOT/'project/ddn/packages/standalone/src/shards'/('all-'+parent+'.ts'),header+imports)
+ emit(ROOT/'project/sbn/packages/standalone/src/shards'/('all-'+parent+'.ts'),header+imports)
 native_data={**data,'profiles':families['native']}
 native_expression='decodeCatalogue('+encoded(native_data,compact=True)+')'
 native_hash=hashlib.sha256(native_expression.encode()).hexdigest()
 # Method slugs and display names (item 1.15) are read by defaults, designer and verifier from one file.
 methods_source=SOURCE/'view-workarea-application.json';method_rows=json.loads(methods_source.read_text())['methods']
-emit(ROOT/'project/ddn/packages/defaults/src/method-names.ts','// SPDX-License-Identifier: GPL-2.0-or-later\n'+header+'// Method IDs, slugs and display names from view-workarea-application.json.\nexport const methodNamesSourceHash = '+json.dumps(hashlib.sha256(methods_source.read_bytes()).hexdigest())+';\nexport const methodNames: Readonly<Record<string, string>> = Object.freeze('+json.dumps({m['id']:m['method'] for m in method_rows},indent=4)+');\nexport const methodLabels: Readonly<Record<string, string>> = Object.freeze('+json.dumps({m['id']:m['label'] for m in method_rows},indent=4,ensure_ascii=False)+');\n')
+emit(ROOT/'project/sbn/packages/defaults/src/method-names.ts','// SPDX-License-Identifier: GPL-2.0-or-later\n'+header+'// Method IDs, slugs and display names from view-workarea-application.json.\nexport const methodNamesSourceHash = '+json.dumps(hashlib.sha256(methods_source.read_bytes()).hexdigest())+';\nexport const methodNames: Readonly<Record<string, string>> = Object.freeze('+json.dumps({m['id']:m['method'] for m in method_rows},indent=4)+');\nexport const methodLabels: Readonly<Record<string, string>> = Object.freeze('+json.dumps({m['id']:m['label'] for m in method_rows},indent=4,ensure_ascii=False)+');\n')
 emit(TARGET.with_name('generated-native-data.ts'),header+"import {decodeCatalogue} from './generated-codec.js';\nexport const nativeSchemaHash="+json_text(native_hash)+';\nexport const nativeCatalogue='+native_expression+';\n')
 index={key:deepcopy(original_data[key]) for key in ['version','nativeProfiles','knownProfiles','sourceHashes','coreTypes']}
 index['roles']={key:{field:value[field] for field in ['role','category','core','schema']} for key,value in original_data['roles'].items()}
@@ -322,7 +322,7 @@ for name,value in shards.items():
  parent=shard_manifests[name]['parent']
  emit(TARGET.parent/'shards'/(name+'.ts'),header+"import {catalogueFamily} from './data-"+name+".js';\nimport {installCatalogueFamily} from '../generated-native.js';\nimport {registerProfileFamily} from '../family-packs.js';\nimport {completeProfileDiagnostics} from '../semantic.js';\ninstallCatalogueFamily(catalogueFamily);\nregisterProfileFamily("+json_text(name)+",Object.keys(catalogueFamily.profiles),completeProfileDiagnostics);\n")
  presentation='graphs' if parent=='graphs' else parent
- emit(ROOT/'project/ddn/packages/standalone/src/shards'/(name+'.ts'),header+"import {installPresentationFamily} from '../../../presentation/src/adapters.js';\nimport {"+presentation+"Presentation as family} from '../../../presentation/src/family-"+parent+".js';\ninstallPresentationFamily({...family,id:"+json_text(name)+",profiles:"+json_text(list(value))+"});\n")
+ emit(ROOT/'project/sbn/packages/standalone/src/shards'/(name+'.ts'),header+"import {installPresentationFamily} from '../../../presentation/src/adapters.js';\nimport {"+presentation+"Presentation as family} from '../../../presentation/src/family-"+parent+".js';\ninstallPresentationFamily({...family,id:"+json_text(name)+",profiles:"+json_text(list(value))+"});\n")
 full=header+"import { installCatalogueFamily } from './generated-native.js';\n"
 for name,value in families.items():
  if name=='native':continue
@@ -335,7 +335,7 @@ for name in families:
 full+="export { compiledCodex, installCatalogueFamily, installedCatalogueFamilies } from './generated-native.js';\n"
 emit(TARGET,full)
 # Phase 2: the glossary of every role, generated from role-contracts.json (the one source of meanings).
-FAMILY_NAMES={'native':'Native DDN','uml':'UML','sysml':'SysML','bpmn':'BPMN','cmmn':'CMMN','dmn':'DMN','c4':'C4','archi':'ArchiMate','uaf':'UAF','soaml':'SoaML','chen':'Chen ER','orm':'ORM','dfd':'Data-flow diagram','flow':'Flowchart','state':'State machine','epk':'EPC','idef0':'IDEF0','sdl':'SDL','msc':'Message sequence chart','petri':'Petri net','vsm':'Value stream map','fbd':'Function block diagram','ladder':'Ladder logic','ui':'Wireframe','rr':'Railroad diagram','req':'Requirements','quality':'Fishbone (cause and effect)','tree':'Fault tree','family':'Family tree','agent':'Agent flow','analysis':'Analysis','network':'Network','em':'Event model','note':'Notes','rule':'Decision rules'}
+FAMILY_NAMES={'native':'Native SBN','uml':'UML','sysml':'SysML','bpmn':'BPMN','cmmn':'CMMN','dmn':'DMN','c4':'C4','archi':'ArchiMate','uaf':'UAF','soaml':'SoaML','chen':'Chen ER','orm':'ORM','dfd':'Data-flow diagram','flow':'Flowchart','state':'State machine','epk':'EPC','idef0':'IDEF0','sdl':'SDL','msc':'Message sequence chart','petri':'Petri net','vsm':'Value stream map','fbd':'Function block diagram','ladder':'Ladder logic','ui':'Wireframe','rr':'Railroad diagram','req':'Requirements','quality':'Fishbone (cause and effect)','tree':'Fault tree','family':'Family tree','agent':'Agent flow','analysis':'Analysis','network':'Network','em':'Event model','note':'Notes','rule':'Decision rules'}
 def glossary_text():
  roles=read('role-contracts.json');cores={**read('core-contracts.json'),**read('relation-contracts.json')}
  groups={}
@@ -343,7 +343,7 @@ def glossary_text():
   role=spec['role'];family=role.split('.')[0] if '.' in role else 'native'
   groups.setdefault(family,{'element':[],'relation':[]})[spec['category']].append(spec)
  order=['native']+sorted((f for f in groups if f!='native'),key=lambda f:FAMILY_NAMES.get(f,f).lower())
- out=['# Glossary of element and relation roles','','Generated from [role-contracts.json](role-contracts.json) by `project/ddn/packages/profiles/tools/generate.py`; do not edit by hand. Each role has one meaning. For a relation, the meaning says what one drawn connector claims, from its source to its target. The core pattern is the shared contract the role is built on ([CORE.md](CORE.md), [RELATIONS.md](RELATIONS.md)); roles on the same pattern can still mean different things.','',f'{len(roles)} roles: {sum(1 for r in roles.values() if r["category"]=="element")} element roles and {sum(1 for r in roles.values() if r["category"]=="relation")} relation roles.','']
+ out=['# Glossary of element and relation roles','','Generated from [role-contracts.json](role-contracts.json) by `project/sbn/packages/profiles/tools/generate.py`; do not edit by hand. Each role has one meaning. For a relation, the meaning says what one drawn connector claims, from its source to its target. The core pattern is the shared contract the role is built on ([CORE.md](CORE.md), [RELATIONS.md](RELATIONS.md)); roles on the same pattern can still mean different things.','',f'{len(roles)} roles: {sum(1 for r in roles.values() if r["category"]=="element")} element roles and {sum(1 for r in roles.values() if r["category"]=="relation")} relation roles.','']
  out+=['## Families','']+[f'- [{FAMILY_NAMES.get(f,f)}](#{FAMILY_NAMES.get(f,f).lower().replace(" ","-").replace("(","").replace(")","")})' for f in order]+['']
  for f in order:
   out+=[f'## {FAMILY_NAMES.get(f,f)}','']

@@ -1,8 +1,8 @@
-DDN RECIPE wireframe.ui@1: Screen wireframe
+SBN RECIPE wireframe.ui@1: Screen wireframe
 USE FOR: Sketches the controls on one screen so people can agree on the layout before it is built.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view settings as wireframe.ui@1
     with
@@ -26,4 +26,4 @@ NOTES:
 - Names in `scope` and `item` must match the element names exactly.
 - A wireframe only draws; do not add behaviour or links.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

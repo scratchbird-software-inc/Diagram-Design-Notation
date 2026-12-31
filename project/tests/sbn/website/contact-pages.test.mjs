@@ -5,7 +5,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const read = path => readFileSync(join('website', path), 'utf8');
 const pages = dir => readdirSync(dir, {withFileTypes: true}).flatMap(e => e.isDirectory() ? pages(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
-const project = 'https://github.com/scratchbird-software-inc/Diagram-Design-Notation';
+const project = 'https://github.com/scratchbird-software-inc/ScratchBird-Notation';
 
 test('contact: email, town, no phone or street, small-team note, and GitHub for development', () => {
     const page = read('contact/index.html');

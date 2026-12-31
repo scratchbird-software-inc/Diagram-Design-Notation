@@ -6,11 +6,11 @@ import {pathToFileURL} from 'node:url';
 import {timelineSource, D} from './timeline-fixtures.mjs';
 
 // The verifier (profile rules) and the drawing must agree on what is wrong with a timeline: this runs both on the same source.
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {projectSnapshot} = await load('presentation');
-const source = text => ({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: '1', encoding: 'utf-8', writable: true}]});
+const source = text => ({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true}]});
 async function verify(text, level = 'semantic') {
     const runtime = createRuntime(createCompleteRuntimeOptions());
     try { return await runtime.verifier.verifySources(source(text), {scope: {kind: 'workarea'}, purpose: 'design', level}); } finally { runtime.destroy(); }
@@ -35,7 +35,7 @@ test('a valid timeline verifies without a problem and draws without a diagnostic
     assert.equal(report.outcome, 'valid', JSON.stringify(report.diagnostics));
     assert.deepEqual(drawn.diagnostics, []);
     for (const name of ['132-timeline-releases', '133-timeline-zones', '134-timeline-business', '135-timeline-fiscal']) {
-        const text = readFileSync(`website/examples/basics/${name}.ddn`, 'utf8'), r = await verify(text), d = await draw(text);
+        const text = readFileSync(`website/examples/basics/${name}.sbnd`, 'utf8'), r = await verify(text), d = await draw(text);
         assert.equal(r.outcome, 'valid', name + JSON.stringify(r.diagnostics));
         assert.deepEqual(codes(r.diagnostics, 'warning'), [], name);
         assert.deepEqual(d.diagnostics, [], name);
@@ -51,7 +51,7 @@ test('a milestone (no end, or an end of null) is valid in both', async () => {
 test('a date that is not an ISO date or a zoned timestamp is an error in both', async () => {
     for (const start of ['next week', '2026-02-30', '2026-01-05T09:00:00']) {
         const {report, drawn} = await both({rows: [D('A', start, '2026-03-01T00:00:00Z')]});
-        assert.ok(codes(report.diagnostics, 'error').includes('DDN-TIMELINE-DATE'), start + JSON.stringify(report.diagnostics));
+        assert.ok(codes(report.diagnostics, 'error').includes('SBN-TIMELINE-DATE'), start + JSON.stringify(report.diagnostics));
         assert.deepEqual(drawn.diagnostics.map(d => d.severity), ['error'], start);
         assert.match(drawn.diagnostics[0].message, /^Timezone\/date UTC: Timeline dates must be ISO dates or zoned timestamps\.$/, start);
     }
@@ -59,19 +59,19 @@ test('a date that is not an ISO date or a zoned timestamp is an error in both', 
 
 test('an end before the start is an error in both', async () => {
     const {report, drawn} = await both({rows: [D('Backwards', '2026-05-10', '2026-05-01')]});
-    assert.ok(codes(report.diagnostics, 'error').includes('DDN-TIMELINE-ORDER'));
+    assert.ok(codes(report.diagnostics, 'error').includes('SBN-TIMELINE-ORDER'));
     assert.deepEqual(drawn.diagnostics.map(d => d.message), ['Timeline end cannot precede start.']);
 });
 
 test('an unknown calendar is an error in both', async () => {
     const {report, drawn} = await both({rows: PLAN, options: {calendar: 'lunar'}});
-    assert.ok(codes(report.diagnostics, 'error').includes('DDN-TIMELINE-CALENDAR'));
+    assert.ok(codes(report.diagnostics, 'error').includes('SBN-TIMELINE-CALENDAR'));
     assert.deepEqual(drawn.diagnostics.map(d => d.message), ['Timeline calendar must be gregorian, fiscal or business.']);
 });
 
 test('an unknown zone: the verifier only warns (the host may know it), the drawing refuses', async () => {
     const {report, drawn} = await both({rows: PLAN, options: {timezone: 'Mars/Olympus'}});
-    assert.ok(codes(report.diagnostics, 'warning').includes('DDN-TIMEZONE-UNKNOWN'));
+    assert.ok(codes(report.diagnostics, 'warning').includes('SBN-TIMEZONE-UNKNOWN'));
     assert.deepEqual(codes(report.diagnostics, 'error'), []);
     assert.equal(drawn.diagnostics[0].severity, 'error');
     assert.match(drawn.diagnostics[0].message, /^Timezone\/date Mars\/Olympus: /);
@@ -79,13 +79,13 @@ test('an unknown zone: the verifier only warns (the host may know it), the drawi
 
 test('holidays and weekdays that are not valid are refused when the file is opened, with the holiday rule in the verifier', async () => {
     const holidays = await both({rows: PLAN, options: {calendar: 'business'}, calendar: {holidays: ['2026-13-45']}});
-    assert.ok(codes(holidays.report.diagnostics, 'error').includes('DDN-TIMELINE-HOLIDAYS'));
+    assert.ok(codes(holidays.report.diagnostics, 'error').includes('SBN-TIMELINE-HOLIDAYS'));
     assert.equal(holidays.drawn.opened, false);
     const weekdays = await both({rows: PLAN, options: {calendar: 'business'}, calendar: {weekdays: [1, 1, 9]}});
     assert.equal(weekdays.report.outcome, 'invalid');
     assert.equal(weekdays.drawn.opened, false);
     const twice = await both({rows: PLAN, options: {calendar: 'business'}, calendar: {holidays: ['2026-01-12', '2026-01-12']}});
-    assert.ok(codes(twice.report.diagnostics, 'error').includes('DDN-TIMELINE-HOLIDAYS'));
+    assert.ok(codes(twice.report.diagnostics, 'error').includes('SBN-TIMELINE-HOLIDAYS'));
 });
 
 test('a dependency whose end is not drawn is an error in both; one between drawn rows is valid', async () => {
@@ -94,7 +94,7 @@ test('a dependency whose end is not drawn is an error in both; one between drawn
     assert.deepEqual(ok.drawn.diagnostics, []);
     assert.equal(ok.drawn.items.filter(i => /^d\d$/.test(i.target?.id ?? '')).length, 1);
     const out = await both({rows: PLAN, links: [[2, 3, 'Build before test']], hidden: 1});
-    assert.ok(codes(out.report.diagnostics, 'error').includes('DDN-TIMELINE-DEPENDENCY'));
+    assert.ok(codes(out.report.diagnostics, 'error').includes('SBN-TIMELINE-DEPENDENCY'));
     assert.deepEqual(out.drawn.diagnostics.map(d => d.message), ['Timeline dependency endpoints must identify one unambiguous displayed record each.']);
     assert.equal(out.drawn.items.filter(i => /^d\d$/.test(i.target?.id ?? '')).length, 0);
 });
@@ -115,11 +115,11 @@ test('the grid settings of the label column: the verifier and the drawing find t
     assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
     assert.deepEqual(ok.drawn.diagnostics, []);
     for (const [grid, code, message] of [
-        [{cells: [{row: 0, column: 0, rowspan: 2}]}, 'DDN-GRID-MERGE', 'The rows of a timeline cannot be merged.'],
-        [{columns: [{index: 1, width: 100}]}, 'DDN-GRID-COLUMN', 'A grid column index is beyond the last column.'],
-        [{columns: [{field: 'label', width: 100}]}, 'DDN-GRID-COLUMN', 'The columns of a timeline are named by their index.'],
+        [{cells: [{row: 0, column: 0, rowspan: 2}]}, 'SBN-GRID-MERGE', 'The rows of a timeline cannot be merged.'],
+        [{columns: [{index: 1, width: 100}]}, 'SBN-GRID-COLUMN', 'A grid column index is beyond the last column.'],
+        [{columns: [{field: 'label', width: 100}]}, 'SBN-GRID-COLUMN', 'The columns of a timeline are named by their index.'],
         [{cells: [{row: 9, column: 0}]}, undefined, 'A grid cell is outside the grid.'],
-        [{column_width: {mode: 'auto', min: 300, max: 100}}, 'DDN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
+        [{column_width: {mode: 'auto', min: 300, max: 100}}, 'SBN-GRID-SIZE', 'A grid size has its minimum above its maximum.'],
     ]) {
         const r = await both({rows: PLAN, options: {grid}});
         if (code) assert.ok(codes(r.report.diagnostics, 'error').includes(code), JSON.stringify(grid) + JSON.stringify(r.report.diagnostics));
@@ -138,17 +138,17 @@ test('a gantt chart: the verifier and the drawing accept a tree, and find the sa
     assert.equal(ok.report.outcome, 'valid', JSON.stringify(ok.report.diagnostics));
     assert.deepEqual(ok.drawn.diagnostics, []);
     const parent = await gantt([{...GANTT[0]}, {...GANTT[1], parent: 'nowhere'}]);
-    assert.ok(codes(parent.report.diagnostics, 'error').includes('DDN-TIMELINE-PARENT'), JSON.stringify(parent.report.diagnostics));
+    assert.ok(codes(parent.report.diagnostics, 'error').includes('SBN-TIMELINE-PARENT'), JSON.stringify(parent.report.diagnostics));
     assert.deepEqual(parent.drawn.diagnostics.map(d => d.message), ['A timeline parent is not one of the records.']);
     const cycle = await gantt([{...GANTT[0], parent: 'a'}, {...GANTT[1]}]);
-    assert.ok(codes(cycle.report.diagnostics, 'error').includes('DDN-TIMELINE-CYCLE'));
+    assert.ok(codes(cycle.report.diagnostics, 'error').includes('SBN-TIMELINE-CYCLE'));
     assert.deepEqual(cycle.drawn.diagnostics.map(d => d.message), ['Timeline parents form a cycle.']);
     const self = await gantt([{...GANTT[0], parent: 'g'}]);
-    assert.ok(codes(self.report.diagnostics, 'error').includes('DDN-TIMELINE-PARENT'), 'a record cannot be its own parent');
+    assert.ok(codes(self.report.diagnostics, 'error').includes('SBN-TIMELINE-PARENT'), 'a record cannot be its own parent');
     // A progress outside 0..100 is a warning (the drawing clamps it); a field that is not a number is one too.
     const range = await gantt([GANTT[0], {...GANTT[1], progress: 140}, {...GANTT[2], progress: 'half'}]);
     assert.equal(range.report.outcome, 'valid');
-    assert.equal(codes(range.report.diagnostics, 'warning').filter(c => c === 'DDN-TIMELINE-PROGRESS').length, 2);
+    assert.equal(codes(range.report.diagnostics, 'warning').filter(c => c === 'SBN-TIMELINE-PROGRESS').length, 2);
     // A hierarchy without its parent field, and a column kind that is not one of the four.
     const bare = await gantt(GANTT, {hierarchy: {}});
     assert.equal(bare.report.outcome, 'invalid');
@@ -156,7 +156,7 @@ test('a gantt chart: the verifier and the drawing accept a tree, and find the sa
 test('a column kind and a hierarchy belong to the gantt chart alone', async () => {
     for (const grid of [{columns: [{index: 0, kind: 'hierarchy'}]}, {hierarchy: {parent: 'parent'}}]) {
         const r = await both({rows: PLAN, options: {grid}});
-        assert.ok(codes(r.report.diagnostics, 'error').includes('DDN-GRID-COLUMN'), JSON.stringify(grid));
+        assert.ok(codes(r.report.diagnostics, 'error').includes('SBN-GRID-COLUMN'), JSON.stringify(grid));
         assert.deepEqual(r.drawn.diagnostics.map(d => d.message), ['A column kind and a hierarchy belong to timeline.gantt@1.']);
     }
     // `progress` and `bar` are options of the gantt chart too.
@@ -170,7 +170,7 @@ test('the scale and the declared today belong to the gantt chart; a bad today is
     const zoned = await gantt(GANTT, {hierarchy: {parent: 'parent'}}, {today: '2026-01-14T09:00:00+01:00'});
     assert.equal(zoned.report.outcome, 'valid');
     const bad = await gantt(GANTT, {hierarchy: {parent: 'parent'}}, {today: 'tomorrow'});
-    assert.ok(codes(bad.report.diagnostics, 'error').includes('DDN-TIMELINE-TODAY'), JSON.stringify(bad.report.diagnostics));
+    assert.ok(codes(bad.report.diagnostics, 'error').includes('SBN-TIMELINE-TODAY'), JSON.stringify(bad.report.diagnostics));
     assert.deepEqual(bad.drawn.diagnostics.map(d => d.message), ['The today date must be an ISO date or a zoned timestamp.']);
     const sunday = await gantt(GANTT, {hierarchy: {parent: 'parent'}}, {week_start: 'sunday'});
     assert.equal(sunday.report.outcome, 'valid');
@@ -189,7 +189,7 @@ test('a group may be written with no dates; a task may not (14.14): the verifier
     assert.equal(nested.report.outcome, 'valid', JSON.stringify(nested.report.diagnostics));
     assert.deepEqual(nested.drawn.diagnostics, []);
     const task = await gantt([{id: 'g', label: 'Group'}, {id: 'a', label: 'No start', end: '2026-01-16', parent: 'g'}, {...GANTT[2]}]);
-    assert.ok(codes(task.report.diagnostics, 'error').includes('DDN-TIMELINE-DATE'), JSON.stringify(task.report.diagnostics));
+    assert.ok(codes(task.report.diagnostics, 'error').includes('SBN-TIMELINE-DATE'), JSON.stringify(task.report.diagnostics));
     const off = await gantt(undated, {hierarchy: {parent: 'parent', summary: false}});
-    assert.ok(codes(off.report.diagnostics, 'error').includes('DDN-TIMELINE-DATE'), 'with summary off a record with children is a task and needs dates');
+    assert.ok(codes(off.report.diagnostics, 'error').includes('SBN-TIMELINE-DATE'), 'with summary off a record with children is a task and needs dates');
 });

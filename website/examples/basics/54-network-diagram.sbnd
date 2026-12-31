@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 asset "artwork::network-generic@1:cloud" as resource from "../../assets/icons/network-generic-1/cloud.svg"
     with
@@ -78,144 +78,144 @@ publication "publication:rack"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.networkdiagram::m.office_bus" as "network.bus"
+element "sbn.examples.networkdiagram::m.office_bus" as "network.bus"
     with
-        id "ddn.examples.networkdiagram::m.office_bus"
+        id "sbn.examples.networkdiagram::m.office_bus"
         title "Office bus"
 
 
-element "ddn.examples.networkdiagram::m.core_switch.wan" as "core::Port"
+element "sbn.examples.networkdiagram::m.core_switch.wan" as "core::Port"
     with
-        id "ddn.examples.networkdiagram::m.core_switch.wan"
+        id "sbn.examples.networkdiagram::m.core_switch.wan"
         title "wan"
         content
             owner
-                id "ddn.examples.networkdiagram::m.core_switch"
+                id "sbn.examples.networkdiagram::m.core_switch"
             direction "input"
 
 
-element "ddn.examples.networkdiagram::m.core_switch" as "network.switch"
+element "sbn.examples.networkdiagram::m.core_switch" as "network.switch"
     with
-        id "ddn.examples.networkdiagram::m.core_switch"
+        id "sbn.examples.networkdiagram::m.core_switch"
         title "Core switch"
         members
             item
-                id "ddn.examples.networkdiagram::m.core_switch.wan"
+                id "sbn.examples.networkdiagram::m.core_switch.wan"
 
 
-element "ddn.examples.networkdiagram::m.file_server.eth0" as "core::Port"
+element "sbn.examples.networkdiagram::m.file_server.eth0" as "core::Port"
     with
-        id "ddn.examples.networkdiagram::m.file_server.eth0"
+        id "sbn.examples.networkdiagram::m.file_server.eth0"
         title "eth0"
         content
             owner
-                id "ddn.examples.networkdiagram::m.file_server"
+                id "sbn.examples.networkdiagram::m.file_server"
             direction "output"
 
 
-element "ddn.examples.networkdiagram::m.file_server" as "network.server"
+element "sbn.examples.networkdiagram::m.file_server" as "network.server"
     with
-        id "ddn.examples.networkdiagram::m.file_server"
+        id "sbn.examples.networkdiagram::m.file_server"
         title "File server"
         metadata
             x_rack
                 unit 1
         members
             item
-                id "ddn.examples.networkdiagram::m.file_server.eth0"
+                id "sbn.examples.networkdiagram::m.file_server.eth0"
 
 
-element "ddn.examples.networkdiagram::m.app_server.eth0" as "core::Port"
+element "sbn.examples.networkdiagram::m.app_server.eth0" as "core::Port"
     with
-        id "ddn.examples.networkdiagram::m.app_server.eth0"
+        id "sbn.examples.networkdiagram::m.app_server.eth0"
         title "eth0"
         content
             owner
-                id "ddn.examples.networkdiagram::m.app_server"
+                id "sbn.examples.networkdiagram::m.app_server"
             direction "output"
 
 
-element "ddn.examples.networkdiagram::m.app_server" as "network.server"
+element "sbn.examples.networkdiagram::m.app_server" as "network.server"
     with
-        id "ddn.examples.networkdiagram::m.app_server"
+        id "sbn.examples.networkdiagram::m.app_server"
         title "App server"
         metadata
             x_rack
                 unit 3
         members
             item
-                id "ddn.examples.networkdiagram::m.app_server.eth0"
+                id "sbn.examples.networkdiagram::m.app_server.eth0"
 
 
-element "ddn.examples.networkdiagram::m.uplink" as "router"
+element "sbn.examples.networkdiagram::m.uplink" as "router"
     with
-        id "ddn.examples.networkdiagram::m.uplink"
+        id "sbn.examples.networkdiagram::m.uplink"
         title "Uplink router"
 
 
-element "ddn.examples.networkdiagram::m.rack_a" as "network.rack"
+element "sbn.examples.networkdiagram::m.rack_a" as "network.rack"
     with
-        id "ddn.examples.networkdiagram::m.rack_a"
+        id "sbn.examples.networkdiagram::m.rack_a"
         title "Rack A"
         metadata
             x_rack
                 units 4
 
 
-relation "ddn.examples.networkdiagram::m.attach_switch" as "network.attaches"
+relation "sbn.examples.networkdiagram::m.attach_switch" as "network.attaches"
     with
-        id "ddn.examples.networkdiagram::m.attach_switch"
+        id "sbn.examples.networkdiagram::m.attach_switch"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.core_switch"
+                    id "sbn.examples.networkdiagram::m.core_switch"
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.office_bus"
+                    id "sbn.examples.networkdiagram::m.office_bus"
 
 
-relation "ddn.examples.networkdiagram::m.attach_file" as "network.attaches"
+relation "sbn.examples.networkdiagram::m.attach_file" as "network.attaches"
     with
-        id "ddn.examples.networkdiagram::m.attach_file"
+        id "sbn.examples.networkdiagram::m.attach_file"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.file_server"
+                    id "sbn.examples.networkdiagram::m.file_server"
                 member
-                    id "ddn.examples.networkdiagram::m.file_server.eth0"
+                    id "sbn.examples.networkdiagram::m.file_server.eth0"
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.office_bus"
+                    id "sbn.examples.networkdiagram::m.office_bus"
 
 
-relation "ddn.examples.networkdiagram::m.attach_app" as "network.attaches"
+relation "sbn.examples.networkdiagram::m.attach_app" as "network.attaches"
     with
-        id "ddn.examples.networkdiagram::m.attach_app"
+        id "sbn.examples.networkdiagram::m.attach_app"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.app_server"
+                    id "sbn.examples.networkdiagram::m.app_server"
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.office_bus"
+                    id "sbn.examples.networkdiagram::m.office_bus"
 
 
-relation "ddn.examples.networkdiagram::m.attach_uplink" as "network.attaches"
+relation "sbn.examples.networkdiagram::m.attach_uplink" as "network.attaches"
     with
-        id "ddn.examples.networkdiagram::m.attach_uplink"
+        id "sbn.examples.networkdiagram::m.attach_uplink"
         title "attaches to"
         endpoints
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.uplink"
+                    id "sbn.examples.networkdiagram::m.uplink"
             item
                 definition
-                    id "ddn.examples.networkdiagram::m.core_switch"
+                    id "sbn.examples.networkdiagram::m.core_switch"
                 member
-                    id "ddn.examples.networkdiagram::m.core_switch.wan"
+                    id "sbn.examples.networkdiagram::m.core_switch.wan"
 
 
 view "lan" as "network.basic@1"
@@ -225,23 +225,23 @@ view "lan" as "network.basic@1"
         selection
             include
                 item
-                    id "ddn.examples.networkdiagram::m.office_bus"
+                    id "sbn.examples.networkdiagram::m.office_bus"
                 item
-                    id "ddn.examples.networkdiagram::m.core_switch"
+                    id "sbn.examples.networkdiagram::m.core_switch"
                 item
-                    id "ddn.examples.networkdiagram::m.file_server"
+                    id "sbn.examples.networkdiagram::m.file_server"
                 item
-                    id "ddn.examples.networkdiagram::m.app_server"
+                    id "sbn.examples.networkdiagram::m.app_server"
                 item
-                    id "ddn.examples.networkdiagram::m.uplink"
+                    id "sbn.examples.networkdiagram::m.uplink"
                 item
-                    id "ddn.examples.networkdiagram::m.attach_switch"
+                    id "sbn.examples.networkdiagram::m.attach_switch"
                 item
-                    id "ddn.examples.networkdiagram::m.attach_file"
+                    id "sbn.examples.networkdiagram::m.attach_file"
                 item
-                    id "ddn.examples.networkdiagram::m.attach_app"
+                    id "sbn.examples.networkdiagram::m.attach_app"
                 item
-                    id "ddn.examples.networkdiagram::m.attach_uplink"
+                    id "sbn.examples.networkdiagram::m.attach_uplink"
         layout
             algorithm "layered"
             direction "down"
@@ -253,9 +253,9 @@ view "lan" as "network.basic@1"
         publication
             id "publication:lan"
 
-    use "ddn.examples.networkdiagram::m.office_bus" named "appearance:lan:ddn.examples.networkdiagram::m.office_bus"
+    use "sbn.examples.networkdiagram::m.office_bus" named "appearance:lan:sbn.examples.networkdiagram::m.office_bus"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.office_bus"
+            id "appearance:lan:sbn.examples.networkdiagram::m.office_bus"
             size
                 width 420
                 height 28
@@ -265,46 +265,46 @@ view "lan" as "network.basic@1"
                 image
                     id "artwork::network-generic@1:cloud"
 
-    use "ddn.examples.networkdiagram::m.core_switch" named "appearance:lan:ddn.examples.networkdiagram::m.core_switch"
+    use "sbn.examples.networkdiagram::m.core_switch" named "appearance:lan:sbn.examples.networkdiagram::m.core_switch"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.core_switch"
+            id "appearance:lan:sbn.examples.networkdiagram::m.core_switch"
             background
                 image
                     id "artwork::network-generic@1:switch"
 
-    use "ddn.examples.networkdiagram::m.file_server" named "appearance:lan:ddn.examples.networkdiagram::m.file_server"
+    use "sbn.examples.networkdiagram::m.file_server" named "appearance:lan:sbn.examples.networkdiagram::m.file_server"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.file_server"
+            id "appearance:lan:sbn.examples.networkdiagram::m.file_server"
             background
                 image
                     id "artwork::network-generic@1:server"
 
-    use "ddn.examples.networkdiagram::m.app_server" named "appearance:lan:ddn.examples.networkdiagram::m.app_server"
+    use "sbn.examples.networkdiagram::m.app_server" named "appearance:lan:sbn.examples.networkdiagram::m.app_server"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.app_server"
+            id "appearance:lan:sbn.examples.networkdiagram::m.app_server"
             background
                 image
                     id "artwork::network-generic@1:server"
 
-    use "ddn.examples.networkdiagram::m.uplink" named "appearance:lan:ddn.examples.networkdiagram::m.uplink"
+    use "sbn.examples.networkdiagram::m.uplink" named "appearance:lan:sbn.examples.networkdiagram::m.uplink"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.uplink"
+            id "appearance:lan:sbn.examples.networkdiagram::m.uplink"
 
-    use "ddn.examples.networkdiagram::m.attach_switch" named "appearance:lan:ddn.examples.networkdiagram::m.attach_switch"
+    use "sbn.examples.networkdiagram::m.attach_switch" named "appearance:lan:sbn.examples.networkdiagram::m.attach_switch"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.attach_switch"
+            id "appearance:lan:sbn.examples.networkdiagram::m.attach_switch"
 
-    use "ddn.examples.networkdiagram::m.attach_file" named "appearance:lan:ddn.examples.networkdiagram::m.attach_file"
+    use "sbn.examples.networkdiagram::m.attach_file" named "appearance:lan:sbn.examples.networkdiagram::m.attach_file"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.attach_file"
+            id "appearance:lan:sbn.examples.networkdiagram::m.attach_file"
 
-    use "ddn.examples.networkdiagram::m.attach_app" named "appearance:lan:ddn.examples.networkdiagram::m.attach_app"
+    use "sbn.examples.networkdiagram::m.attach_app" named "appearance:lan:sbn.examples.networkdiagram::m.attach_app"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.attach_app"
+            id "appearance:lan:sbn.examples.networkdiagram::m.attach_app"
 
-    use "ddn.examples.networkdiagram::m.attach_uplink" named "appearance:lan:ddn.examples.networkdiagram::m.attach_uplink"
+    use "sbn.examples.networkdiagram::m.attach_uplink" named "appearance:lan:sbn.examples.networkdiagram::m.attach_uplink"
         with
-            id "appearance:lan:ddn.examples.networkdiagram::m.attach_uplink"
+            id "appearance:lan:sbn.examples.networkdiagram::m.attach_uplink"
 
 
 view "rack" as "network.rack@1"
@@ -314,18 +314,18 @@ view "rack" as "network.rack@1"
         selection
             include
                 item
-                    id "ddn.examples.networkdiagram::m.file_server"
+                    id "sbn.examples.networkdiagram::m.file_server"
                 item
-                    id "ddn.examples.networkdiagram::m.app_server"
+                    id "sbn.examples.networkdiagram::m.app_server"
             exclude
                 item
-                    id "ddn.examples.networkdiagram::m.attach_switch"
+                    id "sbn.examples.networkdiagram::m.attach_switch"
                 item
-                    id "ddn.examples.networkdiagram::m.attach_file"
+                    id "sbn.examples.networkdiagram::m.attach_file"
                 item
-                    id "ddn.examples.networkdiagram::m.attach_app"
+                    id "sbn.examples.networkdiagram::m.attach_app"
                 item
-                    id "ddn.examples.networkdiagram::m.attach_uplink"
+                    id "sbn.examples.networkdiagram::m.attach_uplink"
         layout
             algorithm "layered"
             direction "down"
@@ -336,21 +336,21 @@ view "rack" as "network.rack@1"
             color "#f6f8fc"
         regions
             item
-                id "ddn.examples.networkdiagram::rack.rack_a_frame"
+                id "sbn.examples.networkdiagram::rack.rack_a_frame"
                 name "Rack A (4U)"
                 scope
-                    id "ddn.examples.networkdiagram::m.rack_a"
+                    id "sbn.examples.networkdiagram::m.rack_a"
                 members
                     item
-                        id "ddn.examples.networkdiagram::m.file_server"
+                        id "sbn.examples.networkdiagram::m.file_server"
                     item
-                        id "ddn.examples.networkdiagram::m.app_server"
+                        id "sbn.examples.networkdiagram::m.app_server"
         publication
             id "publication:rack"
 
-    use "ddn.examples.networkdiagram::m.file_server" named "appearance:rack:ddn.examples.networkdiagram::m.file_server"
+    use "sbn.examples.networkdiagram::m.file_server" named "appearance:rack:sbn.examples.networkdiagram::m.file_server"
         with
-            id "appearance:rack:ddn.examples.networkdiagram::m.file_server"
+            id "appearance:rack:sbn.examples.networkdiagram::m.file_server"
             position
                 x 0
                 y 264
@@ -359,9 +359,9 @@ view "rack" as "network.rack@1"
                 image
                     id "artwork::network-generic@1:server"
 
-    use "ddn.examples.networkdiagram::m.app_server" named "appearance:rack:ddn.examples.networkdiagram::m.app_server"
+    use "sbn.examples.networkdiagram::m.app_server" named "appearance:rack:sbn.examples.networkdiagram::m.app_server"
         with
-            id "appearance:rack:ddn.examples.networkdiagram::m.app_server"
+            id "appearance:rack:sbn.examples.networkdiagram::m.app_server"
             position
                 x 0
                 y 88

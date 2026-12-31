@@ -4,8 +4,8 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const distribution = process.env.DDN_DDN_DISTRIBUTION ?? resolve(root, '.work/builds/ddn-distribution');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const distribution = process.env.SBN_SBN_DISTRIBUTION ?? resolve(root, '.work/builds/sbn-distribution');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const { chromium } = await import(pathToFileURL(join(tool, 'index.mjs')));
 let browser, page;
 const errors = [];
@@ -14,29 +14,29 @@ element Idea as note
     with
         title "Keep the original"
         style.font mono
-view Board as ddn@1
+view Board as sbn@1
     use Idea named Here
         with
             background.color "#fff4c4"
-view Other as ddn@1
+view Other as sbn@1
     use Idea named There
 `;
 before(async () => {
     browser = await chromium.launch({ headless: true });
     page = await browser.newPage({ viewport: { width: 1500, height: 1050 } });
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(pathToFileURL(join(distribution, 'ddn-visual-designer.html')).href);
-    await page.waitForFunction(() => !!window.DDN?.createDesigner);
+    await page.goto(pathToFileURL(join(distribution, 'sbn-visual-designer.html')).href);
+    await page.waitForFunction(() => !!window.SBN?.createDesigner);
 });
 after(async () => { await browser?.close(); });
 async function setup(text = source, editing = true) {
     const result = await page.evaluate(async ({ text, editing }) => {
         if (window.paperFixture) { const f = window.paperFixture; f.designer?.destroy(); f.viewer.destroy(); f.runtime.destroy(); f.container.remove(); }
         const container = document.createElement('main'); container.id = 'paper-fixture'; container.style.cssText = 'position:fixed;inset:0;background:white;z-index:1000;padding:10px'; document.body.append(container);
-        const runtime = DDN.createRuntime(DDN.createNativeRuntimeOptions()), viewer = DDN.createViewer(container, { runtime });
-        const opened = await viewer.open({ entry: 'main.ddn', files: [{ id: 'main.ddn', text, revision: 'one', encoding: 'utf-8', writable: true }] });
-        const designer = editing ? DDN.createDesigner(viewer, { authority: { authorize: async action => ({ allowed: true, principal: 'paper-reviewer', grants: [action] }) } }) : undefined;
-        window.paperFixture = { container, runtime, viewer, designer, handle: DDN.getViewerHandle(viewer) };
+        const runtime = SBN.createRuntime(SBN.createNativeRuntimeOptions()), viewer = SBN.createViewer(container, { runtime });
+        const opened = await viewer.open({ entry: 'main.sbnd', files: [{ id: 'main.sbnd', text, revision: 'one', encoding: 'utf-8', writable: true }] });
+        const designer = editing ? SBN.createDesigner(viewer, { authority: { authorize: async action => ({ allowed: true, principal: 'paper-reviewer', grants: [action] }) } }) : undefined;
+        window.paperFixture = { container, runtime, viewer, designer, handle: SBN.getViewerHandle(viewer) };
         return { loaded: !!opened.snapshot, diagnostics: opened.diagnostics };
     }, { text, editing });
     assert.equal(result.loaded, true, JSON.stringify(result.diagnostics));

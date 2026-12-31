@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const pdca=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/pdca.js')));
-const example=readFileSync('website/examples/basics/156-pdca-cycle.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const pdca=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/pdca.js')));
+const example=readFileSync('website/examples/basics/156-pdca-cycle.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='pdca'){
@@ -18,7 +18,7 @@ async function scene(text,id='pdca'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('pdca.cycle@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -29,7 +29,7 @@ const codes=report=>diagnostics(report).map(d=>d.code);
 const x=o=>Object.keys(o).length?`            with\n${Object.entries(o).map(([k,v])=>`                metadata.x_pdca.${k} ${typeof v==='string'?JSON.stringify(v):v}\n`).join('')}`:'';
 const entry=(id,title,o={})=>`        element ${id} as object : ${title}\n${x(o)}`;
 const stage=(id,name,...entries)=>`    element ${id} as container : ${id}\n${name?`        with\n            metadata.x_pdca.stage ${name}\n`:''}${entries.join('')}`;
-const view=(...parts)=>`version ddn-next-1\n\nview pdca as pdca.cycle@1\n    with\n        id "pdca"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview pdca as pdca.cycle@1\n    with\n        id "pdca"\n${parts.join('')}`;
 const full=(...more)=>view(stage('P','plan',entry('P1','Plan one')),stage('D','do',entry('D1','Do one')),stage('C','check',entry('C1','Check one',{target:80,observed:92})),stage('A','act',entry('A1','Act one',{decision:'adopt'})),...more);
 const checkOnly=o=>view(stage('P','plan',entry('P1','Plan one')),stage('D','do',entry('D1','Do one')),stage('C','check',entry('C1','Check one',o)),stage('A','act',entry('A1','Act one')));
 const actOnly=o=>view(stage('P','plan',entry('P1','Plan one')),stage('D','do',entry('D1','Do one')),stage('C','check',entry('C1','Check one')),stage('A','act',entry('A1','Act one',o)));
@@ -62,48 +62,48 @@ test('the variant pdsa titles the third stage Study; any other value is an error
 test('a stage with no name is a warning while drafting and an error in a review; an unknown name is always an error',async()=>{
  const text=view(stage('P','',entry('P1','Plan one')),stage('D','do',entry('D1','Do one')),stage('C','check',entry('C1','Check one')),stage('A','act',entry('A1','Act one')));
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft).filter(c=>c==='DDN-PDCA-STAGE'),['DDN-PDCA-STAGE']);assert.equal(diagnostics(draft).find(d=>d.code==='DDN-PDCA-STAGE').severity,'warning');
- assert.equal(review.outcome,'invalid');assert.equal(diagnostics(review).find(d=>d.code==='DDN-PDCA-STAGE').severity,'error');
+ assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft).filter(c=>c==='SBN-PDCA-STAGE'),['SBN-PDCA-STAGE']);assert.equal(diagnostics(draft).find(d=>d.code==='SBN-PDCA-STAGE').severity,'warning');
+ assert.equal(review.outcome,'invalid');assert.equal(diagnostics(review).find(d=>d.code==='SBN-PDCA-STAGE').severity,'error');
  const unknown=await verify(text.replace('element P as container : P\n','element P as container : P\n        with\n            metadata.x_pdca.stage measure\n'),'semantic');
- assert.equal(unknown.outcome,'invalid',JSON.stringify(unknown.diagnostics));assert.ok(codes(unknown).includes('DDN-PDCA-STAGE'));
+ assert.equal(unknown.outcome,'invalid',JSON.stringify(unknown.diagnostics));assert.ok(codes(unknown).includes('SBN-PDCA-STAGE'));
 });
-test('two containers for the same stage is the error DDN-PDCA-STAGE; both are drawn in the one stage',async()=>{
+test('two containers for the same stage is the error SBN-PDCA-STAGE; both are drawn in the one stage',async()=>{
  const text=full(stage('P2','plan',entry('P2a','Second plan entry')));
  const report=await verify(text,'semantic');
- assert.equal(report.outcome,'invalid');assert.deepEqual(codes(report),['DDN-PDCA-STAGE']);
+ assert.equal(report.outcome,'invalid');assert.deepEqual(codes(report),['SBN-PDCA-STAGE']);
  const items=(await scene(text)).upsert,at=word=>items.find(i=>texts(i).includes(word)).bounds;
  assert.equal(at('Plan one').x,at('Second plan entry').x);assert.ok(at('Second plan entry').y>at('Plan one').y);
 });
 test('an entry written outside any stage is listed under the picture with the same code (a draft warning, a review error)',async()=>{
  const text=full('    element X as object : Loose entry\n');
  const draft=await verify(text,'semantic'),review=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['DDN-PDCA-STAGE']);assert.equal(review.outcome,'invalid');
+ assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['SBN-PDCA-STAGE']);assert.equal(review.outcome,'invalid');
  assert.ok((await scene(text)).upsert.some(i=>texts(i).includes('Loose entry (no stage)')));
 });
-test('a stage with no entries, or no container at all, is the warning DDN-PDCA-EMPTY and shows "None written"',async()=>{
+test('a stage with no entries, or no container at all, is the warning SBN-PDCA-EMPTY and shows "None written"',async()=>{
  const text=view(stage('P','plan',entry('P1','Plan one')),stage('D','do'),stage('C','check',entry('C1','Check one')),stage('A','act',entry('A1','Act one')));
  const report=await verify(text);
- assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['DDN-PDCA-EMPTY']);assert.equal(diagnostics(report)[0].severity,'warning');
+ assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['SBN-PDCA-EMPTY']);assert.equal(diagnostics(report)[0].severity,'warning');
  assert.ok((await scene(text)).upsert.some(i=>texts(i).includes('None written')));
  const none=await verify(view(stage('P','plan',entry('P1','Plan one')),stage('C','check',entry('C1','Check one')),stage('A','act',entry('A1','Act one'))));
- assert.deepEqual(codes(none),['DDN-PDCA-EMPTY']);
+ assert.deepEqual(codes(none),['SBN-PDCA-EMPTY']);
 });
-test('a target without an observed value, or the other way round, is the warning DDN-PDCA-MEASURE; no mark is drawn',async()=>{
+test('a target without an observed value, or the other way round, is the warning SBN-PDCA-MEASURE; no mark is drawn',async()=>{
  for(const o of [{target:8},{observed:7}]){
   const report=await verify(checkOnly(o));
-  assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['DDN-PDCA-MEASURE']);assert.equal(diagnostics(report)[0].severity,'warning');
+  assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['SBN-PDCA-MEASURE']);assert.equal(diagnostics(report)[0].severity,'warning');
   const t=(await scene(checkOnly(o))).upsert.flatMap(texts);assert.ok(!t.includes('met')&&!t.includes('not met'));
  }
  assert.deepEqual(codes(await verify(checkOnly({measure:'Minutes'}))),[]);
  assert.deepEqual(codes(await verify(checkOnly({target:8,observed:7}))),[]);
 });
-test('a target or observed value that is not a number is the error DDN-PDCA-NUMBER (a text such as "80" is not a number)',async()=>{
+test('a target or observed value that is not a number is the error SBN-PDCA-NUMBER (a text such as "80" is not a number)',async()=>{
  for(const o of [{target:8,observed:'about half'},{target:'80',observed:92}]){
   const report=await verify(checkOnly(o),'semantic');
-  assert.equal(report.outcome,'invalid',JSON.stringify(report.diagnostics));assert.ok(codes(report).includes('DDN-PDCA-NUMBER'));
+  assert.equal(report.outcome,'invalid',JSON.stringify(report.diagnostics));assert.ok(codes(report).includes('SBN-PDCA-NUMBER'));
   const t=(await scene(checkOnly(o))).upsert.flatMap(texts);assert.ok(!t.includes('met')&&!t.includes('not met'));
  }
- assert.equal(diagnostics(await verify(checkOnly({target:8,observed:'about half'}),'semantic')).find(d=>d.code==='DDN-PDCA-NUMBER').severity,'error');
+ assert.equal(diagnostics(await verify(checkOnly({target:8,observed:'about half'}),'semantic')).find(d=>d.code==='SBN-PDCA-NUMBER').severity,'error');
 });
 test('the mark: met when observed reaches target (higher), at or below it (lower); not met otherwise; equal is met',async()=>{
  const mark=async o=>{const t=(await scene(checkOnly(o))).upsert.flatMap(texts);return t.includes('not met')?'not met':t.includes('met')?'met':'none';};
@@ -112,10 +112,10 @@ test('the mark: met when observed reaches target (higher), at or below it (lower
  assert.equal(await mark({target:80,observed:92,direction:'higher'}),'met');
  const bad=await verify(checkOnly({target:8,observed:7,direction:'sideways'}),'semantic');assert.equal(bad.outcome,'invalid');
 });
-test('an Act decision of adopt, adapt or abandon gives no diagnostic; any other word is the warning DDN-PDCA-DECISION and is drawn as written',async()=>{
+test('an Act decision of adopt, adapt or abandon gives no diagnostic; any other word is the warning SBN-PDCA-DECISION and is drawn as written',async()=>{
  for(const d of ['adopt','adapt','abandon'])assert.deepEqual(codes(await verify(actOnly({decision:d}))),[],d);
  const report=await verify(actOnly({decision:'maybe'}));
- assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['DDN-PDCA-DECISION']);assert.equal(diagnostics(report)[0].severity,'warning');
+ assert.equal(report.outcome,'valid');assert.deepEqual(codes(report),['SBN-PDCA-DECISION']);assert.equal(diagnostics(report)[0].severity,'warning');
  assert.ok((await scene(actOnly({decision:'maybe'}))).upsert.flatMap(texts).includes('maybe'));
 });
 test('measure, target, observed and direction are read only in the Check stage; a decision only in the Act stage',async()=>{
@@ -132,5 +132,5 @@ test('the placing is by the order written; the mark needs both numbers',()=>{
  assert.deepEqual(r.stages.map(s=>s.entries.map(e=>e.key)),[['c'],[],['b','a'],[]]);
  assert.equal(r.stages[2].entries[0].note,'n');assert.equal(r.stages[2].entries[0].verdict,undefined);assert.equal(r.stages[2].entries[1].verdict,'met');
  assert.deepEqual(r.unplaced.map(e=>e.key),['d']);
- assert.deepEqual(r.issues.map(i=>i.code).sort(),['DDN-PDCA-EMPTY','DDN-PDCA-EMPTY','DDN-PDCA-NUMBER','DDN-PDCA-STAGE']);
+ assert.deepEqual(r.issues.map(i=>i.code).sort(),['SBN-PDCA-EMPTY','SBN-PDCA-EMPTY','SBN-PDCA-NUMBER','SBN-PDCA-STAGE']);
 });

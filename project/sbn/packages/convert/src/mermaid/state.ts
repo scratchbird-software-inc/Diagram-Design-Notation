@@ -1,4 +1,4 @@
-// Mermaid stateDiagram / stateDiagram-v2 → DDN state machine (state.flat@1, or state.composite@1 when states nest).
+// Mermaid stateDiagram / stateDiagram-v2 → SBN state machine (state.flat@1, or state.composite@1 when states nest).
 import { label, Names, Notes, q, Writer, type ConversionResult, type Line } from '../common.js';
 
 export type StateKind = 'state' | 'initial' | 'final' | 'choice' | 'forkjoin' | 'history' | 'deephistory' | 'entrypoint' | 'exitpoint';
@@ -13,11 +13,11 @@ export interface State {
 }
 export interface Transition { from: string; to: string; text?: string; line: number; event?: string; guard?: string; effect?: string }
 export interface StateWrite {
-    /** The DDN profile; by default state.composite@1 when states nest, else state.flat@1. */
+    /** The SBN profile; by default state.composite@1 when states nest, else state.flat@1. */
     profile?: string;
     /** The source diagram type named in the result. */
     diagram?: string;
-    /** A layout direction already in DDN words (down, up, left, right). */
+    /** A layout direction already in SBN words (down, up, left, right). */
     layout?: string;
     /** Regions nest (each holds only its own states and names its parent) instead of holding every descendant. */
     tree?: boolean;
@@ -41,8 +41,8 @@ export function stateDiagram(lines: Line[], title: string | undefined, notes: No
         const t = text.trim();
         let m: RegExpExecArray | null;
         if (inNote) { if (/^end\s+note$/i.test(t)) { comments.push(inNote.join(' ')); inNote = undefined; } else inNote.push(t); continue; }
-        if ((m = /^note\s+(left of|right of)\s+(\S+)\s*:\s*(.*)$/i.exec(t))) { comments.push(`Note ${m[1]} ${m[2]}: ${m[3]}`); notes.approximated(n, 'Note kept as a comment in the DDN text'); continue; }
-        if ((m = /^note\s+(left of|right of)\s+(\S+)\s*$/i.exec(t))) { inNote = [`Note ${m[1]} ${m[2]}:`]; notes.approximated(n, 'Note kept as a comment in the DDN text'); continue; }
+        if ((m = /^note\s+(left of|right of)\s+(\S+)\s*:\s*(.*)$/i.exec(t))) { comments.push(`Note ${m[1]} ${m[2]}: ${m[3]}`); notes.approximated(n, 'Note kept as a comment in the SBN text'); continue; }
+        if ((m = /^note\s+(left of|right of)\s+(\S+)\s*$/i.exec(t))) { inNote = [`Note ${m[1]} ${m[2]}:`]; notes.approximated(n, 'Note kept as a comment in the SBN text'); continue; }
         if ((m = /^direction\s+(TB|TD|BT|LR|RL)$/i.exec(t))) { if (scopes.length) notes.dropped(n, 'Direction inside a composite state not carried'); else direction = m[1]!.toUpperCase(); continue; }
         if ((m = /^state\s+"([^"]*)"\s+as\s+(\S+?)\s*(\{)?$/.exec(t))) { const id = state(m[2]!, n, 'source'); states.get(id)!.title = m[1]!; if (m[3]) scopes.push(id); continue; }
         if ((m = /^state\s+(\S+?)\s*(?:<<\s*(\w+)\s*>>)?\s*(\{)?$/.exec(t))) {
@@ -122,5 +122,5 @@ export function writeState(states: Map<string, State>, transitions: Transition[]
         const detail = { ...(tr.event ? { event: tr.event } : {}), ...(tr.guard ? { guard: tr.guard } : {}), ...(tr.effect ? { effect: tr.effect } : {}) };
         if (Object.keys(detail).length) out.line(2, 'with').block(3, { metadata: { x_transition: detail } });
     }
-    return { ddn: out.toString(), diagram: options.diagram ?? 'stateDiagram', profile, report: notes.list };
+    return { sbn: out.toString(), diagram: options.diagram ?? 'stateDiagram', profile, report: notes.list };
 }

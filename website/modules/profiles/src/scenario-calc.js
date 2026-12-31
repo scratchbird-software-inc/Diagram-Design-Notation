@@ -26,12 +26,12 @@ export function computeScenarioCalc(containersIn, objectsIn) {
     for (const c of containersIn) {
         const kind = text(c.kind);
         if (kind && kind !== 'scenario')
-            add('DDN-SCENARIO-KIND', 'A scenario kind must be scenario', c.key, true);
+            add('SBN-SCENARIO-KIND', 'A scenario kind must be scenario', c.key, true);
     }
     // The nesting: a scenario inside a scenario, an object inside an object (errors, flagged once). The first scenario that lists an object holds it.
     const flagged = new Set(), flag = (k, message) => { if (!flagged.has(k)) {
         flagged.add(k);
-        add('DDN-SCENARIO-OUTSIDE', message, k, true);
+        add('SBN-SCENARIO-OUTSIDE', message, k, true);
     } };
     for (const c of containersIn)
         for (const m of c.members)
@@ -51,11 +51,11 @@ export function computeScenarioCalc(containersIn, objectsIn) {
     objectsIn.forEach(o => {
         const kind = text(o.kind), label = text(o.title) || text(o.name) || 'Untitled', inside = holder.has(o.key);
         if (kind === '') {
-            add('DDN-SCENARIO-KIND', 'This element needs a kind (input, calc, sweep, override or observed)', o.key, false, true);
+            add('SBN-SCENARIO-KIND', 'This element needs a kind (input, calc, sweep, override or observed)', o.key, false, true);
             notDrawn.push(`No kind written: ${label}`);
         }
         else if (!KNOWN.includes(kind)) {
-            add('DDN-SCENARIO-KIND', 'An element kind must be input, calc, sweep, override or observed', o.key, true);
+            add('SBN-SCENARIO-KIND', 'An element kind must be input, calc, sweep, override or observed', o.key, true);
             notDrawn.push(`${label} (kind written: ${kind})`);
         }
         else if (inside && kind !== 'override' && kind !== 'observed') {
@@ -73,7 +73,7 @@ export function computeScenarioCalc(containersIn, objectsIn) {
     const inputs = [], pending = new Set(), calcs = [], names = new Set(), inputAt = new Map(), calcAt = new Map();
     const asts = [], structural = new Map();
     const claim = (o, what) => {
-        const name = text(o.name), label = text(o.title) || name || 'Untitled', code = what === 'input' ? 'DDN-SCENARIO-INPUT' : 'DDN-SCENARIO-CALC';
+        const name = text(o.name), label = text(o.title) || name || 'Untitled', code = what === 'input' ? 'SBN-SCENARIO-INPUT' : 'SBN-SCENARIO-CALC';
         if (!name) {
             add(code, `This ${what} needs a name`, o.key, false, true);
             notDrawn.push(`An ${what} with no name: ${label}`);
@@ -98,14 +98,14 @@ export function computeScenarioCalc(containersIn, objectsIn) {
             if (name === undefined)
                 continue;
             if (missing(o.value)) {
-                add('DDN-SCENARIO-INPUT', `The input ${name} needs a value`, o.key, false, true);
+                add('SBN-SCENARIO-INPUT', `The input ${name} needs a value`, o.key, false, true);
                 notDrawn.push(`Input left out (no value): ${name}`);
                 pending.add(name);
                 continue;
             }
             const x = read(o.value);
             if (x === undefined) {
-                add('DDN-SCENARIO-INPUT', `The value of ${name} is not a number: ${text(o.value)}`, o.key, true);
+                add('SBN-SCENARIO-INPUT', `The value of ${name} is not a number: ${text(o.value)}`, o.key, true);
                 notDrawn.push(`Input left out (not a number: ${text(o.value)}): ${name}`);
                 pending.add(name);
                 continue;
@@ -129,13 +129,13 @@ export function computeScenarioCalc(containersIn, objectsIn) {
         if (text(o.note))
             notes.push(`${name}: ${text(o.note)}`);
         if (!formula) {
-            add('DDN-SCENARIO-CALC', `The calculation ${name} needs a formula`, o.key, false, true);
+            add('SBN-SCENARIO-CALC', `The calculation ${name} needs a formula`, o.key, false, true);
             structural.set(name, 'it has no formula');
             continue;
         }
         const parsed = parseExpression(formula);
         if (!parsed.ok) {
-            add('DDN-SCENARIO-CALC', `The formula of ${name} does not read (at character ${parsed.error.position}): ${parsed.error.message}`, o.key, true);
+            add('SBN-SCENARIO-CALC', `The formula of ${name} does not read (at character ${parsed.error.position}): ${parsed.error.message}`, o.key, true);
             structural.set(name, `its formula does not read: ${parsed.error.message}`);
             continue;
         }
@@ -148,7 +148,7 @@ export function computeScenarioCalc(containersIn, objectsIn) {
             return;
         const unknown = freeSymbols(ast).filter(s => !names.has(s));
         if (unknown.length) {
-            add('DDN-SCENARIO-CALC', `${c.name} reads ${unknown.join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} neither an input nor a calculation`, c.key, true);
+            add('SBN-SCENARIO-CALC', `${c.name} reads ${unknown.join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} neither an input nor a calculation`, c.key, true);
             structural.set(c.name, `it reads ${unknown.join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} not defined`);
             asts[i] = undefined;
         }
@@ -167,7 +167,7 @@ export function computeScenarioCalc(containersIn, objectsIn) {
             asts[i] = undefined;
             structural.set(n, `it is part of a cycle: ${r.cycle.join(' reads ')}`);
         }
-        add('DDN-SCENARIO-CALC', `A cycle: ${r.cycle.join(' reads ')}`, calcs[calcAt.get(loop[0])].key, true);
+        add('SBN-SCENARIO-CALC', `A cycle: ${r.cycle.join(' reads ')}`, calcs[calcAt.get(loop[0])].key, true);
     }
     for (const [n, why] of structural)
         notDrawn.push(`Calculation not computed: ${n} (${why})`);
@@ -192,12 +192,12 @@ export function computeScenarioCalc(containersIn, objectsIn) {
     for (const c of containersIn) {
         const title = text(c.title);
         if (!title) {
-            add('DDN-SCENARIO-SCENARIO', 'This scenario has no title', c.key, false, true);
+            add('SBN-SCENARIO-SCENARIO', 'This scenario has no title', c.key, false, true);
             notDrawn.push('A scenario with no title');
             continue;
         }
         if (titles.has(foldTitle(title)))
-            add('DDN-SCENARIO-SCENARIO', `Two scenarios have the same title: ${title}`, c.key);
+            add('SBN-SCENARIO-SCENARIO', `Two scenarios have the same title: ${title}`, c.key);
         titles.set(foldTitle(title), scenarios.length);
         if (text(c.note))
             notes.push(`${title}: ${text(c.note)}`);
@@ -208,12 +208,12 @@ export function computeScenarioCalc(containersIn, objectsIn) {
                 continue;
             const input = text(o.input), written = text(o.value);
             if (!input) {
-                add('DDN-SCENARIO-OVERRIDE', `An override in ${title} needs an input`, m, false, true);
+                add('SBN-SCENARIO-OVERRIDE', `An override in ${title} needs an input`, m, false, true);
                 notDrawn.push(`Override left out (no input) in ${title}`);
                 continue;
             }
             if (calcAt.has(input) && !inputAt.has(input)) {
-                add('DDN-SCENARIO-OVERRIDE', `${input} is a calculation, not an input, so ${title} cannot set it`, m, true);
+                add('SBN-SCENARIO-OVERRIDE', `${input} is a calculation, not an input, so ${title} cannot set it`, m, true);
                 notDrawn.push(`Override left out (${input} is a calculation) in ${title}`);
                 continue;
             }
@@ -222,22 +222,22 @@ export function computeScenarioCalc(containersIn, objectsIn) {
                 continue;
             }
             if (!inputAt.has(input)) {
-                add('DDN-SCENARIO-OVERRIDE', `${title} sets ${input}, which is not an input`, m, true);
+                add('SBN-SCENARIO-OVERRIDE', `${title} sets ${input}, which is not an input`, m, true);
                 notDrawn.push(`Override left out (unknown input ${input}) in ${title}`);
                 continue;
             }
             if (!written) {
-                add('DDN-SCENARIO-OVERRIDE', `The override of ${input} in ${title} needs a value`, m, false, true);
+                add('SBN-SCENARIO-OVERRIDE', `The override of ${input} in ${title} needs a value`, m, false, true);
                 notDrawn.push(`Override left out (no value) of ${input} in ${title}`);
                 continue;
             }
             if (read(written) === undefined) {
-                add('DDN-SCENARIO-OVERRIDE', `The value of ${input} in ${title} is not a number: ${written}`, m, true);
+                add('SBN-SCENARIO-OVERRIDE', `The value of ${input} in ${title} is not a number: ${written}`, m, true);
                 notDrawn.push(`Override left out (not a number: ${written}) of ${input} in ${title}`);
                 continue;
             }
             if (set.has(input)) {
-                add('DDN-SCENARIO-OVERRIDE', `${title} sets ${input} twice`, m, true);
+                add('SBN-SCENARIO-OVERRIDE', `${title} sets ${input} twice`, m, true);
                 notDrawn.push(`Override left out (${input} is set twice) in ${title}`);
                 continue;
             }
@@ -246,7 +246,7 @@ export function computeScenarioCalc(containersIn, objectsIn) {
                 notes.push(`${title}, ${input}: ${text(o.note)}`);
         }
         if (!set.size)
-            add('DDN-SCENARIO-SCENARIO', `The scenario ${title} sets no input, so it repeats the base`, c.key);
+            add('SBN-SCENARIO-SCENARIO', `The scenario ${title} sets no input, so it repeats the base`, c.key);
         scenarios.push(sc);
     }
     // The observed values: outside every scenario they belong to the base column.
@@ -259,33 +259,33 @@ export function computeScenarioCalc(containersIn, objectsIn) {
                 continue;
             const calc = text(o.calc), written = text(o.value), tool = text(o.tool);
             if (!calc) {
-                add('DDN-SCENARIO-OBSERVED', `An observed value in ${where} needs a calculation`, o.key, false, true);
+                add('SBN-SCENARIO-OBSERVED', `An observed value in ${where} needs a calculation`, o.key, false, true);
                 notDrawn.push(`Observed value left out (no calculation) in ${where}`);
                 continue;
             }
             if (!calcAt.has(calc)) {
-                add('DDN-SCENARIO-OBSERVED', `The observed value names ${calc}, which is not a calculation`, o.key, true);
+                add('SBN-SCENARIO-OBSERVED', `The observed value names ${calc}, which is not a calculation`, o.key, true);
                 notDrawn.push(`Observed value left out (${calc} is not a calculation) in ${where}`);
                 continue;
             }
             if (!written) {
-                add('DDN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs a value`, o.key, false, true);
+                add('SBN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs a value`, o.key, false, true);
                 notDrawn.push(`Observed value left out (no value) of ${calc} in ${where}`);
                 continue;
             }
             const value = read(written);
             if (value === undefined) {
-                add('DDN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} is not a number: ${written}`, o.key, true);
+                add('SBN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} is not a number: ${written}`, o.key, true);
                 notDrawn.push(`Observed value left out (not a number: ${written}) of ${calc} in ${where}`);
                 continue;
             }
             if (!tool) {
-                add('DDN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs the name of the tool`, o.key, false, true);
+                add('SBN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs the name of the tool`, o.key, false, true);
                 notDrawn.push(`Observed value left out (no tool) of ${calc} in ${where}`);
                 continue;
             }
             if (seen.has(calc)) {
-                add('DDN-SCENARIO-OBSERVED', `${where} has two observed values for ${calc}`, o.key, true);
+                add('SBN-SCENARIO-OBSERVED', `${where} has two observed values for ${calc}`, o.key, true);
                 notDrawn.push(`Observed value left out (a second one for ${calc}) in ${where}`);
                 continue;
             }
@@ -303,7 +303,7 @@ export function computeScenarioCalc(containersIn, objectsIn) {
         const got = evaluateAll(values, (c, why, root) => {
             notDrawn.push(`${column ? sc.title : 'Base'}: ${c.name} not computed (${why})`);
             if (root)
-                add('DDN-SCENARIO-EVAL', `${c.name} cannot be computed ${column ? 'in ' + sc.title : 'in the base'}: ${why}`, c.key, true);
+                add('SBN-SCENARIO-EVAL', `${c.name} cannot be computed ${column ? 'in ' + sc.title : 'in the base'}: ${why}`, c.key, true);
         });
         const obs = observedOf(column, column ? sc.key : undefined);
         columns.push({
@@ -322,10 +322,10 @@ export function computeScenarioCalc(containersIn, objectsIn) {
             notes.push(`${label}: ${text(o.note)}`);
         const input = text(o.input);
         let bad = false;
-        const fail = (message, why) => { add('DDN-SCENARIO-SWEEP', message, o.key, true); if (!bad)
+        const fail = (message, why) => { add('SBN-SCENARIO-SWEEP', message, o.key, true); if (!bad)
             left(why); bad = true; };
         const need = (v, what) => { if (missing(v)) {
-            add('DDN-SCENARIO-SWEEP', `${label} needs ${what}`, o.key, false, true);
+            add('SBN-SCENARIO-SWEEP', `${label} needs ${what}`, o.key, false, true);
             if (!bad)
                 left(`${what} is not written`);
             bad = true;
@@ -334,7 +334,7 @@ export function computeScenarioCalc(containersIn, objectsIn) {
         const hasInput = need(o.input, 'an input'), hasFrom = need(o.from, 'from'), hasTo = need(o.to, 'to');
         const hasStep = !missing(o.step), hasPoints = !missing(o.points);
         if (!hasStep && !hasPoints && !bad) {
-            add('DDN-SCENARIO-SWEEP', `${label} needs step or points`, o.key, false, true);
+            add('SBN-SCENARIO-SWEEP', `${label} needs step or points`, o.key, false, true);
             left('neither step nor points is written');
             bad = true;
         }
@@ -400,7 +400,7 @@ export function computeScenarioCalc(containersIn, objectsIn) {
         });
         for (const [n, w] of why) {
             if (w.root)
-                add('DDN-SCENARIO-EVAL', `${label}: ${n} cannot be computed at ${w.count} of ${xs.length} points (first at ${w.first})`, o.key);
+                add('SBN-SCENARIO-EVAL', `${label}: ${n} cannot be computed at ${w.count} of ${xs.length} points (first at ${w.first})`, o.key);
             notDrawn.push(`${label}: ${n} not computed at ${w.count} of ${xs.length} points (first at ${w.first}); the cell reads n/a`);
         }
         const pk = plotWanted ? calcAt.get(plotWanted) : calcs.findIndex((_, k) => asts[k] !== undefined);
@@ -411,9 +411,9 @@ export function computeScenarioCalc(containersIn, objectsIn) {
         });
     }
     if (!inputs.length)
-        add('DDN-SCENARIO-EMPTY', 'No input is written');
+        add('SBN-SCENARIO-EMPTY', 'No input is written');
     if (!calcs.length)
-        add('DDN-SCENARIO-EMPTY', 'No calculation is written');
+        add('SBN-SCENARIO-EMPTY', 'No calculation is written');
     return { inputs, calcs, columns, sweeps, scenarios: scenarios.length, notes, notDrawn, issues };
 }
 //# sourceMappingURL=scenario-calc.js.map

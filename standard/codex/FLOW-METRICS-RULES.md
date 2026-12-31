@@ -17,14 +17,14 @@ There are no connectors. Items are written at the top level of the view, one `el
 ## The observation cutoff
 
 The view option `projection.options.cutoff` is a date (`YYYY-MM-DD`). **It is required.** Every figure is as of
-that day. A date is never read from a clock. A view without a cutoff gives `DDN-FLOW-CUTOFF`: an **error** when the
+that day. A date is never read from a clock. A view without a cutoff gives `SBN-FLOW-CUTOFF`: an **error** when the
 file is checked as finished (review level), a **warning** while it is a draft, so that a new, empty view can still be
 edited. The picture shows a line asking for a cutoff instead of the figures.
 
 The option `projection.options.window_start` is the first day of the **throughput window**. Without it, the
 window starts on the earliest `arrived` date among the items that are drawn; if no item has an arrival, on the
 earliest date of any kind among them; if there is none, on the cutoff. A `window_start` after the cutoff is the
-error `DDN-FLOW-DATES` and is not used.
+error `SBN-FLOW-DATES` and is not used.
 
 ## Settings (`metadata.x_flow`, on a work item)
 
@@ -47,7 +47,7 @@ A date is a real calendar day written `YYYY-MM-DD`.
 | no dates | none of the three dates: listed with "(no dates)", counted nowhere |
 
 An item with a date **after the cutoff** is **ignored**: not counted, not drawn, with the warning
-`DDN-FLOW-AFTERCUTOFF`. An item with an error in its dates (below) is listed with "(check its dates)", has no
+`SBN-FLOW-AFTERCUTOFF`. An item with an error in its dates (below) is listed with "(check its dates)", has no
 bar and is counted nowhere.
 
 ## The four figures
@@ -80,9 +80,9 @@ A key below the list names each class and its colour.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-FLOW-CUTOFF` | error (review), warning (draft) | the view has no `cutoff` |
-| `DDN-FLOW-DATES` | error | a date is not a real `YYYY-MM-DD` day (the cutoff and the window start too); an item has `finished` but no `started`; it finishes before it starts; it has two finish dates (`finished` written as a list of two); the window starts after the cutoff |
-| `DDN-FLOW-AFTERCUTOFF` | warning | an item has a date after the cutoff and is ignored |
+| `SBN-FLOW-CUTOFF` | error (review), warning (draft) | the view has no `cutoff` |
+| `SBN-FLOW-DATES` | error | a date is not a real `YYYY-MM-DD` day (the cutoff and the window start too); an item has `finished` but no `started`; it finishes before it starts; it has two finish dates (`finished` written as a list of two); the window starts after the cutoff |
+| `SBN-FLOW-AFTERCUTOFF` | warning | an item has a date after the cutoff and is ignored |
 
 ## Not included in this version
 
@@ -95,4 +95,4 @@ A key below the list names each class and its colour.
 
 The drawing arithmetic is in `standard/presentation/rendering-flow-metrics.md`.
 
-Gallery example: `website/examples/basics/151-flow-metrics.ddn`.
+Gallery example: `website/examples/basics/151-flow-metrics.sbnd`.

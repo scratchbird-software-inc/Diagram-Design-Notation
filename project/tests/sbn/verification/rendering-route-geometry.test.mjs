@@ -5,8 +5,8 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Recomputes the worked examples of standard/presentation/rendering-route-geometry.md with the reference code.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const g = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/graph-common.js')));
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const g = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/graph-common.js')));
 const tidy = d => d.replace(/-?\d+\.\d+/g, m => String(Math.round(Number(m) * 1000) / 1000));
 
 test('orthogonal routes choose by blocked segments, then length, then the order of the candidates', () => {
@@ -47,8 +47,8 @@ test('the route of a single connector', async () => {
     const {pathToFileURL: toUrl} = await import('node:url');
     const nodePath = (await import('node:path'));
     const root = nodePath.resolve(nodePath.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '../../../..');
-    const build = process.env.DDN_BUILD ?? nodePath.join(root, '.work/builds/ddn');
-    const g = await import(toUrl(nodePath.join(build, 'ddn/packages/presentation/src/graph-common.js')));
+    const build = process.env.SBN_BUILD ?? nodePath.join(root, '.work/builds/sbn');
+    const g = await import(toUrl(nodePath.join(build, 'sbn/packages/presentation/src/graph-common.js')));
     const node = (id, b) => ({definition: {ref: {file: 'f', id}, record: {role: 'object'}}, item: {bounds: b, hitTargets: [], primitives: [], transform: [1, 0, 0, 1, 0, 0]}});
     const B = (x, y, w = 100, h = 50) => ({x, y, width: w, height: h});
     const run = (from, to, a, b, sd, td, obstacles = [], parallel = 0, prior = []) => g.portRoute(a, b, from, to, sd, td, obstacles, 28, 16, 0, parallel, prior).map(p => p.map(v => Math.round(v * 100) / 100));

@@ -1,6 +1,6 @@
 /** Vision aids in diagrams (part B): what a high-contrast theme changes after projection, so the viewer, captures
  * and exports draw the same thing. Layout is not changed. */
-import type { Bounds, Primitive } from '@ddn/types';
+import type { Bounds, Primitive } from '@sbn/types';
 import { themeInfo, contrastRatio } from '../../defaults/src/index.js';
 import { colors } from './data-common.js';
 import { pathValue } from './model.js';

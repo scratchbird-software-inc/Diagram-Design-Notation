@@ -78,25 +78,25 @@ Only these. Nothing else is computed from what was written.
 
 ## The diagnostics
 
-Prefix `DDN-TOPICMAP-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a topic, a map or a link text.
+Prefix `SBN-TOPICMAP-`. **A missing value is a warning while drafting and an error in a review** (the mechanism `incomplete`); **only a wrong value is an error everywhere**. Nothing judges a topic, a map or a link text.
 
 | Code | Error (wrong value) | Warning (always) | Missing value (a warning while drafting, an error in a review) |
 |---|---|---|---|
-| `DDN-TOPICMAP-KIND` | a map with a kind other than `map` (still counted); a topic with a kind other than `topic` (not counted); a connector with a kind other than `include` or `xref` (not counted) | | a connector with no kind (not counted) |
-| `DDN-TOPICMAP-TITLE` | | | a map or a topic with no title |
-| `DDN-TOPICMAP-ID` | an id that is not one word of the allowed characters; an id that two elements have | | a map or a topic with no id |
-| `DDN-TOPICMAP-BODY` | | | a topic with no body |
-| `DDN-TOPICMAP-INCLUDE` | an include that does not run from a map to a topic or a map (not counted) | a link text written on an include (listed, not read) | |
-| `DDN-TOPICMAP-ORDER` | an order that is not a whole number from 1 to 9999 | two includes of one map with the same order (the order written decides) | an include with no order |
-| `DDN-TOPICMAP-XREF` | a cross-reference that does not run from a topic to a different topic (not counted) | an order written on a cross-reference (listed, not read) | a cross-reference with no link text |
-| `DDN-TOPICMAP-DUPLICATE` | | two maps, or two topics, with one title; the same element included twice in one map (the first is used); the same cross-reference (same ends, same link text) twice | |
-| `DDN-TOPICMAP-CYCLE` | a map that includes itself through other maps, naming the cycle | | |
-| `DDN-TOPICMAP-ROOT` | a root that is no map's id | | |
-| `DDN-TOPICMAP-UNUSED` | | a topic that no map includes | |
-| `DDN-TOPICMAP-TARGET` | | a cross-reference of a topic shown in the outline whose target is not shown (`target not in this map`) | |
-| `DDN-TOPICMAP-LIMIT` | | more than 30 maps or 120 topics (the others are listed, not read); a map not expanded at the sixth level | |
-| `DDN-TOPICMAP-OUTSIDE` | an element written inside a map or a topic (it is still counted as what its kind says) | | |
-| `DDN-TOPICMAP-EMPTY` | | no map; no topic; a map that includes nothing | |
+| `SBN-TOPICMAP-KIND` | a map with a kind other than `map` (still counted); a topic with a kind other than `topic` (not counted); a connector with a kind other than `include` or `xref` (not counted) | | a connector with no kind (not counted) |
+| `SBN-TOPICMAP-TITLE` | | | a map or a topic with no title |
+| `SBN-TOPICMAP-ID` | an id that is not one word of the allowed characters; an id that two elements have | | a map or a topic with no id |
+| `SBN-TOPICMAP-BODY` | | | a topic with no body |
+| `SBN-TOPICMAP-INCLUDE` | an include that does not run from a map to a topic or a map (not counted) | a link text written on an include (listed, not read) | |
+| `SBN-TOPICMAP-ORDER` | an order that is not a whole number from 1 to 9999 | two includes of one map with the same order (the order written decides) | an include with no order |
+| `SBN-TOPICMAP-XREF` | a cross-reference that does not run from a topic to a different topic (not counted) | an order written on a cross-reference (listed, not read) | a cross-reference with no link text |
+| `SBN-TOPICMAP-DUPLICATE` | | two maps, or two topics, with one title; the same element included twice in one map (the first is used); the same cross-reference (same ends, same link text) twice | |
+| `SBN-TOPICMAP-CYCLE` | a map that includes itself through other maps, naming the cycle | | |
+| `SBN-TOPICMAP-ROOT` | a root that is no map's id | | |
+| `SBN-TOPICMAP-UNUSED` | | a topic that no map includes | |
+| `SBN-TOPICMAP-TARGET` | | a cross-reference of a topic shown in the outline whose target is not shown (`target not in this map`) | |
+| `SBN-TOPICMAP-LIMIT` | | more than 30 maps or 120 topics (the others are listed, not read); a map not expanded at the sixth level | |
+| `SBN-TOPICMAP-OUTSIDE` | an element written inside a map or a topic (it is still counted as what its kind says) | | |
+| `SBN-TOPICMAP-EMPTY` | | no map; no topic; a map that includes nothing | |
 
 There is **no diagnostic** about the length of a body, the number of includes, the depth of a map that is within the limit, the words of a link text or a topic that is used many times.
 

@@ -1,7 +1,7 @@
-name: Deploy DDN website
+name: Deploy SBN website
 on:
   workflow_run:
-    workflows: [DDN qualification]
+    workflows: [SBN qualification]
     types: [completed]
     branches: [main]
   workflow_dispatch:

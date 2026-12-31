@@ -25,7 +25,7 @@ export interface HowtoObjectInput {
     readonly note?: unknown;
     readonly members?: readonly string[];
 }
-export type HowtoCode = 'DDN-HOWTO-KIND' | 'DDN-HOWTO-GOAL' | 'DDN-HOWTO-PREREQ' | 'DDN-HOWTO-STEP' | 'DDN-HOWTO-ALT' | 'DDN-HOWTO-OUTSIDE' | 'DDN-HOWTO-EMPTY';
+export type HowtoCode = 'SBN-HOWTO-KIND' | 'SBN-HOWTO-GOAL' | 'SBN-HOWTO-PREREQ' | 'SBN-HOWTO-STEP' | 'SBN-HOWTO-ALT' | 'SBN-HOWTO-OUTSIDE' | 'SBN-HOWTO-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface HowtoIssue {
     readonly code: HowtoCode;

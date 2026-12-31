@@ -1,15 +1,15 @@
-// DDNA playback. A step is a pure function of the drawn scene: it never changes the
+// SBNA playback. A step is a pure function of the drawn scene: it never changes the
 // model, and the canvas and exports both draw its result, so an export shows the current step.
 //
-// Semantics (standard/language/14-ddna-animation.md):
-// - Step 0 is the DDN drawing unchanged.
+// Semantics (standard/language/14-sbna-animation.md):
+// - Step 0 is the SBN drawing unchanged.
 // - show/hide persist from their step on. A target whose first show/hide is `show` is hidden before
 //   that step (it builds up); every other target starts visible.
 // - highlight, dim and flow apply only during their own step.
 // - A connector is hidden while either of its ends is hidden.
 // - The view's own `animation` trace (steps of element references) plays as one animation: each step
 //   highlights its element, with flow along the connector from the previous element when there is one.
-import type { Json, ModelSnapshot, Primitive, Ref, SceneItem } from '@ddn/types';
+import type { Json, ModelSnapshot, Primitive, Ref, SceneItem } from '@sbn/types';
 
 export type Effect = 'show' | 'hide' | 'highlight' | 'dim' | 'flow';
 export interface PlanAction { readonly effect: Effect; readonly target: Ref; readonly color?: string }
@@ -25,7 +25,7 @@ const str = (v: Json | undefined) => typeof v === 'string' ? v : '';
 const key = (ref: Ref) => ref.file + '\0' + ref.id;
 const refOf = (v: Json | undefined, file: string): Ref | undefined => { const r = rec(v); return typeof r.id === 'string' ? { file: str(r.file) || file, id: r.id } : undefined; };
 
-/** Every animation in the workarea: DDNA animations, then each view's own trace. */
+/** Every animation in the workarea: SBNA animations, then each view's own trace. */
 export function plansOf(snapshot: ModelSnapshot): Plan[] {
     const plans: Plan[] = [], files = list(rec(snapshot.normalized).files).map(rec);
     const relations = files.flatMap(file => list(rec(file.document).definitions).map(rec).filter(d => Array.isArray(d.endpoints)).map(d => ({ file: str(file.location), record: d })));
@@ -84,7 +84,7 @@ const fade = (primitives: readonly Primitive[], factor: number): Primitive[] => 
 
 function flowing(primitives: readonly Primitive[], color: string): Primitive[] {
     const route = primitives.findIndex(p => p.kind === 'path' && (p.paint.fill === 'none' || p.paint.fill === undefined));
-    return primitives.map((p, i) => i === route && p.kind === 'path' ? { ...p, paint: { ...p.paint, 'ddn-motion': { kind: 'flow', marker: 'circle', size: 10, rate: 3, speed: 120, color, pulse: color } } } : p);
+    return primitives.map((p, i) => i === route && p.kind === 'path' ? { ...p, paint: { ...p.paint, 'sbn-motion': { kind: 'flow', marker: 'circle', size: 10, rate: 3, speed: 120, color, pulse: color } } } : p);
 }
 
 /** The scene drawn at `step` of `plan`. Items of other views are unchanged. */
@@ -105,8 +105,8 @@ export function applyStep(items: readonly SceneItem[], plan: Plan, step: number)
         out.push(primitives === item.primitives ? item : { ...item, primitives });
         if (highlight.has(target)) {
             const b = item.bounds, pad = 6, bounds = { x: b.x - pad, y: b.y - pad, width: b.width + pad * 2, height: b.height + pad * 2 };
-            out.push({ occurrence: 'ddna-highlight:' + item.occurrence, target: item.target, view: item.view, layer: 'overlay', bounds, transform: [1, 0, 0, 1, 0, 0],
-                primitives: [{ kind: 'rect', bounds, paint: { fill: 'none', stroke: highlightColor, 'stroke-width': 4, rx: 10, ry: 10, 'ddn-decoration': 'attachment' } }],
+            out.push({ occurrence: 'sbna-highlight:' + item.occurrence, target: item.target, view: item.view, layer: 'overlay', bounds, transform: [1, 0, 0, 1, 0, 0],
+                primitives: [{ kind: 'rect', bounds, paint: { fill: 'none', stroke: highlightColor, 'stroke-width': 4, rx: 10, ry: 10, 'sbn-decoration': 'attachment' } }],
                 hitTargets: [], accessible: { role: 'presentation', label: 'Highlighted: ' + item.accessible.label }, evidence: item.evidence });
         }
     }

@@ -2502,7 +2502,7 @@
   "workareas": [
     {
       "id": "WA01",
-      "name": "Native DDN integrated workarea",
+      "name": "Native SBN integrated workarea",
       "provides": [
         "shared identity and reference index",
         "placed typed views",
@@ -2537,7 +2537,7 @@
         "VW21",
         "VW22"
       ],
-      "rule": "Native DDN recipes drive editing. Foreign diagrams are referenced with their method identity; their rules do not become native rules."
+      "rule": "Native SBN recipes drive editing. Foreign diagrams are referenced with their method identity; their rules do not become native rules."
     },
     {
       "id": "WA02",
@@ -2555,7 +2555,7 @@
   "methods": [
     {
       "id": "MT01",
-      "method": "ddn",
+      "method": "sbn",
       "workarea": "WA01",
       "views": [
         "VW01",
@@ -2583,7 +2583,7 @@
       ],
       "role_prefixes": "native analysis quality tree network ui family",
       "scope": "Primary integrated method; its native subtypes choose precise roles and rules; domain-specific baseline packs remain labelled",
-      "label": "DDN"
+      "label": "SBN"
     },
     {
       "id": "MT02",

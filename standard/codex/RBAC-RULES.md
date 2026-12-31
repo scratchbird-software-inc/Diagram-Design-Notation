@@ -1,10 +1,10 @@
 # Role-based access record (`rbac.record@1`)
 
-Catalogue entry C158, "Role-based access record". C158 is **new**: it is the next free number after C157 (the catalogue numbers its process entries C001 to C157 in order; nothing was renumbered), and its element and relation sets are those of C119, "Role and responsibility design". `rbac.record@1` draws **one role-based access record**: the **roles** an author lists, **who holds** each role, the **resources**, and the **actions each role is recorded as permitted or denied** on each resource, shown as a role list and a matrix. It records **what the author wrote**. Nothing in DDN evaluates, grants, enforces or tests access, nothing works out effective permissions, and nothing judges whether the arrangement is safe.
+Catalogue entry C158, "Role-based access record". C158 is **new**: it is the next free number after C157 (the catalogue numbers its process entries C001 to C157 in order; nothing was renumbered), and its element and relation sets are those of C119, "Role and responsibility design". `rbac.record@1` draws **one role-based access record**: the **roles** an author lists, **who holds** each role, the **resources**, and the **actions each role is recorded as permitted or denied** on each resource, shown as a role list and a matrix. It records **what the author wrote**. Nothing in SBN evaluates, grants, enforces or tests access, nothing works out effective permissions, and nothing judges whether the arrangement is safe.
 
 ## What this version covers, and what it does not
 
-The catalogue entry includes "A record of roles, holders, resources and the actions each role is recorded as permitted or denied; drawn as a role list and a matrix" and excludes "Evaluation, enforcement, effective-permission resolution, policy simulation, conditional rules, federation, trust boundaries, audits of real systems". DDN is a notation, so **this profile writes a record down; it checks and enforces nothing**. All names, texts and words are **text the author writes, drawn as written**; the holders are names as written and are never resolved to real accounts.
+The catalogue entry includes "A record of roles, holders, resources and the actions each role is recorded as permitted or denied; drawn as a role list and a matrix" and excludes "Evaluation, enforcement, effective-permission resolution, policy simulation, conditional rules, federation, trust boundaries, audits of real systems". SBN is a notation, so **this profile writes a record down; it checks and enforces nothing**. All names, texts and words are **text the author writes, drawn as written**; the holders are names as written and are never resolved to real accounts.
 
 **Not in version 1:** effective-permission resolution (an inheritance is drawn as recorded and is never resolved into permissions), policy evaluation or simulation, attribute-based or conditional rules, identity federation, trust boundaries between accounts or tenants, session or time limits, audits of real systems, and any claim of least privilege. There is no risk score and no measure of how powerful a role is.
 
@@ -47,22 +47,22 @@ The **matrix placement**, the **numbers** R1 and S1 (the place in the order writ
 
 | Code | When |
 |---|---|
-| `DDN-RBAC-RECORD` | No `rbac_record`: a warning while drafting, an error in a review |
-| `DDN-RBAC-KIND` | A kind that is not `role`, `resource` or `grant`: an error. A missing kind: a warning while drafting, an error in a review |
-| `DDN-RBAC-ACTION` | An action word that is not one of the six (also `Read` with a capital): an error. `none` written with another action, or a grant with no action: a warning |
-| `DDN-RBAC-EFFECT` | An effect other than `allow` or `deny`: an error |
-| `DDN-RBAC-ROLE` | A grant that names no role, or a role that matches no role element: a warning (never an error, also in a review) |
-| `DDN-RBAC-RESOURCE` | A grant that names no resource, or a resource that matches no resource element: a warning |
-| `DDN-RBAC-INHERIT` | An `inherits` title that matches no role; a role that inherits from itself; roles that inherit from each other in a cycle (reported once for each cycle, at the first role written): warnings |
-| `DDN-RBAC-CONFLICT` | An allow grant and a deny grant for the same role, resource and action ("recorded both allow and deny"; reported once for each role, resource and action): a warning |
-| `DDN-RBAC-DUPLICATE` | Two roles, or two resources, with the same title (ignoring capital letters and spaces at both ends): a warning |
-| `DDN-RBAC-HOLDERS` | A role with no holders: a warning |
-| `DDN-RBAC-EMPTY` | No role: a warning |
+| `SBN-RBAC-RECORD` | No `rbac_record`: a warning while drafting, an error in a review |
+| `SBN-RBAC-KIND` | A kind that is not `role`, `resource` or `grant`: an error. A missing kind: a warning while drafting, an error in a review |
+| `SBN-RBAC-ACTION` | An action word that is not one of the six (also `Read` with a capital): an error. `none` written with another action, or a grant with no action: a warning |
+| `SBN-RBAC-EFFECT` | An effect other than `allow` or `deny`: an error |
+| `SBN-RBAC-ROLE` | A grant that names no role, or a role that matches no role element: a warning (never an error, also in a review) |
+| `SBN-RBAC-RESOURCE` | A grant that names no resource, or a resource that matches no resource element: a warning |
+| `SBN-RBAC-INHERIT` | An `inherits` title that matches no role; a role that inherits from itself; roles that inherit from each other in a cycle (reported once for each cycle, at the first role written): warnings |
+| `SBN-RBAC-CONFLICT` | An allow grant and a deny grant for the same role, resource and action ("recorded both allow and deny"; reported once for each role, resource and action): a warning |
+| `SBN-RBAC-DUPLICATE` | Two roles, or two resources, with the same title (ignoring capital letters and spaces at both ends): a warning |
+| `SBN-RBAC-HOLDERS` | A role with no holders: a warning |
+| `SBN-RBAC-EMPTY` | No role: a warning |
 
-A grant with no action at all (a warning under `DDN-RBAC-ACTION`) is an addition of this build to the list of the brief: without it such a grant would have no chip and would say nothing. There is deliberately **no diagnostic about how powerful a role is, how many grants there are or whether the arrangement is safe**.
+A grant with no action at all (a warning under `SBN-RBAC-ACTION`) is an addition of this build to the list of the brief: without it such a grant would have no chip and would say nothing. There is deliberately **no diagnostic about how powerful a role is, how many grants there are or whether the arrangement is safe**.
 
 ## Drawn labels
 
 The column headings, the headings (`Scope`, `Roles`, `Recorded grants`, `Grants not placed`, `Kind missing or unknown`), the numbers, `inherits:`, the prefix `deny` and the caption words are drawn in English and cannot yet be translated (the same open point as the earlier types).
 
-Gallery example: `website/examples/basics/201-role-based-access.ddn`.
+Gallery example: `website/examples/basics/201-role-based-access.sbnd`.

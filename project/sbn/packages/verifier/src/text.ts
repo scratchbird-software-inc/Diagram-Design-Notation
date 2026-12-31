@@ -1,4 +1,4 @@
-// The short way to check DDN text. createSourceSet builds a source set from one text or from file
+// The short way to check SBN text. createSourceSet builds a source set from one text or from file
 // names mapped to texts; verifyText verifies it in one call with the usual defaults.
 import type { FileId, SourceSet, VerificationReport, Verifier, VerifyOptions } from '../../types/src/core.js';
 
@@ -7,12 +7,12 @@ export interface VerifyTextOptions extends Partial<VerifyOptions> {
     /** The verifier to use; by default the edition's profile packs. */
     readonly verifier?: Verifier;
 }
-const companion = /^﻿?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?ddn[an]-next-1/;
+const companion = /^﻿?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?sbn[an]-next-1/;
 
-/** One text becomes `main.ddn`; with several files the entry is the first DDN file (not a DDNA/DDNN companion). */
+/** One text becomes `main.sbnd`; with several files the entry is the first SBN file (not a SBNA/SBNN companion). */
 export function createSourceSet(input: TextInput, entry?: FileId): SourceSet {
-    const named: [string, string][] = typeof input === 'string' ? [['main.ddn', input]] : Object.entries(input ?? {});
-    if (!named.length) throw Error('createSourceSet needs DDN text or at least one file');
+    const named: [string, string][] = typeof input === 'string' ? [['main.sbnd', input]] : Object.entries(input ?? {});
+    if (!named.length) throw Error('createSourceSet needs SBN text or at least one file');
     for (const [id, text] of named) if (!id || typeof text !== 'string') throw Error('Each file needs a name and text: ' + String(id));
     const chosen = entry ?? (named.find(([, text]) => !companion.test(text)) ?? named[0]!)[0];
     if (!named.some(([id]) => id === chosen)) throw Error('The entry is not one of the files: ' + chosen);

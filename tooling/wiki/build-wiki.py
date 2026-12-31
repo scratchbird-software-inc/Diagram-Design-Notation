@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate current GitHub wiki pages from DDN's maintained static documentation."""
+"""Generate current GitHub wiki pages from SBN's maintained static documentation."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -8,11 +8,11 @@ import json, re, shutil
 from collections import Counter
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'website'
-PUBLIC = 'https://scratchbird-software-inc.github.io/Diagram-Design-Notation/'
+PUBLIC = 'https://scratchbird-software-inc.github.io/ScratchBird-Notation/'
 
 
 def name(path):
-    return 'DDN-' + ('-'.join(part for part in path.with_suffix('').parts if part != 'index') or 'Overview')
+    return 'SBN-' + ('-'.join(part for part in path.with_suffix('').parts if part != 'index') or 'Overview')
 
 
 class Node:
@@ -109,7 +109,7 @@ class Markdown:
         if tag in {'strong','b'}: return '**' + content + '**'
         if tag in {'em','i'}: return '*' + content + '*'
         if tag == 'br': return '\n'
-        if tag == 'img': return '![' + node.attrs.get('alt','DDN example') + '](' + self.link(node.attrs.get('src','')) + ')'
+        if tag == 'img': return '![' + node.attrs.get('alt','SBN example') + '](' + self.link(node.attrs.get('src','')) + ')'
         if tag in {'p','div','section','article','ul','ol','details','summary'}: return '\n\n' + content.strip() + '\n\n' if content.strip() else ''
         if tag in {'span','small','dt','dd'}: return content + ' '
         return content
@@ -127,7 +127,7 @@ def build(destination):
              if '<main' in p.read_text() and 'class="site-footer"' in p.read_text()}
     # A literal role called index is distinct from the role-list landing page.
     counts = Counter(pages.values())
-    pages = {path: page if counts[page] == 1 else 'DDN-' + '-'.join(path.with_suffix('').parts)
+    pages = {path: page if counts[page] == 1 else 'SBN-' + '-'.join(path.with_suffix('').parts)
              for path, page in pages.items()}
     if len(set(pages.values())) != len(pages):
         raise RuntimeError('Wiki page names collide; refusing to overwrite a reference page')
@@ -136,44 +136,44 @@ def build(destination):
         renderer.feed((SITE / path).read_text())
         text = renderer.result()
         if not text.strip(): raise RuntimeError('Empty documentation page: ' + str(path))
-        text += '\nSource: [DDN website](' + PUBLIC + path.as_posix() + '). Current contract: `ddn-next-1`, utility API 1.0.\n'
+        text += '\nSource: [SBN website](' + PUBLIC + path.as_posix() + '). Current contract: `sbnd_v1.00`, utility API 1.0.\n'
         (destination / (page + '.md')).write_text(text)
     aliases = json.loads((ROOT / 'tooling/wiki/legacy-pages.json').read_text())
     for alias, path in aliases.items():
         current = pages[Path(path)]
-        (destination / (alias + '.md')).write_text('# ' + alias.replace('-', ' ') + '\n\nThis page has moved to the current **ddn-next-1** documentation: [' + current + '](' + current + ').\n\nThe retired 0.8 language and APIs are available in repository history. [Start with the current guide](DDN-guide-quick-start), [browse all 249 profiles](DDN-gallery) or [read the API documentation](DDN-docs).\n')
-    (destination/'Home.md').write_text('''# DDN — Diagram Design Notation
+        (destination / (alias + '.md')).write_text('# ' + alias.replace('-', ' ') + '\n\nThis page has moved to the current **sbnd_v1.00** documentation: [' + current + '](' + current + ').\n\nThe retired 0.8 language and APIs are available in repository history. [Start with the current guide](SBN-guide-quick-start), [browse all 249 profiles](SBN-gallery) or [read the API documentation](SBN-docs).\n')
+    (destination/'Home.md').write_text('''# SBN — ScratchBird Notation
 
-The current language is **ddn-next-1**, utility API **1.0**, with **249 bounded profiles**. DDN provides a standalone read-only viewer, a visual designer for local editing, and a verifier shared by both. It works offline without an account, server or commercial subscription.
+The current language is **sbnd_v1.00**, utility API **1.0**, with **249 bounded profiles**. SBN provides a standalone read-only viewer, a visual designer for local editing, and a verifier shared by both. It works offline without an account, server or commercial subscription.
 
-- [Your first diagram](DDN-guide-quick-start) and [language guide](DDN-guide-language).
-- [Field guide](DDN-guide), [gallery](DDN-gallery) and [complete reference](DDN-reference).
-- [Viewer/designer/verifier and embedding](DDN-docs).
-- [Downloads](DDN-download), [standard](DDN-standard), [licence](DDN-license).
+- [Your first diagram](SBN-guide-quick-start) and [language guide](SBN-guide-language).
+- [Field guide](SBN-guide), [gallery](SBN-gallery) and [complete reference](SBN-reference).
+- [Viewer/designer/verifier and embedding](SBN-docs).
+- [Downloads](SBN-download), [standard](SBN-standard), [licence](SBN-license).
 - [All wiki pages](Documentation-index).
 
-For AI generation, attach the [single authoring reference](''' + PUBLIC + '''guide/ddn-ai-reference.txt) to your request. All examples and APIs in this wiki use the new implementation. Old wiki addresses redirect to current pages; the retired grammar is not supported.
+For AI generation, attach the [single authoring reference](''' + PUBLIC + '''guide/sbn-ai-reference.txt) to your request. All examples and APIs in this wiki use the new implementation. Old wiki addresses redirect to current pages; the retired grammar is not supported.
 
-The DDN notation (`standard/`) and the documentation are under the PostgreSQL License; the tools are GPL-2.0-or-later. DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). Fonts and artwork retain their own notices. Multi-user collaboration and coordinated services belong to the separate commercial Weaver platform.
+The SBN notation (`standard/`) and the documentation are under the PostgreSQL License; the tools are GPL-2.0-or-later. SBN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). Fonts and artwork retain their own notices. Multi-user collaboration and coordinated services belong to the separate commercial Weaver platform.
 
-[Website]('''+PUBLIC+''') · [Designer]('''+PUBLIC+'''tools/index.html?mode=design) · [Source](https://github.com/scratchbird-software-inc/Diagram-Design-Notation)
+[Website]('''+PUBLIC+''') · [Designer]('''+PUBLIC+'''tools/index.html?mode=design) · [Source](https://github.com/scratchbird-software-inc/ScratchBird-Notation)
 ''')
-    (destination/'Documentation-index.md').write_text('# Current DDN documentation\n\n'+'\n'.join('- [' + str(path).removesuffix('/index.html').removesuffix('.html') + '](' + page + ')' for path,page in pages.items())+'\n')
-    (destination/'_Sidebar.md').write_text('''**DDN — ddn-next-1**
+    (destination/'Documentation-index.md').write_text('# Current SBN documentation\n\n'+'\n'.join('- [' + str(path).removesuffix('/index.html').removesuffix('.html') + '](' + page + ')' for path,page in pages.items())+'\n')
+    (destination/'_Sidebar.md').write_text('''**SBN — sbnd_v1.00**
 
 [Home](Home) · [All pages](Documentation-index)
 
-- [Quick start](DDN-guide-quick-start)
-- [Language](DDN-guide-language)
-- [Field guide](DDN-guide)
-- [249 profiles](DDN-gallery)
-- [Reference](DDN-reference)
-- [Embedding/API](DDN-docs)
-- [Downloads](DDN-download)
-- [Licence](DDN-license)
+- [Quick start](SBN-guide-quick-start)
+- [Language](SBN-guide-language)
+- [Field guide](SBN-guide)
+- [249 profiles](SBN-gallery)
+- [Reference](SBN-reference)
+- [Embedding/API](SBN-docs)
+- [Downloads](SBN-download)
+- [Licence](SBN-license)
 ''')
-    (destination/'_Footer.md').write_text('DDN `ddn-next-1` · Notation and documentation: PostgreSQL License · Tools: GPL-2.0-or-later · Sponsored by [ScratchBird Software Inc.](https://scratchbird.ca).\n')
-    (destination/'README.md').write_text('# Generated DDN wiki\n\nRebuild with `python3 tooling/wiki/build-wiki.py` from the public DDN repository. Maintained content is derived from the same contracts and pages as the website.\n')
+    (destination/'_Footer.md').write_text('SBN `sbnd_v1.00` · Notation and documentation: PostgreSQL License · Tools: GPL-2.0-or-later · Sponsored by [ScratchBird Software Inc.](https://scratchbird.ca).\n')
+    (destination/'README.md').write_text('# Generated SBN wiki\n\nRebuild with `python3 tooling/wiki/build-wiki.py` from the public SBN repository. Maintained content is derived from the same contracts and pages as the website.\n')
     # Every local wiki link must resolve to a generated page.
     for file in destination.glob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)',file.read_text()):

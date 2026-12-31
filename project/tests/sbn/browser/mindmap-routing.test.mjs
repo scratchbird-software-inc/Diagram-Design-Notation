@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=file=>import(pathToFileURL(resolve(output,'ddn/packages',file)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=file=>import(pathToFileURL(resolve(output,'sbn/packages',file)));
 const {createRuntime,createNativeRuntimeOptions}=await load('runtime/src/native.js');
 const {resolveProperties}=await load('defaults/src/index.js');
 const {projectSnapshot}=await load('presentation/src/native.js');
@@ -15,7 +15,7 @@ function source(names,links,{legend='numbers',hints={},pins={},roles={},extra=''
 }
 async function scene(text,complete=false) {
  const runtime=complete?await load('runtime/src/index.js').then(api=>api.createRuntime(api.createCompleteRuntimeOptions())):createRuntime(createNativeRuntimeOptions());
- try {const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
+ try {const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
   const presentation=complete?await load('presentation/src/index.js'):{projectSnapshot};
   return presentation.projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});
  } finally {runtime.destroy();}
@@ -151,9 +151,9 @@ test('internal branch paint overrides remain effective without restoring relatio
  assert.equal(paint.stroke,'#c05060');assert.equal(paint['stroke-width'],3);assert.equal(paint['stroke-dasharray'],'6 4');assert.deepEqual(labels(relation.item),[]);
 });
 
-test('generic DDN can use mindmap layout without adopting mind-map membership or side rules',async()=>{
+test('generic SBN can use mindmap layout without adopting mind-map membership or side rules',async()=>{
  const names=['Root','A','B','C','Leaf'],links=[['RA','Root','A'],['RB','Root','B'],['RC','Root','C'],['RLeaf','A','Leaf']],roles=Object.fromEntries(names.map(name=>[name,'flow.process']));
- const text=source(names,links,{roles,hints:{RA:'west'},legend:'text'}).replace('as mindmap.basic@1','as ddn@1').replace('legend.mode text','legend.mode text\n        layout.algorithm mindmap');
+ const text=source(names,links,{roles,hints:{RA:'west'},legend:'text'}).replace('as mindmap.basic@1','as sbn@1').replace('legend.mode text','legend.mode text\n        layout.algorithm mindmap');
  for(const direction of ['right','left','up']){
   const s=await scene(text.replace('layout.algorithm mindmap','layout.algorithm mindmap\n        layout.direction '+direction),true),r=body(node(s,'Root')),a=body(node(s,'A')),b=body(node(s,'B')),c=body(node(s,'C')),leaf=body(node(s,'Leaf'));
   if(direction==='left'){assert.ok(a.x<r.x);assert.ok(leaf.x<a.x);assert.ok(b.x>r.x);}else{assert.ok(a.x>r.x);assert.ok(leaf.x>a.x);assert.ok(b.x<r.x);}

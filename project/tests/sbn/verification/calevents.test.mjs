@@ -3,19 +3,19 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/calevents.js')));
-const example=readFileSync('website/examples/basics/228-calendar-events.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/calevents.js')));
+const example=readFileSync('website/examples/basics/228-calendar-events.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
 const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=(x,pad)=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`${' '.repeat(pad)}metadata.x_calevent.${k} ${val(v)}`).join('\n');
 const entry=(id,title,x,pad=4)=>`${' '.repeat(pad)}element ${id} as object${title?' : '+title:''}\n${' '.repeat(pad+4)}with\n${meta(x,pad+8)}\n`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview V as calendar.events@1\n    with\n        id "v"\n${options===null?'':`        projection\n            options\n${Object.entries({month:'2026-03',...(options??{})}).filter(([,v])=>v!==undefined).map(([k,v])=>`                ${k} ${typeof v==='string'&&/^[a-z]+$/.test(v)&&(k==='week_start'||k==='language')?v:val(v)}`).join('\n')}\n`}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview V as calendar.events@1\n    with\n        id "v"\n${options===null?'':`        projection\n            options\n${Object.entries({month:'2026-03',...(options??{})}).filter(([,v])=>v!==undefined).map(([k,v])=>`                ${k} ${typeof v==='string'&&/^[a-z]+$/.test(v)&&(k==='week_start'||k==='language')?v:val(v)}`).join('\n')}\n`}${parts.join('')}`;
 const base=()=>entry('A','Release',{start:'2026-03-12',kind:'release',status:'planned'});
 const run=(options,...parts)=>verify(view(options,...parts),'review'),draft=(options,...parts)=>verify(view(options,...parts),'semantic');
 const E=(key,title,start,extra={})=>({key,title,start,...extra});
@@ -61,35 +61,35 @@ test('kinds: colours in order of first appearance among the entries of the month
 test('the month: the option, or the month of the earliest entry that can be placed; none when nothing can be placed',()=>{
  assert.deepEqual(q.computeCalendar([E('a','A','2026-09-20'),E('b','B','2026-08-31',{end:'2026-09-02'})],{}).month,{year:2026,month:7});
  assert.equal(q.computeCalendar([E('a','A','soon')],{}).month,undefined);assert.equal(q.computeCalendar([],{}).month,undefined);
- const bad=q.computeCalendar([E('a','A','2026-05-14')],{month:'May 2026'});assert.deepEqual(bad.month,{year:2026,month:4});assert.deepEqual(bad.issues.map(i=>i.code),['DDN-CALENDAR-MONTH']);
+ const bad=q.computeCalendar([E('a','A','2026-05-14')],{month:'May 2026'});assert.deepEqual(bad.month,{year:2026,month:4});assert.deepEqual(bad.issues.map(i=>i.code),['SBN-CALENDAR-MONTH']);
 });
 test('entries that are not drawn are listed with their reason; the limit is 120 and names the count',()=>{
  const r=q.computeCalendar([E('a','Bad','2026-02-30'),E('b','NoStart',undefined),E('c','BadEnd','2026-03-05',{end:'x'}),E('d','Order','2026-03-05',{end:'2026-03-05'}),E('e','Good','2026-03-06')],O);
  assert.deepEqual(r.notDrawn,['Bad: the start 2026-02-30 is not a date, not drawn','NoStart: no start written, not drawn','BadEnd: the end x is not a date, not drawn','Order: the end 2026-03-05 is not after the start 2026-03-05, not drawn']);assert.equal(r.entries.length,1);
  const many=q.computeCalendar(Array.from({length:123},(_,i)=>E('e'+i,'E'+i,'2026-03-05')),O);
- assert.equal(many.entries.length,120);assert.deepEqual(many.issues.map(i=>i.code),['DDN-CALENDAR-LIMIT']);assert.match(many.issues[0].message,/123 entries.*120.*3/);assert.deepEqual(many.notDrawn,['3 entries past the limit of 120, not drawn']);
+ assert.equal(many.entries.length,120);assert.deepEqual(many.issues.map(i=>i.code),['SBN-CALENDAR-LIMIT']);assert.match(many.issues[0].message,/123 entries.*120.*3/);assert.deepEqual(many.notDrawn,['3 entries past the limit of 120, not drawn']);
  assert.equal(q.calCount(1),'1 entry');assert.equal(q.calCount(0),'0 entries');
 });
 test('the id and the link are kept as data and never become a title; a title is the entry title, then the element title, then Entry n',()=>{
  const r=q.computeCalendar([{key:'a',id:'ID-1',link:'X-7',title:'Mine',elementTitle:'Other',start:'2026-03-05'},{key:'b',elementTitle:'Only element',start:'2026-03-05'},{key:'c',start:'2026-03-05'}],O);
- assert.deepEqual(r.entries.map(e=>e.title),['Mine','Only element','Entry 3']);assert.deepEqual([r.entries[0].id,r.entries[0].link],['ID-1','X-7']);assert.deepEqual(r.issues.map(i=>[i.code,i.key]),[['DDN-CALENDAR-NAME','c']]);
+ assert.deepEqual(r.entries.map(e=>e.title),['Mine','Only element','Entry 3']);assert.deepEqual([r.entries[0].id,r.entries[0].link],['ID-1','X-7']);assert.deepEqual(r.issues.map(i=>[i.code,i.key]),[['SBN-CALENDAR-NAME','c']]);
 });
 test('a missing start is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const noStart=entry('B','No start',{kind:'x'});
- assert.equal(sev(await draft(null,base(),noStart),'DDN-CALENDAR-DATE'),'warning');assert.equal(sev(await run(null,base(),noStart),'DDN-CALENDAR-DATE'),'error');
- const bad=entry('B','Bad',{start:'2026-02-30'});assert.equal(sev(await draft(null,base(),bad),'DDN-CALENDAR-DATE'),'error');assert.equal(sev(await run(null,base(),bad),'DDN-CALENDAR-DATE'),'error');
- const badEnd=entry('B','Bad end',{start:'2026-03-02',end:'March 5'});assert.equal(sev(await draft(null,base(),badEnd),'DDN-CALENDAR-DATE'),'error');
- const order=entry('B','Order',{start:'2026-03-10',end:'2026-03-05'});assert.equal(sev(await draft(null,base(),order),'DDN-CALENDAR-ORDER'),'error');assert.equal(sev(await run(null,base(),order),'DDN-CALENDAR-ORDER'),'error');
- assert.equal(sev(await run(null,base(),entry('B','Equal',{start:'2026-03-10',end:'2026-03-10'})),'DDN-CALENDAR-ORDER'),'error');
+ assert.equal(sev(await draft(null,base(),noStart),'SBN-CALENDAR-DATE'),'warning');assert.equal(sev(await run(null,base(),noStart),'SBN-CALENDAR-DATE'),'error');
+ const bad=entry('B','Bad',{start:'2026-02-30'});assert.equal(sev(await draft(null,base(),bad),'SBN-CALENDAR-DATE'),'error');assert.equal(sev(await run(null,base(),bad),'SBN-CALENDAR-DATE'),'error');
+ const badEnd=entry('B','Bad end',{start:'2026-03-02',end:'March 5'});assert.equal(sev(await draft(null,base(),badEnd),'SBN-CALENDAR-DATE'),'error');
+ const order=entry('B','Order',{start:'2026-03-10',end:'2026-03-05'});assert.equal(sev(await draft(null,base(),order),'SBN-CALENDAR-ORDER'),'error');assert.equal(sev(await run(null,base(),order),'SBN-CALENDAR-ORDER'),'error');
+ assert.equal(sev(await run(null,base(),entry('B','Equal',{start:'2026-03-10',end:'2026-03-10'})),'SBN-CALENDAR-ORDER'),'error');
 });
 test('the month, the options, the title, the repeated id, the limit and the empty view',async()=>{
- assert.equal(sev(await run({month:'2026-13'},base()),'DDN-CALENDAR-MONTH'),'error');assert.equal(sev(await draft({month:'March'},base()),'DDN-CALENDAR-MONTH'),'error');
- assert.equal(sev(await run({today:'tomorrow'},base()),'DDN-CALENDAR-OPTION'),'error');assert.equal(sev(await draft({today:'2026-02-30'},base()),'DDN-CALENDAR-OPTION'),'error');
- const noTitle=entry('B',undefined,{start:'2026-03-03'});assert.equal(sev(await draft(null,base(),noTitle),'DDN-CALENDAR-NAME'),'warning');assert.equal(sev(await run(null,base(),noTitle),'DDN-CALENDAR-NAME'),'warning');
- const dup=entry('B','Two',{id:'SAME',start:'2026-03-03'})+entry('C','Three',{id:'SAME',start:'2026-03-04'});assert.equal(sev(await run(null,dup),'DDN-CALENDAR-DUPLICATE'),'warning');
- const many=Array.from({length:121},(_,i)=>entry('E'+i,'E'+i,{start:'2026-03-05'})).join('');assert.equal(sev(await run(null,many),'DDN-CALENDAR-LIMIT'),'error');
- const empty=await run(null);assert.equal(sev(empty,'DDN-CALENDAR-EMPTY'),'warning');
- assert.equal(sev(await run({week_start:undefined,language:undefined},base()),'DDN-CALENDAR-OPTION'),undefined);
+ assert.equal(sev(await run({month:'2026-13'},base()),'SBN-CALENDAR-MONTH'),'error');assert.equal(sev(await draft({month:'March'},base()),'SBN-CALENDAR-MONTH'),'error');
+ assert.equal(sev(await run({today:'tomorrow'},base()),'SBN-CALENDAR-OPTION'),'error');assert.equal(sev(await draft({today:'2026-02-30'},base()),'SBN-CALENDAR-OPTION'),'error');
+ const noTitle=entry('B',undefined,{start:'2026-03-03'});assert.equal(sev(await draft(null,base(),noTitle),'SBN-CALENDAR-NAME'),'warning');assert.equal(sev(await run(null,base(),noTitle),'SBN-CALENDAR-NAME'),'warning');
+ const dup=entry('B','Two',{id:'SAME',start:'2026-03-03'})+entry('C','Three',{id:'SAME',start:'2026-03-04'});assert.equal(sev(await run(null,dup),'SBN-CALENDAR-DUPLICATE'),'warning');
+ const many=Array.from({length:121},(_,i)=>entry('E'+i,'E'+i,{start:'2026-03-05'})).join('');assert.equal(sev(await run(null,many),'SBN-CALENDAR-LIMIT'),'error');
+ const empty=await run(null);assert.equal(sev(empty,'SBN-CALENDAR-EMPTY'),'warning');
+ assert.equal(sev(await run({week_start:undefined,language:undefined},base()),'SBN-CALENDAR-OPTION'),undefined);
 });
 test('week_start and language are read by the schema: a day or a language that does not exist is rejected, a good one is accepted',async()=>{
  assert.deepEqual(codes(await run({week_start:'sunday',language:'de',today:'2026-03-12'},base())),[]);

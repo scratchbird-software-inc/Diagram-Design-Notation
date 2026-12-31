@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:org"
     with
@@ -27,143 +27,143 @@ publication "publication:org"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.org-chart::people.ceo" as "analysis.role"
+element "sbn.examples.org-chart::people.ceo" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.ceo"
+        id "sbn.examples.org-chart::people.ceo"
         title "A. Rivera — CEO"
 
 
-element "ddn.examples.org-chart::people.vp_eng" as "analysis.role"
+element "sbn.examples.org-chart::people.vp_eng" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.vp_eng"
+        id "sbn.examples.org-chart::people.vp_eng"
         title "B. Okafor — VP Engineering"
 
 
-element "ddn.examples.org-chart::people.vp_fin" as "analysis.role"
+element "sbn.examples.org-chart::people.vp_fin" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.vp_fin"
+        id "sbn.examples.org-chart::people.vp_fin"
         title "C. Novak — VP Finance"
 
 
-element "ddn.examples.org-chart::people.vp_ops" as "analysis.role"
+element "sbn.examples.org-chart::people.vp_ops" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.vp_ops"
+        id "sbn.examples.org-chart::people.vp_ops"
         title "D. Sato — VP Operations"
 
 
-element "ddn.examples.org-chart::people.lead_plat" as "analysis.role"
+element "sbn.examples.org-chart::people.lead_plat" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.lead_plat"
+        id "sbn.examples.org-chart::people.lead_plat"
         title "E. Mbeki — Platform lead"
 
 
-element "ddn.examples.org-chart::people.lead_qa" as "analysis.role"
+element "sbn.examples.org-chart::people.lead_qa" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.lead_qa"
+        id "sbn.examples.org-chart::people.lead_qa"
         title "F. Costa — QA lead"
 
 
-element "ddn.examples.org-chart::people.lead_ar" as "analysis.role"
+element "sbn.examples.org-chart::people.lead_ar" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.lead_ar"
+        id "sbn.examples.org-chart::people.lead_ar"
         title "G. Lund — AR lead"
 
 
-element "ddn.examples.org-chart::people.lead_fleet" as "analysis.role"
+element "sbn.examples.org-chart::people.lead_fleet" as "analysis.role"
     with
-        id "ddn.examples.org-chart::people.lead_fleet"
+        id "sbn.examples.org-chart::people.lead_fleet"
         title "H. Petit — Fleet lead"
 
 
-relation "ddn.examples.org-chart::people.r1" as "reports_to"
+relation "sbn.examples.org-chart::people.r1" as "reports_to"
     with
-        id "ddn.examples.org-chart::people.r1"
+        id "sbn.examples.org-chart::people.r1"
         title "has direct report"
         endpoints
             item
                 definition
-                    id "ddn.examples.org-chart::people.ceo"
+                    id "sbn.examples.org-chart::people.ceo"
             item
                 definition
-                    id "ddn.examples.org-chart::people.vp_eng"
+                    id "sbn.examples.org-chart::people.vp_eng"
 
 
-relation "ddn.examples.org-chart::people.r2" as "reports_to"
+relation "sbn.examples.org-chart::people.r2" as "reports_to"
     with
-        id "ddn.examples.org-chart::people.r2"
+        id "sbn.examples.org-chart::people.r2"
         title "has direct report"
         endpoints
             item
                 definition
-                    id "ddn.examples.org-chart::people.ceo"
+                    id "sbn.examples.org-chart::people.ceo"
             item
                 definition
-                    id "ddn.examples.org-chart::people.vp_fin"
+                    id "sbn.examples.org-chart::people.vp_fin"
 
 
-relation "ddn.examples.org-chart::people.r3" as "reports_to"
+relation "sbn.examples.org-chart::people.r3" as "reports_to"
     with
-        id "ddn.examples.org-chart::people.r3"
+        id "sbn.examples.org-chart::people.r3"
         title "has direct report"
         endpoints
             item
                 definition
-                    id "ddn.examples.org-chart::people.ceo"
+                    id "sbn.examples.org-chart::people.ceo"
             item
                 definition
-                    id "ddn.examples.org-chart::people.vp_ops"
+                    id "sbn.examples.org-chart::people.vp_ops"
 
 
-relation "ddn.examples.org-chart::people.r4" as "reports_to"
+relation "sbn.examples.org-chart::people.r4" as "reports_to"
     with
-        id "ddn.examples.org-chart::people.r4"
+        id "sbn.examples.org-chart::people.r4"
         title "has direct report"
         endpoints
             item
                 definition
-                    id "ddn.examples.org-chart::people.vp_eng"
+                    id "sbn.examples.org-chart::people.vp_eng"
             item
                 definition
-                    id "ddn.examples.org-chart::people.lead_plat"
+                    id "sbn.examples.org-chart::people.lead_plat"
 
 
-relation "ddn.examples.org-chart::people.r5" as "reports_to"
+relation "sbn.examples.org-chart::people.r5" as "reports_to"
     with
-        id "ddn.examples.org-chart::people.r5"
+        id "sbn.examples.org-chart::people.r5"
         title "has direct report"
         endpoints
             item
                 definition
-                    id "ddn.examples.org-chart::people.vp_eng"
+                    id "sbn.examples.org-chart::people.vp_eng"
             item
                 definition
-                    id "ddn.examples.org-chart::people.lead_qa"
+                    id "sbn.examples.org-chart::people.lead_qa"
 
 
-relation "ddn.examples.org-chart::people.r6" as "reports_to"
+relation "sbn.examples.org-chart::people.r6" as "reports_to"
     with
-        id "ddn.examples.org-chart::people.r6"
+        id "sbn.examples.org-chart::people.r6"
         title "has direct report"
         endpoints
             item
                 definition
-                    id "ddn.examples.org-chart::people.vp_fin"
+                    id "sbn.examples.org-chart::people.vp_fin"
             item
                 definition
-                    id "ddn.examples.org-chart::people.lead_ar"
+                    id "sbn.examples.org-chart::people.lead_ar"
 
 
-relation "ddn.examples.org-chart::people.r7" as "reports_to"
+relation "sbn.examples.org-chart::people.r7" as "reports_to"
     with
-        id "ddn.examples.org-chart::people.r7"
+        id "sbn.examples.org-chart::people.r7"
         title "has direct report"
         endpoints
             item
                 definition
-                    id "ddn.examples.org-chart::people.vp_ops"
+                    id "sbn.examples.org-chart::people.vp_ops"
             item
                 definition
-                    id "ddn.examples.org-chart::people.lead_fleet"
+                    id "sbn.examples.org-chart::people.lead_fleet"
 
 
 view "org" as "org.tree@1"
@@ -173,42 +173,42 @@ view "org" as "org.tree@1"
         selection
             include
                 item
-                    id "ddn.examples.org-chart::people.ceo"
+                    id "sbn.examples.org-chart::people.ceo"
                 item
-                    id "ddn.examples.org-chart::people.vp_eng"
+                    id "sbn.examples.org-chart::people.vp_eng"
                 item
-                    id "ddn.examples.org-chart::people.vp_fin"
+                    id "sbn.examples.org-chart::people.vp_fin"
                 item
-                    id "ddn.examples.org-chart::people.vp_ops"
+                    id "sbn.examples.org-chart::people.vp_ops"
                 item
-                    id "ddn.examples.org-chart::people.lead_plat"
+                    id "sbn.examples.org-chart::people.lead_plat"
                 item
-                    id "ddn.examples.org-chart::people.lead_qa"
+                    id "sbn.examples.org-chart::people.lead_qa"
                 item
-                    id "ddn.examples.org-chart::people.lead_ar"
+                    id "sbn.examples.org-chart::people.lead_ar"
                 item
-                    id "ddn.examples.org-chart::people.lead_fleet"
+                    id "sbn.examples.org-chart::people.lead_fleet"
                 item
-                    id "ddn.examples.org-chart::people.r1"
+                    id "sbn.examples.org-chart::people.r1"
                 item
-                    id "ddn.examples.org-chart::people.r2"
+                    id "sbn.examples.org-chart::people.r2"
                 item
-                    id "ddn.examples.org-chart::people.r3"
+                    id "sbn.examples.org-chart::people.r3"
                 item
-                    id "ddn.examples.org-chart::people.r4"
+                    id "sbn.examples.org-chart::people.r4"
                 item
-                    id "ddn.examples.org-chart::people.r5"
+                    id "sbn.examples.org-chart::people.r5"
                 item
-                    id "ddn.examples.org-chart::people.r6"
+                    id "sbn.examples.org-chart::people.r6"
                 item
-                    id "ddn.examples.org-chart::people.r7"
+                    id "sbn.examples.org-chart::people.r7"
         layout
             algorithm "tree"
             direction "down"
             gap 112
             row_gap 112
             root
-                id "ddn.examples.org-chart::people.ceo"
+                id "sbn.examples.org-chart::people.ceo"
             hierarchy "reports_to"
         legend
             width 280
@@ -217,62 +217,62 @@ view "org" as "org.tree@1"
         publication
             id "publication:org"
 
-    use "ddn.examples.org-chart::people.ceo" named "appearance:org:ddn.examples.org-chart::people.ceo"
+    use "sbn.examples.org-chart::people.ceo" named "appearance:org:sbn.examples.org-chart::people.ceo"
         with
-            id "appearance:org:ddn.examples.org-chart::people.ceo"
+            id "appearance:org:sbn.examples.org-chart::people.ceo"
 
-    use "ddn.examples.org-chart::people.vp_eng" named "appearance:org:ddn.examples.org-chart::people.vp_eng"
+    use "sbn.examples.org-chart::people.vp_eng" named "appearance:org:sbn.examples.org-chart::people.vp_eng"
         with
-            id "appearance:org:ddn.examples.org-chart::people.vp_eng"
+            id "appearance:org:sbn.examples.org-chart::people.vp_eng"
 
-    use "ddn.examples.org-chart::people.vp_fin" named "appearance:org:ddn.examples.org-chart::people.vp_fin"
+    use "sbn.examples.org-chart::people.vp_fin" named "appearance:org:sbn.examples.org-chart::people.vp_fin"
         with
-            id "appearance:org:ddn.examples.org-chart::people.vp_fin"
+            id "appearance:org:sbn.examples.org-chart::people.vp_fin"
 
-    use "ddn.examples.org-chart::people.vp_ops" named "appearance:org:ddn.examples.org-chart::people.vp_ops"
+    use "sbn.examples.org-chart::people.vp_ops" named "appearance:org:sbn.examples.org-chart::people.vp_ops"
         with
-            id "appearance:org:ddn.examples.org-chart::people.vp_ops"
+            id "appearance:org:sbn.examples.org-chart::people.vp_ops"
 
-    use "ddn.examples.org-chart::people.lead_plat" named "appearance:org:ddn.examples.org-chart::people.lead_plat"
+    use "sbn.examples.org-chart::people.lead_plat" named "appearance:org:sbn.examples.org-chart::people.lead_plat"
         with
-            id "appearance:org:ddn.examples.org-chart::people.lead_plat"
+            id "appearance:org:sbn.examples.org-chart::people.lead_plat"
 
-    use "ddn.examples.org-chart::people.lead_qa" named "appearance:org:ddn.examples.org-chart::people.lead_qa"
+    use "sbn.examples.org-chart::people.lead_qa" named "appearance:org:sbn.examples.org-chart::people.lead_qa"
         with
-            id "appearance:org:ddn.examples.org-chart::people.lead_qa"
+            id "appearance:org:sbn.examples.org-chart::people.lead_qa"
 
-    use "ddn.examples.org-chart::people.lead_ar" named "appearance:org:ddn.examples.org-chart::people.lead_ar"
+    use "sbn.examples.org-chart::people.lead_ar" named "appearance:org:sbn.examples.org-chart::people.lead_ar"
         with
-            id "appearance:org:ddn.examples.org-chart::people.lead_ar"
+            id "appearance:org:sbn.examples.org-chart::people.lead_ar"
 
-    use "ddn.examples.org-chart::people.lead_fleet" named "appearance:org:ddn.examples.org-chart::people.lead_fleet"
+    use "sbn.examples.org-chart::people.lead_fleet" named "appearance:org:sbn.examples.org-chart::people.lead_fleet"
         with
-            id "appearance:org:ddn.examples.org-chart::people.lead_fleet"
+            id "appearance:org:sbn.examples.org-chart::people.lead_fleet"
 
-    use "ddn.examples.org-chart::people.r1" named "appearance:org:ddn.examples.org-chart::people.r1"
+    use "sbn.examples.org-chart::people.r1" named "appearance:org:sbn.examples.org-chart::people.r1"
         with
-            id "appearance:org:ddn.examples.org-chart::people.r1"
+            id "appearance:org:sbn.examples.org-chart::people.r1"
 
-    use "ddn.examples.org-chart::people.r2" named "appearance:org:ddn.examples.org-chart::people.r2"
+    use "sbn.examples.org-chart::people.r2" named "appearance:org:sbn.examples.org-chart::people.r2"
         with
-            id "appearance:org:ddn.examples.org-chart::people.r2"
+            id "appearance:org:sbn.examples.org-chart::people.r2"
 
-    use "ddn.examples.org-chart::people.r3" named "appearance:org:ddn.examples.org-chart::people.r3"
+    use "sbn.examples.org-chart::people.r3" named "appearance:org:sbn.examples.org-chart::people.r3"
         with
-            id "appearance:org:ddn.examples.org-chart::people.r3"
+            id "appearance:org:sbn.examples.org-chart::people.r3"
 
-    use "ddn.examples.org-chart::people.r4" named "appearance:org:ddn.examples.org-chart::people.r4"
+    use "sbn.examples.org-chart::people.r4" named "appearance:org:sbn.examples.org-chart::people.r4"
         with
-            id "appearance:org:ddn.examples.org-chart::people.r4"
+            id "appearance:org:sbn.examples.org-chart::people.r4"
 
-    use "ddn.examples.org-chart::people.r5" named "appearance:org:ddn.examples.org-chart::people.r5"
+    use "sbn.examples.org-chart::people.r5" named "appearance:org:sbn.examples.org-chart::people.r5"
         with
-            id "appearance:org:ddn.examples.org-chart::people.r5"
+            id "appearance:org:sbn.examples.org-chart::people.r5"
 
-    use "ddn.examples.org-chart::people.r6" named "appearance:org:ddn.examples.org-chart::people.r6"
+    use "sbn.examples.org-chart::people.r6" named "appearance:org:sbn.examples.org-chart::people.r6"
         with
-            id "appearance:org:ddn.examples.org-chart::people.r6"
+            id "appearance:org:sbn.examples.org-chart::people.r6"
 
-    use "ddn.examples.org-chart::people.r7" named "appearance:org:ddn.examples.org-chart::people.r7"
+    use "sbn.examples.org-chart::people.r7" named "appearance:org:sbn.examples.org-chart::people.r7"
         with
-            id "appearance:org:ddn.examples.org-chart::people.r7"
+            id "appearance:org:sbn.examples.org-chart::people.r7"

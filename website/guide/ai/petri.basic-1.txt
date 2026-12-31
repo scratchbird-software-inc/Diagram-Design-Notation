@@ -1,8 +1,8 @@
-DDN RECIPE petri.basic@1: Petri net
+SBN RECIPE petri.basic@1: Petri net
 USE FOR: Show how tokens move between places so you can see what can happen next.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Orders as petri.basic@1 : Order handling
     element Waiting as petri.place : Waiting orders
@@ -23,4 +23,4 @@ NOTES:
 - Optional: petri.inhibitor (place to transition: fires only when the place is empty), petri.testarc (reads without taking). Arc weight: metadata x_petri weight.
 - Leave tokens out for an empty place.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

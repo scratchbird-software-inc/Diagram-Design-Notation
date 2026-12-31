@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:flow"
     with
@@ -27,9 +27,9 @@ publication "publication:flow"
             overflow "report"
 
 
-element "ddn.examples.flow::model.source" as "table"
+element "sbn.examples.flow::model.source" as "table"
     with
-        id "ddn.examples.flow::model.source"
+        id "sbn.examples.flow::model.source"
         title "Operational customer"
         facets
             workload
@@ -45,33 +45,33 @@ element "ddn.examples.flow::model.source" as "table"
                 layout_group "authoritative"
 
 
-element "ddn.examples.flow::model.capture" as "activity"
+element "sbn.examples.flow::model.capture" as "activity"
     with
-        id "ddn.examples.flow::model.capture"
+        id "sbn.examples.flow::model.capture"
         title "Capture changes"
 
 
-element "ddn.examples.flow::model.events" as "topic"
+element "sbn.examples.flow::model.events" as "topic"
     with
-        id "ddn.examples.flow::model.events"
+        id "sbn.examples.flow::model.events"
         title "customer.changed"
 
 
-element "ddn.examples.flow::model.history_job" as "activity"
+element "sbn.examples.flow::model.history_job" as "activity"
     with
-        id "ddn.examples.flow::model.history_job"
+        id "sbn.examples.flow::model.history_job"
         title "Build valid + recorded history"
 
 
-element "ddn.examples.flow::model.search_job" as "activity"
+element "sbn.examples.flow::model.search_job" as "activity"
     with
-        id "ddn.examples.flow::model.search_job"
+        id "sbn.examples.flow::model.search_job"
         title "Build search projection"
 
 
-element "ddn.examples.flow::model.history" as "history"
+element "sbn.examples.flow::model.history" as "history"
     with
-        id "ddn.examples.flow::model.history"
+        id "sbn.examples.flow::model.history"
         title "Customer history"
         facets
             workload
@@ -84,9 +84,9 @@ element "ddn.examples.flow::model.history" as "history"
             temporal "bitemporal"
 
 
-element "ddn.examples.flow::model.search" as "search_index"
+element "sbn.examples.flow::model.search" as "search_index"
     with
-        id "ddn.examples.flow::model.search"
+        id "sbn.examples.flow::model.search"
         title "Customer search"
         facets
             authority
@@ -98,124 +98,124 @@ element "ddn.examples.flow::model.search" as "search_index"
                 layout_group "derived"
 
 
-relation "ddn.examples.flow::model.r1" as "capture"
+relation "sbn.examples.flow::model.r1" as "capture"
     with
-        id "ddn.examples.flow::model.r1"
+        id "sbn.examples.flow::model.r1"
         title "captures changes into"
         properties
             capture "cdc"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow::model.source"
+                    id "sbn.examples.flow::model.source"
             item
                 definition
-                    id "ddn.examples.flow::model.capture"
+                    id "sbn.examples.flow::model.capture"
 
 
-relation "ddn.examples.flow::model.r2" as "publish"
+relation "sbn.examples.flow::model.r2" as "publish"
     with
-        id "ddn.examples.flow::model.r2"
+        id "sbn.examples.flow::model.r2"
         title "publishes to"
         properties
             transport "kafka"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow::model.capture"
+                    id "sbn.examples.flow::model.capture"
             item
                 definition
-                    id "ddn.examples.flow::model.events"
+                    id "sbn.examples.flow::model.events"
 
 
-relation "ddn.examples.flow::model.r3" as "deliver"
+relation "sbn.examples.flow::model.r3" as "deliver"
     with
-        id "ddn.examples.flow::model.r3"
+        id "sbn.examples.flow::model.r3"
         title "delivers to"
         properties
             scope "history consumer"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow::model.events"
+                    id "sbn.examples.flow::model.events"
             item
                 definition
-                    id "ddn.examples.flow::model.history_job"
+                    id "sbn.examples.flow::model.history_job"
 
 
-relation "ddn.examples.flow::model.r4" as "deliver"
+relation "sbn.examples.flow::model.r4" as "deliver"
     with
-        id "ddn.examples.flow::model.r4"
+        id "sbn.examples.flow::model.r4"
         title "delivers to"
         properties
             scope "search consumer"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow::model.events"
+                    id "sbn.examples.flow::model.events"
             item
                 definition
-                    id "ddn.examples.flow::model.search_job"
+                    id "sbn.examples.flow::model.search_job"
 
 
-relation "ddn.examples.flow::model.r5" as "write"
+relation "sbn.examples.flow::model.r5" as "write"
     with
-        id "ddn.examples.flow::model.r5"
+        id "sbn.examples.flow::model.r5"
         title "writes output to"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow::model.history_job"
+                    id "sbn.examples.flow::model.history_job"
             item
                 definition
-                    id "ddn.examples.flow::model.history"
+                    id "sbn.examples.flow::model.history"
 
 
-relation "ddn.examples.flow::model.r6" as "write"
+relation "sbn.examples.flow::model.r6" as "write"
     with
-        id "ddn.examples.flow::model.r6"
+        id "sbn.examples.flow::model.r6"
         title "writes output to"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow::model.search_job"
+                    id "sbn.examples.flow::model.search_job"
             item
                 definition
-                    id "ddn.examples.flow::model.search"
+                    id "sbn.examples.flow::model.search"
 
 
-view "flow" as "ddn@1"
+view "flow" as "sbn@1"
     with
         id "flow"
         title "Capture, transport and transformation are different"
         selection
             include
                 item
-                    id "ddn.examples.flow::model.source"
+                    id "sbn.examples.flow::model.source"
                 item
-                    id "ddn.examples.flow::model.capture"
+                    id "sbn.examples.flow::model.capture"
                 item
-                    id "ddn.examples.flow::model.events"
+                    id "sbn.examples.flow::model.events"
                 item
-                    id "ddn.examples.flow::model.history_job"
+                    id "sbn.examples.flow::model.history_job"
                 item
-                    id "ddn.examples.flow::model.search_job"
+                    id "sbn.examples.flow::model.search_job"
                 item
-                    id "ddn.examples.flow::model.history"
+                    id "sbn.examples.flow::model.history"
                 item
-                    id "ddn.examples.flow::model.search"
+                    id "sbn.examples.flow::model.search"
                 item
-                    id "ddn.examples.flow::model.r1"
+                    id "sbn.examples.flow::model.r1"
                 item
-                    id "ddn.examples.flow::model.r2"
+                    id "sbn.examples.flow::model.r2"
                 item
-                    id "ddn.examples.flow::model.r3"
+                    id "sbn.examples.flow::model.r3"
                 item
-                    id "ddn.examples.flow::model.r4"
+                    id "sbn.examples.flow::model.r4"
                 item
-                    id "ddn.examples.flow::model.r5"
+                    id "sbn.examples.flow::model.r5"
                 item
-                    id "ddn.examples.flow::model.r6"
+                    id "sbn.examples.flow::model.r6"
         layout
             algorithm "grid"
             gap 112
@@ -239,54 +239,54 @@ view "flow" as "ddn@1"
         publication
             id "publication:flow"
 
-    use "ddn.examples.flow::model.source" named "appearance:flow:ddn.examples.flow::model.source"
+    use "sbn.examples.flow::model.source" named "appearance:flow:sbn.examples.flow::model.source"
         with
-            id "appearance:flow:ddn.examples.flow::model.source"
+            id "appearance:flow:sbn.examples.flow::model.source"
 
-    use "ddn.examples.flow::model.capture" named "appearance:flow:ddn.examples.flow::model.capture"
+    use "sbn.examples.flow::model.capture" named "appearance:flow:sbn.examples.flow::model.capture"
         with
-            id "appearance:flow:ddn.examples.flow::model.capture"
+            id "appearance:flow:sbn.examples.flow::model.capture"
 
-    use "ddn.examples.flow::model.events" named "appearance:flow:ddn.examples.flow::model.events"
+    use "sbn.examples.flow::model.events" named "appearance:flow:sbn.examples.flow::model.events"
         with
-            id "appearance:flow:ddn.examples.flow::model.events"
+            id "appearance:flow:sbn.examples.flow::model.events"
 
-    use "ddn.examples.flow::model.history_job" named "appearance:flow:ddn.examples.flow::model.history_job"
+    use "sbn.examples.flow::model.history_job" named "appearance:flow:sbn.examples.flow::model.history_job"
         with
-            id "appearance:flow:ddn.examples.flow::model.history_job"
+            id "appearance:flow:sbn.examples.flow::model.history_job"
 
-    use "ddn.examples.flow::model.search_job" named "appearance:flow:ddn.examples.flow::model.search_job"
+    use "sbn.examples.flow::model.search_job" named "appearance:flow:sbn.examples.flow::model.search_job"
         with
-            id "appearance:flow:ddn.examples.flow::model.search_job"
+            id "appearance:flow:sbn.examples.flow::model.search_job"
 
-    use "ddn.examples.flow::model.history" named "appearance:flow:ddn.examples.flow::model.history"
+    use "sbn.examples.flow::model.history" named "appearance:flow:sbn.examples.flow::model.history"
         with
-            id "appearance:flow:ddn.examples.flow::model.history"
+            id "appearance:flow:sbn.examples.flow::model.history"
 
-    use "ddn.examples.flow::model.search" named "appearance:flow:ddn.examples.flow::model.search"
+    use "sbn.examples.flow::model.search" named "appearance:flow:sbn.examples.flow::model.search"
         with
-            id "appearance:flow:ddn.examples.flow::model.search"
+            id "appearance:flow:sbn.examples.flow::model.search"
 
-    use "ddn.examples.flow::model.r1" named "appearance:flow:ddn.examples.flow::model.r1"
+    use "sbn.examples.flow::model.r1" named "appearance:flow:sbn.examples.flow::model.r1"
         with
-            id "appearance:flow:ddn.examples.flow::model.r1"
+            id "appearance:flow:sbn.examples.flow::model.r1"
 
-    use "ddn.examples.flow::model.r2" named "appearance:flow:ddn.examples.flow::model.r2"
+    use "sbn.examples.flow::model.r2" named "appearance:flow:sbn.examples.flow::model.r2"
         with
-            id "appearance:flow:ddn.examples.flow::model.r2"
+            id "appearance:flow:sbn.examples.flow::model.r2"
 
-    use "ddn.examples.flow::model.r3" named "appearance:flow:ddn.examples.flow::model.r3"
+    use "sbn.examples.flow::model.r3" named "appearance:flow:sbn.examples.flow::model.r3"
         with
-            id "appearance:flow:ddn.examples.flow::model.r3"
+            id "appearance:flow:sbn.examples.flow::model.r3"
 
-    use "ddn.examples.flow::model.r4" named "appearance:flow:ddn.examples.flow::model.r4"
+    use "sbn.examples.flow::model.r4" named "appearance:flow:sbn.examples.flow::model.r4"
         with
-            id "appearance:flow:ddn.examples.flow::model.r4"
+            id "appearance:flow:sbn.examples.flow::model.r4"
 
-    use "ddn.examples.flow::model.r5" named "appearance:flow:ddn.examples.flow::model.r5"
+    use "sbn.examples.flow::model.r5" named "appearance:flow:sbn.examples.flow::model.r5"
         with
-            id "appearance:flow:ddn.examples.flow::model.r5"
+            id "appearance:flow:sbn.examples.flow::model.r5"
 
-    use "ddn.examples.flow::model.r6" named "appearance:flow:ddn.examples.flow::model.r6"
+    use "sbn.examples.flow::model.r6" named "appearance:flow:sbn.examples.flow::model.r6"
         with
-            id "appearance:flow:ddn.examples.flow::model.r6"
+            id "appearance:flow:sbn.examples.flow::model.r6"

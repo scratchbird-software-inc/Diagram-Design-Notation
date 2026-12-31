@@ -11,7 +11,7 @@ export type ScorCategoryId = (typeof SCOR_CATEGORIES)[number];
 export const SCOR_LABELS: Readonly<Record<ScorCategoryId, string>> = { orchestrate: 'Orchestrate', plan: 'Plan', order: 'Order', source: 'Source', transform: 'Transform', fulfill: 'Fulfill', return: 'Return' };
 export interface ScorCategoryInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly category?: unknown; readonly note?: unknown; readonly members: readonly string[] }
 export interface ScorObjectInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly owner?: unknown; readonly link?: unknown; readonly value?: unknown; readonly unit?: unknown; readonly target?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
-export type ScorCode = 'DDN-SCOR-CATEGORY' | 'DDN-SCOR-PROCESS' | 'DDN-SCOR-MEASURE' | 'DDN-SCOR-KIND' | 'DDN-SCOR-OUTSIDE' | 'DDN-SCOR-DUPLICATE' | 'DDN-SCOR-EMPTY';
+export type ScorCode = 'SBN-SCOR-CATEGORY' | 'SBN-SCOR-PROCESS' | 'SBN-SCOR-MEASURE' | 'SBN-SCOR-KIND' | 'SBN-SCOR-OUTSIDE' | 'SBN-SCOR-DUPLICATE' | 'SBN-SCOR-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface ScorIssue { readonly code: ScorCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface ScorProcess { readonly key: string; readonly name: string; readonly owner: string; readonly link: string; readonly note: string }
@@ -53,24 +53,24 @@ export function computeScor(catsIn: readonly ScorCategoryInput[], objectsIn: rea
     const notDrawn: string[] = [], missing = (v: unknown) => text(v) === '';
     const catKeys = new Set(catsIn.map(c => c.key)), objKeys = new Set(objectsIn.map(o => o.key)), byKey = new Map(objectsIn.map(o => [o.key, o] as const));
     // The nesting: a category inside a category, an object inside an object (errors, flagged once; the inner one is not read). The first category that lists an object holds it.
-    const flagged = new Set<string>(), flag = (k: string, message: string, shown: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-SCOR-OUTSIDE', message, k, true); notDrawn.push(shown); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string, shown: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-SCOR-OUTSIDE', message, k, true); notDrawn.push(shown); } };
     const nameOf = (t: string) => t || 'Untitled';
     for (const c of catsIn) for (const m of c.members) if (catKeys.has(m)) flag(m, 'No category inside a category', `Inside another category, not read with all it holds: ${nameOf(text(catsIn.find(x => x.key === m)?.title))}`);
     for (const o of objectsIn) for (const m of o.members ?? []) if (catKeys.has(m) || objKeys.has(m)) flag(m, 'No object inside an object', `Inside another element, not read: ${nameOf(text(byKey.get(m)?.title ?? catsIn.find(x => x.key === m)?.title))}`);
     const holder = new Map<string, string>();
     for (const c of catsIn) for (const m of c.members) if (objKeys.has(m) && !holder.has(m) && !flagged.has(m)) holder.set(m, c.key);
-    for (const o of objectsIn) if (!holder.has(o.key) && !flagged.has(o.key)) { add('DDN-SCOR-OUTSIDE', 'A sub-process or a measure must stand inside a category', o.key, true); notDrawn.push(`Outside every category, not read: ${nameOf(text(o.title))}`); }
+    for (const o of objectsIn) if (!holder.has(o.key) && !flagged.has(o.key)) { add('SBN-SCOR-OUTSIDE', 'A sub-process or a measure must stand inside a category', o.key, true); notDrawn.push(`Outside every category, not read: ${nameOf(text(o.title))}`); }
     // The categories: a kind other than category, a missing or unknown category word, or a category written twice leaves the element out with all it holds.
     const placed = new Map<ScorCategoryId, ScorCategoryInput>();
     const heldBy = (c: ScorCategoryInput) => c.members.filter(m => holder.get(m) === c.key);
     for (const c of catsIn) {
         if (flagged.has(c.key)) continue;
         const kind = text(c.kind), word = fold(text(c.category)), title = text(c.title), left = (why: string) => notDrawn.push(`Category left out with all it holds: ${nameOf(title)} (${why})`);
-        if (kind && kind !== 'category') { add('DDN-SCOR-KIND', `A category kind must be category, not ${kind}`, c.key, true); left(`kind written: ${kind}`); continue; }
-        if (!word) { add('DDN-SCOR-CATEGORY', `${nameOf(title)} needs a category (${SCOR_CATEGORIES.join(', ')})`, c.key, false, true); left('no category written'); continue; }
+        if (kind && kind !== 'category') { add('SBN-SCOR-KIND', `A category kind must be category, not ${kind}`, c.key, true); left(`kind written: ${kind}`); continue; }
+        if (!word) { add('SBN-SCOR-CATEGORY', `${nameOf(title)} needs a category (${SCOR_CATEGORIES.join(', ')})`, c.key, false, true); left('no category written'); continue; }
         const id = (SCOR_CATEGORIES as readonly string[]).includes(word) ? word as ScorCategoryId : undefined;
-        if (!id) { add('DDN-SCOR-CATEGORY', `Unknown category: ${text(c.category)}`, c.key, true); left(`category not read: ${text(c.category)}`); continue; }
-        if (placed.has(id)) { add('DDN-SCOR-CATEGORY', `The category ${SCOR_LABELS[id]} is written twice`, c.key, true); left(`${SCOR_LABELS[id]} is already written above`); continue; }
+        if (!id) { add('SBN-SCOR-CATEGORY', `Unknown category: ${text(c.category)}`, c.key, true); left(`category not read: ${text(c.category)}`); continue; }
+        if (placed.has(id)) { add('SBN-SCOR-CATEGORY', `The category ${SCOR_LABELS[id]} is written twice`, c.key, true); left(`${SCOR_LABELS[id]} is already written above`); continue; }
         placed.set(id, c);
     }
     // What is inside each placed category: sub-processes and measures, in the order written.
@@ -80,34 +80,34 @@ export function computeScor(catsIn: readonly ScorCategoryInput[], objectsIn: rea
         if (!c) return { id, label, written: false, title: '', note: '', processes: [], measures: [] };
         const title = text(c.title), processes: ScorProcess[] = [], measures: ScorMeasure[] = [], seenP = new Set<string>(), seenM = new Set<string>();
         for (const k of heldBy(c)) {
-            const o = byKey.get(k)!, kind = text(o.kind), name = text(o.title), extra = (names: string[], what: string) => { const used = names.filter(n => !missing((o as unknown as Record<string, unknown>)[n])); if (used.length) { add(what === 'a sub-process' ? 'DDN-SCOR-PROCESS' : 'DDN-SCOR-MEASURE', `${used.join(', ')} ${used.length === 1 ? 'is' : 'are'} not read on ${what} (${nameOf(name)} in ${label})`, k); notDrawn.push(`Not read on ${what}, so not drawn: ${used.join(', ')} (${nameOf(name)} in ${label})`); } };
+            const o = byKey.get(k)!, kind = text(o.kind), name = text(o.title), extra = (names: string[], what: string) => { const used = names.filter(n => !missing((o as unknown as Record<string, unknown>)[n])); if (used.length) { add(what === 'a sub-process' ? 'SBN-SCOR-PROCESS' : 'SBN-SCOR-MEASURE', `${used.join(', ')} ${used.length === 1 ? 'is' : 'are'} not read on ${what} (${nameOf(name)} in ${label})`, k); notDrawn.push(`Not read on ${what}, so not drawn: ${used.join(', ')} (${nameOf(name)} in ${label})`); } };
             if (kind === '' || kind === 'process') {
                 extra(['value', 'unit', 'target'], 'a sub-process');
-                if (!name) { add('DDN-SCOR-PROCESS', `A sub-process in ${label} needs a name`, k, false, true); notDrawn.push(`A sub-process of ${label} with no name`); continue; }
-                if (seenP.has(fold(name))) add('DDN-SCOR-DUPLICATE', `Two sub-processes in ${label} have the same name: ${name}`, k);
+                if (!name) { add('SBN-SCOR-PROCESS', `A sub-process in ${label} needs a name`, k, false, true); notDrawn.push(`A sub-process of ${label} with no name`); continue; }
+                if (seenP.has(fold(name))) add('SBN-SCOR-DUPLICATE', `Two sub-processes in ${label} have the same name: ${name}`, k);
                 seenP.add(fold(name)); processes.push({ key: k, name, owner: text(o.owner), link: text(o.link), note: text(o.note) });
             } else if (kind === 'measure') {
                 extra(['owner', 'link'], 'a measure');
-                if (!name) { add('DDN-SCOR-MEASURE', `A measure in ${label} needs a name`, k, false, true); notDrawn.push(`A measure of ${label} with no name`); continue; }
-                if (seenM.has(fold(name))) add('DDN-SCOR-DUPLICATE', `Two measures in ${label} have the same name: ${name}`, k);
+                if (!name) { add('SBN-SCOR-MEASURE', `A measure in ${label} needs a name`, k, false, true); notDrawn.push(`A measure of ${label} with no name`); continue; }
+                if (seenM.has(fold(name))) add('SBN-SCOR-DUPLICATE', `Two measures in ${label} have the same name: ${name}`, k);
                 seenM.add(fold(name));
                 const unit = text(o.unit), tail = unit ? ' ' + unit : '';
                 let valueText: string;
-                if (missing(o.value)) { add('DDN-SCOR-MEASURE', `The measure ${name} needs a value`, k, false, true); valueText = 'no value written'; }
-                else { const v = read(text(o.value)); if (v === undefined) { add('DDN-SCOR-MEASURE', `The value of ${name} is not a number: ${text(o.value)}`, k, true); valueText = 'not read: ' + text(o.value); } else valueText = scorNumber(v) + tail; }
+                if (missing(o.value)) { add('SBN-SCOR-MEASURE', `The measure ${name} needs a value`, k, false, true); valueText = 'no value written'; }
+                else { const v = read(text(o.value)); if (v === undefined) { add('SBN-SCOR-MEASURE', `The value of ${name} is not a number: ${text(o.value)}`, k, true); valueText = 'not read: ' + text(o.value); } else valueText = scorNumber(v) + tail; }
                 let targetText = '';
-                if (!missing(o.target)) { const t = read(text(o.target)); if (t === undefined) { add('DDN-SCOR-MEASURE', `The target of ${name} is not a number: ${text(o.target)}`, k, true); targetText = 'not read: ' + text(o.target); } else targetText = scorNumber(t) + tail; }
+                if (!missing(o.target)) { const t = read(text(o.target)); if (t === undefined) { add('SBN-SCOR-MEASURE', `The target of ${name} is not a number: ${text(o.target)}`, k, true); targetText = 'not read: ' + text(o.target); } else targetText = scorNumber(t) + tail; }
                 measures.push({ key: k, name, note: text(o.note), unit, valueText, targetText });
-            } else { add('DDN-SCOR-KIND', `A kind inside a category must be process or measure, not ${kind}`, k, true); notDrawn.push(`Kind not read: ${kind} (${nameOf(name)} in ${label})`); }
+            } else { add('SBN-SCOR-KIND', `A kind inside a category must be process or measure, not ${kind}`, k, true); notDrawn.push(`Kind not read: ${kind} (${nameOf(name)} in ${label})`); }
         }
-        if (!processes.length && !measures.length) add('DDN-SCOR-EMPTY', `The category ${label} holds no sub-process and no measure`, c.key);
+        if (!processes.length && !measures.length) add('SBN-SCOR-EMPTY', `The category ${label} holds no sub-process and no measure`, c.key);
         // The notes of a category in the fixed order of the categories: its own note, then its sub-processes, then its measures.
         if (text(c.note)) notes.push(`${label}: ${text(c.note)}`);
         processes.forEach(p => { if (p.note) notes.push(`${label}, ${p.name}: ${p.note}`); });
         measures.forEach(m => { if (m.note) notes.push(`${label}, ${m.name}: ${m.note}`); });
         return { id, label, written: true, title: fold(title) === fold(label) ? '' : title, note: text(c.note), processes, measures };
     });
-    if (!catsIn.length) add('DDN-SCOR-EMPTY', 'No category is written');
+    if (!catsIn.length) add('SBN-SCOR-EMPTY', 'No category is written');
     const processes = categories.reduce((a, c) => a + c.processes.length, 0), measures = categories.reduce((a, c) => a + c.measures.length, 0), used = categories.filter(c => c.processes.length + c.measures.length > 0).length;
     return { categories, used, processes, measures, notes, notDrawn, issues };
 }

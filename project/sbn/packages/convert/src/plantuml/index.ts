@@ -1,5 +1,5 @@
-// PlantUML → DDN. A file can hold several diagrams; one is converted (the first, or the one the caller names) and the others are
-// reported. Each diagram kind has its own converter; meaning is carried and layout is DDN's.
+// PlantUML → SBN. A file can hold several diagrams; one is converted (the first, or the one the caller names) and the others are
+// reported. Each diagram kind has its own converter; meaning is carried and layout is SBN's.
 import { Notes, type ConversionResult } from '../common.js';
 import { detectKind, PLANTUML_KINDS, PLANTUML_UNSUPPORTED, prepare, splitBlocks, type Context } from './common.js';
 import { fromPlantUmlSequence } from './sequence.js';
@@ -26,12 +26,12 @@ export { PLANTUML_KINDS, PLANTUML_UNSUPPORTED } from './common.js';
 
 export interface PlantUmlOptions { /** Which diagram of the file to convert, counting from 1 (default 1). */ readonly diagram?: number }
 
-/** Convert one PlantUML diagram to DDN. Unsupported kinds return empty DDN with an explanation. */
+/** Convert one PlantUML diagram to SBN. Unsupported kinds return empty SBN with an explanation. */
 export function fromPlantUml(text: string, options: PlantUmlOptions = {}): ConversionResult {
     const blocks = splitBlocks(String(text ?? ''));
-    if (!blocks.length) return { ddn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'No PlantUML diagram found' }] };
+    if (!blocks.length) return { sbn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: 'No PlantUML diagram found' }] };
     const wanted = Math.max(1, Math.floor(options.diagram ?? 1)), block = blocks[wanted - 1];
-    if (!block) return { ddn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: `The file has ${blocks.length} diagram${blocks.length === 1 ? '' : 's'}; there is no diagram ${wanted}` }] };
+    if (!block) return { sbn: '', diagram: '', report: [{ line: 0, kind: 'unsupported', message: `The file has ${blocks.length} diagram${blocks.length === 1 ? '' : 's'}; there is no diagram ${wanted}` }] };
     const notes = new Notes();
     blocks.forEach((other, i) => { if (i + 1 !== wanted) notes.unsupported(other.line, `Diagram ${i + 1} (@start${other.start}${other.name ? ' ' + other.name : ''}) is not converted: one diagram is converted at a time (this one is diagram ${wanted})`); });
     const prepared = prepare(block, notes);
@@ -39,10 +39,10 @@ export function fromPlantUml(text: string, options: PlantUmlOptions = {}): Conve
     if (!kind) {
         const word = block.start === 'uml' ? 'uml' : block.start;
         const known = (PLANTUML_UNSUPPORTED as readonly string[]).includes(word);
-        return { ddn: '', diagram: word, report: [...notes.list, { line: block.line, kind: 'unsupported', message: known || block.start !== 'uml' ? `The PlantUML "@start${word}" diagram is not supported yet` : 'The kind of this PlantUML diagram could not be recognised' }] };
+        return { sbn: '', diagram: word, report: [...notes.list, { line: block.line, kind: 'unsupported', message: known || block.start !== 'uml' ? `The PlantUML "@start${word}" diagram is not supported yet` : 'The kind of this PlantUML diagram could not be recognised' }] };
     }
     const context: Context = { notes, kind, index: wanted, count: blocks.length, ...(prepared.title ? { title: prepared.title } : {}), ...(prepared.direction ? { direction: prepared.direction } : {}), ...(prepared.header ? { header: prepared.header } : {}), ...(prepared.footer ? { footer: prepared.footer } : {}), ...(prepared.includes ? { includes: prepared.includes } : {}) };
-    if (!prepared.lines.length) return { ddn: '', diagram: kind, report: [...notes.list, { line: block.line, kind: 'unsupported', message: 'The PlantUML diagram is empty' }] };
+    if (!prepared.lines.length) return { sbn: '', diagram: kind, report: [...notes.list, { line: block.line, kind: 'unsupported', message: 'The PlantUML diagram is empty' }] };
     const lines = prepared.lines;
     switch (kind) {
         case 'sequence': return fromPlantUmlSequence(lines, context);

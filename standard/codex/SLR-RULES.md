@@ -48,16 +48,16 @@ The **header band** holds the review name, then `Agreement:` and the agreement t
 
 | Code | When |
 |---|---|
-| `DDN-SLR-REVIEW` | No `slr_review`: a warning while drafting, an error in a review |
-| `DDN-SLR-KIND` | A kind that is not `objective`: an error. A missing kind is accepted |
-| `DDN-SLR-VALUE` | A `target`, `observed`, `good`, `total`, `min` or `max` that is not a finite number, a negative `good`, or a `total` that is not greater than 0: an error (the text is drawn as written) |
-| `DDN-SLR-GOAL` | A `goal` that is not `atleast` or `atmost`: an error. A `target` with no `goal`: a warning |
-| `DDN-SLR-OBSERVATION` | `observed` written together with `good` or `total`, or only one of `good` and `total`: an error. An objective with a `target` and no observation: a warning |
-| `DDN-SLR-RANGE` | `min` not less than `max`: an error |
-| `DDN-SLR-WINDOW` | An objective with no `window`: a warning |
-| `DDN-SLR-GOOD` | `good` greater than `total`: an error |
-| `DDN-SLR-DUPLICATE` | Two objectives with the same `id` text (compared ignoring capital letters and spaces at both ends): a warning |
-| `DDN-SLR-EMPTY` | No objective: a warning |
+| `SBN-SLR-REVIEW` | No `slr_review`: a warning while drafting, an error in a review |
+| `SBN-SLR-KIND` | A kind that is not `objective`: an error. A missing kind is accepted |
+| `SBN-SLR-VALUE` | A `target`, `observed`, `good`, `total`, `min` or `max` that is not a finite number, a negative `good`, or a `total` that is not greater than 0: an error (the text is drawn as written) |
+| `SBN-SLR-GOAL` | A `goal` that is not `atleast` or `atmost`: an error. A `target` with no `goal`: a warning |
+| `SBN-SLR-OBSERVATION` | `observed` written together with `good` or `total`, or only one of `good` and `total`: an error. An objective with a `target` and no observation: a warning |
+| `SBN-SLR-RANGE` | `min` not less than `max`: an error |
+| `SBN-SLR-WINDOW` | An objective with no `window`: a warning |
+| `SBN-SLR-GOOD` | `good` greater than `total`: an error |
+| `SBN-SLR-DUPLICATE` | Two objectives with the same `id` text (compared ignoring capital letters and spaces at both ends): a warning |
+| `SBN-SLR-EMPTY` | No objective: a warning |
 
 There is **no diagnostic** about the number of objectives, about the wording of any agreement, or about penalties. Nothing is checked against any contract.
 

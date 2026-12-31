@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
 const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8'));
-const example=readFileSync('website/examples/basics/113-wireframe-v2.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/113-wireframe-v2.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 const NEW=['ui.dropdown','ui.grid','ui.radio','ui.region','ui.tabs'];
 async function verify(text){
@@ -46,15 +46,15 @@ test('the gallery example is valid at review level',async()=>{
 
 test('wireframe.ui@1 rejects the new controls',async()=>{
  const report=await verify(example.replace('"wireframe.ui@2"','"wireframe.ui@1"'));
- assert.equal(report.outcome,'invalid');assert.ok(codes(report).includes('DDN-PROFILE-ROLE'));
+ assert.equal(report.outcome,'invalid');assert.ok(codes(report).includes('SBN-PROFILE-ROLE'));
 });
 
 test('a region placed in the view and a control outside every frame are warnings',async()=>{
  const region=await verify(example.replace('    use Save\n','    use Save\n    use Help\n'));
- assert.equal(region.outcome,'valid');assert.ok(codes(region).includes('DDN-UI-REGION'));
+ assert.equal(region.outcome,'valid');assert.ok(codes(region).includes('SBN-UI-REGION'));
  const outside=await verify(example.replace('                    item Save\n',''));
- assert.equal(outside.outcome,'valid');assert.ok(codes(outside).includes('DDN-UI-FRAME'));
- assert.ok(!codes(outside).includes('DDN-UI-REGION'));
+ assert.equal(outside.outcome,'valid');assert.ok(codes(outside).includes('SBN-UI-FRAME'));
+ assert.ok(!codes(outside).includes('SBN-UI-REGION'));
 });
 
 test('region bounds are fractions of the image',async()=>{

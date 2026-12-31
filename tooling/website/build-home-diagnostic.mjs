@@ -4,9 +4,9 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {verifySource} from './verify-ddn.mjs';
+import {verifySource} from './verify-sbn.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const file = join(root, 'tooling/website/content/home-broken.ddn');
+const file = join(root, 'tooling/website/content/home-broken.sbnd');
 export async function diagnoseHomeExample() {
     const text = readFileSync(file, 'utf8');
     const result = await verifySource(text);

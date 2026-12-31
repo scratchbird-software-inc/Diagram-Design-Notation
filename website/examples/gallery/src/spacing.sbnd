@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:tight"
     with
@@ -64,47 +64,47 @@ publication "publication:expanded"
             minimum_text 10.666666666666666
 
 
-element "ddn.gallery.spacing::model.member" as "uml.actor"
+element "sbn.gallery.spacing::model.member" as "uml.actor"
     with
-        id "ddn.gallery.spacing::model.member"
+        id "sbn.gallery.spacing::model.member"
         title "Library member"
 
 
-element "ddn.gallery.spacing::model.catalogue" as "application"
+element "sbn.gallery.spacing::model.catalogue" as "application"
     with
-        id "ddn.gallery.spacing::model.catalogue"
+        id "sbn.gallery.spacing::model.catalogue"
         title "Catalogue search"
 
 
-element "ddn.gallery.spacing::model.loans.loan_id" as "field"
+element "sbn.gallery.spacing::model.loans.loan_id" as "field"
     with
-        id "ddn.gallery.spacing::model.loans.loan_id"
+        id "sbn.gallery.spacing::model.loans.loan_id"
         title "loan_id"
         content
             parent
-                id "ddn.gallery.spacing::model.loans"
+                id "sbn.gallery.spacing::model.loans"
             ordinal 0
 
 
-element "ddn.gallery.spacing::model.loans.due_date" as "field"
+element "sbn.gallery.spacing::model.loans.due_date" as "field"
     with
-        id "ddn.gallery.spacing::model.loans.due_date"
+        id "sbn.gallery.spacing::model.loans.due_date"
         title "due_date"
         content
             parent
-                id "ddn.gallery.spacing::model.loans"
+                id "sbn.gallery.spacing::model.loans"
             ordinal 1
 
 
-element "ddn.gallery.spacing::model.loans" as "table"
+element "sbn.gallery.spacing::model.loans" as "table"
     with
-        id "ddn.gallery.spacing::model.loans"
+        id "sbn.gallery.spacing::model.loans"
         title "Loans register"
         members
             item
-                id "ddn.gallery.spacing::model.loans.loan_id"
+                id "sbn.gallery.spacing::model.loans.loan_id"
             item
-                id "ddn.gallery.spacing::model.loans.due_date"
+                id "sbn.gallery.spacing::model.loans.due_date"
         data
             columns
                 item
@@ -142,71 +142,71 @@ element "ddn.gallery.spacing::model.loans" as "table"
                     item null
 
 
-element "ddn.gallery.spacing::model.notices" as "flow.process"
+element "sbn.gallery.spacing::model.notices" as "flow.process"
     with
-        id "ddn.gallery.spacing::model.notices"
+        id "sbn.gallery.spacing::model.notices"
         title "Overdue notices"
 
 
-relation "ddn.gallery.spacing::model.searches" as "assoc"
+relation "sbn.gallery.spacing::model.searches" as "assoc"
     with
-        id "ddn.gallery.spacing::model.searches"
+        id "sbn.gallery.spacing::model.searches"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.gallery.spacing::model.member"
+                    id "sbn.gallery.spacing::model.member"
             item
                 definition
-                    id "ddn.gallery.spacing::model.catalogue"
+                    id "sbn.gallery.spacing::model.catalogue"
 
 
-relation "ddn.gallery.spacing::model.borrows" as "assoc"
+relation "sbn.gallery.spacing::model.borrows" as "assoc"
     with
-        id "ddn.gallery.spacing::model.borrows"
+        id "sbn.gallery.spacing::model.borrows"
         title "borrows a copy recorded in the loans register"
         endpoints
             item
                 definition
-                    id "ddn.gallery.spacing::model.member"
+                    id "sbn.gallery.spacing::model.member"
             item
                 definition
-                    id "ddn.gallery.spacing::model.loans"
+                    id "sbn.gallery.spacing::model.loans"
 
 
-relation "ddn.gallery.spacing::model.flags" as "assoc"
+relation "sbn.gallery.spacing::model.flags" as "assoc"
     with
-        id "ddn.gallery.spacing::model.flags"
+        id "sbn.gallery.spacing::model.flags"
         title "flags overdue loans for the notice run"
         endpoints
             item
                 definition
-                    id "ddn.gallery.spacing::model.loans"
+                    id "sbn.gallery.spacing::model.loans"
             item
                 definition
-                    id "ddn.gallery.spacing::model.notices"
+                    id "sbn.gallery.spacing::model.notices"
 
 
-view "tight" as "ddn@1"
+view "tight" as "sbn@1"
     with
         id "tight"
         title "Spacing / tight"
         selection
             include
                 item
-                    id "ddn.gallery.spacing::model.member"
+                    id "sbn.gallery.spacing::model.member"
                 item
-                    id "ddn.gallery.spacing::model.catalogue"
+                    id "sbn.gallery.spacing::model.catalogue"
                 item
-                    id "ddn.gallery.spacing::model.loans"
+                    id "sbn.gallery.spacing::model.loans"
                 item
-                    id "ddn.gallery.spacing::model.notices"
+                    id "sbn.gallery.spacing::model.notices"
                 item
-                    id "ddn.gallery.spacing::model.searches"
+                    id "sbn.gallery.spacing::model.searches"
                 item
-                    id "ddn.gallery.spacing::model.borrows"
+                    id "sbn.gallery.spacing::model.borrows"
                 item
-                    id "ddn.gallery.spacing::model.flags"
+                    id "sbn.gallery.spacing::model.flags"
         layout
             algorithm "layered"
             gap 72.8
@@ -221,17 +221,17 @@ view "tight" as "ddn@1"
         publication
             id "publication:tight"
 
-    use "ddn.gallery.spacing::model.member" named "appearance:tight:ddn.gallery.spacing::model.member"
+    use "sbn.gallery.spacing::model.member" named "appearance:tight:sbn.gallery.spacing::model.member"
         with
-            id "appearance:tight:ddn.gallery.spacing::model.member"
+            id "appearance:tight:sbn.gallery.spacing::model.member"
 
-    use "ddn.gallery.spacing::model.catalogue" named "appearance:tight:ddn.gallery.spacing::model.catalogue"
+    use "sbn.gallery.spacing::model.catalogue" named "appearance:tight:sbn.gallery.spacing::model.catalogue"
         with
-            id "appearance:tight:ddn.gallery.spacing::model.catalogue"
+            id "appearance:tight:sbn.gallery.spacing::model.catalogue"
 
-    use "ddn.gallery.spacing::model.loans" named "appearance:tight:ddn.gallery.spacing::model.loans"
+    use "sbn.gallery.spacing::model.loans" named "appearance:tight:sbn.gallery.spacing::model.loans"
         with
-            id "appearance:tight:ddn.gallery.spacing::model.loans"
+            id "appearance:tight:sbn.gallery.spacing::model.loans"
             body "columns"
             column_visibility
                 field "shown"
@@ -243,43 +243,43 @@ view "tight" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.spacing::model.notices" named "appearance:tight:ddn.gallery.spacing::model.notices"
+    use "sbn.gallery.spacing::model.notices" named "appearance:tight:sbn.gallery.spacing::model.notices"
         with
-            id "appearance:tight:ddn.gallery.spacing::model.notices"
+            id "appearance:tight:sbn.gallery.spacing::model.notices"
 
-    use "ddn.gallery.spacing::model.searches" named "appearance:tight:ddn.gallery.spacing::model.searches"
+    use "sbn.gallery.spacing::model.searches" named "appearance:tight:sbn.gallery.spacing::model.searches"
         with
-            id "appearance:tight:ddn.gallery.spacing::model.searches"
+            id "appearance:tight:sbn.gallery.spacing::model.searches"
 
-    use "ddn.gallery.spacing::model.borrows" named "appearance:tight:ddn.gallery.spacing::model.borrows"
+    use "sbn.gallery.spacing::model.borrows" named "appearance:tight:sbn.gallery.spacing::model.borrows"
         with
-            id "appearance:tight:ddn.gallery.spacing::model.borrows"
+            id "appearance:tight:sbn.gallery.spacing::model.borrows"
 
-    use "ddn.gallery.spacing::model.flags" named "appearance:tight:ddn.gallery.spacing::model.flags"
+    use "sbn.gallery.spacing::model.flags" named "appearance:tight:sbn.gallery.spacing::model.flags"
         with
-            id "appearance:tight:ddn.gallery.spacing::model.flags"
+            id "appearance:tight:sbn.gallery.spacing::model.flags"
 
 
-view "normal" as "ddn@1"
+view "normal" as "sbn@1"
     with
         id "normal"
         title "Spacing / normal"
         selection
             include
                 item
-                    id "ddn.gallery.spacing::model.member"
+                    id "sbn.gallery.spacing::model.member"
                 item
-                    id "ddn.gallery.spacing::model.catalogue"
+                    id "sbn.gallery.spacing::model.catalogue"
                 item
-                    id "ddn.gallery.spacing::model.loans"
+                    id "sbn.gallery.spacing::model.loans"
                 item
-                    id "ddn.gallery.spacing::model.notices"
+                    id "sbn.gallery.spacing::model.notices"
                 item
-                    id "ddn.gallery.spacing::model.searches"
+                    id "sbn.gallery.spacing::model.searches"
                 item
-                    id "ddn.gallery.spacing::model.borrows"
+                    id "sbn.gallery.spacing::model.borrows"
                 item
-                    id "ddn.gallery.spacing::model.flags"
+                    id "sbn.gallery.spacing::model.flags"
         layout
             algorithm "layered"
             gap 112
@@ -294,17 +294,17 @@ view "normal" as "ddn@1"
         publication
             id "publication:normal"
 
-    use "ddn.gallery.spacing::model.member" named "appearance:normal:ddn.gallery.spacing::model.member"
+    use "sbn.gallery.spacing::model.member" named "appearance:normal:sbn.gallery.spacing::model.member"
         with
-            id "appearance:normal:ddn.gallery.spacing::model.member"
+            id "appearance:normal:sbn.gallery.spacing::model.member"
 
-    use "ddn.gallery.spacing::model.catalogue" named "appearance:normal:ddn.gallery.spacing::model.catalogue"
+    use "sbn.gallery.spacing::model.catalogue" named "appearance:normal:sbn.gallery.spacing::model.catalogue"
         with
-            id "appearance:normal:ddn.gallery.spacing::model.catalogue"
+            id "appearance:normal:sbn.gallery.spacing::model.catalogue"
 
-    use "ddn.gallery.spacing::model.loans" named "appearance:normal:ddn.gallery.spacing::model.loans"
+    use "sbn.gallery.spacing::model.loans" named "appearance:normal:sbn.gallery.spacing::model.loans"
         with
-            id "appearance:normal:ddn.gallery.spacing::model.loans"
+            id "appearance:normal:sbn.gallery.spacing::model.loans"
             body "columns"
             column_visibility
                 field "shown"
@@ -316,43 +316,43 @@ view "normal" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.spacing::model.notices" named "appearance:normal:ddn.gallery.spacing::model.notices"
+    use "sbn.gallery.spacing::model.notices" named "appearance:normal:sbn.gallery.spacing::model.notices"
         with
-            id "appearance:normal:ddn.gallery.spacing::model.notices"
+            id "appearance:normal:sbn.gallery.spacing::model.notices"
 
-    use "ddn.gallery.spacing::model.searches" named "appearance:normal:ddn.gallery.spacing::model.searches"
+    use "sbn.gallery.spacing::model.searches" named "appearance:normal:sbn.gallery.spacing::model.searches"
         with
-            id "appearance:normal:ddn.gallery.spacing::model.searches"
+            id "appearance:normal:sbn.gallery.spacing::model.searches"
 
-    use "ddn.gallery.spacing::model.borrows" named "appearance:normal:ddn.gallery.spacing::model.borrows"
+    use "sbn.gallery.spacing::model.borrows" named "appearance:normal:sbn.gallery.spacing::model.borrows"
         with
-            id "appearance:normal:ddn.gallery.spacing::model.borrows"
+            id "appearance:normal:sbn.gallery.spacing::model.borrows"
 
-    use "ddn.gallery.spacing::model.flags" named "appearance:normal:ddn.gallery.spacing::model.flags"
+    use "sbn.gallery.spacing::model.flags" named "appearance:normal:sbn.gallery.spacing::model.flags"
         with
-            id "appearance:normal:ddn.gallery.spacing::model.flags"
+            id "appearance:normal:sbn.gallery.spacing::model.flags"
 
 
-view "loose" as "ddn@1"
+view "loose" as "sbn@1"
     with
         id "loose"
         title "Spacing / loose"
         selection
             include
                 item
-                    id "ddn.gallery.spacing::model.member"
+                    id "sbn.gallery.spacing::model.member"
                 item
-                    id "ddn.gallery.spacing::model.catalogue"
+                    id "sbn.gallery.spacing::model.catalogue"
                 item
-                    id "ddn.gallery.spacing::model.loans"
+                    id "sbn.gallery.spacing::model.loans"
                 item
-                    id "ddn.gallery.spacing::model.notices"
+                    id "sbn.gallery.spacing::model.notices"
                 item
-                    id "ddn.gallery.spacing::model.searches"
+                    id "sbn.gallery.spacing::model.searches"
                 item
-                    id "ddn.gallery.spacing::model.borrows"
+                    id "sbn.gallery.spacing::model.borrows"
                 item
-                    id "ddn.gallery.spacing::model.flags"
+                    id "sbn.gallery.spacing::model.flags"
         layout
             algorithm "layered"
             gap 168
@@ -367,17 +367,17 @@ view "loose" as "ddn@1"
         publication
             id "publication:loose"
 
-    use "ddn.gallery.spacing::model.member" named "appearance:loose:ddn.gallery.spacing::model.member"
+    use "sbn.gallery.spacing::model.member" named "appearance:loose:sbn.gallery.spacing::model.member"
         with
-            id "appearance:loose:ddn.gallery.spacing::model.member"
+            id "appearance:loose:sbn.gallery.spacing::model.member"
 
-    use "ddn.gallery.spacing::model.catalogue" named "appearance:loose:ddn.gallery.spacing::model.catalogue"
+    use "sbn.gallery.spacing::model.catalogue" named "appearance:loose:sbn.gallery.spacing::model.catalogue"
         with
-            id "appearance:loose:ddn.gallery.spacing::model.catalogue"
+            id "appearance:loose:sbn.gallery.spacing::model.catalogue"
 
-    use "ddn.gallery.spacing::model.loans" named "appearance:loose:ddn.gallery.spacing::model.loans"
+    use "sbn.gallery.spacing::model.loans" named "appearance:loose:sbn.gallery.spacing::model.loans"
         with
-            id "appearance:loose:ddn.gallery.spacing::model.loans"
+            id "appearance:loose:sbn.gallery.spacing::model.loans"
             body "columns"
             column_visibility
                 field "shown"
@@ -389,43 +389,43 @@ view "loose" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.spacing::model.notices" named "appearance:loose:ddn.gallery.spacing::model.notices"
+    use "sbn.gallery.spacing::model.notices" named "appearance:loose:sbn.gallery.spacing::model.notices"
         with
-            id "appearance:loose:ddn.gallery.spacing::model.notices"
+            id "appearance:loose:sbn.gallery.spacing::model.notices"
 
-    use "ddn.gallery.spacing::model.searches" named "appearance:loose:ddn.gallery.spacing::model.searches"
+    use "sbn.gallery.spacing::model.searches" named "appearance:loose:sbn.gallery.spacing::model.searches"
         with
-            id "appearance:loose:ddn.gallery.spacing::model.searches"
+            id "appearance:loose:sbn.gallery.spacing::model.searches"
 
-    use "ddn.gallery.spacing::model.borrows" named "appearance:loose:ddn.gallery.spacing::model.borrows"
+    use "sbn.gallery.spacing::model.borrows" named "appearance:loose:sbn.gallery.spacing::model.borrows"
         with
-            id "appearance:loose:ddn.gallery.spacing::model.borrows"
+            id "appearance:loose:sbn.gallery.spacing::model.borrows"
 
-    use "ddn.gallery.spacing::model.flags" named "appearance:loose:ddn.gallery.spacing::model.flags"
+    use "sbn.gallery.spacing::model.flags" named "appearance:loose:sbn.gallery.spacing::model.flags"
         with
-            id "appearance:loose:ddn.gallery.spacing::model.flags"
+            id "appearance:loose:sbn.gallery.spacing::model.flags"
 
 
-view "expanded" as "ddn@1"
+view "expanded" as "sbn@1"
     with
         id "expanded"
         title "Spacing / expanded"
         selection
             include
                 item
-                    id "ddn.gallery.spacing::model.member"
+                    id "sbn.gallery.spacing::model.member"
                 item
-                    id "ddn.gallery.spacing::model.catalogue"
+                    id "sbn.gallery.spacing::model.catalogue"
                 item
-                    id "ddn.gallery.spacing::model.loans"
+                    id "sbn.gallery.spacing::model.loans"
                 item
-                    id "ddn.gallery.spacing::model.notices"
+                    id "sbn.gallery.spacing::model.notices"
                 item
-                    id "ddn.gallery.spacing::model.searches"
+                    id "sbn.gallery.spacing::model.searches"
                 item
-                    id "ddn.gallery.spacing::model.borrows"
+                    id "sbn.gallery.spacing::model.borrows"
                 item
-                    id "ddn.gallery.spacing::model.flags"
+                    id "sbn.gallery.spacing::model.flags"
         layout
             algorithm "layered"
             gap 224
@@ -440,17 +440,17 @@ view "expanded" as "ddn@1"
         publication
             id "publication:expanded"
 
-    use "ddn.gallery.spacing::model.member" named "appearance:expanded:ddn.gallery.spacing::model.member"
+    use "sbn.gallery.spacing::model.member" named "appearance:expanded:sbn.gallery.spacing::model.member"
         with
-            id "appearance:expanded:ddn.gallery.spacing::model.member"
+            id "appearance:expanded:sbn.gallery.spacing::model.member"
 
-    use "ddn.gallery.spacing::model.catalogue" named "appearance:expanded:ddn.gallery.spacing::model.catalogue"
+    use "sbn.gallery.spacing::model.catalogue" named "appearance:expanded:sbn.gallery.spacing::model.catalogue"
         with
-            id "appearance:expanded:ddn.gallery.spacing::model.catalogue"
+            id "appearance:expanded:sbn.gallery.spacing::model.catalogue"
 
-    use "ddn.gallery.spacing::model.loans" named "appearance:expanded:ddn.gallery.spacing::model.loans"
+    use "sbn.gallery.spacing::model.loans" named "appearance:expanded:sbn.gallery.spacing::model.loans"
         with
-            id "appearance:expanded:ddn.gallery.spacing::model.loans"
+            id "appearance:expanded:sbn.gallery.spacing::model.loans"
             body "columns"
             column_visibility
                 field "shown"
@@ -462,18 +462,18 @@ view "expanded" as "ddn@1"
             table
                 header false
 
-    use "ddn.gallery.spacing::model.notices" named "appearance:expanded:ddn.gallery.spacing::model.notices"
+    use "sbn.gallery.spacing::model.notices" named "appearance:expanded:sbn.gallery.spacing::model.notices"
         with
-            id "appearance:expanded:ddn.gallery.spacing::model.notices"
+            id "appearance:expanded:sbn.gallery.spacing::model.notices"
 
-    use "ddn.gallery.spacing::model.searches" named "appearance:expanded:ddn.gallery.spacing::model.searches"
+    use "sbn.gallery.spacing::model.searches" named "appearance:expanded:sbn.gallery.spacing::model.searches"
         with
-            id "appearance:expanded:ddn.gallery.spacing::model.searches"
+            id "appearance:expanded:sbn.gallery.spacing::model.searches"
 
-    use "ddn.gallery.spacing::model.borrows" named "appearance:expanded:ddn.gallery.spacing::model.borrows"
+    use "sbn.gallery.spacing::model.borrows" named "appearance:expanded:sbn.gallery.spacing::model.borrows"
         with
-            id "appearance:expanded:ddn.gallery.spacing::model.borrows"
+            id "appearance:expanded:sbn.gallery.spacing::model.borrows"
 
-    use "ddn.gallery.spacing::model.flags" named "appearance:expanded:ddn.gallery.spacing::model.flags"
+    use "sbn.gallery.spacing::model.flags" named "appearance:expanded:sbn.gallery.spacing::model.flags"
         with
-            id "appearance:expanded:ddn.gallery.spacing::model.flags"
+            id "appearance:expanded:sbn.gallery.spacing::model.flags"

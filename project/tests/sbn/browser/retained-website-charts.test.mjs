@@ -4,10 +4,10 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dataProfileFixture } from './data-profile-fixtures.mjs';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const output = process.env.DDN_BUILD_ROOT ?? resolve(root, '.work/builds/typescript');
-const { projectDataProfile } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/data-profiles.js')));
-const { loessTrend } = await import(pathToFileURL(join(output, 'ddn/packages/presentation/src/data-statistics.js')));
-const { chartOptionErrors, validateSchema, indexRecords, completeProfileDiagnostics } = await import(pathToFileURL(join(output, 'ddn/packages/profiles/src/index.js')));
+const output = process.env.SBN_BUILD_ROOT ?? resolve(root, '.work/builds/typescript');
+const { projectDataProfile } = await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/data-profiles.js')));
+const { loessTrend } = await import(pathToFileURL(join(output, 'sbn/packages/presentation/src/data-statistics.js')));
+const { chartOptionErrors, validateSchema, indexRecords, completeProfileDiagnostics } = await import(pathToFileURL(join(output, 'sbn/packages/profiles/src/index.js')));
 const project = f => projectDataProfile(f.snapshot, f.view, f.bounds, f.effective);
 
 test('isometric marks retain top geometry and provenance while adding bounded depth faces', () => {
@@ -52,7 +52,7 @@ test('data-bound depth uses each row without changing its quantitative bar heigh
     assert.equal(tops[0].item.bounds.height, tops[1].item.bounds.height);
     assert.ok(Math.abs((sides[1].item.bounds.width - tops[1].item.bounds.width) / (sides[0].item.bounds.width - tops[0].item.bounds.width) - 3) < 1e-10);
     fixture.document.data[0].rows[0][2] = -1;
-    assert.ok(project(fixture).diagnostics.some(diagnostic => diagnostic.code === 'DDN-CHART-DEPTH'));
+    assert.ok(project(fixture).diagnostics.some(diagnostic => diagnostic.code === 'SBN-CHART-DEPTH'));
 });
 
 test('LOESS reproduces linear measurements and is deterministic under input ordering', () => {
@@ -89,7 +89,7 @@ test('composed inclusions place repeated child views independently without dupli
     assert.equal(new Set(result.entries.map(entry => entry.item.occurrence)).size, result.entries.length);
     assert.equal(fixture.document.views.length, 2);
     fixture.view.record.projection.options.panels[1].layout = { row: 0, column: 1 };
-    assert.ok(completeProfileDiagnostics(view, entries).some(diagnostic => diagnostic.code === 'DDN-PANEL-OVERLAP'));
+    assert.ok(completeProfileDiagnostics(view, entries).some(diagnostic => diagnostic.code === 'SBN-PANEL-OVERLAP'));
 });
 
 test('long canvas headings wrap inside their panel and leave room above its body cards', () => {

@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:workshop"
     with
@@ -28,9 +28,9 @@ publication "publication:workshop"
             overflow "report"
 
 
-element "ddn.examples.whiteboard-workshop::wall.goal" as "note.sticky"
+element "sbn.examples.whiteboard-workshop::wall.goal" as "note.sticky"
     with
-        id "ddn.examples.whiteboard-workshop::wall.goal"
+        id "sbn.examples.whiteboard-workshop::wall.goal"
         title "Goal"
         description "What does a good Q3 look like? Agree it before we plan it."
         content
@@ -39,9 +39,9 @@ element "ddn.examples.whiteboard-workshop::wall.goal" as "note.sticky"
             text "What does a good Q3 look like? Agree it before we plan it."
 
 
-element "ddn.examples.whiteboard-workshop::wall.customers" as "note.sticky"
+element "sbn.examples.whiteboard-workshop::wall.customers" as "note.sticky"
     with
-        id "ddn.examples.whiteboard-workshop::wall.customers"
+        id "sbn.examples.whiteboard-workshop::wall.customers"
         title "Customers"
         description "New accounts stall at the sample tour. Onboarding emails arrive too late to help."
         content
@@ -50,9 +50,9 @@ element "ddn.examples.whiteboard-workshop::wall.customers" as "note.sticky"
             text "New accounts stall at the sample tour. Onboarding emails arrive too late to help."
 
 
-element "ddn.examples.whiteboard-workshop::wall.tour" as "note.sticky"
+element "sbn.examples.whiteboard-workshop::wall.tour" as "note.sticky"
     with
-        id "ddn.examples.whiteboard-workshop::wall.tour"
+        id "sbn.examples.whiteboard-workshop::wall.tour"
         title "Sample tour"
         description "Keep it to five steps. Load synthetic data first, real import second."
         content
@@ -61,9 +61,9 @@ element "ddn.examples.whiteboard-workshop::wall.tour" as "note.sticky"
             text "Keep it to five steps. Load synthetic data first, real import second."
 
 
-element "ddn.examples.whiteboard-workshop::wall.pricing" as "note.sticky"
+element "sbn.examples.whiteboard-workshop::wall.pricing" as "note.sticky"
     with
-        id "ddn.examples.whiteboard-workshop::wall.pricing"
+        id "sbn.examples.whiteboard-workshop::wall.pricing"
         title "Pricing"
         description "Free tier is fine. Team tier needs the annual discount story."
         content
@@ -72,9 +72,9 @@ element "ddn.examples.whiteboard-workshop::wall.pricing" as "note.sticky"
             text "Free tier is fine. Team tier needs the annual discount story."
 
 
-element "ddn.examples.whiteboard-workshop::wall.risk" as "note.sticky"
+element "sbn.examples.whiteboard-workshop::wall.risk" as "note.sticky"
     with
-        id "ddn.examples.whiteboard-workshop::wall.risk"
+        id "sbn.examples.whiteboard-workshop::wall.risk"
         title "Risks"
         description "Scope creep on the tour. Performance on very large maps. Holiday freeze."
         content
@@ -83,9 +83,9 @@ element "ddn.examples.whiteboard-workshop::wall.risk" as "note.sticky"
             text "Scope creep on the tour. Performance on very large maps. Holiday freeze."
 
 
-element "ddn.examples.whiteboard-workshop::wall.actions" as "note.sticky"
+element "sbn.examples.whiteboard-workshop::wall.actions" as "note.sticky"
     with
-        id "ddn.examples.whiteboard-workshop::wall.actions"
+        id "sbn.examples.whiteboard-workshop::wall.actions"
         title "Next steps"
         description "Robin drafts the tour. Sam prices the discount. Review Friday."
         content
@@ -94,99 +94,99 @@ element "ddn.examples.whiteboard-workshop::wall.actions" as "note.sticky"
             text "Robin drafts the tour. Sam prices the discount. Review Friday."
 
 
-relation "ddn.examples.whiteboard-workshop::wall.s1" as "assoc"
+relation "sbn.examples.whiteboard-workshop::wall.s1" as "assoc"
     with
-        id "ddn.examples.whiteboard-workshop::wall.s1"
+        id "sbn.examples.whiteboard-workshop::wall.s1"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.goal"
+                    id "sbn.examples.whiteboard-workshop::wall.goal"
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.customers"
+                    id "sbn.examples.whiteboard-workshop::wall.customers"
 
 
-relation "ddn.examples.whiteboard-workshop::wall.s2" as "assoc"
+relation "sbn.examples.whiteboard-workshop::wall.s2" as "assoc"
     with
-        id "ddn.examples.whiteboard-workshop::wall.s2"
+        id "sbn.examples.whiteboard-workshop::wall.s2"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.customers"
+                    id "sbn.examples.whiteboard-workshop::wall.customers"
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.tour"
+                    id "sbn.examples.whiteboard-workshop::wall.tour"
 
 
-relation "ddn.examples.whiteboard-workshop::wall.s3" as "assoc"
+relation "sbn.examples.whiteboard-workshop::wall.s3" as "assoc"
     with
-        id "ddn.examples.whiteboard-workshop::wall.s3"
+        id "sbn.examples.whiteboard-workshop::wall.s3"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.tour"
+                    id "sbn.examples.whiteboard-workshop::wall.tour"
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.pricing"
+                    id "sbn.examples.whiteboard-workshop::wall.pricing"
 
 
-relation "ddn.examples.whiteboard-workshop::wall.s4" as "assoc"
+relation "sbn.examples.whiteboard-workshop::wall.s4" as "assoc"
     with
-        id "ddn.examples.whiteboard-workshop::wall.s4"
+        id "sbn.examples.whiteboard-workshop::wall.s4"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.risk"
+                    id "sbn.examples.whiteboard-workshop::wall.risk"
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.tour"
+                    id "sbn.examples.whiteboard-workshop::wall.tour"
 
 
-relation "ddn.examples.whiteboard-workshop::wall.s5" as "assoc"
+relation "sbn.examples.whiteboard-workshop::wall.s5" as "assoc"
     with
-        id "ddn.examples.whiteboard-workshop::wall.s5"
+        id "sbn.examples.whiteboard-workshop::wall.s5"
         title "associated with"
         endpoints
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.actions"
+                    id "sbn.examples.whiteboard-workshop::wall.actions"
             item
                 definition
-                    id "ddn.examples.whiteboard-workshop::wall.tour"
+                    id "sbn.examples.whiteboard-workshop::wall.tour"
 
 
-view "workshop" as "ddn@1"
+view "workshop" as "sbn@1"
     with
         id "workshop"
         title "Synthetic workshop wall"
         selection
             include
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.goal"
+                    id "sbn.examples.whiteboard-workshop::wall.goal"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.customers"
+                    id "sbn.examples.whiteboard-workshop::wall.customers"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.tour"
+                    id "sbn.examples.whiteboard-workshop::wall.tour"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.pricing"
+                    id "sbn.examples.whiteboard-workshop::wall.pricing"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.risk"
+                    id "sbn.examples.whiteboard-workshop::wall.risk"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.actions"
+                    id "sbn.examples.whiteboard-workshop::wall.actions"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.s1"
+                    id "sbn.examples.whiteboard-workshop::wall.s1"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.s2"
+                    id "sbn.examples.whiteboard-workshop::wall.s2"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.s3"
+                    id "sbn.examples.whiteboard-workshop::wall.s3"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.s4"
+                    id "sbn.examples.whiteboard-workshop::wall.s4"
                 item
-                    id "ddn.examples.whiteboard-workshop::wall.s5"
+                    id "sbn.examples.whiteboard-workshop::wall.s5"
         layout
             algorithm "grid"
             routing "string"
@@ -200,9 +200,9 @@ view "workshop" as "ddn@1"
         publication
             id "publication:workshop"
 
-    use "ddn.examples.whiteboard-workshop::wall.goal" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.goal"
+    use "sbn.examples.whiteboard-workshop::wall.goal" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.goal"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.goal"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.goal"
             body "draft"
             background
                 color "#fff59d"
@@ -212,9 +212,9 @@ view "workshop" as "ddn@1"
                     color "#b91c1c"
                     position "ct"
 
-    use "ddn.examples.whiteboard-workshop::wall.customers" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.customers"
+    use "sbn.examples.whiteboard-workshop::wall.customers" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.customers"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.customers"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.customers"
             body "draft"
             background
                 color "#fce4ec"
@@ -224,9 +224,9 @@ view "workshop" as "ddn@1"
                     color "#b91c1c"
                     position "ct"
 
-    use "ddn.examples.whiteboard-workshop::wall.tour" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.tour"
+    use "sbn.examples.whiteboard-workshop::wall.tour" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.tour"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.tour"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.tour"
             body "draft"
             background
                 color "#dbeafe"
@@ -238,9 +238,9 @@ view "workshop" as "ddn@1"
                     color "#e4c788"
                     opacity 0.65
 
-    use "ddn.examples.whiteboard-workshop::wall.pricing" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.pricing"
+    use "sbn.examples.whiteboard-workshop::wall.pricing" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.pricing"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.pricing"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.pricing"
             body "draft"
             background
                 color "#dcfce7"
@@ -250,9 +250,9 @@ view "workshop" as "ddn@1"
                     color "#b91c1c"
                     position "ct"
 
-    use "ddn.examples.whiteboard-workshop::wall.risk" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.risk"
+    use "sbn.examples.whiteboard-workshop::wall.risk" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.risk"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.risk"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.risk"
             body "draft"
             background
                 color "#ffedd5"
@@ -264,9 +264,9 @@ view "workshop" as "ddn@1"
                     color "#e4c788"
                     opacity 0.65
 
-    use "ddn.examples.whiteboard-workshop::wall.actions" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.actions"
+    use "sbn.examples.whiteboard-workshop::wall.actions" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.actions"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.actions"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.actions"
             body "draft"
             background
                 color "#ede9fe"
@@ -276,22 +276,22 @@ view "workshop" as "ddn@1"
                     color "#b91c1c"
                     position "ct"
 
-    use "ddn.examples.whiteboard-workshop::wall.s1" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s1"
+    use "sbn.examples.whiteboard-workshop::wall.s1" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s1"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s1"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s1"
 
-    use "ddn.examples.whiteboard-workshop::wall.s2" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s2"
+    use "sbn.examples.whiteboard-workshop::wall.s2" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s2"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s2"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s2"
 
-    use "ddn.examples.whiteboard-workshop::wall.s3" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s3"
+    use "sbn.examples.whiteboard-workshop::wall.s3" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s3"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s3"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s3"
 
-    use "ddn.examples.whiteboard-workshop::wall.s4" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s4"
+    use "sbn.examples.whiteboard-workshop::wall.s4" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s4"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s4"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s4"
 
-    use "ddn.examples.whiteboard-workshop::wall.s5" named "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s5"
+    use "sbn.examples.whiteboard-workshop::wall.s5" named "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s5"
         with
-            id "appearance:workshop:ddn.examples.whiteboard-workshop::wall.s5"
+            id "appearance:workshop:sbn.examples.whiteboard-workshop::wall.s5"

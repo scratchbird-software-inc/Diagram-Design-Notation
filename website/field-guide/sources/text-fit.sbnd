@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:fitted"
     with
@@ -32,9 +32,9 @@ publication "publication:overflow"
             minimum_text 10.666666666666666
 
 
-element "ddn.fieldguide.textfit::notes.summary" as "note"
+element "sbn.fieldguide.textfit::notes.summary" as "note"
     with
-        id "ddn.fieldguide.textfit::notes.summary"
+        id "sbn.fieldguide.textfit::notes.summary"
         title "Quarterly summary: ingestion stayed within budget while the archive backlog grew; see the recovery report for the two incidents that drove the overage."
         notes
             item
@@ -48,9 +48,9 @@ element "ddn.fieldguide.textfit::notes.summary" as "note"
                 format "plain"
 
 
-element "ddn.fieldguide.textfit::notes.badge" as "note"
+element "sbn.fieldguide.textfit::notes.badge" as "note"
     with
-        id "ddn.fieldguide.textfit::notes.badge"
+        id "sbn.fieldguide.textfit::notes.badge"
         title "OK"
         notes
             item
@@ -64,9 +64,9 @@ element "ddn.fieldguide.textfit::notes.badge" as "note"
                 format "plain"
 
 
-element "ddn.fieldguide.textfit::notes.caption" as "term"
+element "sbn.fieldguide.textfit::notes.caption" as "term"
     with
-        id "ddn.fieldguide.textfit::notes.caption"
+        id "sbn.fieldguide.textfit::notes.caption"
         title "A rather long caption that must still fit its box"
         notes
             item
@@ -79,9 +79,9 @@ element "ddn.fieldguide.textfit::notes.caption" as "term"
                 format "plain"
 
 
-element "ddn.fieldguide.textfit::tight.cramped" as "note"
+element "sbn.fieldguide.textfit::tight.cramped" as "note"
     with
-        id "ddn.fieldguide.textfit::tight.cramped"
+        id "sbn.fieldguide.textfit::tight.cramped"
         title "This note carries far more text than its declared bounds can ever hold, so the overflow diagnostic fires and the render clips at the box edge with a visible ellipsis marker instead of hiding text."
         notes
             item
@@ -95,18 +95,18 @@ element "ddn.fieldguide.textfit::tight.cramped" as "note"
                 format "plain"
 
 
-view "fitted" as "ddn@1"
+view "fitted" as "sbn@1"
     with
         id "fitted"
         title "Fitted boxes — wrap, grow and shrink"
         selection
             include
                 item
-                    id "ddn.fieldguide.textfit::notes.summary"
+                    id "sbn.fieldguide.textfit::notes.summary"
                 item
-                    id "ddn.fieldguide.textfit::notes.badge"
+                    id "sbn.fieldguide.textfit::notes.badge"
                 item
-                    id "ddn.fieldguide.textfit::notes.caption"
+                    id "sbn.fieldguide.textfit::notes.caption"
         layout
             center "pins"
             algorithm "auto"
@@ -115,40 +115,40 @@ view "fitted" as "ddn@1"
         publication
             id "publication:fitted"
 
-    use "ddn.fieldguide.textfit::notes.summary" named "appearance:fitted:ddn.fieldguide.textfit::notes.summary"
+    use "sbn.fieldguide.textfit::notes.summary" named "appearance:fitted:sbn.fieldguide.textfit::notes.summary"
         with
-            id "appearance:fitted:ddn.fieldguide.textfit::notes.summary"
+            id "appearance:fitted:sbn.fieldguide.textfit::notes.summary"
             body "draft"
             text
                 fit "wrap"
                 max_width 300
                 max_height 340
 
-    use "ddn.fieldguide.textfit::notes.badge" named "appearance:fitted:ddn.fieldguide.textfit::notes.badge"
+    use "sbn.fieldguide.textfit::notes.badge" named "appearance:fitted:sbn.fieldguide.textfit::notes.badge"
         with
-            id "appearance:fitted:ddn.fieldguide.textfit::notes.badge"
+            id "appearance:fitted:sbn.fieldguide.textfit::notes.badge"
             body "draft"
             text
                 fit "grow"
                 max_width 240
                 max_height 120
 
-    use "ddn.fieldguide.textfit::notes.caption" named "appearance:fitted:ddn.fieldguide.textfit::notes.caption"
+    use "sbn.fieldguide.textfit::notes.caption" named "appearance:fitted:sbn.fieldguide.textfit::notes.caption"
         with
-            id "appearance:fitted:ddn.fieldguide.textfit::notes.caption"
+            id "appearance:fitted:sbn.fieldguide.textfit::notes.caption"
             text
                 fit "shrink"
                 min_font 10
 
 
-view "overflow" as "ddn@1"
+view "overflow" as "sbn@1"
     with
         id "overflow"
         title "Residual overflow — diagnosed, marked, not hidden"
         selection
             include
                 item
-                    id "ddn.fieldguide.textfit::tight.cramped"
+                    id "sbn.fieldguide.textfit::tight.cramped"
         layout
             center "pins"
             quality "warn"
@@ -158,9 +158,9 @@ view "overflow" as "ddn@1"
         publication
             id "publication:overflow"
 
-    use "ddn.fieldguide.textfit::tight.cramped" named "appearance:overflow:ddn.fieldguide.textfit::tight.cramped"
+    use "sbn.fieldguide.textfit::tight.cramped" named "appearance:overflow:sbn.fieldguide.textfit::tight.cramped"
         with
-            id "appearance:overflow:ddn.fieldguide.textfit::tight.cramped"
+            id "appearance:overflow:sbn.fieldguide.textfit::tight.cramped"
             body "draft"
             text
                 fit "wrap"

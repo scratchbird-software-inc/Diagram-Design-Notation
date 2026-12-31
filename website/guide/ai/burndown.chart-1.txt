@@ -1,8 +1,8 @@
-DDN RECIPE burndown.chart@1: Burndown chart
+SBN RECIPE burndown.chart@1: Burndown chart
 USE FOR: How much work was left at the end of each day of a sprint, compared with the line the team hoped to follow.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Sprint as burndown.chart@1
     with
@@ -39,4 +39,4 @@ NOTES:
 - Options: `unit` (axis label) and `sprint` (label), both text. Give `ideal` on every day or on none.
 - Left out: forecast, velocity, trend lines, computed ideal lines, links.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

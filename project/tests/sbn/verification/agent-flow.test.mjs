@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions,createCommandService}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const example=readFileSync('website/examples/basics/124-agent-flow.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const example=readFileSync('website/examples/basics/124-agent-flow.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level:'review'});}finally{r.destroy();}}
 async function scene(text){
@@ -17,7 +17,7 @@ async function scene(text){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('agent.flow@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id:'support'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id:'support'}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -26,7 +26,7 @@ const texts=item=>(item.primitives??[]).filter(p=>p.kind==='text').flatMap(p=>p.
 const find=(all,t)=>all.find(i=>i.layer!=='relations'&&texts(i).join(' ').replace(/\s+/g,' ').includes(t));
 const codes=report=>report.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const points=d=>[...d.matchAll(/([ML])([-\d.]+),([-\d.]+)/g)].reduce((runs,[,c,x,y])=>{if(c==='M')runs.push([]);runs.at(-1).push([+x,+y]);return runs;},[]);
-const view=body=>`version ddn-next-1\n\nview "support" as "agent.flow@1"\n    with\n        id "support"\n${body}`;
+const view=body=>`version sbnd_v1.00\n\nview "support" as "agent.flow@1"\n    with\n        id "support"\n${body}`;
 
 test('the example verifies without warnings',async()=>{
  const report=await verify(example);
@@ -52,11 +52,11 @@ test('arrows have heads and pass over no element',async()=>{
 });
 test('one start; an end reachable; decisions branch; calls go from an agent to a tool, model or memory',async()=>{
  const two=view('    element "A" as agent.start\n    element "B" as agent.start\n');
- assert.ok(codes(await verify(two)).includes('DDN-AGENT-START'));
+ assert.ok(codes(await verify(two)).includes('SBN-AGENT-START'));
  const cut=view('    element "S" as agent.start\n    element "X" as agent.agent\n    element "E" as agent.end\n    connect "S" to "X" as agent.flow\n');
- assert.ok(codes(await verify(cut)).includes('DDN-AGENT-END'));
+ assert.ok(codes(await verify(cut)).includes('SBN-AGENT-END'));
  const lone=view('    element "S" as agent.start\n    element "D" as flow.decision\n    element "E" as agent.end\n    connect "S" to "D" as agent.flow\n    connect "D" to "E" as agent.flow\n');
- assert.ok(codes(await verify(lone)).includes('DDN-AGENT-DECISION'));
+ assert.ok(codes(await verify(lone)).includes('SBN-AGENT-DECISION'));
  const wrong=view('    element "T" as agent.tool\n    element "X" as agent.agent\n    connect "T" to "X" as agent.call\n');
  assert.equal((await verify(wrong)).outcome,'invalid','a tool cannot call an agent');
  assert.deepEqual(codes(await verify(view('    element "First" as agent.agent\n'))),[]);

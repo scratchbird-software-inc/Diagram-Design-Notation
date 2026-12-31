@@ -1,8 +1,8 @@
-DDN RECIPE family.tree@1: Family tree
+SBN RECIPE family.tree@1: Family tree
 USE FOR: Shows who the parents, partners and children in a family are.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view smiths as family.tree@1
     element Alex as family.person : Alex
@@ -32,4 +32,4 @@ NOTES:
 - Do not draw loops: nobody can be their own ancestor.
 - Leave out family.union unless it is needed; it needs extra data.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

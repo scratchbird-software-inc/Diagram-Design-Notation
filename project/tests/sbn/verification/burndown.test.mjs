@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const bd=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/burndown.js')));
-const example=readFileSync('website/examples/basics/169-burndown.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const bd=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/burndown.js')));
+const example=readFileSync('website/examples/basics/169-burndown.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 async function scene(text,id='burndown'){
@@ -18,7 +18,7 @@ async function scene(text,id='burndown'){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),definition=createCompletePresentationPack().registrations.projections.find(p=>p.id===getProfile('burndown.chart@1').projection);
-  const input={snapshot,scope:{kind:'view',target:{file:'main.ddn',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
+  const input={snapshot,scope:{kind:'view',target:{file:'main.sbnd',id}},resolvedProperties:{},fontGeneration:'f',styleGeneration:'s'};
   const requests=await definition.measure(input,context);
   return await definition.project(input,{revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'f',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))},context);
  }finally{runtime.destroy();}
@@ -29,7 +29,7 @@ const codes=report=>diagnostics(report).map(d=>d.code);
 const severity=(report,code)=>diagnostics(report).find(d=>d.code===code)?.severity;
 const q=v=>typeof v==='number'?String(v):JSON.stringify(String(v));
 const day=(id,x={})=>`    element ${id} as object : Day ${id}\n${Object.keys(x).length?`        with\n${Object.entries(x).map(([k,v])=>`            metadata.x_burndown.${k} ${q(v)}\n`).join('')}`:''}`;
-const view=(options,...parts)=>`version ddn-next-1\n\nview burndown as burndown.chart@1\n    with\n        id "burndown"\n${options===null?'':`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`}${parts.join('')}`;
+const view=(options,...parts)=>`version sbnd_v1.00\n\nview burndown as burndown.chart@1\n    with\n        id "burndown"\n${options===null?'':`        projection\n            options\n${Object.entries(options).map(([k,v])=>`                ${k} ${JSON.stringify(v)}\n`).join('')}`}${parts.join('')}`;
 const OPT={unit:'story points',sprint:'Sprint 7'};
 const three=(...extra)=>view(OPT,day('a',{day:'1',remaining:10,ideal:10}),day('b',{day:'2',remaining:7,ideal:5}),day('c',{day:'3',remaining:4,ideal:0}),...extra);
 const scenes=async text=>(await scene(text)).upsert;
@@ -43,7 +43,7 @@ test('the example verifies with no diagnostics at review level and draws the axi
  for(const s of ['0','10','20','30','40','story points','Sprint 7','Remaining','Ideal','10 days','40','38','0'])assert.ok(t.includes(s),s);
 });
 test('a day written as a bare number and as text both work, and neither is read as a date or a number',async()=>{
- const bare=`version ddn-next-1\n\nview burndown as burndown.chart@1\n    with\n        id "burndown"\n    element a as object : A\n        with\n            metadata.x_burndown.day 1\n            metadata.x_burndown.remaining 3\n    element b as object : B\n        with\n            metadata.x_burndown.day "Mon"\n            metadata.x_burndown.remaining 2\n    element c as object : C\n        with\n            metadata.x_burndown.day "01"\n            metadata.x_burndown.remaining 1\n`;
+ const bare=`version sbnd_v1.00\n\nview burndown as burndown.chart@1\n    with\n        id "burndown"\n    element a as object : A\n        with\n            metadata.x_burndown.day 1\n            metadata.x_burndown.remaining 3\n    element b as object : B\n        with\n            metadata.x_burndown.day "Mon"\n            metadata.x_burndown.remaining 2\n    element c as object : C\n        with\n            metadata.x_burndown.day "01"\n            metadata.x_burndown.remaining 1\n`;
  const r=await verify(bare);assert.equal(r.outcome,'valid',JSON.stringify(r.diagnostics));assert.deepEqual(codes(r),[]);
  const t=(await scene(bare)).upsert.flatMap(texts);for(const s of ['1','Mon','01'])assert.ok(t.includes(s),s);
 });
@@ -78,10 +78,10 @@ test('the remaining line may go up on some day: it is drawn as written and nothi
  const items=await scenes(text);const y=w=>find(items,w).primitives.find(p=>p.kind==='ellipse').bounds.y;
  assert.ok(y('2')<y('1')&&y('3')>y('2'));
 });
-test('a remaining that is not a number, or is negative, is the error DDN-BURNDOWN-NUMBER and the day is not plotted; so is an ideal',async()=>{
+test('a remaining that is not a number, or is negative, is the error SBN-BURNDOWN-NUMBER and the day is not plotted; so is an ideal',async()=>{
  for(const x of [{remaining:'ten'},{remaining:-3},{remaining:8,ideal:'high'},{remaining:8,ideal:-1},{remaining:''}]){
   const r=await verify(view(OPT,day('a',{day:'1',remaining:5}),day('b',{day:'2',...x})));
-  assert.equal(r.outcome,'invalid',JSON.stringify(x));assert.ok(codes(r).includes('DDN-BURNDOWN-NUMBER'),JSON.stringify(x));assert.equal(severity(r,'DDN-BURNDOWN-NUMBER'),'error');
+  assert.equal(r.outcome,'invalid',JSON.stringify(x));assert.ok(codes(r).includes('SBN-BURNDOWN-NUMBER'),JSON.stringify(x));assert.equal(severity(r,'SBN-BURNDOWN-NUMBER'),'error');
  }
  const items=await scenes(view(OPT,day('a',{day:'1',remaining:5}),day('b',{day:'2',remaining:'ten'}),day('c',{day:'3',remaining:3})));
  assert.equal(find(items,'2').primitives.filter(p=>p.kind==='ellipse').length,0);
@@ -99,17 +99,17 @@ test('a day with no remaining (a day to come) is not plotted and is not a diagno
 test('a day with no label is a warning in a draft and an error in a review; the day is still plotted',async()=>{
  const text=view(OPT,day('a',{day:'1',remaining:5}),day('b',{remaining:3}));
  const draft=await verify(text,'semantic'),rev=await verify(text,'review');
- assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['DDN-BURNDOWN-DAY']);assert.equal(severity(draft,'DDN-BURNDOWN-DAY'),'warning');
- assert.equal(rev.outcome,'invalid');assert.equal(severity(rev,'DDN-BURNDOWN-DAY'),'error');
+ assert.equal(draft.outcome,'valid');assert.deepEqual(codes(draft),['SBN-BURNDOWN-DAY']);assert.equal(severity(draft,'SBN-BURNDOWN-DAY'),'warning');
+ assert.equal(rev.outcome,'invalid');assert.equal(severity(rev,'SBN-BURNDOWN-DAY'),'error');
  const items=await scenes(text);assert.equal(items.flatMap(i=>i.primitives??[]).filter(p=>p.kind==='ellipse').length,2);
 });
-test('no days is the warning DDN-BURNDOWN-EMPTY; two days with one label is the warning DDN-BURNDOWN-DUPLICATE',async()=>{
- const empty=await verify(view(OPT));assert.equal(empty.outcome,'valid');assert.deepEqual(codes(empty),['DDN-BURNDOWN-EMPTY']);assert.equal(severity(empty,'DDN-BURNDOWN-EMPTY'),'warning');
- const dup=await verify(view(OPT,day('a',{day:'1',remaining:5}),day('b',{day:'1',remaining:4})));assert.equal(dup.outcome,'valid');assert.deepEqual(codes(dup),['DDN-BURNDOWN-DUPLICATE']);assert.equal(severity(dup,'DDN-BURNDOWN-DUPLICATE'),'warning');
+test('no days is the warning SBN-BURNDOWN-EMPTY; two days with one label is the warning SBN-BURNDOWN-DUPLICATE',async()=>{
+ const empty=await verify(view(OPT));assert.equal(empty.outcome,'valid');assert.deepEqual(codes(empty),['SBN-BURNDOWN-EMPTY']);assert.equal(severity(empty,'SBN-BURNDOWN-EMPTY'),'warning');
+ const dup=await verify(view(OPT,day('a',{day:'1',remaining:5}),day('b',{day:'1',remaining:4})));assert.equal(dup.outcome,'valid');assert.deepEqual(codes(dup),['SBN-BURNDOWN-DUPLICATE']);assert.equal(severity(dup,'SBN-BURNDOWN-DUPLICATE'),'warning');
 });
-test('some days with an ideal and others without is the warning DDN-BURNDOWN-IDEAL; all or none is fine',async()=>{
+test('some days with an ideal and others without is the warning SBN-BURNDOWN-IDEAL; all or none is fine',async()=>{
  const part=await verify(view(OPT,day('a',{day:'1',remaining:5,ideal:5}),day('b',{day:'2',remaining:4}),day('c',{day:'3',remaining:3,ideal:2})));
- assert.equal(part.outcome,'valid');assert.deepEqual(codes(part),['DDN-BURNDOWN-IDEAL']);assert.equal(severity(part,'DDN-BURNDOWN-IDEAL'),'warning');
+ assert.equal(part.outcome,'valid');assert.deepEqual(codes(part),['SBN-BURNDOWN-IDEAL']);assert.equal(severity(part,'SBN-BURNDOWN-IDEAL'),'warning');
  assert.deepEqual(codes(await verify(three())),[]);
  assert.deepEqual(codes(await verify(view(OPT,day('a',{day:'1',remaining:5}),day('b',{day:'2',remaining:4})))),[]);
  const t=(await scene(view(OPT,day('a',{day:'1',remaining:5}),day('b',{day:'2',remaining:4})))).upsert.flatMap(texts);
@@ -131,7 +131,7 @@ test('the calculation: labels, numbers, issues and the axis',()=>{
  const r=computeBurndown([{key:'a',title:'A',day:1,remaining:5,ideal:6},{key:'b',title:'B',day:' 1 ',remaining:'x'},{key:'c',title:'C',remaining:-2,ideal:3},{key:'d',title:'D',day:'4',remaining:0}],' pts ',' S ');
  assert.equal(r.unit,'pts');assert.equal(r.sprint,'S');assert.equal(r.count,4);
  assert.deepEqual(r.days.map(d=>[d.label,d.remaining,d.ideal]),[['1',5,6],['1',undefined,undefined],['',undefined,3],['4',0,undefined]]);
- assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.incomplete,!!i.error]),[['DDN-BURNDOWN-DUPLICATE','b',false,false],['DDN-BURNDOWN-NUMBER','b',false,true],['DDN-BURNDOWN-DAY','c',true,false],['DDN-BURNDOWN-NUMBER','c',false,true],['DDN-BURNDOWN-IDEAL',undefined,false,false]]);
+ assert.deepEqual(r.issues.map(i=>[i.code,i.key,!!i.incomplete,!!i.error]),[['SBN-BURNDOWN-DUPLICATE','b',false,false],['SBN-BURNDOWN-NUMBER','b',false,true],['SBN-BURNDOWN-DAY','c',true,false],['SBN-BURNDOWN-NUMBER','c',false,true],['SBN-BURNDOWN-IDEAL',undefined,false,false]]);
  assert.deepEqual([r.step,r.max],[2,6]);
- assert.deepEqual(computeBurndown([],undefined,undefined).issues.map(i=>i.code),['DDN-BURNDOWN-EMPTY']);
+ assert.deepEqual(computeBurndown([],undefined,undefined).issues.map(i=>i.code),['SBN-BURNDOWN-EMPTY']);
 });

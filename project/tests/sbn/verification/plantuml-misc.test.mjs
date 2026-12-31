@@ -1,16 +1,16 @@
-// Converters: PlantUML timing, nwdiag, Chen, Salt and EBNF diagrams into DDN.
+// Converters: PlantUML timing, nwdiag, Chen, Salt and EBNF diagrams into SBN.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const build = process.env.DDN_BUILD_ROOT || path.resolve('.work/builds/ddn');
-const mod = rel => import(pathToFileURL(path.join(build, 'ddn/packages', rel)));
+const build = process.env.SBN_BUILD_ROOT || path.resolve('.work/builds/sbn');
+const mod = rel => import(pathToFileURL(path.join(build, 'sbn/packages', rel)));
 const {fromPlantUml} = await mod('convert/src/index.js');
 const {verifyText} = await mod('runtime/src/index.js');
-const errors = async (ddn, level = 'review') => (await verifyText(ddn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
+const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const notes = (result, kind) => result.report.filter(n => !kind || n.kind === kind).map(n => n.message);
-const has = (r, ...lines) => { for (const line of lines) assert.ok(r.ddn.includes(line), line + '\n' + r.ddn); };
-const verified = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.ddn, level), [], level); };
+const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd); };
+const verified = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbnd, level), [], level); };
 
 const TIMING = `@startuml
 title Web request
@@ -40,7 +40,7 @@ test('timing: players become participants with states, messages are placed in ti
     await verified(r);
     has(r, 'view "Web request" as uml.timing@2', 'element "Web Browser" as object', 'state "Processing"', 'at 300', 'item "{200 ms} (from 100 to 300)"',
         'connect "Web User" to "Web Browser" as uml.message named "message 1" : "URL"', 'x_message', 'at 100');
-    assert.equal((r.ddn.match(/state "high"/g) ?? []).length >= 11, true, 'the clock edges are generated');
+    assert.equal((r.sbnd.match(/state "high"/g) ?? []).length >= 11, true, 'the clock edges are generated');
     assert.ok(notes(r, 'dropped').some(m => /Highlighted time range/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /Clock "Clock" is drawn as high\/low states computed from its period 50/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /Binary player "Enable"/.test(m)));
@@ -50,13 +50,13 @@ test('timing: @player blocks, relative times, undefined states; dates and unknow
     const r = fromPlantUml('@startuml\nrobust "Sensor" as S\nconcise "Bus" as B\nrobust "Unused" as U\n@S\n0 is off\n+10 is {-}\n+5 is on\n@B\n0 is idle\n@2020/01/01\nS is x\nfoo bar\nS -> Q : m\n@enduml');
     await verified(r);
     has(r, 'at 10', 'state "{-}"', 'at 15', 'state "on"');
-    assert.ok(!r.ddn.includes('state "x"'));
+    assert.ok(!r.sbnd.includes('state "x"'));
     assert.ok(notes(r, 'unsupported').some(m => /Time "2020\/01\/01" is not a plain number/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /Statement not understood: foo bar/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /Q is not a declared player/.test(m)));
     assert.ok(notes(r, 'dropped').some(m => /"Unused" has no states/.test(m)));
     const empty = fromPlantUml('@startuml\nrobust "W" as W\n@0\n@enduml');
-    assert.equal(empty.ddn, ''); assert.ok(empty.report.length >= 1);
+    assert.equal(empty.sbnd, ''); assert.ok(empty.report.length >= 1);
 });
 
 const NWDIAG = `@startnwdiag
@@ -94,12 +94,12 @@ test('nwdiag: networks are buses, nodes are servers attached with their addresse
 
 test('nwdiag: empty, unclosed and other blockdiag-family input is reported, not thrown', async () => {
     const empty = fromPlantUml('@startnwdiag\nnwdiag {\n}\n@endnwdiag');
-    assert.equal(empty.ddn, ''); assert.ok(notes(empty, 'unsupported').some(m => /no networks or nodes/.test(m)));
+    assert.equal(empty.sbnd, ''); assert.ok(notes(empty, 'unsupported').some(m => /no networks or nodes/.test(m)));
     const open = fromPlantUml('@startnwdiag\nnwdiag {\n network a {\n  x;\n  ???\n@endnwdiag');
     await verified(open);
     assert.ok(notes(open, 'unsupported').some(m => /not closed/.test(m)) && notes(open, 'unsupported').some(m => /Statement not understood/.test(m)));
     const other = fromPlantUml('@startnwdiag\nrackdiag {\n 1U;\n}\n@endnwdiag');
-    assert.equal(other.ddn, ''); assert.ok(notes(other, 'unsupported').some(m => /rackdiag/.test(m)));
+    assert.equal(other.sbnd, ''); assert.ok(notes(other, 'unsupported').some(m => /rackdiag/.test(m)));
 });
 
 const CHEN = `@startchen
@@ -147,7 +147,7 @@ test('chen: plain diagrams use chen.basic@1; weak entities get an owner; three-w
 
 test('chen: empty diagrams, undeclared names and one-ended relationships are reported, not thrown', async () => {
     const empty = fromPlantUml('@startchen\n@endchen');
-    assert.equal(empty.ddn, ''); assert.ok(empty.report.length >= 1);
+    assert.equal(empty.sbnd, ''); assert.ok(empty.report.length >= 1);
     const odd = fromPlantUml('@startchen\nentity A { x <<key>> ; y <<surprise>> }\nrelationship Lonely\nA - Lonely\nA -1- Ghost\nwhat is this\n@endchen');
     await verified(odd);
     assert.ok(notes(odd, 'unsupported').some(m => /Relationship "Lonely" connects 1 entity/.test(m)));
@@ -183,7 +183,7 @@ test('salt: trees, menus and tables are reported; an empty salt is not converted
     for (const re of [/tree/, /menu/]) assert.ok(notes(r, 'unsupported').some(m => re.test(m)), String(re));
     assert.ok(notes(r, 'approximated').some(m => /table \(\{#\)/.test(m)));
     const empty = fromPlantUml('@startsalt\n{\n}\n@endsalt');
-    assert.equal(empty.ddn, ''); assert.ok(notes(empty, 'unsupported').some(m => /no controls/.test(m)));
+    assert.equal(empty.sbnd, ''); assert.ok(notes(empty, 'unsupported').some(m => /no controls/.test(m)));
     assert.doesNotThrow(() => fromPlantUml('@startsalt\n{{{\n[\n"\n^\n}}\n@endsalt'));
 });
 
@@ -206,7 +206,7 @@ test('ebnf: rules become a railroad syntax diagram; exceptions and special seque
     await verified(r);
     has(r, 'view "Expressions" as railroad.syntax@1', 'element "expression" as rr.rule', `syntax "term (('+' | '-') term)*"`, `syntax "number | '(' expression ')'"`,
         `syntax "digit digit+ ('.' digit)?"`, `syntax "digit digit digit"`, 'element "Digit_excluding_zero" as rr.rule');
-    assert.ok(!r.ddn.includes('element "bad"') && !r.ddn.includes('element "spec"'));
+    assert.ok(!r.sbnd.includes('element "bad"') && !r.sbnd.includes('element "spec"'));
     assert.ok(notes(r, 'unsupported').some(m => /Rule "bad" is not carried: An exception/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /Rule "spec" is not carried: A special sequence/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /holds spaces/.test(m)));
@@ -214,7 +214,7 @@ test('ebnf: rules become a railroad syntax diagram; exceptions and special seque
 
 test('ebnf: empty and broken grammars are reported, not thrown', async () => {
     const empty = fromPlantUml('@startebnf\n@endebnf');
-    assert.equal(empty.ddn, ''); assert.ok(empty.report.length >= 1);
+    assert.equal(empty.sbnd, ''); assert.ok(empty.report.length >= 1);
     const broken = fromPlantUml('@startebnf\na = ( "x" ;\nb = [ ;\nc = "ok" ;\nd = "" ;\n@endebnf');
     await verified(broken);
     has(broken, 'element "c" as rr.rule');

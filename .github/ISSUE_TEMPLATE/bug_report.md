@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in the DDN runtime, language, or docs is wrong or unclear
+about: Something in the SBN runtime, language, or docs is wrong or unclear
 labels: bug
 ---
 
@@ -10,8 +10,8 @@ labels: bug
 
 **What did you expect?**
 
-**Minimal source reproducer** (`.ddn` snippet or command line):
+**Minimal source reproducer** (`.sbnd` snippet or command line):
 
-**Version:** <!-- ddn-next-1 and build/commit -->
+**Version:** <!-- sbnd_v1.00 and build/commit -->
 
 **Note:** do not paste sensitive model or sample data — synthetic data only.

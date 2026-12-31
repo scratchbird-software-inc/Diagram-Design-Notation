@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:requirements"
     with
@@ -32,9 +32,9 @@ publication "publication:packages"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.sysmlreq::reqs.perf" as "req.requirement"
+element "sbn.examples.sysmlreq::reqs.perf" as "req.requirement"
     with
-        id "ddn.examples.sysmlreq::reqs.perf"
+        id "sbn.examples.sysmlreq::reqs.perf"
         title "Pump performance"
         metadata
             x_diagram
@@ -42,9 +42,9 @@ element "ddn.examples.sysmlreq::reqs.perf" as "req.requirement"
                 text "The pump shall sustain 40 L/min at 2 bar outlet pressure."
 
 
-element "ddn.examples.sysmlreq::reqs.resp" as "req.requirement"
+element "sbn.examples.sysmlreq::reqs.resp" as "req.requirement"
     with
-        id "ddn.examples.sysmlreq::reqs.resp"
+        id "sbn.examples.sysmlreq::reqs.resp"
         title "Response time"
         metadata
             x_diagram
@@ -52,9 +52,9 @@ element "ddn.examples.sysmlreq::reqs.resp" as "req.requirement"
                 text "The pump shall reach rated flow within 500 ms of start."
 
 
-element "ddn.examples.sysmlreq::reqs.safe" as "req.requirement"
+element "sbn.examples.sysmlreq::reqs.safe" as "req.requirement"
     with
-        id "ddn.examples.sysmlreq::reqs.safe"
+        id "sbn.examples.sysmlreq::reqs.safe"
         title "Safety"
         metadata
             x_diagram
@@ -62,9 +62,9 @@ element "ddn.examples.sysmlreq::reqs.safe" as "req.requirement"
                 text "The pump shall shut down on reservoir empty."
 
 
-element "ddn.examples.sysmlreq::reqs.safeMaster" as "req.requirement"
+element "sbn.examples.sysmlreq::reqs.safeMaster" as "req.requirement"
     with
-        id "ddn.examples.sysmlreq::reqs.safeMaster"
+        id "sbn.examples.sysmlreq::reqs.safeMaster"
         title "Safety (master)"
         metadata
             x_diagram
@@ -72,209 +72,209 @@ element "ddn.examples.sysmlreq::reqs.safeMaster" as "req.requirement"
                 text "Plant equipment shall shut down on dry-run detection."
 
 
-element "ddn.examples.sysmlreq::reqs.tc" as "sysml.testcase"
+element "sbn.examples.sysmlreq::reqs.tc" as "sysml.testcase"
     with
-        id "ddn.examples.sysmlreq::reqs.tc"
+        id "sbn.examples.sysmlreq::reqs.tc"
         title "Rated-flow test"
 
 
-element "ddn.examples.sysmlreq::reqs.pump" as "sysml.block"
+element "sbn.examples.sysmlreq::reqs.pump" as "sysml.block"
     with
-        id "ddn.examples.sysmlreq::reqs.pump"
+        id "sbn.examples.sysmlreq::reqs.pump"
         title "Pump"
 
 
-element "ddn.examples.sysmlreq::reqs.ctrl" as "sysml.block"
+element "sbn.examples.sysmlreq::reqs.ctrl" as "sysml.block"
     with
-        id "ddn.examples.sysmlreq::reqs.ctrl"
+        id "sbn.examples.sysmlreq::reqs.ctrl"
         title "Pump controller"
 
 
-relation "ddn.examples.sysmlreq::reqs.derive" as "sysml.derive"
+relation "sbn.examples.sysmlreq::reqs.derive" as "sysml.derive"
     with
-        id "ddn.examples.sysmlreq::reqs.derive"
+        id "sbn.examples.sysmlreq::reqs.derive"
         title "«deriveReqt»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.resp"
+                    id "sbn.examples.sysmlreq::reqs.resp"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.perf"
+                    id "sbn.examples.sysmlreq::reqs.perf"
 
 
-relation "ddn.examples.sysmlreq::reqs.satisfy" as "sysml.satisfy"
+relation "sbn.examples.sysmlreq::reqs.satisfy" as "sysml.satisfy"
     with
-        id "ddn.examples.sysmlreq::reqs.satisfy"
+        id "sbn.examples.sysmlreq::reqs.satisfy"
         title "«satisfy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.pump"
+                    id "sbn.examples.sysmlreq::reqs.pump"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.perf"
+                    id "sbn.examples.sysmlreq::reqs.perf"
 
 
-relation "ddn.examples.sysmlreq::reqs.satisfy2" as "sysml.satisfy"
+relation "sbn.examples.sysmlreq::reqs.satisfy2" as "sysml.satisfy"
     with
-        id "ddn.examples.sysmlreq::reqs.satisfy2"
+        id "sbn.examples.sysmlreq::reqs.satisfy2"
         title "«satisfy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.ctrl"
+                    id "sbn.examples.sysmlreq::reqs.ctrl"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.resp"
+                    id "sbn.examples.sysmlreq::reqs.resp"
 
 
-relation "ddn.examples.sysmlreq::reqs.verify" as "sysml.verify"
+relation "sbn.examples.sysmlreq::reqs.verify" as "sysml.verify"
     with
-        id "ddn.examples.sysmlreq::reqs.verify"
+        id "sbn.examples.sysmlreq::reqs.verify"
         title "«verify»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.tc"
+                    id "sbn.examples.sysmlreq::reqs.tc"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.perf"
+                    id "sbn.examples.sysmlreq::reqs.perf"
 
 
-relation "ddn.examples.sysmlreq::reqs.refine" as "sysml.refine"
+relation "sbn.examples.sysmlreq::reqs.refine" as "sysml.refine"
     with
-        id "ddn.examples.sysmlreq::reqs.refine"
+        id "sbn.examples.sysmlreq::reqs.refine"
         title "«refine»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.ctrl"
+                    id "sbn.examples.sysmlreq::reqs.ctrl"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.resp"
+                    id "sbn.examples.sysmlreq::reqs.resp"
 
 
-relation "ddn.examples.sysmlreq::reqs.trace" as "sysml.trace"
+relation "sbn.examples.sysmlreq::reqs.trace" as "sysml.trace"
     with
-        id "ddn.examples.sysmlreq::reqs.trace"
+        id "sbn.examples.sysmlreq::reqs.trace"
         title "«trace»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.safe"
+                    id "sbn.examples.sysmlreq::reqs.safe"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.perf"
+                    id "sbn.examples.sysmlreq::reqs.perf"
 
 
-relation "ddn.examples.sysmlreq::reqs.copy" as "sysml.copy"
+relation "sbn.examples.sysmlreq::reqs.copy" as "sysml.copy"
     with
-        id "ddn.examples.sysmlreq::reqs.copy"
+        id "sbn.examples.sysmlreq::reqs.copy"
         title "«copy»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.safe"
+                    id "sbn.examples.sysmlreq::reqs.safe"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.safeMaster"
+                    id "sbn.examples.sysmlreq::reqs.safeMaster"
 
 
-relation "ddn.examples.sysmlreq::reqs.master" as "sysml.master"
+relation "sbn.examples.sysmlreq::reqs.master" as "sysml.master"
     with
-        id "ddn.examples.sysmlreq::reqs.master"
+        id "sbn.examples.sysmlreq::reqs.master"
         title "«master»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.safe"
+                    id "sbn.examples.sysmlreq::reqs.safe"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.safeMaster"
+                    id "sbn.examples.sysmlreq::reqs.safeMaster"
 
 
-relation "ddn.examples.sysmlreq::reqs.contains" as "sysml.composition"
+relation "sbn.examples.sysmlreq::reqs.contains" as "sysml.composition"
     with
-        id "ddn.examples.sysmlreq::reqs.contains"
+        id "sbn.examples.sysmlreq::reqs.contains"
         title "Composition"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.perf"
+                    id "sbn.examples.sysmlreq::reqs.perf"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.resp"
+                    id "sbn.examples.sysmlreq::reqs.resp"
 
 
-relation "ddn.examples.sysmlreq::reqs.alloc" as "sysml.allocate"
+relation "sbn.examples.sysmlreq::reqs.alloc" as "sysml.allocate"
     with
-        id "ddn.examples.sysmlreq::reqs.alloc"
+        id "sbn.examples.sysmlreq::reqs.alloc"
         title "«allocate»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.tc"
+                    id "sbn.examples.sysmlreq::reqs.tc"
             item
                 definition
-                    id "ddn.examples.sysmlreq::reqs.pump"
+                    id "sbn.examples.sysmlreq::reqs.pump"
 
 
-element "ddn.examples.sysmlreq::pkgs.plant" as "uml.package"
+element "sbn.examples.sysmlreq::pkgs.plant" as "uml.package"
     with
-        id "ddn.examples.sysmlreq::pkgs.plant"
+        id "sbn.examples.sysmlreq::pkgs.plant"
         title "Plant model"
 
 
-element "ddn.examples.sysmlreq::pkgs.pumps" as "uml.package"
+element "sbn.examples.sysmlreq::pkgs.pumps" as "uml.package"
     with
-        id "ddn.examples.sysmlreq::pkgs.pumps"
+        id "sbn.examples.sysmlreq::pkgs.pumps"
         title "Pump library"
 
 
-element "ddn.examples.sysmlreq::pkgs.safety" as "uml.package"
+element "sbn.examples.sysmlreq::pkgs.safety" as "uml.package"
     with
-        id "ddn.examples.sysmlreq::pkgs.safety"
+        id "sbn.examples.sysmlreq::pkgs.safety"
         title "Safety library"
 
 
-relation "ddn.examples.sysmlreq::pkgs.imp" as "uml.import"
+relation "sbn.examples.sysmlreq::pkgs.imp" as "uml.import"
     with
-        id "ddn.examples.sysmlreq::pkgs.imp"
+        id "sbn.examples.sysmlreq::pkgs.imp"
         title "«import»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::pkgs.plant"
+                    id "sbn.examples.sysmlreq::pkgs.plant"
             item
                 definition
-                    id "ddn.examples.sysmlreq::pkgs.pumps"
+                    id "sbn.examples.sysmlreq::pkgs.pumps"
 
 
-relation "ddn.examples.sysmlreq::pkgs.mrg" as "uml.merge"
+relation "sbn.examples.sysmlreq::pkgs.mrg" as "uml.merge"
     with
-        id "ddn.examples.sysmlreq::pkgs.mrg"
+        id "sbn.examples.sysmlreq::pkgs.mrg"
         title "«merge»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::pkgs.pumps"
+                    id "sbn.examples.sysmlreq::pkgs.pumps"
             item
                 definition
-                    id "ddn.examples.sysmlreq::pkgs.safety"
+                    id "sbn.examples.sysmlreq::pkgs.safety"
 
 
-relation "ddn.examples.sysmlreq::pkgs.acc" as "uml.access"
+relation "sbn.examples.sysmlreq::pkgs.acc" as "uml.access"
     with
-        id "ddn.examples.sysmlreq::pkgs.acc"
+        id "sbn.examples.sysmlreq::pkgs.acc"
         title "«access»"
         endpoints
             item
                 definition
-                    id "ddn.examples.sysmlreq::pkgs.plant"
+                    id "sbn.examples.sysmlreq::pkgs.plant"
             item
                 definition
-                    id "ddn.examples.sysmlreq::pkgs.safety"
+                    id "sbn.examples.sysmlreq::pkgs.safety"
 
 
 view "requirements" as "sysml.requirements@1"
@@ -284,46 +284,46 @@ view "requirements" as "sysml.requirements@1"
         selection
             include
                 item
-                    id "ddn.examples.sysmlreq::reqs.perf"
+                    id "sbn.examples.sysmlreq::reqs.perf"
                 item
-                    id "ddn.examples.sysmlreq::reqs.resp"
+                    id "sbn.examples.sysmlreq::reqs.resp"
                 item
-                    id "ddn.examples.sysmlreq::reqs.safe"
+                    id "sbn.examples.sysmlreq::reqs.safe"
                 item
-                    id "ddn.examples.sysmlreq::reqs.safeMaster"
+                    id "sbn.examples.sysmlreq::reqs.safeMaster"
                 item
-                    id "ddn.examples.sysmlreq::reqs.tc"
+                    id "sbn.examples.sysmlreq::reqs.tc"
                 item
-                    id "ddn.examples.sysmlreq::reqs.pump"
+                    id "sbn.examples.sysmlreq::reqs.pump"
                 item
-                    id "ddn.examples.sysmlreq::reqs.ctrl"
+                    id "sbn.examples.sysmlreq::reqs.ctrl"
                 item
-                    id "ddn.examples.sysmlreq::reqs.derive"
+                    id "sbn.examples.sysmlreq::reqs.derive"
                 item
-                    id "ddn.examples.sysmlreq::reqs.satisfy"
+                    id "sbn.examples.sysmlreq::reqs.satisfy"
                 item
-                    id "ddn.examples.sysmlreq::reqs.satisfy2"
+                    id "sbn.examples.sysmlreq::reqs.satisfy2"
                 item
-                    id "ddn.examples.sysmlreq::reqs.verify"
+                    id "sbn.examples.sysmlreq::reqs.verify"
                 item
-                    id "ddn.examples.sysmlreq::reqs.refine"
+                    id "sbn.examples.sysmlreq::reqs.refine"
                 item
-                    id "ddn.examples.sysmlreq::reqs.trace"
+                    id "sbn.examples.sysmlreq::reqs.trace"
                 item
-                    id "ddn.examples.sysmlreq::reqs.copy"
+                    id "sbn.examples.sysmlreq::reqs.copy"
                 item
-                    id "ddn.examples.sysmlreq::reqs.master"
+                    id "sbn.examples.sysmlreq::reqs.master"
                 item
-                    id "ddn.examples.sysmlreq::reqs.contains"
+                    id "sbn.examples.sysmlreq::reqs.contains"
                 item
-                    id "ddn.examples.sysmlreq::reqs.alloc"
+                    id "sbn.examples.sysmlreq::reqs.alloc"
             exclude
                 item
-                    id "ddn.examples.sysmlreq::pkgs.imp"
+                    id "sbn.examples.sysmlreq::pkgs.imp"
                 item
-                    id "ddn.examples.sysmlreq::pkgs.mrg"
+                    id "sbn.examples.sysmlreq::pkgs.mrg"
                 item
-                    id "ddn.examples.sysmlreq::pkgs.acc"
+                    id "sbn.examples.sysmlreq::pkgs.acc"
         layout
             algorithm "layered"
             direction "down"
@@ -334,73 +334,73 @@ view "requirements" as "sysml.requirements@1"
         publication
             id "publication:requirements"
 
-    use "ddn.examples.sysmlreq::reqs.perf" named "appearance:requirements:ddn.examples.sysmlreq::reqs.perf"
+    use "sbn.examples.sysmlreq::reqs.perf" named "appearance:requirements:sbn.examples.sysmlreq::reqs.perf"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.perf"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.perf"
 
-    use "ddn.examples.sysmlreq::reqs.resp" named "appearance:requirements:ddn.examples.sysmlreq::reqs.resp"
+    use "sbn.examples.sysmlreq::reqs.resp" named "appearance:requirements:sbn.examples.sysmlreq::reqs.resp"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.resp"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.resp"
 
-    use "ddn.examples.sysmlreq::reqs.safe" named "appearance:requirements:ddn.examples.sysmlreq::reqs.safe"
+    use "sbn.examples.sysmlreq::reqs.safe" named "appearance:requirements:sbn.examples.sysmlreq::reqs.safe"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.safe"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.safe"
 
-    use "ddn.examples.sysmlreq::reqs.safeMaster" named "appearance:requirements:ddn.examples.sysmlreq::reqs.safeMaster"
+    use "sbn.examples.sysmlreq::reqs.safeMaster" named "appearance:requirements:sbn.examples.sysmlreq::reqs.safeMaster"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.safeMaster"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.safeMaster"
 
-    use "ddn.examples.sysmlreq::reqs.tc" named "appearance:requirements:ddn.examples.sysmlreq::reqs.tc"
+    use "sbn.examples.sysmlreq::reqs.tc" named "appearance:requirements:sbn.examples.sysmlreq::reqs.tc"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.tc"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.tc"
 
-    use "ddn.examples.sysmlreq::reqs.pump" named "appearance:requirements:ddn.examples.sysmlreq::reqs.pump"
+    use "sbn.examples.sysmlreq::reqs.pump" named "appearance:requirements:sbn.examples.sysmlreq::reqs.pump"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.pump"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.pump"
 
-    use "ddn.examples.sysmlreq::reqs.ctrl" named "appearance:requirements:ddn.examples.sysmlreq::reqs.ctrl"
+    use "sbn.examples.sysmlreq::reqs.ctrl" named "appearance:requirements:sbn.examples.sysmlreq::reqs.ctrl"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.ctrl"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.ctrl"
 
-    use "ddn.examples.sysmlreq::reqs.derive" named "appearance:requirements:ddn.examples.sysmlreq::reqs.derive"
+    use "sbn.examples.sysmlreq::reqs.derive" named "appearance:requirements:sbn.examples.sysmlreq::reqs.derive"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.derive"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.derive"
 
-    use "ddn.examples.sysmlreq::reqs.satisfy" named "appearance:requirements:ddn.examples.sysmlreq::reqs.satisfy"
+    use "sbn.examples.sysmlreq::reqs.satisfy" named "appearance:requirements:sbn.examples.sysmlreq::reqs.satisfy"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.satisfy"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.satisfy"
 
-    use "ddn.examples.sysmlreq::reqs.satisfy2" named "appearance:requirements:ddn.examples.sysmlreq::reqs.satisfy2"
+    use "sbn.examples.sysmlreq::reqs.satisfy2" named "appearance:requirements:sbn.examples.sysmlreq::reqs.satisfy2"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.satisfy2"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.satisfy2"
 
-    use "ddn.examples.sysmlreq::reqs.verify" named "appearance:requirements:ddn.examples.sysmlreq::reqs.verify"
+    use "sbn.examples.sysmlreq::reqs.verify" named "appearance:requirements:sbn.examples.sysmlreq::reqs.verify"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.verify"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.verify"
 
-    use "ddn.examples.sysmlreq::reqs.refine" named "appearance:requirements:ddn.examples.sysmlreq::reqs.refine"
+    use "sbn.examples.sysmlreq::reqs.refine" named "appearance:requirements:sbn.examples.sysmlreq::reqs.refine"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.refine"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.refine"
 
-    use "ddn.examples.sysmlreq::reqs.trace" named "appearance:requirements:ddn.examples.sysmlreq::reqs.trace"
+    use "sbn.examples.sysmlreq::reqs.trace" named "appearance:requirements:sbn.examples.sysmlreq::reqs.trace"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.trace"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.trace"
 
-    use "ddn.examples.sysmlreq::reqs.copy" named "appearance:requirements:ddn.examples.sysmlreq::reqs.copy"
+    use "sbn.examples.sysmlreq::reqs.copy" named "appearance:requirements:sbn.examples.sysmlreq::reqs.copy"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.copy"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.copy"
 
-    use "ddn.examples.sysmlreq::reqs.master" named "appearance:requirements:ddn.examples.sysmlreq::reqs.master"
+    use "sbn.examples.sysmlreq::reqs.master" named "appearance:requirements:sbn.examples.sysmlreq::reqs.master"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.master"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.master"
 
-    use "ddn.examples.sysmlreq::reqs.contains" named "appearance:requirements:ddn.examples.sysmlreq::reqs.contains"
+    use "sbn.examples.sysmlreq::reqs.contains" named "appearance:requirements:sbn.examples.sysmlreq::reqs.contains"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.contains"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.contains"
 
-    use "ddn.examples.sysmlreq::reqs.alloc" named "appearance:requirements:ddn.examples.sysmlreq::reqs.alloc"
+    use "sbn.examples.sysmlreq::reqs.alloc" named "appearance:requirements:sbn.examples.sysmlreq::reqs.alloc"
         with
-            id "appearance:requirements:ddn.examples.sysmlreq::reqs.alloc"
+            id "appearance:requirements:sbn.examples.sysmlreq::reqs.alloc"
 
 
 view "packages" as "sysml.package@1"
@@ -410,38 +410,38 @@ view "packages" as "sysml.package@1"
         selection
             include
                 item
-                    id "ddn.examples.sysmlreq::pkgs.plant"
+                    id "sbn.examples.sysmlreq::pkgs.plant"
                 item
-                    id "ddn.examples.sysmlreq::pkgs.pumps"
+                    id "sbn.examples.sysmlreq::pkgs.pumps"
                 item
-                    id "ddn.examples.sysmlreq::pkgs.safety"
+                    id "sbn.examples.sysmlreq::pkgs.safety"
                 item
-                    id "ddn.examples.sysmlreq::pkgs.imp"
+                    id "sbn.examples.sysmlreq::pkgs.imp"
                 item
-                    id "ddn.examples.sysmlreq::pkgs.mrg"
+                    id "sbn.examples.sysmlreq::pkgs.mrg"
                 item
-                    id "ddn.examples.sysmlreq::pkgs.acc"
+                    id "sbn.examples.sysmlreq::pkgs.acc"
             exclude
                 item
-                    id "ddn.examples.sysmlreq::reqs.derive"
+                    id "sbn.examples.sysmlreq::reqs.derive"
                 item
-                    id "ddn.examples.sysmlreq::reqs.satisfy"
+                    id "sbn.examples.sysmlreq::reqs.satisfy"
                 item
-                    id "ddn.examples.sysmlreq::reqs.satisfy2"
+                    id "sbn.examples.sysmlreq::reqs.satisfy2"
                 item
-                    id "ddn.examples.sysmlreq::reqs.verify"
+                    id "sbn.examples.sysmlreq::reqs.verify"
                 item
-                    id "ddn.examples.sysmlreq::reqs.refine"
+                    id "sbn.examples.sysmlreq::reqs.refine"
                 item
-                    id "ddn.examples.sysmlreq::reqs.trace"
+                    id "sbn.examples.sysmlreq::reqs.trace"
                 item
-                    id "ddn.examples.sysmlreq::reqs.copy"
+                    id "sbn.examples.sysmlreq::reqs.copy"
                 item
-                    id "ddn.examples.sysmlreq::reqs.master"
+                    id "sbn.examples.sysmlreq::reqs.master"
                 item
-                    id "ddn.examples.sysmlreq::reqs.contains"
+                    id "sbn.examples.sysmlreq::reqs.contains"
                 item
-                    id "ddn.examples.sysmlreq::reqs.alloc"
+                    id "sbn.examples.sysmlreq::reqs.alloc"
         layout
             algorithm "layered"
             gap 112
@@ -451,26 +451,26 @@ view "packages" as "sysml.package@1"
         publication
             id "publication:packages"
 
-    use "ddn.examples.sysmlreq::pkgs.plant" named "appearance:packages:ddn.examples.sysmlreq::pkgs.plant"
+    use "sbn.examples.sysmlreq::pkgs.plant" named "appearance:packages:sbn.examples.sysmlreq::pkgs.plant"
         with
-            id "appearance:packages:ddn.examples.sysmlreq::pkgs.plant"
+            id "appearance:packages:sbn.examples.sysmlreq::pkgs.plant"
 
-    use "ddn.examples.sysmlreq::pkgs.pumps" named "appearance:packages:ddn.examples.sysmlreq::pkgs.pumps"
+    use "sbn.examples.sysmlreq::pkgs.pumps" named "appearance:packages:sbn.examples.sysmlreq::pkgs.pumps"
         with
-            id "appearance:packages:ddn.examples.sysmlreq::pkgs.pumps"
+            id "appearance:packages:sbn.examples.sysmlreq::pkgs.pumps"
 
-    use "ddn.examples.sysmlreq::pkgs.safety" named "appearance:packages:ddn.examples.sysmlreq::pkgs.safety"
+    use "sbn.examples.sysmlreq::pkgs.safety" named "appearance:packages:sbn.examples.sysmlreq::pkgs.safety"
         with
-            id "appearance:packages:ddn.examples.sysmlreq::pkgs.safety"
+            id "appearance:packages:sbn.examples.sysmlreq::pkgs.safety"
 
-    use "ddn.examples.sysmlreq::pkgs.imp" named "appearance:packages:ddn.examples.sysmlreq::pkgs.imp"
+    use "sbn.examples.sysmlreq::pkgs.imp" named "appearance:packages:sbn.examples.sysmlreq::pkgs.imp"
         with
-            id "appearance:packages:ddn.examples.sysmlreq::pkgs.imp"
+            id "appearance:packages:sbn.examples.sysmlreq::pkgs.imp"
 
-    use "ddn.examples.sysmlreq::pkgs.mrg" named "appearance:packages:ddn.examples.sysmlreq::pkgs.mrg"
+    use "sbn.examples.sysmlreq::pkgs.mrg" named "appearance:packages:sbn.examples.sysmlreq::pkgs.mrg"
         with
-            id "appearance:packages:ddn.examples.sysmlreq::pkgs.mrg"
+            id "appearance:packages:sbn.examples.sysmlreq::pkgs.mrg"
 
-    use "ddn.examples.sysmlreq::pkgs.acc" named "appearance:packages:ddn.examples.sysmlreq::pkgs.acc"
+    use "sbn.examples.sysmlreq::pkgs.acc" named "appearance:packages:sbn.examples.sysmlreq::pkgs.acc"
         with
-            id "appearance:packages:ddn.examples.sysmlreq::pkgs.acc"
+            id "appearance:packages:sbn.examples.sysmlreq::pkgs.acc"

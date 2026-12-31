@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const compiled = path.join(process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn'), 'ddn/packages');
+const compiled = path.join(process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn'), 'sbn/packages');
 
 test('the mark reference is current with the reference code', () => {
     const result = spawnSync(process.execPath, [path.join(root, 'tooling/website/build-mark-reference.mjs'), '--check', '--compiled', compiled], {encoding: 'utf8'});

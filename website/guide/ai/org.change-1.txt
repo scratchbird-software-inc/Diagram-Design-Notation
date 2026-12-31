@@ -1,8 +1,8 @@
-DDN RECIPE org.change@1: Organisation change analysis
+SBN RECIPE org.change@1: Organisation change analysis
 USE FOR: Who does a change affect, what worries them, which interventions answer which concern, and what moved afterwards?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Move as org.change@1
     with
@@ -40,4 +40,4 @@ NOTES:
 - A link is an `assoc` connector from the intervention to the concern it addresses (`kind addresses`), once for each pair.
 - The picture counts and subtracts (after minus before, in the unit written) and says which concerns have no intervention linked, as a fact. It scores nothing and decides no success.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

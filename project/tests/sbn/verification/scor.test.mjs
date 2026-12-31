@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/scor.js')));
-const example=readFileSync('website/examples/basics/213-scor-map.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/scor.js')));
+const example=readFileSync('website/examples/basics/213-scor-map.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -19,7 +19,7 @@ const cat=(id,word,items=[],x={},title)=>`    element ${id} as container${title?
 const proc=(name,owner,link,note)=>[name,{...(owner?{owner}:{}),...(link?{link}:{}),...(note?{note}:{})}];
 const meas=(name,value,unit,target)=>[name,{kind:'measure',...(value===undefined?{}:{value}),...(unit?{unit}:{}),...(target===undefined?{}:{target})}];
 const obj=(id,title,x)=>`    element ${id} as object${title?' : '+title:''}\n        with\n${meta(x,12)}\n`;
-const view=(...parts)=>`version ddn-next-1\n\nview V as scor.map@1\n    with\n        id "v"\n${parts.join('')}`;
+const view=(...parts)=>`version sbnd_v1.00\n\nview V as scor.map@1\n    with\n        id "v"\n${parts.join('')}`;
 const ok=cat('C4','source',[proc('Buy stocked items','Purchasing','wiki/source'),meas('Supplier lead time',12,'days',10)]);
 const run=(...parts)=>verify(view(...parts),'review'),draft=(...parts)=>verify(view(...parts),'semantic');
 // The input of the module for the worked map (the same elements as the conformance case scor-worked and the chapter).
@@ -44,7 +44,7 @@ test('the seven fixed words, in this order, and nothing else is a category',()=>
  assert.deepEqual(Object.values(q.SCOR_LABELS),['Orchestrate','Plan','Order','Source','Transform','Fulfill','Return']);
  const r=q.computeScor([C('a','SOURCE',['x']),C('b','Source',['y']),C('c','deliver',['z']),C('d','',['w'])],[O('x','One'),O('y','Two'),O('z','Three'),O('w','Four')]);
  assert.deepEqual(r.categories[3].processes.map(p=>p.name),['One']);assert.equal(r.processes,1);
- assert.deepEqual(r.issues.map(i=>[i.code,i.error===true,i.incomplete===true]),[['DDN-SCOR-CATEGORY',true,false],['DDN-SCOR-CATEGORY',true,false],['DDN-SCOR-CATEGORY',false,true]]);
+ assert.deepEqual(r.issues.map(i=>[i.code,i.error===true,i.incomplete===true]),[['SBN-SCOR-CATEGORY',true,false],['SBN-SCOR-CATEGORY',true,false],['SBN-SCOR-CATEGORY',false,true]]);
  assert.equal(r.notDrawn.length,3);
 });
 test('a title equal to the label is not repeated; notes follow the order of the categories',()=>{
@@ -55,45 +55,45 @@ test('a title equal to the label is not repeated; notes follow the order of the 
 test('a field on the wrong kind of element is not drawn in its place and is written',()=>{
  const r=q.computeScor([C('s','source',['a','b'])],[O('a','Buy',{value:5,unit:'days'}),O('b','Lead time',{kind:'measure',value:3,owner:'Purchasing',link:'x'})]);
  assert.deepEqual(r.notDrawn,['Not read on a sub-process, so not drawn: value, unit (Buy in Source)','Not read on a measure, so not drawn: owner, link (Lead time in Source)']);
- assert.deepEqual(r.issues.map(i=>[i.code,i.error===true,i.incomplete===true,i.key]),[['DDN-SCOR-PROCESS',false,false,'a'],['DDN-SCOR-MEASURE',false,false,'b']]);
+ assert.deepEqual(r.issues.map(i=>[i.code,i.error===true,i.incomplete===true,i.key]),[['SBN-SCOR-PROCESS',false,false,'a'],['SBN-SCOR-MEASURE',false,false,'b']]);
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-SCOR-CATEGORY',cat('C9',undefined,[proc('Lost')])],
-  ['DDN-SCOR-PROCESS',ok+cat('C5','plan',[['',{owner:'Someone'}]])],
-  ['DDN-SCOR-MEASURE',ok+cat('C5','plan',[['',{kind:'measure',value:3}]])],
-  ['DDN-SCOR-MEASURE',ok+cat('C5','plan',[meas('Forecast error',undefined,'%')])],
+  ['SBN-SCOR-CATEGORY',cat('C9',undefined,[proc('Lost')])],
+  ['SBN-SCOR-PROCESS',ok+cat('C5','plan',[['',{owner:'Someone'}]])],
+  ['SBN-SCOR-MEASURE',ok+cat('C5','plan',[['',{kind:'measure',value:3}]])],
+  ['SBN-SCOR-MEASURE',ok+cat('C5','plan',[meas('Forecast error',undefined,'%')])],
  ];
  for(const [code,...parts] of cases){const d=await draft(...parts),r=await run(...parts);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
 test('each wrong value is an error and each other rule gives its code and severity',async()=>{
  assert.deepEqual(codes(await run(ok)),[]);
  const cases=[
-  ['DDN-SCOR-CATEGORY','error',cat('C9','deliver',[proc('Lost')])],
-  ['DDN-SCOR-CATEGORY','error',ok+cat('C9','SOURCE',[proc('Second')])],
-  ['DDN-SCOR-KIND','error',ok+cat('C9','plan',[proc('Lost')],{kind:'stage'})],
-  ['DDN-SCOR-KIND','error',ok+cat('C9','plan',[['Odd',{kind:'cell'}]])],
-  ['DDN-SCOR-MEASURE','error',cat('C9','plan',[meas('Lead time','about twelve','days')])],
-  ['DDN-SCOR-MEASURE','error',cat('C9','plan',[meas('Lead time',12,'days','ten')])],
-  ['DDN-SCOR-OUTSIDE','error',ok+obj('X1','Stray',{owner:'Nobody'})],
-  ['DDN-SCOR-OUTSIDE','error',`    element A as container : Outer\n        with\n${meta({category:'plan'},12)}\n        element B as container : Inner\n            with\n${meta({category:'order'},16)}\n`],
-  ['DDN-SCOR-PROCESS','warning',cat('C9','source',[['Buy',{owner:'Purchasing',value:5}]])],
-  ['DDN-SCOR-MEASURE','warning',cat('C9','source',[['Lead time',{kind:'measure',value:3,owner:'Purchasing'}]])],
-  ['DDN-SCOR-DUPLICATE','warning',cat('C9','source',[proc('Receive goods'),proc('receive goods')])],
-  ['DDN-SCOR-DUPLICATE','warning',cat('C9','source',[meas('Lead time',1),meas('LEAD TIME',2)])],
-  ['DDN-SCOR-EMPTY','warning',ok+cat('C9','plan',[])],
+  ['SBN-SCOR-CATEGORY','error',cat('C9','deliver',[proc('Lost')])],
+  ['SBN-SCOR-CATEGORY','error',ok+cat('C9','SOURCE',[proc('Second')])],
+  ['SBN-SCOR-KIND','error',ok+cat('C9','plan',[proc('Lost')],{kind:'stage'})],
+  ['SBN-SCOR-KIND','error',ok+cat('C9','plan',[['Odd',{kind:'cell'}]])],
+  ['SBN-SCOR-MEASURE','error',cat('C9','plan',[meas('Lead time','about twelve','days')])],
+  ['SBN-SCOR-MEASURE','error',cat('C9','plan',[meas('Lead time',12,'days','ten')])],
+  ['SBN-SCOR-OUTSIDE','error',ok+obj('X1','Stray',{owner:'Nobody'})],
+  ['SBN-SCOR-OUTSIDE','error',`    element A as container : Outer\n        with\n${meta({category:'plan'},12)}\n        element B as container : Inner\n            with\n${meta({category:'order'},16)}\n`],
+  ['SBN-SCOR-PROCESS','warning',cat('C9','source',[['Buy',{owner:'Purchasing',value:5}]])],
+  ['SBN-SCOR-MEASURE','warning',cat('C9','source',[['Lead time',{kind:'measure',value:3,owner:'Purchasing'}]])],
+  ['SBN-SCOR-DUPLICATE','warning',cat('C9','source',[proc('Receive goods'),proc('receive goods')])],
+  ['SBN-SCOR-DUPLICATE','warning',cat('C9','source',[meas('Lead time',1),meas('LEAD TIME',2)])],
+  ['SBN-SCOR-EMPTY','warning',ok+cat('C9','plan',[])],
  ];
  for(const [code,severity,...parts] of cases){const r=await run(...parts),d=await draft(...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics)+parts.join('').slice(-200));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view(),'review');assert.ok(codes(none).includes('DDN-SCOR-EMPTY'));
+ const none=await verify(view(),'review');assert.ok(codes(none).includes('SBN-SCOR-EMPTY'));
 });
 test('a category in a category and an object in an object are reported in the module too',()=>{
  const r=q.computeScor([C('a','plan',['b','x']),C('b','order',['y'])],[O('x','One'),O('y','Two',{members:['z']}),O('z','Three')]);
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-SCOR-OUTSIDE').map(i=>[i.key,i.error]),[['b',true],['z',true]]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-SCOR-OUTSIDE').map(i=>[i.key,i.error]),[['b',true],['z',true]]);
  assert.equal(r.processes,1);
 });
 test('there is no diagnostic about a value, a target, a count or the shape, and nothing is compared or inferred',async()=>{
  const r=await run(cat('C9','plan',[meas('Forecast error',1,'%',100),meas('Open changes',500,undefined,0)]));assert.deepEqual(codes(r),[]);
  const body=q.computeScor.toString().replace(/\/\*[\s\S]*?\*\//g,'');
  assert.ok(!body.match(/benchmark|recommend|better|worse|best|met target|achiev|score|rating|percent/i));
- assert.ok(!/DDN-SCOR-(TARGET|VALUE|RANGE|SIZE)/.test(body));
+ assert.ok(!/SBN-SCOR-(TARGET|VALUE|RANGE|SIZE)/.test(body));
 });

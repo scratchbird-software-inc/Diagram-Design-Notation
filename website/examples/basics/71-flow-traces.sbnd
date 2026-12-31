@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:traces"
     with
@@ -27,53 +27,53 @@ publication "publication:traces"
             overflow "report"
 
 
-element "ddn.examples.flow-trace::shop.client" as "application"
+element "sbn.examples.flow-trace::shop.client" as "application"
     with
-        id "ddn.examples.flow-trace::shop.client"
+        id "sbn.examples.flow-trace::shop.client"
         title "Storefront"
 
 
-element "ddn.examples.flow-trace::shop.cart" as "service"
+element "sbn.examples.flow-trace::shop.cart" as "service"
     with
-        id "ddn.examples.flow-trace::shop.cart"
+        id "sbn.examples.flow-trace::shop.cart"
         title "Cart service"
 
 
-element "ddn.examples.flow-trace::shop.payment" as "service"
+element "sbn.examples.flow-trace::shop.payment" as "service"
     with
-        id "ddn.examples.flow-trace::shop.payment"
+        id "sbn.examples.flow-trace::shop.payment"
         title "Payment gateway"
 
 
-element "ddn.examples.flow-trace::shop.orders.order_id" as "field"
+element "sbn.examples.flow-trace::shop.orders.order_id" as "field"
     with
-        id "ddn.examples.flow-trace::shop.orders.order_id"
+        id "sbn.examples.flow-trace::shop.orders.order_id"
         title "order_id"
         content
             parent
-                id "ddn.examples.flow-trace::shop.orders"
+                id "sbn.examples.flow-trace::shop.orders"
             ordinal 0
 
 
-element "ddn.examples.flow-trace::shop.orders.total" as "field"
+element "sbn.examples.flow-trace::shop.orders.total" as "field"
     with
-        id "ddn.examples.flow-trace::shop.orders.total"
+        id "sbn.examples.flow-trace::shop.orders.total"
         title "total"
         content
             parent
-                id "ddn.examples.flow-trace::shop.orders"
+                id "sbn.examples.flow-trace::shop.orders"
             ordinal 1
 
 
-element "ddn.examples.flow-trace::shop.orders" as "table"
+element "sbn.examples.flow-trace::shop.orders" as "table"
     with
-        id "ddn.examples.flow-trace::shop.orders"
+        id "sbn.examples.flow-trace::shop.orders"
         title "Order store"
         members
             item
-                id "ddn.examples.flow-trace::shop.orders.order_id"
+                id "sbn.examples.flow-trace::shop.orders.order_id"
             item
-                id "ddn.examples.flow-trace::shop.orders.total"
+                id "sbn.examples.flow-trace::shop.orders.total"
         data
             columns
                 item
@@ -111,88 +111,88 @@ element "ddn.examples.flow-trace::shop.orders" as "table"
                     item null
 
 
-element "ddn.examples.flow-trace::shop.warehouse" as "activity"
+element "sbn.examples.flow-trace::shop.warehouse" as "activity"
     with
-        id "ddn.examples.flow-trace::shop.warehouse"
+        id "sbn.examples.flow-trace::shop.warehouse"
         title "Warehouse"
 
 
-relation "ddn.examples.flow-trace::shop.checkout" as "flow"
+relation "sbn.examples.flow-trace::shop.checkout" as "flow"
     with
-        id "ddn.examples.flow-trace::shop.checkout"
+        id "sbn.examples.flow-trace::shop.checkout"
         title "Checkout"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.client"
+                    id "sbn.examples.flow-trace::shop.client"
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.cart"
+                    id "sbn.examples.flow-trace::shop.cart"
 
 
-relation "ddn.examples.flow-trace::shop.charge" as "flow"
+relation "sbn.examples.flow-trace::shop.charge" as "flow"
     with
-        id "ddn.examples.flow-trace::shop.charge"
+        id "sbn.examples.flow-trace::shop.charge"
         title "Charge card"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.cart"
+                    id "sbn.examples.flow-trace::shop.cart"
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.payment"
+                    id "sbn.examples.flow-trace::shop.payment"
 
 
-relation "ddn.examples.flow-trace::shop.persist" as "flow"
+relation "sbn.examples.flow-trace::shop.persist" as "flow"
     with
-        id "ddn.examples.flow-trace::shop.persist"
+        id "sbn.examples.flow-trace::shop.persist"
         title "Persist order"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.cart"
+                    id "sbn.examples.flow-trace::shop.cart"
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.orders"
+                    id "sbn.examples.flow-trace::shop.orders"
 
 
-relation "ddn.examples.flow-trace::shop.fulfil" as "flow"
+relation "sbn.examples.flow-trace::shop.fulfil" as "flow"
     with
-        id "ddn.examples.flow-trace::shop.fulfil"
+        id "sbn.examples.flow-trace::shop.fulfil"
         title "Release to fulfilment"
         endpoints
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.orders"
+                    id "sbn.examples.flow-trace::shop.orders"
             item
                 definition
-                    id "ddn.examples.flow-trace::shop.warehouse"
+                    id "sbn.examples.flow-trace::shop.warehouse"
 
 
-view "traces" as "ddn@1"
+view "traces" as "sbn@1"
     with
         id "traces"
         title "Checkout / multi-hop flow traces"
         selection
             include
                 item
-                    id "ddn.examples.flow-trace::shop.client"
+                    id "sbn.examples.flow-trace::shop.client"
                 item
-                    id "ddn.examples.flow-trace::shop.cart"
+                    id "sbn.examples.flow-trace::shop.cart"
                 item
-                    id "ddn.examples.flow-trace::shop.payment"
+                    id "sbn.examples.flow-trace::shop.payment"
                 item
-                    id "ddn.examples.flow-trace::shop.orders"
+                    id "sbn.examples.flow-trace::shop.orders"
                 item
-                    id "ddn.examples.flow-trace::shop.warehouse"
+                    id "sbn.examples.flow-trace::shop.warehouse"
                 item
-                    id "ddn.examples.flow-trace::shop.checkout"
+                    id "sbn.examples.flow-trace::shop.checkout"
                 item
-                    id "ddn.examples.flow-trace::shop.charge"
+                    id "sbn.examples.flow-trace::shop.charge"
                 item
-                    id "ddn.examples.flow-trace::shop.persist"
+                    id "sbn.examples.flow-trace::shop.persist"
                 item
-                    id "ddn.examples.flow-trace::shop.fulfil"
+                    id "sbn.examples.flow-trace::shop.fulfil"
         layout
             algorithm "grid"
             gap 80
@@ -204,34 +204,34 @@ view "traces" as "ddn@1"
         animation
             steps
                 item
-                    id "ddn.examples.flow-trace::shop.client"
+                    id "sbn.examples.flow-trace::shop.client"
                 item
-                    id "ddn.examples.flow-trace::shop.cart"
+                    id "sbn.examples.flow-trace::shop.cart"
                 item
-                    id "ddn.examples.flow-trace::shop.payment"
+                    id "sbn.examples.flow-trace::shop.payment"
             marker "circle"
             marker_color "#B91C1C"
             speed 90
             label "Purchase path"
-            uid "ddn.examples.flow-trace::traces.purchase"
+            uid "sbn.examples.flow-trace::traces.purchase"
         publication
             id "publication:traces"
 
-    use "ddn.examples.flow-trace::shop.client" named "appearance:traces:ddn.examples.flow-trace::shop.client"
+    use "sbn.examples.flow-trace::shop.client" named "appearance:traces:sbn.examples.flow-trace::shop.client"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.client"
+            id "appearance:traces:sbn.examples.flow-trace::shop.client"
 
-    use "ddn.examples.flow-trace::shop.cart" named "appearance:traces:ddn.examples.flow-trace::shop.cart"
+    use "sbn.examples.flow-trace::shop.cart" named "appearance:traces:sbn.examples.flow-trace::shop.cart"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.cart"
+            id "appearance:traces:sbn.examples.flow-trace::shop.cart"
 
-    use "ddn.examples.flow-trace::shop.payment" named "appearance:traces:ddn.examples.flow-trace::shop.payment"
+    use "sbn.examples.flow-trace::shop.payment" named "appearance:traces:sbn.examples.flow-trace::shop.payment"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.payment"
+            id "appearance:traces:sbn.examples.flow-trace::shop.payment"
 
-    use "ddn.examples.flow-trace::shop.orders" named "appearance:traces:ddn.examples.flow-trace::shop.orders"
+    use "sbn.examples.flow-trace::shop.orders" named "appearance:traces:sbn.examples.flow-trace::shop.orders"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.orders"
+            id "appearance:traces:sbn.examples.flow-trace::shop.orders"
             body "columns"
             column_visibility
                 field "shown"
@@ -243,22 +243,22 @@ view "traces" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.flow-trace::shop.warehouse" named "appearance:traces:ddn.examples.flow-trace::shop.warehouse"
+    use "sbn.examples.flow-trace::shop.warehouse" named "appearance:traces:sbn.examples.flow-trace::shop.warehouse"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.warehouse"
+            id "appearance:traces:sbn.examples.flow-trace::shop.warehouse"
 
-    use "ddn.examples.flow-trace::shop.checkout" named "appearance:traces:ddn.examples.flow-trace::shop.checkout"
+    use "sbn.examples.flow-trace::shop.checkout" named "appearance:traces:sbn.examples.flow-trace::shop.checkout"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.checkout"
+            id "appearance:traces:sbn.examples.flow-trace::shop.checkout"
 
-    use "ddn.examples.flow-trace::shop.charge" named "appearance:traces:ddn.examples.flow-trace::shop.charge"
+    use "sbn.examples.flow-trace::shop.charge" named "appearance:traces:sbn.examples.flow-trace::shop.charge"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.charge"
+            id "appearance:traces:sbn.examples.flow-trace::shop.charge"
 
-    use "ddn.examples.flow-trace::shop.persist" named "appearance:traces:ddn.examples.flow-trace::shop.persist"
+    use "sbn.examples.flow-trace::shop.persist" named "appearance:traces:sbn.examples.flow-trace::shop.persist"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.persist"
+            id "appearance:traces:sbn.examples.flow-trace::shop.persist"
 
-    use "ddn.examples.flow-trace::shop.fulfil" named "appearance:traces:ddn.examples.flow-trace::shop.fulfil"
+    use "sbn.examples.flow-trace::shop.fulfil" named "appearance:traces:sbn.examples.flow-trace::shop.fulfil"
         with
-            id "appearance:traces:ddn.examples.flow-trace::shop.fulfil"
+            id "appearance:traces:sbn.examples.flow-trace::shop.fulfil"

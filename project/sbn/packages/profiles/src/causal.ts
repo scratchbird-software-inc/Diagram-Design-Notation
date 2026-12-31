@@ -7,7 +7,7 @@
  */
 export interface CausalVariableInput { readonly key: string; readonly title: string; readonly kind?: unknown; readonly note?: unknown; readonly members?: readonly string[] }
 export interface CausalLinkInput { readonly key: string; readonly from: string; readonly to: string; readonly kind?: unknown; readonly polarity?: unknown; readonly delay?: unknown; readonly note?: unknown }
-export type CausalCode = 'DDN-CAUSAL-POLARITY' | 'DDN-CAUSAL-VARIABLE' | 'DDN-CAUSAL-LINK' | 'DDN-CAUSAL-LIMIT' | 'DDN-CAUSAL-KIND' | 'DDN-CAUSAL-OUTSIDE' | 'DDN-CAUSAL-EMPTY';
+export type CausalCode = 'SBN-CAUSAL-POLARITY' | 'SBN-CAUSAL-VARIABLE' | 'SBN-CAUSAL-LINK' | 'SBN-CAUSAL-LIMIT' | 'SBN-CAUSAL-KIND' | 'SBN-CAUSAL-OUTSIDE' | 'SBN-CAUSAL-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface CausalIssue { readonly code: CausalCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 /** `sign` is +1, -1, or 0 when the polarity is missing or wrong (the link is drawn with a question mark and is in no loop). `delay` is '' (none), 'delay' (a bar only) or the text. */
@@ -80,30 +80,30 @@ export function computeCausal(variablesIn: readonly CausalVariableInput[], links
     const flagged = new Set<string>();
     for (const v of variablesIn) {
         const kind = text(v.kind);
-        if (kind === 'link') add('DDN-CAUSAL-OUTSIDE', 'A variable cannot have the kind link', v.key, true);
-        else if (kind && kind !== 'variable') add('DDN-CAUSAL-KIND', 'A variable kind must be variable', v.key, true);
-        if (!v.title) add('DDN-CAUSAL-VARIABLE', 'A variable has no name', v.key, false, true);
-        for (const m of v.members ?? []) if (index.has(m) && !flagged.has(m)) { flagged.add(m); add('DDN-CAUSAL-OUTSIDE', 'No variable inside a variable', m, true); }
+        if (kind === 'link') add('SBN-CAUSAL-OUTSIDE', 'A variable cannot have the kind link', v.key, true);
+        else if (kind && kind !== 'variable') add('SBN-CAUSAL-KIND', 'A variable kind must be variable', v.key, true);
+        if (!v.title) add('SBN-CAUSAL-VARIABLE', 'A variable has no name', v.key, false, true);
+        for (const m of v.members ?? []) if (index.has(m) && !flagged.has(m)) { flagged.add(m); add('SBN-CAUSAL-OUTSIDE', 'No variable inside a variable', m, true); }
     }
     const firstOf = new Map<string, number>();
-    variablesIn.forEach((v, i) => { const f = fold(v.title); if (!f) return; if (firstOf.has(f)) add('DDN-CAUSAL-VARIABLE', `Two variables are called ${v.title}: a path in the list of loops cannot tell them apart`, v.key); else firstOf.set(f, i); });
+    variablesIn.forEach((v, i) => { const f = fold(v.title); if (!f) return; if (firstOf.has(f)) add('SBN-CAUSAL-VARIABLE', `Two variables are called ${v.title}: a path in the list of loops cannot tell them apart`, v.key); else firstOf.set(f, i); });
     // Links: the kind, the ends, repeats, the polarity and the delay.
     const links: CausalLink[] = [], seen = new Set<string>(), degree = new Array<number>(variablesIn.length).fill(0);
     for (const l of linksIn) {
         const kind = text(l.kind);
-        if (kind === 'variable') add('DDN-CAUSAL-OUTSIDE', 'A link cannot have the kind variable', l.key, true);
-        else if (kind && kind !== 'link') add('DDN-CAUSAL-KIND', 'A link kind must be link', l.key, true);
+        if (kind === 'variable') add('SBN-CAUSAL-OUTSIDE', 'A link cannot have the kind variable', l.key, true);
+        else if (kind && kind !== 'link') add('SBN-CAUSAL-KIND', 'A link kind must be link', l.key, true);
         const a = index.get(l.from), b = index.get(l.to), written = text(l.polarity), sign = causalSign(written);
-        if (a === undefined || b === undefined) { add('DDN-CAUSAL-LINK', 'Both ends of a link must be variables: the link is not drawn', l.key, true); notDrawn.push(`Link not drawn, an end is not a variable${written ? ', polarity ' + written : ''}${text(l.note) ? ': ' + text(l.note) : ''}`); continue; }
+        if (a === undefined || b === undefined) { add('SBN-CAUSAL-LINK', 'Both ends of a link must be variables: the link is not drawn', l.key, true); notDrawn.push(`Link not drawn, an end is not a variable${written ? ', polarity ' + written : ''}${text(l.note) ? ': ' + text(l.note) : ''}`); continue; }
         const id = a + '/' + b;
-        if (seen.has(id)) { add('DDN-CAUSAL-LINK', 'The same link is written twice; the first one written is drawn and used', l.key); notDrawn.push(`Link written twice, not drawn: ${name(a)} to ${name(b)}${written ? ', polarity ' + written : ''}${text(l.delay) ? ', delay ' + text(l.delay) : ''}${text(l.note) ? ': ' + text(l.note) : ''}`); continue; }
+        if (seen.has(id)) { add('SBN-CAUSAL-LINK', 'The same link is written twice; the first one written is drawn and used', l.key); notDrawn.push(`Link written twice, not drawn: ${name(a)} to ${name(b)}${written ? ', polarity ' + written : ''}${text(l.delay) ? ', delay ' + text(l.delay) : ''}${text(l.note) ? ': ' + text(l.note) : ''}`); continue; }
         seen.add(id); degree[a]!++; degree[b]!++;
-        if (!written) add('DDN-CAUSAL-POLARITY', 'A link needs a polarity (positive, negative, + or -): it is drawn with a question mark and is in no loop', l.key, false, true);
-        else if (!sign) add('DDN-CAUSAL-POLARITY', `The polarity ${written} is not positive, negative, + or -: the link is drawn with a question mark and is in no loop`, l.key, true);
+        if (!written) add('SBN-CAUSAL-POLARITY', 'A link needs a polarity (positive, negative, + or -): it is drawn with a question mark and is in no loop', l.key, false, true);
+        else if (!sign) add('SBN-CAUSAL-POLARITY', `The polarity ${written} is not positive, negative, + or -: the link is drawn with a question mark and is in no loop`, l.key, true);
         links.push({ key: l.key, from: a, to: b, sign, written, delay: text(l.delay), note: text(l.note) });
     }
-    variablesIn.forEach((v, i) => { if (!degree[i]) add('DDN-CAUSAL-VARIABLE', 'This variable has no link', v.key); });
-    if (!variablesIn.length) add('DDN-CAUSAL-EMPTY', 'A causal-loop diagram needs at least one variable');
+    variablesIn.forEach((v, i) => { if (!degree[i]) add('SBN-CAUSAL-VARIABLE', 'This variable has no link', v.key); });
+    if (!variablesIn.length) add('SBN-CAUSAL-EMPTY', 'A causal-loop diagram needs at least one variable');
     // Loops: only the links with a polarity, only the first variables.
     const signOf = new Map(links.map(l => [l.from + '/' + l.to, l.sign] as const));
     const covered = Math.min(variablesIn.length, CAUSAL_MAX_VARIABLES);
@@ -113,7 +113,7 @@ export function computeCausal(variablesIn: readonly CausalVariableInput[], links
         const negatives = path.filter((v, i) => signOf.get(v + '/' + path[(i + 1) % path.length]!) === -1).length, kind = negatives % 2 ? 'balancing' : 'reinforcing';
         loops.push({ name: (kind === 'balancing' ? 'B' : 'R') + (kind === 'balancing' ? ++bal : ++r), path, negatives, kind });
     }
-    if (more) add('DDN-CAUSAL-LIMIT', `More loops exist than are listed (limit ${CAUSAL_MAX_LOOPS})`);
-    if (variablesIn.length > CAUSAL_MAX_VARIABLES) add('DDN-CAUSAL-LIMIT', `Only the first ${CAUSAL_MAX_VARIABLES} variables are searched for loops; the others are drawn but are in no loop`, variablesIn[CAUSAL_MAX_VARIABLES]!.key);
+    if (more) add('SBN-CAUSAL-LIMIT', `More loops exist than are listed (limit ${CAUSAL_MAX_LOOPS})`);
+    if (variablesIn.length > CAUSAL_MAX_VARIABLES) add('SBN-CAUSAL-LIMIT', `Only the first ${CAUSAL_MAX_VARIABLES} variables are searched for loops; the others are drawn but are in no loop`, variablesIn[CAUSAL_MAX_VARIABLES]!.key);
     return { variables: variablesIn.map(v => ({ key: v.key, title: v.title, note: text(v.note) })), links, loops, more, notDrawn, issues };
 }

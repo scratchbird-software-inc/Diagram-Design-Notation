@@ -18,7 +18,7 @@ export const INCIDENT_STATES: Readonly<Partial<Record<IncidentKind, readonly Inc
 
 export interface IncidentEntryInput { readonly key: string; readonly title: string; readonly time?: unknown; readonly kind?: unknown; readonly who?: unknown; readonly state?: unknown; readonly runbook?: unknown }
 /** `incomplete` marks something that is only missing (a time, a kind): a warning while the file is a draft, an error in a review. */
-export interface IncidentIssue { readonly code: 'DDN-INCIDENT-TIME' | 'DDN-INCIDENT-ORDER' | 'DDN-INCIDENT-KIND' | 'DDN-INCIDENT-STATE' | 'DDN-INCIDENT-NOBEGIN'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
+export interface IncidentIssue { readonly code: 'SBN-INCIDENT-TIME' | 'SBN-INCIDENT-ORDER' | 'SBN-INCIDENT-KIND' | 'SBN-INCIDENT-STATE' | 'SBN-INCIDENT-NOBEGIN'; readonly message: string; readonly key?: string; readonly incomplete?: boolean }
 export interface IncidentEntry {
     readonly key: string;
     readonly title: string;
@@ -86,13 +86,13 @@ export function computeIncident(inputs: readonly IncidentEntryInput[]): Incident
         const stateText = written(input.state), allowed = kind ? INCIDENT_STATES[kind] : undefined;
         const state = allowed && (allowed as readonly string[]).includes(stateText) ? stateText as IncidentState : undefined;
         const name = input.title || input.key;
-        if (!timeText) issues.push({ code: 'DDN-INCIDENT-TIME', key: input.key, incomplete: true, message: `"${name}" has no time: set x_incident.time to a date and time such as 2026-03-01T14:05` });
-        else if (instant === undefined) issues.push({ code: 'DDN-INCIDENT-TIME', key: input.key, message: `The time "${timeText}" of "${name}" cannot be read: write YYYY-MM-DDTHH:MM, with an offset such as Z or +01:00 if you wish` });
-        if (!kindText) issues.push({ code: 'DDN-INCIDENT-KIND', key: input.key, incomplete: true, message: `"${name}" has no kind: set x_incident.kind to ${INCIDENT_KINDS.join(', ')}` });
-        else if (!kind) issues.push({ code: 'DDN-INCIDENT-KIND', key: input.key, incomplete: true, message: `The kind "${kindText}" of "${name}" is not one of ${INCIDENT_KINDS.join(', ')}` });
+        if (!timeText) issues.push({ code: 'SBN-INCIDENT-TIME', key: input.key, incomplete: true, message: `"${name}" has no time: set x_incident.time to a date and time such as 2026-03-01T14:05` });
+        else if (instant === undefined) issues.push({ code: 'SBN-INCIDENT-TIME', key: input.key, message: `The time "${timeText}" of "${name}" cannot be read: write YYYY-MM-DDTHH:MM, with an offset such as Z or +01:00 if you wish` });
+        if (!kindText) issues.push({ code: 'SBN-INCIDENT-KIND', key: input.key, incomplete: true, message: `"${name}" has no kind: set x_incident.kind to ${INCIDENT_KINDS.join(', ')}` });
+        else if (!kind) issues.push({ code: 'SBN-INCIDENT-KIND', key: input.key, incomplete: true, message: `The kind "${kindText}" of "${name}" is not one of ${INCIDENT_KINDS.join(', ')}` });
         if (allowed) {
-            if (!stateText) issues.push({ code: 'DDN-INCIDENT-STATE', key: input.key, message: `The ${kind} "${name}" does not say its state: set x_incident.state to ${allowed.join(', ')}` });
-            else if (!state) issues.push({ code: 'DDN-INCIDENT-STATE', key: input.key, message: `The state "${stateText}" of the ${kind} "${name}" must be ${allowed.join(', ')}` });
+            if (!stateText) issues.push({ code: 'SBN-INCIDENT-STATE', key: input.key, message: `The ${kind} "${name}" does not say its state: set x_incident.state to ${allowed.join(', ')}` });
+            else if (!state) issues.push({ code: 'SBN-INCIDENT-STATE', key: input.key, message: `The state "${stateText}" of the ${kind} "${name}" must be ${allowed.join(', ')}` });
         }
         const entry: IncidentEntry = { key: input.key, title: input.title, timeText, ...(instant !== undefined ? { instant } : {}), ...(kind ? { kind } : {}), kindText, who: written(input.who), ...(state ? { state } : {}), runbook: written(input.runbook) };
         return { entry, index };
@@ -102,10 +102,10 @@ export function computeIncident(inputs: readonly IncidentEntryInput[]): Incident
     const entries = [...timed, ...staged.filter(s => s.entry.instant === undefined)].map(s => s.entry);
     const first = (kind: IncidentKind) => entries.find(e => e.kind === kind && e.instant !== undefined);
     const detected = first('detected'), mitigated = first('mitigated'), resolved = first('resolved');
-    if (!entries.some(e => e.kind === 'detected') && entries.length) issues.push({ code: 'DDN-INCIDENT-NOBEGIN', message: 'No entry has the kind detected: say when the incident was detected' });
+    if (!entries.some(e => e.kind === 'detected') && entries.length) issues.push({ code: 'SBN-INCIDENT-NOBEGIN', message: 'No entry has the kind detected: say when the incident was detected' });
     if (detected) for (const e of entries) {
         if ((e.kind === 'mitigated' || e.kind === 'resolved') && e.instant !== undefined && e.instant < detected.instant!)
-            issues.push({ code: 'DDN-INCIDENT-ORDER', key: e.key, message: `"${e.title || e.key}" (${e.kind}, ${e.timeText}) is earlier than the first detected entry (${detected.timeText})` });
+            issues.push({ code: 'SBN-INCIDENT-ORDER', key: e.key, message: `"${e.title || e.key}" (${e.kind}, ${e.timeText}) is earlier than the first detected entry (${detected.timeText})` });
     }
     const span = (to: IncidentEntry | undefined) => detected && to && to.instant! >= detected.instant! ? Math.floor((to.instant! - detected.instant!) / MINUTE) : undefined;
     const toMitigated = span(mitigated), toResolved = span(resolved);

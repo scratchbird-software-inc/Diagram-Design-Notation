@@ -1,6 +1,6 @@
-# Complete DDN implementation
+# Complete SBN implementation
 
-The viewer, visual designer and verifier under `project/ddn` implement the redesigned `ddn-next-1` dialect and all **249 adopted bounded profiles**. The incompatible proof of concept is excluded. [Build and test notes](BUILDING.md) say how to build and check it. The [tool packages guide](../../project/ddn/README.md) describes the offline HTML and ESM artifacts. The [coverage index](PROFILE-COVERAGE.md) links every implemented profile to its exact scope and exclusions.
+The viewer, visual designer and verifier under `project/sbn` implement the redesigned `sbnd_v1.00` dialect and all **249 adopted bounded profiles**. The incompatible proof of concept is excluded. [Build and test notes](BUILDING.md) say how to build and check it. The [tool packages guide](../../project/sbn/README.md) describes the offline HTML and ESM artifacts. The [coverage index](PROFILE-COVERAGE.md) links every implemented profile to its exact scope and exclusions.
 
 The [paper and stationery comparison](../../website/features/paper.html) adds
 plain paper, sticky notes, layered pads, four shadow silhouettes, push-pins,
@@ -39,7 +39,7 @@ The designer selects a method and permitted profile; filters its primary palette
 
 The parser supports indentation, quoted punctuation, qualified references, cyclic include closure, sparse dotted rows, raw note/draft blocks, property records and typed templates. Targeted edits preserve unrelated comments, quotes, BOM and newline conventions. Invalid source retains a visibly labeled last valid scene. Named datasets support typed numeric, boolean and null rows; source-preserving edits retain their identities. Undo/redo uses bounded source patches.
 
-`createSourceSet` and `verifyText` (2026-12-05) build a source set from text and verify it in one call. When a property, name, profile, element type, statement word or DDNN key is not recognised and a known one is within two edits (and a third of the word's length), the diagnostic says `Did you mean "…"?` and lists it in `suggestions`; nothing is changed automatically.
+`createSourceSet` and `verifyText` (2026-12-05) build a source set from text and verify it in one call. When a property, name, profile, element type, statement word or SBNN key is not recognised and a known one is within two edits (and a third of the word's length), the diagnostic says `Did you mean "…"?` and lists it in `suggestions`; nothing is changed automatically.
 
 The verifier checks structure, references, workarea/profile membership, role data, relation contracts, ownership, graph and numerical constraints, completeness and requested purpose. Missing packs and unavailable facts cannot produce complete review eligibility. Transition checks recompute review evidence. Source edits cannot manufacture acceptance metadata; protected semantic edits require reopening affected scopes. Live data can invalidate evidence without changing user-selected status.
 
@@ -59,7 +59,7 @@ The native single-file viewer and designer pass their raw and gzip gates. The vi
 
 Maintained tests cover every profile through source decoding, semantic verification, defaults and finite scene generation; every profile also has a progressive creation/first-item/undo/redo test. Real-browser tests exercise all 249 profiles through workers and offline SVG capture, alongside editing, local assets, composed views, analysis, source preservation, provider transactions and lifecycle authority. Family tests check concrete algorithms, symbols, invalid inputs and contract bounds. Registration counts alone are not implementation evidence.
 
-Generated test logs, qualification witnesses, screenshots, size manifests and performance observations stay in `.work`. The maintained [DDN website](../../website/index.html) maintains its own browser bundles, converted sources and gallery captures under `website/`. Reproduce the implementation checks with the commands in [BUILDING.md](BUILDING.md): `check`, `test:ddn`, `test:ddn:browser` and `test:ddn:website`.
+Generated test logs, qualification witnesses, screenshots, size manifests and performance observations stay in `.work`. The maintained [SBN website](../../website/index.html) maintains its own browser bundles, converted sources and gallery captures under `website/`. Reproduce the implementation checks with the commands in [BUILDING.md](BUILDING.md): `check`, `test:sbn`, `test:sbn:browser` and `test:sbn:website`.
 
 Release qualification remains separate. Chromium behavior is tested; the full browser/OS and assistive-technology matrix, W3–W8, lower-resource hardware and prolonged leak tests are not qualified. Optional PDF/DOCX/ODT output adapters and commercial collaboration/server/media capabilities remain outside these utilities. Publication requires a declared supported adapter and coherent measurement evidence. The headless ABI cannot independently prove an externally supplied browser output adapter.
 
@@ -81,14 +81,14 @@ Code bytes below exclude optional fonts and user assets. Gzip totals sum indepen
 
 The optional font catalogue is 5,573 raw bytes. A normal viewer/designer start adds only the 474,446-byte Inter normal resource; the previous monolithic font script was 2,619,658 bytes. Other families and italic faces load on use. The verifier loads no fonts. All seven faces remain distributed with their licences.
 
-Native single-file gzip sizes are ddn-viewer.html: 254,811, ddn-visual-designer.html: 337,689, ddn-verifier.html: 175,027 bytes. Viewer and designer pass their original 256,000- and 409,600-byte ceilings. The verifier remains above its original 102,400-byte ceiling. It retains the full schema vocabulary because native workareas can use retained roles; no validation or profile support was removed to lower the size. All raw ceilings pass.
+Native single-file gzip sizes are sbn-viewer.html: 254,811, sbn-visual-designer.html: 337,689, sbn-verifier.html: 175,027 bytes. Viewer and designer pass their original 256,000- and 409,600-byte ceilings. The verifier remains above its original 102,400-byte ceiling. It retains the full schema vocabulary because native workareas can use retained roles; no validation or profile support was removed to lower the size. All raw ceilings pass.
 
-### Public DDN licensing and sponsorship — 24 October 2026
+### Public SBN licensing and sponsorship — 24 October 2026
 
 *Superseded 2026-12-25 for the licence: the notation (`standard/`) and the how-to-build and how-to-use documentation are under the PostgreSQL License; the source code is GPL-2.0-or-later (see the [README](../../README.md) and [NOTICE.md](../../NOTICE.md)). The paragraph below is the dated record.*
 
-The replacement DDN website, source package metadata and downloads identify
-DDN as GPL-2.0-or-later, preserving the public project's existing licence.
+The replacement SBN website, source package metadata and downloads identify
+SBN as GPL-2.0-or-later, preserving the public project's existing licence.
 All generated content pages identify ScratchBird Software Inc. as sponsor and
 link the ScratchBird suite. Weaver retains its separate commercial licence.
 Standalone HTML, modular bundles, the offline ZIP and ESM distributions carry
@@ -97,13 +97,13 @@ third-party resource notices.
 
 Validation passed **54 website checks** and **9 distribution/loader checks**.
 Desktop and mobile review found no browser errors, external network requests
-or horizontal overflow. Evidence is in `.work/reports/ddn-public-identity/`.
+or horizontal overflow. Evidence is in `.work/reports/sbn-public-identity/`.
 This update does not deploy the site or change repository visibility.
 
 ### Standalone symbol presentation — 24 October 2026
 
 Electrical and image-library examples now render their artwork without generic
-DDN card outlines or server details. Image captions support hidden, inside and
+SBN card outlines or server details. Image captions support hidden, inside and
 eight outside positions. Connections use the fitted symbol body or bundled
 electrical terminals; transparent text provides unboxed notes. The designer's
 floating **Symbol & label** form edits these settings with inheritance and
@@ -119,7 +119,7 @@ Validation passed **1,041 unit/integration tests**, **551 browser tests** and
 rendered and exported offline without browser errors or HTTP(S) requests.
 Specification, catalogue and sealed-bundle checks passed 7,505, 4,089 and 15,817
 checks respectively. The commercial contract mirror contains the same reviewed
-DDN schema. Visual review covered electrical return paths and annotations,
+SBN schema. Visual review covered electrical return paths and annotations,
 image labels and gradients, network/icon galleries and the floating form.
 Evidence remains in `.work/reports/symbol-presentation/`. Size gates and release
 qualification limitations above remain open.
@@ -128,7 +128,7 @@ qualification limitations above remain open.
 
 *Dated record. The test counts and sizes in this section and the next are from October 2026 and are not current.*
 
-All **713 unit/integration tests** and **173 browser tests** passed. Every profile passed new-source decoding, semantic verification, rendering and offline SVG capture. Specification validation passed 7,500 checks; catalogue validation passed 4,088 checks; the sealed bundle passed 15,802 checks. Project containment and the DDN/commercial dependency boundary also passed.
+All **713 unit/integration tests** and **173 browser tests** passed. Every profile passed new-source decoding, semantic verification, rendering and offline SVG capture. Specification validation passed 7,500 checks; catalogue validation passed 4,088 checks; the sealed bundle passed 15,802 checks. Project containment and the SBN/commercial dependency boundary also passed.
 
 The baseline complete edition's observed HTML sizes were:
 
@@ -145,7 +145,7 @@ The complete designer was measured in Chromium 156.0.8078.4 on an Intel Core Ult
 | W1 | 123.3 ms / 250 ms | 27.1 ms / 150 ms | 0.8 ms / 8 ms |
 | W2 | 256.5 ms / 1,000 ms | 120.2 ms / 150 ms | 2.6 ms / 8 ms |
 
-The full samples, hardware details, fixture/font/artifact hashes and limitations are in `.work/reports/ddn-complete-performance/W1-W2-observation.json`. The measured designer SHA-256 is `9efd018ce1bbd18449f418dd75f419639444dbdfaca34539513426a907701962`. These observations apply to that baseline artifact, not the later website integration, and do not establish reference-hardware release qualification.
+The full samples, hardware details, fixture/font/artifact hashes and limitations are in `.work/reports/sbn-complete-performance/W1-W2-observation.json`. The measured designer SHA-256 is `9efd018ce1bbd18449f418dd75f419639444dbdfaca34539513426a907701962`. These observations apply to that baseline artifact, not the later website integration, and do not establish reference-hardware release qualification.
 
 ### Private website integration — 23 October 2026
 
@@ -171,9 +171,9 @@ automatically placed views, narrow-screen selectors, panel heading overflow,
 date-axis labels and embedded navigation. This is representative visual review,
 not manual approval of every gallery image or a cross-browser release matrix.
 
-Reproduce the review build with `bash tooling/run.sh build:ddn:website` and
-`bash tooling/run.sh test:ddn:website`. Logs, per-view results, data audits and
-screenshots remain under `.work/reports/ddn-website/` and its sibling log files.
+Reproduce the review build with `bash tooling/run.sh build:sbn:website` and
+`bash tooling/run.sh test:sbn:website`. Logs, per-view results, data audits and
+screenshots remain under `.work/reports/sbn-website/` and its sibling log files.
 The source conversion manifest is maintained with the site. Native size-budget
 failures and the remaining release qualifications described above remain open;
 the original website is not replaced or published by this integration.

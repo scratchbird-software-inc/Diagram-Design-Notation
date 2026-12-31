@@ -1,4 +1,4 @@
-import type { Primitive, Bounds, Json } from '@ddn/types';
+import type { Primitive, Bounds, Json } from '@sbn/types';
 import type { DataProfileProjection } from './data-common.js';
 import { num, str, pathValue, type DataRecord } from './model.js';
 

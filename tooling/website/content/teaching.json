@@ -1,5 +1,5 @@
 {
- "contract": "ddn-teaching-pages-1",
+ "contract": "sbn-teaching-pages-1",
  "purpose": "Plain-words teaching pages for diagram types, written for a reader at about grade 7 who knows nothing about diagrams (owner direction 2026-12-15). Each page: what it is, why people use it, how to make one, what each part of the picture means, a worked example, and when to pick another type. The words are checked by tooling/website/readability.mjs (Flesch-Kincaid grade). Pilot: five pages; the same shape is meant for every type.",
  "pages": [
   {
@@ -98,7 +98,7 @@
     "The box \"Post authorized liability\" is a sub-process. The money part of the job has its own steps, drawn on their own."
    ],
    "live": {
-    "source": "tooling/website/content/teaching-examples/flowchart.ddn",
+    "source": "tooling/website/content/teaching-examples/flowchart.sbnd",
     "view": "flowchart",
     "orientation": true
    }
@@ -229,7 +229,7 @@
     "Look at the fields that end in _id. The field customer_id is in both Customer and Purchase. That is how a purchase points back to its customer."
    ],
    "live": {
-    "source": "website/examples/basics/37-crows-foot-erd.ddn",
+    "source": "website/examples/basics/37-crows-foot-erd.sbnd",
     "view": "erd",
     "orientation": true
    }
@@ -335,7 +335,7 @@
    ],
    "general": "The picture can also hold any general shape, such as a note, a box or an icon, for anything the chart needs to say.",
    "live": {
-    "source": "website/examples/basics/148-gantt-release.ddn",
+    "source": "website/examples/basics/148-gantt-release.sbnd",
     "view": "view",
     "orientation": false
    }
@@ -415,7 +415,7 @@
     "To find who E. Mbeki reports to, follow the line up. It goes to B. Okafor, who is the VP of Engineering."
    ],
    "live": {
-    "source": "website/examples/basics/26-org-chart.ddn",
+    "source": "website/examples/basics/26-org-chart.sbnd",
     "view": "org",
     "orientation": true
    }
@@ -514,7 +514,7 @@
    ],
    "general": "The picture can also hold any general shape, such as a note, a box or an icon, for anything the chart needs to say.",
    "live": {
-    "source": "website/examples/basics/12-nested-fields.ddn",
+    "source": "website/examples/basics/12-nested-fields.sbnd",
     "view": "metrics_chart",
     "orientation": false
    }

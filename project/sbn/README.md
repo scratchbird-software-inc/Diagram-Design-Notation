@@ -1,38 +1,38 @@
-# DDN viewer, designer and verifier
+# SBN viewer, designer and verifier
 
-The DDN viewer, visual designer and verifier are proof-of-concept tools. They show the
+The SBN viewer, visual designer and verifier are proof-of-concept tools. They show the
 notation working and are not the only way to use it. They are free, open-source software
 for general public use under the
 [GNU General Public License version 2 or later](LICENSE) (`GPL-2.0-or-later`).
-The DDN notation (everything in `standard/`) and the how-to-build and how-to-use documentation, including this README and the package READMEs, are under the PostgreSQL License (`PostgreSQL`).
-DDN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). The viewer,
+The SBN notation (everything in `standard/`) and the how-to-build and how-to-use documentation, including this README and the package READMEs, are under the PostgreSQL License (`PostgreSQL`).
+SBN is sponsored by [ScratchBird Software Inc.](https://scratchbird.ca). The viewer,
 visual designer and verifier run without a Weaver account or subscription.
 [Weaver](https://scratchbird.ca/weaver) is the separate commercial platform.
 See [notices and sponsorship](NOTICE.md).
 
-This is the new `ddn-next-1` implementation: a standalone viewer, a visual designer that extends that viewer, and a shared headless verifier. It uses the [adopted dialect and property codex](../../docs/DDN/README.md). It contains no code or grammar from the incompatible proof of concept.
+This is the new `sbnd_v1.00` implementation: a standalone viewer, a visual designer that extends that viewer, and a shared headless verifier. It uses the [adopted dialect and property codex](../../docs/SBN/README.md). It contains no code or grammar from the incompatible proof of concept.
 
-The complete edition implements all **224 adopted bounded profiles**, with method-specific palettes, relation rules, defaults, projections and editing controls. The [coverage index](../../docs/DDN/PROFILE-COVERAGE.md) links every contract and its tests. The native edition retains the four-profile capability set (`ddn@1`, `mindmap.basic@1`, `concept.map@1`, `table.records@1`). Missing or deliberately uninstalled packs still produce explicit unsupported/partial results.
+The complete edition implements all **224 adopted bounded profiles**, with method-specific palettes, relation rules, defaults, projections and editing controls. The [coverage index](../../docs/SBN/PROFILE-COVERAGE.md) links every contract and its tests. The native edition retains the four-profile capability set (`sbn@1`, `mindmap.basic@1`, `concept.map@1`, `table.records@1`). Missing or deliberately uninstalled packs still produce explicit unsupported/partial results.
 
 ## Run locally
 
-From the repository root, after the pinned toolchain bootstrap (full notes: [BUILDING.md](../../docs/DDN/BUILDING.md)):
+From the repository root, after the pinned toolchain bootstrap (full notes: [BUILDING.md](../../docs/SBN/BUILDING.md)):
 
 ```sh
-bash tooling/run.sh build:ddn
+bash tooling/run.sh build:sbn
 ```
 
 Open these files directly in a browser; no web server is needed:
 
-- `.work/builds/ddn-distribution/complete/ddn-viewer.html`
-- `.work/builds/ddn-distribution/complete/ddn-visual-designer.html`
-- `.work/builds/ddn-distribution/complete/ddn-verifier.html`
+- `.work/builds/sbn-distribution/complete/sbn-viewer.html`
+- `.work/builds/sbn-distribution/complete/sbn-visual-designer.html`
+- `.work/builds/sbn-distribution/complete/sbn-verifier.html`
 
 The four-profile artifacts remain one directory above `complete/`. Each edition has its own manifest and size report.
 
-The `modular/` directory contains `viewer.html`, `designer.html` and `verifier.html` with shared chunks and automatic diagram-family loading. It also works directly from disk. The website uses this modular delivery and provides an offline ZIP. See [modular architecture, loading and embedding](../../docs/DDN/MODULAR-DISTRIBUTION.md), including API entries that do not mount the application shell. The native and complete single-file editions remain available.
+The `modular/` directory contains `viewer.html`, `designer.html` and `verifier.html` with shared chunks and automatic diagram-family loading. It also works directly from disk. The website uses this modular delivery and provides an offline ZIP. See [modular architecture, loading and embedding](../../docs/SBN/MODULAR-DISTRIBUTION.md), including API entries that do not mount the application shell. The native and complete single-file editions remain available.
 
-The shells include examples and a local file picker for DDN, included files, stylesheets and image assets. They do not fetch missing files or send data to a service. The viewer source pane is read-only. The designer provides method/profile selection, filtered palettes, eligible-item reuse, connection editing, schema-driven profile/projection controls, typed datasets, workarea settings, draft/column editing, lifecycle actions, undo/redo and source downloads. Saving returns artifacts; it does not claim successful browser persistence.
+The shells include examples and a local file picker for SBN, included files, stylesheets and image assets. They do not fetch missing files or send data to a service. The viewer source pane is read-only. The designer provides method/profile selection, filtered palettes, eligible-item reuse, connection editing, schema-driven profile/projection controls, typed datasets, workarea settings, draft/column editing, lifecycle actions, undo/redo and source downloads. Saving returns artifacts; it does not claim successful browser persistence.
 
 Choose **File → New diagram…** in the designer to clear the source, workarea, supplied files/assets and undo history, then pick a diagram method/type and name. **Create diagram** starts a fresh editable view; cancelling leaves an empty document. Download work you want to keep before starting over. Native offers its four profiles; complete and modular editions offer all 224, with modular families loaded on demand.
 
@@ -44,7 +44,7 @@ The designer starts without an assumed diagram type. Choose **Choose diagram typ
 
 Start with:
 
-```ddn
+```sbn
 erd Sales
     Customer
     Order
@@ -67,8 +67,8 @@ editable examples and the short `paper note` / `shadow centre` notation.
 **Appearance & presets** adds compact background, font and preset editors.
 Use paper/linen/grid/dot textures, local fonts, and portable user/company packs.
 The tools have independent Light/Dark/Warm interface themes and shared colour
-pickers. The [appearance guide](../../docs/DDN/APPEARANCE.md) explains scope,
-inheritance, local persistence and host integration. Keep optional `ddn-fonts.js`
+pickers. The [appearance guide](../../docs/SBN/APPEARANCE.md) explains scope,
+inheritance, local persistence and host integration. Keep optional `sbn-fonts.js`
 beside the downloaded viewer/designer HTML to use the bundled font families
 offline; system defaults remain unchanged when the pack is omitted.
 
@@ -78,18 +78,18 @@ offline; system defaults remain unchanged when the pack is omitted.
 
 The short route is the guide [Put a diagram on your page](../../website/guide/embed.html) and the runnable [examples/embed](../../examples/embed/README.md). The converter is a single file for Node 18 or newer and reads ten formats (Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS 1.0, and event logs as CSV and XES; the last three also write out). What follows is the detail.
 
-The build also produces `ddn-viewer.js`, `ddn-visual-designer.js`, `ddn-verifier.js` and their shared `modules/` tree. Keep that directory structure. ESM loading follows the host's ordinary policy; the HTML files provide direct-from-disk use.
+The build also produces `sbn-viewer.js`, `sbn-visual-designer.js`, `sbn-verifier.js` and their shared `modules/` tree. Keep that directory structure. ESM loading follows the host's ordinary policy; the HTML files provide direct-from-disk use.
 
 ```js
 import { createRuntime, createCompleteRuntimeOptions, createViewer }
-    from './complete/ddn-viewer.js';
+    from './complete/sbn-viewer.js';
 
 const runtime = createRuntime(createCompleteRuntimeOptions());
 const viewer = createViewer(document.querySelector('#diagram'), { runtime });
 await viewer.open({
-    entry: 'main.ddn',
+    entry: 'main.sbnd',
     files: [{
-        id: 'main.ddn', text: 'erd Sales\n    Customer\n',
+        id: 'main.sbnd', text: 'erd Sales\n    Customer\n',
         revision: '1', encoding: 'utf-8', writable: true,
     }],
 });
@@ -100,21 +100,21 @@ runtime.destroy(); // The host owns a supplied runtime.
 
 `createDesigner(viewer, { authority })` requires an authority provider. `model.edit`, `lifecycle.review`, `lifecycle.accept` and `lifecycle.reopen` are separate grants. Prepared edits check authority, revisions and installed rules again before commit. Dynamic data enters `runtime.ingest()` with a matching base revision and identified provider; it is not a viewer participation action.
 
-To check DDN text in one call, every edition's `DDN` global (and the `api:*` modules) has `verifyText` and `createSourceSet`:
+To check SBN text in one call, every edition's `SBN` global (and the `api:*` modules) has `verifyText` and `createSourceSet`:
 
 ```js
-const report = await DDN.verifyText('erd Sales\n    Customer\n');
+const report = await SBN.verifyText('erd Sales\n    Customer\n');
 report.outcome; // 'valid', 'invalid', …
 report.diagnostics; // each with code, message and, when a name is misspelt, suggestions
 
-// Several files: the entry is the first DDN file that is not a DDNA or DDNN companion.
-await DDN.verifyText({ 'main.ddn': mainText, 'notes.ddnn': notesText });
-const sources = DDN.createSourceSet(text); // { entry: 'main.ddn', files: [...] } for viewer.open(sources)
+// Several files: the entry is the first SBN file that is not a SBNA or SBNN companion.
+await SBN.verifyText({ 'main.sbnd': mainText, 'notes.sbnn': notesText });
+const sources = SBN.createSourceSet(text); // { entry: 'main.sbnd', files: [...] } for viewer.open(sources)
 ```
 
 `verifyText` checks the whole workarea at review level for design purposes unless `{ scope, level, purpose }` say otherwise, with the edition's profile packs unless `{ verifier }` supplies one.
 
-`ddn-verifier.js` exports `createVerifier`, `createCompletePack` and `createCompleteRuntimeOptions`. `analyzeProfile(snapshot.normalized, viewRef, optionalDecisionInputs)` returns read-only bounded decision, flat-state trace or CPM results. These results are also available through the viewer inspector. `createCompletePresentationPack()` exposes the portable measurement/projection ABI; see [representation details](../../docs/DDN/IMPLEMENTATION-DECISIONS.md). Core model, language and rule modules need neither DOM nor Node APIs. Worker adapters are separate execution subpaths; hosts explicitly supply a worker factory and fallback. HTML editions use a lazy local Blob worker and the same computation handlers for fallback.
+`sbn-verifier.js` exports `createVerifier`, `createCompletePack` and `createCompleteRuntimeOptions`. `analyzeProfile(snapshot.normalized, viewRef, optionalDecisionInputs)` returns read-only bounded decision, flat-state trace or CPM results. These results are also available through the viewer inspector. `createCompletePresentationPack()` exposes the portable measurement/projection ABI; see [representation details](../../docs/SBN/IMPLEMENTATION-DECISIONS.md). Core model, language and rule modules need neither DOM nor Node APIs. Worker adapters are separate execution subpaths; hosts explicitly supply a worker factory and fallback. HTML editions use a lazy local Blob worker and the same computation handlers for fallback.
 
 ## Source and tests
 
@@ -129,8 +129,8 @@ const sources = DDN.createSourceSet(text); // { entry: 'main.ddn', files: [...] 
 | `designer` | Editing controls using the shared viewer and command service |
 | `verifier`, `standalone` | Staged verification and offline application shells |
 
-Maintained tests live in `project/tests/ddn`. The commands to run them are in [BUILDING.md](../../docs/DDN/BUILDING.md).
+Maintained tests live in `project/tests/sbn`. The commands to run them are in [BUILDING.md](../../docs/SBN/BUILDING.md).
 
 Generated output, dependencies, browser profiles and reports stay under `.work`. No Weaver package enters the standalone build. Package `private` flags prevent accidental package-registry publication from this checkout; they do not restrict the GPL licence of these tools.
 
-See [implementation status and qualification limits](../../docs/DDN/IMPLEMENTATION.md). The bounded contracts do not imply full UML/BPMN/SysML execution or external certification. Browser/OS, accessibility and performance release qualification remain separately tracked.
+See [implementation status and qualification limits](../../docs/SBN/IMPLEMENTATION.md). The bounded contracts do not imply full UML/BPMN/SysML execution or external certification. Browser/OS, accessibility and performance release qualification remain separately tracked.

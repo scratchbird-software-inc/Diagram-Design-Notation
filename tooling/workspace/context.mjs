@@ -25,16 +25,16 @@ export function outputPath(value, base = root) {
 }
 
 export function environment() {
-  const workarea = outputPath(process.env.DDN_BUILD_WORKAREA || '.work');
+  const workarea = outputPath(process.env.SBN_BUILD_WORKAREA || '.work');
   const artifacts = outputPath(process.env.ARTIFACT_ROOT || workarea);
-  const ddnBuildRoot = outputPath(process.env.DDN_BUILD_ROOT || join(artifacts, 'builds/ddn'));
-  const temp = process.env.DDN_TEMP_ROOT ? resolve(process.env.DDN_TEMP_ROOT) : outputPath(join(workarea, 'tmp'));
+  const sbnBuildRoot = outputPath(process.env.SBN_BUILD_ROOT || join(artifacts, 'builds/sbn'));
+  const temp = process.env.SBN_TEMP_ROOT ? resolve(process.env.SBN_TEMP_ROOT) : outputPath(join(workarea, 'tmp'));
   if (existsSync(temp) && lstatSync(temp).isSymbolicLink()) throw new Error('Temporary directory cannot be a symlink');
   const cache = outputPath(join(workarea, 'cache'));
   for (const p of [workarea, artifacts, temp, cache]) mkdirSync(p, { recursive: true });
   return {
-    ...process.env, DDN_ROOT: root, DDN_BUILD_WORKAREA: workarea, ARTIFACT_ROOT: artifacts,
-    DDN_BUILD_ROOT: ddnBuildRoot, TMPDIR: temp, TMP: temp, TEMP: temp,
+    ...process.env, SBN_ROOT: root, SBN_BUILD_WORKAREA: workarea, ARTIFACT_ROOT: artifacts,
+    SBN_BUILD_ROOT: sbnBuildRoot, TMPDIR: temp, TMP: temp, TEMP: temp,
     XDG_CACHE_HOME: join(cache, 'xdg'), npm_config_cache: join(cache, 'npm'),
     PNPM_HOME: join(workarea, 'tools/pnpm-home'), PYTHONDONTWRITEBYTECODE: '1',
   };
@@ -54,7 +54,7 @@ export function files(directory, accept = () => true) {
 }
 
 export function packages() {
-  return ['project/ddn/packages'].flatMap(base => {
+  return ['project/sbn/packages'].flatMap(base => {
     const directory = join(root, base);
     if (!existsSync(directory)) return [];
     return readdirSync(directory, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => join(directory,x.name))

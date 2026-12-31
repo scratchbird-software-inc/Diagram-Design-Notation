@@ -1,6 +1,6 @@
-// PlantUML component diagram → DDN. A component diagram is read into the shared "description diagram" model (this file also
+// PlantUML component diagram → SBN. A component diagram is read into the shared "description diagram" model (this file also
 // holds that reader: use case, component and deployment diagrams share PlantUML's syntax for elements, groups and links) and
-// written as DDN structure (uml.structure@2) or, when the diagram has ports, composite structure (uml.composite@1).
+// written as SBN structure (uml.structure@2) or, when the diagram has ports, composite structure (uml.composite@1).
 import { Names, Writer, q, type ConversionResult, type Line, type Notes } from '../common.js';
 import { plain, type Context } from './common.js';
 
@@ -272,7 +272,7 @@ export function fromPlantUmlComponent(lines: Line[], context: Context): Conversi
     const { ents, links } = parseDescription(lines, notes, shape => shape === 'component' ? 'component' : 'interface');  // PlantUML draws a bare undeclared name in a component diagram as an interface
     if (context.header) notes.dropped(first, 'Header not carried');
     if (context.footer) notes.dropped(first, 'Footer not carried');
-    if (!ents.some(e => !e.container || e.kind === 'component')) return { ddn: '', diagram: 'component', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The component diagram has no elements to convert' }] };
+    if (!ents.some(e => !e.container || e.kind === 'component')) return { sbn: '', diagram: 'component', report: [...notes.list, { line: first, kind: 'unsupported', message: 'The component diagram has no elements to convert' }] };
 
     const ports = ents.filter(e => e.kind === 'port');
     // Ports exist only in composite structure; without ports the richer structure profile (dependencies, interfaces) fits better.
@@ -287,7 +287,7 @@ export function fromPlantUmlComponent(lines: Line[], context: Context): Conversi
         if (e.kind === 'port' || (e.container && e.kind !== 'component')) continue;
         if (e.kind === 'component') roleOf.set(e, 'uml.component');
         else if (e.kind === 'interface') roleOf.set(e, 'uml.interface');
-        else { roleOf.set(e, 'uml.component'); notes.approximated(e.line, `${e.kind} "${e.label}" is drawn as a component (DDN's component diagram has no ${e.kind} shape)`); }
+        else { roleOf.set(e, 'uml.component'); notes.approximated(e.line, `${e.kind} "${e.label}" is drawn as a component (SBN's component diagram has no ${e.kind} shape)`); }
         nameOf.set(e, names.fresh(e.label));
     }
     for (const p of ports) {
@@ -312,7 +312,7 @@ export function fromPlantUmlComponent(lines: Line[], context: Context): Conversi
         let from = l.from, to = l.to, tail = l.tail, head = l.head;
         const tag = `${from.label} to ${to.label}`;
         const bad = [from, to].find(e => !nameOf.has(e));
-        if (bad) { notes.unsupported(l.line, `${tag}: ${bad.container ? `the ${bad.kind} "${bad.label}" is a group, and DDN links elements, not frames` : `${bad.kind} "${bad.label}" is not an element here`}; the link is left out`); continue; }
+        if (bad) { notes.unsupported(l.line, `${tag}: ${bad.container ? `the ${bad.kind} "${bad.label}" is a group, and SBN links elements, not frames` : `${bad.kind} "${bad.label}" is not an element here`}; the link is left out`); continue; }
         const portEnds = [from, to].filter(e => e.kind === 'port');
         const A = from.kind === 'port' ? from.parent! : from, B = to.kind === 'port' ? to.parent! : to, ra = roleOf.get(A), rb = roleOf.get(B);
         if (A === B) { notes.unsupported(l.line, `${tag}: a link from an element to itself`); continue; }
@@ -322,7 +322,7 @@ export function fromPlantUmlComponent(lines: Line[], context: Context): Conversi
             role = 'uml.assembly';
             if (head !== 'none' || tail !== 'none') notes.approximated(l.line, `${tag}: an assembly connector has no arrowhead; the direction is not carried`);
         } else if (ra === 'uml.interface' && rb === 'uml.interface') {
-            if (head !== 'triangle') { notes.unsupported(l.line, `${tag}: DDN joins two interfaces only by generalization`); continue; }
+            if (head !== 'triangle') { notes.unsupported(l.line, `${tag}: SBN joins two interfaces only by generalization`); continue; }
             role = 'uml.generalization';
         } else if (ra === 'uml.interface' || rb === 'uml.interface') {
             if (ra === 'uml.interface') { [from, to] = [to, from]; [tail, head] = [head, tail]; }
@@ -335,7 +335,7 @@ export function fromPlantUmlComponent(lines: Line[], context: Context): Conversi
             if (head !== 'none' || tail !== 'none') notes.approximated(l.line, `${tag}: a connector has no arrowhead; the direction is not carried`);
         } else {
             role = 'uml.dependency';
-            if (head === 'triangle') notes.approximated(l.line, `${tag}: inheritance between components has no DDN form; drawn as a dependency`);
+            if (head === 'triangle') notes.approximated(l.line, `${tag}: inheritance between components has no SBN form; drawn as a dependency`);
             else if (head === 'none') notes.approximated(l.line, `${tag}: a plain link between components is drawn as a dependency`);
             else if (head !== 'arrow') notes.approximated(l.line, `${tag}: the ${head} end mark is not carried; drawn as a dependency`);
         }
@@ -387,5 +387,5 @@ export function fromPlantUmlComponent(lines: Line[], context: Context): Conversi
             if (extra) out.line(3, 'metadata').block(4, extra);
         }
     }
-    return { ddn: out.toString(), diagram: 'component', profile, report: notes.list };
+    return { sbn: out.toString(), diagram: 'component', profile, report: notes.list };
 }

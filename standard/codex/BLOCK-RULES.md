@@ -19,7 +19,7 @@ Owner choice: an element indented under a group block in a `block.grid@1` view i
 group. A member written without `as` is a block (`object`). The decoded model records an ordinary
 `members` list, so a `members` list written by hand means the same. At the top level `as` stays
 required, because the profile has two element types. A block can be in only one group block
-(error `DDN-GRID-PARENT`).
+(error `SBN-GRID-PARENT`).
 
 ```
 view "overview" as "block.grid@1"
@@ -50,10 +50,10 @@ other profiles can adopt it without a parser change.
 
 Blocks fill each grid row by row in source order; a block that does not fit the rest of a row starts
 the next one. Each row is as tall as its tallest block. A span wider than its grid is drawn full
-width and gives the warning `DDN-GRID-SPAN`.
+width and gives the warning `SBN-GRID-SPAN`.
 
 ## Not included
 
 Explicit cell positions, empty cells, and block shapes other than boxes.
 
-Gallery example: `website/examples/basics/122-block-grid.ddn`.
+Gallery example: `website/examples/basics/122-block-grid.sbnd`.

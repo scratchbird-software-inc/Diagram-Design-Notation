@@ -1,8 +1,8 @@
-DDN RECIPE sysml.bdd@1: SysML block definition
+SBN RECIPE sysml.bdd@1: SysML block definition
 USE FOR: Show the parts a system is made of and what flows between them.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Overview as sysml.bdd@1 : Pump station blocks
     element Station as sysml.block : Pump Station
@@ -20,4 +20,4 @@ NOTES:
 - Label a flow with what moves, e.g. : water. Element names must be unique in the file.
 - Leave out ports, members and appearances; blocks alone are valid.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

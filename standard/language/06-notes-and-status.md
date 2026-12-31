@@ -4,7 +4,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 ## Confirmed owner directions
 
-The owner requires a status icon in addition to the DDN type icon. The four user-set statuses are Draft, In-progress, In-review and Accepted; Accepted replaces the earlier Certified label. The same status setting drives the icon. See [status and acceptance](08-status-and-acceptance.md) for the In-review verification requirement, acceptance date/time/user and authorized return paths. Actual icons remain to be selected.
+The owner requires a status icon in addition to the SBN type icon. The four user-set statuses are Draft, In-progress, In-review and Accepted; Accepted replaces the earlier Certified label. The same status setting drives the icon. See [status and acceptance](08-status-and-acceptance.md) for the In-review verification requirement, acceptance date/time/user and authorized return paths. Actual icons remain to be selected.
 
 The owner also specifies an identified multiline notes block with a title on the declaration line and an indented, wrapping text body. Consecutive prose lines form one paragraph; a blank line starts a new paragraph. A following declaration at the outer indentation ends the notes block. These rules apply to notes, not to table cells, which remain on one physical source line per data row.
 
@@ -25,13 +25,13 @@ next-block
 Interpretation:
 
 - `notes` identifies the notes declaration; the colon separates it from the displayed title.
-- `##` supplies a level-two heading for the title. The owner's no-space spelling `##title` is valid in this title position; `## title` should also be accepted. This is a DDN header convenience, not a global change to Markdown interpretation in every body or literal value.
+- `##` supplies a level-two heading for the title. The owner's no-space spelling `##title` is valid in this title position; `## title` should also be accepted. This is a SBN header convenience, not a global change to Markdown interpretation in every body or literal value.
 - The indented text is the note body. Its first two ordinary lines form one paragraph and wrap according to the note's available display width.
 - The blank line introduces the next paragraph. Blank lines, even unindented blank lines, do not themselves close the note.
-- The first following nonblank line at the declaration's indentation or a shallower level closes the block and belongs to the surrounding DDN structure. `next-block` is the owner's placeholder for that next declaration, not a newly reserved closing keyword.
+- The first following nonblank line at the declaration's indentation or a shallower level closes the block and belongs to the surrounding SBN structure. `next-block` is the owner's placeholder for that next declaration, not a newly reserved closing keyword.
 - EOF can close the block without an explicit terminator. This is the proposed ordinary indentation rule, consistent with the owner's example.
 
-Once inside the note body, text resembling DDN declarations remains text. For example, an indented line containing connect Customer to Order is note content. It is not interpreted as a diagram relationship merely because it contains those words.
+Once inside the note body, text resembling SBN declarations remains text. For example, an indented line containing connect Customer to Order is note content. It is not interpreted as a diagram relationship merely because it contains those words.
 
 ## Indentation, wrapping and Markdown
 
@@ -61,7 +61,7 @@ The binding of a notes block to its owning element/view/document and whether a s
 
 ## Status icon beside the type icon
 
-Type and status are separate information. Keep the existing DDN type icon and add a status icon for the applicable item or scope. Draft, In-progress, In-review and Accepted are distinct user-set statuses. The icon is derived from the same status setting changed by the designer's context-menu action; it is not independent authored state. A different drawing style or body representation does not change the status.
+Type and status are separate information. Keep the existing SBN type icon and add a status icon for the applicable item or scope. Draft, In-progress, In-review and Accepted are distinct user-set statuses. The icon is derived from the same status setting changed by the designer's context-menu action; it is not independent authored state. A different drawing style or body representation does not change the status.
 
 Candidate icon directions for later visual design are:
 

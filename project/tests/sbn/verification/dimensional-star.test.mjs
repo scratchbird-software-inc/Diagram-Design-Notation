@@ -3,17 +3,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {createCompletePresentationPack}=await load('presentation');
 const {getProfile}=await load('profiles');
-const {graphLayout}=await import(pathToFileURL(resolve(output,'ddn/packages/presentation/src/graph-layouts.js')));
+const {graphLayout}=await import(pathToFileURL(resolve(output,'sbn/packages/presentation/src/graph-layouts.js')));
 const contracts=JSON.parse(readFileSync('standard/codex/profile-contracts.json','utf8'));
 const roles=JSON.parse(readFileSync('standard/codex/role-contracts.json','utf8'));
-const schema=JSON.parse(readFileSync('standard/codex/ddn.schema.json','utf8'));
-const example=readFileSync('website/examples/basics/116-dimensional-star.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const schema=JSON.parse(readFileSync('standard/codex/sbn.schema.json','utf8'));
+const example=readFileSync('website/examples/basics/116-dimensional-star.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 const context={checkpoint:async()=>{}};
 async function verify(text){
  const runtime=createRuntime(createCompleteRuntimeOptions());
@@ -25,7 +25,7 @@ async function scene(text,view){
  try{
   await runtime.open(source(text));
   const snapshot=runtime.snapshot(),pack=createCompletePresentationPack(),definition=pack.registrations.projections.find(p=>p.id===getProfile('dimensional.star@1').projection);
-  const input={snapshot,scope:view?{kind:'view',target:{file:'main.ddn',id:view}}:{kind:'workarea'},resolvedProperties:{},fontGeneration:'font1',styleGeneration:'style1'};
+  const input={snapshot,scope:view?{kind:'view',target:{file:'main.sbnd',id:view}}:{kind:'workarea'},resolvedProperties:{},fontGeneration:'font1',styleGeneration:'style1'};
   const requests=await definition.measure(input,context);
   const metrics={revision:snapshot.revision,versions:snapshot.versions,fingerprint:snapshot.semanticFingerprint,fontGeneration:'font1',coverage:snapshot.coverage,measurements:Object.fromEntries(requests.map(r=>[r.id,{width:r.text.length*9}]))};
   return await definition.project(input,metrics,context);
@@ -41,7 +41,7 @@ test('dimensional.star@1 registers its palette, relations, x_dim and the star la
  assert.deepEqual(p.defaults,{'layout.algorithm':{kind:'literal',value:'star'}});assert.deepEqual(p.catalogue,['C088']);
  const part=p.relation_endpoint_contracts.find(c=>c.role==='part');
  assert.deepEqual([part.source_roles,part.target_roles,part.member_endpoints],[['field'],['field'],true]);
- assert.ok(!contracts['ddn@1'].relation_endpoint_contracts.find(c=>c.role==='part').source_roles.includes('field'),'ddn@1 part endpoints are unchanged');
+ assert.ok(!contracts['sbn@1'].relation_endpoint_contracts.find(c=>c.role==='part').source_roles.includes('field'),'sbn@1 part endpoints are unchanged');
  for(const role of ['fact','dimension','bridge','field'])assert.ok(roles[role].profiles.includes('dimensional.star@1'),role);
  assert.ok(!roles.entity.profiles.includes('dimensional.star@1'));
  assert.equal(roles.field.metadata.x_dim,'meta_x_dim_field');assert.equal(roles.fact.metadata.x_dim,'meta_x_dim_object');
@@ -55,9 +55,9 @@ test('the gallery dimensional model is valid at review level',async()=>{
 
 test('level connectors must stay inside one dimension and must not loop',async()=>{
  const across=await verify(example.replace('connect CategoryDim at category to CategoryDim at department as part','connect CategoryDim at category to StoreDim at region as part'));
- assert.ok(codes(across).includes('DDN-DIM-LEVEL'),JSON.stringify(across.diagnostics));
+ assert.ok(codes(across).includes('SBN-DIM-LEVEL'),JSON.stringify(across.diagnostics));
  const loop=await verify(example.replace('connect StoreDim at city to StoreDim at region as part','connect StoreDim at city to StoreDim at store as part'));
- assert.ok(codes(loop).includes('DDN-DIM-LEVEL'),JSON.stringify(loop.diagnostics));
+ assert.ok(codes(loop).includes('SBN-DIM-LEVEL'),JSON.stringify(loop.diagnostics));
  const badKind=await verify(example.replace('kind measure','kind amount'));
  assert.equal(badKind.outcome,'invalid');
 });

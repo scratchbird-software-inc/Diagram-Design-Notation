@@ -68,11 +68,11 @@ The drawing arithmetic is in `standard/presentation/rendering-dmaic.md`.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-DMAIC-PHASE` | error; for a phase name that is only missing, an error in a review and a warning while drafting | a container has no `x_dmaic.phase` (missing), or a name that is not one of the five (error), or two containers name the same phase (error; their entries are drawn together in that phase), or an entry is in two phases (error), or an entry is in no container (missing) |
-| `DDN-DMAIC-EMPTY` | warning | a phase has no entries, or no container names it |
-| `DDN-DMAIC-ORDER` | warning | a phase has a passed gate while an earlier phase has an open gate (a phase with no container has an open gate) |
-| `DDN-DMAIC-NUMBER` | error | a measure entry's `baseline` or `target` is written but is not a number (a text such as `"12"` is not a number) |
-| `DDN-DMAIC-EVIDENCE` | warning | a phase has a passed gate but no entry of kind `evidence` or `artifact`: a review needs something to review |
+| `SBN-DMAIC-PHASE` | error; for a phase name that is only missing, an error in a review and a warning while drafting | a container has no `x_dmaic.phase` (missing), or a name that is not one of the five (error), or two containers name the same phase (error; their entries are drawn together in that phase), or an entry is in two phases (error), or an entry is in no container (missing) |
+| `SBN-DMAIC-EMPTY` | warning | a phase has no entries, or no container names it |
+| `SBN-DMAIC-ORDER` | warning | a phase has a passed gate while an earlier phase has an open gate (a phase with no container has an open gate) |
+| `SBN-DMAIC-NUMBER` | error | a measure entry's `baseline` or `target` is written but is not a number (a text such as `"12"` is not a number) |
+| `SBN-DMAIC-EVIDENCE` | warning | a phase has a passed gate but no entry of kind `evidence` or `artifact`: a review needs something to review |
 
 A `gate` other than `open` or `passed`, and a `kind` other than the five words, are errors of the file's schema.
 
@@ -88,4 +88,4 @@ same either way.
 - **Several projects on one page.** One view is one project.
 - **Tollgate scheduling.** There are no dates to compute from; the gate note is text.
 
-Gallery example: `website/examples/basics/157-dmaic-project.ddn`.
+Gallery example: `website/examples/basics/157-dmaic-project.sbnd`.

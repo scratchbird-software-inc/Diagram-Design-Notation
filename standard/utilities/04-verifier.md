@@ -1,8 +1,8 @@
-# DDN verifier specification
+# SBN verifier specification
 
 ## Responsibility and independence
 
-The verifier determines whether supplied DDN information is consistent with the selected language, method, profile, purpose and lifecycle requirements. It is a pure computation service with optional worker execution. The same service serves the viewer, designer, standalone browser verifier and future command-line/server adapters.
+The verifier determines whether supplied SBN information is consistent with the selected language, method, profile, purpose and lifecycle requirements. It is a pure computation service with optional worker execution. The same service serves the viewer, designer, standalone browser verifier and future command-line/server adapters.
 
 Verification must not require an SVG renderer, DOM, browser layout, editor controls or a server. Semantic verification does not invoke rendering as a proxy for checking a model. Publication geometry/metrics checks may consume an explicit presentation measurement report; unavailable required metrics produce incomplete/unsupported publication evidence, never a fabricated pass.
 

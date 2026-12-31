@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=(name,file='index')=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/${file}.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=(name,file='index')=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/${file}.js`)));
 const {graphLayout}=await load('presentation','graph-layouts');
 const {projectSnapshot}=await load('presentation');
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
 const {resolveProperties}=await load('defaults');
-async function project(source,run){const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));const scene=projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});assert.equal(scene.coverage.complete,true,JSON.stringify(scene.diagnostics));return run(scene);}finally{runtime.destroy();}}
+async function project(source,run){const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));const scene=projectSnapshot(opened.snapshot,{resolve:(target,context)=>resolveProperties(opened.snapshot,target,context)});assert.equal(scene.coverage.complete,true,JSON.stringify(scene.diagnostics));return run(scene);}finally{runtime.destroy();}}
 const nodes=Array.from({length:8},(_,i)=>({id:String(i),bounds:{x:0,y:0,width:240,height:80},group:i<4?'one':'two'}));
 const links=[{from:'0',to:'1'},{from:'0',to:'2'},{from:'1',to:'3'},{from:'2',to:'4'},{from:'4',to:'5'},{from:'2',to:'6'},{from:'6',to:'7'}];
 test('all authored layout algorithms are deterministic and preserve pins and identity',()=>{
@@ -21,14 +21,14 @@ test('all authored layout algorithms are deterministic and preserve pins and ide
  assert.ok(signatures.size>=9,'automatic layout families must make materially different placements');
  const tight=graphLayout(nodes,links,{algorithm:'grid',gap:10}),loose=graphLayout(nodes,links,{algorithm:'grid',gap:200});assert.ok(loose.get('1').x>tight.get('1').x);
 });
-test('native DDN retains its table text while applying authored layout and round routing',async()=>{
+test('native SBN retains its table text while applying authored layout and round routing',async()=>{
  const source=`element Customer as entity
     data
         field.type
         customer_id.integer
         name.text
 element Order as entity
-view Main as ddn@1
+view Main as sbn@1
     with
         layout.algorithm layered
         layout.routing curved
@@ -62,7 +62,7 @@ relation Hidden as assoc
                 definition A
             item
                 definition B
-view Main as ddn@1
+view Main as sbn@1
     with
         selection.exclude
             item Hidden
@@ -88,9 +88,9 @@ view Main as ddn@1
  await project(source,scene=>{const edge=scene.entries.find(e=>e.definition.record.name==='Flow');assert.ok(edge.item.primitives.some(p=>p.kind==='path'&&/480,130/.test(p.d)));assert.ok(!scene.entries.some(e=>e.definition.record.name==='Hidden'));});
 });
 test('native inline view uses the new projection and retains nested target identity',async()=>{
- const source=`view Child as ddn@1
+ const source=`view Child as sbn@1
     element Inner as object
-view Main as ddn@1
+view Main as sbn@1
     element Embedded as object
         with
             metadata.x_subdiagram
@@ -101,13 +101,13 @@ view Main as ddn@1
 });
 test('native domain columns display reusable domain titles without rewriting raw table values',async()=>{
  const {tableData,records}=await load('presentation','model');
- const source=`element ReusableDomain as domain\n    with\n        title "Customer identifier"\nelement Customer as entity\n    data\n        field.domain\n        customer_id.ReusableDomain\nview Main as ddn@1\n    use Customer\n        with\n            body columns\n            column_visibility.domain shown\n`;
- const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));const all=records(opened.snapshot),customer=all.find(r=>r.record.name==='Customer'),domain=all.find(r=>r.record.name==='ReusableDomain');assert.equal(tableData(opened.snapshot,customer).rows[0][1],'Customer identifier');const input=structuredClone(opened.snapshot),copy=records(input).find(r=>r.record.name==='Customer');copy.record.data.rows[0][1]=domain.ref;assert.equal(tableData(input,copy).rows[0][1],'Customer identifier');assert.deepEqual(copy.record.data.rows[0][1],domain.ref,'presentation must not replace the semantic reference');copy.record.data.columns[1].id='details';assert.deepEqual(tableData(input,copy).rows[0][1],domain.ref,'ordinary JSON cells remain data');}finally{runtime.destroy();}
+ const source=`element ReusableDomain as domain\n    with\n        title "Customer identifier"\nelement Customer as entity\n    data\n        field.domain\n        customer_id.ReusableDomain\nview Main as sbn@1\n    use Customer\n        with\n            body columns\n            column_visibility.domain shown\n`;
+ const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));const all=records(opened.snapshot),customer=all.find(r=>r.record.name==='Customer'),domain=all.find(r=>r.record.name==='ReusableDomain');assert.equal(tableData(opened.snapshot,customer).rows[0][1],'Customer identifier');const input=structuredClone(opened.snapshot),copy=records(input).find(r=>r.record.name==='Customer');copy.record.data.rows[0][1]=domain.ref;assert.equal(tableData(input,copy).rows[0][1],'Customer identifier');assert.deepEqual(copy.record.data.rows[0][1],domain.ref,'presentation must not replace the semantic reference');copy.record.data.columns[1].id='details';assert.deepEqual(tableData(input,copy).rows[0][1],domain.ref,'ordinary JSON cells remain data');}finally{runtime.destroy();}
 });
 test('automatic view frames reserve measured content width and row height while explicit placements stay fixed',async()=>{
- const source=['element A as object','element B as object','element C as object',...['Overview','Compact','Third','Fourth'].map(name=>`view ${name} as ddn@1\n`+['A','B','C'].map(id=>`    use ${id}\n        with\n            size.width 500\n            size.height 800\n`).join(''))].join('\n');
+ const source=['element A as object','element B as object','element C as object',...['Overview','Compact','Third','Fourth'].map(name=>`view ${name} as sbn@1\n`+['A','B','C'].map(id=>`    use ${id}\n        with\n            size.width 500\n            size.height 800\n`).join(''))].join('\n');
  const runtime=createRuntime(createCompleteRuntimeOptions());try{
-  const opened=await runtime.open({entry:'main.ddn',files:[{id:'main.ddn',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
+  const opened=await runtime.open({entry:'main.sbnd',files:[{id:'main.sbnd',text:source,revision:'1',encoding:'utf-8',writable:true}]});assert.ok(opened.snapshot,JSON.stringify(opened.diagnostics));
   const render=snapshot=>projectSnapshot(snapshot,{resolve:(target,context)=>resolveProperties(snapshot,target,context)});
   const scene=render(opened.snapshot),frames=Object.fromEntries(scene.entries.filter(entry=>entry.item.layer==='views').map(entry=>[entry.view.record.name,entry.item.bounds]));
   assert.ok(frames.Overview.width>1040);assert.ok(frames.Overview.height>760);

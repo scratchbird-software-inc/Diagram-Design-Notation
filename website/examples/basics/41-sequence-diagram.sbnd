@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:sequence"
     with
@@ -27,89 +27,89 @@ publication "publication:sequence"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.sequence::flow.customer_app" as "application"
+element "sbn.examples.sequence::flow.customer_app" as "application"
     with
-        id "ddn.examples.sequence::flow.customer_app"
+        id "sbn.examples.sequence::flow.customer_app"
         title "Customer app"
 
 
-element "ddn.examples.sequence::flow.checkout" as "service"
+element "sbn.examples.sequence::flow.checkout" as "service"
     with
-        id "ddn.examples.sequence::flow.checkout"
+        id "sbn.examples.sequence::flow.checkout"
         title "Checkout"
 
 
-element "ddn.examples.sequence::flow.inventory" as "service"
+element "sbn.examples.sequence::flow.inventory" as "service"
     with
-        id "ddn.examples.sequence::flow.inventory"
+        id "sbn.examples.sequence::flow.inventory"
         title "Inventory"
 
 
-relation "ddn.examples.sequence::flow.submit_order" as "uml.message"
+relation "sbn.examples.sequence::flow.submit_order" as "uml.message"
     with
-        id "ddn.examples.sequence::flow.submit_order"
+        id "sbn.examples.sequence::flow.submit_order"
         title "Submit order"
         endpoints
             item
                 definition
-                    id "ddn.examples.sequence::flow.customer_app"
+                    id "sbn.examples.sequence::flow.customer_app"
             item
                 definition
-                    id "ddn.examples.sequence::flow.checkout"
+                    id "sbn.examples.sequence::flow.checkout"
 
 
-relation "ddn.examples.sequence::flow.reserve_stock" as "uml.message"
+relation "sbn.examples.sequence::flow.reserve_stock" as "uml.message"
     with
-        id "ddn.examples.sequence::flow.reserve_stock"
+        id "sbn.examples.sequence::flow.reserve_stock"
         title "Reserve stock"
         endpoints
             item
                 definition
-                    id "ddn.examples.sequence::flow.checkout"
+                    id "sbn.examples.sequence::flow.checkout"
             item
                 definition
-                    id "ddn.examples.sequence::flow.inventory"
+                    id "sbn.examples.sequence::flow.inventory"
 
 
-relation "ddn.examples.sequence::flow.reserve_stock_reply" as "uml.message"
+relation "sbn.examples.sequence::flow.reserve_stock_reply" as "uml.message"
     with
-        id "ddn.examples.sequence::flow.reserve_stock_reply"
+        id "sbn.examples.sequence::flow.reserve_stock_reply"
         title "Stock reserved"
         metadata
             x_return true
         endpoints
             item
                 definition
-                    id "ddn.examples.sequence::flow.inventory"
+                    id "sbn.examples.sequence::flow.inventory"
             item
                 definition
-                    id "ddn.examples.sequence::flow.checkout"
+                    id "sbn.examples.sequence::flow.checkout"
 
 
-relation "ddn.examples.sequence::flow.audit_log" as "uml.message"
+relation "sbn.examples.sequence::flow.audit_log" as "uml.message"
     with
-        id "ddn.examples.sequence::flow.audit_log"
+        id "sbn.examples.sequence::flow.audit_log"
         title "Audit log"
         endpoints
             item
                 definition
-                    id "ddn.examples.sequence::flow.checkout"
+                    id "sbn.examples.sequence::flow.checkout"
             item
                 definition
-                    id "ddn.examples.sequence::flow.checkout"
+                    id "sbn.examples.sequence::flow.checkout"
 
 
-relation "ddn.examples.sequence::flow.confirm" as "uml.message"
+relation "sbn.examples.sequence::flow.confirm" as "uml.message"
     with
-        id "ddn.examples.sequence::flow.confirm"
+        id "sbn.examples.sequence::flow.confirm"
         title "Confirm order"
         endpoints
             item
                 definition
-                    id "ddn.examples.sequence::flow.checkout"
+                    id "sbn.examples.sequence::flow.checkout"
             item
                 definition
-                    id "ddn.examples.sequence::flow.customer_app"
+                    id "sbn.examples.sequence::flow.customer_app"
 
 
 view "sequence" as "uml.sequence@1"
@@ -119,21 +119,21 @@ view "sequence" as "uml.sequence@1"
         selection
             include
                 item
-                    id "ddn.examples.sequence::flow.customer_app"
+                    id "sbn.examples.sequence::flow.customer_app"
                 item
-                    id "ddn.examples.sequence::flow.checkout"
+                    id "sbn.examples.sequence::flow.checkout"
                 item
-                    id "ddn.examples.sequence::flow.inventory"
+                    id "sbn.examples.sequence::flow.inventory"
                 item
-                    id "ddn.examples.sequence::flow.submit_order"
+                    id "sbn.examples.sequence::flow.submit_order"
                 item
-                    id "ddn.examples.sequence::flow.reserve_stock"
+                    id "sbn.examples.sequence::flow.reserve_stock"
                 item
-                    id "ddn.examples.sequence::flow.reserve_stock_reply"
+                    id "sbn.examples.sequence::flow.reserve_stock_reply"
                 item
-                    id "ddn.examples.sequence::flow.audit_log"
+                    id "sbn.examples.sequence::flow.audit_log"
                 item
-                    id "ddn.examples.sequence::flow.confirm"
+                    id "sbn.examples.sequence::flow.confirm"
         layout
             algorithm "grid"
             gap 80
@@ -144,34 +144,34 @@ view "sequence" as "uml.sequence@1"
         publication
             id "publication:sequence"
 
-    use "ddn.examples.sequence::flow.customer_app" named "appearance:sequence:ddn.examples.sequence::flow.customer_app"
+    use "sbn.examples.sequence::flow.customer_app" named "appearance:sequence:sbn.examples.sequence::flow.customer_app"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.customer_app"
+            id "appearance:sequence:sbn.examples.sequence::flow.customer_app"
 
-    use "ddn.examples.sequence::flow.checkout" named "appearance:sequence:ddn.examples.sequence::flow.checkout"
+    use "sbn.examples.sequence::flow.checkout" named "appearance:sequence:sbn.examples.sequence::flow.checkout"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.checkout"
+            id "appearance:sequence:sbn.examples.sequence::flow.checkout"
 
-    use "ddn.examples.sequence::flow.inventory" named "appearance:sequence:ddn.examples.sequence::flow.inventory"
+    use "sbn.examples.sequence::flow.inventory" named "appearance:sequence:sbn.examples.sequence::flow.inventory"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.inventory"
+            id "appearance:sequence:sbn.examples.sequence::flow.inventory"
 
-    use "ddn.examples.sequence::flow.submit_order" named "appearance:sequence:ddn.examples.sequence::flow.submit_order"
+    use "sbn.examples.sequence::flow.submit_order" named "appearance:sequence:sbn.examples.sequence::flow.submit_order"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.submit_order"
+            id "appearance:sequence:sbn.examples.sequence::flow.submit_order"
 
-    use "ddn.examples.sequence::flow.reserve_stock" named "appearance:sequence:ddn.examples.sequence::flow.reserve_stock"
+    use "sbn.examples.sequence::flow.reserve_stock" named "appearance:sequence:sbn.examples.sequence::flow.reserve_stock"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.reserve_stock"
+            id "appearance:sequence:sbn.examples.sequence::flow.reserve_stock"
 
-    use "ddn.examples.sequence::flow.reserve_stock_reply" named "appearance:sequence:ddn.examples.sequence::flow.reserve_stock_reply"
+    use "sbn.examples.sequence::flow.reserve_stock_reply" named "appearance:sequence:sbn.examples.sequence::flow.reserve_stock_reply"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.reserve_stock_reply"
+            id "appearance:sequence:sbn.examples.sequence::flow.reserve_stock_reply"
 
-    use "ddn.examples.sequence::flow.audit_log" named "appearance:sequence:ddn.examples.sequence::flow.audit_log"
+    use "sbn.examples.sequence::flow.audit_log" named "appearance:sequence:sbn.examples.sequence::flow.audit_log"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.audit_log"
+            id "appearance:sequence:sbn.examples.sequence::flow.audit_log"
 
-    use "ddn.examples.sequence::flow.confirm" named "appearance:sequence:ddn.examples.sequence::flow.confirm"
+    use "sbn.examples.sequence::flow.confirm" named "appearance:sequence:sbn.examples.sequence::flow.confirm"
         with
-            id "appearance:sequence:ddn.examples.sequence::flow.confirm"
+            id "appearance:sequence:sbn.examples.sequence::flow.confirm"

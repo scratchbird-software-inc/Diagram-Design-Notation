@@ -5,9 +5,9 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Recomputes the worked example of standard/presentation/rendering-card.md with the reference code.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const {projectSnapshot} = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/index.js')));
-const snapshot = (definition, appearance = {}) => ({contract: 'ddn-next-1', rootFile: 'main.ddn', revision: {model: '1', sources: {'main.ddn': '1'}, data: {}}, versions: {api: '1.0', language: 'ddn-next-1', defaults: 'ddn-next-1', packs: {}}, semanticFingerprint: 't', coverage: {scope: {kind: 'workarea'}, complete: true, checked: [], unavailable: []}, normalized: {version: 'ddn-next-1', entry: 'main.ddn', files: [{location: 'main.ddn', document: {definitions: [definition], views: [{id: 'view', name: 'V', profile: 'ddn@1', selection: {include: [{id: 'e'}]}}], appearances: [{id: 'a', target: {id: 'e'}, parent: {id: 'view'}, position: {x: 0, y: 0}, ...appearance}]}}]}});
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const {projectSnapshot} = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/index.js')));
+const snapshot = (definition, appearance = {}) => ({contract: 'sbnd_v1.00', rootFile: 'main.sbnd', revision: {model: '1', sources: {'main.sbnd': '1'}, data: {}}, versions: {api: '1.0', language: 'sbnd_v1.00', defaults: 'sbnd_v1.00', packs: {}}, semanticFingerprint: 't', coverage: {scope: {kind: 'workarea'}, complete: true, checked: [], unavailable: []}, normalized: {version: 'sbnd_v1.00', entry: 'main.sbnd', files: [{location: 'main.sbnd', document: {definitions: [definition], views: [{id: 'view', name: 'V', profile: 'sbn@1', selection: {include: [{id: 'e'}]}}], appearances: [{id: 'a', target: {id: 'e'}, parent: {id: 'view'}, position: {x: 0, y: 0}, ...appearance}]}}]}});
 const resolver = input => (target, {appearance} = {}) => {
     const document = input.normalized.files[0].document;
     return {values: [...document.definitions, ...document.views, ...document.appearances].find(r => r.id === (appearance?.id ?? target.id)) ?? {}, properties: [], diagnostics: []};

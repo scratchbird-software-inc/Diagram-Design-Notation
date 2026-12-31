@@ -9,7 +9,7 @@ import {exampleFiles} from '../../../../tooling/website/example-sources.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url)),site=join(root,'website');
 const catalogue=JSON.parse(readFileSync(join(site,'gallery/catalogue.json'))),manifest=JSON.parse(readFileSync(join(site,'gallery/conversion-manifest.json')));
 const all=(dir)=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?all(join(dir,e.name)):[join(dir,e.name)]);
-test('DDN website preserves original profiles, variation sheets and every inventoried view',()=>{
+test('SBN website preserves original profiles, variation sheets and every inventoried view',()=>{
  assert.equal(catalogue.profiles.length,249);assert.equal(new Set(catalogue.profiles.map(p=>p.id)).size,249);assert.equal(manifest.examples.length,163);assert.equal(catalogue.sheets.length,9);assert.equal(catalogue.corpus.length,289);assert.equal(catalogue.corpus.reduce((n,e)=>n+e.views.length,0),601);assert.deepEqual(manifest.conflicts,[]);
  for(const original of manifest.examples)assert.ok(catalogue.corpus.some(e=>e.entry===original.entry&&e.views.length===original.views.length));
  for(const item of [...catalogue.profiles,...catalogue.sheets.flatMap(s=>s.items),...catalogue.corpus]){assert.ok(existsSync(join(site,item.entry)),item.entry);assert.ok(existsSync(join(site,item.svg)),item.svg);assert.match(readFileSync(join(site,item.svg),'utf8'),/<svg/);}
@@ -20,19 +20,19 @@ test('all static links and script/style assets are contained and present',()=>{
  assert.deepEqual(failures,[]);
 });
 test('all converted examples decode and match exact semantic verification expectations',async()=>{
- const{createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(join(root,'.work/builds/ddn/ddn/packages/runtime/src/index.js')));
+ const{createRuntime,createCompleteRuntimeOptions}=await import(pathToFileURL(join(root,'.work/builds/sbn/sbn/packages/runtime/src/index.js')));
  const failures=[];
- for(const entry of catalogue.corpus){const text=readFileSync(join(site,entry.entry),'utf8');assert.match(text,/^version ddn-next-1\n/);assert.doesNotMatch(text,/^\s*(?:ddn\s+["']0\.|module\s|data\s+\w+\s*\{)/m);const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:entry.entry,files:exampleFiles(site,entry.entry)});if(!opened.snapshot){failures.push({entry:entry.entry,diagnostics:opened.diagnostics});continue;}const result=await runtime.verifier.verifyModel(opened.snapshot,{scope:{kind:'workarea'},purpose:'design',level:'semantic'});if(!matchesGalleryVerification(entry.entry,result))failures.push({entry:entry.entry,outcome:result.outcome,diagnostics:result.diagnostics});const views=opened.snapshot.normalized.files[0].document.views;for(const view of entry.views)assert.ok(views.some(v=>v.id===view.id&&v.profile===view.profile),entry.entry+' '+view.id);}finally{runtime.destroy();}}
+ for(const entry of catalogue.corpus){const text=readFileSync(join(site,entry.entry),'utf8');assert.match(text,/^version sbnd_v1.00\n/);assert.doesNotMatch(text,/^\s*(?:sbn\s+["']0\.|module\s|data\s+\w+\s*\{)/m);const runtime=createRuntime(createCompleteRuntimeOptions());try{const opened=await runtime.open({entry:entry.entry,files:exampleFiles(site,entry.entry)});if(!opened.snapshot){failures.push({entry:entry.entry,diagnostics:opened.diagnostics});continue;}const result=await runtime.verifier.verifyModel(opened.snapshot,{scope:{kind:'workarea'},purpose:'design',level:'semantic'});if(!matchesGalleryVerification(entry.entry,result))failures.push({entry:entry.entry,outcome:result.outcome,diagnostics:result.diagnostics});const views=opened.snapshot.normalized.files[0].document.views;for(const view of entry.views)assert.ok(views.some(v=>v.id===view.id&&v.profile===view.profile),entry.entry+' '+view.id);}finally{runtime.destroy();}}
  assert.deepEqual(failures,[]);
 });
-test('offline payloads exactly match downloadable DDN sources',()=>{
- for(const item of catalogue.corpus){const text=readFileSync(join(site,item.entry),'utf8'),js=readFileSync(join(site,item.entry+'.js'),'utf8'),payload=JSON.parse(js.slice('window.DDN_SITE_INITIAL='.length).trim().replace(/;$/,''));assert.equal(payload.sources.entry,item.entry);assert.equal(payload.sources.files[0].text,text);assert.deepEqual(payload.sources.files,exampleFiles(site,item.entry));}
- assert.doesNotMatch(readFileSync(join(site,'assets/ddn-runtime.js'),'utf8'),/ddn-resolved@0\.5|ddn-workspace@1|notation\/runtime|DDN\.VERSION/);
+test('offline payloads exactly match downloadable SBN sources',()=>{
+ for(const item of catalogue.corpus){const text=readFileSync(join(site,item.entry),'utf8'),js=readFileSync(join(site,item.entry+'.js'),'utf8'),payload=JSON.parse(js.slice('window.SBN_SITE_INITIAL='.length).trim().replace(/;$/,''));assert.equal(payload.sources.entry,item.entry);assert.equal(payload.sources.files[0].text,text);assert.deepEqual(payload.sources.files,exampleFiles(site,item.entry));}
+ assert.doesNotMatch(readFileSync(join(site,'assets/sbn-runtime.js'),'utf8'),/sbn-resolved@0\.5|sbn-workspace@1|notation\/runtime|SBN\.VERSION/);
 });
 
 test('approved public gallery capture retains its safe relation without private fields or identifiers',()=>{
- const svg=readFileSync(join(site,'gallery/views/examples-basics-14-authorized-export.ddn--public.svg'),'utf8');
- assert.doesNotMatch(svg,/SALARY_SECRET_CANARY|salary|ddn\.examples\.export::model/);assert.match(svg,/approved projection/);assert.match(svg,/staff_id/);assert.match(svg,/display_name/);assert.match(svg,/>ref<|>references<|>refers to</);
+ const svg=readFileSync(join(site,'gallery/views/examples-basics-14-authorized-export.sbn--public.svg'),'utf8');
+ assert.doesNotMatch(svg,/SALARY_SECRET_CANARY|salary|sbn\.examples\.export::model/);assert.match(svg,/approved projection/);assert.match(svg,/staff_id/);assert.match(svg,/display_name/);assert.match(svg,/>ref<|>references<|>refers to</);
 });
 
 test('the gallery groups every diagram type by audience, in plain words, and its counts are computed',()=>{
@@ -59,7 +59,7 @@ test('the gallery groups every diagram type by audience, in plain words, and its
  // Readers without JavaScript get the same groups and every card as plain links.
  const page=readFileSync(join(site,'gallery/index.html'),'utf8');
  for(const p of catalogue.profiles)assert.ok(page.includes('<span class="profile-id">'+p.id+'</span>'),p.id+' is in the static gallery');
- for(const g of catalogue.audiences)assert.ok(page.includes('<h2 data-ddn-i18n="gallery.audience.'+g.id+'.title">'+g.title.replace(/&/g,'&amp;')+'</h2>'),g.id);
+ for(const g of catalogue.audiences)assert.ok(page.includes('<h2 data-sbn-i18n="gallery.audience.'+g.id+'.title">'+g.title.replace(/&/g,'&amp;')+'</h2>'),g.id);
 });
 test('every gallery card has three looks of the same data, and no two of them are the same picture',()=>{
  for(const p of catalogue.profiles){
@@ -78,13 +78,13 @@ test('every gallery card has three looks of the same data, and no two of them ar
  for(const p of catalogue.profiles)assert.ok(page.includes(p.svg.replace(/\.svg$/,'--night.svg')),p.id+' links its night look without JavaScript');
 });
 test('every key a page tags for translation is in the English page text, and the four drafted languages have all of it',()=>{
- const english=JSON.parse(readFileSync(join(root,'project/ddn/assets/languages/en/content.json'),'utf8'));
+ const english=JSON.parse(readFileSync(join(root,'project/sbn/assets/languages/en/content.json'),'utf8'));
  const used=new Set();
- for(const file of all(site).filter(f=>f.endsWith('.html')))for(const m of readFileSync(file,'utf8').matchAll(/data-ddn-i18n(?:-html|-slots)?="((?:c\.[0-9a-f]{8})|gallery\.[^"]+)"/g))used.add(m[1]);
+ for(const file of all(site).filter(f=>f.endsWith('.html')))for(const m of readFileSync(file,'utf8').matchAll(/data-sbn-i18n(?:-html|-slots)?="((?:c\.[0-9a-f]{8})|gallery\.[^"]+)"/g))used.add(m[1]);
  for(const key of used)assert.ok(key in english,key+' is tagged in a page but missing from content.json');
  for(const key of Object.keys(english))if(key.startsWith('c.'))assert.ok(used.has(key),key+' is in content.json but no page uses it');
  for(const locale of ['fr','de','es','ja']){
-  const text=JSON.parse(readFileSync(join(root,'project/ddn/assets/languages',locale,'content.json'),'utf8'));
+  const text=JSON.parse(readFileSync(join(root,'project/sbn/assets/languages',locale,'content.json'),'utf8'));
   assert.deepEqual(Object.keys(text).sort(),Object.keys(english).sort(),locale);
   assert.ok(Object.keys(english).filter(k=>text[k]===english[k]).length<40,locale+' leaves too much in English');
  }

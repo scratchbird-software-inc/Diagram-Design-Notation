@@ -64,57 +64,57 @@ export function computeCalendar(entriesIn, options) {
         if (CAL_LANGUAGES.includes(lang))
             language = lang;
         else
-            add('DDN-CALENDAR-OPTION', `language must be one of the interface languages, not ${lang}: English is used`, undefined, true);
+            add('SBN-CALENDAR-OPTION', `language must be one of the interface languages, not ${lang}: English is used`, undefined, true);
     }
     if (ws) {
         const i = CAL_WEEK_STARTS.indexOf(ws);
         if (i >= 0)
             weekStart = i;
         else
-            add('DDN-CALENDAR-OPTION', `week_start must be one of the seven days written in lower case, not ${ws}: monday is used`, undefined, true);
+            add('SBN-CALENDAR-OPTION', `week_start must be one of the seven days written in lower case, not ${ws}: monday is used`, undefined, true);
     }
     if (todayRaw) {
         today = calParseDate(options.today);
         if (today === undefined)
-            add('DDN-CALENDAR-OPTION', `today must be a date as year-month-day, not ${todayRaw}: no day is marked`, undefined, true);
+            add('SBN-CALENDAR-OPTION', `today must be a date as year-month-day, not ${todayRaw}: no day is marked`, undefined, true);
     }
     // The entries: the limit, the dates, the order of the dates.
     const total = entriesIn.length, counted = entriesIn.slice(0, CAL_MAX_ENTRIES);
     if (total > CAL_MAX_ENTRIES) {
-        add('DDN-CALENDAR-LIMIT', `${total} entries are written: the limit is ${CAL_MAX_ENTRIES}, the other ${total - CAL_MAX_ENTRIES} are not drawn`, undefined, true);
+        add('SBN-CALENDAR-LIMIT', `${total} entries are written: the limit is ${CAL_MAX_ENTRIES}, the other ${total - CAL_MAX_ENTRIES} are not drawn`, undefined, true);
         notDrawn.push(`${calCount(total - CAL_MAX_ENTRIES)} past the limit of ${CAL_MAX_ENTRIES}, not drawn`);
     }
     const placed = [], ids = new Set();
     counted.forEach((e, i) => {
         const number = i + 1, raw = clean(e.title) || clean(e.elementTitle), title = raw || `Entry ${number}`;
         if (!raw)
-            add('DDN-CALENDAR-NAME', `Entry ${number} has no title`, e.key);
+            add('SBN-CALENDAR-NAME', `Entry ${number} has no title`, e.key);
         const id = clean(e.id);
         if (id) {
             if (ids.has(id))
-                add('DDN-CALENDAR-DUPLICATE', `Two entries have the id ${id}`, e.key);
+                add('SBN-CALENDAR-DUPLICATE', `Two entries have the id ${id}`, e.key);
             else
                 ids.add(id);
         }
         const sRaw = written(e.start), eRaw = written(e.end);
         let start, end, ok = true;
         if (!sRaw) {
-            add('DDN-CALENDAR-DATE', `${title} has no start`, e.key, false, true);
+            add('SBN-CALENDAR-DATE', `${title} has no start`, e.key, false, true);
             notDrawn.push(`${title}: no start written, not drawn`);
             ok = false;
         }
         else if ((start = calParseDate(e.start)) === undefined) {
-            add('DDN-CALENDAR-DATE', `The start of ${title} must be a date as year-month-day, not ${sRaw}`, e.key, true);
+            add('SBN-CALENDAR-DATE', `The start of ${title} must be a date as year-month-day, not ${sRaw}`, e.key, true);
             notDrawn.push(`${title}: the start ${sRaw} is not a date, not drawn`);
             ok = false;
         }
         if (eRaw && (end = calParseDate(e.end)) === undefined) {
-            add('DDN-CALENDAR-DATE', `The end of ${title} must be a date as year-month-day, not ${eRaw}`, e.key, true);
+            add('SBN-CALENDAR-DATE', `The end of ${title} must be a date as year-month-day, not ${eRaw}`, e.key, true);
             notDrawn.push(`${title}: the end ${eRaw} is not a date, not drawn`);
             ok = false;
         }
         if (ok && start !== undefined && end !== undefined && end <= start) {
-            add('DDN-CALENDAR-ORDER', `The end ${calIso(end)} of ${title} is not after its start ${calIso(start)}: the end is the first day after the entry`, e.key, true);
+            add('SBN-CALENDAR-ORDER', `The end ${calIso(end)} of ${title} is not after its start ${calIso(start)}: the end is the first day after the entry`, e.key, true);
             notDrawn.push(`${title}: the end ${calIso(end)} is not after the start ${calIso(start)}, not drawn`);
             ok = false;
         }
@@ -122,14 +122,14 @@ export function computeCalendar(entriesIn, options) {
             placed.push({ input: e, number, title, start, last: end === undefined ? start : end - 1 });
     });
     if (!total)
-        add('DDN-CALENDAR-EMPTY', 'No entry is written');
+        add('SBN-CALENDAR-EMPTY', 'No entry is written');
     // The month: the option, or the month of the earliest start.
     let month;
     const monthRaw = written(options.month);
     if (monthRaw) {
         month = calParseMonth(options.month);
         if (!month)
-            add('DDN-CALENDAR-MONTH', `month must be written year-month with a month from 01 to 12, for example 2026-03, not ${monthRaw}`, undefined, true);
+            add('SBN-CALENDAR-MONTH', `month must be written year-month with a month from 01 to 12, for example 2026-03, not ${monthRaw}`, undefined, true);
     }
     if (!month && placed.length) {
         const [y, m] = calCivil(Math.min(...placed.map(p => p.start)));

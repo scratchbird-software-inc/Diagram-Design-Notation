@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:fishbone"
     with
@@ -4636,7 +4636,7 @@ view "crud" as "matrix.crud@1"
                 value "metadata.x_assignment.code"
 
 
-view "responsibility_graph" as "ddn@1"
+view "responsibility_graph" as "sbn@1"
     with
         id "responsibility_graph"
         title "05 / Same assignments as a graph"
@@ -8805,7 +8805,7 @@ view "chen_extended" as "chen.binary@2"
             id "appearance:chen_extended:meridian.quality.notations::chen.contains"
 
 
-view "erd_shared" as "ddn@1"
+view "erd_shared" as "sbn@1"
     with
         id "erd_shared"
         title "19 / Same entity definitions as cards"

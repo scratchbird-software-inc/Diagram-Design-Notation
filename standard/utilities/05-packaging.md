@@ -11,11 +11,11 @@ Each utility MUST have two distributions built from the same implementation:
 
 A static web host can serve the ESM distribution; that does not require an application backend. It is not the direct-from-disk distribution: browser module loading under `file://` has origin/CORS restrictions. The bundled HTML avoids external module imports and local fetch dependencies. [MDN module guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
 
-Publish `ddn-viewer`, `ddn-visual-designer` and `ddn-verifier` as public entries. The designer depends on the viewer; the viewer uses the verifier; a headless verifier imports neither. Shared internal packages can be bundled together without exposing every helper as a public compatibility commitment. The declarations in `contracts/` specify the proposed interface, not executable libraries. Existing public APIs need not be preserved.
+Publish `sbn-viewer`, `sbn-visual-designer` and `sbn-verifier` as public entries. The designer depends on the viewer; the viewer uses the verifier; a headless verifier imports neither. Shared internal packages can be bundled together without exposing every helper as a public compatibility commitment. The declarations in `contracts/` specify the proposed interface, not executable libraries. Existing public APIs need not be preserved.
 
 ## Pack boundaries
 
-Each exact retained profile has a route in [profile-routing.json](contracts/profile-routing.json). Method IDs and profile IDs are taken from the reconciled codex, not inferred from a renderer name. Sharing a graph renderer never merges UML, Chen, electrical or DDN rules.
+Each exact retained profile has a route in [profile-routing.json](contracts/profile-routing.json). Method IDs and profile IDs are taken from the reconciled codex, not inferred from a renderer name. Sharing a graph renderer never merges UML, Chen, electrical or SBN rules.
 
 Every route consists of:
 
@@ -26,7 +26,7 @@ Every route consists of:
 
 These are proposed packaging routes. A route is not evidence that its implementation exists. `profile-routing.json` retains the source-contract pointer, scope, exclusions, rule list and regression-suite references so that a generic renderer cannot be mistaken for complete support.
 
-The **native distribution** contains `ddn@1`, `mindmap.basic@1`, `concept.map@1` and `table.records@1`, with native draft/table/note handling, shared surfaces and native workarea navigation. Native ERD uses the native DDN catalogue/element contracts; it must not inherit Chen or crow's-foot constraints. Additional catalogue subtypes use their codex mappings and any required profile packs. Native-only packaging is not a restriction on the full standard.
+The **native distribution** contains `sbn@1`, `mindmap.basic@1`, `concept.map@1` and `table.records@1`, with native draft/table/note handling, shared surfaces and native workarea navigation. Native ERD uses the native SBN catalogue/element contracts; it must not inherit Chen or crow's-foot constraints. Additional catalogue subtypes use their codex mappings and any required profile packs. Native-only packaging is not a restriction on the full standard.
 
 The **complete offline distribution** includes all 224 retained profile descriptors, their rule and projection packs, and all required editor descriptors. Specialized exports remain separate capabilities unless bundled explicitly. Completeness means the bounded scope of each retained contract, not unrestricted conformance to every external notation standard.
 
@@ -34,7 +34,7 @@ Descriptors are generated from the authoritative codex at build time. Runtime bu
 
 ## Loading and extension ABI
 
-An installed pack declares `id`, pack version, utility ABI version, supported language/default versions, exact profiles, dependencies, capabilities and a manifest hash. Registration is explicit on a runtime. Duplicate incompatible IDs and dependency cycles are errors before activation. No script path or executable expression in DDN is automatically imported.
+An installed pack declares `id`, pack version, utility ABI version, supported language/default versions, exact profiles, dependencies, capabilities and a manifest hash. Registration is explicit on a runtime. Duplicate incompatible IDs and dependency cycles are errors before activation. No script path or executable expression in SBN is automatically imported.
 
 An ESM host supplies trusted loaders through the registry. An offline distribution supplies already bundled factories. A missing pack produces a structured capability result and preserves source, identity and navigation; it does not silently substitute another profile. Installing a trusted compatible pack can resume pending work without reopening the document. Code loading and document loading are distinct host operations.
 

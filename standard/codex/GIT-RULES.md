@@ -32,7 +32,7 @@ Write a connector from the base commit to the first commit of a branch, and from
 the merge commit. A connector into the first commit of a branch is drawn down from the base and then
 along the new lane (which is empty before that commit); any other connector is drawn along the source
 lane and then across. A connector whose target comes before its source gives the warning
-`DDN-GIT-ORDER`.
+`SBN-GIT-ORDER`.
 
 ```
 view "release" as "git.history@1"
@@ -55,4 +55,4 @@ view "release" as "git.history@1"
 
 Reading a repository, commit hashes and dates, and rebase or cherry-pick marks.
 
-Gallery example: `website/examples/basics/123-git-history.ddn`.
+Gallery example: `website/examples/basics/123-git-history.sbnd`.

@@ -1,10 +1,10 @@
-version ddn-next-1
+version sbnd_v1.00
 
 view "The three identities and their pages" as mindmap.basic@1
     with
         id "identities"
         title "The three identities and their pages"
-    element "DDN website" as domain : "DDN website"
+    element "SBN website" as domain : "SBN website"
     element "Visual Library" as domain : "Visual Library"
     element "Design Studio" as domain : "Design Studio"
     element "Open Standard" as domain : "Open Standard"
@@ -22,18 +22,18 @@ view "The three identities and their pages" as mindmap.basic@1
     element "Open Standard: Rendering specification" as object : "Rendering specification"
     element "Open Standard: Docs" as object : "Docs"
     element "Open Standard: Licence" as object : "Licence"
-    connect "DDN website" to "Visual Library" as assoc
+    connect "SBN website" to "Visual Library" as assoc
     connect "Visual Library" to "Visual Library: Gallery" as assoc
     connect "Visual Library" to "Visual Library: Showcase" as assoc
     connect "Visual Library" to "Visual Library: Icons" as assoc
     connect "Visual Library" to "Visual Library: Features" as assoc
-    connect "DDN website" to "Design Studio" as assoc
+    connect "SBN website" to "Design Studio" as assoc
     connect "Design Studio" to "Design Studio: Tools" as assoc
     connect "Design Studio" to "Design Studio: Download" as assoc
     connect "Design Studio" to "Design Studio: Quick start" as assoc
     connect "Design Studio" to "Design Studio: Bring your diagrams" as assoc
     connect "Design Studio" to "Design Studio: Action" as assoc
-    connect "DDN website" to "Open Standard" as assoc
+    connect "SBN website" to "Open Standard" as assoc
     connect "Open Standard" to "Open Standard: Standard overview" as assoc
     connect "Open Standard" to "Open Standard: Reference" as assoc
     connect "Open Standard" to "Open Standard: Rendering specification" as assoc

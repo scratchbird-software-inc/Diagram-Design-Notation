@@ -1,4 +1,4 @@
-version ddn-next-1
+version sbnd_v1.00
 
 publication "publication:paper"
     with
@@ -55,35 +55,35 @@ publication "publication:screen"
             minimum_text 10.666666666666666
 
 
-element "ddn.examples.publication::model.source.order_id" as "field"
+element "sbn.examples.publication::model.source.order_id" as "field"
     with
-        id "ddn.examples.publication::model.source.order_id"
+        id "sbn.examples.publication::model.source.order_id"
         title "order_id"
         content
             parent
-                id "ddn.examples.publication::model.source"
+                id "sbn.examples.publication::model.source"
             ordinal 0
 
 
-element "ddn.examples.publication::model.source.amount" as "field"
+element "sbn.examples.publication::model.source.amount" as "field"
     with
-        id "ddn.examples.publication::model.source.amount"
+        id "sbn.examples.publication::model.source.amount"
         title "amount"
         content
             parent
-                id "ddn.examples.publication::model.source"
+                id "sbn.examples.publication::model.source"
             ordinal 1
 
 
-element "ddn.examples.publication::model.source" as "record"
+element "sbn.examples.publication::model.source" as "record"
     with
-        id "ddn.examples.publication::model.source"
+        id "sbn.examples.publication::model.source"
         title "Order input"
         members
             item
-                id "ddn.examples.publication::model.source.order_id"
+                id "sbn.examples.publication::model.source.order_id"
             item
-                id "ddn.examples.publication::model.source.amount"
+                id "sbn.examples.publication::model.source.amount"
         data
             columns
                 item
@@ -121,35 +121,35 @@ element "ddn.examples.publication::model.source" as "record"
                     item null
 
 
-element "ddn.examples.publication::model.validated.order_id" as "field"
+element "sbn.examples.publication::model.validated.order_id" as "field"
     with
-        id "ddn.examples.publication::model.validated.order_id"
+        id "sbn.examples.publication::model.validated.order_id"
         title "order_id"
         content
             parent
-                id "ddn.examples.publication::model.validated"
+                id "sbn.examples.publication::model.validated"
             ordinal 0
 
 
-element "ddn.examples.publication::model.validated.amount" as "field"
+element "sbn.examples.publication::model.validated.amount" as "field"
     with
-        id "ddn.examples.publication::model.validated.amount"
+        id "sbn.examples.publication::model.validated.amount"
         title "amount"
         content
             parent
-                id "ddn.examples.publication::model.validated"
+                id "sbn.examples.publication::model.validated"
             ordinal 1
 
 
-element "ddn.examples.publication::model.validated" as "record"
+element "sbn.examples.publication::model.validated" as "record"
     with
-        id "ddn.examples.publication::model.validated"
+        id "sbn.examples.publication::model.validated"
         title "Accepted order"
         members
             item
-                id "ddn.examples.publication::model.validated.order_id"
+                id "sbn.examples.publication::model.validated.order_id"
             item
-                id "ddn.examples.publication::model.validated.amount"
+                id "sbn.examples.publication::model.validated.amount"
         data
             columns
                 item
@@ -187,31 +187,31 @@ element "ddn.examples.publication::model.validated" as "record"
                     item null
 
 
-relation "ddn.examples.publication::model.check" as "flow"
+relation "sbn.examples.publication::model.check" as "flow"
     with
-        id "ddn.examples.publication::model.check"
+        id "sbn.examples.publication::model.check"
         title "Validated input"
         endpoints
             item
                 definition
-                    id "ddn.examples.publication::model.source"
+                    id "sbn.examples.publication::model.source"
             item
                 definition
-                    id "ddn.examples.publication::model.validated"
+                    id "sbn.examples.publication::model.validated"
 
 
-view "paper" as "ddn@1"
+view "paper" as "sbn@1"
     with
         id "paper"
         title "A4 / explicit minimum text"
         selection
             include
                 item
-                    id "ddn.examples.publication::model.source"
+                    id "sbn.examples.publication::model.source"
                 item
-                    id "ddn.examples.publication::model.validated"
+                    id "sbn.examples.publication::model.validated"
                 item
-                    id "ddn.examples.publication::model.check"
+                    id "sbn.examples.publication::model.check"
         layout
             algorithm "layered"
             gap 80
@@ -228,9 +228,9 @@ view "paper" as "ddn@1"
         publication
             id "publication:paper"
 
-    use "ddn.examples.publication::model.source" named "appearance:paper:ddn.examples.publication::model.source"
+    use "sbn.examples.publication::model.source" named "appearance:paper:sbn.examples.publication::model.source"
         with
-            id "appearance:paper:ddn.examples.publication::model.source"
+            id "appearance:paper:sbn.examples.publication::model.source"
             body "title"
             column_visibility
                 field "shown"
@@ -242,9 +242,9 @@ view "paper" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.publication::model.validated" named "appearance:paper:ddn.examples.publication::model.validated"
+    use "sbn.examples.publication::model.validated" named "appearance:paper:sbn.examples.publication::model.validated"
         with
-            id "appearance:paper:ddn.examples.publication::model.validated"
+            id "appearance:paper:sbn.examples.publication::model.validated"
             body "title"
             column_visibility
                 field "shown"
@@ -256,23 +256,23 @@ view "paper" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.publication::model.check" named "appearance:paper:ddn.examples.publication::model.check"
+    use "sbn.examples.publication::model.check" named "appearance:paper:sbn.examples.publication::model.check"
         with
-            id "appearance:paper:ddn.examples.publication::model.check"
+            id "appearance:paper:sbn.examples.publication::model.check"
 
 
-view "screen" as "ddn@1"
+view "screen" as "sbn@1"
     with
         id "screen"
         title "Content-sized / same semantic model"
         selection
             include
                 item
-                    id "ddn.examples.publication::model.source"
+                    id "sbn.examples.publication::model.source"
                 item
-                    id "ddn.examples.publication::model.validated"
+                    id "sbn.examples.publication::model.validated"
                 item
-                    id "ddn.examples.publication::model.check"
+                    id "sbn.examples.publication::model.check"
         layout
             algorithm "layered"
             gap 80
@@ -283,9 +283,9 @@ view "screen" as "ddn@1"
         publication
             id "publication:screen"
 
-    use "ddn.examples.publication::model.source" named "appearance:screen:ddn.examples.publication::model.source"
+    use "sbn.examples.publication::model.source" named "appearance:screen:sbn.examples.publication::model.source"
         with
-            id "appearance:screen:ddn.examples.publication::model.source"
+            id "appearance:screen:sbn.examples.publication::model.source"
             body "columns"
             column_visibility
                 field "shown"
@@ -297,9 +297,9 @@ view "screen" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.publication::model.validated" named "appearance:screen:ddn.examples.publication::model.validated"
+    use "sbn.examples.publication::model.validated" named "appearance:screen:sbn.examples.publication::model.validated"
         with
-            id "appearance:screen:ddn.examples.publication::model.validated"
+            id "appearance:screen:sbn.examples.publication::model.validated"
             body "columns"
             column_visibility
                 field "shown"
@@ -311,6 +311,6 @@ view "screen" as "ddn@1"
             table
                 header false
 
-    use "ddn.examples.publication::model.check" named "appearance:screen:ddn.examples.publication::model.check"
+    use "sbn.examples.publication::model.check" named "appearance:screen:sbn.examples.publication::model.check"
         with
-            id "appearance:screen:ddn.examples.publication::model.check"
+            id "appearance:screen:sbn.examples.publication::model.check"

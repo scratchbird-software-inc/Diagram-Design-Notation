@@ -1,8 +1,8 @@
-DDN RECIPE process.performance@1: Process performance
+SBN RECIPE process.performance@1: Process performance
 USE FOR: How long do cases and activities take, from the start and finish times in an event log?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Claims as process.performance@1
     element E1 as object
@@ -31,4 +31,4 @@ NOTES:
 - A duration exists only for an event with both `start` and `at`. Without a start the activity says "not measured": nothing is estimated and no bottleneck is named.
 - Limits: 500 events, 60 cases, 30 activities. A missing value is a warning while drafting and an error in a review.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

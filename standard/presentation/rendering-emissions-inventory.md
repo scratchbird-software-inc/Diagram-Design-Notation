@@ -68,7 +68,7 @@ Fills and outlines are the ones named above; no colour carries a meaning (nothin
 
 ## 7. Limits
 
-More than 40 activities or 20 factors is an error (`DDN-EMISSIONS-LIMIT`): the first 40 and 20 are drawn and counted, the others are written under `Not counted` and are in no number. A use link that ends at an element that is not counted (the 41st activity, say) is written there too, as a use link that does not run from an activity to a factor. At most 12 + 3 digits in an amount and 6 + 6 in a factor value make every product a whole number of at most 27 digits.
+More than 40 activities or 20 factors is an error (`SBN-EMISSIONS-LIMIT`): the first 40 and 20 are drawn and counted, the others are written under `Not counted` and are in no number. A use link that ends at an element that is not counted (the 41st activity, say) is written there too, as a use link that does not run from an activity to a factor. At most 12 + 3 digits in an amount and 6 + 6 in a factor value make every product a whole number of at most 27 digits.
 
 ## 8. Notes of the drawing
 
@@ -78,4 +78,4 @@ A note element stands to the right of the widest block (`x = 32 + wide + 24`), 2
 
 Case `emissions-worked` (caption `3 activities, 2 factors`, 196 wide). **The boundary**: the heading at `y = 108`, the panel at `y = 129` (640 by 57, three lines), the words at `y = 190`. **The activities**: the heading at `y = 220`, the header row at 241 (26 high), the rows at 267 (42 high: the evidence of the first activity wraps to two lines), 309 and 337 (28 high). The columns are 64, 105, 64, 102, 198, 79, 72 and 240 wide, the table 924.
 **The totals**: the heading at `y = 381`, the header row at 402, the rows at 428, 456, 484 and 512 (28 high), the table 386 wide. **The factors**: the heading at `y = 556`, the header row at 577, the rows at 603 and 631, the table 665 wide. **The list** `How it is computed` at `y = 675`, 924 wide and 69 high. No other list is drawn.
-The test `project/tests/ddn/verification/rendering-emissions.test.mjs` recomputes these numbers from the cases, with a model written from this chapter, and finds every item in the committed scenes.
+The test `project/tests/sbn/verification/rendering-emissions.test.mjs` recomputes these numbers from the cases, with a model written from this chapter, and finds every item in the committed scenes.

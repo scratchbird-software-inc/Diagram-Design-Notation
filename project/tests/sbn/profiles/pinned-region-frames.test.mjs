@@ -5,15 +5,15 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {sourceSet} from './fixtures.mjs';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const load = name => import(pathToFileURL(resolve(output, `ddn/packages/${name}/src/index.js`)));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const load = name => import(pathToFileURL(resolve(output, `sbn/packages/${name}/src/index.js`)));
 const {createRuntime, createCompleteRuntimeOptions} = await load('runtime');
 const {projectSnapshot} = await load('presentation');
 const {resolveProperties} = await load('defaults');
 
-const source = (pinned) => `version ddn-next-1
+const source = (pinned) => `version sbnd_v1.00
 
-view "Groups" as ddn@1
+view "Groups" as sbn@1
     with
 ${pinned ? '        layout\n            algorithm "manual"\n            routing "orthogonal"\n' : ''}        regions
             item

@@ -13,12 +13,12 @@ before(async()=>{
     browser=await chromium.launch({headless:true,env:galleryFontEnvironment()});
     page=await (await browser.newContext({viewport:{width:1600,height:1000}})).newPage();
     await page.goto(pathToFileURL(join(site,'tools/index.html')).href);
-    await page.waitForFunction(()=>!!window.DDN);
-    await page.evaluate(async()=>{const resources=await window.DDN_LOAD_FONTS();await Promise.all(resources.map(async r=>document.fonts.add(await new FontFace(r.family,'url('+JSON.stringify(r.dataURL)+')',{weight:r.weight,style:r.style??'normal'}).load())));await document.fonts.ready;});
+    await page.waitForFunction(()=>!!window.SBN);
+    await page.evaluate(async()=>{const resources=await window.SBN_LOAD_FONTS();await Promise.all(resources.map(async r=>document.fonts.add(await new FontFace(r.family,'url('+JSON.stringify(r.dataURL)+')',{weight:r.weight,style:r.style??'normal'}).load())));await document.fonts.ready;});
     await page.evaluate(()=>{
         const target=document.createElement('main');target.style.cssText='position:fixed;inset:0;background:white;z-index:1000';document.body.append(target);
-        const runtime=DDN.createRuntime(DDN.createBrowserRuntimeOptions()),viewer=DDN.createViewer(target,{runtime});
-        window.g={runtime,viewer,handle:DDN.getViewerHandle(viewer)};
+        const runtime=SBN.createRuntime(SBN.createBrowserRuntimeOptions()),viewer=SBN.createViewer(target,{runtime});
+        window.g={runtime,viewer,handle:SBN.getViewerHandle(viewer)};
     });
 });
 after(async()=>{await browser?.close();});
@@ -28,7 +28,7 @@ for(const name of readdirSync(dir).filter(f=>f.endsWith('.txt'))){
         const text=/EXAMPLE:\n([\s\S]*?)\nNOTES:\n/.exec(readFileSync(join(dir,name),'utf8'))[1]+'\n';
         const result=await page.evaluate(async text=>{
             const f=window.g;
-            await f.viewer.open({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+            await f.viewer.open({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
             await f.handle.whenRendered();
             const ref=f.handle.scene().views[0]?.ref;
             if(!ref)return{error:'no view'};

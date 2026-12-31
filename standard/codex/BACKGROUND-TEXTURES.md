@@ -1,6 +1,6 @@
 # Background textures
 
-The owner-requested texture extension belongs to the unreleased `ddn-next-1`
+The owner-requested texture extension belongs to the unreleased `sbnd_v1.00`
 candidate. `background.texture` is available on workareas, shared definitions,
 appearances, view definitions, placed views and documents. It is an optional
 procedural layer over the existing `background.color`; it does not replace that
@@ -15,7 +15,7 @@ element Idea as note
             kind paper
             color "#9b7952"
             seed 42
-view Workshop as ddn@1
+view Workshop as sbn@1
     use Idea
 ```
 
@@ -25,7 +25,7 @@ defaults. All members may be omitted:
 | Member | Values | Default |
 | --- | --- | --- |
 | `kind` | `paper`, `linen`, `grid`, `dots` | `paper` |
-| `color` | standard DDN colour | `#725d43` |
+| `color` | standard SBN colour | `#725d43` |
 | `opacity` | 0–1 | 0.12 |
 | `scale` | 4–128 logical pixels per tile | 32 |
 | `seed` | integer 0–2147483647 | 1 |
@@ -45,8 +45,8 @@ definition. Workarea settings apply to that surface; shared defaults can target
 items or views separately. The CSS hook is:
 
 ```css
-.method-ddn.subtype-discussion.role-note {
-    --ddn-background-texture: {"kind":"paper","color":"#9b7952","opacity":0.12,"scale":32,"seed":42};
+.method-sbn.subtype-discussion.role-note {
+    --sbn-background-texture: {"kind":"paper","color":"#9b7952","opacity":0.12,"scale":32,"seed":42};
 }
 ```
 

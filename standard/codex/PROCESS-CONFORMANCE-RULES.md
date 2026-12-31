@@ -44,21 +44,21 @@ The picture counts the cases with each result. **The caption** reads `s states, 
 
 | Code | Level | Meaning |
 |---|---|---|
-| `DDN-PCONFORMANCE-TITLE` | draft warning, review error | the view has no title |
-| `DDN-PCONFORMANCE-KIND` | error | a kind that is not `event` or `state` |
-| `DDN-PCONFORMANCE-KIND` | draft warning, review error | an element with no kind (it is not drawn and is listed) |
-| `DDN-PCONFORMANCE-KIND` | warning | a field that the kind does not use (it is listed) |
-| `DDN-PCONFORMANCE-EVENT` | draft warning, review error | an event with no `case`, no `activity` or no `at` (it is not read and is listed) |
-| `DDN-PCONFORMANCE-EVENT` | error | a time that cannot be read (including a date that does not exist), a `start` that cannot be read or is after `at`, and the limits: more than 500 events, 60 cases or 30 distinct activities (the event is not read and is listed) |
-| `DDN-PCONFORMANCE-EVENT` | warning | the title of an event (not used; listed) |
-| `DDN-PCONFORMANCE-STATE` | draft warning, review error | a state with no title (it is left out and listed) |
-| `DDN-PCONFORMANCE-STATE` | error | two states with one title; an `initial` or a `final` that is not `yes`; more than 16 states (the state is left out and listed) |
-| `DDN-PCONFORMANCE-MODEL` | draft warning, review error | events but no state; states but no initial state (no case is replayed); states but no final state |
-| `DDN-PCONFORMANCE-MODEL` | error | more than one initial state (no case is replayed) |
-| `DDN-PCONFORMANCE-STEP` | draft warning, review error | a step with no `activity` (it is not read and is listed) |
-| `DDN-PCONFORMANCE-STEP` | error | a step that does not go from a state to a state (an end that is not a state read); a kind other than `step`; two steps from one state with one activity; more than 40 steps (each such step is not read and is listed) |
-| `DDN-PCONFORMANCE-OUTSIDE` | error | an element inside an element |
-| `DDN-PCONFORMANCE-EMPTY` | warning | nothing written |
+| `SBN-PCONFORMANCE-TITLE` | draft warning, review error | the view has no title |
+| `SBN-PCONFORMANCE-KIND` | error | a kind that is not `event` or `state` |
+| `SBN-PCONFORMANCE-KIND` | draft warning, review error | an element with no kind (it is not drawn and is listed) |
+| `SBN-PCONFORMANCE-KIND` | warning | a field that the kind does not use (it is listed) |
+| `SBN-PCONFORMANCE-EVENT` | draft warning, review error | an event with no `case`, no `activity` or no `at` (it is not read and is listed) |
+| `SBN-PCONFORMANCE-EVENT` | error | a time that cannot be read (including a date that does not exist), a `start` that cannot be read or is after `at`, and the limits: more than 500 events, 60 cases or 30 distinct activities (the event is not read and is listed) |
+| `SBN-PCONFORMANCE-EVENT` | warning | the title of an event (not used; listed) |
+| `SBN-PCONFORMANCE-STATE` | draft warning, review error | a state with no title (it is left out and listed) |
+| `SBN-PCONFORMANCE-STATE` | error | two states with one title; an `initial` or a `final` that is not `yes`; more than 16 states (the state is left out and listed) |
+| `SBN-PCONFORMANCE-MODEL` | draft warning, review error | events but no state; states but no initial state (no case is replayed); states but no final state |
+| `SBN-PCONFORMANCE-MODEL` | error | more than one initial state (no case is replayed) |
+| `SBN-PCONFORMANCE-STEP` | draft warning, review error | a step with no `activity` (it is not read and is listed) |
+| `SBN-PCONFORMANCE-STEP` | error | a step that does not go from a state to a state (an end that is not a state read); a kind other than `step`; two steps from one state with one activity; more than 40 steps (each such step is not read and is listed) |
+| `SBN-PCONFORMANCE-OUTSIDE` | error | an element inside an element |
+| `SBN-PCONFORMANCE-EMPTY` | warning | nothing written |
 
 **A missing value is a warning while the file is a draft and an error in a review; a wrong value is an error everywhere.** There is no diagnostic about how many cases conform, how long a case took, how good a process is, or about a state that no step reaches: the picture shows what was written.
 

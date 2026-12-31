@@ -1,8 +1,8 @@
-DDN RECIPE adr.log@1: Decision log
+SBN RECIPE adr.log@1: Decision log
 USE FOR: Which technical decisions were made, why, what else was considered, and which later decision replaced which?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Log as adr.log@1
     with
@@ -32,4 +32,4 @@ NOTES:
 - `connect NEWER to OLDER as sysml.trace` means newer supersedes older; mark the older one `superseded`. Never edit an old record: write a new one.
 - Warnings: no log name, no context, decided record with no decision, status and links that disagree.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

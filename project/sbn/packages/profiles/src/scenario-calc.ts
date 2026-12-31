@@ -12,7 +12,7 @@ export interface ScenarioObjectInput {
     readonly key: string; readonly title: string; readonly kind?: unknown; readonly name?: unknown; readonly formula?: unknown; readonly value?: unknown; readonly unit?: unknown; readonly note?: unknown;
     readonly input?: unknown; readonly from?: unknown; readonly to?: unknown; readonly step?: unknown; readonly points?: unknown; readonly calc?: unknown; readonly tool?: unknown; readonly plot?: unknown; readonly members?: readonly string[];
 }
-export type ScenarioCode = 'DDN-SCENARIO-KIND' | 'DDN-SCENARIO-INPUT' | 'DDN-SCENARIO-CALC' | 'DDN-SCENARIO-EVAL' | 'DDN-SCENARIO-SCENARIO' | 'DDN-SCENARIO-OVERRIDE' | 'DDN-SCENARIO-SWEEP' | 'DDN-SCENARIO-OBSERVED' | 'DDN-SCENARIO-OUTSIDE' | 'DDN-SCENARIO-EMPTY';
+export type ScenarioCode = 'SBN-SCENARIO-KIND' | 'SBN-SCENARIO-INPUT' | 'SBN-SCENARIO-CALC' | 'SBN-SCENARIO-EVAL' | 'SBN-SCENARIO-SCENARIO' | 'SBN-SCENARIO-OVERRIDE' | 'SBN-SCENARIO-SWEEP' | 'SBN-SCENARIO-OBSERVED' | 'SBN-SCENARIO-OUTSIDE' | 'SBN-SCENARIO-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface ScenarioIssue { readonly code: ScenarioCode; readonly message: string; readonly key?: string | undefined; readonly error?: boolean | undefined; readonly incomplete?: boolean | undefined }
 export interface ScenarioInput { readonly key: string; readonly name: string; readonly label: string; readonly written: string; readonly value: number; readonly unit: string }
@@ -46,9 +46,9 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
     const issues: ScenarioIssue[] = [], add = (code: ScenarioCode, message: string, key?: string, error?: boolean, incomplete?: boolean) => issues.push({ code, message, key, error, incomplete });
     const notDrawn: string[] = [], notes: string[] = [], missing = (v: unknown) => text(v) === '';
     const containerKeys = new Set(containersIn.map(c => c.key)), objectKeys = new Set(objectsIn.map(o => o.key)), byKey = new Map(objectsIn.map(o => [o.key, o] as const));
-    for (const c of containersIn) { const kind = text(c.kind); if (kind && kind !== 'scenario') add('DDN-SCENARIO-KIND', 'A scenario kind must be scenario', c.key, true); }
+    for (const c of containersIn) { const kind = text(c.kind); if (kind && kind !== 'scenario') add('SBN-SCENARIO-KIND', 'A scenario kind must be scenario', c.key, true); }
     // The nesting: a scenario inside a scenario, an object inside an object (errors, flagged once). The first scenario that lists an object holds it.
-    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('DDN-SCENARIO-OUTSIDE', message, k, true); } };
+    const flagged = new Set<string>(), flag = (k: string, message: string) => { if (!flagged.has(k)) { flagged.add(k); add('SBN-SCENARIO-OUTSIDE', message, k, true); } };
     for (const c of containersIn) for (const m of c.members) if (containerKeys.has(m)) flag(m, 'No scenario inside a scenario');
     for (const o of objectsIn) for (const m of o.members ?? []) if (containerKeys.has(m) || objectKeys.has(m)) flag(m, 'No object inside an object');
     const holder = new Map<string, string>();
@@ -57,8 +57,8 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
     const kinds = new Map<string, string>(), KNOWN = ['input', 'calc', 'sweep', 'override', 'observed'];
     objectsIn.forEach(o => {
         const kind = text(o.kind), label = text(o.title) || text(o.name) || 'Untitled', inside = holder.has(o.key);
-        if (kind === '') { add('DDN-SCENARIO-KIND', 'This element needs a kind (input, calc, sweep, override or observed)', o.key, false, true); notDrawn.push(`No kind written: ${label}`); }
-        else if (!KNOWN.includes(kind)) { add('DDN-SCENARIO-KIND', 'An element kind must be input, calc, sweep, override or observed', o.key, true); notDrawn.push(`${label} (kind written: ${kind})`); }
+        if (kind === '') { add('SBN-SCENARIO-KIND', 'This element needs a kind (input, calc, sweep, override or observed)', o.key, false, true); notDrawn.push(`No kind written: ${label}`); }
+        else if (!KNOWN.includes(kind)) { add('SBN-SCENARIO-KIND', 'An element kind must be input, calc, sweep, override or observed', o.key, true); notDrawn.push(`${label} (kind written: ${kind})`); }
         else if (inside && kind !== 'override' && kind !== 'observed') { flag(o.key, `A ${kind} must not stand inside a scenario`); notDrawn.push(`Inside a scenario, not read as ${kind}: ${label}`); }
         else if (!inside && kind === 'override') { flag(o.key, 'An override must stand inside a scenario'); notDrawn.push(`Outside every scenario, not read as an override: ${label}`); }
         else kinds.set(o.key, kind);
@@ -67,7 +67,7 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
     const inputs: ScenarioInput[] = [], pending = new Set<string>(), calcs: ScenarioCalc[] = [], names = new Set<string>(), inputAt = new Map<string, number>(), calcAt = new Map<string, number>();
     const asts: (ExprNode | undefined)[] = [], structural = new Map<string, string>();
     const claim = (o: ScenarioObjectInput, what: string): string | undefined => {
-        const name = text(o.name), label = text(o.title) || name || 'Untitled', code: ScenarioCode = what === 'input' ? 'DDN-SCENARIO-INPUT' : 'DDN-SCENARIO-CALC';
+        const name = text(o.name), label = text(o.title) || name || 'Untitled', code: ScenarioCode = what === 'input' ? 'SBN-SCENARIO-INPUT' : 'SBN-SCENARIO-CALC';
         if (!name) { add(code, `This ${what} needs a name`, o.key, false, true); notDrawn.push(`An ${what} with no name: ${label}`); return undefined; }
         if (!NAME.test(name)) { add(code, `A name is letters, digits and underscores and does not start with a digit: ${name}`, o.key, true); notDrawn.push(`${what[0]!.toUpperCase() + what.slice(1)} not read: ${name} is not a valid name`); return undefined; }
         if (names.has(name)) { add(code, `The name ${name} is used twice (inputs and calculations share their names)`, o.key, true); notDrawn.push(`${what[0]!.toUpperCase() + what.slice(1)} left out (the name ${name} is already used): ${label}`); return undefined; }
@@ -76,9 +76,9 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
     for (const o of objectsIn) {
         if (kinds.get(o.key) === 'input') {
             const name = claim(o, 'input'); if (name === undefined) continue;
-            if (missing(o.value)) { add('DDN-SCENARIO-INPUT', `The input ${name} needs a value`, o.key, false, true); notDrawn.push(`Input left out (no value): ${name}`); pending.add(name); continue; }
+            if (missing(o.value)) { add('SBN-SCENARIO-INPUT', `The input ${name} needs a value`, o.key, false, true); notDrawn.push(`Input left out (no value): ${name}`); pending.add(name); continue; }
             const x = read(o.value);
-            if (x === undefined) { add('DDN-SCENARIO-INPUT', `The value of ${name} is not a number: ${text(o.value)}`, o.key, true); notDrawn.push(`Input left out (not a number: ${text(o.value)}): ${name}`); pending.add(name); continue; }
+            if (x === undefined) { add('SBN-SCENARIO-INPUT', `The value of ${name} is not a number: ${text(o.value)}`, o.key, true); notDrawn.push(`Input left out (not a number: ${text(o.value)}): ${name}`); pending.add(name); continue; }
             inputAt.set(name, inputs.length); inputs.push({ key: o.key, name, label: text(o.title), written: text(o.value), value: x, unit: text(o.unit) });
             if (text(o.note)) notes.push(`${name}: ${text(o.note)}`);
         }
@@ -89,16 +89,16 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
         const formula = text(o.formula);
         calcAt.set(name, calcs.length); calcs.push({ key: o.key, name, label: text(o.title), formula, unit: text(o.unit) }); asts.push(undefined);
         if (text(o.note)) notes.push(`${name}: ${text(o.note)}`);
-        if (!formula) { add('DDN-SCENARIO-CALC', `The calculation ${name} needs a formula`, o.key, false, true); structural.set(name, 'it has no formula'); continue; }
+        if (!formula) { add('SBN-SCENARIO-CALC', `The calculation ${name} needs a formula`, o.key, false, true); structural.set(name, 'it has no formula'); continue; }
         const parsed = parseExpression(formula);
-        if (!parsed.ok) { add('DDN-SCENARIO-CALC', `The formula of ${name} does not read (at character ${parsed.error.position}): ${parsed.error.message}`, o.key, true); structural.set(name, `its formula does not read: ${parsed.error.message}`); continue; }
+        if (!parsed.ok) { add('SBN-SCENARIO-CALC', `The formula of ${name} does not read (at character ${parsed.error.position}): ${parsed.error.message}`, o.key, true); structural.set(name, `its formula does not read: ${parsed.error.message}`); continue; }
         asts[calcs.length - 1] = parsed.ast;
     }
     // A formula that reads a symbol that is neither an input nor a calculation is an error; then a cycle among the rest is cut: every calculation on a cycle is not computed.
     calcs.forEach((c, i) => {
         const ast = asts[i]; if (!ast) return;
         const unknown = freeSymbols(ast).filter(s => !names.has(s));
-        if (unknown.length) { add('DDN-SCENARIO-CALC', `${c.name} reads ${unknown.join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} neither an input nor a calculation`, c.key, true); structural.set(c.name, `it reads ${unknown.join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} not defined`); asts[i] = undefined; }
+        if (unknown.length) { add('SBN-SCENARIO-CALC', `${c.name} reads ${unknown.join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} neither an input nor a calculation`, c.key, true); structural.set(c.name, `it reads ${unknown.join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} not defined`); asts[i] = undefined; }
     });
     let order: readonly string[] = [];
     for (;;) {
@@ -107,7 +107,7 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
         if (r.ok) { order = r.order; break; }
         const loop = r.cycle.slice(0, -1);
         for (const n of loop) { const i = calcAt.get(n)!; asts[i] = undefined; structural.set(n, `it is part of a cycle: ${r.cycle.join(' reads ')}`); }
-        add('DDN-SCENARIO-CALC', `A cycle: ${r.cycle.join(' reads ')}`, calcs[calcAt.get(loop[0]!)!]!.key, true);
+        add('SBN-SCENARIO-CALC', `A cycle: ${r.cycle.join(' reads ')}`, calcs[calcAt.get(loop[0]!)!]!.key, true);
     }
     for (const [n, why] of structural) notDrawn.push(`Calculation not computed: ${n} (${why})`);
     // One evaluation: the inputs written, some set to other values, in the order of dependencies. A calculation that fails is left out of the values, so those that read it come back unbound.
@@ -127,25 +127,25 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
     const scenarios: Sc[] = [], titles = new Map<string, number>();
     for (const c of containersIn) {
         const title = text(c.title);
-        if (!title) { add('DDN-SCENARIO-SCENARIO', 'This scenario has no title', c.key, false, true); notDrawn.push('A scenario with no title'); continue; }
-        if (titles.has(foldTitle(title))) add('DDN-SCENARIO-SCENARIO', `Two scenarios have the same title: ${title}`, c.key);
+        if (!title) { add('SBN-SCENARIO-SCENARIO', 'This scenario has no title', c.key, false, true); notDrawn.push('A scenario with no title'); continue; }
+        if (titles.has(foldTitle(title))) add('SBN-SCENARIO-SCENARIO', `Two scenarios have the same title: ${title}`, c.key);
         titles.set(foldTitle(title), scenarios.length);
         if (text(c.note)) notes.push(`${title}: ${text(c.note)}`);
         const set = new Map<string, string>(), sc: Sc = { title, key: c.key, set };
         for (const m of c.members) {
             const o = byKey.get(m); if (!o || kinds.get(m) !== 'override' || holder.get(m) !== c.key) continue;
             const input = text(o.input), written = text(o.value);
-            if (!input) { add('DDN-SCENARIO-OVERRIDE', `An override in ${title} needs an input`, m, false, true); notDrawn.push(`Override left out (no input) in ${title}`); continue; }
-            if (calcAt.has(input) && !inputAt.has(input)) { add('DDN-SCENARIO-OVERRIDE', `${input} is a calculation, not an input, so ${title} cannot set it`, m, true); notDrawn.push(`Override left out (${input} is a calculation) in ${title}`); continue; }
+            if (!input) { add('SBN-SCENARIO-OVERRIDE', `An override in ${title} needs an input`, m, false, true); notDrawn.push(`Override left out (no input) in ${title}`); continue; }
+            if (calcAt.has(input) && !inputAt.has(input)) { add('SBN-SCENARIO-OVERRIDE', `${input} is a calculation, not an input, so ${title} cannot set it`, m, true); notDrawn.push(`Override left out (${input} is a calculation) in ${title}`); continue; }
             if (pending.has(input)) { notDrawn.push(`Override left out (${input} has no value yet) in ${title}`); continue; }
-            if (!inputAt.has(input)) { add('DDN-SCENARIO-OVERRIDE', `${title} sets ${input}, which is not an input`, m, true); notDrawn.push(`Override left out (unknown input ${input}) in ${title}`); continue; }
-            if (!written) { add('DDN-SCENARIO-OVERRIDE', `The override of ${input} in ${title} needs a value`, m, false, true); notDrawn.push(`Override left out (no value) of ${input} in ${title}`); continue; }
-            if (read(written) === undefined) { add('DDN-SCENARIO-OVERRIDE', `The value of ${input} in ${title} is not a number: ${written}`, m, true); notDrawn.push(`Override left out (not a number: ${written}) of ${input} in ${title}`); continue; }
-            if (set.has(input)) { add('DDN-SCENARIO-OVERRIDE', `${title} sets ${input} twice`, m, true); notDrawn.push(`Override left out (${input} is set twice) in ${title}`); continue; }
+            if (!inputAt.has(input)) { add('SBN-SCENARIO-OVERRIDE', `${title} sets ${input}, which is not an input`, m, true); notDrawn.push(`Override left out (unknown input ${input}) in ${title}`); continue; }
+            if (!written) { add('SBN-SCENARIO-OVERRIDE', `The override of ${input} in ${title} needs a value`, m, false, true); notDrawn.push(`Override left out (no value) of ${input} in ${title}`); continue; }
+            if (read(written) === undefined) { add('SBN-SCENARIO-OVERRIDE', `The value of ${input} in ${title} is not a number: ${written}`, m, true); notDrawn.push(`Override left out (not a number: ${written}) of ${input} in ${title}`); continue; }
+            if (set.has(input)) { add('SBN-SCENARIO-OVERRIDE', `${title} sets ${input} twice`, m, true); notDrawn.push(`Override left out (${input} is set twice) in ${title}`); continue; }
             set.set(input, written);
             if (text(o.note)) notes.push(`${title}, ${input}: ${text(o.note)}`);
         }
-        if (!set.size) add('DDN-SCENARIO-SCENARIO', `The scenario ${title} sets no input, so it repeats the base`, c.key);
+        if (!set.size) add('SBN-SCENARIO-SCENARIO', `The scenario ${title} sets no input, so it repeats the base`, c.key);
         scenarios.push(sc);
     }
     // The observed values: outside every scenario they belong to the base column.
@@ -155,13 +155,13 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
             if (kinds.get(o.key) !== 'observed') continue;
             if ((scKey === undefined) === holder.has(o.key) || (scKey !== undefined && holder.get(o.key) !== scKey)) continue;
             const calc = text(o.calc), written = text(o.value), tool = text(o.tool);
-            if (!calc) { add('DDN-SCENARIO-OBSERVED', `An observed value in ${where} needs a calculation`, o.key, false, true); notDrawn.push(`Observed value left out (no calculation) in ${where}`); continue; }
-            if (!calcAt.has(calc)) { add('DDN-SCENARIO-OBSERVED', `The observed value names ${calc}, which is not a calculation`, o.key, true); notDrawn.push(`Observed value left out (${calc} is not a calculation) in ${where}`); continue; }
-            if (!written) { add('DDN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs a value`, o.key, false, true); notDrawn.push(`Observed value left out (no value) of ${calc} in ${where}`); continue; }
+            if (!calc) { add('SBN-SCENARIO-OBSERVED', `An observed value in ${where} needs a calculation`, o.key, false, true); notDrawn.push(`Observed value left out (no calculation) in ${where}`); continue; }
+            if (!calcAt.has(calc)) { add('SBN-SCENARIO-OBSERVED', `The observed value names ${calc}, which is not a calculation`, o.key, true); notDrawn.push(`Observed value left out (${calc} is not a calculation) in ${where}`); continue; }
+            if (!written) { add('SBN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs a value`, o.key, false, true); notDrawn.push(`Observed value left out (no value) of ${calc} in ${where}`); continue; }
             const value = read(written);
-            if (value === undefined) { add('DDN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} is not a number: ${written}`, o.key, true); notDrawn.push(`Observed value left out (not a number: ${written}) of ${calc} in ${where}`); continue; }
-            if (!tool) { add('DDN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs the name of the tool`, o.key, false, true); notDrawn.push(`Observed value left out (no tool) of ${calc} in ${where}`); continue; }
-            if (seen.has(calc)) { add('DDN-SCENARIO-OBSERVED', `${where} has two observed values for ${calc}`, o.key, true); notDrawn.push(`Observed value left out (a second one for ${calc}) in ${where}`); continue; }
+            if (value === undefined) { add('SBN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} is not a number: ${written}`, o.key, true); notDrawn.push(`Observed value left out (not a number: ${written}) of ${calc} in ${where}`); continue; }
+            if (!tool) { add('SBN-SCENARIO-OBSERVED', `The observed value of ${calc} in ${where} needs the name of the tool`, o.key, false, true); notDrawn.push(`Observed value left out (no tool) of ${calc} in ${where}`); continue; }
+            if (seen.has(calc)) { add('SBN-SCENARIO-OBSERVED', `${where} has two observed values for ${calc}`, o.key, true); notDrawn.push(`Observed value left out (a second one for ${calc}) in ${where}`); continue; }
             seen.set(calc, { written, value, tool });
             if (text(o.note)) notes.push(`${where === 'the base' ? 'Base' : where}, observed ${calc}: ${text(o.note)}`);
         }
@@ -173,7 +173,7 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
         for (const [n, w] of sc.set) values.set(n, read(w)!);
         const got = evaluateAll(values, (c, why, root) => {
             notDrawn.push(`${column ? sc.title : 'Base'}: ${c.name} not computed (${why})`);
-            if (root) add('DDN-SCENARIO-EVAL', `${c.name} cannot be computed ${column ? 'in ' + sc.title : 'in the base'}: ${why}`, c.key, true);
+            if (root) add('SBN-SCENARIO-EVAL', `${c.name} cannot be computed ${column ? 'in ' + sc.title : 'in the base'}: ${why}`, c.key, true);
         });
         const obs = observedOf(column, column ? sc.key : undefined);
         columns.push({
@@ -190,11 +190,11 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
         if (text(o.note)) notes.push(`${label}: ${text(o.note)}`);
         const input = text(o.input);
         let bad = false;
-        const fail = (message: string, why: string) => { add('DDN-SCENARIO-SWEEP', message, o.key, true); if (!bad) left(why); bad = true; };
-        const need = (v: unknown, what: string): boolean => { if (missing(v)) { add('DDN-SCENARIO-SWEEP', `${label} needs ${what}`, o.key, false, true); if (!bad) left(`${what} is not written`); bad = true; return false; } return true; };
+        const fail = (message: string, why: string) => { add('SBN-SCENARIO-SWEEP', message, o.key, true); if (!bad) left(why); bad = true; };
+        const need = (v: unknown, what: string): boolean => { if (missing(v)) { add('SBN-SCENARIO-SWEEP', `${label} needs ${what}`, o.key, false, true); if (!bad) left(`${what} is not written`); bad = true; return false; } return true; };
         const hasInput = need(o.input, 'an input'), hasFrom = need(o.from, 'from'), hasTo = need(o.to, 'to');
         const hasStep = !missing(o.step), hasPoints = !missing(o.points);
-        if (!hasStep && !hasPoints && !bad) { add('DDN-SCENARIO-SWEEP', `${label} needs step or points`, o.key, false, true); left('neither step nor points is written'); bad = true; }
+        if (!hasStep && !hasPoints && !bad) { add('SBN-SCENARIO-SWEEP', `${label} needs step or points`, o.key, false, true); left('neither step nor points is written'); bad = true; }
         if (hasStep && hasPoints) fail(`${label} writes both step and points; write one`, 'both step and points are written');
         if (hasInput && pending.has(input) && !bad) { left(`${input} has no value yet`); bad = true; }
         else if (hasInput && !inputAt.has(input)) fail(`${label} sweeps ${input}, which is not an input`, `${input} is not an input`);
@@ -233,7 +233,7 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
             rows.push([formatNumber(x), ...calcs.map((c, k) => { series[k]!.push(got.get(c.name)); return got.has(c.name) ? formatNumber(got.get(c.name)!) : 'n/a'; })]);
         });
         for (const [n, w] of why) {
-            if (w.root) add('DDN-SCENARIO-EVAL', `${label}: ${n} cannot be computed at ${w.count} of ${xs.length} points (first at ${w.first})`, o.key);
+            if (w.root) add('SBN-SCENARIO-EVAL', `${label}: ${n} cannot be computed at ${w.count} of ${xs.length} points (first at ${w.first})`, o.key);
             notDrawn.push(`${label}: ${n} not computed at ${w.count} of ${xs.length} points (first at ${w.first}); the cell reads n/a`);
         }
         const pk = plotWanted ? calcAt.get(plotWanted)! : calcs.findIndex((_, k) => asts[k] !== undefined);
@@ -243,7 +243,7 @@ export function computeScenarioCalc(containersIn: readonly ScenarioContainerInpu
             plotName: pk >= 0 ? calcs[pk]!.name + (calcs[pk]!.unit ? ` (${calcs[pk]!.unit})` : '') : '', plotX: xs, plotY: pk >= 0 ? series[pk]! : xs.map(() => undefined), xName: input + (inputs[inputAt.get(input)!]!.unit ? ` (${inputs[inputAt.get(input)!]!.unit})` : ''),
         });
     }
-    if (!inputs.length) add('DDN-SCENARIO-EMPTY', 'No input is written');
-    if (!calcs.length) add('DDN-SCENARIO-EMPTY', 'No calculation is written');
+    if (!inputs.length) add('SBN-SCENARIO-EMPTY', 'No input is written');
+    if (!calcs.length) add('SBN-SCENARIO-EMPTY', 'No calculation is written');
     return { inputs, calcs, columns, sweeps, scenarios: scenarios.length, notes, notDrawn, issues };
 }

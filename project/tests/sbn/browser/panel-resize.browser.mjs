@@ -6,9 +6,9 @@ import {resolve, join, relative} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const modules = resolve(root, '.work/builds/ddn/ddn/packages');
+const modules = resolve(root, '.work/builds/sbn/sbn/packages');
 const reports = resolve(root, '.work/reports/panel-resize');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const {chromium} = await import(pathToFileURL(join(tool, 'index.mjs')));
 let server, browser, origin;
 before(async () => {
@@ -37,7 +37,7 @@ async function session(t, {modal = true, touch = false, nativeWindow = false} = 
         window.colour = ui.colourField(form.body, 'Paper colour', '#123456');
         window.paints = []; colour.addEventListener('input', () => paints.push(colour.value));
         const detail = document.createElement('div'); detail.textContent = 'Scrollable contents '.repeat(500); form.body.append(detail);
-        const move = form.element.querySelector('.ddn-ui-dialog-move'); move.focus();
+        const move = form.element.querySelector('.sbn-ui-dialog-move'); move.focus();
     }, modal);
     // Place it near the top left, leaving room to grow from its lower-right corner.
     const move = page.getByRole('button', {name: 'Move Resize example', exact: true});
@@ -62,7 +62,7 @@ test('dialog grip resizes immediately with a fixed top-left and keeps footer, fi
     await dialog.getByLabel('Paper colour', {exact: true}).fill('#aabbcc');
     assert.equal(await page.evaluate(() => paints.at(-1)), '#aabbcc');
     const footer = await dialog.locator('footer').boundingBox();
-    await dialog.locator('.ddn-ui-dialog-body').evaluate(el => el.scrollTop = el.scrollHeight);
+    await dialog.locator('.sbn-ui-dialog-body').evaluate(el => el.scrollTop = el.scrollHeight);
     assert.deepEqual(await dialog.locator('footer').boundingBox(), footer);
     const button = await dialog.getByRole('button', {name: 'Close', exact: true}).boundingBox(), handle = await grip.boundingBox();
     assert.ok(button.x + button.width <= handle.x, 'Footer action does not overlap the grip');
@@ -108,7 +108,7 @@ test('floating panels keep their controls and remembered size across resize and 
         window.floating = ui.floatPanel(content, {title: 'Palette example', name: 'resize-test', width: 350, height: 300});
         document.querySelector('#dock').onclick = () => floating.dock();
     });
-    const panel = page.locator('.ddn-float'), move = panel.getByRole('button', {name: 'Move Palette example', exact: true});
+    const panel = page.locator('.sbn-float'), move = panel.getByRole('button', {name: 'Move Palette example', exact: true});
     for (let i = 0; i < 25; i++) await move.press('Shift+ArrowLeft');
     const grip = panel.getByRole('button', {name: 'Resize Palette example', exact: true}), before = await panel.boundingBox();
     await drag(page, grip, 100, 60); const after = await panel.boundingBox(); closeTo(after.width, before.width + 100); closeTo(after.height, before.height + 60);

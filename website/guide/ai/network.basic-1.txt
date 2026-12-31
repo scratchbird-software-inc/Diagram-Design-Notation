@@ -1,8 +1,8 @@
-DDN RECIPE network.basic@1: Network bus diagram
+SBN RECIPE network.basic@1: Network bus diagram
 USE FOR: Which machines and devices share the same network.
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Office as network.basic@1 : Office network
     element Office LAN as network.bus
@@ -21,4 +21,4 @@ NOTES:
 - Commonest mistake: connecting device to device (switch to router). That is rejected; attach each to the bus.
 - Leave out icons and asset files.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

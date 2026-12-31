@@ -4,8 +4,8 @@ import {join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
-const distribution = process.env.DDN_DDN_DISTRIBUTION ?? resolve(root, '.work/builds/ddn-distribution');
-const tool = process.env.DDN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
+const distribution = process.env.SBN_SBN_DISTRIBUTION ?? resolve(root, '.work/builds/sbn-distribution');
+const tool = process.env.SBN_PLAYWRIGHT_ROOT ?? resolve(root, '.work/tools/browser/node_modules/playwright');
 const {chromium} = await import(pathToFileURL(join(tool, 'index.mjs')));
 let browser;
 before(async () => {browser = await chromium.launch({headless: true});});
@@ -18,17 +18,17 @@ async function session(text, {writable = true, allowed = true} = {}) {
     const page = await context.newPage(); page.setDefaultTimeout(10000);
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(pathToFileURL(join(distribution, 'modular/designer.html')).href);
-    await page.waitForFunction(() => !!window.DDN?.createDesigner);
+    await page.waitForFunction(() => !!window.SBN?.createDesigner);
     await page.evaluate(async ({text, writable, allowed}) => {
         const host = document.createElement('main'); host.id = 'reflow-fixture';
         host.style.cssText = 'position:fixed;inset:0;z-index:10000;background:white'; document.body.append(host);
-        const runtime = DDN.createRuntime(DDN.createBrowserRuntimeOptions());
-        const viewer = DDN.createViewer(host, {runtime});
-        const opened = await viewer.open({entry: 'main.ddn', files: [{id: 'main.ddn', text, revision: 'one', encoding: 'utf-8', writable}]});
+        const runtime = SBN.createRuntime(SBN.createBrowserRuntimeOptions());
+        const viewer = SBN.createViewer(host, {runtime});
+        const opened = await viewer.open({entry: 'main.sbnd', files: [{id: 'main.sbnd', text, revision: 'one', encoding: 'utf-8', writable}]});
         if (!opened.snapshot) throw Error(JSON.stringify(opened.diagnostics));
-        const handle = DDN.getViewerHandle(viewer);
+        const handle = SBN.getViewerHandle(viewer);
         await handle.whenRendered();
-        const designer = DDN.createDesigner(viewer, {authority: {authorize: async action => ({allowed, principal: 'reflow-test', grants: allowed ? [action] : []})}});
+        const designer = SBN.createDesigner(viewer, {authority: {authorize: async action => ({allowed, principal: 'reflow-test', grants: allowed ? [action] : []})}});
         window.reflowFixture = {host, runtime, viewer, handle, designer};
         const view = handle.scene().entries.find(entry => entry.definition.owner === 'view' && entry.definition.record.name === 'Org');
         if (!view) throw Error('Missing view');
@@ -78,9 +78,9 @@ async function dropOrganization(page, fixture, name) {
     await fixture.getByRole('button', {name: 'Add element', exact: true}).click();
     const palette = fixture.getByRole('region', {name: 'Element palette', exact: true});
     await palette.getByRole('searchbox', {name: 'Find an element type'}).fill('organization');
-    const tile = palette.locator('button').filter({has: page.locator('.ddn-palette-id', {hasText: /^organization$/})});
+    const tile = palette.locator('button').filter({has: page.locator('.sbn-palette-id', {hasText: /^organization$/})});
     assert.equal(await tile.getAttribute('draggable'), 'true');
-    const stage = fixture.locator('.ddn-viewer-stage > svg');
+    const stage = fixture.locator('.sbn-viewer-stage > svg');
     const rect = await stage.boundingBox();
     const point = await page.evaluate(() => {
         const handle = reflowFixture.handle;
@@ -145,7 +145,7 @@ test('moving an existing element pins it while connecting a fresh drop only rele
     try {
         await select(page, 'Existing');
         const before = await source(page);
-        await fixture.locator('.ddn-viewer-stage > svg').press('ArrowRight');
+        await fixture.locator('.sbn-viewer-stage > svg').press('ArrowRight');
         await page.waitForFunction(before => reflowFixture.runtime.sources().files[0].text !== before, before);
         const moved = (await state(page)).elements.find(element => element.name === 'Existing');
         assert.equal(moved.appearance.pinned, true);
@@ -199,7 +199,7 @@ test('Reflow resets the active view in one undoable change and preserves another
         assert.equal(await reflow.locator('svg[aria-hidden=true]').count(), 1);
         await reflow.click();
         await page.waitForFunction(before => reflowFixture.runtime.sources().files[0].text !== before, before);
-        await fixture.locator('.ddn-viewer-status').filter({hasText: /Reflowed Org/}).waitFor();
+        await fixture.locator('.sbn-viewer-status').filter({hasText: /Reflowed Org/}).waitFor();
         const result = await state(page), after = await source(page);
         assert.notEqual(result.view.layout?.algorithm, 'manual');
         for (const element of result.elements) {
@@ -229,7 +229,7 @@ test('Reflow respects read-only files and command authorization', async () => {
             if (options.writable === false) assert.equal(await reflow.isDisabled(), true);
             else {
                 await reflow.click();
-                await fixture.locator('.ddn-viewer-status').filter({hasText: /not authorized|denied/i}).waitFor();
+                await fixture.locator('.sbn-viewer-status').filter({hasText: /not authorized|denied/i}).waitFor();
             }
             assert.equal(await source(page), before);
         } finally {await s.close();}

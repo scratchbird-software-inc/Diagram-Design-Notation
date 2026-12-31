@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const output=process.env.DDN_BUILD_ROOT??resolve('.work/builds/ddn');
-const load=name=>import(pathToFileURL(resolve(output,`ddn/packages/${name}/src/index.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve('.work/builds/sbn');
+const load=name=>import(pathToFileURL(resolve(output,`sbn/packages/${name}/src/index.js`)));
 const {createRuntime,createCompleteRuntimeOptions}=await load('runtime');
-const q=await import(pathToFileURL(resolve(output,'ddn/packages/profiles/src/attribution.js')));
-const example=readFileSync('website/examples/basics/208-attribution-record.ddn','utf8');
-const source=text=>({entry:'main.ddn',files:[{id:'main.ddn',text,revision:'1',encoding:'utf-8',writable:true}]});
+const q=await import(pathToFileURL(resolve(output,'sbn/packages/profiles/src/attribution.js')));
+const example=readFileSync('website/examples/basics/208-attribution-record.sbnd','utf8');
+const source=text=>({entry:'main.sbnd',files:[{id:'main.sbnd',text,revision:'1',encoding:'utf-8',writable:true}]});
 async function verify(text,level='review'){const r=createRuntime(createCompleteRuntimeOptions());try{return await r.verifier.verifySources(source(text),{scope:{kind:'workarea'},purpose:'design',level});}finally{r.destroy();}}
 const codes=r=>r.diagnostics.filter(d=>d.severity!=='info').map(d=>d.code);
 const sev=(r,c)=>r.diagnostics.find(d=>d.code===c)?.severity;
@@ -16,7 +16,7 @@ const val=v=>typeof v==='string'?JSON.stringify(v):v;
 const meta=(x,pad=12)=>Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>`${' '.repeat(pad)}metadata.x_attribution.${k} ${val(v)}`).join('\n');
 const tc=(id,m)=>`        element ${id} as object\n            with\n${meta({kind:'touch',...m},16)}\n`;
 const jr=(id,title,m,...ts)=>`    element ${id} as container : ${title}\n        with\n${meta({kind:'journey',...m})}\n${ts.join('')}`;
-const view=(o,...parts)=>`version ddn-next-1\n\nview V as attribution.record@1\n    with\n        id "v"\n${Object.keys(o).length?`        projection\n            options\n${Object.entries(o).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n`:''}${parts.join('')}`;
+const view=(o,...parts)=>`version sbnd_v1.00\n\nview V as attribution.record@1\n    with\n        id "v"\n${Object.keys(o).length?`        projection\n            options\n${Object.entries(o).map(([k,v])=>`                ${k} ${val(v)}`).join('\n')}\n`:''}${parts.join('')}`;
 const ok=jr('J','Order',{value:100},tc('A',{channel:'Email',day:1}),tc('B',{channel:'Search',day:0}));
 const run=(o,...parts)=>verify(view(o,...parts),'review'),draft=(o,...parts)=>verify(view(o,...parts),'semantic');
 const near=(a,b)=>Math.abs(a-b)<1e-9;
@@ -56,7 +56,7 @@ test('the credit table of the example: exact numbers',()=>{
 test('a channel touched twice in one journey adds both credits, channel names are exact text',()=>{
  const r=q.computeAttribution([{key:'j',title:'J',kind:'journey',value:90,members:['a','b','c']}],[{key:'a',title:'',channel:'Email',members:[]},{key:'b',title:'',channel:'email',members:[]},{key:'c',title:'',channel:'Email',members:[]}],{models:'linear'});
  assert.deepEqual(r.channels,['Email','email']);assert.deepEqual(r.columns[0].credit.map(v=>q.attributionNumber(v)),['60','30']);
- assert.deepEqual(r.issues.map(i=>i.code),['DDN-ATTRIBUTION-CHANNEL']);
+ assert.deepEqual(r.issues.map(i=>i.code),['SBN-ATTRIBUTION-CHANNEL']);
 });
 test('percent and number rounding: a half rounds up, two decimals, no trailing zeros',()=>{
  assert.deepEqual([[1,8],[1,3],[2,3],[0,5],[5,0]].map(([n,s])=>q.attributionPercent(n,s)),[13,33,67,0,undefined]);
@@ -69,12 +69,12 @@ test('a journey with value, default 1 when not written, and a journey with no to
 });
 test('a missing value is a warning while drafting and an error in a review; a wrong value is an error in both',async()=>{
  const cases=[
-  ['DDN-ATTRIBUTION-MODELS',{},ok],
-  ['DDN-ATTRIBUTION-WEIGHTS',{attribution_models:'position'},ok],
-  ['DDN-ATTRIBUTION-WEIGHTS',{attribution_models:'position',position_first:40},ok],
-  ['DDN-ATTRIBUTION-HALFLIFE',{attribution_models:'decay'},ok],
-  ['DDN-ATTRIBUTION-DAY',{attribution_models:'decay',decay_half_life:7},jr('J','Order',{value:100},tc('A',{channel:'Email'}))],
-  ['DDN-ATTRIBUTION-CHANNEL',{attribution_models:'first'},jr('J','Order',{value:100},tc('A',{day:1}))],
+  ['SBN-ATTRIBUTION-MODELS',{},ok],
+  ['SBN-ATTRIBUTION-WEIGHTS',{attribution_models:'position'},ok],
+  ['SBN-ATTRIBUTION-WEIGHTS',{attribution_models:'position',position_first:40},ok],
+  ['SBN-ATTRIBUTION-HALFLIFE',{attribution_models:'decay'},ok],
+  ['SBN-ATTRIBUTION-DAY',{attribution_models:'decay',decay_half_life:7},jr('J','Order',{value:100},tc('A',{channel:'Email'}))],
+  ['SBN-ATTRIBUTION-CHANNEL',{attribution_models:'first'},jr('J','Order',{value:100},tc('A',{day:1}))],
  ];
  for(const [code,o,text] of cases){const d=await draft(o,text),r=await run(o,text);assert.ok(codes(d).includes(code),code+' '+JSON.stringify(d.diagnostics));assert.equal(sev(d,code),'warning',code+' while drafting');assert.equal(sev(r,code),'error',code+' in a review');}
 });
@@ -82,36 +82,36 @@ test('each wrong value is an error and each other rule gives its code and severi
  const m={attribution_models:'first'};
  assert.deepEqual(codes(await run(m,ok)),[]);
  const cases=[
-  ['DDN-ATTRIBUTION-MODELS','error',{attribution_models:'first, middle'},ok],
-  ['DDN-ATTRIBUTION-MODELS','error',{attribution_models:'first, first'},ok],
-  ['DDN-ATTRIBUTION-MODELS','error',{attribution_models:'First'},ok],
-  ['DDN-ATTRIBUTION-WEIGHTS','error',{attribution_models:'position',position_first:120,position_last:10},ok],
-  ['DDN-ATTRIBUTION-WEIGHTS','error',{attribution_models:'position',position_first:70,position_last:40},ok],
-  ['DDN-ATTRIBUTION-WEIGHTS','error',{attribution_models:'position',position_first:'many',position_last:10},ok],
-  ['DDN-ATTRIBUTION-HALFLIFE','error',{attribution_models:'decay',decay_half_life:0},ok],
-  ['DDN-ATTRIBUTION-HALFLIFE','error',{attribution_models:'decay',decay_half_life:'weekly'},ok],
-  ['DDN-ATTRIBUTION-DAY','error',m,jr('J','Order',{value:100},tc('A',{channel:'Email',day:-1}))],
-  ['DDN-ATTRIBUTION-DAY','error',m,jr('J','Order',{value:100},tc('A',{channel:'Email',day:'soon'}))],
-  ['DDN-ATTRIBUTION-VALUE','error',m,jr('J','Order',{value:-5},tc('A',{channel:'Email'}))],
-  ['DDN-ATTRIBUTION-VALUE','error',m,jr('J','Order',{value:'big'},tc('A',{channel:'Email'}))],
-  ['DDN-ATTRIBUTION-CHANNEL','warning',m,jr('J','Order',{value:100},tc('A',{channel:'Email'}),tc('B',{channel:'email'}))],
-  ['DDN-ATTRIBUTION-KIND','error',m,jr('J','Order',{value:100,kind:'trip'},tc('A',{channel:'Email'}))],
-  ['DDN-ATTRIBUTION-KIND','error',m,jr('J','Order',{value:100},tc('A',{channel:'Email',kind:'visit'}))],
-  ['DDN-ATTRIBUTION-DUPLICATE','warning',m,jr('J','Order',{value:1},tc('A',{channel:'Email'}))+jr('K',' order',{value:1},tc('B',{channel:'Email'}))],
-  ['DDN-ATTRIBUTION-EMPTY','warning',m,jr('J','Order',{value:100})],
+  ['SBN-ATTRIBUTION-MODELS','error',{attribution_models:'first, middle'},ok],
+  ['SBN-ATTRIBUTION-MODELS','error',{attribution_models:'first, first'},ok],
+  ['SBN-ATTRIBUTION-MODELS','error',{attribution_models:'First'},ok],
+  ['SBN-ATTRIBUTION-WEIGHTS','error',{attribution_models:'position',position_first:120,position_last:10},ok],
+  ['SBN-ATTRIBUTION-WEIGHTS','error',{attribution_models:'position',position_first:70,position_last:40},ok],
+  ['SBN-ATTRIBUTION-WEIGHTS','error',{attribution_models:'position',position_first:'many',position_last:10},ok],
+  ['SBN-ATTRIBUTION-HALFLIFE','error',{attribution_models:'decay',decay_half_life:0},ok],
+  ['SBN-ATTRIBUTION-HALFLIFE','error',{attribution_models:'decay',decay_half_life:'weekly'},ok],
+  ['SBN-ATTRIBUTION-DAY','error',m,jr('J','Order',{value:100},tc('A',{channel:'Email',day:-1}))],
+  ['SBN-ATTRIBUTION-DAY','error',m,jr('J','Order',{value:100},tc('A',{channel:'Email',day:'soon'}))],
+  ['SBN-ATTRIBUTION-VALUE','error',m,jr('J','Order',{value:-5},tc('A',{channel:'Email'}))],
+  ['SBN-ATTRIBUTION-VALUE','error',m,jr('J','Order',{value:'big'},tc('A',{channel:'Email'}))],
+  ['SBN-ATTRIBUTION-CHANNEL','warning',m,jr('J','Order',{value:100},tc('A',{channel:'Email'}),tc('B',{channel:'email'}))],
+  ['SBN-ATTRIBUTION-KIND','error',m,jr('J','Order',{value:100,kind:'trip'},tc('A',{channel:'Email'}))],
+  ['SBN-ATTRIBUTION-KIND','error',m,jr('J','Order',{value:100},tc('A',{channel:'Email',kind:'visit'}))],
+  ['SBN-ATTRIBUTION-DUPLICATE','warning',m,jr('J','Order',{value:1},tc('A',{channel:'Email'}))+jr('K',' order',{value:1},tc('B',{channel:'Email'}))],
+  ['SBN-ATTRIBUTION-EMPTY','warning',m,jr('J','Order',{value:100})],
  ];
  for(const [code,severity,o,...parts] of cases){const r=await run(o,...parts),d=await draft(o,...parts);assert.ok(codes(r).includes(code),code+' '+JSON.stringify(r.diagnostics));assert.equal(sev(r,code),severity,code);assert.equal(sev(d,code),severity,code+' while drafting');}
- const none=await verify(view(m),'review');assert.ok(codes(none).includes('DDN-ATTRIBUTION-EMPTY'));
+ const none=await verify(view(m),'review');assert.ok(codes(none).includes('SBN-ATTRIBUTION-EMPTY'));
 });
 test('a touch outside every journey, a journey in a journey and an object in an object are reported',async()=>{
  const m={attribution_models:'first'};
  const lost=`    element Lost as object\n        with\n${meta({kind:'touch',channel:'Email'})}\n`;
- assert.ok(codes(await run(m,ok,lost)).includes('DDN-ATTRIBUTION-OUTSIDE'));
+ assert.ok(codes(await run(m,ok,lost)).includes('SBN-ATTRIBUTION-OUTSIDE'));
  const nested=`    element J as container : Outer\n        with\n${meta({kind:'journey',value:1})}\n        element K as container : Inner\n            with\n${meta({kind:'journey',value:1},16)}\n`;
- assert.ok(codes(await run(m,nested)).includes('DDN-ATTRIBUTION-OUTSIDE'));
+ assert.ok(codes(await run(m,nested)).includes('SBN-ATTRIBUTION-OUTSIDE'));
  // The source syntax cannot nest an object in an object; a member list can (the conformance case attribution-in-touch), so the check is made on the module.
  const r=q.computeAttribution([{key:'j',title:'J',kind:'journey',value:1,members:['a']}],[{key:'a',title:'',channel:'Email',members:['b']},{key:'b',title:'',channel:'Search',members:[]}],{models:'first'});
- assert.deepEqual(r.issues.filter(i=>i.code==='DDN-ATTRIBUTION-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
+ assert.deepEqual(r.issues.filter(i=>i.code==='SBN-ATTRIBUTION-OUTSIDE').map(i=>[i.key,i.error]),[['b',true]]);
 });
 test('there is no diagnostic about sample size, model choice or a dominant channel',async()=>{
  const r=await run({attribution_models:'first, last, linear'},ok);

@@ -1,8 +1,8 @@
-DDN RECIPE dmaic.project@1: DMAIC project
+SBN RECIPE dmaic.project@1: DMAIC project
 USE FOR: What did the team write in each phase of an improvement project, and did each phase pass review?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Project as dmaic.project@1
     element Define as container : Define
@@ -42,4 +42,4 @@ NOTES:
 - gate (open, or passed) and gate_note go on the first four phases; passed needs an evidence or artifact entry.
 - Left out: statistics, certification.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

@@ -138,7 +138,7 @@ function pass(subpaths, seed, A, overshootLine) {
 
 /** Section 1 and 3 to 9: one primitive, its index in its item, its item's index in the view, and the settings. Returns the primitives it becomes. */
 function sketch(primitive, {layer, itemIndex, primitiveIndex, seed = 42, roughness = 1}) {
-    if (layer === 'views' || primitive.kind === 'text' || primitive.kind === 'image' || !primitive.paint || primitive.paint['ddn-decoration'] !== undefined) return [primitive];
+    if (layer === 'views' || primitive.kind === 'text' || primitive.kind === 'image' || !primitive.paint || primitive.paint['sbn-decoration'] !== undefined) return [primitive];
     const paint = primitive.paint, stroked = paint.stroke !== undefined && paint.stroke !== 'none' && paint['stroke-width'] !== 0;
     const filled = paint.fill !== undefined && paint.fill !== 'none';
     const R = Math.max(0, Math.min(3, Number(roughness)));
@@ -203,7 +203,7 @@ test('what stays: text, images, the paper of the view, a decoration, roughness 0
     assert.deepEqual(sketch(text, {layer: 'content', itemIndex: 0, primitiveIndex: 0}), [text]);
     assert.deepEqual(sketch(rect, {layer: 'views', itemIndex: 0, primitiveIndex: 0}), [rect]);
     assert.deepEqual(sketch(rect, {layer: 'content', itemIndex: 0, primitiveIndex: 0, roughness: 0}), [rect]);
-    const decoration = {...rect, paint: {...rect.paint, 'ddn-decoration': 'shadow'}};
+    const decoration = {...rect, paint: {...rect.paint, 'sbn-decoration': 'shadow'}};
     assert.deepEqual(sketch(decoration, {layer: 'content', itemIndex: 0, primitiveIndex: 0}), [decoration]);
 });
 
@@ -226,7 +226,7 @@ test('the conformance cases exist', () => assert.ok(handCases.length >= 10, `${h
 for (const slug of handCases) {
     const twin = 'handplain-' + slug.replace(/^hand-/, '');
     test(`the scene of ${slug} is the model applied to ${twin}`, () => {
-        const text = readFileSync(path.join(root, 'standard/conformance/ddn', readdirSync(path.join(root, 'standard/conformance/ddn')).find(f => f.endsWith(`-${slug}.ddn`))), 'utf8');
+        const text = readFileSync(path.join(root, 'standard/conformance/sbn', readdirSync(path.join(root, 'standard/conformance/sbn')).find(f => f.endsWith(`-${slug}.sbnd`))), 'utf8');
         const seed = /^\s+seed (\d+)$/m.exec(text)?.[1], roughness = /^\s+roughness ([\d.]+)$/m.exec(text)?.[1];
         const plain = load(twin), drawn = load(slug), expected = sketchScene(plain, {...(seed ? {seed: Number(seed)} : {}), ...(roughness ? {roughness: Number(roughness)} : {})});
         assert.equal(drawn.items.length, expected.items.length);

@@ -1,8 +1,8 @@
-DDN RECIPE qfd.house@1: House of quality
+SBN RECIPE qfd.house@1: House of quality
 USE FOR: Which technical features matter most for what customers want, and how do they pull against each other?
 
-EXAMPLE (checked with the DDN verifier):
-version ddn-next-1
+EXAMPLE (checked with the SBN verifier):
+version sbnd_v1.00
 
 view Mug as qfd.house@1
     with
@@ -41,4 +41,4 @@ NOTES:
 - Importance = sum of weight x number; nothing is ranked. The option is `qfd_strengths`, not `scale`.
 - Errors: a link to a missing characteristic, a bad number or word. Left out: targets, benchmarks, several houses.
 
-Rules that always hold: see https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/Diagram-Design-Notation/guide/ddn-ai-reference.txt
+Rules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt

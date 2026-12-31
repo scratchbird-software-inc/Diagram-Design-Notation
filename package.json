@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "GPL-2.0-or-later",
-  "description": "Standalone ddn-next-1 language, viewer, visual designer and verifier",
+  "description": "Standalone sbnd_v1.00 language, viewer, visual designer and verifier",
   "engines": {
     "node": "24.22.1"
   },
@@ -12,11 +12,11 @@
     "bootstrap": "node tooling/bootstrap/bootstrap.mjs",
     "bootstrap:browser": "node tooling/browser/bootstrap.mjs",
     "check": "node tooling/workspace/run.mjs check",
-    "build": "node tooling/workspace/run.mjs build:ddn",
-    "build:website": "node tooling/workspace/run.mjs build:ddn:website",
+    "build": "node tooling/workspace/run.mjs build:sbn",
+    "build:website": "node tooling/workspace/run.mjs build:sbn:website",
     "build:wiki": "python3 tooling/wiki/build-wiki.py",
-    "test": "node tooling/workspace/run.mjs test:ddn",
-    "test:browser": "node tooling/workspace/run.mjs test:ddn:browser",
-    "test:website": "node tooling/workspace/run.mjs test:ddn:website"
+    "test": "node tooling/workspace/run.mjs test:sbn",
+    "test:browser": "node tooling/workspace/run.mjs test:sbn:browser",
+    "test:website": "node tooling/workspace/run.mjs test:sbn:website"
   }
 }

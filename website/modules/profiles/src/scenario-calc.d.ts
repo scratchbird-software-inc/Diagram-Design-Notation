@@ -32,7 +32,7 @@ export interface ScenarioObjectInput {
     readonly plot?: unknown;
     readonly members?: readonly string[];
 }
-export type ScenarioCode = 'DDN-SCENARIO-KIND' | 'DDN-SCENARIO-INPUT' | 'DDN-SCENARIO-CALC' | 'DDN-SCENARIO-EVAL' | 'DDN-SCENARIO-SCENARIO' | 'DDN-SCENARIO-OVERRIDE' | 'DDN-SCENARIO-SWEEP' | 'DDN-SCENARIO-OBSERVED' | 'DDN-SCENARIO-OUTSIDE' | 'DDN-SCENARIO-EMPTY';
+export type ScenarioCode = 'SBN-SCENARIO-KIND' | 'SBN-SCENARIO-INPUT' | 'SBN-SCENARIO-CALC' | 'SBN-SCENARIO-EVAL' | 'SBN-SCENARIO-SCENARIO' | 'SBN-SCENARIO-OVERRIDE' | 'SBN-SCENARIO-SWEEP' | 'SBN-SCENARIO-OBSERVED' | 'SBN-SCENARIO-OUTSIDE' | 'SBN-SCENARIO-EMPTY';
 /** `error` marks a wrong value; `incomplete` marks something only missing (a warning while drafting, an error in a review). An issue with neither is a warning; one with no key belongs to the whole view. */
 export interface ScenarioIssue {
     readonly code: ScenarioCode;

@@ -5,8 +5,8 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {dataProfileFixture} from './data-profile-fixtures.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
-const output=process.env.DDN_BUILD_ROOT??resolve(root,'.work/builds/typescript');
-const module=path=>import(pathToFileURL(join(output,`ddn/packages/presentation/src/${path}.js`)));
+const output=process.env.SBN_BUILD_ROOT??resolve(root,'.work/builds/typescript');
+const module=path=>import(pathToFileURL(join(output,`sbn/packages/presentation/src/${path}.js`)));
 const {projectDataProfile}=await module('data-profiles');
 const {projectCoordinate,splitLineAntimeridian}=await module('data-geo');
 
@@ -89,6 +89,6 @@ test('exported geography keeps polygon holes and declares the SVG namespace once
  const svg=readFileSync(join(root,'website/gallery/profiles/geo-outline-1.svg'),'utf8');
  assert.match(svg,/fill-rule="evenodd"/);
  assert.equal(svg.match(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g).length,1);
- const plan=readFileSync(join(root,'website/gallery/views/examples-basics-115-cartesian-floor-plan.ddn--floor-plan.svg'),'utf8');
+ const plan=readFileSync(join(root,'website/gallery/views/examples-basics-115-cartesian-floor-plan.sbn--floor-plan.svg'),'utf8');
  assert.match(plan,/cartesian; 6 x\/y features \(y up\)/);
 });

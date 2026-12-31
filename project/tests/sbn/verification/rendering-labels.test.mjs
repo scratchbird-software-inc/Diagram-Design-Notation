@@ -5,8 +5,8 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Recomputes the worked examples of standard/presentation/rendering-labels.md with the reference code.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const build = process.env.DDN_BUILD ?? path.join(root, '.work/builds/ddn');
-const g = await import(pathToFileURL(path.join(build, 'ddn/packages/presentation/src/graph-common.js')));
+const build = process.env.SBN_BUILD ?? path.join(root, '.work/builds/sbn');
+const g = await import(pathToFileURL(path.join(build, 'sbn/packages/presentation/src/graph-common.js')));
 const round = value => JSON.parse(JSON.stringify(value, (key, v) => typeof v === 'number' ? Math.round(v * 100) / 100 : v));
 const title = {x: -500, y: -500, width: 10, height: 10};
 const place = (points, obstacles = [], reserved = [], avoid = {}) => { const r = g.placeGraphLabel('Order', points, [title, ...obstacles], reserved, 12, true, avoid); return round({x: r.bounds.x, y: r.bounds.y, width: r.bounds.width, height: r.bounds.height, leader: !!r.leader}); };

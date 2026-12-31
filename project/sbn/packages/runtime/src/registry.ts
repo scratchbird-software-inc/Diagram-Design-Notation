@@ -1,4 +1,4 @@
-import type { Pack, PackManifest, PackRegistrations, Registry, VersionSet } from '@ddn/types';
+import type { Pack, PackManifest, PackRegistrations, Registry, VersionSet } from '@sbn/types';
 import { clone, freeze } from '../../execution/src/index.js';
 const registryData = new WeakMap<Registry, () => PackRegistrations>();
 const packData = new WeakMap<Registry, () => readonly Pack[]>();
@@ -6,7 +6,7 @@ export function registryPacks(registry: Registry): readonly Pack[] { return pack
 export function registrations(registry: Registry): PackRegistrations {
     const read = registryData.get(registry);
     if (!read)
-        throw new Error('Registry does not belong to this DDN implementation');
+        throw new Error('Registry does not belong to this SBN implementation');
     return read();
 }
 export function createRegistry(versions: VersionSet, onChange: () => void = () => { }): Registry {

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { convertAppearancePresentation as appearance } from '../../../../tooling/website/migrate-presentation.mjs';
-const output = process.env.DDN_BUILD_ROOT ?? resolve('.work/builds/ddn');
-const { validateSchema } = await import(pathToFileURL(resolve(output, 'ddn/packages/profiles/src/index.js')));
+const output = process.env.SBN_BUILD_ROOT ?? resolve('.work/builds/sbn');
+const { validateSchema } = await import(pathToFileURL(resolve(output, 'sbn/packages/profiles/src/index.js')));
 const q = (value, unit = 'px') => ({ $quantity: value, unit });
 function valid(properties) {
-    assert.deepEqual(validateSchema('appearance', { id: 'occurrence', parent: { file: 'main.ddn', id: 'view' }, target: { file: 'main.ddn', id: 'element' }, ...properties }), []);
+    assert.deepEqual(validateSchema('appearance', { id: 'occurrence', parent: { file: 'main.sbnd', id: 'view' }, target: { file: 'main.sbnd', id: 'element' }, ...properties }), []);
     return properties;
 }
 

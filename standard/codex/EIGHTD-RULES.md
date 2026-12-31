@@ -73,12 +73,12 @@ The drawing arithmetic is in `standard/presentation/rendering-eight-disciplines.
 
 | Code | Severity | When |
 |---|---|---|
-| `DDN-8D-DISCIPLINE` | error; for a name that is only missing, an error in a review and a warning while drafting | a container has no `x_eightd.discipline` (missing), or a value that is not `d1` to `d8` (error), or two containers name the same discipline (error; their entries are drawn together in that panel), or an entry is in two disciplines (error), or an entry is in no container (missing) |
-| `DDN-8D-EMPTY` | warning | a discipline whose status is `active` or `done` has no entries |
-| `DDN-8D-ORDER` | warning | a discipline is `done` while an earlier one is not (a discipline with no container is not done) |
-| `DDN-8D-CAUSE` | warning | D5 has an entry of kind `action` but D4 has no cause marked `verified yes`: the actions rest on no verified cause |
-| `DDN-8D-VALIDATION` | warning | D6 is `done` but has no entry of kind `validation`: completing the form does not prove the fix worked |
-| `DDN-8D-MEMBER` | warning | D1 has a container but no entry of kind `member` |
+| `SBN-8D-DISCIPLINE` | error; for a name that is only missing, an error in a review and a warning while drafting | a container has no `x_eightd.discipline` (missing), or a value that is not `d1` to `d8` (error), or two containers name the same discipline (error; their entries are drawn together in that panel), or an entry is in two disciplines (error), or an entry is in no container (missing) |
+| `SBN-8D-EMPTY` | warning | a discipline whose status is `active` or `done` has no entries |
+| `SBN-8D-ORDER` | warning | a discipline is `done` while an earlier one is not (a discipline with no container is not done) |
+| `SBN-8D-CAUSE` | warning | D5 has an entry of kind `action` but D4 has no cause marked `verified yes`: the actions rest on no verified cause |
+| `SBN-8D-VALIDATION` | warning | D6 is `done` but has no entry of kind `validation`: completing the form does not prove the fix worked |
+| `SBN-8D-MEMBER` | warning | D1 has a container but no entry of kind `member` |
 
 A `status` other than the three words, a `kind` other than the seven words and a `verified` other than `yes` or `no` are errors of the
 file's schema.
@@ -96,4 +96,4 @@ file's schema.
 - **Several reports on one page.** One view is one report.
 - **Automatic root-cause discovery.** A cause is verified because the author says so.
 
-Gallery example: `website/examples/basics/158-eightd-report.ddn`.
+Gallery example: `website/examples/basics/158-eightd-report.sbnd`.
