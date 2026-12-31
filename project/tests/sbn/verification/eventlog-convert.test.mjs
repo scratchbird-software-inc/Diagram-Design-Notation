@@ -30,8 +30,8 @@ const CSV = '﻿Case ID,Activity,Start Time,Complete Timestamp,Resource,Cost\r\n
 
 test('CSV: common column names, BOM, CRLF, quoted commas, quotes and line breaks; times become SBN times; the rest is reported', async () => {
     const r = fromCsvEvents(CSV);
-    assert.ok(r.sbnd, JSON.stringify(r.report)); assert.equal(r.profile, 'process.discovery@1'); assert.equal(r.diagram, 'csv-events');
-    const e = events(r.sbnd);
+    assert.ok(r.sbn, JSON.stringify(r.report)); assert.equal(r.profile, 'process.discovery@1'); assert.equal(r.diagram, 'csv-events');
+    const e = events(r.sbn);
     assert.deepEqual(e.list, [
         ['A1', 'Register', '2026-03-02T09:00', '2026-03-02T08:50'],
         ['A1', 'Check, then "approve"', '2026-03-02T09:30:15', '2026-03-02T09:05'],
@@ -41,18 +41,18 @@ test('CSV: common column names, BOM, CRLF, quoted commas, quotes and line breaks
     const m = notes(r).join('\n');
     assert.match(m, /case = "Case ID", activity = "Activity", finish time = "Complete Timestamp", start time = "Start Time"/);
     assert.match(m, /line break inside a case/); assert.match(m, /resource column "Resource" is not carried/); assert.match(m, /Columns not carried: "Cost"/);
-    assert.deepEqual(await errors(r.sbnd), []);
+    assert.deepEqual(await errors(r.sbn), []);
 });
 
 test('CSV: the same events go into any of the three views, and each verifies clean (conformance needs a model, which a log cannot give)', async () => {
     for (const view of ['discovery', 'performance']) {
         const r = fromCsvEvents(CSV, {view});
-        assert.equal(r.profile, `process.${view}@1`); assert.deepEqual(await errors(r.sbnd), [], view);
-        assert.equal(events(r.sbnd).list.length, 4);
+        assert.equal(r.profile, `process.${view}@1`); assert.deepEqual(await errors(r.sbn), [], view);
+        assert.equal(events(r.sbn).list.length, 4);
     }
     const c = fromCsvEvents(CSV, {view: 'conformance'});
     assert.equal(c.profile, 'process.conformance@1');
-    const errs = await errors(c.sbnd);
+    const errs = await errors(c.sbn);
     assert.equal(errs.length, 1); assert.match(errs[0], /SBN-PCONFORMANCE-MODEL/, 'only the missing model is reported');
     assert.match(notes(c, 'unsupported').join(), /needs a model/);
     assert.match(notes(fromCsvEvents(CSV, {view: 'nope'})).join(), /not an event view/);
@@ -60,7 +60,7 @@ test('CSV: the same events go into any of the three views, and each verifies cle
 
 test('CSV: semicolon delimiter, zone offsets are converted to UTC, fractions are cut, no zone is read as UTC (each counted once)', () => {
     const r = fromCsvEvents('case;activity;time\n1;A;2026-03-02T09:00:00+02:00\n1;B;2026-03-02T23:30:00-01:30\n2;A;2026-03-02T09:00:00.987Z\n2;B;2026-03-02 10:00\n');
-    assert.deepEqual(events(r.sbnd).list.map(x => x[2]), ['2026-03-02T07:00', '2026-03-03T01:00', '2026-03-02T09:00', '2026-03-02T10:00']);
+    assert.deepEqual(events(r.sbn).list.map(x => x[2]), ['2026-03-02T07:00', '2026-03-03T01:00', '2026-03-02T09:00', '2026-03-02T10:00']);
     const m = notes(r).join('\n');
     assert.match(m, /2 times with a zone offset were converted to UTC/); assert.match(m, /1 time with fractions of a second was cut/); assert.match(m, /1 time has no zone/);
     assert.match(m, /delimiter ";"/);
@@ -69,16 +69,16 @@ test('CSV: semicolon delimiter, zone offsets are converted to UTC, fractions are
 test('CSV: --map names the columns (also when the common names are absent); a wrong or missing name is an error that lists the header', () => {
     const text = 'Order;Task;Done\n1;Pack;2026-03-02T09:00\n';
     const none = fromCsvEvents(text);
-    assert.equal(none.sbnd, ''); assert.match(notes(none).join(), /no column for case, time \(the columns are: Order, Task, Done\)/);
+    assert.equal(none.sbn, ''); assert.match(notes(none).join(), /no column for case, time \(the columns are: Order, Task, Done\)/);
     const r = fromCsvEvents(text, {map: {case: 'order', activity: 'TASK', time: 'Done'}});
-    assert.deepEqual(events(r.sbnd).list, [['1', 'Pack', '2026-03-02T09:00', undefined]]);
+    assert.deepEqual(events(r.sbn).list, [['1', 'Pack', '2026-03-02T09:00', undefined]]);
     assert.match(notes(fromCsvEvents(text, {map: {case: 'Nope', activity: 'Task', time: 'Done'}})).join(), /column "Nope" given for case is not in the header/);
     assert.match(notes(fromCsvEvents(text, {map: {color: 'Task'}})).join(), /"color" is not a column role/);
 });
 
 test('CSV: events that cannot be carried are cut and reported with their line, never silently', () => {
     const r = fromCsvEvents('case,activity,timestamp,start\n1,A,2026-03-02T09:00,\n,B,2026-03-02T09:00,\n1,,2026-03-02T09:00,\n1,C,not a time,\n1,D,2026-02-30,\n1,E,2026-03-02T10:00,2026-03-02T11:00\n1,F,2026-03-02T10:00,bogus\n');
-    const e = events(r.sbnd);
+    const e = events(r.sbn);
     assert.deepEqual(e.list.map(x => x[1]), ['A', 'E', 'F']);
     assert.deepEqual([e.list[1][3], e.list[2][3]], [undefined, undefined], 'a bad or late start is dropped, the event is kept');
     const m = r.report.map(n => `${n.kind}@${n.line}: ${n.message}`).join('\n');
@@ -91,21 +91,21 @@ test('CSV: limits of 500 events, 60 cases and 30 activities are applied in file 
     let rows = 'case,activity,timestamp\n';
     for (let i = 0; i < 520; i++) rows += `c${i % 10},a${i % 5},2026-03-02T${String(9 + Math.floor(i / 60)).padStart(2, '0')}:${String(i % 60).padStart(2, '0')}\n`;
     const r = fromCsvEvents(rows);
-    assert.equal(events(r.sbnd).list.length, 500); assert.match(notes(r, 'dropped').join(), /Events past the limit of 500 are not carried .*20 times/);
-    assert.deepEqual(await errors(r.sbnd), []);
+    assert.equal(events(r.sbn).list.length, 500); assert.match(notes(r, 'dropped').join(), /Events past the limit of 500 are not carried .*20 times/);
+    assert.deepEqual(await errors(r.sbn), []);
     let cases = 'case,activity,timestamp\n';
     for (let i = 0; i < 70; i++) cases += `c${i},a,2026-03-02T09:00\n`;
     const c = fromCsvEvents(cases);
-    assert.equal(events(c.sbnd).list.length, 60); assert.match(notes(c, 'dropped').join(), /past the limit of 60 cases .*10 times/);
+    assert.equal(events(c.sbn).list.length, 60); assert.match(notes(c, 'dropped').join(), /past the limit of 60 cases .*10 times/);
     let acts = 'case,activity,timestamp\n';
     for (let i = 0; i < 33; i++) acts += `c1,a${i},2026-03-02T09:00\n`;
     const a = fromCsvEvents(acts);
-    assert.equal(events(a.sbnd).list.length, 30); assert.match(notes(a, 'dropped').join(), /past the limit of 30 different activities/);
+    assert.equal(events(a.sbn).list.length, 30); assert.match(notes(a, 'dropped').join(), /past the limit of 30 different activities/);
 });
 
 test('CSV errors: empty, header only, unclosed quote, garbage; never throws', () => {
     for (const bad of ['', '  \n', 'case,activity,timestamp\n', 'just one column\nabc', '\u0000\u0001\u0002', '"unclosed,field\n1,2,3', ','.repeat(10000), 'case,activity,timestamp\n' + '"'.repeat(999)]) {
-        const r = fromCsvEvents(bad); assert.equal(typeof r.sbnd, 'string'); assert.ok(Array.isArray(r.report));
+        const r = fromCsvEvents(bad); assert.equal(typeof r.sbn, 'string'); assert.ok(Array.isArray(r.report));
     }
     assert.match(notes(fromCsvEvents('case,activity,timestamp\n')).join(), /header and no events/);
     assert.match(notes(fromCsvEvents('case,activity,timestamp\n1,"a,2026-03-02')).join(), /quoted field is not closed/);
@@ -132,8 +132,8 @@ const XES = `<?xml version="1.0" encoding="UTF-8"?>
 
 test('XES: concept:name is case and activity, time:timestamp the finish (UTC), a start event is paired with the next complete of its activity', async () => {
     const r = fromXes(XES);
-    assert.ok(r.sbnd, JSON.stringify(r.report)); assert.equal(r.profile, 'process.discovery@1');
-    const e = events(r.sbnd);
+    assert.ok(r.sbn, JSON.stringify(r.report)); assert.equal(r.profile, 'process.discovery@1');
+    const e = events(r.sbn);
     assert.equal(e.title, 'Claims');
     assert.deepEqual(e.list, [
         ['c1', 'Register', '2026-03-02T08:00', undefined],
@@ -144,14 +144,14 @@ test('XES: concept:name is case and activity, time:timestamp the finish (UTC), a
     assert.match(m, /classifier "Resource" \(org:resource\) is not used/); assert.match(m, /1 event with the lifecycle transition "schedule" is not carried/);
     assert.match(m, /1 start event with no complete event after it is not carried/); assert.match(m, /1 trace has no concept:name and is called "trace N"/);
     assert.match(m, /1 trace has the same concept:name as an earlier trace/); assert.match(m, /org:resource of 1 event is not carried/); assert.match(m, /Other attributes/);
-    assert.deepEqual(await errors(r.sbnd), []);
-    assert.deepEqual(await errors(fromXes(XES, {view: 'performance'}).sbnd), []);
+    assert.deepEqual(await errors(r.sbn), []);
+    assert.deepEqual(await errors(fromXes(XES, {view: 'performance'}).sbn), []);
 });
 
 test('XES errors: bad XML, not XES, no traces, no events, a DOCTYPE with an entity is never loaded; never throws', () => {
     for (const bad of ['', 'plain', '<log><trace></log>', '<a/>', '<log/>', '<log><trace/></log>', '<!DOCTYPE log [<!ENTITY x SYSTEM "file:///etc/passwd">]><log><trace><string key="concept:name" value="&x;"/><event><string key="concept:name" value="A"/><date key="time:timestamp" value="2026-03-02T09:00:00Z"/></event></trace></log>', '<log>' + '<trace>'.repeat(3000)]) {
-        const r = fromXes(bad); assert.equal(typeof r.sbnd, 'string'); assert.ok(Array.isArray(r.report));
-        assert.ok(!r.sbnd.includes('root:'));
+        const r = fromXes(bad); assert.equal(typeof r.sbn, 'string'); assert.ok(Array.isArray(r.report));
+        assert.ok(!r.sbn.includes('root:'));
     }
     assert.match(notes(fromXes('<a/>')).join(), /not XES/); assert.match(notes(fromXes('<log/>')).join(), /no <trace>/);
     assert.match(notes(fromXes('<log><trace><event><string key="concept:name" value="A"/></event></trace></log>')).join(), /time of an event|cannot be read/i);
@@ -188,23 +188,23 @@ test('export XES: log, extensions, globals, classifier, traces in case order; a 
     assert.match(e.text, /<classifier name="Activity" keys="concept:name"\/>/); assert.match(e.text, /<string key="concept:name" value="Online shop: how orders were handled in one week"\/>/);
     assert.match(e.text, /<date key="time:timestamp" value="2026-03-02T09:00:00\.000Z"\/>/);
     const r = fromXes(e.text);
-    assert.ok(r.sbnd, JSON.stringify(r.report));
+    assert.ok(r.sbn, JSON.stringify(r.report));
 });
 
 test('round trips: CSV, XES and SBN agree on the events; what is lost is what the report said', async () => {
     const sample = events(SAMPLE).list;
     // SBN -> CSV -> SBN
-    const viaCsv = events(fromCsvEvents(toCsvEvents(SAMPLE).text, {view: 'performance'}).sbnd).list;
+    const viaCsv = events(fromCsvEvents(toCsvEvents(SAMPLE).text, {view: 'performance'}).sbn).list;
     assert.deepEqual(key(viaCsv), key(sample));
     // SBN -> XES -> SBN: events are the same set; a log is a list of traces, so cases come out grouped and ordered by time within the case
-    const viaXes = events(fromXes(toXes(SAMPLE).text, {view: 'performance'}).sbnd).list;
+    const viaXes = events(fromXes(toXes(SAMPLE).text, {view: 'performance'}).sbn).list;
     const sortKey = list => key(list).sort();
     assert.deepEqual(sortKey(viaXes), sortKey(sample));
     // XES -> SBN -> XES -> SBN is stable
-    const first = fromXes(XES), again = fromXes(toXes(first.sbnd).text);
-    assert.deepEqual(sortKey(events(again.sbnd).list), sortKey(events(first.sbnd).list));
+    const first = fromXes(XES), again = fromXes(toXes(first.sbn).text);
+    assert.deepEqual(sortKey(events(again.sbn).list), sortKey(events(first.sbn).list));
     // CSV -> SBN -> CSV -> SBN is stable
-    const c1 = fromCsvEvents(CSV), c2 = fromCsvEvents(toCsvEvents(c1.sbnd).text);
-    assert.deepEqual(key(events(c2.sbnd).list), key(events(c1.sbnd).list));
-    assert.deepEqual(await errors(again.sbnd), []);
+    const c1 = fromCsvEvents(CSV), c2 = fromCsvEvents(toCsvEvents(c1.sbn).text);
+    assert.deepEqual(key(events(c2.sbn).list), key(events(c1.sbn).list));
+    assert.deepEqual(await errors(again.sbn), []);
 });

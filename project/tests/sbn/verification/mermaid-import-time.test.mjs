@@ -9,8 +9,8 @@ const {fromMermaid} = await mod('convert/src/index.js');
 const {verifyText} = await mod('runtime/src/index.js');
 const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const notes = (result, kind) => result.report.filter(n => !kind || n.kind === kind).map(n => n.message);
-const has = (r, lines) => { for (const line of lines) assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd); };
-const verifiedAt = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbnd, level), [], level); };
+const has = (r, lines) => { for (const line of lines) assert.ok(r.sbn.includes(line), line + '\n' + r.sbn); };
+const verifiedAt = async r => { for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbn, level), [], level); };
 
 test('mindmap: indentation becomes parent links, shapes/icons/classes are reported', async () => {
     const r = fromMermaid(`mindmap
@@ -33,10 +33,10 @@ test('mindmap: indentation becomes parent links, shapes/icons/classes are report
 test('mindmap: a second root is reported and left out; an empty mindmap does not throw', async () => {
     const r = fromMermaid('mindmap\n  One\n    A\n  Two\n    B\n');
     await verifiedAt(r);
-    assert.ok(!r.sbnd.includes('"Two"') && !r.sbnd.includes('"B"'));
+    assert.ok(!r.sbn.includes('"Two"') && !r.sbn.includes('"B"'));
     assert.ok(notes(r, 'unsupported').some(m => /second root/.test(m)));
     const e = fromMermaid('mindmap\n');
-    assert.equal(e.sbnd, '');
+    assert.equal(e.sbn, '');
     assert.equal(notes(e, 'unsupported').length, 1);
 });
 
@@ -75,7 +75,7 @@ test('timeline: events before any period, and an empty timeline, do not throw', 
     const r = fromMermaid('timeline\n    : lonely\n    2020 : Real\n');
     await verifiedAt(r);
     assert.ok(notes(r, 'unsupported').some(m => /no period/.test(m)));
-    assert.equal(fromMermaid('timeline\n    title Nothing\n').sbnd, '');
+    assert.equal(fromMermaid('timeline\n    title Nothing\n').sbn, '');
 });
 
 test('journey: sections are phases, tasks keep their score and actors, phase value is the rounded mean', async () => {
@@ -101,7 +101,7 @@ test('journey: a bad score is reported, one section falls back to tasks as phase
     assert.ok(notes(r, 'unsupported').some(m => /score 9/.test(m)) && notes(r, 'unsupported').some(m => /junk/.test(m)));
     assert.ok(notes(r, 'dropped').some(m => /Section "Only"/.test(m)));
     const small = fromMermaid('journey\n    Just one: 3: Me\n');
-    assert.equal(small.sbnd, '');
+    assert.equal(small.sbn, '');
     assert.ok(notes(small, 'unsupported').some(m => /at least 2 phases/.test(m)));
 });
 
@@ -132,7 +132,7 @@ test('gantt: dates and durations are worked out, after-links become dependencies
     assert.ok(notes(r, 'approximated').some(m => /SBN does no scheduling/.test(m)));
     assert.ok(notes(r, 'approximated').some(m => /Status flags/.test(m)));
     assert.ok(notes(r, 'unsupported').some(m => /Lost: "after nowhere"/.test(m)));
-    assert.ok(!r.sbnd.includes('element "Lost"'));
+    assert.ok(!r.sbn.includes('element "Lost"'));
 });
 
 test('gantt: times become UTC timestamps; unreadable input is reported, not thrown', async () => {
@@ -141,9 +141,9 @@ test('gantt: times become UTC timestamps; unreadable input is reported, not thro
     has(t, ['start "1970-01-01T09:00:00Z"', 'end "1970-01-01T10:30:00Z"', 'end "1970-01-01T11:30:00Z"']);
     assert.ok(notes(t, 'approximated').some(m => /UTC/.test(m)) && notes(t, 'approximated').some(m => /no year/.test(m)));
     const bad = fromMermaid('gantt\n    Orphan : 3d\n    Reversed : 2026-02-02, 2026-02-01\n    nonsense\n');
-    assert.equal(bad.sbnd, '');
+    assert.equal(bad.sbn, '');
     assert.ok(notes(bad, 'unsupported').some(m => /no start date/.test(m)) && notes(bad, 'unsupported').some(m => /ends before it starts/.test(m)));
-    assert.equal(fromMermaid('gantt\n    dateFormat MMM D\n    A : 2026-01-01, 1d\n').sbnd, '');
+    assert.equal(fromMermaid('gantt\n    dateFormat MMM D\n    A : 2026-01-01, 1d\n').sbn, '');
 });
 
 test('gitGraph: lanes, branch-offs, merges, cherry-picks and tags become git.history', async () => {
@@ -181,6 +181,6 @@ test('gitGraph: unknown branches and empty graphs are reported, not thrown', asy
     assert.ok(notes(r, 'unsupported').filter(m => /nowhere/.test(m)).length === 2);
     assert.ok(notes(r, 'approximated').some(m => /"empty" has no commits/.test(m)));
     const e = fromMermaid('gitGraph\n');
-    assert.equal(e.sbnd, '');
+    assert.equal(e.sbn, '');
     assert.equal(notes(e, 'unsupported').length, 1);
 });

@@ -28,7 +28,7 @@ const withDir = body => {
 test('the command line converts a BCF package (bytes, from a file or standard input), takes the format from .bcfzip and .bcf, and says what was left out', () => withDir(dir => {
     const file = join(dir, 'issues.bcfzip'); writeFileSync(file, PACKAGE);
     const named = run(['bcf', file]), inferred = run([file]);
-    assert.equal(named.status, 0, named.stderr); assert.equal(named.stdout, fromBcf(PACKAGE).sbnd); assert.equal(inferred.stdout, named.stdout);
+    assert.equal(named.status, 0, named.stderr); assert.equal(named.stdout, fromBcf(PACKAGE).sbn); assert.equal(inferred.stdout, named.stdout);
     assert.match(named.stdout, /^version sbnd_v1.00\n\nview "Issues" as bim\.issues@1/);
     const stdin = runBytes(['bcf', '-'], Buffer.from(PACKAGE));
     assert.equal(stdin.status, 0); assert.equal(stdin.stdout.toString(), named.stdout);
@@ -45,14 +45,14 @@ test('the command line converts a BCF package (bytes, from a file or standard in
 
 test('the command line exports SBN as a BCF package with --to bcf: bytes go to --out only; no --out, an unknown target or a bad view is refused', () => withDir(dir => {
     const sbn = join(dir, 'issues.sbnd'), out = join(dir, 'out.bcfzip');
-    writeFileSync(sbn, fromBcf(PACKAGE).sbnd);
+    writeFileSync(sbn, fromBcf(PACKAGE).sbn);
     const r = run(['--to', 'bcf', sbn, '--out', out]);
     assert.equal(r.status, 0, r.stderr); assert.equal(r.stdout, '');
-    const expected = toBcf(fromBcf(PACKAGE).sbnd).bytes, written = new Uint8Array(readFileSync(out));
+    const expected = toBcf(fromBcf(PACKAGE).sbn).bytes, written = new Uint8Array(readFileSync(out));
     assert.deepEqual(written, expected); assert.equal(readZip(written).error, undefined);
     assert.match(r.stderr, /SBN holds no GUIDs/);
     assert.equal(run(['--to', 'bcf', sbn, '--out', out, '--quiet']).stderr, '');
-    const stdin = run(['--to', 'bcf', '-', '--out', out, '--quiet'], fromBcf(PACKAGE).sbnd); assert.equal(stdin.status, 0);
+    const stdin = run(['--to', 'bcf', '-', '--out', out, '--quiet'], fromBcf(PACKAGE).sbn); assert.equal(stdin.status, 0);
     const noOut = run(['--to', 'bcf', sbn]);
     assert.equal(noOut.status, 2); assert.equal(noOut.stdout, ''); assert.match(noOut.stderr, /writes a binary file: give --out/);
     const unknown = run(['--to', 'pdf', sbn, '--out', out]); assert.equal(unknown.status, 2); assert.match(unknown.stderr, /--to needs one of/);
@@ -85,16 +85,16 @@ test('the converter page opens a .bcfzip as bytes, converts it, and exports SBN 
     assert.match(await page.getByLabel('Diagram text').getAttribute('placeholder'), /zip file and cannot be pasted/);
     await page.setInputFiles('#file', {name: 'issues.bcfzip', mimeType: 'application/zip', buffer: Buffer.from(PACKAGE)});
     await page.waitForFunction(() => document.getElementById('output').value.length > 0);
-    assert.equal(await page.getByLabel('SBN text').inputValue(), fromBcf(PACKAGE).sbnd);
+    assert.equal(await page.getByLabel('SBN text').inputValue(), fromBcf(PACKAGE).sbn);
     assert.equal(await page.getByLabel('Diagram text').inputValue(), 'Loaded issues.bcfzip (' + PACKAGE.length + ' bytes). Press Convert.');
     assert.equal(await page.locator('#status').textContent(), 'Converted a BCF 3.0 issues (.bcfzip) bcf to SBN (bim.issues@1).');
     // Export (the page's one Export section): SBN pasted into its box, BCF chosen, a binary download.
-    await page.locator('#sbn-in').fill(fromBcf(PACKAGE).sbnd);
+    await page.locator('#sbn-in').fill(fromBcf(PACKAGE).sbn);
     await page.locator('#export-format').selectOption('bcf');
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
     assert.equal(download.suggestedFilename(), 'issues.bcfzip');
     const path = await download.path(), bytes = new Uint8Array(readFileSync(path));
-    assert.deepEqual(bytes, toBcf(fromBcf(PACKAGE).sbnd).bytes);
+    assert.deepEqual(bytes, toBcf(fromBcf(PACKAGE).sbn).bytes);
     assert.equal(await page.locator('#export-status').textContent(), 'Exported and downloaded as issues.bcfzip.');
     assert.match(await page.locator('#export-report-body').innerText(), /SBN holds no GUIDs/);
     // SBN with no bim.issues@1 view exports nothing.

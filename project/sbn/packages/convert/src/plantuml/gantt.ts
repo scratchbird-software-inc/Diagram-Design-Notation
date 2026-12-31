@@ -180,7 +180,7 @@ export function fromPlantUmlGantt(lines: Line[], context: Context): ConversionRe
     const holidays = [...closedDates].filter(d => !openDates.has(d)).sort((a, b) => a - b).map(iso);
     const calendar = anyClosed && working.length > 0;
     if (anyClosed) {
-        if (calendar) notes.approximated(closedLine, `Closed days are declared as a SBN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; ' + holidays.length + ' holiday date(s)' : ''}) and the axis skips them; durations count open days only`);
+        if (calendar) notes.approximated(closedLine, `Closed days are declared as an SBN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; ' + holidays.length + ' holiday date(s)' : ''}) and the axis skips them; durations count open days only`);
         else notes.unsupported(closedLine, 'Every weekday is closed, so no business calendar was declared; durations still skip the closed days');
     }
     if (openDates.size) notes.dropped(openLine, 'Dates marked open only change the dates worked out here; they are not part of the SBN calendar');

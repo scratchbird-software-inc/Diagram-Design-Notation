@@ -9,9 +9,9 @@ const {fromPlantUml, fromMermaid} = await mod('convert/src/index.js');
 const {verifyText} = await mod('runtime/src/index.js');
 const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const notes = (result, kind) => result.report.filter(n => !kind || n.kind === kind).map(n => n.message);
-const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbnd.includes(line), line + '\n' + r.sbnd); };
-const lacks = (r, ...lines) => { for (const line of lines) assert.ok(!r.sbnd.includes(line), 'unexpected: ' + line + '\n' + r.sbnd); };
-const clean = async r => { assert.ok(r.sbnd, JSON.stringify(r.report)); for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbnd, level), [], level + '\n' + r.sbnd); };
+const has = (r, ...lines) => { for (const line of lines) assert.ok(r.sbn.includes(line), line + '\n' + r.sbn); };
+const lacks = (r, ...lines) => { for (const line of lines) assert.ok(!r.sbn.includes(line), 'unexpected: ' + line + '\n' + r.sbn); };
+const clean = async r => { assert.ok(r.sbn, JSON.stringify(r.report)); for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbn, level), [], level + '\n' + r.sbn); };
 const said = (r, kind, re) => assert.ok(notes(r, kind).some(m => re.test(m)), `${kind} ${re}\n${notes(r).join('\n')}`);
 
 const SHOP_UC = `@startuml
@@ -75,7 +75,7 @@ test('use case: edge cases do not throw and are reported', async () => {
     const note = fromPlantUml('@startuml\nactor A\n(U)\nnote "t" as N2\nA -- (U)\nN2 .. A\n@enduml');
     await clean(note); lacks(note, 'N2'); said(note, 'dropped', /link to the note "N2"/);
     const none = fromPlantUml('@startuml\nusecase\n@enduml');
-    assert.equal(none.sbnd, ''); assert.ok(none.report.length >= 1);
+    assert.equal(none.sbn, ''); assert.ok(none.report.length >= 1);
 });
 
 const SHOP_COMP = `@startuml
@@ -119,7 +119,7 @@ test('component: ports make a composite structure; assembly joins ports, connect
     await clean(r);
     has(r, 'element "orders" as core::Port', 'direction "input"', 'direction "output"', 'element "stock" as core::Port', 'connect "Shop" to "Warehouse" as uml.assembly', 'connect "Shop" to "Billing" as uml.provided',
         'connect "Cart" to "Warehouse" as uml.connector : "holds"', 'multiplicity "1"', 'multiplicity "*"');
-    assert.ok(r.sbnd.indexOf('core::Port') < r.sbnd.indexOf('view "Component diagram"'));
+    assert.ok(r.sbn.indexOf('core::Port') < r.sbn.indexOf('view "Component diagram"'));
     said(r, 'approximated', /assembly connector has no arrowhead/);
 });
 
@@ -131,7 +131,7 @@ test('component: a bare undeclared name is an interface, a bracketed one a compo
     const odd = fromPlantUml('@startuml\ncomponent A {\n component B {\n  component C\n }\n}\npackage P {\n}\nport lost\nA --> C\nP --> A\nA --> A\n[A] -- [B] : x\n@enduml');
     await clean(odd);
     said(odd, 'unsupported', /port "lost" is outside a component|The port "lost" is outside a component/); said(odd, 'unsupported', /the package "P" is a group/); said(odd, 'unsupported', /link from an element to itself/);
-    assert.equal(fromPlantUml('@startuml\ncomponent\n@enduml').sbnd, '');
+    assert.equal(fromPlantUml('@startuml\ncomponent\n@enduml').sbn, '');
     const note = fromPlantUml('@startuml\n[A]\nnote as N1\n x\nend note\nN1 .. [A]\n@enduml');
     await clean(note); lacks(note, 'N1', 'connect'); said(note, 'dropped', /link to the note "N1"/);
 });
@@ -168,7 +168,7 @@ test('deployment: nodes nest as scoped frames, artifacts and components, communi
     has(r, 'view "Shop deployment" as uml.deployment@1', 'element "Web Server" as uml.node', 'element "Tomcat" as uml.node', 'element "shop.war" as uml.artifact', 'element "Cart" as uml.component',
         'element "app.yml" as uml.artifact', 'element "Orders DB" as uml.node', 'connect "Internet" to "Load Balancer" as uml.commpath : "https"', 'multiplicity "*"',
         'connect "Load Balancer" to "Web Server" as uml.commpath : "«TCP»"', 'connect "shop.war" to "Web Server" as uml.deploy', 'connect "shop.war" to "app.yml" as uml.manifest');
-    assert.equal((r.sbnd.match(/scope\n\s+id "(Web Server|Tomcat)"/g) ?? []).length, 2);
+    assert.equal((r.sbn.match(/scope\n\s+id "(Web Server|Tomcat)"/g) ?? []).length, 2);
     said(r, 'approximated', /cloud "Internet" is drawn as a node/); said(r, 'approximated', /file "app.yml" is drawn as an artifact/); said(r, 'approximated', /communication path has no direction/);
     said(r, 'unsupported', /actor "Bob" has no shape in a deployment diagram/); said(r, 'unsupported', /shop.war to Orders DB: .*artifact and a node says none/);
     said(r, 'dropped', /Direction hint "down"/);
@@ -178,9 +178,9 @@ test('deployment: edge cases (body text, self links, cycles of groups, empty) do
     const r = fromPlantUml('@startuml\nnode N [\n line one\n line two\n]\ncard K\nN -- K\nN -> N\nN <-> K : both\nrectangle R {\n}\n@enduml');
     await clean(r);
     has(r, 'element "line one line two" as uml.node'); said(r, 'unsupported', /link from an element to itself/); said(r, 'approximated', /mark at both ends/); said(r, 'approximated', /rectangle "R" holds no element/);
-    assert.equal(fromPlantUml('@startuml\nnode\n@enduml').sbnd, '');
+    assert.equal(fromPlantUml('@startuml\nnode\n@enduml').sbn, '');
     const nothing = fromPlantUml('@startuml\nfolder F {\n actor A\n}\n@enduml');
-    assert.equal(nothing.sbnd, ''); said(nothing, 'unsupported', /no element SBN can draw/);
+    assert.equal(nothing.sbn, ''); said(nothing, 'unsupported', /no element SBN can draw/);
     assert.equal(fromPlantUml('@startuml\nnode A\nartifact B\nA .. B\n@enduml').profile, 'uml.deployment@1');
 });
 
@@ -232,7 +232,7 @@ test('C4: multi-line calls, unknown macros, unbalanced braces and empty diagrams
     const open = fromPlantUml('@startuml\nSystem_Boundary(a, "A") {\nContainer(b, "B")\n@enduml');
     said(open, 'unsupported', /boundary "A" is not closed/);
     const empty = fromPlantUml('@startuml\nPerson()\n@enduml');
-    assert.equal(empty.sbnd, ''); said(empty, 'unsupported', /no elements to convert/);
+    assert.equal(empty.sbn, ''); said(empty, 'unsupported', /no elements to convert/);
 });
 
 test('the Mermaid C4 converter still writes the same SBN after its writer was shared', async () => {

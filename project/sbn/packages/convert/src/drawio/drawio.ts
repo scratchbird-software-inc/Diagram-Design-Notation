@@ -212,7 +212,7 @@ function convert(model: XNode, fixedLine: number | undefined, pageName: string, 
     for (const c of visible) if (isEdgeLabel(c)) labelsOf.set(c.parent!, [...(labelsOf.get(c.parent!) ?? []), c]);
     const children = new Map<string, Cell[]>();
     for (const c of vertices) { const p = chainOf(c).up[0]; if (p && p.vertex && !p.edge && visibleSet.has(p)) children.set(p.id, [...(children.get(p.id) ?? []), c]); }
-    // A table (shape=table, or a container of table rows) is ONE box whose rows are a SBN data table; its rows and cells are not drawn.
+    // A table (shape=table, or a container of table rows) is ONE box whose rows are an SBN data table; its rows and cells are not drawn.
     const isTable = (c: Cell): boolean => (children.get(c.id) ?? []).some(isRow);
     const tableOf = (c: Cell): Cell | undefined => chainOf(c).up.find(a => a.vertex && isTable(a));
     const drawnKids = (c: Cell): Cell[] => isTable(c) ? [] : (children.get(c.id) ?? []);

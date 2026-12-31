@@ -150,7 +150,7 @@ export function gantt(lines: Line[], title: string | undefined, notes: Notes): C
     const holidays = [...excludedDates].filter(d => !includedDates.has(d)).sort();
     const calendar = (excludedDays.size || excludedDates.size) && working.length > 0;
     if (excludedDays.size || excludedDates.size) {
-        if (calendar) notes.approximated(excludeLine, `Excluded days are declared as a SBN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; holidays ' + holidays.join(', ') : ''}) and the axis skips them; end dates worked out from durations skip them as Mermaid does`);
+        if (calendar) notes.approximated(excludeLine, `Excluded days are declared as an SBN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; holidays ' + holidays.join(', ') : ''}) and the axis skips them; end dates worked out from durations skip them as Mermaid does`);
         else notes.unsupported(excludeLine, 'Every weekday is excluded, so no business calendar was declared; end dates still skip the excluded days');
     }
     if (includedDates.size) notes.dropped(includeLine, `"includes" dates (${[...includedDates].sort().join(', ')}) only change the end dates; they are not part of the SBN calendar`);
@@ -164,7 +164,7 @@ export function gantt(lines: Line[], title: string | undefined, notes: Notes): C
     return { sbn: writeSchedule(heading, done as unknown as ScheduledTask[], known as unknown as Map<string, ScheduledTask>, calendar ? { working, holidays } : undefined, withTime), diagram: 'gantt', profile: PROFILE, report: notes.list };
 }
 
-/** One task with its dates worked out, ready to be written as a SBN timeline record. */
+/** One task with its dates worked out, ready to be written as an SBN timeline record. */
 export interface ScheduledTask {
     text: string; id?: string; section?: string; flags: Set<string>; start: number; end: number; duration?: string; until?: string;
     /** ids (keys of `known`) of the tasks this one starts after: written as analysis.precedes relations. */

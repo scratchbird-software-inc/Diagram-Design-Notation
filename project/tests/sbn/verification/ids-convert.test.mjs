@@ -45,8 +45,8 @@ const FULL = ids(`<specification name="Walls" ifcVersion="IFC4 IFC4X3_ADD2" iden
 
 test('import: every facet kind, cardinality, version words and values land in the right fields (checked with the real decoder)', async () => {
     const r = fromIds(FULL);
-    assert.ok(r.sbnd, JSON.stringify(r.report)); assert.equal(r.profile, 'bim.requirements@1'); assert.equal(r.diagram, 'ids');
-    const {view, defs} = decoded(r.sbnd);
+    assert.ok(r.sbn, JSON.stringify(r.report)); assert.equal(r.profile, 'bim.requirements@1'); assert.equal(r.diagram, 'ids');
+    const {view, defs} = decoded(r.sbn);
     assert.equal(view.profile, 'bim.requirements@1'); assert.equal(view.title, 'Hospital');
     const [walls, ...rest] = defs;
     assert.deepEqual([walls.role, walls.title, walls.bag], ['container', 'Walls', {kind: 'spec', ifc_version: 'IFC4', identifier: 'W-1', description: 'Walls are named'}]);
@@ -63,7 +63,7 @@ test('import: every facet kind, cardinality, version words and values land in th
     const doors = rest[8];
     assert.deepEqual([doors.title, doors.bag], ['Doors', {kind: 'spec', ifc_version: 'IFC2X3'}]);
     assert.equal(rest[9].bag.name, 'pattern: IFCDOOR.*');
-    assert.deepEqual(await errors(r.sbnd, 'semantic'), []);
+    assert.deepEqual(await errors(r.sbn, 'semantic'), []);
 });
 
 test('import reports what SBN cannot hold, with the source line', () => {
@@ -90,7 +90,7 @@ test('import: more than 20 specifications or 12 facets are cut and reported', ()
     const facets = Array.from({length: 14}, (_, i) => `<attribute><name><simpleValue>A${i}</simpleValue></name></attribute>`).join('');
     const specs = Array.from({length: 22}, (_, i) => `<specification name="S${i}" ifcVersion="IFC4"><applicability><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability><requirements>${i === 0 ? facets : ''}</requirements></specification>`).join('');
     const r = fromIds(ids(specs));
-    const {defs} = decoded(r.sbnd);
+    const {defs} = decoded(r.sbn);
     assert.equal(defs.filter(d => d.role === 'container').length, 20);
     assert.equal(defs[0].members, 13, '1 applicability + 12 requirement facets');
     assert.match(notes(r, 'dropped').join('\n'), /at most 20 specifications/); assert.match(notes(r, 'dropped').join('\n'), /at most 12 facets/);
@@ -99,8 +99,8 @@ test('import: more than 20 specifications or 12 facets are cut and reported', ()
 test('import errors: empty, not XML, not IDS, no specifications, hostile DOCTYPE; never throws', () => {
     for (const bad of ['', '   ', 'plain text', '<a><b></a>', '<?xml version="1.0"?><note/>', ids(''), '<!DOCTYPE ids [<!ENTITY x SYSTEM "file:///etc/passwd">]><ids><specifications><specification name="&x;" ifcVersion="IFC4"/></specifications></ids>', '\u0000\u0001<ids>', '<ids>' + '<specifications>'.repeat(5000)]) {
         const r = fromIds(bad);
-        assert.equal(typeof r.sbnd, 'string'); assert.ok(Array.isArray(r.report));
-        if (bad.includes('ENTITY')) assert.ok(!r.sbnd.includes('root:'), 'an entity is never loaded');
+        assert.equal(typeof r.sbn, 'string'); assert.ok(Array.isArray(r.report));
+        if (bad.includes('ENTITY')) assert.ok(!r.sbn.includes('root:'), 'an entity is never loaded');
     }
     assert.match(notes(fromIds('<?xml version="1.0"?><note/>')).join(), /not IDS/);
     assert.match(notes(fromIds(ids(''))).join(), /no <specification>/);
@@ -164,7 +164,7 @@ view "V" as bim.requirements@1
     assert.match(m, /no title; IDS needs one/); assert.match(m, /no IFC version; IDS needs one, so IFC4 is written/);
     assert.match(m, /part-of requirement is required or prohibited, never optional/); assert.match(m, /has no system; IDS needs one, so it is written empty/);
     const back = fromIds(e.text);
-    const {defs} = decoded(back.sbnd);
+    const {defs} = decoded(back.sbn);
     assert.deepEqual(defs.map(d => d.bag.facet_type ?? d.bag.kind), ['spec', 'partof', 'classification']);
     assert.equal(defs[1].bag.cardinality, 'required', 'the optional part-of came back required (listed above)');
 });
@@ -178,10 +178,10 @@ test('export errors: not SBN, no such view, no specification; never throws', () 
 
 test('round trip of the gallery sample: spec names, ids, versions and facets survive; results and notes are the listed loss', async () => {
     const sbn = readFileSync('website/examples/basics/226-bim-requirements.sbnd', 'utf8');
-    const once = toIds(sbn), back = fromIds(once.text), again = toIds(back.sbnd);
+    const once = toIds(sbn), back = fromIds(once.text), again = toIds(back.sbn);
     assert.equal(again.text, once.text, 'export of the import of the export is the same file');
-    assert.deepEqual(await errors(back.sbnd), [], 'the imported SBN verifies clean at review level');
-    const a = decoded(sbn).defs.filter(d => d.bag.kind !== 'result'), b = decoded(back.sbnd).defs;
+    assert.deepEqual(await errors(back.sbn), [], 'the imported SBN verifies clean at review level');
+    const a = decoded(sbn).defs.filter(d => d.bag.kind !== 'result'), b = decoded(back.sbn).defs;
     assert.equal(a.length, b.length);
     const strip = d => { const {note, ...rest} = d.bag; return rest; };
     // facets are grouped in the IDS order on export, so compare each specification's facets as sets
@@ -214,8 +214,8 @@ test('the small SBN reader agrees with the real decoder on the samples it is use
 });
 
 test('a value restriction is written as text on import and comes out as a plain value on export (the listed loss)', () => {
-    const back = fromIds(toIds(fromIds(FULL).sbnd).text);
-    const values = decoded(back.sbnd).defs.map(d => d.bag.value).filter(Boolean);
+    const back = fromIds(toIds(fromIds(FULL).sbn).text);
+    const values = decoded(back.sbn).defs.map(d => d.bag.value).filter(Boolean);
     assert.ok(values.includes('one of: 30, 60'), 'the text survives as a value');
-    assert.match(toIds(fromIds(FULL).sbnd).text, /<simpleValue>one of: 30, 60<\/simpleValue>/);
+    assert.match(toIds(fromIds(FULL).sbn).text, /<simpleValue>one of: 30, 60<\/simpleValue>/);
 });

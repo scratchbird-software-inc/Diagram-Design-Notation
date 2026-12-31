@@ -429,7 +429,7 @@ function familyMember(version: unknown): FamilyMember {
 const companionStatements: Partial<Record<FamilyMember, readonly string[]>> = { sbna: ['version', 'animation'], sbnn: ['version', 'text'] };
 /** SBNA step actions (item 1.18). */
 const sbnaEffects = ['show', 'hide', 'highlight', 'dim', 'flow'];
-/** SBNN: `text @key` in SBN takes its text from a SBNN entry. Keys have no dots, so they also work in table cells. */
+/** SBNN: `text @key` in SBN takes its text from an SBNN entry. Keys have no dots, so they also work in table cells. */
 const sbnnKey = /^[A-Za-z0-9_][A-Za-z0-9_/-]*$/;
 const sbnnReference = /^text\s+@([A-Za-z0-9_][A-Za-z0-9_/-]*)\s*$/;
 interface SbnnEntry { readonly key: string; readonly text: string; readonly file: string; readonly start: number; readonly end: number }
@@ -1002,7 +1002,7 @@ class Decoder {
     statement(index: number, end: number, ctx: Context, node: SyntaxNode): void {
         const line = this.ls[index]!, w = words(line.text), keyword = w[0]!.raw;
         node.kind = keyword;
-        // A SBNA or SBNN companion admits only its own root statements.
+        // An SBNA or SBNN companion admits only its own root statements.
         const member = familyMember(this.doc.version);
         if (ctx.kind === 'file' && member !== 'sbn' && keyword !== 'include' && !(companionStatements[member] ?? []).includes(keyword)) {
             this.diagnostic('family.statement', `${keyword} is not a ${member.toUpperCase()} statement; a ${member.toUpperCase()} file holds only ${member.toUpperCase()} content`, line);
@@ -1016,11 +1016,11 @@ class Decoder {
         if (member === 'sbnn' && ctx.kind === 'file' && keyword === 'text') {
             const match = /^text\s+(\S+)\s*(?::(.*))?$/.exec(line.text.trim()), body = this.rawBody(index + 1, end);
             if (!match || !sbnnKey.test(match[1]!)) {
-                this.diagnostic('sbnn.key', 'A SBNN entry is `text KEY` with a key of letters, digits, _, - and /', line);
+                this.diagnostic('sbnn.key', 'An SBNN entry is `text KEY` with a key of letters, digits, _, - and /', line);
                 return;
             }
             if (match[2] !== undefined && body.trim())
-                this.diagnostic('sbnn.both', 'A SBNN entry has either text after the colon or an indented body, not both', line);
+                this.diagnostic('sbnn.both', 'An SBNN entry has either text after the colon or an indented body, not both', line);
             node.kind = 'text';
             array(this.doc, 'texts').push({ key: match[1]!, text: match[2] !== undefined ? match[2].trim() : body });
             return;
@@ -1057,7 +1057,7 @@ class Decoder {
             if (ctx.kind !== 'file')
                 throw Error('include is a file declaration');
             if (familyMember(this.doc.version) !== 'sbn') {
-                this.diagnostic('family.include', 'A SBNA or SBNN file cannot include other files', line);
+                this.diagnostic('family.include', 'An SBNA or SBNN file cannot include other files', line);
                 return;
             }
             array(this.doc, 'includes').push(normalizeLocation(decodeText(tail(1)), this.current.id));
@@ -2089,7 +2089,7 @@ class Decoder {
             if (item.kind === 'definition')
                 expand(item.file, item.record);
     }
-    /** A SBNA duration: milliseconds, or a number followed by ms or s; 1 ms to 10 minutes. */
+    /** An SBNA duration: milliseconds, or a number followed by ms or s; 1 ms to 10 minutes. */
     sbnaDuration(raw: string, line: Line): number | undefined {
         const match = /^(\d+(?:\.\d+)?)\s*(ms|s)?$/.exec(raw.trim()), ms = match ? Number(match[1]) * (match[2] === 's' ? 1000 : 1) : NaN;
         if (!(ms >= 1 && ms <= 600000)) {
@@ -2098,7 +2098,7 @@ class Decoder {
         }
         return ms;
     }
-    /** A SBN name used in a SBNA file; unqualified names resolve in the SBN file that includes it. */
+    /** An SBN name used in an SBNA file; unqualified names resolve in the SBN file that includes it. */
     sbnaReference(raw: string, line: Line, offset: number): RecordValue | undefined {
         try {
             const ref = this.reference(raw.trim(), line.contentStart + offset);

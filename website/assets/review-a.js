@@ -114,7 +114,7 @@
             const format = data.find(f => f.id === formatSelect.value);
             const example = format.examples[Number(exampleSelect.value) || 0];
             original.textContent = example.original;
-            sbn.textContent = example.sbnd;
+            sbn.textContent = example.sbn;
         };
         controls.hidden = false;
         formatSelect.addEventListener('change', fillExamples);

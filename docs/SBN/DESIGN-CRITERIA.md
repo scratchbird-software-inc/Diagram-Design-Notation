@@ -11,10 +11,10 @@ SBN is a file format. A tool is one way to use it.
 
 ## 2. The same text draws the same picture everywhere
 
-With the default settings and the accepted fonts, a SBN file draws the same on every device and in every implementation.
+With the default settings and the accepted fonts, an SBN file draws the same on every device and in every implementation.
 
 - **Why:** a diagram that changes shape between programs cannot be shared.
-- **Where:** the rendering rules are the chapters in `standard/presentation/` (start with `rendering-foundations.md`) and `standard/layout/`. The conformance set in `standard/conformance/` lets a program check itself: it holds 2658 cases, each a SBN file in `sbn/` and the scene the reference code draws in `scenes/`, plus `widths.json`, which lists every text width the cases use (28,328 entries), so a different font engine cannot change a layout. How to use the set is in `standard/conformance/README.md`; the generated files are checked by `node tooling/website/build-conformance.mjs --check`, which is part of the test suite.
+- **Where:** the rendering rules are the chapters in `standard/presentation/` (start with `rendering-foundations.md`) and `standard/layout/`. The conformance set in `standard/conformance/` lets a program check itself: it holds 2658 cases, each an SBN file in `sbn/` and the scene the reference code draws in `scenes/`, plus `widths.json`, which lists every text width the cases use (28,328 entries), so a different font engine cannot change a layout. How to use the set is in `standard/conformance/README.md`; the generated files are checked by `node tooling/website/build-conformance.mjs --check`, which is part of the test suite.
 - **Not final:** the set is marked a first cut, written for the owner's review, and its "Not covered yet" list is out of date (it carries an annotation saying so).
 - **Rule for change:** the reference viewer's drawn result is the approved behaviour until the owner says otherwise, and the standard is then brought up to date with it ([AGENTS.md](../../AGENTS.md)). A change to behaviour updates the standard in the same change.
 
@@ -27,10 +27,10 @@ A file holds only what is shown and what differs from the defaults. A new diagra
 
 ## 4. Plain text that edits cleanly
 
-A SBN file is text that a person can read and a tool can edit without disturbing the rest.
+An SBN file is text that a person can read and a tool can edit without disturbing the rest.
 
 - **Why:** files are kept in version control and changed by people and tools together.
-- **Where:** the designer's edits are targeted source patches. They keep comments, quote choices, omitted values, the byte-order mark and newline style ([standard/utilities/01-architecture.md](../../standard/utilities/01-architecture.md), [IMPLEMENTATION.md](IMPLEMENTATION.md)). The grammar is `standard/language/10-grammar.ebnf`. A SBN file records the information as it stood when it was written or last changed ([AGENTS.md](../../AGENTS.md)).
+- **Where:** the designer's edits are targeted source patches. They keep comments, quote choices, omitted values, the byte-order mark and newline style ([standard/utilities/01-architecture.md](../../standard/utilities/01-architecture.md), [IMPLEMENTATION.md](IMPLEMENTATION.md)). The grammar is `standard/language/10-grammar.ebnf`. An SBN file records the information as it stood when it was written or last changed ([AGENTS.md](../../AGENTS.md)).
 
 ## 5. Checking has levels
 

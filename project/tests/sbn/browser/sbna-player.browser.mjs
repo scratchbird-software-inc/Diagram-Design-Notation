@@ -29,7 +29,7 @@ const group = page => page.getByRole('group', {name: 'Animation', exact: true});
 const status = page => page.locator('.sbn-play-status');
 const shown = (page, name) => page.locator(`.sbn-viewer-stage [data-ref][aria-label="${name}"]`);
 
-test('the player steps through a SBNA animation; step 0 is the drawing unchanged', async () => {
+test('the player steps through an SBNA animation; step 0 is the drawing unchanged', async () => {
     const s = await session(); const {page} = s;
     try {
         await open(page, '128-sbna-animation.sbna', '128-sbna-animation.sbnd');

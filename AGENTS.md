@@ -19,7 +19,7 @@ them literally.
   - **SBNN** keeps bulky notes and text out of the core file. It lets the
     text change separately while the SBN file's formatting stays stable, and
     it supports embedded formatting (for example a newline symbol).
-- **A SBN file records information as it stood when the file was created or
+- **An SBN file records information as it stood when the file was created or
   last modified.** It is a point-in-time record.
 - **Files are minimal; defaults are extensive.** A file holds only what is
   displayed and anything that differs from the defaults. A user should write

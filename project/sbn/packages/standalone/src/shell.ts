@@ -457,7 +457,7 @@ body[data-sbn-ui-presentation]:not([data-sbn-ui-presentation=standard]){line-hei
                 const text = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(bytes);
                 loaded.push({id, text, revision: '0', encoding: 'utf-8', writable: true, originalBytes: bytes});
             }
-            // The entry is a SBN file; SBNA and SBNN companions (by their version line) are only included.
+            // The entry is an SBN file; SBNA and SBNN companions (by their version line) are only included.
             const companion = (text: string) => /^\uFEFF?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?sbn[an]-next-1/.test(text);
             const sources = loaded.filter(file => !/\.css$/i.test(file.id)), root = sources.find(file => !companion(file.text)) ?? sources[0];
             if (!root) throw Error('Select at least one SBN source file (.sbnd)');
@@ -530,8 +530,8 @@ body[data-sbn-ui-presentation]:not([data-sbn-ui-presentation=standard]){line-hei
         let wanted = true;
         const dialog = createStandardDialog(doc.body, {title: t('shell.mermaid.title'), applyLabel: t('shell.mermaid.apply'), onClose() {wanted = false;}, async onApply() {
             const result = await convert(text.value);
-            if (!result.sbnd) throw Error(result.report.map(note => note.message).join(' · ') || 'Nothing to convert.');
-            if (!await loadSources({entry: 'main.sbnd', files: [{id: 'main.sbnd', text: result.sbnd, revision: '0', encoding: 'utf-8', writable: true}]}, undefined, () => wanted)) return;
+            if (!result.sbn) throw Error(result.report.map(note => note.message).join(' · ') || 'Nothing to convert.');
+            if (!await loadSources({entry: 'main.sbnd', files: [{id: 'main.sbnd', text: result.sbn, revision: '0', encoding: 'utf-8', writable: true}]}, undefined, () => wanted)) return;
             await open(true);
             toast(t('shell.mermaid.converted', {diagram: result.diagram, profile: String(result.profile)}));
             if (result.report.length) {

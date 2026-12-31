@@ -10,7 +10,7 @@ const {verifyText} = await mod('runtime/src/index.js');
 const errors = async (sbn, level = 'review') => (await verifyText(sbn, {level})).diagnostics.filter(d => d.severity === 'error').map(d => d.code + ': ' + d.message);
 const notes = (result, kind) => result.report.filter(n => !kind || n.kind === kind).map(n => n.message);
 const has = (sbn, ...lines) => { for (const line of lines) assert.ok(sbn.includes(line), line + '\n' + sbn); };
-const covers = async r => { for (const level of ['structural', 'semantic']) assert.deepEqual(await errors(r.sbnd, level), []); };
+const covers = async r => { for (const level of ['structural', 'semantic']) assert.deepEqual(await errors(r.sbn, level), []); };
 
 const ORDER = `@startuml
 title Order
@@ -48,12 +48,12 @@ test('activity: control flow becomes decisions, merges and labelled flows; lanes
     const r = fromPlantUml(ORDER);
     assert.equal(r.profile, 'uml.activity@2');
     assert.equal(r.diagram, 'activity');
-    assert.deepEqual(await errors(r.sbnd), []);
-    has(r.sbnd, 'view "Order" as uml.activity@2', 'element "Start" as flow.start', 'element "in stock?" as flow.decision', 'element "Pack" as flow.process', 'element "Merge" as flow.merge',
+    assert.deepEqual(await errors(r.sbn), []);
+    has(r.sbn, 'view "Order" as uml.activity@2', 'element "Start" as flow.start', 'element "in stock?" as flow.decision', 'element "Pack" as flow.process', 'element "Merge" as flow.merge',
         'connect "in stock?" to "Pack" as uml.flow : "yes"', 'connect "backorder?" to "Wait" as uml.flow : "later"', 'connect "backorder?" to "Reject" as uml.flow : "no"',
         'connect "items left?" to "Scan item" as uml.flow : "yes"', 'connect "Scan item" to "items left?" as uml.flow', 'connect "more?" to "Retry" as uml.flow : "yes"',
         'connect "type?"'.replace('type', 'kind'), 'connect "kind?" to "Do A" as uml.flow : "A"', 'name "Customer"', 'name "Shop"', 'description "checked twice"');
-    assert.equal((r.sbnd.match(/as flow\.end/g) ?? []).length, 2);
+    assert.equal((r.sbn.match(/as flow\.end/g) ?? []).length, 2);
     assert.ok(notes(r, 'approximated').some(m => m.includes('in stock?') && m.includes('else')));     // the unlabelled elseif branch is named, and said so
     assert.ok(notes(r, 'approximated').some(m => m.includes('Note kept')));
 });
@@ -93,8 +93,8 @@ end
     assert.equal(r.profile, 'uml.activity@2');
     await covers(r);
     // A fork bar (one in, several out) passes the review rules (the join rule no longer matches "forkjoin").
-    assert.deepEqual(await errors(r.sbnd), []);
-    has(r.sbnd, 'element "Pick the item" as flow.process', 'name "Packing"', 'element "in" as flow.acceptsignal', 'element "out" as flow.sendsignal', 'element "file" as flow.io', 'element "proc" as flow.subprocess',
+    assert.deepEqual(await errors(r.sbn), []);
+    has(r.sbn, 'element "Pick the item" as flow.process', 'name "Packing"', 'element "in" as flow.acceptsignal', 'element "out" as flow.sendsignal', 'element "file" as flow.io', 'element "proc" as flow.subprocess',
         'element "Fork" as flow.forkjoin', 'element "Join" as flow.forkjoin', 'element "Fork 2" as flow.forkjoin', 'element "A" as flow.connector', 'element "Kill" as flow.flowfinal', 'as uml.flow : "sent"');
     assert.ok(notes(r, 'approximated').some(m => m.startsWith('split')));
     assert.ok(notes(r, 'approximated').some(m => m.startsWith('detach')));
@@ -114,8 +114,8 @@ else
 endif
 @enduml`);
     assert.equal(r.profile, 'uml.activity@2');
-    assert.deepEqual(await errors(r.sbnd), []);
-    has(r.sbnd, 'element "Initialization" as flow.process', 'element "Some Test" as flow.decision', 'connect "Some Test" to "Some Activity" as uml.flow : "true"',
+    assert.deepEqual(await errors(r.sbn), []);
+    has(r.sbn, 'element "Initialization" as flow.process', 'element "Some Test" as flow.decision', 'connect "Some Test" to "Some Activity" as uml.flow : "true"',
         'connect "Some Test" to "Something else" as uml.flow : "false"', 'connect "Something else" to "End 2" as uml.flow : "Ending process"');
     const bars = fromPlantUml(`@startuml
 (*) --> "A"
@@ -126,7 +126,7 @@ endif
 "C" --> ===B2===
 ===B2=== --> (*)
 @enduml`);
-    has(bars.sbnd, 'element "Fork" as flow.forkjoin', 'element "Join" as flow.forkjoin');
+    has(bars.sbn, 'element "Fork" as flow.forkjoin', 'element "Join" as flow.forkjoin');
 });
 
 test('activity: odd and partial input does not throw and is reported', async () => {
@@ -146,7 +146,7 @@ fork
     assert.ok(notes(r, 'unsupported').some(m => m.includes('not closed with ";"')));
     for (const text of ['@startuml\nstart\n@enduml', '@startuml\nif (x) then\n@enduml', '@startuml\n(*) --> \n@enduml', '@startuml\nstop\nrepeat while (x)\n@enduml', '@startuml\nbackward :x;\nstart\n@enduml'])
         assert.doesNotThrow(() => fromPlantUml(text), text);
-    assert.equal(fromPlantUml('@startuml\n@enduml').sbnd, '');
+    assert.equal(fromPlantUml('@startuml\n@enduml').sbn, '');
 });
 
 const PLAYER = `@startuml
@@ -172,8 +172,8 @@ test('state: events, guards, effects, behaviours, descriptions and a choice', as
     const r = fromPlantUml(PLAYER);
     assert.equal(r.profile, 'uml.statemachine@1');
     assert.equal(r.diagram, 'state');
-    assert.deepEqual(await errors(r.sbnd), []);
-    has(r.sbnd, 'view "Player" as uml.statemachine@1', 'element "start" as state.initial', 'element "Playing" as state.state', 'element "Check next" as state.choice',
+    assert.deepEqual(await errors(r.sbn), []);
+    has(r.sbn, 'view "Player" as uml.statemachine@1', 'element "start" as state.initial', 'element "Playing" as state.state', 'element "Check next" as state.choice',
         'connect "Stopped" to "Playing" as state.transition : "play [mediaReady] / loadTrack()"', 'event "play"', 'guard "mediaReady"', 'effect "loadTrack()"',
         'entry "openDecoder()"', 'exit "closeDecoder()"', 'do "renderFrame()"', 'item "log [verbose] / writeMetric()"', 'description "shows the track"', 'description "Note: idle state"',
         'guard "hasNext"', 'connect "Playing" to "end" as state.transition : "eject"');
@@ -211,8 +211,8 @@ Done --> join_state
 join_state --> [*]
 @enduml`);
     assert.equal(r.profile, 'uml.statemachine@1');
-    assert.deepEqual(await errors(r.sbnd), []);
-    has(r.sbnd, 'direction "right"', 'name "Active"', 'name "Active (region 1)"', 'name "Active (region 2)"', 'name "Inner"', 'parent "Outer region"', 'element "Inner history" as state.history_shallow',
+    assert.deepEqual(await errors(r.sbn), []);
+    has(r.sbn, 'direction "right"', 'name "Active"', 'name "Active (region 1)"', 'name "Active (region 2)"', 'name "Inner"', 'parent "Outer region"', 'element "Inner history" as state.history_shallow',
         'element "Outer deep history" as state.history_deep', 'element "fork_state" as state.forkjoin', 'element "join_state" as state.forkjoin', 'element "Active start 2" as state.initial');
     assert.ok(notes(r, 'approximated').some(m => m.includes('Concurrent regions')));
 });
@@ -243,5 +243,5 @@ A --> C : [g]
 test('mermaid state diagrams are written as before by the shared writer', () => {
     const r = fromMermaid('stateDiagram-v2\n[*] --> A\nA --> B : go\nB --> [*]');
     assert.equal(r.profile, 'state.flat@1');
-    has(r.sbnd, 'view "States" as state.flat@1', 'element "start" as state.initial', 'connect "A" to "B" as state.transition : "go"');
+    has(r.sbn, 'view "States" as state.flat@1', 'element "start" as state.initial', 'connect "A" to "B" as state.transition : "go"');
 });

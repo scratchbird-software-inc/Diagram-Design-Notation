@@ -39,7 +39,7 @@ class Tally {
 
 // ----- Time -----
 /**
- * A BCF time (an xs:dateTime: a zone, a fraction of a second) as a SBN time (no zone: `YYYY-MM-DD`, `YYYY-MM-DDThh:mm` or `...:ss`).
+ * A BCF time (an xs:dateTime: a zone, a fraction of a second) as an SBN time (no zone: `YYYY-MM-DD`, `YYYY-MM-DDThh:mm` or `...:ss`).
  * A zone is applied and dropped, so the time is UTC; a fraction is dropped; `:00` seconds are left out; a time of exactly 00:00 is a date alone. Undefined when it does not read.
  */
 function sbnTime(raw: string, flags: { zone: boolean; fraction: boolean }): string | undefined {
@@ -195,7 +195,7 @@ export function fromBcf(input: Uint8Array | ArrayBuffer): ConversionResult {
         tally.flush(notes);
         if (flags.zone) notes.approximated(0, 'BCF times carry a time zone and SBN times do not: a time with an offset is converted to UTC and written without the zone, and a time ending in Z is written as is');
         if (flags.fraction) notes.approximated(0, 'Fractions of a second are dropped');
-        if (flattened) notes.approximated(0, 'Text over several lines is joined into one line (a SBN title is one line)');
+        if (flattened) notes.approximated(0, 'Text over several lines is joined into one line (an SBN title is one line)');
         if (topics.length > 40) notes.approximated(0, `The package has ${topics.length} topics. SBN draws at most 40 as cards and lists the rest under the picture (the verifier warns); all are kept`);
         // Write the SBN.
         const w = new Writer();

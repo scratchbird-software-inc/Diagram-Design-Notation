@@ -87,7 +87,7 @@ export interface PackManifest {
   readonly profiles: readonly ProfileId[]; readonly dependencies: readonly string[];
   readonly capabilities: readonly string[];
 }
-/** Trusted host-supplied code, never executable payload from a SBN source. */
+/** Trusted host-supplied code, never executable payload from an SBN source. */
 export interface Pack { readonly manifest: PackManifest; readonly registrations: PackRegistrations }
 export interface Registry {
   install(pack: Pack): void;
@@ -154,7 +154,7 @@ export declare function verifySourcesWithModel(verifier: Verifier, input: Source
 export declare function verifyDecodedSources(verifier: Verifier, input: SourceSet, decoded: VerifiedModel, options: VerifyOptions): Promise<VerificationReport>;
 /** @experimental verifyModel for a snapshot whose decode diagnostics the caller already holds. */
 export declare function verifyDecoded(verifier: Verifier, input: ModelSnapshot, options: VerifyOptions, diagnostics: readonly Diagnostic[]): Promise<VerificationReport>;
-/** @stable A source set from one SBN text (named main.sbnd) or from file names mapped to texts; the entry defaults to the first SBN file that is not a SBNA or SBNN companion. */
+/** @stable A source set from one SBN text (named main.sbnd) or from file names mapped to texts; the entry defaults to the first SBN file that is not an SBNA or SBNN companion. */
 export declare function createSourceSet(input: string | Readonly<Record<string, string>>, entry?: FileId): SourceSet;
 export interface VerifyTextOptions extends Partial<VerifyOptions> { readonly verifier?: Verifier }
 /** @stable Verifies SBN text in one call: workarea scope, review level and design purpose unless given; the edition's profile packs unless a verifier is given. */

@@ -49,7 +49,7 @@ export function readOutline(lines: Line[], notes: Notes, kind: string): Outline 
         if (!bullet && !/^\s/.test(rawLine)) { indentStack.length = 0; indentStack.push({ indent: 0, level }); }
         if (colour) notes.dropped(n, `Colour ${colour} not carried`);
         if (boxless) notes.dropped(n, 'Boxless topic (_) is drawn as a normal topic');
-        if (dir) kind === 'mindmap' ? notes.dropped(n, `"${dir}" direction mark not carried`) : notes.approximated(n, `"${dir}" direction mark not carried; a SBN work breakdown tree always grows downward`);
+        if (dir) kind === 'mindmap' ? notes.dropped(n, `"${dir}" direction mark not carried`) : notes.approximated(n, `"${dir}" direction mark not carried; an SBN work breakdown tree always grows downward`);
         if (multi) {
             const parts: string[] = [];
             let cur = body, endLine = n;
@@ -69,7 +69,7 @@ export function readOutline(lines: Line[], notes: Notes, kind: string): Outline 
         if (skipLevel !== undefined) { if (level > skipLevel) { notes.unsupported(n, `Skipped (it belongs to a second root): ${text}`); continue; } skipLevel = undefined; }
         while (stack.length && stack[stack.length - 1]!.level >= level) stack.pop();
         const parent = stack[stack.length - 1];
-        if (!parent && root) { notes.unsupported(n, `"${text}" is a second root; a SBN ${kind === 'mindmap' ? 'mind map' : 'work breakdown'} has one root, so it and its branches are left out`); skipLevel = level; continue; }
+        if (!parent && root) { notes.unsupported(n, `"${text}" is a second root; an SBN ${kind === 'mindmap' ? 'mind map' : 'work breakdown'} has one root, so it and its branches are left out`); skipLevel = level; continue; }
         const node: OutlineNode = { id: nodes.length, text, level, ...(parent ? { parent } : {}), line: n };
         if (parent && level > parent.level + 1) notes.approximated(n, `"${text}" skips a level; it is placed under "${parent.text}"`);
         if (!parent) {

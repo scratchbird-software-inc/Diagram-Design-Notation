@@ -4,7 +4,7 @@ Current notation is consolidated in [the language reference](09-language-referen
 
 ## Required outcome
 
-Selecting a SBN subtype must select a **complete, versioned default contract**, not merely a renderer and a few preferred settings. The contract must answer what every applicable omitted property means for its workarea, view, placed view, element role, relation role, field/port/detail role and publication context. This is a language/file requirement; a reader must not invent its own undocumented defaults.
+Selecting an SBN subtype must select a **complete, versioned default contract**, not merely a renderer and a few preferred settings. The contract must answer what every applicable omitted property means for its workarea, view, placed view, element role, relation role, field/port/detail role and publication context. This is a language/file requirement; a reader must not invent its own undocumented defaults.
 
 The owner has confirmed that these defaults belong in the consolidated contract. General standard defaults are hardcoded into the interpreting software by version; changing them requires a new version. The required property reference codex states the settable properties and omission results per catalogue/element. Files need not embed or remotely retrieve the general default tables. See [files and the property codex](07-files-workarea-and-property-codex.md). The resolution details and example values below remain proposed choices under file > CSS > standard.
 

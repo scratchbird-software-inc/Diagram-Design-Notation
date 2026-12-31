@@ -14,14 +14,14 @@ root_statement = version | include | stylesheet | workarea | defaults
 
 version = "version" , CONTRACT , NL ;
 (* CONTRACT names the family member: sbnd_v1.00, sbna_v1.00 or sbnn_v1.00.
-   A SBNA or SBNN companion admits only version and its own root statements;
-   it is reached through a SBN file's include and cannot include files. *)
+   An SBNA or SBNN companion admits only version and its own root statements;
+   it is reached through an SBN file's include and cannot include files. *)
 
-(* SBNN (chapter 13). A SBNN file is version followed by text entries. *)
+(* SBNN (chapter 13). An SBNN file is version followed by text entries. *)
 sbnn_file = version , { sbnn_entry } , EOF ;
 sbnn_entry = "text" , SBNN_KEY , ( ":" , TEXT , NL | NL , [ RAW_TEXT ] ) ;
 SBNN_KEY = ( letter | digit | "_" ) , { letter | digit | "_" | "-" | "/" } ;
-(* SBNA (chapter 14). A SBNA file is version followed by animations. *)
+(* SBNA (chapter 14). An SBNA file is version followed by animations. *)
 sbna_file = version , { sbna_animation } , EOF ;
 sbna_animation = "animation" , NAME , NL , INDENT ,
                  { "view" , REFERENCE , NL | "duration" , DURATION , NL | sbna_step } , DEDENT ;

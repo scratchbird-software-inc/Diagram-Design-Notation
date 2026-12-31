@@ -230,7 +230,7 @@ test('mobile palette and inspector remain usable together without clipping the c
     } finally {await s.close();}
 });
 
-test('opening a SBN file with a SBNN companion picks the SBN file as the entry', async () => {
+test('opening an SBN file with an SBNN companion picks the SBN file as the entry', async () => {
     const s = await session(); const {page} = s;
     try {
         // The companion is listed first; its version line, not the order, keeps it out of the entry.

@@ -3,7 +3,7 @@
 **Public sbnd_v1.00 edition.** These adopted contracts accompany the implemented standalone utilities. Earlier planning/baseline descriptions below preserve design provenance; they are not the current implementation status. Use [the maintained documentation](../../docs/README.md) and [qualification limits](../../docs/SBN/IMPLEMENTATION.md). Historical 0.8 source and evidence are not runtime dependencies.
 
 
-This specification work defines the information a SBN document carries and what that information means, independently of the software reading it. The owner requires compact notation with comprehensive catalogue, subtype, element and relation defaults, so ordinary files contain only their content and intentional differences.
+This specification work defines the information an SBN document carries and what that information means, independently of the software reading it. The owner requires compact notation with comprehensive catalogue, subtype, element and relation defaults, so ordinary files contain only their content and intentional differences.
 
 The owner has authorized the remaining notation to be inferred. Start with the [consolidated language draft](09-language-reference.md), [grammar](10-grammar.ebnf), [inferred decisions](11-notation-decisions.md) and [coverage inventory](12-notation-coverage.md). They settle the remaining spellings and routine interpretation choices without reopening confirmed owner requirements. Chapters 01–08 preserve the requirement detail and history; chapter 09 supersedes their unresolved or competing notation proposals.
 

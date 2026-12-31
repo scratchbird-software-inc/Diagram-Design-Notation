@@ -66,12 +66,12 @@ export function fromXes(source: string, options: XesOptions = {}): ConversionRes
         for (const [key, e] of dropped) notes.dropped(e.line, key === 'start without complete' ? `${e.count} start event${e.count === 1 ? '' : 's'} with no complete event after ${e.count === 1 ? 'it' : 'them'} ${e.count === 1 ? 'is' : 'are'} not carried (the first trace is reported here)` : `${e.count} event${e.count === 1 ? '' : 's'} with the lifecycle transition "${key.slice(11)}" ${e.count === 1 ? 'is' : 'are'} not carried: only start and complete are read (the first is reported here)`);
         if (unnamed) notes.approximated(0, `${unnamed} trace${unnamed === 1 ? ' has' : 's have'} no concept:name and ${unnamed === 1 ? 'is' : 'are'} called "trace N" by position`);
         if (repeated) notes.approximated(0, `${repeated} trace${repeated === 1 ? ' has' : 's have'} the same concept:name as an earlier trace; SBN joins events with one case name into one case`);
-        if (resources) notes.dropped(0, `The org:resource of ${resources} event${resources === 1 ? '' : 's'} is not carried: a SBN event holds a case, an activity, a finish time and a start time only`);
+        if (resources) notes.dropped(0, `The org:resource of ${resources} event${resources === 1 ? '' : 's'} is not carried: an SBN event holds a case, an activity, a finish time and a start time only`);
         if (extra) notes.dropped(0, 'Other attributes of events (and attributes of traces and of the log) are not carried');
         if (!events.length) return empty('The log has no event that can be carried');
         const result = eventsToSbn(events, view, title, notes);
         if (!result.carried) return empty('No event could be carried');
-        return { sbn: result.sbnd, diagram: 'xes', profile: EVENT_VIEWS[view].profile, report: notes.list };
+        return { sbn: result.sbn, diagram: 'xes', profile: EVENT_VIEWS[view].profile, report: notes.list };
     } catch (error) {
         return empty('The file could not be read: ' + (error instanceof Error ? error.message : String(error)));
     }

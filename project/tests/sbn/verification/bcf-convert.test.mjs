@@ -47,13 +47,13 @@ const SAMPLE = () => files(['bcf.version', X + '<Version VersionId="3.0"><Detail
 
 test('import of a BCF 3.0 package: topics, comments, status, priority, type, assignee, due and creation data; verifies clean at review level', async () => {
     const r = fromBcf(SAMPLE());
-    assert.ok(r.sbnd, JSON.stringify(r.report));
+    assert.ok(r.sbn, JSON.stringify(r.report));
     assert.equal(r.profile, 'bim.issues@1'); assert.equal(r.diagram, 'bcf');
-    for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbnd, level), [], level);
-    assert.deepEqual(await warnings(r.sbnd), []);
-    assert.match(r.sbnd, /^version sbnd_v1.00\n\nview "Issues" as bim\.issues@1\n {4}with\n {8}id "issues"\n {8}title "Riverside Clinic"/);
+    for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(r.sbn, level), [], level);
+    assert.deepEqual(await warnings(r.sbn), []);
+    assert.match(r.sbn, /^version sbnd_v1.00\n\nview "Issues" as bim\.issues@1\n {4}with\n {8}id "issues"\n {8}title "Riverside Clinic"/);
     // Expected values worked out from the package above (BCF-XML names) and the rules of bim.issues@1.
-    const read = readSbn(r.sbnd), view = read.views[0], topic = view.elements.find(e => e.id === GA);
+    const read = readSbn(r.sbn), view = read.views[0], topic = view.elements.find(e => e.id === GA);
     assert.equal(topic.role, 'container'); assert.equal(topic.title, 'Duct passes through the beam');
     assert.deepEqual(plain(topic.props.metadata.x_bcf), {kind: 'topic', status: 'Open', priority: 'High', topic_type: 'Clash', assigned_to: 'priya@example.org', due: '2026-03-20', creator: 'tom@example.org', created: '2026-03-09T09:15'});
     const comments = view.elements.filter(e => e.props.metadata?.x_bcf?.kind === 'comment');
@@ -86,7 +86,7 @@ test('the report says everything that was left out, with the file names, and eve
 
 test('a time with an offset is converted to UTC; a Z time is kept; seconds are kept only when not zero; due keeps a date alone at midnight', () => {
     const topic = (created, due) => files(['bcf.version', X + '<Version VersionId="3.0"/>'], [`${GB}/markup.bcf`, X + `<Markup><Topic Guid="${GB}" TopicType="t" TopicStatus="s"><Title>T</Title><CreationDate>${created}</CreationDate><CreationAuthor>a</CreationAuthor><DueDate>${due}</DueDate></Topic></Markup>`]);
-    const x = (c, d) => plain(readSbn(fromBcf(topic(c, d)).sbnd).views[0].elements[0].props.metadata.x_bcf);
+    const x = (c, d) => plain(readSbn(fromBcf(topic(c, d)).sbn).views[0].elements[0].props.metadata.x_bcf);
     assert.deepEqual([x('2026-01-01T00:30:00+02:00', '2026-02-01T00:00:00+00:00').created, x('2026-01-01T00:30:00+02:00', '2026-02-01T00:00:00+00:00').due], ['2025-12-31T22:30', '2026-02-01']);
     assert.equal(x('2026-03-09T10:15:30Z', '2026-03-09T10:15:00-0530').created, '2026-03-09T10:15:30');
     assert.equal(x('2026-03-09T10:15:30Z', '2026-03-09T10:15:00-0530').due, '2026-03-09T15:45');
@@ -110,7 +110,7 @@ test('a deflated markup.bcf and a package with directory entries read the same a
     const dir = Buffer.concat(central), end = Buffer.alloc(22);
     end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10); end.writeUInt32LE(dir.length, 12); end.writeUInt32LE(offset, 16);
     const deflated = new Uint8Array(Buffer.concat([...parts, dir, end]));
-    assert.equal(fromBcf(deflated).sbnd, stored.sbnd);
+    assert.equal(fromBcf(deflated).sbn, stored.sbn);
 });
 
 test('BCF 2.1 is read as far as it matches, with a note; other versions and non-BCF zips are refused', async () => {
@@ -120,38 +120,38 @@ test('BCF 2.1 is read as far as it matches, with a note; other versions and non-
 <Viewpoints Guid="v1"><Viewpoint>viewpoint.bcfv</Viewpoint><Snapshot>snapshot.png</Snapshot></Viewpoints></Markup>`;
     const bcfv21 = X + '<VisualizationInfo><Components><Component IfcGuid="2O2Fr$t4X7Zf8NOew3FLOH" Selected="true"/><Component IfcGuid="0Rx1BqAnL5DvGJm_c8hU$e"/></Components><PerspectiveCamera/></VisualizationInfo>';
     const r = fromBcf(files(['bcf.version', X + '<Version VersionId="2.1"><DetailedVersion>2.1</DetailedVersion></Version>'], [`${GA}/markup.bcf`, markup21], [`${GA}/viewpoint.bcfv`, bcfv21], [`${GA}/snapshot.png`, PNG]));
-    assert.ok(r.sbnd, JSON.stringify(r.report));
+    assert.ok(r.sbn, JSON.stringify(r.report));
     assert.match(notes(r, 'approximated').join('\n'), /BCF 2\.1 package/);
-    const els = readSbn(r.sbnd).views[0].elements;
+    const els = readSbn(r.sbn).views[0].elements;
     assert.deepEqual(els.map(e => e.props.metadata.x_bcf.kind), ['topic', 'comment', 'component', 'viewpoint', 'attachment']);
     assert.equal(els[4].props.metadata.x_bcf.file, 'plan.pdf'); assert.equal(els[2].props.metadata.x_bcf.ifc_guid, '2O2Fr$t4X7Zf8NOew3FLOH');
     const unsupported = fromBcf(files(['bcf.version', X + '<Version VersionId="1.0"/>'], [`${GA}/markup.bcf`, MARKUP_B]));
-    assert.equal(unsupported.sbnd, ''); assert.match(notes(unsupported, 'unsupported').join(), /BCF version "1\.0" is not supported/);
+    assert.equal(unsupported.sbn, ''); assert.match(notes(unsupported, 'unsupported').join(), /BCF version "1\.0" is not supported/);
     const none = fromBcf(files(['bcf.version', X + '<Version VersionId="3.0"/>'], ['readme.txt', 'x']));
-    assert.equal(none.sbnd, ''); assert.match(notes(none).join(), /no topic/);
+    assert.equal(none.sbn, ''); assert.match(notes(none).join(), /no topic/);
 });
 
 test('errors: empty, not a zip, a damaged archive, bad XML, a hostile DOCTYPE and a markup that is not BCF never throw and say why', () => {
-    for (const input of [new Uint8Array(0), enc('not a zip'), new Uint8Array(40), undefined]) { const r = fromBcf(input ?? new Uint8Array(0)); assert.equal(r.sbnd, ''); assert.ok(r.report.length >= 1); }
+    for (const input of [new Uint8Array(0), enc('not a zip'), new Uint8Array(40), undefined]) { const r = fromBcf(input ?? new Uint8Array(0)); assert.equal(r.sbn, ''); assert.ok(r.report.length >= 1); }
     assert.match(notes(fromBcf(enc('not a zip file at all, not even slightly zip like'))).join(), /not a zip/);
     const good = SAMPLE(), cut = good.slice(0, good.length - 40);
-    assert.equal(fromBcf(cut).sbnd, '');
+    assert.equal(fromBcf(cut).sbn, '');
     const broken = fromBcf(files(['bcf.version', X + '<Version VersionId="3.0"/>'], [`${GA}/markup.bcf`, '<Markup><Topic Guid="x" TopicStatus="Open" TopicType="t"><Title>Half</Ti']));
     assert.ok(notes(broken).join().length > 0);
     const evil = fromBcf(files(['bcf.version', X + '<Version VersionId="3.0"/>'], [`${GA}/markup.bcf`, '<?xml version="1.0"?><!DOCTYPE Markup [<!ENTITY x SYSTEM "file:///etc/passwd">]>' + MARKUP_B.replace(X, '').replace('Door width', '&x;Door')]));
-    assert.ok(evil.sbnd.includes('Door') && !evil.sbnd.includes('root:'), 'an entity is never expanded');
+    assert.ok(evil.sbn.includes('Door') && !evil.sbn.includes('root:'), 'an entity is never expanded');
     assert.match(notes(evil).join('\n'), /DOCTYPE with entity declarations was ignored/);
     const notBcf = fromBcf(files(['bcf.version', X + '<Version VersionId="3.0"/>'], [`${GA}/markup.bcf`, '<html/>']));
-    assert.equal(notBcf.sbnd, ''); assert.match(notes(notBcf).join('\n'), /is not BCF markup/);
+    assert.equal(notBcf.sbn, ''); assert.match(notes(notBcf).join('\n'), /is not BCF markup/);
     const topicless = fromBcf(files(['bcf.version', X + '<Version VersionId="3.0"/>'], [`${GA}/markup.bcf`, '<Markup/>']));
-    assert.equal(topicless.sbnd, '');
+    assert.equal(topicless.sbn, '');
     assert.match(notes(fromBcf(files(['../x', 'y']))).join(), /unsafe path/);
 });
 
 test('a package with 60 topics is kept whole and the report says SBN draws 40', () => {
     const topics = Array.from({length: 60}, (_, i) => [`${'5f1c0a3e-0000-4a2b-8c3d-'}${String(i).padStart(12, '0')}/markup.bcf`, MARKUP_B.replace(GB, `5f1c0a3e-0000-4a2b-8c3d-${String(i).padStart(12, '0')}`)]);
     const r = fromBcf(files(['bcf.version', X + '<Version VersionId="3.0"/>'], ...topics));
-    assert.equal(readSbn(r.sbnd).views[0].elements.length, 60);
+    assert.equal(readSbn(r.sbn).views[0].elements.length, 60);
     assert.match(notes(r).join(), /60 topics\. SBN draws at most 40/);
 });
 
@@ -192,7 +192,7 @@ test('export is deterministic: the same SBN gives the same bytes; a GUID element
     assert.deepEqual(toBcf(EXAMPLE).bytes, toBcf(EXAMPLE).bytes);
     const a = derivedGuid('x'), b = derivedGuid('x'), c = derivedGuid('y');
     assert.equal(a, b); assert.notEqual(a, c); assert.match(a, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
-    const imported = fromBcf(SAMPLE()), back = readZip(toBcf(imported.sbnd).bytes);
+    const imported = fromBcf(SAMPLE()), back = readZip(toBcf(imported.sbn).bytes);
     assert.deepEqual(back.entries.map(e => e.name).filter(n => n.endsWith('markup.bcf')), [`${GA}/markup.bcf`, `${GB}/markup.bcf`], 'the topic GUIDs come back');
     assert.ok(xmlOf(back, `${GA}/markup.bcf`).includes('Guid="5f1c0a3e-c001-4a2b-8c3d-000000000001"'), 'a comment GUID comes back');
 });
@@ -221,29 +221,29 @@ test('export errors: no text, no bim.issues view, a view number that is not ther
 
 test('round trip: import, export, import again; what survives and what is lost are exactly the documented ones', async () => {
     const first = fromBcf(SAMPLE());
-    const exported = toBcf(first.sbnd);
+    const exported = toBcf(first.sbn);
     const second = fromBcf(exported.bytes);
-    assert.ok(second.sbnd, JSON.stringify(second.report));
-    for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(second.sbnd, level), [], level);
+    assert.ok(second.sbn, JSON.stringify(second.report));
+    for (const level of ['structural', 'semantic', 'review']) assert.deepEqual(await errors(second.sbn, level), [], level);
     const items = sbn => readSbn(sbn).views[0].elements.map(e => [e.props.metadata.x_bcf.kind, e.id, e.title, JSON.stringify(e.props.metadata.x_bcf)]);
     const kept = new Set(['topic', 'comment', 'attachment']);
-    const before = items(first.sbnd).filter(i => kept.has(i[0])), after = items(second.sbnd).filter(i => kept.has(i[0]));
+    const before = items(first.sbn).filter(i => kept.has(i[0])), after = items(second.sbn).filter(i => kept.has(i[0]));
     // Topics and comments come back identical (same GUID names, same text and times); attachments keep their file and title but get a new name.
     assert.deepEqual(after.filter(i => i[0] !== 'attachment'), before.filter(i => i[0] !== 'attachment'));
     assert.deepEqual(after.filter(i => i[0] === 'attachment').map(i => [i[2], JSON.parse(i[3]).file]), before.filter(i => i[0] === 'attachment').map(i => [i[2], JSON.parse(i[3]).file]));
     // The loss: components and viewpoints (not written), and the title of the view survives through project.bcfp.
-    assert.equal(items(second.sbnd).filter(i => ['component', 'viewpoint'].includes(i[0])).length, 0);
-    assert.equal(items(first.sbnd).filter(i => ['component', 'viewpoint'].includes(i[0])).length, 3);
-    assert.equal(readSbn(second.sbnd).views[0].title, 'Riverside Clinic');
+    assert.equal(items(second.sbn).filter(i => ['component', 'viewpoint'].includes(i[0])).length, 0);
+    assert.equal(items(first.sbn).filter(i => ['component', 'viewpoint'].includes(i[0])).length, 3);
+    assert.equal(readSbn(second.sbn).views[0].title, 'Riverside Clinic');
     // A second round gives the identical package (a fixed point).
-    assert.deepEqual(toBcf(second.sbnd).bytes, toBcf(second.sbnd).bytes);
-    assert.equal(fromBcf(toBcf(second.sbnd).bytes).sbnd, second.sbnd);
+    assert.deepEqual(toBcf(second.sbn).bytes, toBcf(second.sbn).bytes);
+    assert.equal(fromBcf(toBcf(second.sbn).bytes).sbn, second.sbn);
     assert.match(notes(exported).join('\n'), /1 viewpoint not written/); assert.match(notes(exported).join('\n'), /2 referenced components not written/);
 });
 
 test('the narrow SBN reader agrees with the real decoder on every bim.issues example and conformance file, and on what the importer writes', () => {
     const dirs = [path.join(root, 'standard/conformance/sbn'), path.join(root, 'website/examples/basics')];
-    const inputs = [fromBcf(SAMPLE()).sbnd, ...dirs.flatMap(d => readdirSync(d).filter(f => /bcf|bim-issues/.test(f)).map(f => readFileSync(path.join(d, f), 'utf8')))];
+    const inputs = [fromBcf(SAMPLE()).sbn, ...dirs.flatMap(d => readdirSync(d).filter(f => /bcf|bim-issues/.test(f)).map(f => readFileSync(path.join(d, f), 'utf8')))];
     assert.ok(inputs.length >= 15, 'enough files: ' + inputs.length);
     let compared = 0;
     for (const text of inputs) {
@@ -267,6 +267,6 @@ test('the guide page example is what the converter writes (regenerate tooling/we
     assert.ok(pairs.length >= 1);
     for (const pair of pairs) {
         const zip = files(['bcf.version', X + '<Version VersionId="3.0"/>'], ['project.bcfp', X + '<ProjectInfo><Project ProjectId="p1"><Name>Riverside Clinic</Name></Project></ProjectInfo>'], [`${pair.bcf.match(/Guid="([^"]+)"/)[1]}/markup.bcf`, X + pair.bcf]);
-        assert.equal(fromBcf(zip).sbnd, pair.sbnd, pair.title);
+        assert.equal(fromBcf(zip).sbn, pair.sbn, pair.title);
     }
 });

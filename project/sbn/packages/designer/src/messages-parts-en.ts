@@ -39,7 +39,7 @@ export const designerPartMessages = {
     'appearance.fontLoaded': 'Local font loaded for this page. Export its resources to keep it with your document.',
     'appearance.importFonts': 'Import font resources',
     'appearance.error.fontPackSize': 'Font resource packs are limited to 32 MiB.',
-    'appearance.error.fontPack': 'Expected a SBN font resource pack.',
+    'appearance.error.fontPack': 'Expected an SBN font resource pack.',
     'appearance.fontsLoaded': 'Local font resources loaded.',
     'appearance.exportFonts': 'Export font resources',
     'appearance.fontNote': 'Bundled fonts work offline. Custom font files stay local; text uses a fallback when their resources are unavailable.',

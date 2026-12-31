@@ -82,7 +82,7 @@ export function fromCsvEvents(source: string, options: CsvEventsOptions = {}): C
         if (missing.length) return empty(`The header has no column for ${missing.join(', ')} (the columns are: ${headers.join(', ')}). Name them with the map option, for example case=Order,activity=Task,time=Finished. Common names read: ${missing.map(r => `${r}: ${CSV_COLUMNS[r].slice(0, 6).join(', ')}...`).join('; ')}`);
         const used = new Set(Object.values(column) as number[]);
         notes.approximated(head.line, `Columns read: case = "${headers[column.case!]}", activity = "${headers[column.activity!]}", finish time = "${headers[column.time!]}"${column.start !== undefined ? `, start time = "${headers[column.start]}"` : ''} (delimiter ${csv.delimiter === '\t' ? 'tab' : `"${csv.delimiter}"`})`);
-        if (column.resource !== undefined) notes.dropped(head.line, `The resource column "${headers[column.resource]}" is not carried: a SBN event holds a case, an activity, a finish time and a start time only`);
+        if (column.resource !== undefined) notes.dropped(head.line, `The resource column "${headers[column.resource]}" is not carried: an SBN event holds a case, an activity, a finish time and a start time only`);
         const other = headers.filter((h, i) => !used.has(i));
         if (other.length) notes.dropped(head.line, `Columns not carried: ${other.slice(0, 12).map(h => `"${h}"`).join(', ')}${other.length > 12 ? `, and ${other.length - 12} more` : ''}`);
         const events: RawEvent[] = [];
@@ -96,7 +96,7 @@ export function fromCsvEvents(source: string, options: CsvEventsOptions = {}): C
         if (!events.length) return empty('The file has a header and no events');
         const result = eventsToSbn(events, view, options.title?.trim() || 'Event log', notes);
         if (!result.carried) return empty('No event could be carried');
-        return { sbn: result.sbnd, diagram: 'csv-events', profile: EVENT_VIEWS[view].profile, report: notes.list };
+        return { sbn: result.sbn, diagram: 'csv-events', profile: EVENT_VIEWS[view].profile, report: notes.list };
     } catch (error) {
         return empty('The file could not be read: ' + (error instanceof Error ? error.message : String(error)));
     }

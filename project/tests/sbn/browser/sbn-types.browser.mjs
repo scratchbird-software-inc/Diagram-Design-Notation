@@ -45,7 +45,7 @@ async function embed(host: HTMLElement) {
   const report = await SBN.verifyText('erd Sales\\n    Customer\\n');
   const designer = await SBN_LOADER.loadEntry('api:designer');
   const converted = await designer.fromDot('digraph g { a -> b }');
-  const sbn: string = converted.sbnd;
+  const sbn: string = converted.sbn;
   const lines = (await designer.fromPlantUml('@startuml\\n@enduml', {diagram: 2})).report.map(note => note.line + note.message);
   const verifier = await SBN_LOADER.loadEntry('api:verifier');
   await verifier.verifyText('erd A\\n');

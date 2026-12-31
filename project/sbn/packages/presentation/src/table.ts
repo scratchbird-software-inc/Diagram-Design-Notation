@@ -60,7 +60,7 @@ export function columnPercentages(columns: readonly TableColumn[]): number[] {
 }
 export function wrapCell(value: unknown, width: number, measure: (text: string) => number, maxLines = 6, options: { readonly clipWords?: boolean } = {}): CellLayout {
     const text = value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
-    // U+2028 (a SBNN line break) starts a new line; other newlines are shown as spaces.
+    // U+2028 (an SBNN line break) starts a new line; other newlines are shown as spaces.
     if (text.includes('\u2028')) {
         const lines = text.split('\u2028').flatMap(part => wrapCell(part, width, measure, Infinity).lines), cap = Math.max(1, Math.floor(maxLines));
         if (lines.length <= cap) return { value: text, lines, truncated: false };

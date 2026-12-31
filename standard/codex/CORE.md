@@ -276,7 +276,7 @@ Results record scenario and base revision; scenarios cannot silently replace acc
 
 ## EL35 — Automation
 
-A SBN automation: a computation, check, transform or orchestration definition
+An SBN automation: a computation, check, transform or orchestration definition
 
 Schema: `content_EL35`. Properties: `content.engine`, `content.version`, `content.inputs`, `content.steps`, `content.rules`, `content.limits`, `content.output_schema`.
 

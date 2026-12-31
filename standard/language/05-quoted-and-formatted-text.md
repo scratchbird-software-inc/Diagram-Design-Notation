@@ -57,7 +57,7 @@ The source may remain Markdown while the designer displays and edits formatted t
 
 ## Markdown scope and underline
 
-CommonMark uses one asterisk/underscore for emphasis and two for strong emphasis. In particular, `__text__` is not a dedicated underline syntax. A SBN underline marker must be documented as an extension rather than presented as standard Markdown. [CommonMark emphasis specification](https://spec.commonmark.org/0.31.2/#emphasis-and-strong-emphasis)
+CommonMark uses one asterisk/underscore for emphasis and two for strong emphasis. In particular, `__text__` is not a dedicated underline syntax. An SBN underline marker must be documented as an extension rather than presented as standard Markdown. [CommonMark emphasis specification](https://spec.commonmark.org/0.31.2/#emphasis-and-strong-emphasis)
 
 | Requested formatting | Notation | Status |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ For underline, the accepted ++ spelling uses a compact marker without redefining
 
 ## Headings and a small block-formatting set
 
-The owner explicitly includes # headings. The proposed body-text profile uses # through ###### followed by a space for six heading levels. The later notes header additionally permits the owner's compact ##title form; this distinction belongs to the explicit notes-title grammar. Heading level is content structure; font, size, weight and spacing come from versioned text-role defaults and the normal file > CSS > standard cascade. No fixed heading sizes are selected here. A heading inside a note remains part of that note; it does not create a SBN view, workarea or element.
+The owner explicitly includes # headings. The proposed body-text profile uses # through ###### followed by a space for six heading levels. The later notes header additionally permits the owner's compact ##title form; this distinction belongs to the explicit notes-title grammar. Heading level is content structure; font, size, weight and spacing come from versioned text-role defaults and the normal file > CSS > standard cascade. No fixed heading sizes are selected here. A heading inside a note remains part of that note; it does not create an SBN view, workarea or element.
 
 The following is the recommended meaning of other simple Markdown for the initial text profile. These additional features are proposals under the owner's scope direction, not a claim that every Markdown extension was accepted:
 
@@ -104,7 +104,7 @@ The **name** is required; an *alternative name* is optional.
 > Confirm these choices before acceptance.
 ```
 
-Markdown is interpreted only within the already identified text content. Thus # inside a text body is available for a heading rather than being removed as a SBN comment, and a numbered list's dots cannot become data-cell separators after table parsing. The SBN comment syntax outside text remains a separate lexical decision.
+Markdown is interpreted only within the already identified text content. Thus # inside a text body is available for a heading rather than being removed as an SBN comment, and a numbered list's dots cannot become data-cell separators after table parsing. The SBN comment syntax outside text remains a separate lexical decision.
 
 The text-role contract must state where block formatting is applicable. The owner's later table rule keeps each data row on one physical source line; visual cell wrapping does not create multiline source values or authorize block lists/code fences inside table cells. Inline-only roles must have a defined treatment of block-looking text. Detailed link targets, soft/hard line breaks in actual text bodies, allowed nesting and formatting preservation on export remain specification work; the feature list alone does not settle them.
 
