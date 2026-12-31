@@ -1,0 +1,330 @@
+{
+ "contract": "ddn-teaching-pages-1",
+ "purpose": "Plain-words teaching pages for diagram types, written for a reader at about grade 7 who knows nothing about diagrams (owner direction 2026-12-15). Each page: what it is, why people use it, how to make one, what each part of the picture means, a worked example, and when to pick another type. The words are checked by tooling/website/readability.mjs (Flesch-Kincaid grade). Pilot: five pages; the same shape is meant for every type.",
+ "pages": [
+  {
+   "slug": "flowchart",
+   "profile": "flow.basic@1",
+   "title": "Flowcharts",
+   "lead": "A flowchart shows the steps of a job, in order, and the choices along the way.",
+   "what": [
+    "A flowchart is a picture of how a job gets done. Each step is a box. Arrows show which step comes next. When someone has to make a choice, the path splits in two."
+   ],
+   "why": [
+    "People use flowcharts to explain a job to someone new. The picture is easier to follow than a long page of words.",
+    "They also use them to find problems. If a step has no arrow leaving it, or two steps wait for each other, the picture shows it.",
+    "A good flowchart lets you follow the job with your finger."
+   ],
+   "steps": [
+    "Pick one job. Decide where it starts and where it ends.",
+    "Write each step as a short action, such as \"Check the order\".",
+    "Put the steps in order, from top to bottom or from left to right.",
+    "Where someone must choose, add a decision. Write it as a question that has a yes or no answer.",
+    "Draw an arrow for each move from one step to the next. Label the arrows that leave a decision with their answers.",
+    "Trace every path with your finger. Each path must reach an end."
+   ],
+   "parts": [
+    {
+     "name": "Start",
+     "role": "flow.start",
+     "meaning": "Where the job begins. A flowchart has one start."
+    },
+    {
+     "name": "Step",
+     "role": "flow.process",
+     "meaning": "One thing that someone does. Write it as an action."
+    },
+    {
+     "name": "Decision",
+     "role": "flow.decision",
+     "meaning": "A question. Two or more arrows leave it, and each arrow shows one answer."
+    },
+    {
+     "name": "Input or output",
+     "role": "flow.io",
+     "meaning": "Something that comes in or goes out, such as a form, an order or a message."
+    },
+    {
+     "name": "Document",
+     "role": "flow.document",
+     "meaning": "A paper or a file that the job makes or uses."
+    },
+    {
+     "name": "Sub-process",
+     "role": "flow.subprocess",
+     "meaning": "A step that is a whole job of its own. You can draw its own flowchart somewhere else."
+    },
+    {
+     "name": "End",
+     "role": "flow.end",
+     "meaning": "Where the job stops. Every path should finish at an end."
+    },
+    {
+     "name": "Arrow",
+     "role": "flow.next",
+     "meaning": "Shows which step comes next. Follow the arrow head.",
+     "relation": true
+    }
+   ],
+   "example": [
+    "The picture shows how a company handles a purchase request. It starts with the box \"Purchase request\" and finishes at \"Request closed\".",
+    "Look at the diamond that says \"Approval granted?\". The arrows that leave it are labelled \"Approved\" and \"Rejected\". Follow each one to see where it goes.",
+    "The box \"Post authorized liability\" is a sub-process. The money part of the job has its own steps, drawn on their own."
+   ],
+   "instead": [
+    {
+     "text": "If you want to show who does each step, use a chart with lanes for people or teams.",
+     "to": "gallery"
+    },
+    {
+     "text": "If you want to show data moving between systems, use a data flow diagram.",
+     "to": "gallery"
+    }
+   ]
+  },
+  {
+   "slug": "database-tables",
+   "profile": "erd.crowfoot@1",
+   "title": "Database tables (crow's foot)",
+   "lead": "This diagram shows tables, the columns in each table, and how many rows of one table link to the other.",
+   "what": [
+    "A database keeps facts in tables. A table holds one kind of thing, such as customers or invoices. Each row is one customer or one invoice. Each column is one fact about it, such as a name.",
+    "This diagram draws the tables as boxes and the links between them as lines. The ends of each line tell you how many rows can be on that side."
+   ],
+   "why": [
+    "People draw these before they build a database. It is much cheaper to fix a picture than to fix a database that is full of data.",
+    "The picture also helps people who did not build the database. They can see what is stored and how the pieces connect."
+   ],
+   "steps": [
+    "List the things you need to keep facts about, such as customers, orders and invoices.",
+    "Draw one table for each thing and give it a clear name.",
+    "Add the facts you need as fields. Each field is one column.",
+    "Pick a field that is different in every row. This is the key. A customer number is a good key.",
+    "Draw a line between two tables when they are linked. Label the line with a short verb, such as \"places\".",
+    "Mark each end of the line as one or many. Then check that the picture answers your questions."
+   ],
+   "parts": [
+    {
+     "name": "Table",
+     "role": "table",
+     "meaning": "A box for one kind of thing. Its name is at the top."
+    },
+    {
+     "name": "Field",
+     "role": "field",
+     "meaning": "One fact that the table keeps, such as display_name. It is one column."
+    },
+    {
+     "name": "Key field",
+     "meaning": "A field that is different in every row, so it can pick out one row. In this picture, names that end in _id play this part."
+    },
+    {
+     "name": "Link line",
+     "meaning": "A line between two tables. The word on it says how they are related, such as \"places\"."
+    },
+    {
+     "name": "Crow's foot",
+     "meaning": "Three small lines at the end of a link, like a bird's foot. It means many rows can be on that side."
+    },
+    {
+     "name": "Single bar",
+     "meaning": "A short bar across a link. It means exactly one row on that side."
+    },
+    {
+     "name": "Circle",
+     "meaning": "A small circle at the end of a link. It means none is allowed, so the link is optional."
+    }
+   ],
+   "example": [
+    "The picture shows a small shop. There are four tables: Customer, Purchase, Invoice and Invoice line.",
+    "Read the links out loud. One customer places zero or more purchases. A purchase is billed as zero or one invoice. One invoice lists many invoice lines.",
+    "Look at the fields that end in _id. The field customer_id is in both Customer and Purchase. That is how a purchase points back to its customer."
+   ],
+   "instead": [
+    {
+     "text": "If you want to show classes in a program instead of tables in a database, use a class diagram.",
+     "to": "gallery"
+    },
+    {
+     "text": "If you only want to show how people in a business relate, use an organisation chart.",
+     "to": "org-chart"
+    }
+   ]
+  },
+  {
+   "slug": "project-schedule",
+   "profile": "timeline.gantt@1",
+   "title": "Project schedules (Gantt charts)",
+   "lead": "A Gantt chart shows each task of a project as a bar on a calendar.",
+   "what": [
+    "A Gantt chart has a list of tasks down the left side and a calendar across the top. Each task gets a bar. The bar starts on the day the task starts and ends on the day it ends.",
+    "A long bar is a long task. Bars that sit side by side happen at the same time."
+   ],
+   "why": [
+    "People use Gantt charts to plan work and to share the plan. One look shows what happens first, what runs together and when it all finishes.",
+    "When the plan changes, the chart makes the effect easy to see. You move a bar and look at what else moves with it."
+   ],
+   "steps": [
+    "List every task. Keep each task small enough to finish in days or weeks.",
+    "Give each task a start date and an end date.",
+    "Group tasks that belong together, such as all the tasks for one feature.",
+    "Mark milestones. A milestone is a moment, such as a launch day, that takes no time.",
+    "Update the progress as the work is done.",
+    "Check the calendar. A task must not start before the tasks it needs are finished."
+   ],
+   "parts": [
+    {
+     "name": "Row",
+     "role": "record",
+     "meaning": "One line of the list. It is either a task or a group of tasks."
+    },
+    {
+     "name": "Bar",
+     "meaning": "The coloured stripe for one task. Where it starts and ends on the calendar is when the work runs."
+    },
+    {
+     "name": "Group bar",
+     "meaning": "A bar for a whole group. It covers from the first task of the group to the last."
+    },
+    {
+     "name": "Progress",
+     "meaning": "A small ring and a percent that say how much of the task is done. 100% means finished."
+    },
+    {
+     "name": "Milestone",
+     "meaning": "A small diamond. It marks a moment, such as a launch. It has no length."
+    },
+    {
+     "name": "Calendar header",
+     "meaning": "The dates across the top. Use it to read where a bar starts and ends."
+    }
+   ],
+   "example": [
+    "The picture shows a release plan for two months. It has three groups: Analytics dashboard, Billing export and Launch.",
+    "Find the task \"Define the metrics\". It shows 100%, so it is done. The task \"Review with the pilot team\" shows 0%, so it has not begun.",
+    "Look at the task \"Go live\". It has a start day and no end day, so it is a milestone. It is drawn as a diamond, not a bar."
+   ],
+   "instead": [
+    {
+     "text": "If you only want to list steps and not dates, use a flowchart.",
+     "to": "flowchart"
+    },
+    {
+     "text": "If you want to track work by its state, such as to do, doing and done, use a board.",
+     "to": "gallery"
+    }
+   ]
+  },
+  {
+   "slug": "org-chart",
+   "profile": "org.tree@1",
+   "title": "Organisation charts",
+   "lead": "An organisation chart shows who reports to whom.",
+   "what": [
+    "An organisation chart is a picture of a group of people. Each person, or each job, is a box. A line joins a box to the box of the person they report to.",
+    "The boss is at the top. The people who report to the boss are in a row below. The picture grows down like an upside-down tree."
+   ],
+   "why": [
+    "New people use it to learn who is who. Managers use it to see where a team is too big, or where a job has no one in it.",
+    "It also answers a simple question quickly: who do I ask?"
+   ],
+   "steps": [
+    "Start with the person or job at the top.",
+    "Add the people who report to them in a row underneath.",
+    "Join each person to their boss with a line.",
+    "Keep going down, one row for each level.",
+    "Put the name and the job in each box.",
+    "Check that each person has one boss. Then check that no row is missing."
+   ],
+   "parts": [
+    {
+     "name": "Box",
+     "role": "analysis.role",
+     "meaning": "One person or one job. It shows a name and a job title."
+    },
+    {
+     "name": "Line",
+     "meaning": "Joins a person to their boss. The lower box reports to the upper box."
+    },
+    {
+     "name": "Level",
+     "meaning": "A row of boxes at the same step from the top. People in a level have the same kind of boss."
+    },
+    {
+     "name": "Top box",
+     "meaning": "The person at the top, with no boss in the chart."
+    }
+   ],
+   "example": [
+    "The picture shows a small company. A. Rivera is the CEO and sits at the top.",
+    "Three vice presidents report to the CEO: Engineering, Finance and Operations. Engineering has two team leads. Finance and Operations have one each.",
+    "To find who E. Mbeki reports to, follow the line up. It goes to B. Okafor, who is the VP of Engineering."
+   ],
+   "instead": [
+    {
+     "text": "If you want to show how people work together on a job and not who the boss is, use a flowchart.",
+     "to": "flowchart"
+    },
+    {
+     "text": "If you want to show how ideas are linked and not people, use a mind map.",
+     "to": "gallery"
+    }
+   ]
+  },
+  {
+   "slug": "bar-line-pie-charts",
+   "profile": "chart.basic@1",
+   "title": "Bar, line and pie charts",
+   "lead": "These are the common charts for comparing numbers, across groups or over time.",
+   "what": [
+    "A bar chart uses the length of a bar for each number. A longer bar means a bigger number.",
+    "A line chart joins points with a line. It shows how a number changes over time. A pie chart cuts a circle into slices. It shows how a whole is shared."
+   ],
+   "why": [
+    "Numbers in a table are hard to compare. A chart lets your eyes do it. You can see the biggest and the smallest at once.",
+    "A chart can also show a trend. You see if a number is going up or down."
+   ],
+   "steps": [
+    "Pick the question your chart will answer, such as which one is slowest.",
+    "Collect one number for each thing you compare.",
+    "Choose the kind. Use bars to compare things. Use a line for change over time. Use a pie for parts of one whole, with only a few slices.",
+    "Give every bar, point or slice a clear name.",
+    "Start the scale at zero for bars, and say what the unit is.",
+    "Read the chart out loud. Does it answer your question?"
+   ],
+   "parts": [
+    {
+     "name": "Bar",
+     "meaning": "One number shown as a length. A longer bar is a bigger number."
+    },
+    {
+     "name": "Label",
+     "meaning": "The name of each bar, such as Alpha or Beta. It tells you what the number is for."
+    },
+    {
+     "name": "Scale",
+     "meaning": "The row of numbers along the edge, such as 0, 5, 10. Use it to read how big a bar is."
+    },
+    {
+     "name": "Unit",
+     "meaning": "What the numbers measure. In the example, ms means milliseconds."
+    }
+   ],
+   "example": [
+    "The picture shows how long four orders took. The orders are named Alpha, Beta, Gamma and Delta.",
+    "The scale runs from 0 to 25. The unit is ms, which means milliseconds, a thousandth of a second.",
+    "Find the longest bar. It is the slowest order. Find the shortest bar. It is the quickest."
+   ],
+   "instead": [
+    {
+     "text": "If the numbers have a time order and you want the schedule, use a project schedule.",
+     "to": "project-schedule"
+    },
+    {
+     "text": "If you want to show parts inside parts, use a treemap.",
+     "to": "gallery"
+    }
+   ]
+  }
+ ]
+}
