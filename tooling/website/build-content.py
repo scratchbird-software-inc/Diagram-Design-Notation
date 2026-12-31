@@ -678,7 +678,7 @@ page('guide/language.html', 'Language guide', heading('The DDN language', 'Short
 groups = defaultdict(list)
 for lesson in lessons:
     groups[lesson['category']].append(lesson)
-guide_body = heading('Understand the diagram.<br>Change the actual design.', 'A field guide to the diagrams and processes in the example collection. Each lesson links to its converted source and all three new utilities.', 'Field guide') + '<div class="grid">' + card('quick-start.html', 'New to DDN?', 'Write a simple ERD, add fields and choose a connection type.') + card('language.html', 'Language guide', 'Indentation, tables, notes, shared definitions, defaults and lifecycle.') + card('ddn-ai-reference.txt', 'DDN for AI assistants', 'Download one self-contained text reference. Attach it with your diagram description to generate the new DDN dialect.') + card('../gallery/index.html', 'Visual gallery', 'Browse examples by profile, process or presentation variation.') + card('diagram-only.html', 'Show only the finished diagram', 'Display a diagram on its own, with no buttons or panels: in a link, a web page or a dashboard.') + card('embed.html', 'Put a diagram on your page', 'The smallest working embed, checking a file from Node, and the converter command line.') + card('bring-your-diagrams.html', 'Bring your diagrams with you', 'Convert Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML and draw.io files to DDN, with a guide for each.') + '</div><div class="search-controls"><label class="grow" for="lesson-search">Search the field guide<input type="search" id="lesson-search" data-filter="lesson-list" data-count="lesson-count" placeholder="Try schema, sequence, planning or chart"></label></div><p id="lesson-count" class="count" aria-live="polite">160 lessons</p><p class="pg-key">Levels, a first proposal: <strong>Start here</strong> (few rules to keep in mind), <strong>Some practice</strong> and <strong>Advanced</strong> (many rules). Each level counts the rules and checks of the diagram type.</p><div id="lesson-list">'
+guide_body = heading('Understand the diagram.<br>Change the actual design.', 'A field guide to the diagrams and processes in the example collection. Each lesson links to its converted source and all three new utilities.', 'Field guide') + '<div class="grid">' + card('learn/index.html', 'New to diagrams?', 'Plain-words pages that teach what a diagram is for, how to make one and what each part means.') + card('quick-start.html', 'New to DDN?', 'Write a simple ERD, add fields and choose a connection type.') + card('language.html', 'Language guide', 'Indentation, tables, notes, shared definitions, defaults and lifecycle.') + card('ddn-ai-reference.txt', 'DDN for AI assistants', 'Download one self-contained text reference. Attach it with your diagram description to generate the new DDN dialect.') + card('../gallery/index.html', 'Visual gallery', 'Browse examples by profile, process or presentation variation.') + card('diagram-only.html', 'Show only the finished diagram', 'Display a diagram on its own, with no buttons or panels: in a link, a web page or a dashboard.') + card('embed.html', 'Put a diagram on your page', 'The smallest working embed, checking a file from Node, and the converter command line.') + card('bring-your-diagrams.html', 'Bring your diagrams with you', 'Convert Mermaid, Graphviz, PlantUML, Structurizr, BPMN, GraphML and draw.io files to DDN, with a guide for each.') + '</div><div class="search-controls"><label class="grow" for="lesson-search">Search the field guide<input type="search" id="lesson-search" data-filter="lesson-list" data-count="lesson-count" placeholder="Try schema, sequence, planning or chart"></label></div><p id="lesson-count" class="count" aria-live="polite">160 lessons</p><p class="pg-key">Levels, a first proposal: <strong>Start here</strong> (few rules to keep in mind), <strong>Some practice</strong> and <strong>Advanced</strong> (many rules). Each level counts the rules and checks of the diagram type.</p><div id="lesson-list">'
 # Knowledge level of a lesson (website review, first proposal for the owner to edit). The rule counts what a learner has to keep in
 # mind to draw this diagram correctly: the rules of the lesson's profile contract plus its declared validation checks.
 # 5 or fewer: Start here. 6 to 9: Some practice. 10 or more: Advanced. (Of the 160 lessons that is 96, 31 and 33.)
@@ -745,6 +745,40 @@ for index, lesson in enumerate(lessons):
     body = ('<div class="pg-lesson"><nav class="pg-lessons" aria-label="Lessons in this topic"><p class="pg-toc-title">' + esc(lesson['category']) + '</p><ul>' + _topic + '</ul><p><a href="../index.html">All lessons</a></p></nav>'
             '<article class="pg-lesson-main">' + body + '</article>' + toc_nav(_items) + '</div>')
     page('guide/lessons/' + lesson['id'] + '.html', lesson['title'], body, active='Guide', scripts=PAGE_SCRIPTS)
+
+# Plain-words teaching pages (owner direction 2026-12-15): what a diagram is, why people use it, how to make one, what each part of the picture means,
+# a worked example and when to pick another type. Written in tooling/website/content/teaching.json for a grade 7 reader and checked by
+# tooling/website/readability.mjs (the test project/tests/ddn/website/teaching-pages.test.mjs sets the ceiling).
+_TEACH = json.loads((CONTENT / 'teaching.json').read_text())
+_TEACH_BY_SLUG = {entry['slug']: entry for entry in _TEACH['pages']}
+
+
+def _teach_shown(entry):
+    return next(x for x in _cat['profiles'] if x['id'] == entry['profile'])
+
+
+for _entry in _TEACH['pages']:
+    _shown = _teach_shown(_entry)
+    _paras = lambda items: ''.join(f'<p>{esc(x)}</p>' for x in items)
+    _parts = ''.join(f'<dt>{esc(x["name"])}</dt><dd>{esc(x["meaning"])}' + (f' <a class="pg-role-link" href="../../reference/roles/{'relation-' if x.get('relation') else ''}{slug(x["role"])}.html"><code>{esc(x["role"])}</code></a>' if x.get('role') else '') + '</dd>' for x in _entry['parts'])
+    _instead = ''
+    for _other in _entry['instead']:
+        _to = _other['to']
+        _link = f'<a href="{_to}.html">Read about {esc(_TEACH_BY_SLUG[_to]["title"].lower())}</a>' if _to in _TEACH_BY_SLUG else '<a href="../../gallery/index.html">Browse the gallery of pictures</a>'
+        _instead += f'<li>{esc(_other["text"])} {_link}.</li>'
+    body = ('<p class="breadcrumbs"><a href="../index.html">Field guide</a> / <a href="index.html">New to diagrams?</a></p>' + heading(esc(_entry['title']), esc(_entry['lead']), 'Plain words')
+            + f'<figure class="pg-lesson-figure"><div class="pg-sheet"><img src="../../{_shown["svg"]}" alt="{esc(_shown["name"])}: {esc(_shown["summary"])}"></div><figcaption>{esc(_shown["name"])}</figcaption></figure>'
+            + '<section><h2>What it is</h2>' + _paras(_entry['what']) + '</section>'
+            + '<section><h2>Why people use it</h2>' + _paras(_entry['why']) + '</section>'
+            + '<section><h2>How to make one</h2><ol>' + ''.join(f'<li>{esc(x)}</li>' for x in _entry['steps']) + '</ol></section>'
+            + '<section><h2>The parts of the picture</h2><dl class="pg-parts">' + _parts + '</dl></section>'
+            + '<section><h2>A worked example</h2>' + _paras(_entry['example']) + actions(_shown['entry'], _shown['view'], '../../') + '</section>'
+            + '<section><h2>When to pick something else</h2><ul>' + _instead + '</ul></section>'
+            + f'<section><h2>For people who write DDN</h2><p>The exact rules for this picture are in the <a href="../../reference/profiles/{slug(_entry["profile"])}.html">reference page for <code>{esc(_entry["profile"])}</code></a>.</p></section>')
+    page('guide/learn/' + _entry['slug'] + '.html', _entry['title'], body, active='Guide', scripts=PAGE_SCRIPTS)
+_cards = ''.join(f'<li><a class="pg-lcard" href="{x["slug"]}.html"><span class="pg-thumb"><img src="../../{_teach_shown(x)["svg"]}" alt="" loading="lazy"></span><span class="pg-lbody"><span class="pg-ltitle">{esc(x["title"])}</span><span class="pg-lwhat">{esc(x["lead"])}</span></span></a></li>' for x in _TEACH['pages'])
+page('guide/learn/index.html', 'New to diagrams?', '<p class="breadcrumbs"><a href="../index.html">Field guide</a></p>' + heading('New to diagrams? Start here.', 'Each page explains one kind of diagram in plain words: what it is, why people use it, how to make one and what each part means.', 'Plain words')
+     + '<div class="pg-guide"><ul class="pg-lcards">' + _cards + '</ul></div>', active='Guide')
 
 # Reference index (website review: a formal reference, short entries, detail moved to the pages and to expandable rows).
 page('reference/index.html', 'Reference', heading('The vocabulary, rules and defaults.', 'The adopted codex, local to this website.', 'Reference') + '<div class="pg-ref-index"><div class="table-scroll"><table class="pg-index-table"><thead><tr><th scope="col">Part</th><th scope="col">Entries</th><th scope="col">Holds</th></tr></thead><tbody>'

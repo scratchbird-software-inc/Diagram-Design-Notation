@@ -909,3 +909,9 @@ summary{min-height:24px}
 .ds-type div{flex-wrap:wrap}
 .ds-type span{min-width:0;overflow-wrap:anywhere}
 .pg-tiles{min-height:60vh}
+/* Plain-words teaching pages (guide/learn/): the parts of a picture are a two-column list that becomes one column on a narrow screen. */
+.pg-parts{display:grid;grid-template-columns:minmax(8rem,14rem) minmax(0,1fr);gap:.6rem 1.5rem;margin:1rem 0}
+.pg-parts dt{font-weight:600}
+.pg-parts dd{margin:0}
+.pg-role-link{margin-left:.4rem;font-size:.85em}
+@media (max-width:640px){.pg-parts{grid-template-columns:minmax(0,1fr);gap:.1rem}.pg-parts dd{margin-bottom:.7rem}}
