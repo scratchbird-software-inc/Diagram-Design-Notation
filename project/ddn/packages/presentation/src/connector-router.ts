@@ -107,18 +107,55 @@ export function routeConnectors(boxes: readonly Box[], connectors: readonly Rout
         if (Math.abs(a[0] - b[0]) < .01 && Math.abs(s.a[0] - s.b[0]) < .01 && Math.abs(a[0] - s.a[0]) < .01) return Math.max(0, Math.min(Math.max(a[1], b[1]), Math.max(s.a[1], s.b[1])) - Math.max(Math.min(a[1], b[1]), Math.min(s.a[1], s.b[1])));
         return 0;
     };
-    const hugs = (a: Point, b: Point) => grown.some(g => {
+    const hugsNow = (a: Point, b: Point) => grown.some(g => {
         if (Math.abs(a[1] - b[1]) < .01) return (Math.abs(a[1] - g.y) < .01 || Math.abs(a[1] - g.y - g.height) < .01) && Math.max(a[0], b[0]) > g.x + .01 && Math.min(a[0], b[0]) < g.x + g.width - .01;
         return (Math.abs(a[0] - g.x) < .01 || Math.abs(a[0] - g.x - g.width) < .01) && Math.max(a[1], b[1]) > g.y + .01 && Math.min(a[1], b[1]) < g.y + g.height - .01;
     });
+    // Whether a step hugs an obstacle depends on the step alone, so it is worked out once per grid step.
+    const hugCache = new Int8Array(W * Y.length * 4).fill(-1);
+    const hugs = (a: Point, b: Point, node: number, d: number) => {
+        const key = node * 4 + d; let v = hugCache[key]!;
+        if (v < 0) { v = hugsNow(a, b) ? 1 : 0; hugCache[key] = v; }
+        return v === 1;
+    };
     const touches = (p: Point, o: Seg) => {
         const lx = Math.min(o.a[0], o.b[0]) - .01, hx = Math.max(o.a[0], o.b[0]) + .01, ly = Math.min(o.a[1], o.b[1]) - .01, hy = Math.max(o.a[1], o.b[1]) + .01;
         return p[0] >= lx && p[0] <= hx && p[1] >= ly && p[1] <= hy;
+    };
+    const CELL = 64, OFF = 1 << 20, STRIDE = 1 << 21, REACH = .05;
+    /**
+     * Index of routed segments in square buckets. Returns a lookup from a grid step (identified by `key`, a node and
+     * a direction) to the indices of the segments whose box, widened a little, meets the step's box, in ascending
+     * order. Results are remembered per step for the length of one search. Falls back to every segment when a
+     * coordinate is not a usable number.
+     */
+    const segmentIndex = (segs: readonly Seg[]) => {
+        const everyone = Int32Array.from(segs, (_, n) => n), memo = new Map<number, Int32Array>();
+        const ok = segs.every(s => [s.a[0], s.a[1], s.b[0], s.b[1]].every(v => Number.isFinite(v) && Math.abs(v) < 6e7));
+        if (!ok || segs.length < 8) return () => everyone;
+        const buckets = new Map<number, number[]>(), cell = (v: number) => Math.floor(v / CELL), bucket = (cx: number, cy: number) => (cx + OFF) * STRIDE + (cy + OFF);
+        segs.forEach((s, n) => {
+            const x0 = cell(Math.min(s.a[0], s.b[0]) - REACH), x1 = cell(Math.max(s.a[0], s.b[0]) + REACH), y0 = cell(Math.min(s.a[1], s.b[1]) - REACH), y1 = cell(Math.max(s.a[1], s.b[1]) + REACH);
+            for (let cx = x0; cx <= x1; cx++) for (let cy = y0; cy <= y1; cy++) { const key = bucket(cx, cy), list = buckets.get(key); if (list) list.push(n); else buckets.set(key, [n]); }
+        });
+        const stamp = new Int32Array(segs.length); let query = 0;
+        return (key: number, a: Point, b: Point): Int32Array => {
+            const known = memo.get(key); if (known) return known;
+            const found: number[] = []; query++;
+            const x0 = cell(Math.min(a[0], b[0]) - REACH), x1 = cell(Math.max(a[0], b[0]) + REACH), y0 = cell(Math.min(a[1], b[1]) - REACH), y1 = cell(Math.max(a[1], b[1]) + REACH);
+            for (let cx = x0; cx <= x1; cx++) for (let cy = y0; cy <= y1; cy++) for (const n of buckets.get(bucket(cx, cy)) ?? []) if (stamp[n] !== query) { stamp[n] = query; found.push(n); }
+            const list = Int32Array.from(found).sort(); memo.set(key, list); return list;
+        };
     };
     const search = (k: number): Point[] | undefined => {
         const s = ends[k]![0]!, t = ends[k]![1]!, si = index(s.stub[0], X), sj = index(s.stub[1], Y), ti = index(t.stub[0], X), tj = index(t.stub[1], Y);
         if (si < 0 || sj < 0 || ti < 0 || tj < 0) return undefined;
         const startDir = dirOf(s.side), endDir = (dirOf(t.side) + 2) % 4, others = placed.filter(p => p.owner !== k);
+        // The routed segments are put into square buckets, so a grid step is only tested against the segments near it.
+        // A segment can cost something (cross, share a line, touch the step's end) only when its box meets the step's
+        // box, so the segments tested are a superset of those that count, and they are visited in the same order as
+        // before: the cost of a step is the same sum, added in the same order, to the last bit.
+        const nearby = segmentIndex(others);
         const best = new Float64Array(W * Y.length * 4).fill(Infinity), from = new Int32Array(W * Y.length * 4).fill(-1);
         const heap: [number, number][] = []; // [cost, state]
         const push = (c: number, st: number) => { heap.push([c, st]); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p]![0] < heap[i]![0] || heap[p]![0] === heap[i]![0] && heap[p]![1] <= heap[i]![1]) break; [heap[p], heap[i]] = [heap[i]!, heap[p]!]; i = p; } };
@@ -134,8 +171,9 @@ export function routeConnectors(boxes: readonly Box[], connectors: readonly Rout
                 const ni = i + step[d]![0], nj = j + step[d]![1], a: Point = [X[i]!, Y[j]!], b: Point = [X[ni]!, Y[nj]!];
                 let c = cost + Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]) + (d === dir ? 0 : bendCost);
                 // Running along an obstacle's margin, beside it, costs half again: long runs prefer open space.
-                if (hugs(a, b)) c += (Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1])) * .5;
-                for (const o of others) {
+                if (hugs(a, b, node, d)) c += (Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1])) * .5;
+                for (const oi of nearby(node * 4 + d, a, b)) {
+                    const o = others[oi]!;
                     if (segCross(a, b, o)) c += crossingCost;
                     else if (shares(a, b, o) > 0) c += shares(a, b, o) * .5;
                     // Touching another connector (arriving on its line or at its end) reads as one joined line.
