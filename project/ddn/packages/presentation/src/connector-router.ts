@@ -249,11 +249,12 @@ function nudge(lines: Point[][], fixed: readonly (readonly [boolean, boolean])[]
                 let chosen = members, chosenSlots = slotSet;
                 if (members.length <= 5) {
                     let best = Infinity;
+                    const movedLines = new Set(members.map(r => r.line));
                     for (const mirror of pinnedHere && members.length % 2 ? [false, true] : [false]) {
                         slotSet = slots(members.length, mirror);
                         for (const candidate of orders(members)) {
                             apply(candidate, 1);
-                            const count = crossingCount(lines);
+                            const count = crossingCount(lines, movedLines);
                             apply(candidate, -1);
                             if (count < best) { best = count; chosen = candidate; chosenSlots = slotSet; }
                         }
@@ -270,15 +271,23 @@ function orders<T>(items: readonly T[]): T[][] {
     if (items.length <= 1) return [[...items]];
     return items.flatMap((item, i) => orders([...items.slice(0, i), ...items.slice(i + 1)]).map(rest => [item, ...rest]));
 }
-/** Proper crossings between segments of different lines (touching ends do not count). */
-function crossingCount(lines: readonly (readonly Point[])[]): number {
+/**
+ * Proper crossings between segments of different lines (touching ends do not count). With `only`, just the pairs in
+ * which at least one line is in that set are counted. A caller that tries moves of those lines compares candidates by
+ * this partial count: pairs of lines that are all outside the set cross the same number of times in every candidate,
+ * so the total is that fixed amount plus the partial count, and the same candidate wins (ties included) at a fraction
+ * of the cost of counting every pair of lines for every candidate.
+ */
+function crossingCount(lines: readonly (readonly Point[])[], only?: ReadonlySet<number>): number {
     const t = (p: Point, q: Point, r: Point) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
     let count = 0;
-    for (let a = 0; a < lines.length; a++) for (let b = a + 1; b < lines.length; b++)
+    for (let a = 0; a < lines.length; a++) for (let b = a + 1; b < lines.length; b++) {
+        if (only && !only.has(a) && !only.has(b)) continue;
         for (let i = 1; i < lines[a]!.length; i++) for (let k = 1; k < lines[b]!.length; k++) {
             const p = lines[a]![i - 1]!, q = lines[a]![i]!, r = lines[b]![k - 1]!, u = lines[b]![k]!;
             if (t(p, q, r) * t(p, q, u) < 0 && t(r, u, p) * t(r, u, q) < 0) count++;
         }
+    }
     return count;
 }
 
@@ -308,10 +317,11 @@ function orderSides(lines: Point[][], info: readonly (readonly { box: number; si
             return from;
         };
         const original = free.map(m => endPoint(lines[m.line]!, m.end)[along]);
-        let best = crossingCount(lines), chosen: number[] | undefined;
+        const movedLines = new Set(free.map(m => m.line));
+        let best = crossingCount(lines, movedLines), chosen: number[] | undefined;
         for (const pick of choose(slots, free.length)) for (const order of orders(pick)) {
             free.forEach((m, n) => move(m, order[n]!));
-            const c = crossingCount(lines);
+            const c = crossingCount(lines, movedLines);
             if (c < best) { best = c; chosen = order; }
             free.forEach((m, n) => move(m, original[n]!));
         }

@@ -61,3 +61,12 @@ test('routing is deterministic and bounded', () => {
     assert.deepEqual(routeConnectors(boxes, cs), routeConnectors(boxes, cs));
     assert.equal(routeConnectors(boxes, cs, {maxGrid: 4}), undefined, 'over the grid budget, the caller falls back');
 });
+
+// Pinned routes for a dense layout (6 boxes, 20 connectors, about seven line ends on each box), taken from the router
+// before side ordering and channel nudging compared candidate arrangements by the crossings of the moved lines only.
+// That change must not alter any route: any difference here means a router change, not a speed change.
+import {readFileSync} from 'node:fs';
+test('a dense layout routes exactly as pinned (candidate arrangements are compared by the moved lines only)', () => {
+    const golden = JSON.parse(readFileSync(new URL('./connector-router-dense.golden.json', import.meta.url), 'utf8'));
+    assert.deepEqual(routeConnectors(golden.boxes, golden.conns), golden.routes);
+});
