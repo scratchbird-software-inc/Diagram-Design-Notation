@@ -54,7 +54,7 @@ export function mindmap(lines, title, notes) {
             stack.pop();
         const parent = stack[stack.length - 1]?.topic;
         if (!parent && root) {
-            notes.unsupported(n, `"${node.text}" is a second root; a SBN mind map has one root topic, so it and its branches are left out`);
+            notes.unsupported(n, `"${node.text}" is a second root; an SBN mind map has one root topic, so it and its branches are left out`);
             skipIndent = indent;
             continue;
         }

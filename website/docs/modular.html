@@ -21,8 +21,8 @@
   const SBN = await SBN_LOADER.loadEntry(&#x27;api:viewer&#x27;);
   const runtime = SBN.createRuntime(SBN.createBrowserRuntimeOptions());
   const viewer = SBN.createViewer(document.querySelector(&#x27;#diagram&#x27;), { runtime });
-  await viewer.open({ entry: &#x27;main.sbnd&#x27;, files: [{
-    id: &#x27;main.sbnd&#x27;, text: &#x27;erd Sales\n    Customer\n&#x27;,
+  await viewer.open({ entry: &#x27;main.sbn&#x27;, files: [{
+    id: &#x27;main.sbn&#x27;, text: &#x27;erd Sales\n    Customer\n&#x27;,
     revision: &#x27;1&#x27;, encoding: &#x27;utf-8&#x27;, writable: true
   }] });
   // Later: viewer.destroy(); runtime.destroy();

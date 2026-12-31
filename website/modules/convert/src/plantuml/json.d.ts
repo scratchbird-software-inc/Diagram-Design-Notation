@@ -6,7 +6,7 @@ export type Data = string | number | boolean | null | Data[] | Map<string, Data>
 /** JSON text to Data. Throws SyntaxError on invalid JSON. */
 export declare function parseJson(text: string): Data;
 export declare const isContainerData: (v: Data) => v is Data[] | Map<string, Data>;
-/** Write Data as a SBN element tree. `line` is the source line used for reports. */
+/** Write Data as an SBN element tree. `line` is the source line used for reports. */
 export declare function writeData(value: Data, title: string, diagram: string, line: number, notes: Notes, viewTitle: string | undefined): ConversionResult;
 /** `#highlight "a" / "b"` lines: reported, then removed from the text. */
 export declare function stripHighlights(lines: Line[], notes: Notes): Line[];

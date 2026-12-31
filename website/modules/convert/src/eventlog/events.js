@@ -68,7 +68,7 @@ export function eventsToSbn(events, view, title, notes) {
     let offsets = 0, fractions = 0, assumed = 0;
     for (const e of events) {
         if (/[\r\n]/.test(e.caseId + e.activity))
-            lines.add('breaks', e.line, 'A line break inside a case or an activity is written as a space (a SBN value is one line)');
+            lines.add('breaks', e.line, 'A line break inside a case or an activity is written as a space (an SBN value is one line)');
         const caseId = oneLine(e.caseId), activity = oneLine(e.activity);
         if (!caseId) {
             cut.add('no-case', e.line, 'An event with no case is not carried');

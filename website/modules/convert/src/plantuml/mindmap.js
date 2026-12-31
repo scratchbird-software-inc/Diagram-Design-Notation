@@ -75,7 +75,7 @@ export function readOutline(lines, notes, kind) {
         if (boxless)
             notes.dropped(n, 'Boxless topic (_) is drawn as a normal topic');
         if (dir)
-            kind === 'mindmap' ? notes.dropped(n, `"${dir}" direction mark not carried`) : notes.approximated(n, `"${dir}" direction mark not carried; a SBN work breakdown tree always grows downward`);
+            kind === 'mindmap' ? notes.dropped(n, `"${dir}" direction mark not carried`) : notes.approximated(n, `"${dir}" direction mark not carried; an SBN work breakdown tree always grows downward`);
         if (multi) {
             const parts = [];
             let cur = body, endLine = n;
@@ -114,7 +114,7 @@ export function readOutline(lines, notes, kind) {
             stack.pop();
         const parent = stack[stack.length - 1];
         if (!parent && root) {
-            notes.unsupported(n, `"${text}" is a second root; a SBN ${kind === 'mindmap' ? 'mind map' : 'work breakdown'} has one root, so it and its branches are left out`);
+            notes.unsupported(n, `"${text}" is a second root; an SBN ${kind === 'mindmap' ? 'mind map' : 'work breakdown'} has one root, so it and its branches are left out`);
             skipLevel = level;
             continue;
         }

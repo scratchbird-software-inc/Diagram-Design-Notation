@@ -302,7 +302,7 @@ function convert(model, fixedLine, pageName, notes) {
         if (p && p.vertex && !p.edge && visibleSet.has(p))
             children.set(p.id, [...(children.get(p.id) ?? []), c]);
     }
-    // A table (shape=table, or a container of table rows) is ONE box whose rows are a SBN data table; its rows and cells are not drawn.
+    // A table (shape=table, or a container of table rows) is ONE box whose rows are an SBN data table; its rows and cells are not drawn.
     const isTable = (c) => (children.get(c.id) ?? []).some(isRow);
     const tableOf = (c) => chainOf(c).up.find(a => a.vertex && isTable(a));
     const drawnKids = (c) => isTable(c) ? [] : (children.get(c.id) ?? []);

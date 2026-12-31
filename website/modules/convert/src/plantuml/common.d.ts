@@ -6,7 +6,7 @@ export interface Context {
     readonly kind: string;
     /** `title …` (single line or block), already unquoted. */
     readonly title?: string;
-    /** `left to right direction` / `top to bottom direction`, as a SBN layout direction. */
+    /** `left to right direction` / `top to bottom direction`, as an SBN layout direction. */
     readonly direction?: 'down' | 'right';
     readonly header?: string;
     readonly footer?: string;
@@ -25,7 +25,7 @@ export interface Block {
 }
 /** Cut a PlantUML file into its diagrams. Text with no @start line is one `@startuml` diagram, as PlantUML's own tools accept. */
 export declare function splitBlocks(text: string): Block[];
-/** Text with PlantUML's creole line breaks and markup turned into plain text for a SBN label. */
+/** Text with PlantUML's creole line breaks and markup turned into plain text for an SBN label. */
 export declare const plain: (value: string) => string;
 export interface Prepared {
     readonly includes?: readonly string[];

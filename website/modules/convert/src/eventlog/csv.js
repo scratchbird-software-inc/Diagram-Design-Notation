@@ -120,7 +120,7 @@ export function fromCsvEvents(source, options = {}) {
         const used = new Set(Object.values(column));
         notes.approximated(head.line, `Columns read: case = "${headers[column.case]}", activity = "${headers[column.activity]}", finish time = "${headers[column.time]}"${column.start !== undefined ? `, start time = "${headers[column.start]}"` : ''} (delimiter ${csv.delimiter === '\t' ? 'tab' : `"${csv.delimiter}"`})`);
         if (column.resource !== undefined)
-            notes.dropped(head.line, `The resource column "${headers[column.resource]}" is not carried: a SBN event holds a case, an activity, a finish time and a start time only`);
+            notes.dropped(head.line, `The resource column "${headers[column.resource]}" is not carried: an SBN event holds a case, an activity, a finish time and a start time only`);
         const other = headers.filter((h, i) => !used.has(i));
         if (other.length)
             notes.dropped(head.line, `Columns not carried: ${other.slice(0, 12).map(h => `"${h}"`).join(', ')}${other.length > 12 ? `, and ${other.length - 12} more` : ''}`);
@@ -139,7 +139,7 @@ export function fromCsvEvents(source, options = {}) {
         const result = eventsToSbn(events, view, options.title?.trim() || 'Event log', notes);
         if (!result.carried)
             return empty('No event could be carried');
-        return { sbn: result.sbnd, diagram: 'csv-events', profile: EVENT_VIEWS[view].profile, report: notes.list };
+        return { sbn: result.sbn, diagram: 'csv-events', profile: EVENT_VIEWS[view].profile, report: notes.list };
     }
     catch (error) {
         return empty('The file could not be read: ' + (error instanceof Error ? error.message : String(error)));

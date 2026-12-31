@@ -89,7 +89,7 @@ export function fromXes(source, options = {}) {
         if (repeated)
             notes.approximated(0, `${repeated} trace${repeated === 1 ? ' has' : 's have'} the same concept:name as an earlier trace; SBN joins events with one case name into one case`);
         if (resources)
-            notes.dropped(0, `The org:resource of ${resources} event${resources === 1 ? '' : 's'} is not carried: a SBN event holds a case, an activity, a finish time and a start time only`);
+            notes.dropped(0, `The org:resource of ${resources} event${resources === 1 ? '' : 's'} is not carried: an SBN event holds a case, an activity, a finish time and a start time only`);
         if (extra)
             notes.dropped(0, 'Other attributes of events (and attributes of traces and of the log) are not carried');
         if (!events.length)
@@ -97,7 +97,7 @@ export function fromXes(source, options = {}) {
         const result = eventsToSbn(events, view, title, notes);
         if (!result.carried)
             return empty('No event could be carried');
-        return { sbn: result.sbnd, diagram: 'xes', profile: EVENT_VIEWS[view].profile, report: notes.list };
+        return { sbn: result.sbn, diagram: 'xes', profile: EVENT_VIEWS[view].profile, report: notes.list };
     }
     catch (error) {
         return empty('The file could not be read: ' + (error instanceof Error ? error.message : String(error)));
