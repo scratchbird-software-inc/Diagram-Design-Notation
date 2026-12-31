@@ -22,6 +22,9 @@ function flip(state: GroupState, control: Element): void {
 /** Put the controls of one drawn item (the marker of each group row) into its element, and listen once on the drawing for a click or Enter or Space on one. */
 export function controls(svg: SVGSVGElement, item: Element, scene: SceneItem, state: GroupState, redraw: () => void): void {
     const document = svg.ownerDocument;
+    // The first call waits for this file to load, so several drawings of the same item can be waiting at once, and each
+    // then arrives here for the same element. Each drawing's controls replace the last's rather than add to them.
+    for (const old of Array.from(item.querySelectorAll('[data-ddn-toggle]'))) old.remove();
     for (const hit of scene.hitTargets) {
         const found = /:toggle:(open|closed):(.*)$/.exec(hit.id);
         if (!found) continue;
