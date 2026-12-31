@@ -1,5 +1,5 @@
 const companion = /^﻿?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?sbn[an]-next-1/;
-/** One text becomes `main.sbnd`; with several files the entry is the first SBN file (not a SBNA/SBNN companion). */
+/** One text becomes `main.sbnd`; with several files the entry is the first SBN file (not an SBNA/SBNN companion). */
 export function createSourceSet(input, entry) {
     const named = typeof input === 'string' ? [['main.sbnd', input]] : Object.entries(input ?? {});
     if (!named.length)

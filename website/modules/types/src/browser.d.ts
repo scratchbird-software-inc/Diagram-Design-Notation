@@ -109,7 +109,7 @@ export interface ViewerHandle {
 }
 /** @internal The handle of an active viewer; throws once the viewer is destroyed. */
 export declare function getViewerHandle(viewer: Viewer): ViewerHandle;
-/** @deprecated Superseded interface-theme API, kept only for the standalone shell; do not build on it. Interface preferences only: these tokens never enter a SBN document. */
+/** @deprecated Superseded interface-theme API, kept only for the standalone shell; do not build on it. Interface preferences only: these tokens never enter an SBN document. */
 export declare const UI_THEME_NAMES: readonly ['light', 'dark', 'midnight', 'warm', 'forest', 'graphite', 'contrast-light', 'contrast-dark'];
 export type UIThemeName = typeof UI_THEME_NAMES[number];
 export type UIThemeToken = `--sbn-ui-${'bg' | 'surface' | 'input' | 'text' | 'muted' | 'border' | 'accent' | 'accent-text' | 'danger' | 'shadow' | 'font-size' | 'control-height' | 'focus-width' | 'radius' | 'dialog-width'}`;

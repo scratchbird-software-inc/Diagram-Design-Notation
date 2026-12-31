@@ -37,7 +37,7 @@ function intersectBounds(a, b) {
     return { x, y, width: Math.max(0, Math.min(a.x + a.width, b.x + b.width) - x), height: Math.max(0, Math.min(a.y + a.height, b.y + b.height) - y) };
 }
 const rect = (bounds, fill, stroke, width = 1) => ({ kind: 'rect', bounds, paint: { fill, stroke, 'stroke-width': width } });
-/** Width of the longest line; a SBNN line break (U+2028) starts a new line. */
+/** Width of the longest line; an SBNN line break (U+2028) starts a new line. */
 const widestLine = (value, measure) => Math.max(...value.split('\u2028').map(measure));
 const text = (value, x, y, size, color, extra = {}, font = 'sans') => ({ kind: 'text', runs: [{ text: value, x, y, fontKey: font, style: { 'font-size': size, fill: color, ...extra } }] });
 function sketch(bounds, fill, stroke, seed, roughness) { let state = seed >>> 0; const random = () => { state = (Math.imul(1664525, state) + 1013904223) >>> 0; return (state / 4294967296 - .5) * Math.max(0, roughness) * 2; }; const { x, y, width: w, height: h } = bounds; const points = [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]].map(([px, py]) => `${px + random()},${py + random()}`); return { kind: 'path', d: 'M' + points.join('L') + 'Z', paint: { fill, stroke, 'stroke-width': 1.2, 'stroke-linejoin': 'round' } }; }

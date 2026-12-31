@@ -1,7 +1,7 @@
 import { Notes, type ConversionResult, type Line } from '../common.js';
 export declare const PROFILE = "timeline.basic@1", DAY = 86400000;
 export declare function gantt(lines: Line[], title: string | undefined, notes: Notes): ConversionResult;
-/** One task with its dates worked out, ready to be written as a SBN timeline record. */
+/** One task with its dates worked out, ready to be written as an SBN timeline record. */
 export interface ScheduledTask {
     text: string;
     id?: string;

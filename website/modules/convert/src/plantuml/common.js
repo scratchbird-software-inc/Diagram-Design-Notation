@@ -27,7 +27,7 @@ export function splitBlocks(text) {
     return blocks;
 }
 const unquote = (value) => { const t = value.trim(); return /^"[\s\S]*"$/.test(t) ? t.slice(1, -1) : t; };
-/** Text with PlantUML's creole line breaks and markup turned into plain text for a SBN label. */
+/** Text with PlantUML's creole line breaks and markup turned into plain text for an SBN label. */
 export const plain = (value) => unquote(value).replace(/\\n|<br\s*\/?>|%n\(\)/gi, ' ').replace(/<\/?(?:b|i|u|s|w|color(?::[^>]*)?|size(?::[^>]*)?|font(?::[^>]*)?|back(?::[^>]*)?|&[^>]*)>/gi, '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\/\/([^/]+)\/\//g, '$1').replace(/__([^_]+)__/g, '$1').replace(/~~([^~]+)~~/g, '$1').replace(/\s+/g, ' ').trim();
 /**
  * Clean one diagram's lines. Removes the @start/@end lines, `'` comments and `/' … '/` blocks, joins `\` continuations, and

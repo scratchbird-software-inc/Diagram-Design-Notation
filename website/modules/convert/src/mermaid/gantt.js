@@ -231,7 +231,7 @@ export function gantt(lines, title, notes) {
     const calendar = (excludedDays.size || excludedDates.size) && working.length > 0;
     if (excludedDays.size || excludedDates.size) {
         if (calendar)
-            notes.approximated(excludeLine, `Excluded days are declared as a SBN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; holidays ' + holidays.join(', ') : ''}) and the axis skips them; end dates worked out from durations skip them as Mermaid does`);
+            notes.approximated(excludeLine, `Excluded days are declared as an SBN business calendar (working weekdays ${working.join(', ')}${holidays.length ? '; holidays ' + holidays.join(', ') : ''}) and the axis skips them; end dates worked out from durations skip them as Mermaid does`);
         else
             notes.unsupported(excludeLine, 'Every weekday is excluded, so no business calendar was declared; end dates still skip the excluded days');
     }
