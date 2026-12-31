@@ -909,9 +909,18 @@ summary{min-height:24px}
 .ds-type div{flex-wrap:wrap}
 .ds-type span{min-width:0;overflow-wrap:anywhere}
 .pg-tiles{min-height:60vh}
-/* Plain-words teaching pages (guide/learn/): the parts of a picture are a two-column list that becomes one column on a narrow screen. */
-.pg-parts{display:grid;grid-template-columns:minmax(8rem,14rem) minmax(0,1fr);gap:.6rem 1.5rem;margin:1rem 0}
-.pg-parts dt{font-weight:600}
-.pg-parts dd{margin:0}
-.pg-role-link{margin-left:.4rem;font-size:.85em}
-@media (max-width:640px){.pg-parts{grid-template-columns:minmax(0,1fr);gap:.1rem}.pg-parts dd{margin-bottom:.7rem}}
+/* Teaching pages: the live picture with its controls and resize handle, and the list of the parts of a picture with a drawing of each. */
+.learn-live{margin:1.2rem 0 1.6rem}
+.learn-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1.2rem;margin:0 0 .8rem}
+.learn-controls label{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem}
+.learn-controls[hidden]{display:none}
+.learn-buttons{display:flex;gap:.4rem}
+.learn-status{min-height:1.4em;font-size:.9rem}
+.learn-frame{resize:both;overflow:auto;width:100%;max-width:100%;min-width:16rem;min-height:9rem;height:28rem;padding:.6rem;box-sizing:border-box}
+.learn-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.learn-parts{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem}
+.learn-part{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.8rem;align-items:start;padding:.8rem;border:1px solid var(--line,#c9d6e2);border-radius:8px}
+.learn-part h3{margin:0 0 .3rem;font-size:1.05rem}
+.learn-part p{margin:.2rem 0}
+.learn-part-picture{width:7.5rem;height:5rem;object-fit:contain}
+@media (max-width:640px){.learn-parts{grid-template-columns:minmax(0,1fr)}}

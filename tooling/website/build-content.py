@@ -757,25 +757,53 @@ def _teach_shown(entry):
     return next(x for x in _cat['profiles'] if x['id'] == entry['profile'])
 
 
+_THEMES = [('', 'As drawn in the example'), ('default', 'Default'), ('base', 'Base'), ('dark', 'Dark'), ('forest', 'Forest'), ('neutral', 'Neutral'), ('night', 'Night')]
+
+
+def _teach_live(entry, shown):
+    """The picture of a teaching page: the still picture first, then the real viewer draws it again when a reader changes a setting."""
+    live = entry['live']
+    source = (ROOT / live['source']).read_text(encoding='utf-8')
+    options = lambda items: ''.join(f'<option value="{esc(v)}">{esc(label)}</option>' for v, label in items)
+    controls = ('<div class="learn-controls" hidden>'
+                f'<label>Colour scheme <select data-learn="theme">{options(_THEMES)}</select></label>'
+                f'<label>Style <select data-learn="look">{options([("", "Regular"), ("handdrawn", "Sketch")])}</select></label>'
+                + (f'<label>Direction <select data-learn="direction">{options([("", "As drawn in the example"), ("right", "Landscape (left to right)"), ("down", "Portrait (top to bottom)")])}</select></label>' if live['orientation'] else '')
+                + '<span class="learn-buttons"><button type="button" data-learn="smaller">Smaller</button><button type="button" data-learn="larger">Larger</button><button type="button" data-learn="reset">Reset</button></span>'
+                '<span class="learn-status" role="status" aria-live="polite" data-learn="status"></span></div>')
+    payload = json.dumps({'entry': Path(live['source']).name, 'view': live['view'], 'text': source}).replace('<', '\\u003c')
+    return (f'<figure class="learn-live" data-learn-live>{controls}<div class="pg-sheet learn-frame"><img src="../../{shown["svg"]}" alt="{esc(shown["name"])}: {esc(shown["summary"])}"></div>'
+            f'<figcaption>{esc(shown["name"])}. Change the colours, the style or the direction, or drag the corner to change the size.</figcaption>'
+            f'<script type="application/json" id="learn-source">{payload}</script></figure>')
+
+
+def _teach_part(part):
+    role = ''
+    if part.get('role'):
+        role = f' <a class="pg-role-link" href="../../reference/roles/{"relation-" if part.get("relation") else ""}{slug(part["role"])}.html"><code>{esc(part["role"])}</code></a>'
+    return (f'<li class="learn-part"><img class="learn-part-picture" src="../../assets/{part["picture"]}.svg" alt="" width="120" height="80" loading="lazy"><div><h3>{esc(part["name"])}{role}</h3>'
+            f'<p>{esc(part["represents"])}</p><p><strong>How to use it:</strong> {esc(part["use"])}</p></div></li>')
+
+
 for _entry in _TEACH['pages']:
     _shown = _teach_shown(_entry)
     _paras = lambda items: ''.join(f'<p>{esc(x)}</p>' for x in items)
-    _parts = ''.join(f'<dt>{esc(x["name"])}</dt><dd>{esc(x["meaning"])}' + (f' <a class="pg-role-link" href="../../reference/roles/{'relation-' if x.get('relation') else ''}{slug(x["role"])}.html"><code>{esc(x["role"])}</code></a>' if x.get('role') else '') + '</dd>' for x in _entry['parts'])
     _instead = ''
     for _other in _entry['instead']:
         _to = _other['to']
         _link = f'<a href="{_to}.html">Read about {esc(_TEACH_BY_SLUG[_to]["title"].lower())}</a>' if _to in _TEACH_BY_SLUG else '<a href="../../gallery/index.html">Browse the gallery of pictures</a>'
         _instead += f'<li>{esc(_other["text"])} {_link}.</li>'
+    _general = f'<p>{esc(_entry["general"])} <a href="../../reference/roles.html">See every shape</a>.</p>' if _entry.get('general') else ''
     body = ('<p class="breadcrumbs"><a href="../index.html">Field guide</a> / <a href="index.html">New to diagrams?</a></p>' + heading(esc(_entry['title']), esc(_entry['lead']), 'Plain words')
-            + f'<figure class="pg-lesson-figure"><div class="pg-sheet"><img src="../../{_shown["svg"]}" alt="{esc(_shown["name"])}: {esc(_shown["summary"])}"></div><figcaption>{esc(_shown["name"])}</figcaption></figure>'
+            + _teach_live(_entry, _shown)
             + '<section><h2>What it is</h2>' + _paras(_entry['what']) + '</section>'
             + '<section><h2>Why people use it</h2>' + _paras(_entry['why']) + '</section>'
             + '<section><h2>How to make one</h2><ol>' + ''.join(f'<li>{esc(x)}</li>' for x in _entry['steps']) + '</ol></section>'
-            + '<section><h2>The parts of the picture</h2><dl class="pg-parts">' + _parts + '</dl></section>'
-            + '<section><h2>A worked example</h2>' + _paras(_entry['example']) + actions(_shown['entry'], _shown['view'], '../../') + '</section>'
+            + '<section><h2>The parts of the picture</h2><ul class="learn-parts">' + ''.join(_teach_part(x) for x in _entry['parts']) + '</ul>' + _general + '</section>'
+            + '<section><h2>A worked example</h2>' + _paras(_entry['walkthrough']) + actions(_shown['entry'], _shown['view'], '../../') + '</section>'
             + '<section><h2>When to pick something else</h2><ul>' + _instead + '</ul></section>'
             + f'<section><h2>For people who write DDN</h2><p>The exact rules for this picture are in the <a href="../../reference/profiles/{slug(_entry["profile"])}.html">reference page for <code>{esc(_entry["profile"])}</code></a>.</p></section>')
-    page('guide/learn/' + _entry['slug'] + '.html', _entry['title'], body, active='Guide', scripts=PAGE_SCRIPTS)
+    page('guide/learn/' + _entry['slug'] + '.html', _entry['title'], body, active='Guide', scripts=PAGE_SCRIPTS + ('assets/learn-restyle.js', 'assets/learn-live.js'))
 _cards = ''.join(f'<li><a class="pg-lcard" href="{x["slug"]}.html"><span class="pg-thumb"><img src="../../{_teach_shown(x)["svg"]}" alt="" loading="lazy"></span><span class="pg-lbody"><span class="pg-ltitle">{esc(x["title"])}</span><span class="pg-lwhat">{esc(x["lead"])}</span></span></a></li>' for x in _TEACH['pages'])
 page('guide/learn/index.html', 'New to diagrams?', '<p class="breadcrumbs"><a href="../index.html">Field guide</a></p>' + heading('New to diagrams? Start here.', 'Each page explains one kind of diagram in plain words: what it is, why people use it, how to make one and what each part means.', 'Plain words')
      + '<div class="pg-guide"><ul class="pg-lcards">' + _cards + '</ul></div>', active='Guide')

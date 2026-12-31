@@ -26,50 +26,61 @@
    "parts": [
     {
      "name": "Start",
-     "role": "flow.start",
-     "meaning": "Where the job begins. A flowchart has one start."
+     "picture": "symbols/flow-start",
+     "represents": "The place where the job begins.",
+     "use": "Put one at the top or the left. Name it for what starts the job, such as \"Purchase request\".",
+     "role": "flow.start"
     },
     {
      "name": "Step",
-     "role": "flow.process",
-     "meaning": "One thing that someone does. Write it as an action."
+     "picture": "symbols/flow-process",
+     "represents": "One thing that someone or something does.",
+     "use": "Draw one box for each action. Write a short action, such as \"Issue purchase order\".",
+     "role": "flow.process"
     },
     {
      "name": "Decision",
-     "role": "flow.decision",
-     "meaning": "A question. Two or more arrows leave it, and each arrow shows one answer."
+     "picture": "symbols/flow-decision",
+     "represents": "A question that has more than one answer.",
+     "use": "Write the question, such as \"Approval granted?\". Draw one arrow out for each answer and label it.",
+     "role": "flow.decision"
     },
     {
      "name": "Input or output",
-     "role": "flow.io",
-     "meaning": "Something that comes in or goes out, such as a form, an order or a message."
+     "picture": "symbols/flow-io",
+     "represents": "Something that comes into the job or goes out of it.",
+     "use": "Use it for a form, an order or a message. Name the thing, such as \"Capture requested items\".",
+     "role": "flow.io"
     },
     {
      "name": "Document",
-     "role": "flow.document",
-     "meaning": "A paper or a file that the job makes or uses."
+     "picture": "symbols/flow-document",
+     "represents": "A paper or a file that the job makes or uses.",
+     "use": "Use it when the paper trail matters, such as \"Matched supplier invoice\".",
+     "role": "flow.document"
     },
     {
      "name": "Sub-process",
-     "role": "flow.subprocess",
-     "meaning": "A step that is a whole job of its own. You can draw its own flowchart somewhere else."
+     "picture": "symbols/flow-subprocess",
+     "represents": "A step that is a whole job of its own.",
+     "use": "Use it to keep the main chart short. Draw the details of the sub-process in a second flowchart.",
+     "role": "flow.subprocess"
     },
     {
      "name": "End",
-     "role": "flow.end",
-     "meaning": "Where the job stops. Every path should finish at an end."
+     "picture": "symbols/flow-end",
+     "represents": "The place where the job stops.",
+     "use": "Finish every path at an end. A chart may have more than one end, for example one for yes and one for no.",
+     "role": "flow.end"
     },
     {
      "name": "Arrow",
+     "picture": "symbols/relation-flow-next",
+     "represents": "Which step comes next.",
+     "use": "Draw it from one box to the next. Put a short label on an arrow that leaves a decision.",
      "role": "flow.next",
-     "meaning": "Shows which step comes next. Follow the arrow head.",
      "relation": true
     }
-   ],
-   "example": [
-    "The picture shows how a company handles a purchase request. It starts with the box \"Purchase request\" and finishes at \"Request closed\".",
-    "Look at the diamond that says \"Approval granted?\". The arrows that leave it are labelled \"Approved\" and \"Rejected\". Follow each one to see where it goes.",
-    "The box \"Post authorized liability\" is a sub-process. The money part of the job has its own steps, drawn on their own."
    ],
    "instead": [
     {
@@ -80,7 +91,17 @@
      "text": "If you want to show data moving between systems, use a data flow diagram.",
      "to": "gallery"
     }
-   ]
+   ],
+   "walkthrough": [
+    "The picture shows how a company handles a purchase request. It starts with the box \"Purchase request\" and finishes at \"Request closed\".",
+    "Look at the diamond that says \"Approval granted?\". The arrows that leave it are labelled \"Approved\" and \"Rejected\". Follow each one to see where it goes.",
+    "The box \"Post authorized liability\" is a sub-process. The money part of the job has its own steps, drawn on their own."
+   ],
+   "live": {
+    "source": "tooling/website/content/teaching-examples/flowchart.ddn",
+    "view": "flowchart",
+    "orientation": true
+   }
   },
   {
    "slug": "database-tables",
@@ -106,39 +127,91 @@
    "parts": [
     {
      "name": "Table",
-     "role": "table",
-     "meaning": "A box for one kind of thing. Its name is at the top."
+     "picture": "symbols/table",
+     "represents": "A table in a database. It holds one kind of thing, such as customers.",
+     "use": "Draw one box for each table. Give it a clear name.",
+     "role": "table"
+    },
+    {
+     "name": "Entity",
+     "picture": "symbols/entity",
+     "represents": "A thing you keep facts about, before you decide how to store it.",
+     "use": "Use it in an early plan, when you are thinking about things and not yet about tables.",
+     "role": "entity"
+    },
+    {
+     "name": "Record",
+     "picture": "symbols/record",
+     "represents": "One row of data, or one example of a thing.",
+     "use": "Use it to show a sample row, so readers can see real values.",
+     "role": "record"
+    },
+    {
+     "name": "Embedded document",
+     "picture": "symbols/document",
+     "represents": "A block of data stored inside another record, such as an address inside a customer.",
+     "use": "Use it when data is kept as a whole block and not as rows and columns.",
+     "role": "document"
+    },
+    {
+     "name": "View",
+     "picture": "symbols/view",
+     "represents": "A saved question that looks like a table but holds no data of its own.",
+     "use": "Use it to show a report that is built from other tables.",
+     "role": "view"
     },
     {
      "name": "Field",
-     "role": "field",
-     "meaning": "One fact that the table keeps, such as display_name. It is one column."
+     "picture": "learn/field",
+     "represents": "One fact that a table keeps. It is one column.",
+     "use": "Add a field for each fact you need. Use a clear name, such as display_name."
     },
     {
      "name": "Key field",
-     "meaning": "A field that is different in every row, so it can pick out one row. In this picture, names that end in _id play this part."
+     "picture": "learn/key-field",
+     "represents": "A field that is different in every row, so it can pick out one row.",
+     "use": "Choose one for each table. Many designers end its name with _id."
     },
     {
-     "name": "Link line",
-     "meaning": "A line between two tables. The word on it says how they are related, such as \"places\"."
+     "name": "Plain link",
+     "picture": "symbols/relation-assoc",
+     "represents": "A line that says two tables are related.",
+     "use": "Draw it between two tables. Write a short verb on it, such as \"places\".",
+     "role": "assoc",
+     "relation": true
     },
     {
-     "name": "Crow's foot",
-     "meaning": "Three small lines at the end of a link, like a bird's foot. It means many rows can be on that side."
+     "name": "Reference link",
+     "picture": "symbols/relation-ref",
+     "represents": "A link where one table points at another by using a key.",
+     "use": "Use it when a field in one table holds the key of a row in another.",
+     "role": "ref",
+     "relation": true
     },
     {
-     "name": "Single bar",
-     "meaning": "A short bar across a link. It means exactly one row on that side."
+     "name": "One",
+     "picture": "learn/end-one",
+     "represents": "Exactly one row on this side of the link.",
+     "use": "Use it when every row on the other side must have exactly one match."
     },
     {
-     "name": "Circle",
-     "meaning": "A small circle at the end of a link. It means none is allowed, so the link is optional."
+     "name": "Zero or one",
+     "picture": "learn/end-zeroone",
+     "represents": "No row or one row on this side of the link.",
+     "use": "Use it when the link is optional but never more than one."
+    },
+    {
+     "name": "Many",
+     "picture": "learn/end-many",
+     "represents": "One or more rows on this side. The three lines are the crow's foot.",
+     "use": "Use it when a row on the other side can have several matches, and at least one."
+    },
+    {
+     "name": "Zero or many",
+     "picture": "learn/end-zeromany",
+     "represents": "No row, one row or many rows on this side.",
+     "use": "Use it when the link is optional and can also repeat."
     }
-   ],
-   "example": [
-    "The picture shows a small shop. There are four tables: Customer, Purchase, Invoice and Invoice line.",
-    "Read the links out loud. One customer places zero or more purchases. A purchase is billed as zero or one invoice. One invoice lists many invoice lines.",
-    "Look at the fields that end in _id. The field customer_id is in both Customer and Purchase. That is how a purchase points back to its customer."
    ],
    "instead": [
     {
@@ -149,7 +222,17 @@
      "text": "If you only want to show how people in a business relate, use an organisation chart.",
      "to": "org-chart"
     }
-   ]
+   ],
+   "walkthrough": [
+    "The picture shows a small shop. There are four tables: Customer, Purchase, Invoice and Invoice line.",
+    "Read the links out loud. One customer places zero or more purchases. A purchase is billed as zero or one invoice. One invoice lists many invoice lines.",
+    "Look at the fields that end in _id. The field customer_id is in both Customer and Purchase. That is how a purchase points back to its customer."
+   ],
+   "live": {
+    "source": "website/examples/basics/37-crows-foot-erd.ddn",
+    "view": "erd",
+    "orientation": true
+   }
   },
   {
    "slug": "project-schedule",
@@ -175,34 +258,65 @@
    "parts": [
     {
      "name": "Row",
-     "role": "record",
-     "meaning": "One line of the list. It is either a task or a group of tasks."
+     "picture": "symbols/record",
+     "represents": "One line of the list. It is a task or a group of tasks.",
+     "use": "Add a row for each task. Give it a name, a start day and an end day.",
+     "role": "record"
     },
     {
      "name": "Bar",
-     "meaning": "The coloured stripe for one task. Where it starts and ends on the calendar is when the work runs."
+     "picture": "learn/gantt-bar",
+     "represents": "The time a task takes. It starts on the start day and ends on the end day.",
+     "use": "Read where the bar begins and ends against the calendar. A longer bar is a longer task."
     },
     {
      "name": "Group bar",
-     "meaning": "A bar for a whole group. It covers from the first task of the group to the last."
+     "picture": "learn/gantt-group-bar",
+     "represents": "A whole group of tasks. It runs from the first task of the group to the last.",
+     "use": "Put tasks in a group by giving them the same parent. Use it to see a big piece of work at a glance."
     },
     {
-     "name": "Progress",
-     "meaning": "A small ring and a percent that say how much of the task is done. 100% means finished."
+     "name": "Progress ring",
+     "picture": "learn/gantt-progress",
+     "represents": "How much of a task is done. 100% means finished.",
+     "use": "Update it as the work moves on. A group shows the progress of its tasks together."
     },
     {
      "name": "Milestone",
-     "meaning": "A small diamond. It marks a moment, such as a launch. It has no length."
+     "picture": "learn/gantt-milestone",
+     "represents": "A moment that takes no time, such as a launch.",
+     "use": "Give the task a start day and no end day. It is drawn as a diamond."
     },
     {
      "name": "Calendar header",
-     "meaning": "The dates across the top. Use it to read where a bar starts and ends."
+     "picture": "learn/gantt-calendar",
+     "represents": "The months and days across the top.",
+     "use": "Use it to read dates. Every bar lines up with it."
+    },
+    {
+     "name": "Depends on",
+     "picture": "symbols/relation-depends",
+     "represents": "A link that says a task needs another task to be done first.",
+     "use": "Draw it between the two tasks. Check that the links never form a loop.",
+     "role": "depends",
+     "relation": true
+    },
+    {
+     "name": "Comes before",
+     "picture": "symbols/relation-analysis-precedes",
+     "represents": "A link that says one task comes before another.",
+     "use": "Draw it between the two tasks. Use it for order that needs no other link.",
+     "role": "analysis.precedes",
+     "relation": true
+    },
+    {
+     "name": "Next step",
+     "picture": "symbols/relation-flow-next",
+     "represents": "A plain arrow from one task to the one that follows.",
+     "use": "Draw it between a task and the one that follows it.",
+     "role": "flow.next",
+     "relation": true
     }
-   ],
-   "example": [
-    "The picture shows a release plan for two months. It has three groups: Analytics dashboard, Billing export and Launch.",
-    "Find the task \"Define the metrics\". It shows 100%, so it is done. The task \"Review with the pilot team\" shows 0%, so it has not begun.",
-    "Look at the task \"Go live\". It has a start day and no end day, so it is a milestone. It is drawn as a diamond, not a bar."
    ],
    "instead": [
     {
@@ -213,7 +327,18 @@
      "text": "If you want to track work by its state, such as to do, doing and done, use a board.",
      "to": "gallery"
     }
-   ]
+   ],
+   "walkthrough": [
+    "The picture shows a release plan for two months. It has three groups: Analytics dashboard, Billing export and Launch.",
+    "Find the task \"Define the metrics\". It shows 100%, so it is done. The task \"Review with the pilot team\" shows 0%, so it has not begun.",
+    "Look at the task \"Go live\". It has a start day and no end day, so it is a milestone. It is drawn as a diamond, not a bar."
+   ],
+   "general": "The picture can also hold any general shape, such as a note, a box or an icon, for anything the chart needs to say.",
+   "live": {
+    "source": "website/examples/basics/148-gantt-release.ddn",
+    "view": "view",
+    "orientation": false
+   }
   },
   {
    "slug": "org-chart",
@@ -238,27 +363,41 @@
    ],
    "parts": [
     {
-     "name": "Box",
-     "role": "analysis.role",
-     "meaning": "One person or one job. It shows a name and a job title."
+     "name": "Person or job",
+     "picture": "symbols/analysis-role",
+     "represents": "One person, or one job, in the chart.",
+     "use": "Draw one box for each. Write a name and a job title in it.",
+     "role": "analysis.role"
     },
     {
-     "name": "Line",
-     "meaning": "Joins a person to their boss. The lower box reports to the upper box."
+     "name": "Organization",
+     "picture": "symbols/organization",
+     "represents": "A whole company, or a large unit such as a department.",
+     "use": "Use it at the top of a chart of a big group, or for each department.",
+     "role": "organization"
     },
     {
-     "name": "Level",
-     "meaning": "A row of boxes at the same step from the top. People in a level have the same kind of boss."
+     "name": "Role",
+     "picture": "symbols/role",
+     "represents": "A job or position, whoever holds it. An example is \"Platform lead\".",
+     "use": "Use it when you want to show the job and not the person.",
+     "role": "role"
     },
     {
-     "name": "Top box",
-     "meaning": "The person at the top, with no boss in the chart."
+     "name": "Team",
+     "picture": "symbols/team",
+     "represents": "A group of people who work together.",
+     "use": "Use it when a whole team reports to one person.",
+     "role": "team"
+    },
+    {
+     "name": "Reports-to line",
+     "picture": "symbols/relation-reports-to",
+     "represents": "Who reports to whom. The lower box reports to the upper box.",
+     "use": "Draw it from the boss to each person who reports to them. Give each person one boss.",
+     "role": "reports_to",
+     "relation": true
     }
-   ],
-   "example": [
-    "The picture shows a small company. A. Rivera is the CEO and sits at the top.",
-    "Three vice presidents report to the CEO: Engineering, Finance and Operations. Engineering has two team leads. Finance and Operations have one each.",
-    "To find who E. Mbeki reports to, follow the line up. It goes to B. Okafor, who is the VP of Engineering."
    ],
    "instead": [
     {
@@ -269,7 +408,17 @@
      "text": "If you want to show how ideas are linked and not people, use a mind map.",
      "to": "gallery"
     }
-   ]
+   ],
+   "walkthrough": [
+    "The picture shows a small company. A. Rivera is the CEO and sits at the top.",
+    "Three vice presidents report to the CEO: Engineering, Finance and Operations. Engineering has two team leads. Finance and Operations have one each.",
+    "To find who E. Mbeki reports to, follow the line up. It goes to B. Okafor, who is the VP of Engineering."
+   ],
+   "live": {
+    "source": "website/examples/basics/26-org-chart.ddn",
+    "view": "org",
+    "orientation": true
+   }
   },
   {
    "slug": "bar-line-pie-charts",
@@ -295,25 +444,58 @@
    "parts": [
     {
      "name": "Bar",
-     "meaning": "One number shown as a length. A longer bar is a bigger number."
+     "picture": "learn/chart-bar",
+     "represents": "One number shown as a length. A longer bar is a bigger number.",
+     "use": "Use bars to compare things side by side."
     },
     {
-     "name": "Label",
-     "meaning": "The name of each bar, such as Alpha or Beta. It tells you what the number is for."
+     "name": "Line",
+     "picture": "learn/chart-line",
+     "represents": "A number that changes over time, joined by a line.",
+     "use": "Use a line when the order matters, such as days in a month."
+    },
+    {
+     "name": "Area",
+     "picture": "learn/chart-area",
+     "represents": "A line with the space under it filled in.",
+     "use": "Use it to show how much there is in total as well as how it changes."
+    },
+    {
+     "name": "Point",
+     "picture": "learn/chart-points",
+     "represents": "One value shown as a dot.",
+     "use": "Use points when you want to see each value and not a bar or a line."
+    },
+    {
+     "name": "Pie",
+     "picture": "learn/chart-pie",
+     "represents": "A circle cut into slices. Each slice is a share of the whole.",
+     "use": "Use it for a few parts of one whole. Too many slices are hard to read."
+    },
+    {
+     "name": "Donut",
+     "picture": "learn/chart-donut",
+     "represents": "A pie with a hole in the middle.",
+     "use": "Use it like a pie. The hole leaves room for a total."
     },
     {
      "name": "Scale",
-     "meaning": "The row of numbers along the edge, such as 0, 5, 10. Use it to read how big a bar is."
+     "picture": "learn/chart-scale",
+     "represents": "The row of numbers along the edge, such as 0, 5, 10.",
+     "use": "Read it to find how big a bar or a point is."
+    },
+    {
+     "name": "Label",
+     "picture": "learn/chart-label",
+     "represents": "The name of each bar or point, such as Alpha or Beta.",
+     "use": "Give every item a clear name so readers know what the number is for."
     },
     {
      "name": "Unit",
-     "meaning": "What the numbers measure. In the example, ms means milliseconds."
+     "picture": "learn/chart-unit",
+     "represents": "What the numbers measure. In the example, ms means milliseconds.",
+     "use": "Always say the unit. A number with no unit can mean anything."
     }
-   ],
-   "example": [
-    "The picture shows how long four orders took. The orders are named Alpha, Beta, Gamma and Delta.",
-    "The scale runs from 0 to 25. The unit is ms, which means milliseconds, a thousandth of a second.",
-    "Find the longest bar. It is the slowest order. Find the shortest bar. It is the quickest."
    ],
    "instead": [
     {
@@ -324,7 +506,18 @@
      "text": "If you want to show parts inside parts, use a treemap.",
      "to": "gallery"
     }
-   ]
+   ],
+   "walkthrough": [
+    "The picture shows how long four orders took. The orders are named Alpha, Beta, Gamma and Delta.",
+    "The scale runs from 0 to 25. The unit is ms, which means milliseconds, a thousandth of a second.",
+    "Find the longest bar. It is the slowest order. Find the shortest bar. It is the quickest."
+   ],
+   "general": "The picture can also hold any general shape, such as a note, a box or an icon, for anything the chart needs to say.",
+   "live": {
+    "source": "website/examples/basics/12-nested-fields.ddn",
+    "view": "metrics_chart",
+    "orientation": false
+   }
   }
  ]
 }
