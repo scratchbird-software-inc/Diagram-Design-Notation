@@ -70,3 +70,10 @@ test('a dense layout routes exactly as pinned (candidate arrangements are compar
     const golden = JSON.parse(readFileSync(new URL('./connector-router-dense.golden.json', import.meta.url), 'utf8'));
     assert.deepEqual(routeConnectors(golden.boxes, golden.conns), golden.routes);
 });
+
+// A larger pinned layout (16 boxes, 36 connectors) from the router before the path search looked only at the routed
+// segments near each grid step. That change must not alter any route either.
+test('a larger dense layout routes exactly as pinned (the path search tests only nearby routed segments)', () => {
+    const golden = JSON.parse(readFileSync(new URL('./connector-router-dense2.golden.json', import.meta.url), 'utf8'));
+    assert.deepEqual(routeConnectors(golden.boxes, golden.conns), golden.routes);
+});
