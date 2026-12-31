@@ -1,0 +1,302 @@
+version ddn-next-1
+
+element "meridian.procurement.review::process.start" as "flow.start"
+    with
+        id "meridian.procurement.review::process.start"
+        title "Purchase request"
+
+element "meridian.procurement.review::process.capture" as "flow.io"
+    with
+        id "meridian.procurement.review::process.capture"
+        title "Capture requested items"
+
+element "meridian.procurement.review::process.approve" as "flow.decision"
+    with
+        id "meridian.procurement.review::process.approve"
+        title "Approval granted?"
+
+element "meridian.procurement.review::process.order" as "flow.process"
+    with
+        id "meridian.procurement.review::process.order"
+        title "Issue purchase order"
+        metadata
+            x_record
+                start "2026-01-05"
+                end "2026-01-07"
+                status "Complete"
+
+element "meridian.procurement.review::process.receive" as "flow.process"
+    with
+        id "meridian.procurement.review::process.receive"
+        title "Receive and inspect"
+        metadata
+            x_record
+                start "2026-01-08"
+                end "2026-01-12"
+                status "Complete"
+
+element "meridian.procurement.review::process.invoice" as "flow.document"
+    with
+        id "meridian.procurement.review::process.invoice"
+        title "Matched supplier invoice"
+
+element "meridian.procurement.review::process.post" as "flow.subprocess"
+    with
+        id "meridian.procurement.review::process.post"
+        title "Post authorized liability"
+        metadata
+            x_record
+                start "2026-01-13"
+                end "2026-01-16"
+                status "Planned"
+
+element "meridian.procurement.review::process.reject" as "flow.process"
+    with
+        id "meridian.procurement.review::process.reject"
+        title "Return for correction"
+
+element "meridian.procurement.review::process.close" as "flow.end"
+    with
+        id "meridian.procurement.review::process.close"
+        title "Request closed"
+
+relation "meridian.procurement.review::process.p01" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p01"
+        title "Request"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.start"
+            item
+                definition
+                    id "meridian.procurement.review::process.capture"
+
+relation "meridian.procurement.review::process.p02" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p02"
+        title "Submit"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.capture"
+            item
+                definition
+                    id "meridian.procurement.review::process.approve"
+
+relation "meridian.procurement.review::process.p03" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p03"
+        title "Approved"
+        metadata
+            x_diagram
+                branch "approved"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.approve"
+            item
+                definition
+                    id "meridian.procurement.review::process.order"
+
+relation "meridian.procurement.review::process.p04" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p04"
+        title "Rejected"
+        metadata
+            x_diagram
+                branch "rejected"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.approve"
+            item
+                definition
+                    id "meridian.procurement.review::process.reject"
+
+relation "meridian.procurement.review::process.p05" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p05"
+        title "Receive"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.order"
+            item
+                definition
+                    id "meridian.procurement.review::process.receive"
+
+relation "meridian.procurement.review::process.p06" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p06"
+        title "Match"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.receive"
+            item
+                definition
+                    id "meridian.procurement.review::process.invoice"
+
+relation "meridian.procurement.review::process.p07" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p07"
+        title "Authorize"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.invoice"
+            item
+                definition
+                    id "meridian.procurement.review::process.post"
+
+relation "meridian.procurement.review::process.p08" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p08"
+        title "Complete"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.post"
+            item
+                definition
+                    id "meridian.procurement.review::process.close"
+
+relation "meridian.procurement.review::process.p09" as "flow.next"
+    with
+        id "meridian.procurement.review::process.p09"
+        title "Notify requester"
+        endpoints
+            item
+                definition
+                    id "meridian.procurement.review::process.reject"
+            item
+                definition
+                    id "meridian.procurement.review::process.close"
+
+view "flowchart" as "flow.basic@1"
+    with
+        id "flowchart"
+        title "01 / Purchasing control flow"
+        selection
+            include
+                item
+                    id "meridian.procurement.review::process.start"
+                item
+                    id "meridian.procurement.review::process.capture"
+                item
+                    id "meridian.procurement.review::process.approve"
+                item
+                    id "meridian.procurement.review::process.order"
+                item
+                    id "meridian.procurement.review::process.receive"
+                item
+                    id "meridian.procurement.review::process.invoice"
+                item
+                    id "meridian.procurement.review::process.post"
+                item
+                    id "meridian.procurement.review::process.reject"
+                item
+                    id "meridian.procurement.review::process.close"
+                item
+                    id "meridian.procurement.review::process.p01"
+                item
+                    id "meridian.procurement.review::process.p02"
+                item
+                    id "meridian.procurement.review::process.p03"
+                item
+                    id "meridian.procurement.review::process.p04"
+                item
+                    id "meridian.procurement.review::process.p05"
+                item
+                    id "meridian.procurement.review::process.p06"
+                item
+                    id "meridian.procurement.review::process.p07"
+                item
+                    id "meridian.procurement.review::process.p08"
+                item
+                    id "meridian.procurement.review::process.p09"
+        layout
+            algorithm "layered"
+            gap 140
+            row_gap 130
+        display
+            kind "none"
+            maturity "none"
+            badges "none"
+        legend
+            placement "none"
+        background
+            color "#f6f8fc"
+
+    use "meridian.procurement.review::process.start" named "appearance:flowchart:meridian.procurement.review::process.start"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.start"
+
+    use "meridian.procurement.review::process.capture" named "appearance:flowchart:meridian.procurement.review::process.capture"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.capture"
+
+    use "meridian.procurement.review::process.approve" named "appearance:flowchart:meridian.procurement.review::process.approve"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.approve"
+
+    use "meridian.procurement.review::process.order" named "appearance:flowchart:meridian.procurement.review::process.order"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.order"
+
+    use "meridian.procurement.review::process.receive" named "appearance:flowchart:meridian.procurement.review::process.receive"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.receive"
+
+    use "meridian.procurement.review::process.invoice" named "appearance:flowchart:meridian.procurement.review::process.invoice"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.invoice"
+
+    use "meridian.procurement.review::process.post" named "appearance:flowchart:meridian.procurement.review::process.post"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.post"
+
+    use "meridian.procurement.review::process.reject" named "appearance:flowchart:meridian.procurement.review::process.reject"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.reject"
+
+    use "meridian.procurement.review::process.close" named "appearance:flowchart:meridian.procurement.review::process.close"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.close"
+
+    use "meridian.procurement.review::process.p01" named "appearance:flowchart:meridian.procurement.review::process.p01"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p01"
+
+    use "meridian.procurement.review::process.p02" named "appearance:flowchart:meridian.procurement.review::process.p02"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p02"
+
+    use "meridian.procurement.review::process.p03" named "appearance:flowchart:meridian.procurement.review::process.p03"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p03"
+
+    use "meridian.procurement.review::process.p04" named "appearance:flowchart:meridian.procurement.review::process.p04"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p04"
+
+    use "meridian.procurement.review::process.p05" named "appearance:flowchart:meridian.procurement.review::process.p05"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p05"
+
+    use "meridian.procurement.review::process.p06" named "appearance:flowchart:meridian.procurement.review::process.p06"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p06"
+
+    use "meridian.procurement.review::process.p07" named "appearance:flowchart:meridian.procurement.review::process.p07"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p07"
+
+    use "meridian.procurement.review::process.p08" named "appearance:flowchart:meridian.procurement.review::process.p08"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p08"
+
+    use "meridian.procurement.review::process.p09" named "appearance:flowchart:meridian.procurement.review::process.p09"
+        with
+            id "appearance:flowchart:meridian.procurement.review::process.p09"

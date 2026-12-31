@@ -21,9 +21,12 @@ test('every teaching page has each part of the plan and each part has an explana
         const html = page(entry);
         for (const heading of ['What it is', 'Why people use it', 'How to make one', 'The parts of the picture', 'A worked example', 'When to pick something else', 'For people who write DDN'])
             assert.ok(html.includes(`<h2>${heading}</h2>`), `${entry.slug}: ${heading}`);
-        assert.ok(entry.steps.length >= 4 && entry.parts.length >= 3 && entry.example.length >= 2 && entry.instead.length >= 1, entry.slug);
-        for (const part of entry.parts) assert.ok(part.name && part.meaning.length > 20, `${entry.slug}: ${part.name}`);
-        assert.match(html, /<figure class="pg-lesson-figure">/);
+        assert.ok(entry.steps.length >= 4 && entry.parts.length >= 3 && entry.walkthrough.length >= 2 && entry.instead.length >= 1, entry.slug);
+        for (const part of entry.parts) assert.ok(part.name && part.represents.length > 20 && part.use.length > 20, `${entry.slug}: ${part.name} says what it represents and how to use it`);
+        assert.equal(html.split('class="learn-part"').length - 1, entry.parts.length, `${entry.slug}: every part is on the page`);
+        assert.equal(html.split('<strong>How to use it:</strong>').length - 1, entry.parts.length);
+        assert.match(html, /<figure class="learn-live" data-learn-live>/);
+        assert.match(html, /<script type="application\/json" id="learn-source">/);
     }
 });
 
@@ -34,6 +37,9 @@ test('the profile, the roles and the links of each page exist', () => {
     for (const entry of data.pages) {
         assert.ok(profiles.has(entry.profile), entry.profile);
         assert.ok(existsSync(`website/reference/profiles/${slug(entry.profile)}.html`), entry.profile);
+        for (const part of entry.parts) assert.ok(existsSync(`website/assets/${part.picture}.svg`), `${entry.slug}: picture ${part.picture}`);
+        assert.ok(existsSync(entry.live.source), entry.live.source);
+        assert.equal(typeof entry.live.orientation, 'boolean');
         for (const part of entry.parts) if (part.role) assert.ok(existsSync(`website/reference/roles/${part.relation ? 'relation-' : ''}${slug(part.role)}.html`), `${entry.slug}: role ${part.role}`);
         for (const other of entry.instead) assert.ok(other.to === 'gallery' || slugs.has(other.to), `${entry.slug}: ${other.to}`);
     }
