@@ -9,6 +9,7 @@ from pathlib import Path
 from shutil import copyfile
 from collections import defaultdict
 from html import escape
+import html as _html
 import json
 import re
 from urllib.parse import urlencode
@@ -120,8 +121,16 @@ def mark_translatable(body):
         inner = body[start.end():end]
         if _BLOCK.search(inner) or 'data-ddn-i18n' in start.group(2) or 'data-ddn-no-i18n' in start.group(2) or re.search(r'<[^>]*\bdata-ddn-i18n(?:-[a-z-]+)?=', inner) or not re.search(r'[A-Za-z]{2}', re.sub(r'<[^>]*>', '', inner)):
             continue
-        key = content_key(inner)
-        PAGE_TEXT[key] = inner
+        # A block that holds the page's own numbers (data-ddn-params, such as a download size) is keyed by its text with each
+        # number's place named ({size}), so the key and the translations do not change when the number does.
+        params = re.search(r'\bdata-ddn-params="([^"]*)"', start.group(2))
+        template = inner
+        if params:
+            for name, value in json.loads(_html.unescape(params.group(1))).items():
+                assert str(value) in template, f'{name} is not in the block it belongs to'
+                template = template.replace(str(value), '{' + name + '}')
+        key = content_key(template)
+        PAGE_TEXT[key] = template
         out.append(body[position:start.start()] + f'<{start.group(1)}{start.group(2)} data-ddn-i18n-html="{key}">')
         position = start.end()
     out.append(body[position:])
@@ -1278,7 +1287,12 @@ _LICENCE_NOTATION = '<a href="../license/index.html#notation">PostgreSQL License
 def _pack(name, text, size, kind, audience, needs, actions, licence=None):
     """One download, with the same six facts every time: version, file type, size, who it is for, licence, what it needs."""
     facts = [('Version', _VERSION_TEXT), ('File type', kind), ('Size', size), ('For', audience), ('Licence', licence or _LICENCE_TOOLS), ('Needs', needs)]
-    return (f'<article class="pg-pack"><h3>{name}</h3><p>{text}</p><dl class="pg-meta">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + f'</dl><p class="pg-pack-actions">{actions}</p></article>')
+    # A size is a number read from the file, not text to translate; the button that carries it is keyed with {size} in its place.
+    number = re.compile(r'\d[\d.]* (?:MB|KB|bytes)')
+    cell = lambda k, v: f'<dd data-ddn-no-i18n>{v}</dd>' if k == 'Size' and number.fullmatch(v) else f'<dd>{v}</dd>'
+    found = number.search(actions)
+    holder = f' data-ddn-params="{esc(json.dumps({"size": found.group(0)}))}"' if found else ''
+    return (f'<article class="pg-pack"><h3>{name}</h3><p>{text}</p><dl class="pg-meta">' + ''.join(f'<div><dt>{k}</dt>{cell(k, v)}</div>' for k, v in facts) + f'</dl><p class="pg-pack-actions"{holder}>{actions}</p></article>')
 
 
 def _intent(anchor, want, title, intro, body):
