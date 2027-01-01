@@ -1,0 +1,79 @@
+{
+ "about": "Names, stages and rules of the SBN status report. tooling/status/README.md explains them; the checker and the page generator read this file. Everything in this folder is published with the repository.",
+ "milestones": [
+  {
+   "id": "1.0.0",
+   "title": "Initial release",
+   "summary": "The core standard, the proof-of-concept tools, the npm bundles, and examples based on the design and metadata of the Frappe project."
+  },
+  {
+   "id": "1.1.0",
+   "title": "Second release",
+   "summary": "The standard expanded for SBNA (live, dynamic, optionally interactive diagrams and charts), command-line tools that convert to and from other diagram formats, and command-line tools that make vector or image files singly or in batch, with output sizes."
+  },
+  {
+   "id": "1.2.0",
+   "title": "Third release",
+   "summary": "Libraries for other programming languages, for use inside other projects, and possibly SBNA support in third-party projects."
+  }
+ ],
+ "versioning": "primary.release.patch. The first patch of 1.0.0 is 1.0.1 (owner, 2027-01-01; a leading zero such as 1.0.01 is not a valid npm version).",
+ "states": [
+  {
+   "id": "working",
+   "word": "Working",
+   "counts": true,
+   "meaning": "The code does the job and a test that ran and passed proves it."
+  },
+  {
+   "id": "partly",
+   "word": "Partly there",
+   "counts": false,
+   "meaning": "Some of it is there. It does not count towards the percentage until all of it is."
+  },
+  {
+   "id": "missing",
+   "word": "Not there yet",
+   "counts": false,
+   "meaning": "Accepted, and not started or not working."
+  },
+  {
+   "id": "unjudged",
+   "word": "Not judged yet",
+   "counts": false,
+   "meaning": "Nobody has read the code for this item against the list. No figure includes it."
+  }
+ ],
+ "acceptance": {
+  "accepted": "The owner has accepted this item as part of the project. Only accepted items count in a percentage.",
+  "proposed": "Suggested, not accepted. Listed apart and never counted."
+ },
+ "complexity": [
+  {
+   "id": "simple",
+   "weight": 1,
+   "meaning": "One step: a choice, a value, a switch, or something to read."
+  },
+  {
+   "id": "moderate",
+   "weight": 5,
+   "meaning": "One whole job that reads or writes something, or connects something built elsewhere."
+  },
+  {
+   "id": "complex",
+   "weight": 20,
+   "meaning": "Several steps that depend on each other, or a job that must still be right when it fails partway."
+  },
+  {
+   "id": "major",
+   "weight": 60,
+   "meaning": "A system of its own: long-running, on several platforms, interruptible, and able to recover."
+  }
+ ],
+ "rules": [
+  "A part counts only when the code does the job and a linked test that ran passed. A skipped or missing test is not a pass.",
+  "Automation can lower a state and never raise one. Raising a state is a recorded review.",
+  "A review stops counting when the code it covered changes (the evidence hash no longer matches).",
+  "Proposals are counted apart. Nothing in this folder may be private: it is published with the repository."
+ ]
+}

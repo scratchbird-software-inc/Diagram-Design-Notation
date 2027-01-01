@@ -1,0 +1,6419 @@
+{
+ "id": "profiles",
+ "title": "Diagram types",
+ "summary": "Every adopted diagram profile, one line each. The list is written from the schema by tooling/status/profiles.mjs.",
+ "items": [
+  {
+   "id": "profile-a3-sheet-1",
+   "profile": "a3.sheet@1",
+   "label": "A3 problem solving",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile a3.sheet@1. Puts a problem, its analysis, countermeasures and follow-up on one numbered page.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-adr-log-1",
+   "profile": "adr.log@1",
+   "label": "Architecture decision log",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile adr.log@1. Keeps each design decision, why it was made, and which later decision replaced it.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-affinity-record-1",
+   "profile": "affinity.record@1",
+   "label": "Affinity grouping record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile affinity.record@1. Shows the groups an author formed, each note numbered, with pins that are not votes.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-agent-flow-1",
+   "profile": "agent.flow@1",
+   "label": "Agent workflow",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile agent.flow@1. Shows how an AI helper hands work between steps and tools.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-air-risk-1",
+   "profile": "air.risk@1",
+   "label": "AI risk assessment",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile air.risk@1. Lists an AI system's risks, who they affect, how they were checked and what is done.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-archimate-basic-1",
+   "profile": "archimate.basic@1",
+   "label": "Architecture layers",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile archimate.basic@1. Shows how business, software and hardware fit together.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-attribution-record-1",
+   "profile": "attribution.record@1",
+   "label": "Multi-touch attribution record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile attribution.record@1. Shows how the credit for each order is shared among the channels that touched it.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-backlog-list-1",
+   "profile": "backlog.list@1",
+   "label": "Product backlog",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile backlog.list@1. Lists what the team may build, in priority order, with the items chosen for a sprint.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-bim-issues-1",
+   "profile": "bim.issues@1",
+   "label": "BIM issue coordination",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile bim.issues@1. Lists building coordination issues by status, with comments, components, viewpoints and a report of unsupported attachments.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-bim-requirements-1",
+   "profile": "bim.requirements@1",
+   "label": "BIM information requirements",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile bim.requirements@1. Shows what a model must contain, specification by specification, with the results a checker supplied.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-block-grid-1",
+   "profile": "block.grid@1",
+   "label": "Block diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile block.grid@1. Places blocks on a grid, with links between them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-bpmn-basic-1",
+   "profile": "bpmn.basic@1",
+   "label": "Collaboration",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile bpmn.basic@1. Shows a business process with tasks, choices and who does them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-bpmn-choreography-1",
+   "profile": "bpmn.choreography@1",
+   "label": "Choreography",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile bpmn.choreography@1. Shows the messages two or more companies swap, in order.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-bpmn-conversation-1",
+   "profile": "bpmn.conversation@1",
+   "label": "Conversation",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile bpmn.conversation@1. Shows which companies talk about what.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-bpmn-process-1",
+   "profile": "bpmn.process@1",
+   "label": "Process",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile bpmn.process@1. The full set of business-process symbols.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-brain-record-1",
+   "profile": "brain.record@1",
+   "label": "Brainstorm record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile brain.record@1. Shows the question a group was asked and every idea written down.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-burndown-chart-1",
+   "profile": "burndown.chart@1",
+   "label": "Burndown chart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile burndown.chart@1. Shows the work left on each day of a sprint against the ideal line.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-c4-component-1",
+   "profile": "c4.component@1",
+   "label": "Components",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile c4.component@1. Shows the main building blocks of one application.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-c4-container-1",
+   "profile": "c4.container@1",
+   "label": "Containers",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile c4.container@1. Shows the main applications and data stores a system is built from.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-c4-context-1",
+   "profile": "c4.context@1",
+   "label": "System context",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile c4.context@1. Shows a system and the people and systems around it.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-c4-deployment-1",
+   "profile": "c4.deployment@1",
+   "label": "Deployment",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile c4.deployment@1. Shows which servers and services run each part.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-c4-dynamic-1",
+   "profile": "c4.dynamic@1",
+   "label": "Dynamic interactions",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile c4.dynamic@1. Shows the calls between parts for one scenario, in order.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-calendar-events-1",
+   "profile": "calendar.events@1",
+   "label": "Calendar of named events",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile calendar.events@1. Shows a month of named days and ranges, coloured by kind, with a status mark each.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-canvas-bmc-1",
+   "profile": "canvas.bmc@1",
+   "label": "Business model canvas",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile canvas.bmc@1. One page that sums up how a business makes money.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-canvas-empathy-1",
+   "profile": "canvas.empathy@1",
+   "label": "Empathy map",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile canvas.empathy@1. Records what a customer sees, hears, thinks and feels.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-canvas-lean-1",
+   "profile": "canvas.lean@1",
+   "label": "Lean canvas",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile canvas.lean@1. A one-page plan for a new idea, built around its problem and solution.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-canvas-pest-1",
+   "profile": "canvas.pest@1",
+   "label": "PEST analysis",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile canvas.pest@1. Lists the political, economic, social and technology forces around you.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-canvas-pestle-1",
+   "profile": "canvas.pestle@1",
+   "label": "PESTLE analysis",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile canvas.pestle@1. PEST plus the legal and environmental forces.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-canvas-porter5-1",
+   "profile": "canvas.porter5@1",
+   "label": "Porter’s five forces",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile canvas.porter5@1. Shows the five pressures that decide how hard a market is.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-canvas-scorecard-1",
+   "profile": "canvas.scorecard@1",
+   "label": "Balanced scorecard",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile canvas.scorecard@1. Tracks goals and results across the parts of a business.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-capability-plan-1",
+   "profile": "capability.plan@1",
+   "label": "Capability development plan",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile capability.plan@1. Shows each capability's current and target level on your own scale, with evidence and actions.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-causal-loop-1",
+   "profile": "causal.loop@1",
+   "label": "Causal-loop diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile causal.loop@1. Shows which things push each other up or down, and which loops grow or settle.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-arc-1",
+   "profile": "chart.arc@1",
+   "label": "Arc diagram",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.arc@1. Draws links between items as arcs above a line.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-basic-1",
+   "profile": "chart.basic@1",
+   "label": "Bar, line & area chart",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.basic@1. The common charts for comparing numbers across groups or over time.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-beeswarm-1",
+   "profile": "chart.beeswarm@1",
+   "label": "Beeswarm plot",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.beeswarm@1. Shows every value as a dot, kept apart so none hide.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-boxplot-1",
+   "profile": "chart.boxplot@1",
+   "label": "Box plot",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.boxplot@1. Shows the middle, the spread and the odd ones out for each group.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-calendar-1",
+   "profile": "chart.calendar@1",
+   "label": "Calendar heatmap",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.calendar@1. Shows a number for each day of the year.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-candlestick-1",
+   "profile": "chart.candlestick@1",
+   "label": "Candlestick chart",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.candlestick@1. Shows the open, high, low and close of a price for each day.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-circlepack-1",
+   "profile": "chart.circlepack@1",
+   "label": "Circle packing",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.circlepack@1. Shows groups inside groups as nested circles.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-density-1",
+   "profile": "chart.density@1",
+   "label": "Density plot",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.density@1. Shows how values are spread, as a smooth curve.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-densityheatmap-1",
+   "profile": "chart.densityheatmap@1",
+   "label": "Density heatmap",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.densityheatmap@1. Shows where values bunch together on two scales.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-dotplot-1",
+   "profile": "chart.dotplot@1",
+   "label": "Dot plot",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.dotplot@1. Stacks one dot for each value along a line.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-edgebundle-1",
+   "profile": "chart.edgebundle@1",
+   "label": "Bundled edges",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.edgebundle@1. Shows many links between items, gathered into bundles.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-force-1",
+   "profile": "chart.force@1",
+   "label": "Force-directed graph",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.force@1. Shows items and links, pulled into clusters.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-funnel-1",
+   "profile": "chart.funnel@1",
+   "label": "Funnel chart",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.funnel@1. Shows how many are left at each stage, such as visitors to buyers.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-gauge-1",
+   "profile": "chart.gauge@1",
+   "label": "Gauge",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.gauge@1. Shows one number against its target, like a dial.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-heatmap-1",
+   "profile": "chart.heatmap@1",
+   "label": "Heat map",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.heatmap@1. Uses colour to show how big each number is in a grid.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-histogram-1",
+   "profile": "chart.histogram@1",
+   "label": "Histogram",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.histogram@1. Shows how many values fall into each range.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-packedbubble-1",
+   "profile": "chart.packedbubble@1",
+   "label": "Packed bubbles",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.packedbubble@1. Shows amounts as bubbles packed together.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-parallelcoords-1",
+   "profile": "chart.parallelcoords@1",
+   "label": "Parallel coordinates",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.parallelcoords@1. Compares many measures at once, one line for each item.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-qq-1",
+   "profile": "chart.qq@1",
+   "label": "Q–Q plot",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.qq@1. Checks whether your data follows an expected pattern.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-quality-1",
+   "profile": "chart.quality@1",
+   "label": "Quality control chart",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.quality@1. Shows whether a process stays within its limits over time.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-quantiledot-1",
+   "profile": "chart.quantiledot@1",
+   "label": "Quantile dot plot",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.quantiledot@1. Shows the spread of values as a row of dots.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-radar-1",
+   "profile": "chart.radar@1",
+   "label": "Radar chart",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.radar@1. Compares several scores for one thing on a web-shaped chart.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-radialtree-1",
+   "profile": "chart.radialtree@1",
+   "label": "Radial tree",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.radialtree@1. A tree chart wrapped around a centre.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-sankey-1",
+   "profile": "chart.sankey@1",
+   "label": "Sankey diagram",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.sankey@1. Shows how an amount splits and moves from one place to the next.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-sunburst-1",
+   "profile": "chart.sunburst@1",
+   "label": "Sunburst",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.sunburst@1. Shows groups inside groups as rings.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-tidytree-1",
+   "profile": "chart.tidytree@1",
+   "label": "Tidy tree",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.tidytree@1. Shows a family of groups and sub-groups branching out.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-topk-1",
+   "profile": "chart.topk@1",
+   "label": "Ranked values",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.topk@1. Ranks the biggest few and groups the rest.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-treemap-1",
+   "profile": "chart.treemap@1",
+   "label": "Treemap",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.treemap@1. Shows parts of a whole as boxes sized by amount.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-violin-1",
+   "profile": "chart.violin@1",
+   "label": "Violin plot",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.violin@1. Shows the shape of the spread for each group.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chart-wordcloud-1",
+   "profile": "chart.wordcloud@1",
+   "label": "Word cloud",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chart.wordcloud@1. Shows common words bigger than rare ones.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chart",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chebotko-conceptual-1",
+   "profile": "chebotko.conceptual@1",
+   "label": "Chebotko conceptual",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chebotko.conceptual@1. Shows the things a Cassandra design keeps, their attributes and how they relate.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chen",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chebotko-logical-1",
+   "profile": "chebotko.logical@1",
+   "label": "Chebotko logical",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile chebotko.logical@1. Shows each table with its partition key, clustering columns and static columns marked.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-check-sheet-1",
+   "profile": "check.sheet@1",
+   "label": "Check sheet",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile check.sheet@1. Tallies how often each thing happened on each day, with totals for every row and column.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chen-basic-1",
+   "profile": "chen.basic@1",
+   "label": "Chen ERD",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chen.basic@1. Shows things you keep records about and how they connect.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chen",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chen-binary-2",
+   "profile": "chen.binary@2",
+   "label": "Binary relationships",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chen.binary@2. Chen style, where each link joins exactly two things.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chen",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chen-nary-3",
+   "profile": "chen.nary@3",
+   "label": "N-ary relationships",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile chen.nary@3. Chen style, where one link can join three or more things.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "chen",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-chg-log-1",
+   "profile": "chg.log@1",
+   "label": "Change log",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile chg.log@1. Lists each change with its plan, review criteria, recorded approvals, status and outcome.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-circular-returns-1",
+   "profile": "circular.returns@1",
+   "label": "Returns and circular flows",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile circular.returns@1. Shows returned products by reason and disposition, with quantities and shares kept separate for each unit.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-cmmn-basic-1",
+   "profile": "cmmn.basic@1",
+   "label": "Case management",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile cmmn.basic@1. Shows work that has no fixed order, such as a legal or care case.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-cmmn-complete-1",
+   "profile": "cmmn.complete@1",
+   "label": "Case management — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile cmmn.complete@1. The full set of case-work symbols.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-cohort-retention-1",
+   "profile": "cohort.retention@1",
+   "label": "Cohort retention matrix",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile cohort.retention@1. Shows how many people from each starting group were still active in each later period.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-concept-map-1",
+   "profile": "concept.map@1",
+   "label": "Concept map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile concept.map@1. Shows ideas and how they link, with the link named.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-csf-profile-1",
+   "profile": "csf.profile@1",
+   "label": "Cybersecurity profile",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile csf.profile@1. Shows where each security outcome stands now, where it should be, and what will close the gap.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-cte-map-1",
+   "profile": "cte.map@1",
+   "label": "Control-to-evidence map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile cte.map@1. Lists the controls an organisation claims, the evidence offered for each, and review status.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-cynefin-domains-1",
+   "profile": "cynefin.domains@1",
+   "label": "Cynefin framework",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile cynefin.domains@1. Sorts problems into simple, complicated, complex and chaotic.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-daily-board-1",
+   "profile": "daily.board@1",
+   "label": "Daily progress inspection",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile daily.board@1. Shows one day of a sprint: the goal, the work, what is in the way and updates.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-dd-diamond-1",
+   "profile": "dd.diamond@1",
+   "label": "Double Diamond",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile dd.diamond@1. Shows research, problems, ideas and evidence in four phases, with numbered arrows and their reasons.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-decision-history-1",
+   "profile": "decision.history@1",
+   "label": "Decision history",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile decision.history@1. Shows why a choice was made, what else was considered, who approved it and what replaced it.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-decision-rules-1",
+   "profile": "decision.rules@1",
+   "label": "Decision table",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile decision.rules@1. Lists the conditions and the answer to give for each combination.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "decision",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-dfd-gane-sarson-1",
+   "profile": "dfd.gane_sarson@1",
+   "label": "Gane–Sarson data flow",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile dfd.gane_sarson@1. Shows where information comes from, where it is kept and where it goes.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-dfd-yourdon-1",
+   "profile": "dfd.yourdon@1",
+   "label": "Yourdon data flow",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile dfd.yourdon@1. The same data-flow idea, drawn with circles instead of boxes.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-dimensional-star-1",
+   "profile": "dimensional.star@1",
+   "label": "Dimensional model (star / snowflake)",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile dimensional.star@1. Puts a table of facts in the middle, with the things you measure it by around it.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-dmaic-project-1",
+   "profile": "dmaic.project@1",
+   "label": "DMAIC project",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile dmaic.project@1. Shows one improvement project in five phases: define, measure, analyze, improve and control.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-dmn-drd-1",
+   "profile": "dmn.drd@1",
+   "label": "Decision requirements",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile dmn.drd@1. Shows which decisions depend on which data and rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-doc-explain-1",
+   "profile": "doc.explain@1",
+   "label": "Explanation",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile doc.explain@1. Explains why, not how: reasons and alternatives, each linked to its evidence.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-doc-howto-1",
+   "profile": "doc.howto@1",
+   "label": "How-to guidance",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile doc.howto@1. Shows a goal, what you need first, numbered steps, and other ways to do a step.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-doc-publish-1",
+   "profile": "doc.publish@1",
+   "label": "Conditional publication",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile doc.publish@1. Shows which topics go into each output by audience and variant, and flags lost required topics.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-doc-reference-1",
+   "profile": "doc.reference@1",
+   "label": "Reference sheet",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile doc.reference@1. Lists settings, commands or terms in sections, with a type, a definition and optional extras.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-doc-topicmap-1",
+   "profile": "doc.topicmap@1",
+   "label": "Topic map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile doc.topicmap@1. Shows reusable topics and the maps that include them as one numbered outline, with cross-references.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-doc-tutorial-1",
+   "profile": "doc.tutorial@1",
+   "label": "Tutorial: learning steps",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile doc.tutorial@1. Shows numbered learning steps with an action, example state, diagram and expected outcome.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-dod-sheet-1",
+   "profile": "dod.sheet@1",
+   "label": "Definition of Done sheet",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile dod.sheet@1. Lists the done criteria, what the author ticked, and the evidence recorded for each.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-eightd-report-1",
+   "profile": "eightd.report@1",
+   "label": "Eight disciplines report",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile eightd.report@1. Tracks a corrective-action investigation in eight panels, from team to prevention.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-emissions-inventory-1",
+   "profile": "emissions.inventory@1",
+   "label": "Emissions inventory",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile emissions.inventory@1. Shows activities times declared factors in kg and tonnes of CO2e, with totals per scope.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-epc-basic-1",
+   "profile": "epc.basic@1",
+   "label": "Event-driven process",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile epc.basic@1. Shows a process as events and the functions they trigger.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-epc-complete-1",
+   "profile": "epc.complete@1",
+   "label": "Event-driven process — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile epc.complete@1. The same, with the people, systems and data each function uses.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-erd-crowfoot-1",
+   "profile": "erd.crowfoot@1",
+   "label": "Crow’s-foot ERD",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile erd.crowfoot@1. Shows tables, their columns and how many of one link to the other.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-event-model-1",
+   "profile": "event.model@1",
+   "label": "Event model",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile event.model@1. Shows what happens in a system, the data it keeps and what users see.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-event-tree-1",
+   "profile": "event.tree@1",
+   "label": "Event tree",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile event.tree@1. Follows an event forward through the outcomes that could result.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-exp-record-1",
+   "profile": "exp.record@1",
+   "label": "Experiment record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile exp.record@1. Shows what you are testing, how you tested it, what you saw and what you decided.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-family-tree-1",
+   "profile": "family.tree@1",
+   "label": "Family tree",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile family.tree@1. Shows parents, children and partners across generations.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-fault-tree-1",
+   "profile": "fault.tree@1",
+   "label": "Fault tree",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile fault.tree@1. Works backwards from a failure to the causes that could produce it.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-fbd-basic-1",
+   "profile": "fbd.basic@1",
+   "label": "Function block diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile fbd.basic@1. Shows control logic as blocks wired together.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-fishbone-basic-1",
+   "profile": "fishbone.basic@1",
+   "label": "Fishbone",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile fishbone.basic@1. Lists the possible causes of a problem on branches, like a fish skeleton.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "fishbone",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-flow-basic-1",
+   "profile": "flow.basic@1",
+   "label": "Flowchart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile flow.basic@1. Shows the steps of a job and the choices along the way.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-flow-documented-2",
+   "profile": "flow.documented@2",
+   "label": "Documented flowchart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile flow.documented@2. A flowchart that also names who does each step and which papers it uses.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-flow-iso5807-1",
+   "profile": "flow.iso5807@1",
+   "label": "ISO 5807 flowchart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile flow.iso5807@1. A flowchart drawn with the classic ISO symbols.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-flow-metrics-1",
+   "profile": "flow.metrics@1",
+   "label": "Flow metrics",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile flow.metrics@1. Shows how fast work moves, from what is in progress to the oldest unfinished item.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-force-field-1",
+   "profile": "force.field@1",
+   "label": "Force-field analysis",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile force.field@1. Shows the forces for a change and the forces against it, with the evidence for each.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-geo-choropleth-1",
+   "profile": "geo.choropleth@1",
+   "label": "Choropleth map",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile geo.choropleth@1. Colours each region of a map by its value.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "geo",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-geo-outline-1",
+   "profile": "geo.outline@1",
+   "label": "Outline map",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile geo.outline@1. Draws the outline of a country or region.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "geo",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-geo-symbols-1",
+   "profile": "geo.symbols@1",
+   "label": "Symbol map",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile geo.symbols@1. Places symbols on a map to show where things are.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "geo",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-git-history-1",
+   "profile": "git.history@1",
+   "label": "Git history",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile git.history@1. Shows branches and merges in a code repository.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-idef0-basic-1",
+   "profile": "idef0.basic@1",
+   "label": "Function model",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile idef0.basic@1. Shows what a process does, with its inputs, outputs, controls and tools.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-impact-map-1",
+   "profile": "impact.map@1",
+   "label": "Impact map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile impact.map@1. Shows a goal, who can affect it, the changes wanted and what will be built.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-incident-timeline-1",
+   "profile": "incident.timeline@1",
+   "label": "Incident timeline",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile incident.timeline@1. Shows what happened in an incident, when, what was tried and what is still open.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-irel-diagram-1",
+   "profile": "irel.diagram@1",
+   "label": "Interrelationship diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile irel.diagram@1. Shows which issues the author says influence which others, with the arrows out and in.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-kanban-board-1",
+   "profile": "kanban.board@1",
+   "label": "Kanban board",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile kanban.board@1. Shows work as cards in columns, with limits on how much is in progress.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-kano-model-1",
+   "profile": "kano.model@1",
+   "label": "Kano model",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile kano.model@1. Counts what people said about each feature and sorts the answers with your own table.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-ladder-basic-1",
+   "profile": "ladder.basic@1",
+   "label": "Ladder logic",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile ladder.basic@1. Shows control logic as rungs, as used in factory controllers.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-lineage-dataset-1",
+   "profile": "lineage.dataset@1",
+   "label": "Dataset lineage",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile lineage.dataset@1. Shows where data came from, and how sure we are about each step.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-ansoff-1",
+   "profile": "matrix.ansoff@1",
+   "label": "Ansoff growth matrix",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.ansoff@1. Four ways to grow: sell more, to new people, or with new products.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-bcg-1",
+   "profile": "matrix.bcg@1",
+   "label": "BCG portfolio matrix",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.bcg@1. Sorts products by market growth and market share.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-crud-1",
+   "profile": "matrix.crud@1",
+   "label": "CRUD matrix",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.crud@1. A grid showing which part creates, reads, updates or deletes which data.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-heatmap-1",
+   "profile": "matrix.heatmap@1",
+   "label": "Matrix heatmap",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.heatmap@1. A grid where the colour of each square shows how big the number is.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-raci-1",
+   "profile": "matrix.raci@1",
+   "label": "RACI responsibilities",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.raci@1. A grid showing who does, approves, advises and is told about each task.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-relations-1",
+   "profile": "matrix.relations@1",
+   "label": "Relationship matrix",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.relations@1. A grid showing which things are linked to which.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-storymap-1",
+   "profile": "matrix.storymap@1",
+   "label": "User story map",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.storymap@1. Lays out what a user does, step by step, with the work under each step.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-matrix-tows-1",
+   "profile": "matrix.tows@1",
+   "label": "TOWS strategy matrix",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile matrix.tows@1. Matches what you are good at against what is happening around you.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "matrix",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-mindmap-basic-1",
+   "profile": "mindmap.basic@1",
+   "label": "Mind map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile mindmap.basic@1. Spreads ideas out from one central thought.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-mon-board-1",
+   "profile": "mon.board@1",
+   "label": "Monitoring snapshot",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile mon.board@1. Shows each source's reading against its limits, how old it is, and listed events.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-msc-basic-1",
+   "profile": "msc.basic@1",
+   "label": "Message sequence chart",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile msc.basic@1. Shows messages passed between parts, in order, as used in telecoms.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "sequence",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-mvote-record-1",
+   "profile": "mvote.record@1",
+   "label": "Multivoting record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile mvote.record@1. Shows each voter's ballot, plain totals and votes used for every round.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-network-basic-1",
+   "profile": "network.basic@1",
+   "label": "Network diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile network.basic@1. Shows computers, links and the devices between them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-network-rack-1",
+   "profile": "network.rack@1",
+   "label": "Rack layout",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile network.rack@1. Shows which equipment sits in which slot of a rack.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-ngt-record-1",
+   "profile": "ngt.record@1",
+   "label": "Nominal group technique record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile ngt.record@1. Shows each person's own ideas, the combined list and everyone's numbers with plain totals.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-okr-tree-1",
+   "profile": "okr.tree@1",
+   "label": "OKR tree",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile okr.tree@1. Shows objectives, their measurable key results and initiatives, with the progress of each result.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-olap-cube-1",
+   "profile": "olap.cube@1",
+   "label": "OLAP cube and measures",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile olap.cube@1. Shows measures rolled up by region and year, with subtotals, from the facts you wrote.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-ooo-record-1",
+   "profile": "ooo.record@1",
+   "label": "1-2-4-All record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile ooo.record@1. Shows what each stage produced, from solo notes to the whole group, with numbered links.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-org-change-1",
+   "profile": "org.change@1",
+   "label": "Organisation change analysis",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile org.change@1. Records a change, who it affects, their concerns, the interventions, and outcomes before and after.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-org-tree-1",
+   "profile": "org.tree@1",
+   "label": "Organization chart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile org.tree@1. Shows who reports to whom.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-orm-basic-1",
+   "profile": "orm.basic@1",
+   "label": "Object-role model",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile orm.basic@1. Describes data as plain statements, such as “a customer places an order”.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-ost-tree-1",
+   "profile": "ost.tree@1",
+   "label": "Opportunity solution tree",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile ost.tree@1. Shows an outcome, its opportunities, solutions, assumptions and tests, and where each need came from.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-packet-layout-1",
+   "profile": "packet.layout@1",
+   "label": "Packet layout",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile packet.layout@1. Shows the fields of a network message, bit by bit.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-panels-basic-1",
+   "profile": "panels.basic@1",
+   "label": "Panels",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile panels.basic@1. Fits several small pictures or notes onto one page.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-panels-composed-1",
+   "profile": "panels.composed@1",
+   "label": "Composed dashboard",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile panels.composed@1. Brings charts, numbers and notes together on one screen.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-panels-journey-1",
+   "profile": "panels.journey@1",
+   "label": "Customer journey",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile panels.journey@1. Follows a customer from first contact to the end, with feelings and pain points.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-panels-pyramid-1",
+   "profile": "panels.pyramid@1",
+   "label": "Pyramid",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile panels.pyramid@1. Stacks levels from the base up, such as needs or priorities.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-panels-venn-1",
+   "profile": "panels.venn@1",
+   "label": "Venn diagram",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile panels.venn@1. Shows what is shared and what is different between groups.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "panels",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-pdca-cycle-1",
+   "profile": "pdca.cycle@1",
+   "label": "PDCA cycle",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile pdca.cycle@1. Shows one turn of an improvement cycle: plan, do, check and act.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-pdpc-chart-1",
+   "profile": "pdpc.chart@1",
+   "label": "Process decision program chart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile pdpc.chart@1. Shows the plan's steps, what could go wrong at each, and the countermeasures chosen.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-pert-cpm-1",
+   "profile": "pert.cpm@1",
+   "label": "PERT / critical path",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile pert.cpm@1. Finds the chain of tasks that sets the earliest finish date.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-petri-basic-1",
+   "profile": "petri.basic@1",
+   "label": "Petri net",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile petri.basic@1. Shows how tokens move between places, to study what can happen.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-pm-record-1",
+   "profile": "pm.record@1",
+   "label": "Postmortem",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile pm.record@1. Lists what happened, the factors the author names, and the follow-up actions with evidence.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-process-conformance-1",
+   "profile": "process.conformance@1",
+   "label": "Process conformance",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile process.conformance@1. Replays event-log cases against a state model you wrote and reports the first invalid event.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-process-discovery-1",
+   "profile": "process.discovery@1",
+   "label": "Process discovery from events",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile process.discovery@1. Draws what an event log shows: activities, how often one followed another, and the variants.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-process-performance-1",
+   "profile": "process.performance@1",
+   "label": "Process performance from events",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile process.performance@1. Shows how long cases and activities take, from the times written in an event log.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-procurement-flow-1",
+   "profile": "procurement.flow@1",
+   "label": "Procurement flow",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile procurement.flow@1. Shows a buying flow from need to supplier, with weighted scores for each alternative.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-production-flow-1",
+   "profile": "production.flow@1",
+   "label": "Production and fulfilment flow",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile production.flow@1. Shows steps, constraints, work records and handoffs, with counts of work by status.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-prov-record-1",
+   "profile": "prov.record@1",
+   "label": "Provenance record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile prov.record@1. Shows what was made, what happened and who was responsible, with the links between them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-qfd-house-1",
+   "profile": "qfd.house@1",
+   "label": "House of quality",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile qfd.house@1. Links what customers want to what we can build, and adds up the importance of each feature.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-qplan-sheet-1",
+   "profile": "qplan.sheet@1",
+   "label": "Quality plan",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile qplan.sheet@1. Lists what is checked at each step, how, to what limit, by whom and with what proof.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-quadrant-chart-1",
+   "profile": "quadrant.chart@1",
+   "label": "Quadrant chart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile quadrant.chart@1. Places items in four boxes by two scores, such as effort and value.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-railroad-syntax-1",
+   "profile": "railroad.syntax@1",
+   "label": "Railroad diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile railroad.syntax@1. Shows the allowed shapes of a piece of text, like a rail map.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-rbac-record-1",
+   "profile": "rbac.record@1",
+   "label": "Role-based access record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile rbac.record@1. Shows who holds each role and what each role is recorded as allowed or denied.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-req-board-1",
+   "profile": "req.board@1",
+   "label": "Request management",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile req.board@1. Lists each request, its owner, the information still missing, and how far it has got.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-requirements-basic-1",
+   "profile": "requirements.basic@1",
+   "label": "Requirements",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile requirements.basic@1. Lists what a product must do and how each need is met.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-resource-load-1",
+   "profile": "resource.load@1",
+   "label": "Resource load",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile resource.load@1. Shows who is booked when, and where anyone is booked for more than they can do.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-retro-board-1",
+   "profile": "retro.board@1",
+   "label": "Retrospective board",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile retro.board@1. Records the prompts, what people wrote, the themes and the actions agreed with owners.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-review-sheet-1",
+   "profile": "review.sheet@1",
+   "label": "Sprint review",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile review.sheet@1. Records what the team showed, what people said and which backlog changes were proposed.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-role-resp-1",
+   "profile": "role.resp@1",
+   "label": "Role and responsibility design",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile role.resp@1. Shows who is responsible, accountable, consulted or informed for each task, with plain checks.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-rrp-plan-1",
+   "profile": "rrp.plan@1",
+   "label": "Risk response plan",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile rrp.plan@1. Lists the risks you plan for, what you will do, and how far each risk falls.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-runlin-record-1",
+   "profile": "runlin.record@1",
+   "label": "Run lineage record",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile runlin.record@1. Shows which jobs ran, what each run read and wrote, and what happened in each run.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sbn-1",
+   "profile": "sbn@1",
+   "label": "SBN / ERD",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Profile sbn@1. Boxes and lines you place yourself, for anything the other types do not cover.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-scen-board-1",
+   "profile": "scen.board@1",
+   "label": "Scenario board",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile scen.board@1. Compares a baseline with named scenarios: changed assumptions, supplied measures and plain differences.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-scenario-calc-1",
+   "profile": "scenario.calc@1",
+   "label": "Scenario calculations",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile scenario.calc@1. Shows what each result becomes when you change an input, in named scenarios and in sweeps.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-scor-map-1",
+   "profile": "scor.map@1",
+   "label": "Supply chain map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile scor.map@1. Shows the supply chain from planning to returns on one page, with owners and measures.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sdl-basic-1",
+   "profile": "sdl.basic@1",
+   "label": "Specification & description",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sdl.basic@1. Shows how a system reacts to signals, as used in telecoms.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sdl-process-1",
+   "profile": "sdl.process@1",
+   "label": "SDL process",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sdl.process@1. Shows one process of such a system in detail.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sipoc-table-1",
+   "profile": "sipoc.table@1",
+   "label": "SIPOC table",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sipoc.table@1. Shows the edges of a process: who supplies it, what goes in, what comes out.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-slr-review-1",
+   "profile": "slr.review@1",
+   "label": "Service-level review",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile slr.review@1. Compares each service-level target with a supplied or computed observation, met or missed.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-smap-map-1",
+   "profile": "smap.map@1",
+   "label": "Strategy map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile smap.map@1. Shows objectives in perspectives and the author's beliefs about which ones help the others.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-soaml-services-1",
+   "profile": "soaml.services@1",
+   "label": "Service architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile soaml.services@1. Shows who offers and who uses each service.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-spag-diagram-1",
+   "profile": "spag.diagram@1",
+   "label": "Spaghetti diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile spag.diagram@1. Shows the routes walked over a floor plan and how long each route is.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-spc-chart-1",
+   "profile": "spc.chart@1",
+   "label": "Control chart",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile spc.chart@1. Shows readings against the limits of a baseline, and flags those outside.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-stakeholder-map-1",
+   "profile": "stakeholder.map@1",
+   "label": "Stakeholder map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile stakeholder.map@1. Shows stakeholders on a grid of two assessed dimensions, with their relationships, concerns and notes.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-state-composite-1",
+   "profile": "state.composite@1",
+   "label": "Nested states",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile state.composite@1. Shows states that contain smaller states of their own.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-state-flat-1",
+   "profile": "state.flat@1",
+   "label": "State transitions",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile state.flat@1. Shows the conditions something can be in and what moves it between them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-stock-flow-1",
+   "profile": "stock.flow@1",
+   "label": "Stock and flow with a simulation",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile stock.flow@1. Shows stocks that fill and drain through flows, with the numbers a fixed-step simulation gives.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sup-record-1",
+   "profile": "sup.record@1",
+   "label": "Supplier collaboration",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sup.record@1. Shows what a buyer and a supplier promised, raised and handed over, and who confirmed.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-activity-1",
+   "profile": "sysml.activity@1",
+   "label": "SysML activities",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.activity@1. Shows the steps a system takes.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-bdd-1",
+   "profile": "sysml.bdd@1",
+   "label": "Block definition",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.bdd@1. Shows the parts a system is made of.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-bdd-2",
+   "profile": "sysml.bdd@2",
+   "label": "Block definition — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.bdd@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-ibd-1",
+   "profile": "sysml.ibd@1",
+   "label": "Internal blocks",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.ibd@1. Shows how the parts of one block connect.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-ibd-2",
+   "profile": "sysml.ibd@2",
+   "label": "Internal blocks — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.ibd@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-package-1",
+   "profile": "sysml.package@1",
+   "label": "Package diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.package@1. Shows how a model is split into folders.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-parametric-1",
+   "profile": "sysml.parametric@1",
+   "label": "Parametric constraints",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.parametric@1. Shows the formulas that tie a system’s values together.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-parametric-2",
+   "profile": "sysml.parametric@2",
+   "label": "Parametric constraints — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.parametric@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-requirements-1",
+   "profile": "sysml.requirements@1",
+   "label": "SysML requirements",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.requirements@1. Shows what a system must do, and which part meets each need.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-sequence-1",
+   "profile": "sysml.sequence@1",
+   "label": "SysML sequence",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile sysml.sequence@1. Shows messages between parts of a system, in order.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "sequence",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-statemachine-1",
+   "profile": "sysml.statemachine@1",
+   "label": "SysML state machine",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.statemachine@1. Shows the states of a system and what changes them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-sysml-usecase-1",
+   "profile": "sysml.usecase@1",
+   "label": "SysML use cases",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile sysml.usecase@1. Shows who uses a system and for what.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-table-records-1",
+   "profile": "table.records@1",
+   "label": "Table",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile table.records@1. Rows and columns of facts, shown as a plain table.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "table",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-term-glossary-1",
+   "profile": "term.glossary@1",
+   "label": "Linked glossary",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile term.glossary@1. Lists terms with their aliases, definitions and status, and the links between them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-timeline-basic-1",
+   "profile": "timeline.basic@1",
+   "label": "Timeline",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile timeline.basic@1. Puts events in the order they happened or will happen.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "timeline",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-timeline-gantt-1",
+   "profile": "timeline.gantt@1",
+   "label": "Timeline",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile timeline.gantt@1. Shows each task as a bar on a calendar, with who and when.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "timeline",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-tm-model-1",
+   "profile": "tm.model@1",
+   "label": "Threat model",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile tm.model@1. Shows what could go wrong with a system, where, and what is done about each threat.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-actualresources-1",
+   "profile": "uaf.actualresources@1",
+   "label": "Actual resources",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.actualresources@1. Shows the real resources in use, not the plan.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-dictionary-1",
+   "profile": "uaf.dictionary@1",
+   "label": "Architecture dictionary",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.dictionary@1. Lists the terms used in the model.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-operational-1",
+   "profile": "uaf.operational@1",
+   "label": "Operational architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.operational@1. Shows what an organisation does and who does it.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-personnel-1",
+   "profile": "uaf.personnel@1",
+   "label": "Personnel architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.personnel@1. Shows the roles, skills and posts needed.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-projects-1",
+   "profile": "uaf.projects@1",
+   "label": "Project architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.projects@1. Shows projects and what each delivers.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-resources-1",
+   "profile": "uaf.resources@1",
+   "label": "Resource architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.resources@1. Shows the resources a plan needs.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-security-1",
+   "profile": "uaf.security@1",
+   "label": "Security architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.security@1. Shows security needs and the controls that meet them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-services-1",
+   "profile": "uaf.services@1",
+   "label": "Service architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.services@1. Shows the services that are offered and used.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-standards-1",
+   "profile": "uaf.standards@1",
+   "label": "Standards architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.standards@1. Shows the standards that apply.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-strategic-1",
+   "profile": "uaf.strategic@1",
+   "label": "Strategic architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.strategic@1. Shows goals and the abilities needed to reach them.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-summary-1",
+   "profile": "uaf.summary@1",
+   "label": "Architecture summary",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.summary@1. Gives an overview of the whole model.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uaf-systems-1",
+   "profile": "uaf.systems@1",
+   "label": "Systems architecture",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uaf.systems@1. Shows the systems and how they connect.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-activity-1",
+   "profile": "uml.activity@1",
+   "label": "Activity diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.activity@1. Shows the steps of a job, including steps done side by side.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-activity-2",
+   "profile": "uml.activity@2",
+   "label": "Activity diagram — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.activity@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-communication-1",
+   "profile": "uml.communication@1",
+   "label": "Communication diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.communication@1. Shows who talks to whom, with the messages numbered.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-communication-2",
+   "profile": "uml.communication@2",
+   "label": "Communication diagram — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.communication@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-composite-1",
+   "profile": "uml.composite@1",
+   "label": "Composite structure",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.composite@1. Shows what a part is made of, and how the inside pieces connect.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-deployment-1",
+   "profile": "uml.deployment@1",
+   "label": "Deployment diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.deployment@1. Shows which software runs on which computer.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-interaction-overview-1",
+   "profile": "uml.interaction_overview@1",
+   "label": "Interaction overview",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.interaction_overview@1. Links several message diagrams into one flow.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-interaction-overview-2",
+   "profile": "uml.interaction_overview@2",
+   "label": "Interaction overview — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.interaction_overview@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-object-1",
+   "profile": "uml.object@1",
+   "label": "Object diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.object@1. Shows real examples of the parts and their values at one moment.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-object-2",
+   "profile": "uml.object@2",
+   "label": "Object diagram — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.object@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-profile-1",
+   "profile": "uml.profile@1",
+   "label": "UML profile",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.profile@1. Adds your own kinds of element to UML.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-sequence-1",
+   "profile": "uml.sequence@1",
+   "label": "Sequence diagram",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile uml.sequence@1. Shows who sends what to whom, in order, down the page.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "sequence",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-sequence-2",
+   "profile": "uml.sequence@2",
+   "label": "Sequence diagram — detailed",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile uml.sequence@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "sequence",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-statemachine-1",
+   "profile": "uml.statemachine@1",
+   "label": "State machine",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.statemachine@1. Shows how something changes state in response to events.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-structure-1",
+   "profile": "uml.structure@1",
+   "label": "Class diagram",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.structure@1. Shows the parts of a program and how they relate.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-structure-2",
+   "profile": "uml.structure@2",
+   "label": "Class diagram — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.structure@2. A class diagram checked against the newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-timing-1",
+   "profile": "uml.timing@1",
+   "label": "Timing diagram",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile uml.timing@1. Shows how things change state along a time line.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "timing",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-timing-2",
+   "profile": "uml.timing@2",
+   "label": "Timing diagram — detailed",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Profile uml.timing@2. The same, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "timing",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-usecase-1",
+   "profile": "uml.usecase@1",
+   "label": "Use cases",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.usecase@1. Shows the people and systems that use a product, and what they do.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-usecase-2",
+   "profile": "uml.usecase@2",
+   "label": "Use cases — detailed",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.usecase@2. The same idea, checked against newer rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-uml-usecase-3",
+   "profile": "uml.usecase@3",
+   "label": "Use cases — extended",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile uml.usecase@3. The same idea, with the most recent rules.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-val-plan-1",
+   "profile": "val.plan@1",
+   "label": "Validation planning",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile val.plan@1. Shows the intended use, the scenarios tried, what was seen and the result the author recorded.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-vsm-basic-1",
+   "profile": "vsm.basic@1",
+   "label": "Value stream map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile vsm.basic@1. Shows each step from order to delivery, to find waste and delay.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-wardley-map-1",
+   "profile": "wardley.map@1",
+   "label": "Wardley map",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile wardley.map@1. Places needs and components where the author puts them, with dependency lines and movement arrows.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-wbs-tree-1",
+   "profile": "wbs.tree@1",
+   "label": "Work breakdown",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile wbs.tree@1. Splits a big job into smaller pieces of work.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-whys-tree-1",
+   "profile": "whys.tree@1",
+   "label": "Five whys",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile whys.tree@1. Follows a problem through the answers to why, with evidence and actions on each branch.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-wireframe-flow-1",
+   "profile": "wireframe.flow@1",
+   "label": "Screen flow",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile wireframe.flow@1. Shows how a user moves from one screen to the next.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-wireframe-ui-1",
+   "profile": "wireframe.ui@1",
+   "label": "Interface wireframe",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile wireframe.ui@1. A rough layout of a screen, before it is designed.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  },
+  {
+   "id": "profile-wireframe-ui-2",
+   "profile": "wireframe.ui@2",
+   "label": "Interface wireframe (twelve controls)",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Profile wireframe.ui@2. The same, with more screen parts.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "projection": "graph",
+   "facts": {
+    "contract": true,
+    "example": true
+   },
+   "tests": [
+    "project/tests/sbn/profiles/integration.test.mjs::new-dialect source to verified scene: ${profile}",
+    "project/tests/sbn/profiles/editing.test.mjs::draft view can be created and edited progressively: ${profile}"
+   ]
+  }
+ ]
+}

@@ -89,7 +89,7 @@ function tests(scope,buildRoot=env.SBN_BUILD_ROOT) {
 switch(command) {
  case 'check':
  case 'test:contracts':
-   run(node,['project/sbn/tooling/sync-contracts.mjs','--check']); compile('sbn',false); break;
+   run(node,['project/sbn/tooling/sync-contracts.mjs','--check']); run(node,['tooling/status/check.mjs']); compile('sbn',false); break;
  case 'typecheck': compile('sbn',false); break;
  case 'build:open': compile('sbn',true); break;
  case 'build':

@@ -1,0 +1,184 @@
+{
+ "id": "standard",
+ "title": "The standard",
+ "summary": "The notation itself: the language, the profiles, layout, presentation and the checks.",
+ "items": [
+  {
+   "id": "std-language",
+   "label": "Language and model contract",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "The core language and model every tool reads.",
+   "source": "standard/language",
+   "gates": [
+    "g-core-contract"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-profiles",
+   "label": "The adopted diagram profiles",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Every adopted profile, each its own line item under \"Diagram types\". The list comes from the schema, so the count cannot drift. The profile contract covers a positive render, a negative rule witness, default precedence and an edit round trip.",
+   "source": "standard/codex/sbn.schema.json",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-layout",
+   "label": "Layout standard",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Placement and routing rules the renderers must follow.",
+   "source": "standard/layout",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-presentation",
+   "label": "Presentation standard",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Looks, colours, publication pages and rendering rules.",
+   "source": "standard/presentation",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-codex",
+   "label": "Property codex",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Every property: where it applies, its default and its meaning.",
+   "source": "standard/codex",
+   "gates": [
+    "g-core-contract"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-conformance",
+   "label": "Conformance set",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "The shared right-and-wrong files that let independent programs prove they draw the same picture.",
+   "source": "standard/conformance; owner goal 2026-12-06",
+   "gates": [
+    "g-profiles",
+    "g-lib-conformance"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-utilities",
+   "label": "Utilities standard and acceptance budgets",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The standard's own budgets and acceptance gates.",
+   "source": "standard/utilities/06-performance-and-acceptance.md",
+   "gates": [
+    "g-size-performance"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-sbna-now",
+   "label": "SBNA as it stands (companion file, connector motion)",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The chapter that exists today.",
+   "source": "standard/language/14-sbna-animation.md",
+   "gates": [
+    "g-core-contract"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-sbnn",
+   "label": "SBNN companion file (expanded documents for a diagram)",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "The companion file format.",
+   "source": "owner direction 2026-12-31",
+   "gates": [
+    "g-core-contract"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-sbna-expansion",
+   "label": "SBNA expansion: live, dynamic, optionally interactive diagrams and charts",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Goes beyond static diagrams and charts. The standard calls SBNA animation; the owner says both animation and automation (2027-01-01), so the chapter must cover both.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-sbna-standard"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "std-multiview",
+   "label": "Multi-view workareas, live data and publication pages",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Several views of one model, data that updates, and publication pages.",
+   "source": "standard/utilities/06-performance-and-acceptance.md",
+   "gates": [
+    "g-multiview"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "id": "packages",
+ "title": "Packages and deployment",
+ "summary": "The 13 @sbn packages, and every way the project can be delivered.",
+ "items": [
+  {
+   "id": "pkg-bundles",
+   "label": "npm bundles for the 13 packages",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Today every package is private at version 0.0.0 and none has a command-line program.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-packages",
+    "g-version"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "pkg-deploy-research",
+   "label": "Research every possible deployment method",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Each method assessed for cost, accounts, terms and fit; the result is kept with the plan.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-deploy-ready"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "pkg-deploy-prepare",
+   "label": "Prepare each chosen method, with a download page",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Prepared and dry-run only. No publishing and no new account without the owner's fresh yes.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-deploy-ready",
+    "g-offline-distribution"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "pkg-offline",
+   "label": "Complete offline distribution and embedding",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Standard gate 8.",
+   "source": "standard/utilities/06-performance-and-acceptance.md",
+   "gates": [
+    "g-offline-distribution"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "pkg-version-scheme",
+   "label": "Version scheme primary.release.patch",
+   "milestone": "1.0.0",
+   "complexity": "simple",
+   "state": "unjudged",
+   "note": "First patch of 1.0.0 is 1.0.1.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-version"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "pkg-deploy-methods-decide",
+   "label": "Choose the deployment methods to prepare",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "The research is done and unreviewed; the owner chooses from it. Accounts and publishing stay behind the owner's fresh yes.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-deploy-ready"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  }
+ ]
+}

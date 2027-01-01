@@ -1,0 +1,113 @@
+{
+ "id": "quality",
+ "title": "Quality",
+ "summary": "Measured size and speed, accessibility and the release process.",
+ "items": [
+  {
+   "id": "q-size-speed",
+   "label": "Measured size and performance budgets",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Distribution and interaction budgets of the standard, on the pinned reference desktop.",
+   "source": "standard/utilities/06-performance-and-acceptance.md",
+   "gates": [
+    "g-size-performance"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "q-ceilings",
+   "label": "Optimise size ceilings after all types are done",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The owner raised ceilings temporarily as types were added.",
+   "source": "owner direction 2026-12-26",
+   "gates": [
+    "g-size-ceilings"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "q-a11y",
+   "label": "Accessibility checks (keyboard, screen reader, high contrast)",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Never checked screen by screen.",
+   "source": "proposed",
+   "gates": [
+    "g-accessibility"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "q-per-type-modules",
+   "label": "Load graph types on demand",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Lazy chunks instead of raising size ceilings.",
+   "source": "owner direction 2026-12-12",
+   "gates": [
+    "g-size-performance"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "q-release-notes",
+   "label": "Release notes, checksums and a software bill of materials",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Proposed; each release ships with them.",
+   "source": "proposed",
+   "gates": [
+    "g-deploy-ready"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "q-patch-process",
+   "label": "Patch releases",
+   "milestone": "patch",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "A patch adds a failing-then-passing test and runs the whole chain.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-patch"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "q-old-names",
+   "label": "No old project name, extension or private path anywhere",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "The rename to ScratchBird Notation is merged; this keeps it that way in files, pages and the wiki.",
+   "source": "owner direction 2026-12-31",
+   "gates": [
+    "g-old-names"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2026-12-31"
+   }
+  }
+ ]
+}
