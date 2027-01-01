@@ -175,7 +175,7 @@ export function fileLevelRelationDiagnostics(records: readonly IndexedRecord[]):
         if (target) placed.add(key(target));
     }
     for (const edge of records.filter(x => x.owner === 'definition' && x.record.category === 'relation' && !placed.has(key(x)))) {
-        const issue = (code: string, message: string) => result.push({ code, severity: 'error', message, target: edge.ref, rule: 'sbn.native.sbnd@1' });
+        const issue = (code: string, message: string) => result.push({ code, severity: 'error', message, target: edge.ref, rule: 'sbn.native.sbn@1' });
         const role = typeof edge.record.role === 'string' ? edge.record.role : 'assoc';
         if (!profile.relation_roles.includes(role)) {
             issue('SBN-PROFILE-RELATION', `${role} is not allowed in sbn@1`);
