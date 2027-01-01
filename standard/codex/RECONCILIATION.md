@@ -55,7 +55,7 @@ The owner requested completion using the existing version and inference of the r
 | `x_interaction`, `x_sequence`, `x_row_height`, `x_phases` (layout), `x_source_fraction`, `x_target_fraction` (route) | Removed (2026-12-03): no metadata slot on layout or route records referred to them, so no file could set them. Connector end positions are `route.source_fraction` / `route.target_fraction` in appearance | Owner |
 | `x_sticky`, `x_art`, `x_link`, `x_mindmap` | Removed (2026-12-03): nothing drew them. Paper colour, pins and tape are a use's `background` and `decorations`; artwork is an `asset` shown as a `background` image; a reference to another file uses the reference's own `file`; `x_mindmap.lines` (row above) capped the visible body rows of a mind-map entity in the proof of concept, but the current renderer has no row cap and nothing read it | Owner |
 
-The generated [machine ledger](reconciliation.json) preserves all 249 advertised baseline property dispositions and 47 structured baseline entries. Source baseline IDs remain attached to each surviving shared property binding. Core and retained role contracts preserve their catalogue mappings; no NO-GO item is changed to GO by this reconciliation.
+The generated [machine ledger](reconciliation.json) preserves all 249 advertised baseline property dispositions and 47 structured baseline entries. Source baseline IDs remain attached to each surviving shared property binding. Core and retained role contracts preserve their catalogue mappings; no PLANNED or OUT-OF-SCOPE item is changed to GO by this reconciliation.
 
 The following choices are inferred and frozen for this candidate, rather than attributed to the owner:
 

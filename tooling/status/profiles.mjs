@@ -1,6 +1,7 @@
 // The diagram types: one line item per adopted profile, written from the schema so the list cannot drift.
 //   node tooling/status/profiles.mjs          write plan/profiles.json (keeps each item's recorded state, evidence and review)
 //   node tooling/status/profiles.mjs --check  fail if the file is not what the schema and the repository say
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,10 +14,16 @@ export const TESTS = [
 
 export const slug = id => id.replace(/[^A-Za-z0-9]+/g, '-');
 /** The ids of the adopted profiles: every profile_* definition of the shared schema. */
-const cache = new Map();
+const cache = new Map(), defsCache = new Map();
+function schemaDefs(root) {
+    if (!defsCache.has(root)) defsCache.set(root, JSON.parse(readFileSync(join(root, 'standard/codex/sbn.schema.json'), 'utf8'))['$defs']);
+    return defsCache.get(root);
+}
+/** A fingerprint of a profile's definition in the schema: a review of the profile is stale when it changes. */
+export const definitionHash = (id, root = ROOT) => createHash('sha256').update(JSON.stringify(schemaDefs(root)['profile_' + id])).digest('hex').slice(0, 16);
 export function schemaProfiles(root = ROOT) {
     if (cache.has(root)) return cache.get(root);
-    const defs = JSON.parse(readFileSync(join(root, 'standard/codex/sbn.schema.json'), 'utf8'))['$defs'];
+    const defs = schemaDefs(root);
     const ids = Object.keys(defs).filter(k => /^profile_.+@\d+$/.test(k)).map(k => k.slice('profile_'.length)).sort();
     cache.set(root, ids);
     return ids;
@@ -33,6 +40,12 @@ function coverageRows(root) {
 export function facts(id, root = ROOT, gallery = galleryById(root)) {
     return { contract: existsSync(join(root, 'website/reference/profiles', slug(id) + '.html')), example: gallery.has(id) };
 }
+/** The gallery groups that exist (the audiences of the gallery catalogue), and the ones still planned. */
+export function groups(root = ROOT) {
+    const path = join(root, 'website/gallery/catalogue.json'), made = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).audiences : [];
+    const planned = JSON.parse(readFileSync(join(HERE, 'groups.json'), 'utf8')).planned;
+    return [...made.map(g => ({ id: g.id, title: g.title, status: 'gallery' })), ...planned.map(g => ({ id: g.id, title: g.title, status: 'planned', note: g.note }))];
+}
 function galleryById(root) {
     const path = join(root, 'website/gallery/catalogue.json');
     return new Map(existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).profiles.map(p => [p.id, p]) : []);
@@ -40,13 +53,17 @@ function galleryById(root) {
 export function build(root = ROOT, previous = []) {
     const ids = schemaProfiles(root), rows = coverageRows(root), gallery = galleryById(root), before = new Map(previous.map(i => [i.profile, i]));
     const items = ids.map(id => {
-        const g = gallery.get(id), projection = rows[id]?.projection, old = before.get(id);
+        const g = gallery.get(id), projection = rows[id]?.projection, old = before.get(id), f = facts(id, root, gallery), hash = definitionHash(id, root);
+        // The owner reviewed every profile adopted on 2027-01-01 (owner's statement, recorded once). A later change to a definition makes its review stale.
+        const reviewed = old?.reviewed ?? { by: 'owner', on: '2027-01-01', source: "owner's statement that every adopted diagram type has been reviewed by a person", hash };
         return {
             id: 'profile-' + slug(id), profile: id, label: g?.formal || g?.name || id, milestone: '1.0.0',
             complexity: id === 'sbn@1' ? 'major' : projection && projection !== 'graph' ? 'complex' : 'moderate',
             state: old?.state ?? 'unjudged', note: `Profile ${id}.` + (g?.summary ? ' ' + g.summary : ''), source: 'standard/codex/sbn.schema.json',
-            gates: ['g-profiles'], accepted: OWNER, ...(projection ? { projection } : {}), facts: facts(id, root, gallery), tests: TESTS,
-            ...(old?.evidence ? { evidence: old.evidence } : {}), ...(old?.reviewed ? { reviewed: old.reviewed } : {})
+            group: g?.audience, gates: ['g-profiles'], accepted: OWNER, ...(projection ? { projection } : {}), facts: f, tests: TESTS, reviewed,
+            // null means nobody has judged it yet; the steps read from test results are filled in when those results are recorded.
+            steps: { specified: f.contract, renders: null, ruleChecked: null, roundTrips: null, visualEditing: null, exportsSvg: null, gallery: f.example, documented: f.contract, reviewed: reviewed.hash === hash ? true : 'stale', translated: null, released: false },
+            ...(old?.evidence ? { evidence: old.evidence } : {})
         };
     });
     return { id: 'profiles', title: 'Diagram types', summary: 'Every adopted diagram profile, one line each. The list is written from the schema by tooling/status/profiles.mjs.', items };

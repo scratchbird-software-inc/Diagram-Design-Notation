@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build as buildProfiles, schemaProfiles } from './profiles.mjs';
+import { build as buildProfiles, schemaProfiles, groups as galleryGroups } from './profiles.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, '../..');
@@ -83,6 +83,11 @@ export function validate(register = loadRegister(), { root = ROOT } = {}) {
         scan(where, item);
     }
     for (const gate of gates) if (!areas.some(a => a.items.some(i => (i.gates ?? []).includes(gate.id))) && gate.kind !== 'manual' && !/^g-(check|build|unit|browser|website|wiki|repro)$/.test(gate.id)) bad(`gate ${gate.id}`, 'no item feeds it');
+    // Every diagram type, built or planned, sits in a group that exists or is planned; a planned group never reuses the id of a group that exists.
+    const known = galleryGroups(root), groupIds = new Set(known.map(g => g.id));
+    if (groupIds.size !== known.length) bad('groups', 'a planned group uses the id of another group');
+    for (const area of areas) for (const item of area.items) if (item.group !== undefined && !groupIds.has(item.group)) bad(`${area.id}/${item.id}`, `is in the group ${item.group}, which neither exists nor is planned`);
+    for (const area of areas.filter(a => ['profiles', 'planned-types'].includes(a.id))) for (const item of area.items) if (!item.group) bad(`${area.id}/${item.id}`, 'has no group');
     // Every adopted profile is a line item, and the facts written on each one are still true.
     const listed = areas.find(a => a.id === 'profiles');
     if (!listed) bad('profiles', 'the Diagram types area is missing; run node tooling/status/profiles.mjs');

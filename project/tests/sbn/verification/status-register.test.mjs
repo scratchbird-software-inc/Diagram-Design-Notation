@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { loadRegister, validate, summarise, evidenceHash } from '../../../../tooling/status/check.mjs';
-import { schemaProfiles, slug } from '../../../../tooling/status/profiles.mjs';
+import { schemaProfiles, slug, groups, build as buildProfiles } from '../../../../tooling/status/profiles.mjs';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const working = register => register.areas[0].items[0];
@@ -13,9 +13,9 @@ test('the register in the repository is valid', () => {
     assert.deepEqual(validate(), []);
 });
 
-test('the three releases and the patch line are all there, and every gate belongs to one of them', () => {
+test('the three planned releases, the later 2.x.x line, the not-yet-chosen line and the patch line are all there, and every gate belongs to a release', () => {
     const register = loadRegister();
-    assert.deepEqual(register.settings.milestones.map(m => m.id), ['1.0.0', '1.1.0', '1.2.0']);
+    assert.deepEqual(register.settings.milestones.map(m => m.id), ['1.0.0', '1.1.0', '1.2.0', '2.0.0', 'unscheduled']);
     for (const gate of register.gates) assert.ok(['1.0.0', '1.1.0', '1.2.0', 'patch'].includes(gate.milestone), gate.id);
     assert.ok(register.gates.some(g => g.id === 'g-owner-declares'), 'the owner declares a release done');
 });
@@ -92,4 +92,30 @@ test('every Frappe diagram names a real profile, and the four projects each have
         assert.ok(mine.some(i => i.profile === 'erd.crowfoot@1' && i.accepted), `${project} has an ERD`);
     }
     assert.ok(slug('dfd.gane_sarson@1') === 'dfd-gane-sarson-1');
+});
+
+test('every supported type is in its gallery group, every planned type is in a group that exists or is planned, and the page lists the groups the way the checker does', () => {
+    const register = loadRegister(), known = groups(), ids = new Set(known.map(g => g.id));
+    const python = JSON.parse(execFileSync('python3', ['-c', "import sys,json; sys.path.insert(0,'tooling/website'); import status_page as s; print(json.dumps(s.groups()))"], { encoding: 'utf8' }));
+    assert.deepEqual(python, known.map(g => g.status === 'gallery' ? { id: g.id, title: g.title, status: g.status } : { id: g.id, title: g.title, status: g.status, note: g.note }));
+    assert.equal(known.filter(g => g.status === 'gallery').length, 15);
+    assert.deepEqual(known.filter(g => g.status === 'planned').map(g => g.id), ['risk', 'science', 'control']);
+    const planned = register.areas.find(a => a.id === 'planned-types').items;
+    assert.ok(planned.length > 40 && planned.every(i => ids.has(i.group) && i.accepted && i.milestone === 'unscheduled'));
+    const html = readFileSync('website/status/index.html', 'utf8');
+    for (const item of planned) assert.ok(html.includes(item.label.replace(/&/g, '&amp;')), item.label);
+    for (const g of known) assert.ok(html.includes(`id="group-${g.id}"`) || !register.areas.flatMap(a => a.items).some(i => i.group === g.id), g.id);
+});
+
+test('the owner\'s review of every adopted profile is recorded, goes stale when a definition changes, and new steps stay "not judged" until judged', () => {
+    const items = loadRegister().areas.find(a => a.id === 'profiles').items;
+    assert.ok(items.every(i => i.reviewed.by === 'owner' && i.reviewed.on === '2027-01-01' && i.steps.reviewed === true));
+    const stale = buildProfiles(undefined, items.map(i => ({ ...i, reviewed: { ...i.reviewed, hash: '0000000000000000' } })));
+    assert.ok(stale.items.every(i => i.steps.reviewed === 'stale'));
+    assert.ok(items.every(i => i.steps.renders === null && i.steps.visualEditing === null && i.steps.released === false));
+});
+
+test('the catalogue says planned for a diagram type that is not supported yet and out of scope for a process, and the status report says where to look', () => {
+    const contracts = JSON.parse(readFileSync('standard/codex/catalogue-contracts.json', 'utf8'));
+    for (const id of ['C086', 'C095', 'C100', 'C101']) assert.match(contracts[id].use, /planned; see the current status report on the website/, id);
 });

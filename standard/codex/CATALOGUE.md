@@ -1,6 +1,6 @@
 # Catalogue coverage
 
-Each entry has exact element/relation/view/module mappings and effective defaults in [catalogue-contracts.json](catalogue-contracts.json). Empty overrides explicitly inherit those referenced defaults. A catalogue entry does not imply implementation or override its GO/NO-GO and edition decision.
+Each entry has exact element/relation/view/module mappings and effective defaults in [catalogue-contracts.json](catalogue-contracts.json). Empty overrides explicitly inherit those referenced defaults. A catalogue entry does not imply implementation or override its decision and edition. The decisions are GO, PRESERVE-SCOPE, PLANNED (a diagram or graph with rules for its use that SBN does not support yet; see the current status report on the website) and OUT-OF-SCOPE (a process that would use a diagram, which is not part of this project).
 
 | ID | Item | Decision | Profiles | Elements / relations |
 |---|---|---|---|---|
@@ -44,19 +44,19 @@ Each entry has exact element/relation/view/module mappings and effective default
 | A08 | Scenario assistance | GO |  | 5 / 4 |
 | A09 | Training/test suggestions | GO |  | 5 / 4 |
 | A10 | Observation/design comparison | GO |  | 6 / 5 |
-| C001 | Strategy development | NO-GO |  | 3 / 2 |
-| C002 | Product and service development | NO-GO |  | 4 / 2 |
-| C003 | Marketing and selling | NO-GO |  | 3 / 2 |
-| C004 | Supply-chain operations | NO-GO |  | 3 / 2 |
-| C005 | Service delivery | NO-GO |  | 3 / 2 |
-| C006 | Customer support | NO-GO |  | 3 / 2 |
-| C007 | Human resources | NO-GO |  | 3 / 2 |
-| C008 | Information technology management | NO-GO |  | 3 / 2 |
-| C009 | Financial operations | NO-GO |  | 3 / 2 |
-| C010 | Asset lifecycle | NO-GO |  | 3 / 2 |
-| C011 | Enterprise risk and resilience | NO-GO |  | 3 / 2 |
-| C012 | External relationships | NO-GO |  | 3 / 2 |
-| C013 | Business capability development | NO-GO |  | 3 / 2 |
+| C001 | Strategy development | OUT-OF-SCOPE |  | 3 / 2 |
+| C002 | Product and service development | OUT-OF-SCOPE |  | 4 / 2 |
+| C003 | Marketing and selling | OUT-OF-SCOPE |  | 3 / 2 |
+| C004 | Supply-chain operations | OUT-OF-SCOPE |  | 3 / 2 |
+| C005 | Service delivery | OUT-OF-SCOPE |  | 3 / 2 |
+| C006 | Customer support | OUT-OF-SCOPE |  | 3 / 2 |
+| C007 | Human resources | OUT-OF-SCOPE |  | 3 / 2 |
+| C008 | Information technology management | OUT-OF-SCOPE |  | 3 / 2 |
+| C009 | Financial operations | OUT-OF-SCOPE |  | 3 / 2 |
+| C010 | Asset lifecycle | OUT-OF-SCOPE |  | 3 / 2 |
+| C011 | Enterprise risk and resilience | OUT-OF-SCOPE |  | 3 / 2 |
+| C012 | External relationships | OUT-OF-SCOPE |  | 3 / 2 |
+| C013 | Business capability development | OUT-OF-SCOPE |  | 3 / 2 |
 | C014 | Objectives and key results | GO | okr.tree@1 | 36 / 27 |
 | C015 | Strategy maps | GO | smap.map@1 | 31 / 23 |
 | C016 | Balanced scorecards | GO | canvas.scorecard@1 | 36 / 27 |
@@ -129,7 +129,7 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C083 | C4 dynamic views | GO | c4.dynamic@1 | 33 / 23 |
 | C084 | C4 deployment views | GO | c4.deployment@1 | 29 / 22 |
 | C085 | UML modelling | GO | uml.structure@1, uml.structure@2, uml.deployment@1, uml.composite@1, uml.usecase@1, state.flat@1, uml.usecase@2, uml.usecase@3, uml.sequence@1, uml.sequence@2, uml.communication@1, uml.communication@2, uml.object@1, uml.object@2, state.composite@1, uml.statemachine@1, uml.activity@1, uml.activity@2, uml.timing@1, uml.timing@2, uml.interaction_overview@1, uml.interaction_overview@2, uml.profile@1 | 30 / 22 |
-| C086 | ArchiMate modelling | NO-GO | archimate.basic@1 | 4 / 3 |
+| C086 | ArchiMate modelling | PLANNED | archimate.basic@1 | 4 / 3 |
 | C087 | Architecture decision records | GO | adr.log@1 | 29 / 21 |
 | C088 | Entity relationship diagrams | GO | chen.basic@1, chen.binary@2, chen.nary@3, erd.crowfoot@1, orm.basic@1, dimensional.star@1 | 30 / 20 |
 | C089 | Data-flow diagrams | GO | dfd.gane_sarson@1, dfd.yourdon@1 | 28 / 21 |
@@ -138,13 +138,13 @@ Each entry has exact element/relation/view/module mappings and effective default
 | C092 | Provenance graphs | GO | prov.record@1 | 34 / 24 |
 | C093 | Concept maps | GO | mindmap.basic@1, concept.map@1 | 28 / 19 |
 | C094 | Linked terminology and definitions | GO | term.glossary@1 | 28 / 19 |
-| C095 | SysML modelling | NO-GO | sysml.bdd@1, sysml.ibd@1, sysml.parametric@1, sysml.requirements@1, sysml.bdd@2, sysml.ibd@2, sysml.parametric@2, sysml.package@1, sysml.usecase@1, sysml.activity@1, sysml.sequence@1, sysml.statemachine@1 | 6 / 4 |
+| C095 | SysML modelling | PLANNED | sysml.bdd@1, sysml.ibd@1, sysml.parametric@1, sysml.requirements@1, sysml.bdd@2, sysml.ibd@2, sysml.parametric@2, sysml.package@1, sysml.usecase@1, sysml.activity@1, sysml.sequence@1, sysml.statemachine@1 | 6 / 4 |
 | C096 | Requirements traceability | GO | requirements.basic@1, sysml.requirements@1 | 31 / 23 |
 | C097 | Verification matrices | GO | requirements.basic@1 | 29 / 19 |
 | C098 | Validation planning | GO | val.plan@1 | 30 / 19 |
 | C099 | Functional and state analysis | GO | state.flat@1, state.composite@1, uml.statemachine@1 | 27 / 19 |
-| C100 | Instrumentation diagrams | NO-GO |  | 3 / 2 |
-| C101 | Electrical diagrams | NO-GO |  | 4 / 3 |
+| C100 | Instrumentation diagrams | PLANNED |  | 3 / 2 |
+| C101 | Electrical diagrams | PLANNED |  | 4 / 3 |
 | C102 | FMEA and FMECA | GO | fault.tree@1, event.tree@1 | 32 / 23 |
 | C103 | Bowtie analysis | GO | fault.tree@1, event.tree@1 | 29 / 19 |
 | C104 | Threat modelling | GO | tm.model@1 | 28 / 21 |
