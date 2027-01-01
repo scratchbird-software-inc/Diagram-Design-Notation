@@ -557,7 +557,7 @@ body[data-sbn-ui-presentation]:not([data-sbn-ui-presentation=standard]){line-hei
                 if (selectedAssets.has(id))
                     throw Error('Duplicate selected file: ' + id);
                 selectedAssets.set(id, file);
-                if (!/\.(sbn|sbna|sbnn|txt|css)$/i.test(id))
+                if (!/\.(sbnd|sbna|sbnn|txt|css)$/i.test(id))
                     continue;
                 if (file.size > 16 * 1024 * 1024)
                     throw Error('Source exceeds the 16 MiB per-file budget');
