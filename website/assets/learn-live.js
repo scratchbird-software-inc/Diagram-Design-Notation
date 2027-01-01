@@ -53,18 +53,20 @@
         if (box && !frame.dataset.sized) frame.style.aspectRatio = (+box[1]) + ' / ' + (+box[2]);
     };
 
+    // The words come from the page (translated there), so this script holds none of its own.
+    const message = name => live.querySelector(`[data-learn-msg="${name}"]`)?.textContent ?? '';
     const settings = () => ({theme: pick('theme').value, look: pick('look').value, direction: pick('direction')?.value ?? ''});
     const update = async () => {
         const mine = ++token, now = settings();
         if (!now.theme && !now.look && !now.direction) { picture.src = still.src; status.textContent = ''; return; }
-        status.textContent = 'Drawing…';
+        status.textContent = message('drawing');
         try {
             const text = restyleView(data.text, data.view, {theme: now.theme || undefined, look: now.look || undefined, direction: now.direction || undefined, dropBackground: !!now.theme});
             const svg = await draw(text);
             if (mine !== token) return;
             show(svg); status.textContent = '';
         } catch (error) {
-            if (mine === token) status.textContent = 'The picture could not be drawn: ' + error.message;
+            if (mine === token) status.textContent = message('error').replace('{message}', error.message);
         }
     };
     for (const name of ['theme', 'look', 'direction']) pick(name)?.addEventListener('change', update);
