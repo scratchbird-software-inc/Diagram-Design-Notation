@@ -5,7 +5,7 @@
 (() => {
     'use strict';
     const live = document.querySelector('[data-learn-live]'), source = document.getElementById('learn-source');
-    if (!live || !source || !window.SBN_LEARN_RESTYLE) return;
+    if (!live || !source || !window.SBN_LEARN_RESTYLE || !window.SBN_LIVE_DRAW) return;
     const {restyleView} = window.SBN_LEARN_RESTYLE;
     const root = document.body.dataset.siteRoot || '', data = JSON.parse(source.textContent);
     const frame = live.querySelector('.learn-frame'), picture = frame.querySelector('img'), controls = live.querySelector('.learn-controls');
@@ -13,37 +13,8 @@
     const still = {src: picture.getAttribute('src')};
     controls.hidden = false;
 
-    const loadScript = src => new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = src; script.onload = resolve; script.onerror = () => reject(Error('Unable to load ' + src));
-        document.body.append(script);
-    });
-    // The real viewer, loaded once, drawing into a box that is off the screen and hidden from assistive technology.
-    let engineStart;
-    const engine = () => engineStart ??= (async () => {
-        await loadScript(root + 'download/modular/sbn-loader.js');
-        const SBN = await window.SBN_LOADER.loadEntry('api:viewer');
-        await document.fonts?.load('400 14px Inter');
-        const runtime = SBN.createRuntime(SBN.createBrowserRuntimeOptions());
-        const target = document.createElement('div');
-        target.setAttribute('aria-hidden', 'true'); target.inert = true;
-        target.style.cssText = 'position:fixed;left:-10000px;top:0;width:1600px;height:1000px;overflow:hidden';
-        document.body.append(target);
-        const viewer = SBN.createViewer(target, {runtime});
-        return {SBN, viewer, handle: SBN.getViewerHandle(viewer)};
-    })().catch(error => { engineStart = undefined; throw error; });
-
-    let revision = 0, token = 0, address = '';
-    const draw = async (text) => {
-        const e = await engine(), id = data.entry;
-        await e.viewer.open({entry: id, files: [{id, text, revision: String(++revision), encoding: 'utf-8', writable: true}]});
-        await e.handle.whenRendered();
-        await e.viewer.navigate({kind: 'expand-view', target: {file: id, id: data.view}});
-        const result = await e.viewer.capture({scope: {kind: 'view', target: {file: id, id: data.view}}, format: 'svg', extent: 'content', includePreview: false, partial: 'reject', stale: 'reject'});
-        const errors = (e.handle.diagnostics?.() || []).filter(d => d.severity === 'error');
-        if (!result.ok || errors.length) throw Error(errors.length ? errors[0].code + ': ' + errors[0].message : 'The viewer returned no picture.');
-        return result.artifacts[0].blob.text();
-    };
+    let token = 0, address = '';
+    const draw = text => window.SBN_LIVE_DRAW.draw(data.entry, data.view, text);
     const show = svg => {
         const blob = new Blob([svg], {type: 'image/svg+xml'}), url = URL.createObjectURL(blob);
         const box = /viewBox="[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/.exec(svg) ?? /width="([\d.]+)[^"]*"\s+height="([\d.]+)/.exec(svg);
