@@ -23,7 +23,7 @@ const errors=r=>JSON.stringify(r.diagnostics);
 test('native conceptual name-only ERD is valid and source/model checks agree',async()=>{
  const v=createVerifier(runtime());const input=sources(simple);const a=await v.verifySources(input,options),b=await v.verifyModel(snapshot(input),options);
  assert.equal(a.outcome,'valid',errors(a));assert.equal(a.reviewEligible,true);assert.deepEqual(a.diagnostics,b.diagnostics);assert.equal(a.dependencyFingerprint,b.dependencyFingerprint);
- assert.ok(a.ruleVersions['sbn.native.sbnd@1']);assert.ok(a.coverage.checked.length>=7);
+ assert.ok(a.ruleVersions['sbn.native.sbn@1']);assert.ok(a.coverage.checked.length>=7);
 });
 test('draft body and incomplete work can pass structure but block review',async()=>{
  const v=createVerifier(runtime());const s=snapshot(sources('erd Draft\n    Idea\n        draft fields\n            identifier to discuss\n'));
