@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url)), site = join(root, 'website');
 const english = JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/en/website.json'), 'utf8'));
+const pageText = JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/en/content.json'), 'utf8'));
 const pages = []; const walk = dir => { for (const name of readdirSync(dir)) { const path = join(dir, name); if (statSync(path).isDirectory()) { if (!['examples', 'download', 'gallery', 'snapshots'].includes(name)) walk(path); } else if (name.endsWith('.html')) pages.push(path); } }; walk(site); pages.push(join(site, 'download', 'index.html')); // the download folder holds generated tools, but its landing page is ordinary site chrome
 const plain = html => html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
 
@@ -23,7 +24,8 @@ test('every tagged control on every page names a key in the English website cata
             if (!tag.startsWith('select')) assert.equal(plain(inner).trim(), filled, `${path}: ${key}`);
         }
         for (const [, attribute, key] of html.matchAll(/data-sbn-i18n-(aria-label|title|alt)="([^"]+)"/g)) {
-            assert.ok(key in english, `${path}: ${key} (${attribute})`);
+            // A picture's description is page text, so its key can name the page text catalogue as well as the website catalogue.
+            assert.ok(key in english || key in pageText, `${path}: ${key} (${attribute})`);
             used.add(key);
         }
         for (const [, key] of html.matchAll(/data-sbn-i18n-slots="([^"]+)"/g)) { assert.ok(key in english, key); used.add(key); }
