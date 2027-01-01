@@ -1,0 +1,943 @@
+{
+ "id": "planned-types",
+ "title": "Planned diagram types",
+ "summary": "Diagram types and standards that SBN does not have a profile for yet. All are in scope and none has been built. Each is given a release when the owner chooses, and sits in the gallery group it will join. Whether an existing profile already covers one has not been checked against that profile's rules unless its note says so.",
+ "items": [
+  {
+   "id": "planned-uml-component-diagram",
+   "label": "UML component diagram",
+   "group": "soft",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "May already be served by uml.structure; to be confirmed.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-call-graph-and-flame-graph",
+   "label": "Call graph and flame graph",
+   "group": "soft",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Performance and call profiles.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-nassi-shneiderman-structure-chart",
+   "label": "Nassi-Shneiderman structure chart",
+   "group": "soft",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-drakon",
+   "label": "DRAKON",
+   "group": "soft",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-feature-model",
+   "label": "Feature model",
+   "group": "soft",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Software product lines (FODA).",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-goal-models",
+   "label": "Goal models",
+   "group": "soft",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "iStar, KAOS and the ITU-T user requirements notation.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-idef1x",
+   "label": "IDEF1X",
+   "group": "data",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Data modelling in the IDEF family; IDEF0 is supported today.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-idef3",
+   "label": "IDEF3",
+   "group": "flow",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Process flow in the IDEF family.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-express-g",
+   "label": "EXPRESS-G",
+   "group": "data",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The graphical form of ISO 10303 EXPRESS.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-aadl",
+   "label": "AADL",
+   "group": "eng",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Architecture analysis and design language.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-archimate-complete",
+   "label": "ArchiMate, complete",
+   "group": "arch",
+   "milestone": "unscheduled",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Only archimate.basic exists. The catalogue (C086) limited this for version 1.0.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-sysml-v1-and-v2-complete",
+   "label": "SysML v1 and v2, complete",
+   "group": "eng",
+   "milestone": "unscheduled",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Bounded sysml.* profiles exist. The catalogue (C095) limited complete support for version 1.0.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-data-vault-and-anchor-modelling",
+   "label": "Data Vault and Anchor modelling",
+   "group": "data",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Data and knowledge"
+  },
+  {
+   "id": "planned-rdf-and-owl-ontology-graph",
+   "label": "RDF and OWL ontology graph",
+   "group": "data",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Data and knowledge"
+  },
+  {
+   "id": "planned-property-graph-and-knowledge-graph",
+   "label": "Property graph and knowledge graph",
+   "group": "data",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Data and knowledge"
+  },
+  {
+   "id": "planned-bayesian-network",
+   "label": "Bayesian network",
+   "group": "stat",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Data and knowledge"
+  },
+  {
+   "id": "planned-markov-chain",
+   "label": "Markov chain",
+   "group": "stat",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Data and knowledge"
+  },
+  {
+   "id": "planned-decision-tree-and-influence-diagram",
+   "label": "Decision tree and influence diagram",
+   "group": "biz",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "May partly overlap decision.rules and the DMN profiles.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Data and knowledge"
+  },
+  {
+   "id": "planned-value-proposition-canvas",
+   "label": "Value proposition canvas",
+   "group": "biz",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The other canvases (business model, lean, empathy, PEST, PESTLE, Porter, scorecard) exist.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-service-blueprint",
+   "label": "Service blueprint",
+   "group": "flow",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-business-motivation-model",
+   "label": "Business motivation model",
+   "group": "arch",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-zachman-and-togaf-viewpoints",
+   "label": "Zachman and TOGAF viewpoints",
+   "group": "arch",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-value-chain",
+   "label": "Value chain",
+   "group": "biz",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-pugh-and-decision-matrix",
+   "label": "Pugh and decision matrix",
+   "group": "biz",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-cumulative-flow-velocity-and-earned-value-charts",
+   "label": "Cumulative flow, velocity and earned value charts",
+   "group": "plan",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-risk-matrix",
+   "label": "Risk matrix",
+   "group": "risk",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "May be served by matrix.heatmap; to be confirmed.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-bow-tie-diagram",
+   "label": "Bow-tie diagram",
+   "group": "risk",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Risk analysis; fault tree and event tree exist.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Business"
+  },
+  {
+   "id": "planned-grafcet-and-sequential-function-chart",
+   "label": "GRAFCET and sequential function chart",
+   "group": "control",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "IEC 60848 and IEC 61131-3; ladder and function block diagrams exist. Standard numbers are from memory: confirm before relying on them.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Engineering"
+  },
+  {
+   "id": "planned-bond-graph-and-signal-flow-graph",
+   "label": "Bond graph and signal-flow graph",
+   "group": "eng",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Engineering"
+  },
+  {
+   "id": "planned-control-block-diagram",
+   "label": "Control block diagram",
+   "group": "eng",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Engineering"
+  },
+  {
+   "id": "planned-hazop-lopa-and-stpa",
+   "label": "HAZOP, LOPA and STPA",
+   "group": "risk",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Engineering"
+  },
+  {
+   "id": "planned-piping-and-instrumentation-diagram-p-id",
+   "label": "Piping and instrumentation diagram (P&ID)",
+   "group": "control",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The catalogue (C100) limited this for version 1.0.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Engineering"
+  },
+  {
+   "id": "planned-electrical-and-circuit-schematic",
+   "label": "Electrical and circuit schematic",
+   "group": "control",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The catalogue (C101) limited this for version 1.0.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Engineering"
+  },
+  {
+   "id": "planned-karnaugh-map-and-truth-table",
+   "label": "Karnaugh map and truth table",
+   "group": "eng",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Engineering"
+  },
+  {
+   "id": "planned-sbgn",
+   "label": "SBGN",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "The open Systems Biology Graphical Notation.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-phylogenetic-tree-and-cladogram",
+   "label": "Phylogenetic tree and cladogram",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-feynman-diagram",
+   "label": "Feynman diagram",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-chemical-structure",
+   "label": "Chemical structure",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-prisma-and-consort-flow-diagrams",
+   "label": "PRISMA and CONSORT flow diagrams",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "May be served by slr.review; to be confirmed.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-pedigree-chart",
+   "label": "Pedigree chart",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-genogram-and-ecomap",
+   "label": "Genogram and ecomap",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-sociogram",
+   "label": "Sociogram",
+   "group": "science",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Science"
+  },
+  {
+   "id": "planned-waterfall-chart",
+   "label": "Waterfall chart",
+   "group": "num",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Only mentioned as a scope note in the standard.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-marimekko-chart",
+   "label": "Marimekko chart",
+   "group": "num",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-bullet-chart",
+   "label": "Bullet chart",
+   "group": "num",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-alluvial-and-chord-diagram",
+   "label": "Alluvial and chord diagram",
+   "group": "num",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-slope-dumbbell-and-lollipop-chart",
+   "label": "Slope, dumbbell and lollipop chart",
+   "group": "num",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-waffle-and-pictogram-chart",
+   "label": "Waffle and pictogram chart",
+   "group": "num",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-icicle-and-dendrogram",
+   "label": "Icicle and dendrogram",
+   "group": "tree",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-contour-and-hexbin-plot",
+   "label": "Contour and hexbin plot",
+   "group": "stat",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-sparkline-and-small-multiples",
+   "label": "Sparkline and small multiples",
+   "group": "num",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  },
+  {
+   "id": "planned-error-bar-chart",
+   "label": "Error-bar chart",
+   "group": "stat",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Nothing more is known yet.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "family": "Charts"
+  }
+ ]
+}

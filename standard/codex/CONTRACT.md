@@ -167,7 +167,7 @@ The maps are exhaustive over the fixed inventory:
 - `catalogue-contracts.json`: all 312 catalogue entries, their decisions, selected core types/relations, available profiles, view contracts, workarea routes and application modules. Empty catalogue overrides explicitly mean that the referenced complete defaults apply. They do not mean an omitted design decision or permission to use every role.
 - `view-workarea-application.json`: the 22 view contracts, method/workarea alternatives and open/closed application requirements inherited from that inventory.
 
-GO/NO-GO and open/closed scope remain those of the catalogue. Representing a closed-system session or delivery in a file does not grant participation, send anything or create a server dependency for the open viewer.
+The catalogue's decisions (GO, PRESERVE-SCOPE, PLANNED and OUT-OF-SCOPE) and open/closed scope remain those of the catalogue. Representing a closed-system session or delivery in a file does not grant participation, send anything or create a server dependency for the open viewer.
 
 ## Physical files and identity
 

@@ -15,6 +15,16 @@
    "id": "1.2.0",
    "title": "Third release",
    "summary": "Libraries for other programming languages, for use inside other projects, and possibly SBNA support in third-party projects."
+  },
+  {
+   "id": "2.0.0",
+   "title": "Version 2.x.x",
+   "summary": "Later major releases, as the system grows."
+  },
+  {
+   "id": "unscheduled",
+   "title": "In scope, release not chosen yet",
+   "summary": "Accepted as part of the project. The owner chooses which release each one lands in: 1.0, 1.1, 1.2 or a 2.x.x release."
   }
  ],
  "versioning": "primary.release.patch. The first patch of 1.0.0 is 1.0.1 (owner, 2027-01-01; a leading zero such as 1.0.01 is not a valid npm version).",
@@ -75,5 +85,77 @@
   "Automation can lower a state and never raise one. Raising a state is a recorded review.",
   "A review stops counting when the code it covered changes (the evidence hash no longer matches).",
   "Proposals are counted apart. Nothing in this folder may be private: it is published with the repository."
+ ],
+ "scope": [
+  "SBN is a text file format that describes how to display something. It is not a system: where the files are kept, and the history of their values, belong to the application that uses them (a developer may keep them in git). ScratchBird Studio is an example: it uses SBN to know what to draw, keeps its data in a database, draws on the host and uses git for version control.",
+  "A diagram or graph that has rules for how it is used, and that SBN does not support yet, is planned. A process that would make, use or need such a diagram is not part of this project."
+ ],
+ "diagram_steps": [
+  {
+   "id": "specified",
+   "word": "Specified",
+   "how": "Read from the repository",
+   "meaning": "The type has a contract in the schema and a reference page."
+  },
+  {
+   "id": "renders",
+   "word": "Renders",
+   "how": "From test results",
+   "meaning": "Its positive render test passed."
+  },
+  {
+   "id": "ruleChecked",
+   "word": "Rule-checked",
+   "how": "From test results",
+   "meaning": "Its negative rule witness passed: a wrong file is refused."
+  },
+  {
+   "id": "roundTrips",
+   "word": "Edits round-trip",
+   "how": "From test results",
+   "meaning": "A change made with commands comes back out as the same text."
+  },
+  {
+   "id": "visualEditing",
+   "word": "Visual editing",
+   "how": "Recorded review",
+   "meaning": "The designer has support made for this type: drag-and-drop elements and data-entry areas, beyond editing the plain text."
+  },
+  {
+   "id": "exportsSvg",
+   "word": "Exports SVG",
+   "how": "From test results",
+   "meaning": "It loads in the browser and exports a picture that works offline."
+  },
+  {
+   "id": "gallery",
+   "word": "In the gallery",
+   "how": "Read from the repository",
+   "meaning": "A worked example is shown on the gallery."
+  },
+  {
+   "id": "documented",
+   "word": "Documented",
+   "how": "Read from the repository",
+   "meaning": "A page says what the type is for and what each part means."
+  },
+  {
+   "id": "reviewed",
+   "word": "Human reviewed",
+   "how": "Recorded review",
+   "meaning": "A person has reviewed it. The review goes stale when the type's definition changes."
+  },
+  {
+   "id": "translated",
+   "word": "Text translated",
+   "how": "Read from the repository",
+   "meaning": "The words inside its example diagrams are in each of the 16 languages."
+  },
+  {
+   "id": "released",
+   "word": "Released in",
+   "how": "Recorded",
+   "meaning": "The first version that shipped it."
+  }
  ]
 }

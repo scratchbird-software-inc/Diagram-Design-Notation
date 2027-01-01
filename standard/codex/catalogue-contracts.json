@@ -4205,7 +4205,7 @@
     "id": "C001",
     "name": "Strategy development",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL23",
@@ -4294,7 +4294,7 @@
     "id": "C002",
     "name": "Product and service development",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL07",
@@ -4388,7 +4388,7 @@
     "id": "C003",
     "name": "Marketing and selling",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL07",
@@ -4481,7 +4481,7 @@
     "id": "C004",
     "name": "Supply-chain operations",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL16",
@@ -4572,7 +4572,7 @@
     "id": "C005",
     "name": "Service delivery",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL14",
@@ -4663,7 +4663,7 @@
     "id": "C006",
     "name": "Customer support",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL14",
@@ -4752,7 +4752,7 @@
     "id": "C007",
     "name": "Human resources",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL14",
@@ -4841,7 +4841,7 @@
     "id": "C008",
     "name": "Information technology management",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL16",
@@ -4932,7 +4932,7 @@
     "id": "C009",
     "name": "Financial operations",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL13",
@@ -5025,7 +5025,7 @@
     "id": "C010",
     "name": "Asset lifecycle",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL16",
@@ -5125,7 +5125,7 @@
     "id": "C011",
     "name": "Enterprise risk and resilience",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL21",
@@ -5218,7 +5218,7 @@
     "id": "C012",
     "name": "External relationships",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL14",
@@ -5307,7 +5307,7 @@
     "id": "C013",
     "name": "Business capability development",
     "kind": "process",
-    "decision": "NO-GO",
+    "decision": "OUT-OF-SCOPE",
     "scope": "coverage-only",
     "elements": [
       "EL17",
@@ -29180,8 +29180,8 @@
     "id": "C086",
     "name": "ArchiMate modelling",
     "kind": "process",
-    "decision": "NO-GO",
-    "scope": "existing-subset-preserved; full-pack-NO-GO",
+    "decision": "PLANNED",
+    "scope": "existing-subset-preserved; full-pack-planned",
     "elements": [
       "EL14",
       "EL15",
@@ -29204,7 +29204,7 @@
       "AP05"
     ],
     "capabilities": [],
-    "use": "Preserve existing bounded ArchiMate role pack; full new standards pack remains excluded",
+    "use": "Preserve the bounded ArchiMate role pack. The complete ArchiMate pack is planned; see the current status report on the website",
     "included": "Retain enterprise architecture through native SBN and C080-C087; allow links to external ArchiMate models",
     "excluded": "A bundled ArchiMate method pack or claims of complete ArchiMate support in the current specification set",
     "baseline": false,
@@ -31837,8 +31837,8 @@
     "id": "C095",
     "name": "SysML modelling",
     "kind": "process",
-    "decision": "NO-GO",
-    "scope": "existing-subset-preserved; full-pack-NO-GO",
+    "decision": "PLANNED",
+    "scope": "existing-subset-preserved; full-pack-planned",
     "elements": [
       "EL07",
       "EL11",
@@ -31866,7 +31866,7 @@
       "AP06"
     ],
     "capabilities": [],
-    "use": "Preserve existing SysML 1.x subset; no new full SysML or SysML 2 engine",
+    "use": "Preserve the existing SysML 1.x subset. Complete SysML v1 and v2 support is planned; see the current status report on the website",
     "included": "Use C096-C099 for native systems/requirements work and link external SysML artifacts",
     "excluded": "Native SysML v1/v2 language, complete SysML modelling, transformation or interoperability pack in this implementation programme",
     "baseline": false,
@@ -33216,8 +33216,8 @@
     "id": "C100",
     "name": "Instrumentation diagrams",
     "kind": "process",
-    "decision": "NO-GO",
-    "scope": "existing-subset-preserved; full-pack-NO-GO",
+    "decision": "PLANNED",
+    "scope": "existing-subset-preserved; full-pack-planned",
     "elements": [
       "EL11",
       "EL16",
@@ -33238,7 +33238,7 @@
       "AP05"
     ],
     "capabilities": [],
-    "use": "Preserve illustrative instrumentation assets; normative P&ID method remains excluded",
+    "use": "Preserve the illustrative instrumentation assets. The standards-labelled P&ID pack is planned; see the current status report on the website",
     "included": "Keep native equipment/function relationships and external instrumentation documents linkable",
     "excluded": "A standards-labelled instrumentation/P&ID symbol and rule pack in the current specifications",
     "baseline": false,
@@ -33306,8 +33306,8 @@
     "id": "C101",
     "name": "Electrical diagrams",
     "kind": "process",
-    "decision": "NO-GO",
-    "scope": "existing-subset-preserved; full-pack-NO-GO",
+    "decision": "PLANNED",
+    "scope": "existing-subset-preserved; full-pack-planned",
     "elements": [
       "EL11",
       "EL16",
@@ -33332,7 +33332,7 @@
       "AP07"
     ],
     "capabilities": [],
-    "use": "Preserve existing FBD/ladder/illustrative electrical scope; no CAD or electrical simulation promise",
+    "use": "Preserve the existing FBD, ladder and illustrative electrical scope. The standards-labelled electrical pack is planned; see the current status report on the website",
     "included": "Keep native logical component/port/net concepts and references to external electrical designs",
     "excluded": "A standards-labelled electrical pack, electrical-rule checker, SPICE/CAD replacement or construction-ready drawings",
     "baseline": false,

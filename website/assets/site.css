@@ -932,3 +932,8 @@ summary{min-height:24px}
 .pg-lab-extra select{min-height:36px;padding:.25rem .5rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font:inherit}
 .pg-lab-check input{width:1.1rem;height:1.1rem}
 .pg-lab-status{color:var(--muted);font-size:.85rem}
+
+/* The status page: one row of steps for each diagram type (tooling/website/status_page.py) */
+table.steps{font-size:.78rem}
+table.steps th,table.steps td{padding:.3rem .4rem}
+table.steps thead th{vertical-align:bottom}

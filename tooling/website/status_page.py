@@ -18,6 +18,15 @@ def load():
     return settings, gates, areas
 
 
+def groups():
+    """The gallery groups that exist (from the gallery catalogue) and the planned ones, as tooling/status/profiles.mjs lists them."""
+    catalogue = REGISTER.parents[1] / 'website/gallery/catalogue.json'
+    made = json.loads(catalogue.read_text(encoding='utf-8'))['audiences'] if catalogue.exists() else []
+    planned = json.loads((REGISTER / 'groups.json').read_text(encoding='utf-8'))['planned']
+    return ([{'id': g['id'], 'title': g['title'], 'status': 'gallery'} for g in made] +
+            [{'id': g['id'], 'title': g['title'], 'status': 'planned', 'note': g['note']} for g in planned])
+
+
 def summarise(settings, gates, areas):
     weights = {c['id']: c['weight'] for c in settings['complexity']}
     items = [dict(i, area=a['id']) for a in areas for i in a['items']]
@@ -73,7 +82,7 @@ def body():
         out.append('</tbody></table><h3>Planned work</h3>')
         for a in areas:
             its = [i for i in a['items'] if i['milestone'] == rel]
-            if not its or a['id'] == 'profiles':
+            if not its or a['id'] in ('profiles', 'planned-types'):
                 continue
             out.append(f'<h4 id="area-{_e(a["id"])}-{_e(rel)}">{_e(a["title"])}</h4><table><thead><tr><th>Item</th><th>State</th><th>Size</th><th>Status of the item</th><th>What to know</th></tr></thead><tbody>')
             for i in its:
@@ -81,16 +90,44 @@ def body():
             out.append('</tbody></table>')
         out.append('</section>')
     prof = next((a for a in areas if a['id'] == 'profiles'), None)
+    plan = next((a for a in areas if a['id'] == 'planned-types'), None)
     if prof:
         slug = lambda pid: re.sub(r'[^A-Za-z0-9]+', '-', pid)
-        have = sum(1 for i in prof['items'] if i['facts']['contract']), sum(1 for i in prof['items'] if i['facts']['example'])
-        out.append(f'<section id="area-profiles"><h2>Diagram types</h2><p>Every adopted diagram type, one line each: {len(prof["items"])} of them. The list is written from the schema, so a type cannot be left out. The first two columns are facts read from the repository (the contract page and the gallery example exist: {have[0]} and {have[1]} of {len(prof["items"])}). The last column is the judgement: a type is Working only when its tests that ran have passed.</p>'
-                   '<table><thead><tr><th>Diagram type</th><th>Profile</th><th>Contract page</th><th>Gallery example</th><th>State</th></tr></thead><tbody>')
+        steps = settings['diagram_steps']
+        mark = lambda v: {True: 'Yes', False: 'No', None: 'Not judged', 'stale': 'Out of date'}[v]
+        release_title = {m['id']: m['title'] for m in settings['milestones']}
+        built = {}
         for i in prof['items']:
-            f = i['facts']
-            page_link = f'<a href="../reference/profiles/{slug(i["profile"])}.html">Read</a>' if f['contract'] else 'None yet'
-            out.append(f'<tr><th scope="row">{_e(i["label"])}</th><td><code>{_e(i["profile"])}</code></td><td>{page_link}</td><td>{"Yes" if f["example"] else "None yet"}</td><td>{word[i["state"]]}</td></tr>')
-        out.append('</tbody></table></section>')
+            built.setdefault(i['group'], []).append(i)
+        later = {}
+        for i in (plan['items'] if plan else []):
+            later.setdefault(i['group'], []).append(i)
+        gs = groups()
+        out.append(f'<section id="area-profiles"><h2>Diagram types, by group</h2><p>Every diagram type SBN supports, {len(prof["items"])} of them, and every one that is planned, {len(plan["items"]) if plan else 0} of them, in the group where it is shown on the gallery. The list of supported types is written from the schema and the groups from the gallery, so a type cannot be left out or put in a different group here. '
+                   'A group that does not exist yet is planned and is created when the first diagram that belongs in it is built.</p>')
+        out.append('<table><thead><tr><th>Group</th><th>On the gallery</th><th>Supported types</th><th>Planned types</th></tr></thead><tbody>')
+        for g in gs:
+            out.append(f'<tr><th scope="row"><a href="#group-{_e(g["id"])}">{_e(g["title"])}</a></th><td>{"Yes" if g["status"] == "gallery" else "Planned"}</td><td>{len(built.get(g["id"], []))}</td><td>{len(later.get(g["id"], []))}</td></tr>')
+        out.append('</tbody></table>')
+        out.append('<h3>The steps</h3><p>Each supported type has these steps. &ldquo;Not judged&rdquo; means nobody has checked yet; &ldquo;Out of date&rdquo; means the type changed after it was reviewed.</p><ul>' + ''.join(f'<li><strong>{_e(s["word"])}.</strong> {_e(s["meaning"])} <em>({_e(s["how"])}.)</em></li>' for s in steps) + '</ul>')
+        head = ''.join(f'<th>{_e(s["word"])}</th>' for s in steps)
+        for g in gs:
+            b, p_ = built.get(g['id'], []), later.get(g['id'], [])
+            if not b and not p_:
+                continue
+            out.append(f'<h3 id="group-{_e(g["id"])}">{_e(g["title"])}{"" if g["status"] == "gallery" else " (planned group)"}</h3>')
+            if g['status'] == 'planned':
+                out.append(f'<p>This group does not exist on the gallery yet. {_e(g["note"])}</p>')
+            out.append(f'<table class="steps"><thead><tr><th>Diagram type</th><th>Profile</th>{head}</tr></thead><tbody>')
+            for i in b:
+                cells = ''.join(f'<td>{mark(i["steps"][s["id"]])}</td>' for s in steps)
+                link = f'<a href="../reference/profiles/{slug(i["profile"])}.html">{_e(i["label"])}</a>' if i['facts']['contract'] else _e(i['label'])
+                out.append(f'<tr><th scope="row">{link}</th><td><code>{_e(i["profile"])}</code></td>{cells}</tr>')
+            for i in p_:
+                when = 'The release has not been chosen yet.' if i['milestone'] == 'unscheduled' else f'Planned for {_e(release_title.get(i["milestone"], i["milestone"]))}.'
+                out.append(f'<tr><th scope="row">{_e(i["label"])}</th><td colspan="{len(steps) + 1}"><strong>Planned.</strong> {when} {_e(i["note"])}</td></tr>')
+            out.append('</tbody></table>')
+        out.append('</section>')
     out.append('<section id="method"><h2>How to read this page</h2><ul>' + ''.join(f'<li>{_e(r)}</li>' for r in settings['rules']) + '</ul><h3>The states</h3><ul>' + ''.join(f'<li><strong>{_e(s["word"])}.</strong> {_e(s["meaning"])}</li>' for s in settings['states']) + '</ul><h3>The sizes</h3><ul>' +
                ''.join(f'<li><strong>{_e(c["id"].capitalize())}</strong> (weight {c["weight"]}). {_e(c["meaning"])}</li>' for c in settings['complexity']) + '</ul>'
                '<p>This page is written from the plan register kept in the repository (<code>tooling/status/</code>). It has no date because it only changes when the plan does. The results of running the gates are not on it yet.</p>'
