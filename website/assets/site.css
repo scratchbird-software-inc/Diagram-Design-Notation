@@ -850,6 +850,8 @@ details.pg-row[open]>summary{margin-bottom:0}
 .site-language select{max-width:7rem}
 .wordmark .name small{display:none}
 }
+/* The tagline under the name shows whenever the header has room for it; measured at 1280px it clears the menu by more than 200px in English. */
+@media(min-width:1280px) and (max-width:1500px){.wordmark .name{max-width:11.5rem}.wordmark .name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
 /* ===== Design tokens that are not colours (website review, item 10) =====
    Colours live in the theme blocks at the top of this file. Everything else a page needs to size or space itself comes from here,
