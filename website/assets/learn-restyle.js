@@ -25,7 +25,7 @@
         return out.join('\n');
     };
     /** The lines of a view (everything under its `view` line), edited. */
-    const edit = (block, {theme, look, direction, dropBackground}) => {
+    const edit = (block, {theme, look, direction, dropBackground, hideLines}) => {
         let body = block.slice();
         if (!body.some(row => /^    with$/.test(row))) body = ['    with', ...body];
         // A child of `with` is a line with eight spaces; its settings have twelve. Find it, replace the settings it names, add the ones it lacks.
@@ -47,11 +47,13 @@
                 if (key) skipping = keys.includes(key) || remove.includes(key);
                 if (!skipping) rows.push(row);
             }
-            body.splice(found.at + 1, found.stop - found.at - 1, ...Object.entries(settings).map(([key, value]) => '            ' + key + ' "' + value + '"'), ...rows);
+            body.splice(found.at + 1, found.stop - found.at - 1, ...Object.entries(settings).map(([key, value]) => '            ' + key + (typeof value === 'boolean' ? ' ' + value : ' "' + value + '"')), ...rows);
         };
         if (dropBackground) { const found = child('background'); if (found) body.splice(found.at, found.stop - found.at); }
         const style = {}; if (theme) style.theme = theme; if (look) style.look = look;
         if (Object.keys(style).length) set('style', style);
+        // The top line (the banner with the SBN name, the diagram type and the version) and the bottom line (the diagram type) are the view's own furniture.
+        if (hideLines) set('chrome', {banner: false, footer: false});
         if (direction) {
             const found = child('layout'), algorithm = found && body.slice(found.at + 1, found.stop).map(row => /^            algorithm "([^"]*)"$/.exec(row)?.[1]).find(Boolean);
             // A layout that has no direction of its own (organic, auto, none) becomes the layered layout, which runs in the direction asked for.

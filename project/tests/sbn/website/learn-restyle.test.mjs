@@ -35,3 +35,12 @@ test('a setting that is not asked for is left as written, and a missing view is 
     assert.match(looked, /style\n            look "handdrawn"/);
     assert.match(looked, /background\n            color/, 'the background is kept unless asked to go');
 });
+
+test('hideLines turns the banner and the footer of the view off and touches nothing else', () => {
+    const out = block(restyleView(erd, 'erd', {hideLines: true}), 'erd');
+    assert.match(out, /chrome\n            banner false\n            footer false/);
+    assert.equal(restyleView(erd, 'erd', {hideLines: true}).replace(out, ''), erd.replace(block(erd, 'erd'), ''));
+    // Asked twice, it is still one chrome block.
+    const twice = restyleView(restyleView(erd, 'erd', {hideLines: true}), 'erd', {hideLines: true});
+    assert.equal(twice.split('banner false').length - 1, 1);
+});
