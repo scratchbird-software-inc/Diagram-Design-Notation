@@ -1,0 +1,162 @@
+{
+ "id": "documents",
+ "title": "Documents and languages",
+ "summary": "Teaching pages, reference, the wiki and translations.",
+ "items": [
+  {
+   "id": "doc-teaching",
+   "label": "Teaching page for every diagram type, at grade 7",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Five pages exist today (flowcharts, database tables, project schedules, organisation charts, bar/line/pie charts).",
+   "source": "owner direction 2026-12-15",
+   "gates": [
+    "g-readability"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "doc-reference",
+   "label": "Reference and lesson pages",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "The lessons and reference pages are English only today.",
+   "source": "proposed",
+   "gates": [
+    "g-website"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "doc-wiki",
+   "label": "The wiki",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Rebuilt from the site; pushing it needs the owner's fresh yes each time.",
+   "source": "proposed",
+   "gates": [
+    "g-wiki"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "doc-translations",
+   "label": "Sixteen language packs",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Machine drafts until a native speaker reviews them. Only the interface and the teaching pages are translated today.",
+   "source": "owner direction 2026-12-13",
+   "gates": [
+    "g-translations"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "doc-native-review",
+   "label": "Native review of each language",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "No language has been reviewed by a person.",
+   "source": "proposed",
+   "gates": [
+    "g-translations"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "doc-licences",
+   "label": "Licence split and notices",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "PostgreSQL License for the notation and how-to docs; everything else GPL-2.0-or-later.",
+   "source": "owner direction 2026-12-13",
+   "gates": [
+    "g-licence-split"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "doc-diagram-text-translation",
+   "label": "Translate the text inside the diagrams",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "So that although SBN is English-based, people can read the example output diagrams in their own language. Release not stated by the owner; placed in 1.0.0 as the first release, for the owner to confirm.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-diagram-translation"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "doc-keyword-guide",
+   "label": "Explain every SBN keyword and command in each language",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "So that each person understands what each English command means. Release not stated by the owner; placed in 1.0.0 as the first release, for the owner to confirm.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-keyword-guide"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "doc-ai-reference",
+   "label": "Reference document for AI, easy to use",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "A document that lets an AI write and read SBN correctly. Owner: part of v1.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-ai-reference"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "doc-profile-index-complete",
+   "label": "The profile coverage index lists every profile",
+   "milestone": "1.0.0",
+   "complexity": "simple",
+   "state": "missing",
+   "note": "docs/SBN/PROFILE-COVERAGE.md says it covers all adopted profiles but lists only 187 of 249.",
+   "source": "found while making this register",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": false,
+   "evidence": [
+    {
+     "file": "docs/SBN/PROFILE-COVERAGE.md",
+     "text": "The complete distribution contains all",
+     "hash": "8ca5efa3a0a22415"
+    }
+   ]
+  }
+ ]
+}

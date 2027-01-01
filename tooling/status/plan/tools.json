@@ -1,0 +1,209 @@
+{
+ "id": "tools",
+ "title": "Tools",
+ "summary": "The programs a person uses, and the command-line tools and libraries planned for later releases.",
+ "items": [
+  {
+   "id": "tool-viewer",
+   "label": "Viewer (proof of concept, browser)",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Draws a diagram in the browser.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-designer",
+   "label": "Designer (proof of concept, browser)",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Visual editor; the source text is the truth.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-designer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-verifier",
+   "label": "Verifier (proof of concept, browser)",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Checks a file and says what is wrong and where.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-verifier"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-converter",
+   "label": "Converter (proof of concept, browser)",
+   "milestone": "1.0.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Turns other formats into SBN and back.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-converters"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-cli-render-one",
+   "label": "Command-line: one vector or image file, with output size",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Which formats and sizes is still to be agreed.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-cli-determinism",
+    "g-cli-sizes"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-cli-render-batch",
+   "label": "Command-line: batch of vector or image files, with output sizes",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Same bytes as the single form for the same input.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-cli-determinism",
+    "g-cli-sizes"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-libraries",
+   "label": "Libraries for other programming languages",
+   "milestone": "1.2.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Which languages is still to be agreed.",
+   "source": "owner direction 2027-01-01",
+   "gates": [
+    "g-lib-conformance",
+    "g-lib-packaging"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-sbna-third-party",
+   "label": "SBNA support in third-party projects",
+   "milestone": "1.2.0",
+   "complexity": "simple",
+   "state": "unjudged",
+   "note": "Outside our control, so no gate can test it. Listed so it is not forgotten.",
+   "source": "owner direction 2027-01-01",
+   "gates": [],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  },
+  {
+   "id": "tool-cli-convert-mermaid",
+   "label": "Command-line converter: Mermaid",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "The browser converter reads Mermaid flowcharts, sequence, class, state and ER diagrams. Which directions the command line offers is still to be agreed.",
+   "source": "owner direction 2027-01-01; formats from the earlier importer survey",
+   "gates": [
+    "g-converters",
+    "g-cli-errors"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "tool-cli-convert-dot",
+   "label": "Command-line converter: Graphviz DOT",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Planned importer.",
+   "source": "owner direction 2027-01-01; formats from the earlier importer survey",
+   "gates": [
+    "g-converters",
+    "g-cli-errors"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "tool-cli-convert-plantuml",
+   "label": "Command-line converter: PlantUML (common subset)",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Planned importer.",
+   "source": "owner direction 2027-01-01; formats from the earlier importer survey",
+   "gates": [
+    "g-converters",
+    "g-cli-errors"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "tool-cli-convert-structurizr",
+   "label": "Command-line converter: Structurizr DSL",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Planned importer.",
+   "source": "owner direction 2027-01-01; formats from the earlier importer survey",
+   "gates": [
+    "g-converters",
+    "g-cli-errors"
+   ],
+   "accepted": false
+  },
+  {
+   "id": "tool-cli-convert-others",
+   "label": "Command-line converters for the other formats the browser converter reads",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "unjudged",
+   "note": "Which formats, and which directions (to and from), is still to be agreed.",
+   "source": "owner direction 2027-01-01; formats from the earlier importer survey",
+   "gates": [
+    "g-converters",
+    "g-cli-errors"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   }
+  }
+ ]
+}
