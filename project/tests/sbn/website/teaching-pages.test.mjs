@@ -20,7 +20,7 @@ test('every teaching page has each part of the plan and each part has an explana
     for (const entry of data.pages) {
         const html = page(entry);
         for (const heading of ['What it is', 'Why people use it', 'How to make one', 'The parts of the picture', 'A worked example', 'When to pick something else', 'For people who write SBN'])
-            assert.ok(html.includes(`<h2>${heading}</h2>`), `${entry.slug}: ${heading}`);
+            assert.match(html, new RegExp(`<h2[^>]*>${heading}</h2>`), `${entry.slug}: ${heading}`);
         assert.ok(entry.steps.length >= 4 && entry.parts.length >= 3 && entry.walkthrough.length >= 2 && entry.instead.length >= 1, entry.slug);
         for (const part of entry.parts) assert.ok(part.name && part.represents.length > 20 && part.use.length > 20, `${entry.slug}: ${part.name} says what it represents and how to use it`);
         assert.equal(html.split('class="learn-part"').length - 1, entry.parts.length, `${entry.slug}: every part is on the page`);
