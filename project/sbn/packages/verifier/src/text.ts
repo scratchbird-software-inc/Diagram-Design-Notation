@@ -7,7 +7,7 @@ export interface VerifyTextOptions extends Partial<VerifyOptions> {
     /** The verifier to use; by default the edition's profile packs. */
     readonly verifier?: Verifier;
 }
-const companion = /^﻿?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?sbn[an]-next-1/;
+const companion = /^﻿?(?:\s*(?:\/\/.*)?\n)*\s*version\s+["']?sbn[an]_v1\.00/;
 
 /** One text becomes `main.sbnd`; with several files the entry is the first SBN file (not an SBNA/SBNN companion). */
 export function createSourceSet(input: TextInput, entry?: FileId): SourceSet {

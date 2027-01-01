@@ -25,7 +25,7 @@ test('data families import only their own drawing engines',()=>{
 });
 test('missing presentation families remain unavailable until explicitly installed',async()=>{
  const native=await load('presentation/src/native.js');
- assert.deepEqual([...native.availableProjectionProfiles].sort(),['concept.map@1','sbn@1','mindmap.basic@1','table.records@1']);
+ assert.deepEqual([...native.availableProjectionProfiles].sort(),['concept.map@1','mindmap.basic@1','sbn@1','table.records@1']);
  const {resolveProperties}=await load('defaults/src/index.js');
  const fixture=dataProfileFixture('chart.arc@1'),snapshot=fixture.snapshot,options={resolve:(target,context)=>resolveProperties(snapshot,target,context)};
  const missing=native.projectSnapshot(snapshot,options);
