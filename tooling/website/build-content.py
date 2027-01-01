@@ -91,7 +91,8 @@ CONVERTERS = [
 # ---- Translatable page text. Every plain-text block of the pages listed in TRANSLATED is tagged with a key made from its
 # English text, and the English is collected into project/sbn/assets/languages/en/content.json, the source translators work
 # from. Without a translation (or without JavaScript) the English in the page is what shows. ----
-TRANSLATED = {'index.html', 'features/index.html', 'faq/index.html', 'download/index.html', 'license/index.html', 'projects/index.html', 'contact/index.html', 'gallery/index.html', 'guide/quick-start.html', 'guide/free-fonts-and-icons.html'}
+TRANSLATED = {'index.html', 'features/index.html', 'faq/index.html', 'download/index.html', 'license/index.html', 'projects/index.html', 'contact/index.html', 'gallery/index.html', 'guide/quick-start.html', 'guide/free-fonts-and-icons.html', 'guide/learn/index.html'}
+TRANSLATED |= {'guide/learn/' + _slug + '.html' for _slug in ('flowchart', 'database-tables', 'project-schedule', 'org-chart', 'bar-line-pie-charts')}
 PAGE_TEXT = {}
 _LEAF_TAGS = 'p|h1|h2|h3|h4|li|td|th|small|summary|figcaption|dt|dd|blockquote'
 _BLOCK = re.compile(r'<(?:p|ul|ol|div|section|table|li|h[1-6]|article|figure|pre|details|nav|form|tr|tbody|thead|blockquote|dl|dt|dd|header|footer|main|aside|iframe|select|label)\b', re.I)
@@ -135,6 +136,13 @@ def mark_translatable(body):
         position = start.end()
     out.append(body[position:])
     return ''.join(out)
+
+
+def _tr(text, attribute='html'):
+    """A text outside the leaf blocks (a card title, a picture's description) keyed like the blocks are, so the catalogue collects it."""
+    key = content_key(text)
+    PAGE_TEXT[key] = text
+    return f'data-sbn-i18n-{attribute}="{key}"'
 
 
 def _inline_logo():
@@ -757,7 +765,7 @@ def _teach_shown(entry):
     return next(x for x in _cat['profiles'] if x['id'] == entry['profile'])
 
 
-_THEMES = [('', 'As drawn in the example'), ('default', 'Default'), ('base', 'Base'), ('dark', 'Dark'), ('forest', 'Forest'), ('neutral', 'Neutral'), ('night', 'Night')]
+_THEMES = [('', 'as-drawn'), ('default', 'default'), ('base', 'base'), ('dark', 'dark'), ('forest', 'forest'), ('neutral', 'neutral'), ('night', 'night')]
 
 
 def _teach_live(entry, shown):
@@ -765,15 +773,20 @@ def _teach_live(entry, shown):
     live = entry['live']
     source = (ROOT / live['source']).read_text(encoding='utf-8')
     options = lambda items: ''.join(f'<option value="{esc(v)}">{esc(label)}</option>' for v, label in items)
+    L = lambda key: f'<span {K("web.learn." + key)}>{T("web.learn." + key)}</span>'
+    options = lambda group, items: ''.join(f'<option value="{esc(v)}" {K("web.learn." + group + "." + k)}>{T("web.learn." + group + "." + k)}</option>' for v, k in items)
+    direction = ('<label>' + L('direction') + f' <select data-learn="direction">{options("direction", [("", "as-drawn"), ("right", "right"), ("down", "down")])}</select></label>') if live.get('orientation') else ''
     controls = ('<div class="learn-controls" hidden>'
-                f'<label>Colour scheme <select data-learn="theme">{options(_THEMES)}</select></label>'
-                f'<label>Style <select data-learn="look">{options([("", "Regular"), ("handdrawn", "Sketch")])}</select></label>'
-                + (f'<label>Direction <select data-learn="direction">{options([("", "As drawn in the example"), ("right", "Landscape (left to right)"), ("down", "Portrait (top to bottom)")])}</select></label>' if live['orientation'] else '')
-                + '<span class="learn-buttons"><button type="button" data-learn="smaller">Smaller</button><button type="button" data-learn="larger">Larger</button><button type="button" data-learn="reset">Reset</button></span>'
-                '<span class="learn-status" role="status" aria-live="polite" data-learn="status"></span></div>')
+                + '<label>' + L('theme') + f' <select data-learn="theme">{options("theme", _THEMES)}</select></label>'
+                + '<label>' + L('look') + f' <select data-learn="look">{options("look", [("", "regular"), ("handdrawn", "sketch")])}</select></label>'
+                + direction
+                + '<span class="learn-buttons">' + ''.join(f'<button type="button" data-learn="{n}" {K("web.learn." + n)}>{T("web.learn." + n)}</button>' for n in ('smaller', 'larger', 'reset')) + '</span>'
+                '<span class="learn-status" role="status" aria-live="polite" data-learn="status"></span>'
+                f'<span hidden data-learn-msg="drawing" {K("web.learn.drawing")}>{T("web.learn.drawing")}</span><span hidden data-learn-msg="error" {K("web.learn.error")}>{T("web.learn.error")}</span></div>')
     payload = json.dumps({'entry': Path(live['source']).name, 'view': live['view'], 'text': source}).replace('<', '\\u003c')
-    return (f'<figure class="learn-live" data-learn-live>{controls}<div class="pg-sheet learn-frame"><img src="../../{shown["svg"]}" alt="{esc(shown["name"])}: {esc(shown["summary"])}"></div>'
-            f'<figcaption>{esc(shown["name"])}. Change the colours, the style or the direction, or drag the corner to change the size.</figcaption>'
+    alt = f'{shown["name"]}: {shown["summary"]}'
+    return (f'<figure class="learn-live" data-learn-live>{controls}<div class="pg-sheet learn-frame"><img src="../../{shown["svg"]}" alt="{esc(alt)}" {_tr(alt, "alt")}></div>'
+            '<figcaption>Change the colours, the style or the direction, or drag the corner to change the size.</figcaption>'
             f'<script type="application/json" id="learn-source">{payload}</script></figure>')
 
 
@@ -804,7 +817,7 @@ for _entry in _TEACH['pages']:
             + '<section><h2>When to pick something else</h2><ul>' + _instead + '</ul></section>'
             + f'<section><h2>For people who write SBN</h2><p>The exact rules for this picture are in the <a href="../../reference/profiles/{slug(_entry["profile"])}.html">reference page for <code>{esc(_entry["profile"])}</code></a>.</p></section>')
     page('guide/learn/' + _entry['slug'] + '.html', _entry['title'], body, active='Guide', scripts=PAGE_SCRIPTS + ('assets/learn-restyle.js', 'assets/learn-live.js'))
-_cards = ''.join(f'<li><a class="pg-lcard" href="{x["slug"]}.html"><span class="pg-thumb"><img src="../../{_teach_shown(x)["svg"]}" alt="" loading="lazy"></span><span class="pg-lbody"><span class="pg-ltitle">{esc(x["title"])}</span><span class="pg-lwhat">{esc(x["lead"])}</span></span></a></li>' for x in _TEACH['pages'])
+_cards = ''.join(f'<li><a class="pg-lcard" href="{x["slug"]}.html"><span class="pg-thumb"><img src="../../{_teach_shown(x)["svg"]}" alt="" loading="lazy"></span><span class="pg-lbody"><span class="pg-ltitle" {_tr(x["title"])}>{esc(x["title"])}</span><span class="pg-lwhat" {_tr(x["lead"])}>{esc(x["lead"])}</span></span></a></li>' for x in _TEACH['pages'])
 page('guide/learn/index.html', 'New to diagrams?', '<p class="breadcrumbs"><a href="../index.html">Field guide</a></p>' + heading('New to diagrams? Start here.', 'Each page explains one kind of diagram in plain words: what it is, why people use it, how to make one and what each part means.', 'Plain words')
      + '<div class="pg-guide"><ul class="pg-lcards">' + _cards + '</ul></div>', active='Guide')
 
