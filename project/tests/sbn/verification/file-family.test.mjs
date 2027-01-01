@@ -19,7 +19,7 @@ test('each family member is named by its version line', () => {
     const result = decodeSources(set('main.sbnd', file('main.sbnd', main), file('notes.sbnn', 'version sbnn_v1.00\n'), file('motion.sbna', 'version sbna_v1.00\n')));
     assert.deepEqual(codes(result).filter(c => c.startsWith('version.') || c.startsWith('family.')), []);
     assert.deepEqual(result.normalized.files.map(f => f.document.version), ['sbnd_v1.00', 'sbnn_v1.00', 'sbna_v1.00']);
-    assert.ok(codes(decodeSources(set('main.sbnd', file('main.sbnd', 'version ddnx-next-1\n')))).includes('version.unsupported'));
+    assert.ok(codes(decodeSources(set('main.sbnd', file('main.sbnd', 'version sbnx_v1.00\n')))).includes('version.unsupported'));
 });
 
 test('a companion file is opened through an SBN file, never on its own', () => {
