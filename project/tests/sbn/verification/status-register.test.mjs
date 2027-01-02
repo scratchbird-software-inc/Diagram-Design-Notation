@@ -127,7 +127,7 @@ test('everything that exists belongs to an item, and an issue is complete', () =
     const lost = clone(loadRegister());
     for (const area of lost.areas) for (const item of area.items) if (item.covers) item.covers = item.covers.filter(g => !matcher(g)('project/tests/sbn/website/wiki.test.mjs'));
     assert.match(validate(lost).join('\n'), /wiki\.test\.mjs belongs to no item/);
-    const wrong = clone(loadRegister()); wrong.issues[0].items = ['no-such-item']; wrong.issues[1].state = 'closed';
+    const wrong = clone(loadRegister()); wrong.issues[0].items = ['no-such-item']; wrong.issues[1].state = 'closed'; delete wrong.issues[1].closed;
     assert.match(validate(wrong).join('\n'), /names the item no-such-item/);
     assert.match(validate(wrong).join('\n'), /closed with the day and what closed it/);
 });

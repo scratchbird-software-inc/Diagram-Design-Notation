@@ -30,14 +30,6 @@ export function schemaProfiles(root = ROOT) {
     cache.set(root, ids);
     return ids;
 }
-function coverageRows(root) {
-    const rows = {};
-    for (const line of readFileSync(join(root, 'docs/SBN/PROFILE-COVERAGE.md'), 'utf8').split('\n')) {
-        const m = /^\| `([^`]+)` \| ([a-z-]+) \| (\d+) \| (\d+) \|/.exec(line);
-        if (m) rows[m[1]] = { projection: m[2] };
-    }
-    return rows;
-}
 /** The facts that can be read from files, not judged. */
 export function facts(id, root = ROOT, gallery = galleryById(root)) {
     return { contract: existsSync(join(root, 'website/reference/profiles', slug(id) + '.html')), example: gallery.has(id) };
@@ -52,9 +44,9 @@ function galleryById(root) {
     return new Map(existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).profiles.map(p => [p.id, p]) : []);
 }
 export function build(root = ROOT, previous = []) {
-    const ids = schemaProfiles(root), rows = coverageRows(root), gallery = galleryById(root), before = new Map(previous.map(i => [i.profile, i]));
+    const ids = schemaProfiles(root), contracts = JSON.parse(readFileSync(join(root, 'standard/codex/profile-contracts.json'), 'utf8')), gallery = galleryById(root), before = new Map(previous.map(i => [i.profile, i]));
     const items = ids.map(id => {
-        const g = gallery.get(id), projection = rows[id]?.projection, old = before.get(id), f = facts(id, root, gallery), hash = definitionHash(id, root);
+        const g = gallery.get(id), projection = contracts[id]?.projection, old = before.get(id), f = facts(id, root, gallery), hash = definitionHash(id, root);
         // The owner reviewed every profile adopted on 2027-01-01 (owner's statement, recorded once). A later change to a definition makes its review stale.
         const reviewed = old?.reviewed ?? { by: 'owner', on: '2027-01-01', source: "owner's statement that every adopted diagram type has been reviewed by a person", hash };
         return {

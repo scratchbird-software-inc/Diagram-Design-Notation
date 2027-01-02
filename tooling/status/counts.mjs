@@ -3,7 +3,8 @@
 //   node tooling/status/counts.mjs --write    write them into the documents
 //   node tooling/status/counts.mjs --check    fail when a document states an old count, or states one without a marker
 // In a document a count stands between two comments, which a reader does not see:  <!--count:profiles-->249<!--/count-->
-// Two longer texts are kept the same way: <!--stability--> (the table made from standard/stability.json) and <!--licence--> (tooling/status/package-licence.md).
+// Three longer texts are kept the same way: <!--stability--> (the table made from standard/stability.json), <!--coverage--> (the row of every
+// diagram type in docs/SBN/PROFILE-COVERAGE.md, made from standard/codex/profile-contracts.json) and <!--licence--> (tooling/status/package-licence.md).
 // :word writes a small number as a word (count:formats.read:word gives "eleven").
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -57,13 +58,19 @@ const NUMBER = `(?:\\d[\\d,]*|${WORDS.slice(2).join('|')})`;
 // What a count of ours looks like: a number, perhaps an adjective, and the thing counted.
 const STATED = new RegExp(`(?<![\\w@.,#/-])${NUMBER}\\**\\s+(?:(?:adopted|bounded|exact|retained|selected|optional|native|supported|public|full|input|example|gallery|conformance|catalogue)\\s+){0,3}(?:profiles?\\s+(?:contracts|scenes|descriptors)|profiles|diagram types|example entries|gallery entries|entries and [\\d,]+ views|examples and [\\d,]+ views|cases, each|cases\\)|cases:|formats\\b|converters\\b|(?:retained )?element roles|(?:retained )?connector roles|relation roles|optional profile packs)`, 'gi');
 
-/** The texts that stand in more than one document, each made from the file that owns it. */
-export function blocks(root = ROOT) {
+let made;
+/** The texts kept between marks, each made from the file that owns it. Made once: the contracts are a large file. */
+export function blocks() {
+    return made ??= makeBlocks(ROOT);
+}
+function makeBlocks(root) {
     const { words, parts } = JSON.parse(readFileSync(join(root, 'standard/stability.json'), 'utf8'));
     const table = ['| Part | Version | State | What to know |', '| --- | --- | --- | --- |', ...parts.map(p => `| [${p.part}](${p.path}) | ${/^[\w.-]+$/.test(p.version) ? `\`${p.version}\`` : p.version} | **${p.state}** | ${p.note} |`), '', ...words.map(w => `- **${w.word}:** ${w.meaning}`)];
-    return { stability: { source: 'standard/stability.json', text: `\n${table.join('\n')}\n` }, licence: { source: 'tooling/status/package-licence.md', text: readFileSync(join(root, 'tooling/status/package-licence.md'), 'utf8').match(/<!--licence-->([\s\S]*)<!--\/licence-->/)[1] } };
+    const contracts = JSON.parse(readFileSync(join(root, 'standard/codex/profile-contracts.json'), 'utf8'));
+    const rows = ['| Profile | Projection | Primary roles | Relation roles | Bounded contract |', '| --- | --- | ---: | ---: | --- |', ...Object.values(contracts).map(c => `| \`${c.id}\` | ${c.projection} | ${c.primary_palette.length} | ${c.relation_roles.length} | [Scope and exclusions](../../website/reference/profiles/${c.id.replace(/[^A-Za-z0-9]+/g, '-')}.html) |`)];
+    return { coverage: { source: 'standard/codex/profile-contracts.json', text: `\n${rows.join('\n')}\n` }, stability: { source: 'standard/stability.json', text: `\n${table.join('\n')}\n` }, licence: { source: 'tooling/status/package-licence.md', text: readFileSync(join(root, 'tooling/status/package-licence.md'), 'utf8').match(/<!--licence-->([\s\S]*)<!--\/licence-->/)[1] } };
 }
-const BLOCK = /<!--(stability|licence)-->([\s\S]*?)<!--\/\1-->/g;
+const BLOCK = /<!--(stability|coverage|licence)-->([\s\S]*?)<!--\/\1-->/g;
 
 export function documents(root = ROOT) {
     return execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z', '--', '*.md'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\0').filter(f => f && existsSync(join(root, f)) && !DATED.some(d => d.test(f)));

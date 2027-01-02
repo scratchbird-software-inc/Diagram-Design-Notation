@@ -219,26 +219,20 @@
    "label": "The profile coverage index lists every profile",
    "milestone": "1.0.0",
    "complexity": "simple",
-   "state": "missing",
-   "note": "docs/SBN/PROFILE-COVERAGE.md says it covers all adopted profiles but lists only 187 of 249.",
+   "state": "unjudged",
+   "note": "One row for each diagram type, written from the contracts.",
    "source": "found while making this register",
    "gates": [
     "g-profiles"
    ],
    "accepted": false,
-   "evidence": [
-    {
-     "file": "docs/SBN/PROFILE-COVERAGE.md",
-     "text": "The complete distribution contains all",
-     "hash": "9a7b23992498f6d1"
-    }
-   ],
    "built": {
-    "state": "partly",
-    "basis": "lists 187 of 249 diagram types"
+    "state": "yes",
+    "basis": "written by tooling/status/counts.mjs and compared in project/tests/sbn/verification/documents.test.mjs"
    },
    "covers": [
-    "docs/SBN/PROFILE-COVERAGE.md"
+    "docs/SBN/PROFILE-COVERAGE.md",
+    "tooling/status/counts.mjs"
    ]
   },
   {

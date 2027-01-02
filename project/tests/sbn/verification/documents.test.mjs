@@ -30,6 +30,13 @@ test('the converters the page lists are the formats the converter pack reads', (
     assert.equal(list.split('\n').filter(l => /^\s*\(/.test(l)).length, counts['formats.read'].value);
 });
 
+test('the coverage page has one row for every diagram type, and each row leads to a page that exists', () => {
+    const rows = [...text('docs/SBN/PROFILE-COVERAGE.md').matchAll(/^\| `([^`]+@\d+)` \|.*\]\(([^)]+)\) \|$/gm)];
+    assert.deepEqual(rows.map(r => r[1]).sort(), Object.keys(JSON.parse(text('standard/codex/profile-contracts.json'))).sort());
+    for (const [, id, link] of rows) assert.ok(existsSync(resolve(ROOT, 'docs/SBN', link)), `${id}: ${link}`);
+    assert.equal(read('docs/SBN/PROFILE-COVERAGE.md', text('docs/SBN/PROFILE-COVERAGE.md').replace(/^\| `doc\.howto@1`.*\n/m, ''), counts).problems.length, 1);
+});
+
 test('the stability table gives the versions the project really has, and stands in the standard', () => {
     const { words, parts } = JSON.parse(text('standard/stability.json')), version = Object.fromEntries(parts.map(p => [p.id, p.version]));
     for (const p of parts) { assert.ok(words.some(w => w.word === p.state), `${p.id}: ${p.state} is not explained`); assert.ok(existsSync(resolve(ROOT, 'standard', p.path)), p.path); }
