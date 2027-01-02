@@ -12,6 +12,7 @@
     "bootstrap": "node tooling/bootstrap/bootstrap.mjs",
     "bootstrap:browser": "node tooling/browser/bootstrap.mjs",
     "check": "node tooling/workspace/run.mjs check",
+    "status:report": "node tooling/workspace/run.mjs status:report",
     "build": "node tooling/workspace/run.mjs build:sbn",
     "build:website": "node tooling/workspace/run.mjs build:sbn:website",
     "build:wiki": "python3 tooling/wiki/build-wiki.py",

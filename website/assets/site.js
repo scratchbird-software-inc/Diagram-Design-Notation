@@ -44,7 +44,7 @@
             const text = messages[element.dataset.sbnI18nHtml], params = element.dataset.sbnParams ? JSON.parse(element.dataset.sbnParams) : undefined;
             element.innerHTML = text === undefined ? element.dataset.sbnDefaultHtml : params ? text.replace(/\{(\w+)\}/g, (whole, name) => name in params ? String(params[name]) : whole) : text;
         }
-        for (const attribute of ['aria-label', 'title', 'alt']) for (const element of document.querySelectorAll(`[data-sbn-i18n-${attribute}]`)) {
+        for (const attribute of ['aria-label', 'title', 'alt', 'placeholder']) for (const element of document.querySelectorAll(`[data-sbn-i18n-${attribute}]`)) {
             const store = 'sbnDefault' + attribute.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
             if (element.dataset[store] === undefined) element.dataset[store] = element.getAttribute(attribute) || '';
             element.setAttribute(attribute, messages[element.getAttribute(`data-sbn-i18n-${attribute}`)] ?? element.dataset[store]);

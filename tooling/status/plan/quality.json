@@ -8,7 +8,7 @@
    "label": "Measured size and performance budgets",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "Distribution and interaction budgets of the standard, on the pinned reference desktop.",
    "source": "standard/utilities/06-performance-and-acceptance.md",
    "gates": [
@@ -17,14 +17,23 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "only workloads W1 and W2 have been measured"
+   },
+   "covers": [
+    "standard/utilities/06-performance-and-acceptance.md",
+    "standard/utilities/contracts/budgets.json",
+    "project/tests/sbn/browser/performance-observation.mjs"
+   ]
   },
   {
    "id": "q-ceilings",
    "label": "Optimise size ceilings after all types are done",
    "milestone": "1.0.0",
    "complexity": "complex",
-   "state": "unjudged",
+   "state": "missing",
    "note": "The owner raised ceilings temporarily as types were added.",
    "source": "owner direction 2026-12-26",
    "gates": [
@@ -33,20 +42,32 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "starts after all diagram types are done"
+   },
+   "covers": [
+    "standard/utilities/contracts/budgets.json"
+   ]
   },
   {
    "id": "q-a11y",
    "label": "Accessibility checks (keyboard, screen reader, high contrast)",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Never checked screen by screen.",
    "source": "proposed",
    "gates": [
     "g-accessibility"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "nobody has checked it screen by screen"
+   },
+   "covers": []
   },
   {
    "id": "q-per-type-modules",
@@ -62,27 +83,42 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md: 19 optional diagram packs and the role icons load on use"
+   },
+   "covers": [
+    "docs/SBN/MODULAR-DISTRIBUTION.md",
+    "project/sbn/packages/profiles/src/shards/**",
+    "project/tests/sbn/browser/modular-loader.browser.mjs",
+    "project/tests/sbn/verification/role-icon-families.test.mjs"
+   ]
   },
   {
    "id": "q-release-notes",
    "label": "Release notes, checksums and a software bill of materials",
    "milestone": "1.0.0",
    "complexity": "moderate",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Proposed; each release ships with them.",
    "source": "proposed",
    "gates": [
     "g-deploy-ready"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "only the changelog exists"
+   },
+   "covers": []
   },
   {
    "id": "q-patch-process",
    "label": "Patch releases",
    "milestone": "patch",
    "complexity": "moderate",
-   "state": "unjudged",
+   "state": "missing",
    "note": "A patch adds a failing-then-passing test and runs the whole chain.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -91,14 +127,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "starts with the first release"
+   },
+   "covers": []
   },
   {
    "id": "q-old-names",
    "label": "No old project name, extension or private path anywhere",
    "milestone": "1.0.0",
    "complexity": "moderate",
-   "state": "unjudged",
+   "state": "partly",
    "note": "The rename to ScratchBird Notation is merged; this keeps it that way in files, pages and the wiki.",
    "source": "owner direction 2026-12-31",
    "gates": [
@@ -107,7 +148,15 @@
    "accepted": {
     "by": "owner",
     "on": "2026-12-31"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "the rename is merged; no test scans every file for the old names"
+   },
+   "covers": [
+    "website/index.html",
+    "project/tests/sbn/website/public-identity.test.mjs"
+   ]
   }
  ]
 }

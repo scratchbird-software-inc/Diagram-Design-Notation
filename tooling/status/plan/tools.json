@@ -5,7 +5,7 @@
  "items": [
   {
    "id": "tool-viewer",
-   "label": "Viewer (proof of concept, browser)",
+   "label": "Viewer (reference implementation, browser)",
    "milestone": "1.0.0",
    "complexity": "major",
    "state": "unjudged",
@@ -17,11 +17,22 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/utilities/02-viewer.md",
+    "project/sbn/packages/{viewer,standalone}/**",
+    "project/tests/sbn/browser/{standalone,ux-viewer,viewer-verification,diagram-only,drawers,live-source}.browser.mjs",
+    "project/tests/sbn/browser/{standalone-viewport,live-save-wait}.test.mjs",
+    "project/tests/sbn/verification/{gantt-session,group-toggle}.test.mjs"
+   ]
   },
   {
    "id": "tool-designer",
-   "label": "Designer (proof of concept, browser)",
+   "label": "Designer (reference implementation, browser)",
    "milestone": "1.0.0",
    "complexity": "major",
    "state": "unjudged",
@@ -33,11 +44,21 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/utilities/03-visual-designer.md",
+    "project/sbn/packages/designer/**",
+    "project/tests/sbn/browser/{designer-menus,ux-designer,new-diagram,palette-shapes,resize-elements,relation-menu,standard-dialogs,panel-resize,floating-settings,modern-ui,sbn-types,properties}.browser.mjs",
+    "project/tests/sbn/browser/designer-clipboard.test.mjs"
+   ]
   },
   {
    "id": "tool-verifier",
-   "label": "Verifier (proof of concept, browser)",
+   "label": "Verifier (reference implementation, browser)",
    "milestone": "1.0.0",
    "complexity": "major",
    "state": "unjudged",
@@ -49,11 +70,23 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/utilities/04-verifier.md",
+    "project/sbn/packages/verifier/**",
+    "project/tests/sbn/browser/api-helpers.browser.mjs",
+    "project/tests/sbn/browser/{matrix,timeline,map,panel}-diagnostics.browser.mjs",
+    "project/tests/sbn/verification/verification.test.mjs",
+    "project/tests/sbn/verification/{matrix,timeline,map,panel,table}-diagnostics.test.mjs"
+   ]
   },
   {
    "id": "tool-converter",
-   "label": "Converter (proof of concept, browser)",
+   "label": "Converter (reference implementation, browser)",
    "milestone": "1.0.0",
    "complexity": "major",
    "state": "unjudged",
@@ -65,14 +98,26 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "ten formats are read; BCF, IDS and event logs are also written"
+   },
+   "covers": [
+    "standard/utilities/converters.md",
+    "project/sbn/packages/convert/**",
+    "project/tests/sbn/verification/*-{import,convert}.test.mjs",
+    "project/tests/sbn/verification/{zip,eventlog}.test.mjs",
+    "project/tests/sbn/browser/converter-*.browser.mjs",
+    "project/tests/sbn/browser/mermaid-import.browser.mjs"
+   ]
   },
   {
    "id": "tool-cli-render-one",
    "label": "Command-line: one vector or image file, with output size",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Which formats and sizes is still to be agreed.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -82,14 +127,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "no command-line renderer exists"
+   },
+   "covers": []
   },
   {
    "id": "tool-cli-render-batch",
    "label": "Command-line: batch of vector or image files, with output sizes",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Same bytes as the single form for the same input.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -99,14 +149,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "no command-line renderer exists"
+   },
+   "covers": []
   },
   {
    "id": "tool-libraries",
    "label": "Libraries for other programming languages",
    "milestone": "1.2.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Which languages is still to be agreed.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -116,84 +171,130 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
   },
   {
    "id": "tool-sbna-third-party",
    "label": "SBNA support in third-party projects",
    "milestone": "1.2.0",
    "complexity": "simple",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Outside our control, so no gate can test it. Listed so it is not forgotten.",
    "source": "owner direction 2027-01-01",
    "gates": [],
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "outside this project"
+   },
+   "covers": []
   },
   {
    "id": "tool-cli-convert-mermaid",
    "label": "Command-line converter: Mermaid",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "The browser converter reads Mermaid flowcharts, sequence, class, state and ER diagrams. Which directions the command line offers is still to be agreed.",
    "source": "owner direction 2027-01-01; formats from the earlier importer survey",
    "gates": [
     "g-converters",
     "g-cli-errors"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "partly",
+    "basis": "sbn-convert.mjs reads this from the command line; it writes only SBN, BCF, IDS and event logs"
+   },
+   "covers": [
+    "standard/utilities/converters.md",
+    "project/sbn/packages/convert/**",
+    "project/tests/sbn/browser/converter-cli.browser.mjs"
+   ]
   },
   {
    "id": "tool-cli-convert-dot",
    "label": "Command-line converter: Graphviz DOT",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
-   "note": "Planned importer.",
+   "state": "partly",
+   "note": "The command-line converter reads it today. Which directions the release offers is still to be agreed.",
    "source": "owner direction 2027-01-01; formats from the earlier importer survey",
    "gates": [
     "g-converters",
     "g-cli-errors"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "partly",
+    "basis": "sbn-convert.mjs reads this from the command line; it writes only SBN, BCF, IDS and event logs"
+   },
+   "covers": [
+    "standard/utilities/converters.md",
+    "project/sbn/packages/convert/**",
+    "project/tests/sbn/browser/converter-cli.browser.mjs"
+   ]
   },
   {
    "id": "tool-cli-convert-plantuml",
    "label": "Command-line converter: PlantUML (common subset)",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
-   "note": "Planned importer.",
+   "state": "partly",
+   "note": "The command-line converter reads it today. Which directions the release offers is still to be agreed.",
    "source": "owner direction 2027-01-01; formats from the earlier importer survey",
    "gates": [
     "g-converters",
     "g-cli-errors"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "partly",
+    "basis": "sbn-convert.mjs reads this from the command line; it writes only SBN, BCF, IDS and event logs"
+   },
+   "covers": [
+    "standard/utilities/converters.md",
+    "project/sbn/packages/convert/**",
+    "project/tests/sbn/browser/converter-cli.browser.mjs"
+   ]
   },
   {
    "id": "tool-cli-convert-structurizr",
    "label": "Command-line converter: Structurizr DSL",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
-   "note": "Planned importer.",
+   "state": "partly",
+   "note": "The command-line converter reads it today. Which directions the release offers is still to be agreed.",
    "source": "owner direction 2027-01-01; formats from the earlier importer survey",
    "gates": [
     "g-converters",
     "g-cli-errors"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "partly",
+    "basis": "sbn-convert.mjs reads this from the command line; it writes only SBN, BCF, IDS and event logs"
+   },
+   "covers": [
+    "standard/utilities/converters.md",
+    "project/sbn/packages/convert/**",
+    "project/tests/sbn/browser/converter-cli.browser.mjs"
+   ]
   },
   {
    "id": "tool-cli-convert-others",
    "label": "Command-line converters for the other formats the browser converter reads",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "Which formats, and which directions (to and from), is still to be agreed.",
    "source": "owner direction 2027-01-01; formats from the earlier importer survey",
    "gates": [
@@ -203,7 +304,128 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "sbn-convert.mjs reads this from the command line; it writes only SBN, BCF, IDS and event logs"
+   },
+   "covers": [
+    "standard/utilities/converters.md",
+    "project/sbn/packages/convert/**",
+    "project/tests/sbn/browser/converter-cli.browser.mjs"
+   ]
+  },
+  {
+   "id": "adopt-git-hosts",
+   "label": "GitHub and GitLab show SBN in a repository",
+   "milestone": "unscheduled",
+   "complexity": "major",
+   "state": "missing",
+   "note": "Proposed for the adoption plan. Needs the agreement of each host.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "adopt-markdown",
+   "label": "Markdown processors draw SBN blocks",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Proposed for the adoption plan. A block of SBN in a Markdown file becomes a picture.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "adopt-ide",
+   "label": "Editor extensions",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Proposed for the adoption plan. Colouring, checking and a live picture inside code editors.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "adopt-docgen",
+   "label": "Documentation generators",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Proposed for the adoption plan. Plug-ins that draw SBN while a manual is built.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "adopt-jupyter",
+   "label": "Jupyter notebooks",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Proposed for the adoption plan. Show SBN in a notebook cell.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "adopt-ai",
+   "label": "AI applications",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Proposed for the adoption plan. The AI reference exists today; ready-made connections do not.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "adopt-vis-libraries",
+   "label": "Other visualization libraries",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Proposed for the adoption plan. Read SBN and draw it with another library.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
   }
  ]
 }

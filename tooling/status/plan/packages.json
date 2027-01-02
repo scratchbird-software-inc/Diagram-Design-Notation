@@ -8,7 +8,7 @@
    "label": "npm bundles for the 13 packages",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "Today every package is private at version 0.0.0 and none has a command-line program.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -18,14 +18,44 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "the packages build, but every one is private at version 0.0.0 and none has been packed"
+   },
+   "covers": [
+    "project/sbn/packages/*/package.json"
+   ]
+  },
+  {
+   "id": "pkg-licence-notice",
+   "label": "Every npm package makes its licence clear",
+   "milestone": "1.0.0",
+   "complexity": "simple",
+   "state": "partly",
+   "note": "The README of each package starts with the two licences. Still to do: put the licence texts in each packed package.",
+   "source": "website review passed on by the owner, 2027-01-01",
+   "gates": [
+    "g-packages",
+    "g-licence-split"
+   ],
+   "accepted": false,
+   "built": {
+    "state": "partly",
+    "basis": "the READMEs say it, with a test; the packages do not carry the licence texts yet"
+   },
+   "covers": [
+    "tooling/status/package-licence.md",
+    "project/sbn/packages/*/README.md",
+    "project/tests/sbn/verification/documents.test.mjs"
+   ]
   },
   {
    "id": "pkg-deploy-research",
    "label": "Research every possible deployment method",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "Each method assessed for cost, accounts, terms and fit; the result is kept with the plan.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -34,14 +64,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "the research is done and waits for the owner to review it"
+   },
+   "covers": []
   },
   {
    "id": "pkg-deploy-prepare",
    "label": "Prepare each chosen method, with a download page",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Prepared and dry-run only. No publishing and no new account without the owner's fresh yes.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -51,7 +86,12 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "the methods have not been chosen"
+   },
+   "covers": []
   },
   {
    "id": "pkg-offline",
@@ -67,14 +107,27 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/utilities/05-packaging.md",
+    "docs/SBN/MODULAR-DISTRIBUTION.md",
+    "website/download/index.html",
+    "tooling/workspace/sbn-distribution.mjs",
+    "tooling/website/package-modular.py",
+    "project/tests/sbn/distribution/*",
+    "project/tests/sbn/browser/{bundler-runtime,modular,modular-loader,standalone}.browser.mjs"
+   ]
   },
   {
    "id": "pkg-version-scheme",
    "label": "Version scheme primary.release.patch",
    "milestone": "1.0.0",
    "complexity": "simple",
-   "state": "unjudged",
+   "state": "missing",
    "note": "First patch of 1.0.0 is 1.0.1.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -83,14 +136,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "every package is still at 0.0.0"
+   },
+   "covers": []
   },
   {
    "id": "pkg-deploy-methods-decide",
    "label": "Choose the deployment methods to prepare",
    "milestone": "1.0.0",
    "complexity": "moderate",
-   "state": "unjudged",
+   "state": "missing",
    "note": "The research is done and unreviewed; the owner chooses from it. Accounts and publishing stay behind the owner's fresh yes.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -99,7 +157,12 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "a decision for the owner"
+   },
+   "covers": []
   }
  ]
 }

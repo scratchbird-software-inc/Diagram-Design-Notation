@@ -203,7 +203,7 @@ test('the grid panel writes a border style, a dash and the padding of each side'
         const lines = dialog.getByRole('group', {name: 'Borders and padding', exact: true});
         await lines.getByRole('combobox', {name: 'Border style', exact: true}).selectOption('dashed');
         await lines.getByRole('spinbutton', {name: 'Border dash: drawn', exact: true}).fill('4');
-        await lines.getByRole('spinbutton', {name: 'Border dash: left', exact: true}).fill('2');
+        await lines.getByRole('spinbutton', {name: 'Border dash: gap', exact: true}).fill('2');
         await lines.getByRole('combobox', {name: 'Heading rule style', exact: true}).selectOption('dotted');
         await lines.getByRole('spinbutton', {name: 'Padding left', exact: true}).fill('24');
         await lines.getByRole('spinbutton', {name: 'Padding bottom', exact: true}).fill('3');
@@ -218,9 +218,9 @@ test('the grid panel writes a border style, a dash and the padding of each side'
         const again = page.getByRole('dialog', {name: 'Grid settings', exact: true}); await again.waitFor();
         const form = again.getByRole('group', {name: 'Borders and padding', exact: true});
         assert.equal(await form.getByRole('combobox', {name: 'Border style', exact: true}).inputValue(), 'dashed');
-        assert.equal(await form.getByRole('spinbutton', {name: 'Border dash: left', exact: true}).inputValue(), '2');
+        assert.equal(await form.getByRole('spinbutton', {name: 'Border dash: gap', exact: true}).inputValue(), '2');
         assert.equal(await form.getByRole('spinbutton', {name: 'Padding left', exact: true}).inputValue(), '24');
-        await form.getByRole('spinbutton', {name: 'Border dash: left', exact: true}).fill('');
+        await form.getByRole('spinbutton', {name: 'Border dash: gap', exact: true}).fill('');
         await again.getByRole('button', {name: 'Apply', exact: true}).click(); await again.waitFor({state: 'detached'});
         assert.deepEqual((await view(page, 'Plan')).record.projection.options.grid.borders, {style: 'dashed'});
     } finally {await s.close();}

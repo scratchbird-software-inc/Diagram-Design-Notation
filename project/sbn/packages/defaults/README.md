@@ -2,6 +2,17 @@
 
 # SBN defaults
 
+<!--licence-->
+> **Two licences. Check which one you need.**
+>
+> | You want to | Licence |
+> | --- | --- |
+> | Read, write or draw SBN with your own code, made from the [standard](https://github.com/scratchbird-software-inc/ScratchBird-Notation/tree/main/standard) | PostgreSQL License. Your program can use any licence. |
+> | Use this package, or copy code from it | **GPL-2.0-or-later**. Check its conditions before you give others software that contains this code, or put it on a web page: a page sends its code to every visitor. |
+>
+> You do not need this package to use SBN. It is part of the pre-release reference implementation libraries; other implementations are welcome. This README is under the PostgreSQL License. This is not legal advice: if you ship closed-source software, have the GPL checked first. [Full licence map](https://github.com/scratchbird-software-inc/ScratchBird-Notation/blob/main/NOTICE.md).
+<!--/licence-->
+
 This package resolves the adopted `sbnd_v1.00` presentation contract. It retains
 file settings above eligible CSS above versioned standards. File providers run
 from declaring-file defaults through active-workarea defaults, view defaults,
@@ -51,7 +62,7 @@ Style schema. The parser accepts registered virtual hooks/custom properties;
 it does not load resources or implement general DOM CSS.
 
 The maintained `project/tests/CORE02/defaults*.test.mjs` vectors cover all eight
-codex owners, all 224 selected profiles, provider scope, specificity, nullable
+codex owners, all <!--count:profiles-->249<!--/count--> selected profiles, provider scope, specificity, nullable
 and collection semantics, exclusions and source isolation. Run against compiled
 SBN packages with `SBN_BUILD_ROOT` pointing at the checkout's
 `.work/builds/sbn`. Existing verification/profile-family suites retain the

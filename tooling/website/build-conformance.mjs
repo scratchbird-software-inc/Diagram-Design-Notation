@@ -2,9 +2,11 @@
  *  For each case in conformance-cases.mjs: the SBN text (standard/conformance/sbn/), the scene the reference code draws from it
  *  (standard/conformance/scenes/), and the case list (cases.json, index.md). Text widths come from widths.json, the width of every
  *  string the cases ask to measure, in Inter, measured by the browser the reference viewer uses. --measure measures them again
- *  (needs the browser tooling) and rewrites widths.json; --check writes nothing and fails if any file is out of date. */
+ *  (needs the browser tooling) and rewrites widths.json; --check writes nothing and fails if any file is out of date.
+ *  Every case is opened and drawn by itself, so the cases are shared among SBN_PARTS threads (default: up to 4). The output does not depend on how many. */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
+import { isMainThread, parentPort, Worker } from 'node:worker_threads';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
@@ -62,14 +64,15 @@ function sbnText(c, index) {
 
 // ---- drawing -------------------------------------------------------------------------------------------------
 const widthKey = r => `${r.fontKey}|${r.constraints?.size ?? ''}|${r.constraints?.weight ?? 400}|${r.text}`;
+const options = createCompleteRuntimeOptions(), pack = createCompletePresentationPack();
 async function open(text) {
     const files = [{ id: 'main.sbnd', text, revision: '1', encoding: 'utf-8', writable: true }];
-    const runtime = createRuntime(createCompleteRuntimeOptions());
+    const runtime = createRuntime(options);
     const opened = await runtime.open({ entry: 'main.sbnd', files });
     if (!opened.snapshot) throw new Error('invalid SBN: ' + JSON.stringify(opened.diagnostics ?? opened).slice(0, 700) + '\n' + text);
     const decoded = lang.decodeSources({ entry: 'main.sbnd', files });
     const view = decoded.normalized.files[0].document.views.find(v => v.name === "view"); if (!view) throw new Error("no view in:\n" + text + JSON.stringify(decoded.diagnostics ?? decoded.errors ?? Object.keys(decoded)).slice(0, 600));
-    const snapshot = runtime.snapshot(), pack = createCompletePresentationPack(); if (!snapshot) throw new Error("no snapshot for " + text);
+    const snapshot = runtime.snapshot(); if (!snapshot) throw new Error("no snapshot for " + text);
     const profile = view?.profile ?? 'sbn@1';
     const definition = pack.registrations.projections.find(p => p.id === getProfile(profile).projection);
     return { runtime, snapshot, definition, view };
@@ -129,15 +132,36 @@ async function measureInBrowser(list) {
     await browser.close(); rmSync(dir, { recursive: true, force: true });
     return { version, flags, widths: result };
 }
+// A thread answers two questions about the cases it is given: which strings they measure, and what they draw with the widths known.
+if (!isMainThread) {
+    parentPort.on('message', async ({ task, indices, lookup }) => {
+        const answer = [];
+        for (const i of indices) answer.push([i, task === 'requests' ? await requests(cases[i], texts[i]) : await scene(cases[i], texts[i], lookup)]);
+        parentPort.postMessage(answer);
+    });
+    await new Promise(() => { }); // until the main thread ends it
+}
+const parts = Math.max(1, Number(process.env.SBN_PARTS) || Math.min(4, Math.floor(availableParallelism() / 3)));
+const workers = Array.from({ length: parts }, () => new Worker(fileURLToPath(import.meta.url), { argv: process.argv.slice(2) }));
+/** The answers for these cases, in case order, whichever thread finished first. */
+async function share(task, indices, lookup) {
+    const answers = await Promise.all(workers.map((worker, part) => new Promise((done, fail) => {
+        worker.once('message', answer => { worker.off('error', fail); done(answer); }); worker.once('error', fail);
+        worker.postMessage({ task, indices: indices.filter((_, n) => n % parts === part), lookup });
+    })));
+    const all = answers.flat().sort((a, b) => a[0] - b[0]);
+    if (all.length !== indices.length) throw new Error(`${all.length} of ${indices.length} cases were answered`);
+    return all;
+}
 let widths;
 const needed = new Map();
-for (let i = 0; i < cases.length; i++) for (const r of await requests(cases[i], texts[i])) needed.set(widthKey(r), { fontKey: r.fontKey, size: r.constraints?.size ?? 16, weight: r.constraints?.weight ?? 400, text: r.text });
+for (const [, list] of await share('requests', cases.map((_, i) => i))) for (const r of list) needed.set(widthKey(r), { fontKey: r.fontKey, size: r.constraints?.size ?? 16, weight: r.constraints?.weight ?? 400, text: r.text });
 const scenes = new Map();
 /** Draw every case with the widths known; returns the strings the drawing measured that have no width (a wrap probe that the real widths made necessary). */
 const incomplete = new Set(cases.map((_, i) => i));
 async function renderAll(lookup) {
     const missing = new Map();
-    for (const i of [...incomplete]) { const r = await scene(cases[i], texts[i], lookup); scenes.set(i, r.items); if (r.missing.size) { for (const [k, v] of r.missing) missing.set(k, v); } else incomplete.delete(i); }
+    for (const [i, r] of await share('draw', [...incomplete], lookup)) { scenes.set(i, r.items); if (r.missing.size) { for (const [k, v] of r.missing) missing.set(k, v); } else incomplete.delete(i); }
     return missing;
 }
 function widthKey2(r) { return `${r.fontKey}|${r.size}|${r.weight}|${r.text}`; }
@@ -165,6 +189,8 @@ if (measureAgain) {
     const missing = await renderAll(lookup);
     if (missing.size) { console.error(`no width for ${JSON.stringify([...missing.keys()][0])} (and ${missing.size - 1} more); run with --measure`); process.exit(1); }
 }
+
+await Promise.all(workers.map(worker => worker.terminate()));
 
 // ---- write ---------------------------------------------------------------------------------------------------
 const files = new Map();

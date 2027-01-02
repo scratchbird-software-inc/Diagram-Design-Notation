@@ -1,5 +1,16 @@
 # SBN runtime and commands
 
+<!--licence-->
+> **Two licences. Check which one you need.**
+>
+> | You want to | Licence |
+> | --- | --- |
+> | Read, write or draw SBN with your own code, made from the [standard](https://github.com/scratchbird-software-inc/ScratchBird-Notation/tree/main/standard) | PostgreSQL License. Your program can use any licence. |
+> | Use this package, or copy code from it | **GPL-2.0-or-later**. Check its conditions before you give others software that contains this code, or put it on a web page: a page sends its code to every visitor. |
+>
+> You do not need this package to use SBN. It is part of the pre-release reference implementation libraries; other implementations are welcome. This README is under the PostgreSQL License. This is not legal advice: if you ship closed-source software, have the GPL checked first. [Full licence map](https://github.com/scratchbird-software-inc/ScratchBird-Notation/blob/main/NOTICE.md).
+<!--/licence-->
+
 This GPL-2.0-or-later package owns the existing local runtime and command service. It implements the adopted utility ABI; the private source publication boundary does not add a second command API or a service transaction protocol.
 
 `createRuntime` retains one committed immutable model snapshot and an independently revisioned editable source buffer. Invalid source stays available with diagnostics while the previous valid snapshot remains visible. Source text and supplied UTF-8 bytes must agree, allowing a leading BOM retained only in the bytes. Input and returned byte buffers are copied. Provider updates copy source, schema and data payloads before asynchronous work, then publish one source/model/data frontier after validation. Cancellation, obsolete work and failed verification leave committed state unchanged.

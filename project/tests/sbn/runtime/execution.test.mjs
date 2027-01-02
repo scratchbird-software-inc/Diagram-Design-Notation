@@ -46,3 +46,16 @@ test('merged registrations are reused until a pack is installed and then include
   assert.deepEqual(second.profiles.map(p => p.id), ['one@1', 'two@1']);
   assert.deepEqual(first.profiles.map(p => p.id), ['one@1'], 'an earlier result is not changed by a later install');
 });
+
+test('a frozen copy is made once for a value that cannot change, and every time for one that can', async () => {
+    const {frozenCopy, freeze} = await import(new URL('../../../../.work/builds/sbn/sbn/packages/execution/src/index.js', import.meta.url));
+    const fixed = Object.freeze({list: Object.freeze([1, Object.freeze({name: 'a'})])}), copy = frozenCopy(fixed);
+    assert.deepEqual(copy, fixed); assert.notEqual(copy, fixed); assert.equal(frozenCopy(fixed), copy); assert.equal(frozenCopy(copy), copy);
+    assert.ok(Object.isFrozen(copy.list[1]));
+    // Frozen outside, open inside: what is inside may change, so an old copy must not come back.
+    const open = Object.freeze({inside: {name: 'a'}}), before = frozenCopy(open); open.inside.name = 'b';
+    assert.equal(before.inside.name, 'a'); assert.equal(frozenCopy(open).inside.name, 'b');
+    assert.equal(Object.isFrozen(open.inside), false, 'the caller\'s own value is left as it was');
+    const loop = {name: 'a'}; loop.self = loop; assert.ok(Object.isFrozen(freeze(loop))); assert.equal(freeze(loop), loop);
+    assert.throws(() => frozenCopy(Object.freeze({get name() { return 'a'; }})), TypeError);
+});

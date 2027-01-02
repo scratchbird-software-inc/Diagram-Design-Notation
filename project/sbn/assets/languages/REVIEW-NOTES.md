@@ -1,4 +1,51 @@
-# Review notes for the machine-drafted website text
+# Review notes for the machine-drafted texts
+
+## Translations of 2027-01-01: what a native reviewer should look at first
+
+Each language was made by machine, whole, from the English of that day, and then read through once by the same machine translator, every text beside its English. **No native speaker has read any of them.** A program checked the placeholders, the markup, the plural forms, that no text is missing and that labels which stand in a picture beside the text are quoted in English. Nothing checked the style, or whether a long text fits its button in every window size. Below are the texts and terms each translator was least sure of.
+
+**In every language**
+- "Appearance" has two meanings: one occurrence of an element in a view (`*.scope.appearance`, `designer.status.noAppearance` and others), and how it looks. The two have different words on purpose.
+- `viewer.analysis.match` runs a decision table, `.null` means "the value is empty" and `.supply` means "give a value".
+- `{outcome}` (`shell.status.verification`, `shell.report.eligible`) and the kind of diagram in `converter.status.converted` and `shell.mermaid.converted` are filled in by the program with an English word. This is a known issue in the status report.
+- "Viewer", "verifier", "float", "fit" and "field guide" have no settled word in most languages.
+- Names of diagram types use the established term of the field. Someone who knows the field should confirm them.
+
+**Czech (`cs`):** „prohlížečka“ (viewer) is close to „prohlížeč“ (web browser); „ověřovač“; „výskyt“ for one occurrence; „upevnění“ for paper attachments; „vraní noha“; `gallery.pdpc.chart`, `gallery.chart.edgebundle`, `.beeswarm`, `.circlepack`; „v posouzení“ for "in review".
+
+**German (`de`):** „Prüfer“ can also be a person; „In Review“ and „Dataset“ stay in English; „Farbschema“ for "theme"; „Vorkommen“ for one occurrence; „Praxisleitfaden“, „Glanzstücke“ (showcase), „Look“; „laut Autorenangabe“; the SysML and DMN names, „Fehlersammelkarte“ and „Kontaktplan“; key names stay "Ctrl" and "Shift".
+
+**Spanish (`es`):** «Guía práctica»; «Reorganizar» (reflow); «Desacoplar» (float); «aparición» and «apariencia» are close; «Explorador» (navigator); «FODA (SWOT)», in Spain DAFO; «proyección solar» (sunburst); «multitáctil»; «compilación de ensayo» (staging build).
+
+**French (`fr`):** « plan de travail » (workarea); « Explorateur »; « Concepteur » can also be a person; « en préversion »; « Standard » for SBN and « norme » for other standards; « Tableau de bord prospectif »; « patte d’oie »; « En révision ».
+
+**Hindi (`hi`):** “उपस्थिति” (one occurrence) can also mean attendance; “प्री-रिलीज़ संदर्भ कार्यान्वयन”; “जाँच संदेश” (diagnostics); “व्यावहारिक गाइड”; the View menu is “देखें” but a view is “व्यू”; “कार्यक्षेत्र”; “चेबोत्को”; “पाँच क्यों ट्री”; “सीमित पूर्णांक”.
+
+**Indonesian (`id`):** “bawaan” stands for both "native" and "default"; “kemunculan” for one occurrence; “mendekati aslinya” (approximated); “Cocokkan masukan”; “Tambatkan” and “Apungkan” (dock and float); “Panduan lapangan”; “kisi”, “inspektur”, “verifikator”; "Field" stays in English.
+
+**Italian (`it`):** «Mini-viste quando sono piccole»; «Aggancia» and «Sganciato»; «Diagramma di interazione generale»; «Derivazione di un dataset»; «zampa di gallina»; «Più di 200 profili ben delimitati»; «Mettiamoci in contatto.».
+
+**Japanese (`ja`):** 表示箇所 (one occurrence); 付属品 (paper attachments); ちょうど 1 and 多 (line ends); 仕様上の取り決め (contract); ネイティブ版; クネビンフレームワーク; フローティング in `c.f6a333b6`.
+
+**Korean (`ko`):** 이 자리의 요소 (one occurrence); 타당성 확인 계획; 행렬 and 매트릭스 are both used; 입력으로 규칙 찾기; 설명 in the tagline; 균형 성과표; 재배치 (reflow); 좁게 and 넉넉하게.
+
+**Punjabi (`pa`):** ਇਹ ਮੌਜੂਦਗੀ (one occurrence), to be looked at first; ਅਣਕੀਤਾ ਕਰੋ (undo); ਵਿਰਾਸਤ ਵਿੱਚ ਲਓ (inherit); ਜਾਂਚ-ਸੁਨੇਹੇ (diagnostics); ਪ੍ਰੀ-ਰਿਲੀਜ਼ ਹਵਾਲਾ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ; ਲੁੱਕ and ਦਿੱਖ; ਅਰਥ ਵਾਲੀ ਰੂਪ-ਰੇਖਾ; people's names are in Gurmukhi.
+
+**Polish (`pl`):** „czytnik” (viewer); „ustawienie wstępne” is long on buttons; „wystąpienie”; „mocowania”; „kurza stopka”; „przedpremierowa implementacja referencyjna”; „metoda diagramowania”; „Ułóż ponownie”; „Stan projektu” could be read as project status; `gallery.chart.sunburst`, `gallery.uml.timing`, `gallery.pdpc.chart`.
+
+**Brazilian Portuguese (`pt-BR`):** SBN is feminine throughout; “versão de homologação” (staging build); “Desencaixar” (float); “Enquadrar” (fit); “explosão solar” (sunburst); “Grafo dirigido por forças”.
+
+**Russian (`ru`):** «представление» (view) is long on buttons; «отображение» for one occurrence; «методология»; «Кто использует» for the label "For"; «Статус проработки»; the Cynefin terms; `gallery.cte.map`, `gallery.chart.edgebundle`.
+
+**Swedish (`sv`):** ”Avbildningens omfattning”; ”Lossa” (float); ”förekomst”; ”Inspektör”; ”förenklat” (approximated); ”Inbyggd / kort”; ”User story map”; ”Atlas över former”.
+
+**Simplified Chinese (`zh-Hans`):** 规则集 (profile); 元素库 (palette); 视图中的这一处 (one occurrence); 门面文件 (facades); UML 轮廓图; BPMN 编排图; 已验收 (accepted); 标记 (token).
+
+**Traditional Chinese (`zh-Hant`):** 規範 (profile); 元素庫 (palette); 符合視窗 is long on buttons; 此處顯示的項目 (one occurrence); 門面模組 (facades); 宣告軌跡分析; 派翠網; 集束連線圖; 代號 (token).
+
+## Older notes
+
+**Superseded (2027-01-01).** On 2027-01-01 the owner directed that the older translations be removed and all sixteen made again from the current English, so every language is a draft again and the sign-offs of 2026-12-27 no longer apply. The notes below are about the removed translations and are kept as a record; keys and wordings they name may no longer exist.
 
 **Sign-off status (2026-12-27).** French (`fr`), German (`de`), Spanish (`es`) and Punjabi (`pa`) were signed off by the owner on 2026-12-27; their `draft` mark is removed from `manifest.json`. Review of the others (`cs`, `hi`, `id`, `it`, `ja`, `ko`, `pl`, `pt-BR`, `ru`, `sv`, `zh-Hans`, `zh-Hant`) is pending; they stay marked as drafts. The notes below were written while all of these were drafts and are kept as the record of what the drafting pass was unsure about.
 

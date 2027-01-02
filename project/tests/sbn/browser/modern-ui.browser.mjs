@@ -79,6 +79,18 @@ test('the host theme parameter leaves document paint and source alone; source vi
     assert.deepEqual(errors, []); assert.deepEqual(network, []);
 });
 
+test('a long message in the bottom bar never pushes the zoom buttons off a narrow screen', async t => {
+    const { page } = await open(t, 'designer', { width: 320, height: 844 }, 'light');
+    for (const [message, saved] of [['Ready', 'Saved'], ['Die Änderungen an diesem Diagramm wurden übernommen.', 'In diesem Browser gespeichert um 12:34:56'], ['Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen', 'Saved in this browser']]) {
+        const edges = await page.evaluate(([message, saved]) => {
+            const bar = document.querySelector('.app-status'), zoom = bar.querySelector('.app-zoom'); zoom.hidden = false;
+            bar.querySelector('.app-status-text').textContent = message;
+            const note = bar.querySelector('.app-saved'); note.hidden = false; note.textContent = saved;
+            return { page: document.documentElement.scrollWidth, zoom: zoom.getBoundingClientRect().right, saved: note.getBoundingClientRect().width };
+        }, [message, saved]);
+        assert.ok(edges.page <= 320 && edges.zoom <= 320 && edges.saved > 0, `${message}: ${JSON.stringify(edges)}`);
+    }
+});
 test('modern shell and floating controls fit narrow viewports in the light look', async t => {
     const { page, network, errors } = await open(t, 'designer', { width: 390, height: 844 }, 'light');
     assert.equal(await page.locator('body').getAttribute('data-sbn-ui-theme'), 'light');

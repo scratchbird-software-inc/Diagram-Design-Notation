@@ -156,4 +156,4 @@ Completion requires:
 6. Required facts, incomplete drafts, fixed profile constraints and transient viewer state cannot be disguised as harmless defaults.
 7. Every included requirement has a file representation without an undocumented reader convention.
 
-The existing shared catalogue contains 262 properties and 550 owner bindings, and the profile pack supplies partial standard overrides for all 151 profiles. Those are inputs to this expansion. This chapter and its two worked override sets establish the required structure; they do not claim that the full per-catalogue/per-role expansion or the entire file contract is already complete.
+The existing shared catalogue contains 262 properties and 550 owner bindings, and the profile pack supplies partial standard overrides for all 151 profiles there were when this was written. Those are inputs to this expansion. This chapter and its two worked override sets establish the required structure; they do not claim that the full per-catalogue/per-role expansion or the entire file contract is already complete.

@@ -1,5 +1,16 @@
 # @sbn/convert
 
+<!--licence-->
+> **Two licences. Check which one you need.**
+>
+> | You want to | Licence |
+> | --- | --- |
+> | Read, write or draw SBN with your own code, made from the [standard](https://github.com/scratchbird-software-inc/ScratchBird-Notation/tree/main/standard) | PostgreSQL License. Your program can use any licence. |
+> | Use this package, or copy code from it | **GPL-2.0-or-later**. Check its conditions before you give others software that contains this code, or put it on a web page: a page sends its code to every visitor. |
+>
+> You do not need this package to use SBN. It is part of the pre-release reference implementation libraries; other implementations are welcome. This README is under the PostgreSQL License. This is not legal advice: if you ship closed-source software, have the GPL checked first. [Full licence map](https://github.com/scratchbird-software-inc/ScratchBird-Notation/blob/main/NOTICE.md).
+<!--/licence-->
+
 Converters from other diagram notations into SBN, and, for IDS 1.0 and event logs, from SBN back out.
 
 **Converters are standalone.** They are not part of the viewer or the designer. They are used in three ways:
@@ -9,7 +20,7 @@ Converters from other diagram notations into SBN, and, for IDS 1.0 and event log
   The report goes to standard error. The format can be left out when the file ends in `.mmd`, `.mermaid`, `.gv`, `.dot`, `.puml`, `.plantuml`, `.dsl`, `.bpmn`, `.graphml`, `.drawio`, `.ids`, `.xes`, `.bcf` or `.bcfzip` (a `.csv` file must be named `csv-events`). Exit status: 0 converted, 1 nothing converted, 2 bad use (including an unknown option), 3 a file could not be read or written. `--help` and `--version` print and exit 0. `--list` shows the notations and Mermaid types.
 - **As an optional pack** (`sbn-convert.js` and `convert/pack.js`) that a page can load. The designer's *File › Import
   from Mermaid…* and `SBN.fromMermaid(text)` use it when it sits beside the designer page, and say so when it does not.
-  `SBN.fromMermaid` is asynchronous because it loads the pack on first use. The other six converters are on the same global with the same behaviour: `SBN.fromDot`, `SBN.fromPlantUml`, `SBN.fromStructurizr`, `SBN.fromBpmn`, `SBN.fromGraphMl` and `SBN.fromDrawio`.
+  `SBN.fromMermaid` is asynchronous because it loads the pack on first use. The other converters on the same global behave the same way: `SBN.fromDot`, `SBN.fromPlantUml`, `SBN.fromStructurizr`, `SBN.fromBpmn`, `SBN.fromGraphMl` and `SBN.fromDrawio`.
 
 This package is the code behind all three: `fromMermaid(text)` is a plain synchronous function.
 
@@ -65,7 +76,7 @@ This package is the code behind all three: `fromMermaid(text)` is a plain synchr
 - The parsers are SBN's own; Mermaid's code is not used.
 - **Where it is available:**
   - in the designer, as *File › Import › From Mermaid…*;
-  - as `SBN.fromMermaid` (and the six other converters) in the designer editions and on the website's designer page;
+  - as `SBN.fromMermaid` (and the other converters on that global) in the designer editions and on the website's designer page;
   - from the package entry.
 
 ## PlantUML
@@ -185,4 +196,4 @@ These are readings the converters had to choose; each is marked here so the owne
 - **Open: owner decision, CSV details.** A `.csv` file is not recognised by its extension (the format is named). Day-first and month-first dates are not read. Times with no zone are read as UTC.
 ## BCF issue packages
 
-`fromBcf(bytes)` reads a BCF 3.0 package (`.bcfzip`, a zip; BCF 2.0 and 2.1 with a note) into a `bim.issues@1` diagram, and `toBcf(sbn, {view})` writes one `bim.issues@1` view as a BCF 3.0 package (`{ bytes, report, topics }`). It is the one converter that works in both directions and takes binary input: `node sbn-convert.mjs bcf issues.bcfzip > issues.sbnd`, and `node sbn-convert.mjs --to bcf issues.sbnd --out issues.bcfzip` (the bytes go to `--out` only). The converter page opens a `.bcfzip` as bytes and offers the export as a download. Viewpoints (camera data, snapshot images), labels and descriptions are not carried on import (the report lists each, with the file names), and no viewpoint or component is written on export (marked *Open: owner decision*). The small zip reader and the STORED-only writer are `src/zip.ts` (limits: 2,000 entries, 50 MB inflated, no zip64). The full description, the mapping and the loss list are in `standard/utilities/converters.md`. BCF is on the pack, the command line and the converter page; it is **not** on the `SBN` global of the designer pages (the seven text converters are).
+`fromBcf(bytes)` reads a BCF 3.0 package (`.bcfzip`, a zip; BCF 2.0 and 2.1 with a note) into a `bim.issues@1` diagram, and `toBcf(sbn, {view})` writes one `bim.issues@1` view as a BCF 3.0 package (`{ bytes, report, topics }`). It is the one converter that works in both directions and takes binary input: `node sbn-convert.mjs bcf issues.bcfzip > issues.sbnd`, and `node sbn-convert.mjs --to bcf issues.sbnd --out issues.bcfzip` (the bytes go to `--out` only). The converter page opens a `.bcfzip` as bytes and offers the export as a download. Viewpoints (camera data, snapshot images), labels and descriptions are not carried on import (the report lists each, with the file names), and no viewpoint or component is written on export (marked *Open: owner decision*). The small zip reader and the STORED-only writer are `src/zip.ts` (limits: 2,000 entries, 50 MB inflated, no zip64). The full description, the mapping and the loss list are in `standard/utilities/converters.md`. BCF is on the pack, the command line and the converter page; it is **not** on the `SBN` global of the designer pages (the <!--count:formats.global:word-->seven<!--/count--> text converters are).

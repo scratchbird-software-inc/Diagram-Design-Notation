@@ -1,10 +1,10 @@
-# Proof-of-concept packages — agent instructions
+# Reference implementation packages — agent instructions
 
 Read the repository root `AGENTS.md` first; everything there applies here.
 Earlier versions of this file are in Git history.
 
-- These packages are the standalone, client-only proof of concept for the
-  current SBN language. Their displayed results are the approved rendering
+- These packages are the standalone, client-only, pre-release reference
+  implementation of the current SBN language. Their displayed results are the approved rendering
   behaviour; the specification under `standard/` must describe them. Change
   both together.
 - The packages implement `sbnd_v1.00` only. The retired parser is not a

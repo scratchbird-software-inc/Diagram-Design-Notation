@@ -160,11 +160,11 @@ The schema is a **normalized data contract**, not a requirement that people auth
 
 The maps are exhaustive over the fixed inventory:
 
-- `core-contracts.json`: all 55 core types, typed payloads, completion constraints and property IDs.
-- `relation-contracts.json`: all 94 patterns, typed qualifiers and endpoint semantics.
-- `role-contracts.json`: all 375 retained element roles and 185 retained connector roles, exact metadata targets, payload bindings and registered rendering defaults.
-- `profile-contracts.json`: all 224 retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `sbn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
-- `catalogue-contracts.json`: all 312 catalogue entries, their decisions, selected core types/relations, available profiles, view contracts, workarea routes and application modules. Empty catalogue overrides explicitly mean that the referenced complete defaults apply. They do not mean an omitted design decision or permission to use every role.
+- `core-contracts.json`: all <!--count:core-->55<!--/count--> core types, typed payloads, completion constraints and property IDs.
+- `relation-contracts.json`: all <!--count:relations-->94<!--/count--> patterns, typed qualifiers and endpoint semantics.
+- `role-contracts.json`: all <!--count:roles.element-->393<!--/count--> retained element roles and <!--count:roles.relation-->193<!--/count--> retained connector roles, exact metadata targets, payload bindings and registered rendering defaults.
+- `profile-contracts.json`: all <!--count:profiles-->249<!--/count--> retained profiles, legal palettes, endpoint contracts, exact projection property lists, standards, rules and bounded output contracts. In an endpoint contract, `*` in `source_roles` or `target_roles` admits any element or member; the native `sbn@1` `binds` contract uses it for data bindings. An endpoint naming a member presents both the member's role and its owner's role, and is admitted when either is listed; a dataset column presents `field` and a whole dataset presents `dataset`.
+- `catalogue-contracts.json`: all <!--count:catalogue-->312<!--/count--> catalogue entries, their decisions, selected core types/relations, available profiles, view contracts, workarea routes and application modules. Empty catalogue overrides explicitly mean that the referenced complete defaults apply. They do not mean an omitted design decision or permission to use every role.
 - `view-workarea-application.json`: the 22 view contracts, method/workarea alternatives and open/closed application requirements inherited from that inventory.
 
 The catalogue's decisions (GO, PRESERVE-SCOPE, PLANNED and OUT-OF-SCOPE) and open/closed scope remain those of the catalogue. Representing a closed-system session or delivery in a file does not grant participation, send anything or create a server dependency for the open viewer.

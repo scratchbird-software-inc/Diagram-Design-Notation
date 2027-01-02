@@ -1,6 +1,6 @@
 {
  "format": "sbn-language-resources-1",
- "note": "Interface languages. Each listed language has a folder of group files that translate the English source in en/. A language marked draft was machine-drafted and has not been reviewed by a person; French, German, Spanish and Punjabi were signed off by the owner on 2026-12-27 and carry no draft mark, and the others await feedback.",
+ "note": "Interface languages. Each listed language has a folder of group files that translate the English source in en/. Every language is marked draft: all of them were made again by a machine from the English of 2027-01-01, on the owner's direction, and none has been reviewed by a person who speaks it. The earlier sign-offs of 2026-12-27 were for text that no longer exists. Remove a draft mark only after such a review.",
  "languages": [
   {
    "locale": "zh-Hans",
@@ -35,11 +35,13 @@
   {
    "locale": "fr",
    "name": "Français",
+   "draft": true,
    "content": true
   },
   {
    "locale": "de",
    "name": "Deutsch",
+   "draft": true,
    "content": true
   },
   {
@@ -63,6 +65,7 @@
   {
    "locale": "es",
    "name": "Español",
+   "draft": true,
    "content": true
   },
   {
@@ -92,6 +95,7 @@
   {
    "locale": "pa",
    "name": "ਪੰਜਾਬੀ",
+   "draft": true,
    "content": true
   }
  ]

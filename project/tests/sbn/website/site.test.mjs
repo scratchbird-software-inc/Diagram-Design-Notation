@@ -77,15 +77,18 @@ test('every gallery card has three looks of the same data, and no two of them ar
  const page=readFileSync(join(site,'gallery/index.html'),'utf8');
  for(const p of catalogue.profiles)assert.ok(page.includes(p.svg.replace(/\.svg$/,'--night.svg')),p.id+' links its night look without JavaScript');
 });
-test('every key a page tags for translation is in the English page text, and the four drafted languages have all of it',()=>{
+test('every key a page tags for translation is in the English page text, and every language has all of it',()=>{
  const english=JSON.parse(readFileSync(join(root,'project/sbn/assets/languages/en/content.json'),'utf8'));
  const used=new Set();
  for(const file of all(site).filter(f=>f.endsWith('.html')))for(const m of readFileSync(file,'utf8').matchAll(/data-sbn-i18n(?:-html|-slots|-alt)?="((?:c\.[0-9a-f]{8})|gallery\.[^"]+)"/g))used.add(m[1]);
  for(const key of used)assert.ok(key in english,key+' is tagged in a page but missing from content.json');
  for(const key of Object.keys(english))if(key.startsWith('c.'))assert.ok(used.has(key),key+' is in content.json but no page uses it');
- for(const locale of ['fr','de','es','ja']){
+ // A language with more plural forms than English has more keys for a counted text, and one with fewer has fewer.
+ const whole=key=>key.split('#')[0],languages=JSON.parse(readFileSync(join(root,'project/sbn/assets/languages/manifest.json'),'utf8')).languages.map(l=>l.locale).filter(l=>l!=='en');
+ assert.equal(languages.length,16);
+ for(const locale of languages){
   const text=JSON.parse(readFileSync(join(root,'project/sbn/assets/languages',locale,'content.json'),'utf8'));
-  assert.deepEqual(Object.keys(text).sort(),Object.keys(english).sort(),locale);
+  assert.deepEqual([...new Set(Object.keys(text).map(whole))].sort(),[...new Set(Object.keys(english).map(whole))].sort(),locale);
   assert.ok(Object.keys(english).filter(k=>text[k]===english[k]).length<40,locale+' leaves too much in English');
  }
 });

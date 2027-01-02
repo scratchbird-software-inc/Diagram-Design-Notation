@@ -1,5 +1,172 @@
 {
- "about": "Gallery groups that do not exist yet. They are planned now and created when the first diagram that belongs in one is implemented. The groups that exist come from the gallery catalogue, so they cannot drift.",
+ "about": "The gallery groups, in the order the gallery shows them. \"gallery\" holds the groups that exist: this file is their source, and tooling/status/gallery.mjs writes them into the gallery catalogue. \"planned\" holds the groups that do not exist yet; one is created (moved to \"gallery\") when the first diagram that belongs in it is implemented. The group of each diagram type is recorded in plan/profiles.json and plan/planned-types.json.",
+ "gallery": [
+  {
+   "id": "biz",
+   "title": "Business and strategy",
+   "blurb": "Plans, canvases and grids for owners, managers and analysts.",
+   "thumbs": [
+    "canvas.bmc@1",
+    "matrix.bcg@1",
+    "org.tree@1",
+    "panels.journey@1"
+   ]
+  },
+  {
+   "id": "flow",
+   "title": "Process flows",
+   "blurb": "Steps, decisions and hand-offs, drawn as they happen.",
+   "thumbs": [
+    "flow.basic@1",
+    "bpmn.basic@1",
+    "cmmn.basic@1",
+    "sipoc.table@1"
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "Plans and schedules",
+   "blurb": "Goals, tasks and dates, for managers and project teams.",
+   "thumbs": [
+    "timeline.gantt@1",
+    "pert.cpm@1",
+    "wbs.tree@1",
+    "okr.tree@1"
+   ]
+  },
+  {
+   "id": "qual",
+   "title": "Quality and improvement",
+   "blurb": "Find causes, check results and keep getting better.",
+   "thumbs": [
+    "fishbone.basic@1",
+    "pdca.cycle@1",
+    "spc.chart@1",
+    "qfd.house@1"
+   ]
+  },
+  {
+   "id": "agile",
+   "title": "Agile and team boards",
+   "blurb": "Backlogs, boards and workshop records for teams working together.",
+   "thumbs": [
+    "kanban.board@1",
+    "backlog.list@1",
+    "burndown.chart@1",
+    "retro.board@1"
+   ]
+  },
+  {
+   "id": "ops",
+   "title": "Operations and supply",
+   "blurb": "Supply chains, production, stock and returns.",
+   "thumbs": [
+    "scor.map@1",
+    "vsm.basic@1",
+    "procurement.flow@1",
+    "production.flow@1"
+   ]
+  },
+  {
+   "id": "soft",
+   "title": "Software and IT",
+   "blurb": "Designs for programs, systems and networks.",
+   "thumbs": [
+    "uml.structure@1",
+    "c4.container@1",
+    "uml.sequence@1",
+    "network.basic@1"
+   ]
+  },
+  {
+   "id": "itsvc",
+   "title": "IT service and security",
+   "blurb": "Incidents, requests, changes, risks and who may do what.",
+   "thumbs": [
+    "incident.timeline@1",
+    "tm.model@1",
+    "chg.log@1",
+    "req.board@1"
+   ]
+  },
+  {
+   "id": "arch",
+   "title": "Architecture frameworks",
+   "blurb": "Whole-enterprise views of strategy, people, services and systems.",
+   "thumbs": [
+    "uaf.strategic@1",
+    "uaf.summary@1",
+    "archimate.basic@1",
+    "uaf.services@1"
+   ]
+  },
+  {
+   "id": "eng",
+   "title": "Engineering and systems",
+   "blurb": "Systems, safety and control, for engineers.",
+   "thumbs": [
+    "sysml.bdd@1",
+    "fault.tree@1",
+    "ladder.basic@1",
+    "petri.basic@1"
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Databases and records",
+   "blurb": "Tables, links between records and how data is stored.",
+   "thumbs": [
+    "erd.crowfoot@1",
+    "dimensional.star@1",
+    "chen.basic@1",
+    "table.records@1"
+   ]
+  },
+  {
+   "id": "stat",
+   "title": "Statistical charts",
+   "blurb": "Show how measurements spread, fit and change over time.",
+   "thumbs": [
+    "chart.histogram@1",
+    "chart.boxplot@1",
+    "chart.violin@1",
+    "chart.quality@1"
+   ]
+  },
+  {
+   "id": "num",
+   "title": "Charts and numbers",
+   "blurb": "Show what the numbers say, on charts and dashboards.",
+   "thumbs": [
+    "chart.basic@1",
+    "panels.composed@1",
+    "chart.radar@1",
+    "chart.heatmap@1"
+   ]
+  },
+  {
+   "id": "tree",
+   "title": "Maps, trees and hierarchies",
+   "blurb": "Parts of a whole, networks and places on a map.",
+   "thumbs": [
+    "chart.treemap@1",
+    "chart.sunburst@1",
+    "geo.choropleth@1",
+    "chart.sankey@1"
+   ]
+  },
+  {
+   "id": "every",
+   "title": "For everyone",
+   "blurb": "Sketches, maps and simple diagrams for any purpose.",
+   "thumbs": [
+    "mindmap.basic@1",
+    "wireframe.ui@1",
+    "family.tree@1",
+    "panels.venn@1"
+   ]
+  }
+ ],
  "planned": [
   {
    "id": "risk",

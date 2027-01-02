@@ -1,5 +1,7 @@
 # Consolidated SBN notation draft
 
+*State, 2027-01-01: the language is the baseline of SBN, `sbnd_v1.00`, and the reference tools implement it. Where this page says "draft", it is the wording of the time it was written. What may still change is in [What is stable](../README.md#what-is-stable).*
+
 This is the current author-language draft, completed under the owner's instruction to infer the remaining notation. Explicit owner decisions remain controlling. The inferred choices are recorded in [the notation decisions](11-notation-decisions.md); they are concrete drafting decisions, not a request for individual approvals. This chapter supersedes unresolved notation questions and competing spelling proposals in chapters 01–08. It specifies a language, not an implemented parser or a completed property/default codex.
 
 ## A few lines are enough

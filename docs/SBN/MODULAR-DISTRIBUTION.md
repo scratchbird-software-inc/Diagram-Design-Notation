@@ -1,12 +1,12 @@
 # Modular SBN distribution
 
-SBN has three delivery forms with the same `sbnd_v1.00` language, versioned defaults and 249 bounded profiles:
+SBN has three delivery forms with the same `sbnd_v1.00` language, versioned defaults and <!--count:profiles-->249<!--/count--> bounded profiles:
 
 | Form | Use |
 | --- | --- |
 | Modular folder | Website hosting, embedding, or direct offline use. Shared code loads once; optional diagram families load when required. |
-| Native single-file HTML | Four native profiles embedded in each utility. |
-| Complete single-file HTML | All 249 profiles embedded for portability. |
+| Native single-file HTML | <!--count:profiles.native:word-->Four<!--/count--> native profiles embedded in each utility. |
+| Complete single-file HTML | All <!--count:profiles-->249<!--/count--> profiles embedded for portability. |
 
 The [download page](../../website/download/index.html) includes the modular ZIP. Extract it before opening `viewer.html`, `designer.html` or `verifier.html`; keep the directory intact. The loader uses ordinary local scripts, so no server, CDN, import map or network font service is required. Local document includes and assets must still be supplied by the user/host.
 
@@ -14,7 +14,7 @@ The [download page](../../website/download/index.html) includes the modular ZIP.
 
 The shared foundation contains the language, model, structural schema, default resolution and native verification. Native presentation adds cards, tables, native graph layout, navigation and capture. Designer commands and controls are a separate dependency. The verifier loads no diagram renderers.
 
-The 237 optional profiles are divided into 19 packs: graphs (process, UML, ERD, architecture, systems, specialist), charts (standard, statistics, hierarchy, relationships, density/calendar), surfaces (matrices, panels, canvases, timeline, decisions), and geography (choropleth, symbols, outline). Four native profiles bring the total to 224. Each pack has independent catalogue and verification entries and an optional rendering registration. Related packs can share rendering algorithms. The four broad family aliases remain convenience entries that load all their smaller packs.
+The <!--count:profiles.optional-->245<!--/count--> optional profiles are divided into <!--count:packs-->19<!--/count--> packs: graphs (process, UML, ERD, architecture, systems, specialist), charts (standard, statistics, hierarchy, relationships, density/calendar), surfaces (matrices, panels, canvases, timeline, decisions), and geography (choropleth, symbols, outline). <!--count:profiles.native:word-->Four<!--/count--> native profiles bring the total to <!--count:profiles-->249<!--/count-->. Each pack has independent catalogue and verification entries and an optional rendering registration. Related packs can share rendering algorithms. The four broad family aliases remain convenience entries that load all their smaller packs.
 
 The lightweight profile index is available at bootstrap. The full structural schema and native catalogue are loaded before the first source/model operation, then reused across utilities. Recognition of a profile does **not** install its semantic rules. Missing capabilities remain unsupported/incomplete, and failed pack loads are reported explicitly. The schema generator verifies exact equivalence with the canonical codex; normal ESM and single-file builds retain eager data.
 
@@ -46,7 +46,7 @@ Load `sbn-loader.js` without a `data-entry` attribute, select an API entry:
 
 You do not need to call `SBN_LOADER.prepareEntry('worker')` first: opening a document prepares the worker itself (call it only to load the worker early).
 
-`api:designer` additionally exports `createDesigner`, `createCommandService` and the seven converters (`fromMermaid`, `fromDot`, `fromPlantUml`, `fromStructurizr`, `fromBpmn`, `fromGraphMl`, `fromDrawio`; each loads the converter pack the first time it is used and, if the pack is missing, answers with an explanation instead of an error); supply the established authority provider when adding editing. `api:verifier` exports `createVerifier` and options factories without viewer/designer dependencies. All three `api:*` modules also export `createSourceSet` and `verifyText`; in the modular editions `verifyText` uses the profiles loaded so far, loading the ones the text needs. `viewer`, `designer` and `verifier` entry names mount the application shell. Source/model preflight identifies required profiles; the loader chooses only filenames from its trusted distribution manifest. SBN source cannot name executable modules or URLs.
+`api:designer` additionally exports `createDesigner`, `createCommandService` and the <!--count:formats.global:word-->seven<!--/count--> converters (`fromMermaid`, `fromDot`, `fromPlantUml`, `fromStructurizr`, `fromBpmn`, `fromGraphMl`, `fromDrawio`; each loads the converter pack the first time it is used and, if the pack is missing, answers with an explanation instead of an error); supply the established authority provider when adding editing. `api:verifier` exports `createVerifier` and options factories without viewer/designer dependencies. All three `api:*` modules also export `createSourceSet` and `verifyText`; in the modular editions `verifyText` uses the profiles loaded so far, loading the ones the text needs. `viewer`, `designer` and `verifier` entry names mount the application shell. Source/model preflight identifies required profiles; the loader chooses only filenames from its trusted distribution manifest. SBN source cannot name executable modules or URLs.
 
 For manually composed ESM applications, use `@sbn/runtime/native`, `@sbn/profiles/native`, `@sbn/viewer/native` and `@sbn/presentation/native`. Load a trusted `@sbn/profiles/families/<family>` entry for catalogue/rules, install its pack from `@sbn/profiles/families` into the runtime, then invoke the matching `@sbn/presentation/families/<family>` installer if rendering is required. These low-level imports do not perform IO. Complete convenience entry points retain eager complete capability.
 

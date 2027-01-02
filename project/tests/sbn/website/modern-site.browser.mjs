@@ -1,5 +1,6 @@
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -47,4 +48,15 @@ test('the tools open in the website theme and language, and a theme chosen in a 
  await page.goto(url('index.html'));
  const href=await page.evaluate(()=>{const link=document.querySelectorAll('a[href*="tools/index.html"]')[0];link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));return link.href;});
  assert.equal(new URL(href).searchParams.get('lang'),'de');
+});
+
+test('no page runs off the side of a phone screen, in any language',async()=>{
+ const locales=['en',...JSON.parse(readFileSync(join(root,'project/sbn/assets/languages/manifest.json'),'utf8')).languages.map(l=>l.locale)],wide=[];
+ const paths=['index.html','adopt/index.html','status/index.html','status/releases.html','status/diagram-types.html','download/index.html','guide/learn/flowchart.html','gallery/index.html'];
+ let next=0;
+ await Promise.all(Array.from({length:3},async()=>{while(next<locales.length){const locale=locales[next++],context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();
+  for(const path of paths){await page.goto(url(path)+'?lang='+locale);await page.waitForFunction(l=>document.documentElement.lang===l,locale);await page.waitForTimeout(150);
+   const width=await page.evaluate(()=>document.documentElement.scrollWidth);if(width>390)wide.push(`${locale} ${path} ${width}`);}
+  await context.close();}}));
+ assert.equal(locales.length,17);assert.deepEqual(wide,[]);
 });

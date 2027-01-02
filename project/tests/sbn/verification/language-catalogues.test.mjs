@@ -2,7 +2,8 @@
 // form the language needs, and the terms that must not be translated left alone. Drafts are held to the same standard.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url)), assets = join(root, 'project/sbn/assets/languages');
@@ -13,6 +14,7 @@ const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sor
 const protectedTerms = ['SBN', 'SBNN', 'SBNA', 'Mermaid', 'SVG', 'PNG', 'JSON', 'CSS', 'ScratchBird Software Inc.', 'ScratchWeaver', 'GPL-2.0-or-later', 'scratchbird.ca'];
 const base = key => key.split('#')[0];
 const {fingerprint} = await import(pathToFileURL(join(root, 'project/sbn/tooling/language-source.mjs')).href);
+const {hasNothingToTranslate, wholeLanguage, readWhole} = await import(pathToFileURL(join(root, 'project/sbn/tooling/language-fill.mjs')).href);
 const pluralBases = [...new Set(Object.keys(english).filter(key => key.includes('#')).map(base))];
 
 test('the English source files match the catalogues in the code', async () => {
@@ -31,9 +33,8 @@ const only = process.env.SBN_LANGUAGE_ONLY?.split(',');
 for (const entry of manifest.languages.filter(language => !only || only.includes(language.locale))) {
     test(`${entry.locale} (${entry.name}): complete, well formed, and marked as a draft when machine-drafted`, t => {
         assert.ok(existsSync(join(assets, entry.locale)), 'folder exists');
-        // The owner signed off French, German, Spanish and Punjabi on 2026-12-27; every other machine translation stays a draft until a person reviews it.
-        const signedOff = ['fr', 'de', 'es', 'pa'].includes(entry.locale);
-        assert.equal(entry.draft, signedOff ? undefined : true, signedOff ? 'signed off, so not marked as a draft' : 'machine translations are marked as drafts until a person reviews them');
+        // All of them were made again on 2027-01-01 (owner), which ended the earlier sign-offs: each stays a draft until a person reviews it.
+        assert.equal(entry.draft, true, 'machine translations are marked as drafts until a person reviews them');
         const messages = read(entry.locale), categories = new Intl.PluralRules(entry.locale).resolvedOptions().pluralCategories;
         // Keys: nothing English lacks; everything English has (plural keys are checked by form below).
         const unknown = Object.keys(messages).filter(key => !(key in english) && !(key.includes('#') && `${base(key)}#other` in english));
@@ -71,6 +72,11 @@ for (const entry of manifest.languages.filter(language => !only || only.includes
             for (const term of protectedTerms) if (source.includes(term)) assert.ok(text.includes(term), `${key}: keep "${term}" as written`);
             assert.ok(!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text), `${key} has a control character`);
         }
+        // A text that is the same as the English was either left untranslated, or the word really is the same: then the translator said so in same-as-english.json.
+        const same = new Set(JSON.parse(readFileSync(join(assets, 'same-as-english.json'), 'utf8'))[entry.locale] ?? []), left = [];
+        for (const file of readdirSync(join(assets, entry.locale)).filter(name => name.endsWith('.json') && !name.startsWith('_')))
+            for (const [key, text] of Object.entries(JSON.parse(readFileSync(join(assets, entry.locale, file), 'utf8')))) if (text === english[key] && !hasNothingToTranslate(text) && !same.has(`${file}:${key}`)) left.push(`${file}:${key}`);
+        assert.deepEqual(left, [], 'still the English text');
         // Staleness is reported, not failed: a changed English text leaves its translations out of date until they are redone.
         const stampFile = join(assets, entry.locale, '_source.json');
         if (existsSync(stampFile)) {
@@ -79,3 +85,23 @@ for (const entry of manifest.languages.filter(language => !only || only.includes
         }
     });
 }
+
+test('a whole language is asked for in its own plural forms, and one that is not complete or breaks a rule is refused', () => {
+    const forms = locale => Object.keys(wholeLanguage(locale)).filter(id => id.startsWith('designer.json:') && id.includes('#')).map(id => id.split('#')[1]);
+    assert.deepEqual([...new Set(forms('ru'))], ['one', 'few', 'many', 'other']);
+    assert.deepEqual([...new Set(forms('ja'))], ['other']);
+    const folder = mkdtempSync(join(tmpdir(), 'sbn-language-'));
+    try {
+        const all = wholeLanguage('fr'), terms = Object.keys(JSON.parse(readFileSync(join(assets, 'glossary-terms.json'), 'utf8')).terms), write = (name, value) => writeFileSync(join(folder, name), JSON.stringify(value));
+        write('glossary.json', Object.fromEntries(terms.map(term => [term, 'x'])));
+        const done = Object.fromEntries(Object.entries(all).map(([id, {english}]) => [id, english])), first = Object.keys(all).find(id => !hasNothingToTranslate(all[id].english));
+        write('same.json', Object.keys(all)); write('done-01.json', done);
+        assert.deepEqual(readWhole('fr', folder).errors, []);
+        write('same.json', Object.keys(all).filter(id => id !== first));
+        assert.match(readWhole('fr', folder).errors.join(), /the same as the English/);
+        write('same.json', Object.keys(all)); const {[first]: gone, ...rest} = done; write('done-01.json', {...rest, 'content.json:c.unknown': gone});
+        assert.match(readWhole('fr', folder).errors.join(), /not a text of the English source[\s\S]*: missing/);
+        write('done-01.json', done); write('done-02.json', {[first]: gone});
+        assert.match(readWhole('fr', folder).errors.join(), /written twice/);
+    } finally { rmSync(folder, {recursive: true}); }
+});

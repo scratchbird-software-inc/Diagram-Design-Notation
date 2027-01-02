@@ -7,7 +7,10 @@ import { verifySbnGraph } from './sbn-boundary.mjs';
 import { stageRuntimePackages } from './runtime-packages.mjs';
 
 const env = environment();
+env.SBN_NODE = process.execPath; // the website build asks the register's own program for the figures of the status page
 const command = process.argv[2] || 'check';
+// How many test files run at once. Two is safe on a small machine; the status report raises it to fit the machine it runs on.
+const atOnce = `--test-concurrency=${/^[1-9]\d?$/.test(process.env.SBN_TEST_CONCURRENCY ?? '') ? process.env.SBN_TEST_CONCURRENCY : 2}`;
 const target = join(env.SBN_BUILD_WORKAREA,'tools/toolchain');
 const node = join(target,'node/bin/node');
 const tsc = join(target,'typescript/bin/tsc');
@@ -80,16 +83,26 @@ function compile(scope='all',emit=false) {
   if (emit) stageRuntimePackages({repository: root, buildRoot, selected});
   console.log(`${emit?'Built':'Typechecked'} ${selected.length} package(s).`);
 }
+// Every test run is recorded, one line for each test, for the status register (tooling/status/collect.mjs).
+function recorded(suite) {
+  const out=outputPath(join(env.SBN_BUILD_WORKAREA,`reports/status/${suite}.jsonl`));
+  mkdirSync(dirname(out),{recursive:true}); rmSync(out,{force:true});
+  return ['--test-reporter=spec','--test-reporter-destination=stdout',`--test-reporter=${join(root,'tooling/status/reporter.mjs')}`,`--test-reporter-destination=${out}`];
+}
 function tests(scope,buildRoot=env.SBN_BUILD_ROOT) {
   const suites=files(join(root,'project/tests'),p=>p.endsWith('.test.mjs')).filter(p=>!scope || p.includes(`/tests/${scope}/`));
   if(!suites.length) throw new Error('No tests found; refusing a vacuous pass.');
-  run(node,['--test','--test-concurrency=2',...suites],{SBN_BUILD_ROOT:buildRoot});
+  run(node,['--test',atOnce,...recorded('unit'),...suites],{SBN_BUILD_ROOT:buildRoot});
+}
+function suite(name) {
+  const own=name==='website' ? p=>p.endsWith('.test.mjs')||p.endsWith('.browser.mjs') : p=>p.endsWith('.browser.mjs');
+  run(node,['--test',atOnce,...recorded(name),...files(join(root,`project/tests/sbn/${name}`),own)],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
 }
 
 switch(command) {
  case 'check':
  case 'test:contracts':
-   run(node,['project/sbn/tooling/sync-contracts.mjs','--check']); run(node,['tooling/status/check.mjs']); compile('sbn',false); break;
+   run(node,['project/sbn/tooling/sync-contracts.mjs','--check']); run(node,['tooling/status/check.mjs']); run(node,['tooling/status/counts.mjs','--check']); compile('sbn',false); break;
  case 'typecheck': compile('sbn',false); break;
  case 'build:open': compile('sbn',true); break;
  case 'build':
@@ -98,6 +111,7 @@ switch(command) {
  case 'build:sbn:website':
    compile('sbn',true);
    run(node,['tooling/workspace/sbn-distribution.mjs']);
+   run(node,['tooling/status/gallery.mjs']);
    run(node,['tooling/website/build-symbols.mjs']);
    run(node,['tooling/website/build-home-diagnostic.mjs']);
    run('python3',['tooling/website/build-ai-reference.py']);
@@ -108,14 +122,15 @@ switch(command) {
    run(node,['tooling/website/render-gallery.mjs'],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
    run('python3',['tooling/website/add-image-sizes.py']);
    break;
- case 'test:sbn:website':
-   run(node,['--test','--test-concurrency=2',...files(join(root,'project/tests/sbn/website'),p=>p.endsWith('.test.mjs')||p.endsWith('.browser.mjs'))],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
-   break;
+ case 'test:sbn:website': suite('website'); break;
  case 'test:sbn:browser':
    compile('sbn',true);
    run(node,['tooling/workspace/sbn-distribution.mjs']);
-   run(node,['--test','--test-concurrency=2',...files(join(root,'project/tests/sbn/browser'),p=>p.endsWith('.browser.mjs'))],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
-   break;
+   suite('browser'); break;
+ // One suite against what is already built, so the three can run side by side. Only the status report uses these, straight after a build.
+ case 'test:built:unit': tests('sbn',env.SBN_BUILD_ROOT); break;
+ case 'test:built:browser': suite('browser'); break;
+ case 'status:report': run(node,['tooling/status/report.mjs']); break;
 
  case 'test':
  case 'test:unit':

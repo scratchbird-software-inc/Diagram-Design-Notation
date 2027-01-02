@@ -1,0 +1,303 @@
+{
+ "about": "Known defects, limits, gaps and requests. An issue stays here after it is closed. Gaps in the translations and failing tests are not written here: the report finds those by itself.",
+ "issues": [
+  {
+   "id": "drawn-words-english",
+   "title": "Headings and captions that a diagram type draws by itself are always English",
+   "kind": "limit",
+   "items": [
+    "doc-diagram-text-translation",
+    "std-presentation"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "The open points of the rule files in standard/codex",
+   "note": "A reader of another language sees English headings in many diagram types."
+  },
+  {
+   "id": "profile-index",
+   "title": "The list of diagram types in the documents is incomplete",
+   "kind": "defect",
+   "items": [
+    "doc-profile-index-complete"
+   ],
+   "opened": "2027-01-01",
+   "state": "closed",
+   "source": "docs/SBN/PROFILE-COVERAGE.md",
+   "note": "It lists 187 of 249.",
+   "closed": {
+    "on": "2027-01-01",
+    "how": "The table is written from the contracts, with a test that every type has its row"
+   }
+  },
+  {
+   "id": "own-rule-tests",
+   "title": "Nobody has recorded which tests prove the own rules of each diagram type",
+   "kind": "gap",
+   "items": [
+    "std-profiles"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "standard/utilities/06-performance-and-acceptance.md",
+   "note": "The release gate asks for a wrong file that each type refuses by its own rules, and for a test of its defaults."
+  },
+  {
+   "id": "round-trip-tests",
+   "title": "No test proves the edit round trip for each diagram type",
+   "kind": "gap",
+   "items": [
+    "std-profiles",
+    "tool-designer"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "standard/utilities/06-performance-and-acceptance.md",
+   "note": "The present test creates a view, undoes it, redoes it and reads it again."
+  },
+  {
+   "id": "performance-workloads",
+   "title": "Workloads W3 to W8, slower computers and long runs have not been measured",
+   "kind": "gap",
+   "items": [
+    "q-size-speed"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "docs/SBN/IMPLEMENTATION.md",
+   "note": "Only W1 and W2 have been measured."
+  },
+  {
+   "id": "browser-matrix",
+   "title": "Only Chromium is tested",
+   "kind": "gap",
+   "items": [
+    "tool-viewer",
+    "tool-designer"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "docs/SBN/IMPLEMENTATION.md",
+   "note": "Other browsers and systems are not qualified."
+  },
+  {
+   "id": "assistive-technology",
+   "title": "Screen readers and keyboard use have not been checked by a person",
+   "kind": "gap",
+   "items": [
+    "q-a11y"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "docs/SBN/IMPLEMENTATION.md",
+   "note": "The standard asks for it beside the checks of the picture."
+  },
+  {
+   "id": "size-ceilings",
+   "title": "Size limits were raised while diagram types were being added",
+   "kind": "limit",
+   "items": [
+    "q-ceilings"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "standard/utilities/contracts/budgets.json",
+   "note": "They are to be reviewed after all the types are done."
+  },
+  {
+   "id": "verifier-size",
+   "title": "The single-file verifier is larger than its first size target",
+   "kind": "limit",
+   "items": [
+    "q-size-speed",
+    "tool-verifier"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "docs/SBN/IMPLEMENTATION.md",
+   "note": "The target was 102,400 bytes compressed; the owner raised the limit."
+  },
+  {
+   "id": "conformance-exports",
+   "title": "The conformance set does not cover the export formats",
+   "kind": "gap",
+   "items": [
+    "std-conformance"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "standard/conformance/README.md",
+   "note": "It proves the drawing, not the files written from it."
+  },
+  {
+   "id": "pages-english-only",
+   "title": "Lessons, reference and rendering pages are English only",
+   "kind": "limit",
+   "items": [
+    "doc-reference"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "The website build",
+   "note": "The count is in the section about translations."
+  },
+  {
+   "id": "teaching-pages-few",
+   "title": "Most diagram types have no teaching page",
+   "kind": "gap",
+   "items": [
+    "doc-teaching"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "website/guide/learn",
+   "note": "Five exist."
+  },
+  {
+   "id": "native-review",
+   "title": "No translation has been reviewed by a person who speaks the language",
+   "kind": "gap",
+   "items": [
+    "doc-native-review"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "project/sbn/assets/languages/manifest.json",
+   "note": "Every language is a draft."
+  },
+  {
+   "id": "npm-not-packed",
+   "title": "The packages have not been packed or given a release version",
+   "kind": "gap",
+   "items": [
+    "pkg-bundles",
+    "pkg-version-scheme"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "project/sbn/packages",
+   "note": "All are private at version 0.0.0."
+  },
+  {
+   "id": "old-name-scan",
+   "title": "No check looks for the old project name in every file",
+   "kind": "gap",
+   "items": [
+    "q-old-names"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "tooling/status/gates.json",
+   "note": "The gate exists and nothing runs it."
+  },
+  {
+   "id": "github-2",
+   "title": "Road to the gold release: documents, wiki, viewer, designer and video lessons",
+   "kind": "request",
+   "items": [
+    "doc-wiki",
+    "tool-viewer",
+    "tool-designer"
+   ],
+   "opened": "2026-09-25",
+   "state": "open",
+   "source": "GitHub issue 2",
+   "note": "It was written before this report. Its video lessons are not planned in any release yet."
+  },
+  {
+   "id": "github-4",
+   "title": "The viewer checked diagrams again that had already been checked",
+   "kind": "defect",
+   "items": [
+    "tool-viewer"
+   ],
+   "opened": "2026-11-03",
+   "state": "closed",
+   "source": "GitHub issue 4",
+   "note": "The viewer now checks only while a designer is attached.",
+   "closed": {
+    "on": "2026-11-04",
+    "how": "The viewer now checks only while a designer is attached, and the repeated work behind slow pages was removed"
+   }
+  },
+  {
+   "id": "check-outcome-english",
+   "title": "Some words the program puts into its messages are in English in every language: the result of a check (valid, invalid, incomplete and so on) and the kind of diagram the converter found",
+   "kind": "defect",
+   "items": [
+    "doc-translations"
+   ],
+   "opened": "2027-01-01",
+   "state": "open",
+   "source": "Found while the translations were made again, 2027-01-01.",
+   "note": "The program puts its own English word into the translated message. Each of these words needs a text of its own that can be translated."
+  },
+  {
+   "id": "export-fonts-vary",
+   "title": "The same diagram could export two different files",
+   "kind": "defect",
+   "items": [
+    "tool-viewer",
+    "feat-fonts"
+   ],
+   "opened": "2027-01-01",
+   "state": "closed",
+   "source": "Found while the status report was tested",
+   "note": "The embedded fonts were listed in the order they loaded, and a font brought along styles the picture does not use.",
+   "closed": {
+    "on": "2027-01-01",
+    "how": "Fonts are listed by name, and only the styles the picture uses are embedded"
+   }
+  },
+  {
+   "id": "narrow-bottom-bar",
+   "title": "A long message pushed the zoom buttons off a narrow screen",
+   "kind": "defect",
+   "items": [
+    "tool-viewer",
+    "tool-designer"
+   ],
+   "opened": "2027-01-01",
+   "state": "closed",
+   "source": "Found while the status report was tested",
+   "note": "Seen at 320 pixels; longer translated messages made it more likely.",
+   "closed": {
+    "on": "2027-01-01",
+    "how": "The bottom bar wraps on narrow screens, with a test"
+   }
+  },
+  {
+   "id": "pages-too-wide",
+   "title": "The status page and part of the home page ran off a phone screen",
+   "kind": "defect",
+   "items": [
+    "feat-website",
+    "feat-status-report"
+   ],
+   "opened": "2027-01-01",
+   "state": "closed",
+   "source": "Found while the status report was tested",
+   "note": "The tables of the status page in every language, and one row of the home page in Russian.",
+   "closed": {
+    "on": "2027-01-01",
+    "how": "Wide tables scroll in their own frame, with a test of six pages in every language"
+   }
+  },
+  {
+   "id": "counts-disagreed",
+   "title": "Documents gave different counts of the same thing",
+   "kind": "defect",
+   "items": [
+    "feat-status-report"
+   ],
+   "opened": "2027-01-01",
+   "state": "closed",
+   "source": "Website review passed on by the owner, 2027-01-01",
+   "note": "Some documents said 220, 221, 224 or 237 diagram types where there are 249, and ten input formats where there are eleven.",
+   "closed": {
+    "on": "2027-01-01",
+    "how": "Counts are written from the lists that own them, and the check refuses an old or a hand-typed one"
+   }
+  }
+ ]
+}

@@ -104,7 +104,9 @@ bring their own open-licence fonts (Noto Sans Devanagari and Noto Sans Gurmukhi,
 
 ### Drafts
 
-Every translation began as a **machine draft**. On 2026-12-27 the owner signed off French, German, Spanish and Punjabi; the
+Every translation is a **machine draft**. On 2027-01-01 the owner directed that the older translations be removed and all sixteen made again from the current English, so every language is a draft again and the sign-offs of 2026-12-27 no longer apply.
+
+(Record, superseded 2027-01-01.) On 2026-12-27 the owner signed off French, German, Spanish and Punjabi; the
 others (Czech, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Swedish, Simplified and
 Traditional Chinese) await feedback and stay marked as drafts. The Language menu no longer says “draft”: About says it for a
 draft language on screen, and the website's download page states which languages are signed off. A language's `draft` flag is

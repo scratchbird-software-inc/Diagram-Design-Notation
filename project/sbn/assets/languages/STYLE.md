@@ -1,4 +1,38 @@
-# Style rules for the Hindi (hi) and Punjabi (pa) translations
+# Style rules for the translations
+
+## Every language
+
+A language is made whole, from the English as it is now: `node project/sbn/tooling/language-fill.mjs whole <locale> <dir>` writes every text in numbered files, the translator writes a `done-NN.json` for each, a `glossary.json` and a `same.json`, `test` checks them and `replace` puts the new language in place of the old one. Nothing partly done can be put in place.
+
+- Write what a good native software product and its manual would say. Translate the meaning, not the words one by one. Do not add, leave out or explain anything.
+- Use the same word for the same thing everywhere: choose the terms of `glossary-terms.json` first, and keep to them in buttons, messages and page text. A page that names a button or a menu uses exactly the words of that button or menu in the same language.
+- Buttons and menu items are short. Use the form that is usual for software in the language.
+- Names of products and formats, file names, keys of the keyboard, web addresses and everything in `<code>` stay as written. Words of the SBN language itself (such as `view`, `connect` or a diagram type's id) stay English when they are quoted as something to type.
+- Keep every `{placeholder}` and every HTML tag, with the same tags in the same order and the same link addresses. Put the sentence's own word order around them.
+- A text with plural forms has one entry for each form the language needs. Write each so that it reads correctly for every number that uses it.
+- A text may equal the English only when the word really is the same in the language; it is then listed in `same.json`.
+- Use the punctuation and quotation marks that are usual in the language. Keep a closing ….
+
+| Language | Address the reader as | Notes |
+|---|---|---|
+| cs | vy (polite) | Buttons in the infinitive or as a noun |
+| de | Sie | Buttons in the infinitive; compounds written as one word |
+| es | usted | Neutral Spanish for every country; buttons in the infinitive |
+| fr | vous | Buttons in the infinitive; a space before : ; ? ! |
+| hi | आप | See below |
+| id | Anda | |
+| it | Impersonal, or Lei where a person must be addressed | Buttons as a verb in the form usual for Italian software |
+| ja | です and ます style | Buttons as nouns or dictionary form; full-width punctuation in sentences |
+| ko | 합니다 style | Buttons as nouns |
+| pa | ਤੁਸੀਂ | See below |
+| pl | Impersonal, polite | Buttons in the imperative, as Polish software does |
+| pt-BR | você | Buttons in the infinitive |
+| ru | вы (small letter) | Buttons in the infinitive |
+| sv | du | Buttons in the imperative |
+| zh-Hans | 您 in sentences | Mainland terms; full-width punctuation |
+| zh-Hant | 您 in sentences | Taiwan terms, not a conversion of zh-Hans; full-width punctuation |
+
+# Further rules for Hindi (hi) and Punjabi (pa)
 
 Read this and the language's `_glossary.json` before translating. The English source files are in `en/`; the files to fill are in `hi/` and `pa/` (they start as copies of the English; `untranslated-seed.json` lists what is still English). Work through the chunks described in the translators' instructions and apply them with `node project/sbn/tooling/language-fill.mjs apply <locale> done-NN.json`, which refuses an entry that breaks a rule below.
 
@@ -40,4 +74,4 @@ Only text with no words to translate (a lone product name, a file name, a number
 
 ## Review
 
-Both languages stay marked **draft** in the language menu until a native-speaking reviewer has signed off on the site; then the `draft` flag is removed from `manifest.json`, `untranslated-seed.json` must be empty and the stamps are written with `node project/sbn/tooling/language-source.mjs --stamp hi` (and `pa`). See `REVIEW-NOTES.md` for the glossary decisions that need a native check first.
+Both languages stay marked **draft** in the language menu until a native-speaking reviewer has signed off on the site; then the `draft` flag is removed from `manifest.json`, `untranslated-seed.json` must be empty and the record of the English each text was made from (`_source.json`) is written by the tool. See `REVIEW-NOTES.md` for the glossary decisions that need a native check first.

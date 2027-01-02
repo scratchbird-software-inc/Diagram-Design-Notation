@@ -1,0 +1,19 @@
+{
+  "words": [
+    {"word": "Baseline", "meaning": "Build on it. Until release 1.0 it can still change, and a change may mean that older files must be edited. Changes are in the changelog."},
+    {"word": "Draft for review", "meaning": "Written and tested, but not yet approved. Details may change."},
+    {"word": "Mixed", "meaning": "Each name says for itself whether it is stable."},
+    {"word": "Pre-release", "meaning": "For trying out. Any part may change."}
+  ],
+  "parts": [
+    {"id": "language", "part": "Language", "path": "language/09-language-reference.md", "version": "sbnd_v1.00", "state": "Baseline", "note": "How SBN is written: declarations, properties, data, includes."},
+    {"id": "codex", "part": "Codex", "path": "codex/CONTRACT.md", "version": "sbnd_v1.00", "state": "Baseline", "note": "Properties, roles and defaults. It has the version of the language. New ones are added."},
+    {"id": "profiles", "part": "Profile contracts", "path": "codex/profile-contracts.json", "version": "one for each type, such as `mindmap.basic@1`", "state": "Baseline", "note": "What each diagram type allows. New types are added. A changed default needs a new version."},
+    {"id": "notes", "part": "Notes files", "path": "language/13-sbnn-text.md", "version": "sbnn_v1.00", "state": "Baseline", "note": "Optional files that hold long text."},
+    {"id": "animation", "part": "Animation specification", "path": "language/14-sbna-animation.md", "version": "sbna_v1.00", "state": "Baseline", "note": "Optional files that animate a diagram step by step."},
+    {"id": "rendering", "part": "Rendering specification", "path": "presentation/rendering-foundations.md", "version": "none of its own yet", "state": "Draft for review", "note": "How every diagram is drawn. Each chapter is checked against the reference viewer and lists its open points."},
+    {"id": "conformance", "part": "Conformance set", "path": "conformance/README.md", "version": "sbn-conformance-cases-1", "state": "Draft for review", "note": "It follows the rendering specification: when a rule changes, its cases change. Write down which commit you tested against."},
+    {"id": "api", "part": "Utility APIs", "path": "utilities/README.md", "version": "1.0", "state": "Mixed", "note": "Each name of the browser API is marked `@stable`, `@experimental` or `@internal`. Use only the stable ones if you cannot follow every release."},
+    {"id": "libraries", "part": "Reference implementation libraries", "path": "../project/sbn/README.md", "version": "0.0.0", "state": "Pre-release", "note": "They are not in any package registry yet."}
+  ]
+}

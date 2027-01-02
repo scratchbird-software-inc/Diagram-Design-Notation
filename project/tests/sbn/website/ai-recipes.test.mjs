@@ -21,6 +21,11 @@ test('the AI recipe files are current, small, and the quick card is short',()=>{
     for(const name of names)assert.ok(existsSync(join(out,name)),name+' is published');
 });
 
+test('the quick card gives the real size of the full reference',()=>{
+    const said=Number(/about (\d+) KB/.exec(readFileSync(join(out,'index.txt'),'utf8'))?.[1]),real=readFileSync(join(root,'website/guide/sbn-ai-reference.txt')).length/1000;
+    assert.ok(Math.abs(said-real)<=5,`the card says ${said} KB, the file is ${real} KB`);
+});
+
 test('every recipe example is valid SBN for the diagram type it names',async()=>{
     for(const name of names){
         const id=catalogue.profiles.find(p=>slug(p.id)===name.slice(0,-4)).id;

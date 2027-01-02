@@ -1,5 +1,7 @@
 # Consolidated SBN language and file contract
 
+*State, 2027-01-01: the language is the baseline of SBN, `sbnd_v1.00`, and the reference tools implement it. Where this page says "draft", it is the wording of the time it was written. What may still change is in [What is stable](../README.md#what-is-stable).*
+
 **Public sbnd_v1.00 edition.** These adopted contracts accompany the implemented standalone utilities. Earlier planning/baseline descriptions below preserve design provenance; they are not the current implementation status. Use [the maintained documentation](../../docs/README.md) and [qualification limits](../../docs/SBN/IMPLEMENTATION.md). Historical 0.8 source and evidence are not runtime dependencies.
 
 
@@ -24,9 +26,9 @@ The [completed property/default codex and reconciled schemas](../codex/README.md
 | [SBNN keyed text](13-sbnn-text.md) | SBNN companion files: `text KEY` entries used from SBN with `text @KEY`, the newline symbol, and their diagnostics (2026-12-04; settles multiline text) |
 | [SBNA animation](14-sbna-animation.md) | SBNA companion files: step-by-step animation of SBN elements, its player and exports; SBN's own connector motion (2026-12-04) |
 | [Inferred decisions](11-notation-decisions.md) | Concrete choices made under the owner's delegation; distinguishes them from explicit owner decisions |
-| [Notation coverage](12-notation-coverage.md) | Enumerated routes for all 151 retained profiles, 375 element roles, 185 relation roles, core vocabulary and property trees; bounded audit, not implementation evidence |
+| [Notation coverage](12-notation-coverage.md) | Enumerated routes for the 151 profiles, 375 element roles and 185 relation roles there were when the audit was made, core vocabulary and property trees; bounded audit, not implementation evidence |
 | [Semantic persistence contract](../codex/CONTRACT.md) | Typed records, file identity, status/acceptance, document views, dynamic data and versioned defaults reconciled; software implementation remains separate |
-| [Information coverage](../codex/CATALOGUE.md) | All 312 catalogue entries mapped to fixed element/relation/property/view/workarea/application contracts; preserves inclusion decisions |
+| [Information coverage](../codex/CATALOGUE.md) | All <!--count:catalogue-->312<!--/count--> catalogue entries mapped to fixed element/relation/property/view/workarea/application contracts; preserves inclusion decisions |
 
 The [default profile examples](examples/default-profiles.json) describe two concrete proposed sets of overrides and their inherited sources. They are early worked examples; the completed codex now supplies the authoritative settings and inherited defaults for every registered catalogue/role.
 

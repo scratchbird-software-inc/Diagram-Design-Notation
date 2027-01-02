@@ -17,7 +17,21 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/README.md",
+    "standard/stability.json",
+    "standard/language/{01,02,03,04,05,06,07,08,09,10,11,12}-*",
+    "standard/language/README.md",
+    "standard/language/examples/**",
+    "project/sbn/packages/{language,model}/**",
+    "project/tests/sbn/language/*",
+    "project/tests/sbn/verification/{decoded-sources,file-family,ids-and-bindings,expression}.test.mjs"
+   ]
   },
   {
    "id": "std-profiles",
@@ -33,7 +47,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/codex/*-RULES.md",
+    "standard/codex/{CATALOGUE,GLOSSARY,CORE}.md",
+    "standard/codex/*{catalogue,profile}*.json",
+    "project/sbn/packages/profiles/**",
+    "project/tests/sbn/profiles/*",
+    "project/tests/sbn/verification/{catalogue-coverage,glossary}.test.mjs"
+   ]
   },
   {
    "id": "std-layout",
@@ -49,7 +75,17 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/layout/**",
+    "project/sbn/packages/presentation/src/{connector-router,graph-layouts}.ts",
+    "project/tests/sbn/verification/{connector-router-core,rendering-layout,rendering-route-geometry,rendering-relations}.test.mjs",
+    "project/tests/sbn/verification/connector-router.test.mjs"
+   ]
   },
   {
    "id": "std-presentation",
@@ -65,7 +101,16 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/presentation/**",
+    "project/sbn/packages/presentation/**",
+    "project/tests/sbn/verification/rendering-*.test.mjs"
+   ]
   },
   {
    "id": "std-codex",
@@ -81,14 +126,26 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/codex/**",
+    "project/sbn/packages/{defaults,types}/**",
+    "project/tests/sbn/contracts.test.mjs",
+    "project/tests/sbn/defaults/*",
+    "project/tests/sbn/verification/decision-first-hit.test.mjs",
+    "project/sbn/tooling/sync-contracts.mjs"
+   ]
   },
   {
    "id": "std-conformance",
    "label": "Conformance set",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "The shared right-and-wrong files that let independent programs prove they draw the same picture.",
    "source": "standard/conformance; owner goal 2026-12-06",
    "gates": [
@@ -98,14 +155,23 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "standard/conformance/README.md: the set does not cover the export formats"
+   },
+   "covers": [
+    "standard/conformance/**",
+    "tooling/website/{build-conformance,conformance-cases}.mjs",
+    "project/tests/sbn/verification/conformance.test.mjs"
+   ]
   },
   {
    "id": "std-utilities",
    "label": "Utilities standard and acceptance budgets",
    "milestone": "1.0.0",
    "complexity": "complex",
-   "state": "unjudged",
+   "state": "partly",
    "note": "The standard's own budgets and acceptance gates.",
    "source": "standard/utilities/06-performance-and-acceptance.md",
    "gates": [
@@ -114,7 +180,14 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "docs/SBN/IMPLEMENTATION.md: workloads W3 to W8 and lower-resource hardware are not qualified"
+   },
+   "covers": [
+    "standard/utilities/**"
+   ]
   },
   {
    "id": "std-sbna-now",
@@ -130,7 +203,17 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "the chapter, the reader and the player"
+   },
+   "covers": [
+    "standard/language/14-sbna-animation.md",
+    "project/sbn/packages/presentation/src/motion.ts",
+    "project/tests/sbn/verification/sbna-animation.test.mjs",
+    "project/tests/sbn/browser/sbna-player.browser.mjs"
+   ]
   },
   {
    "id": "std-sbnn",
@@ -146,14 +229,24 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "the chapter and its reader"
+   },
+   "covers": [
+    "standard/language/13-sbnn-text.md",
+    "project/sbn/packages/language/**",
+    "project/tests/sbn/verification/sbnn-text.test.mjs",
+    "project/tests/sbn/browser/sbnn-text.browser.mjs"
+   ]
   },
   {
    "id": "std-sbna-expansion",
    "label": "SBNA expansion: live, dynamic, optionally interactive diagrams and charts",
    "milestone": "1.1.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "Goes beyond static diagrams and charts. The standard calls SBNA animation; the owner says both animation and automation (2027-01-01), so the chapter must cover both.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -162,7 +255,12 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "only connector motion and step-by-step playing exist today"
+   },
+   "covers": []
   },
   {
    "id": "std-multiview",
@@ -178,7 +276,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/codex/VIEW-SURFACES.md",
+    "project/sbn/packages/runtime/**",
+    "project/tests/sbn/verification/{workarea-modes,view-surfaces,named-selections}.test.mjs",
+    "project/tests/sbn/browser/{view-layouts,view-surfaces}.browser.mjs",
+    "project/tests/sbn/browser/publication-boundaries*",
+    "project/tests/sbn/runtime/{provider,publication,live-history}.test.mjs"
+   ]
   }
  ]
 }

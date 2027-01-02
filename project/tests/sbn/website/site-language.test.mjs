@@ -23,7 +23,7 @@ test('every tagged control on every page names a key in the English website cata
             used.add(key);
             if (!tag.startsWith('select')) assert.equal(plain(inner).trim(), filled, `${path}: ${key}`);
         }
-        for (const [, attribute, key] of html.matchAll(/data-sbn-i18n-(aria-label|title|alt)="([^"]+)"/g)) {
+        for (const [, attribute, key] of html.matchAll(/data-sbn-i18n-(aria-label|title|alt|placeholder)="([^"]+)"/g)) {
             // A picture's description is page text, so its key can name the page text catalogue as well as the website catalogue.
             assert.ok(key in english || key in pageText, `${path}: ${key} (${attribute})`);
             used.add(key);
