@@ -56,10 +56,10 @@ if (changed.length) console.error('Different in the second build:\n  ' + changed
 let results;
 try { results = collect(suite => readFileSync(join(logs, suite + '.jsonl'), 'utf8'), commands, schemaProfiles(), sources); } catch (error) { stop(error.message); }
 writeFileSync(resultsPath(), text(results));
-// Only the status page reads the results, so only it may change now.
+// Only the status report and the home page's look at it read the results, so only they may change now.
 await step('page', null, 'python3', ['tooling/website/build-content.py'], { SBN_NODE: process.execPath });
 await step('image-sizes', null, 'python3', ['tooling/website/add-image-sizes.py']);
-const moved = differ(second, website()).filter(file => file !== 'website/status/index.html');
+const moved = differ(second, website()).filter(file => file !== 'website/index.html' && !/^website\/status\/[a-z-]+\.html$/.test(file));
 if (moved.length) stop('Writing the page changed other files: ' + moved.slice(0, 10).join(', '));
 if (!await step('register', null, process.execPath, ['tooling/status/check.mjs'])) stop('The register no longer checks.');
 execFileSync(process.execPath, ['tooling/status/figures.mjs'], { cwd: ROOT, stdio: 'inherit' });

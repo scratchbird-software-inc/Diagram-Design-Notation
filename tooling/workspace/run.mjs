@@ -102,7 +102,7 @@ function suite(name) {
 switch(command) {
  case 'check':
  case 'test:contracts':
-   run(node,['project/sbn/tooling/sync-contracts.mjs','--check']); run(node,['tooling/status/check.mjs']); compile('sbn',false); break;
+   run(node,['project/sbn/tooling/sync-contracts.mjs','--check']); run(node,['tooling/status/check.mjs']); run(node,['tooling/status/counts.mjs','--check']); compile('sbn',false); break;
  case 'typecheck': compile('sbn',false); break;
  case 'build:open': compile('sbn',true); break;
  case 'build':

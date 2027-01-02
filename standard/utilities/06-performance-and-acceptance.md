@@ -49,7 +49,7 @@ Use `scheduler.yield()` only when available, otherwise a task-queue fallback; a 
 | W3 | 50 native ERD entities, 20 fields each, 49 legal links; 10 shared domains | Table measurement, wrap, provisional domains, title/cell/shared-value invalidation |
 | W4 | 100 placed views, 50 definitions/view, 4 visible; totals 5,000 definitions, legal per-view profile bounds | Workarea culling, offscreen navigation, cross-view references, accessible outline |
 | W5 | 100 table rows × 10 columns, 10 keyed row-update batches/s; two bound visible views | Passive updates, coherent schemas, backpressure, editor draft preservation |
-| W6 | Every one of 151 exact retained profiles, positive and negative witnesses rewritten to the new dialect | Profile/role/default/rule/editor/output coverage, not throughput ranking |
+| W6 | Every one of <!--count:profiles-->249<!--/count--> exact retained profiles, positive and negative witnesses rewritten to the new dialect | Profile/role/default/rule/editor/output coverage, not throughput ranking |
 | W7 | W3/W4 with worker denied, delayed/cancelled tasks, missing includes/packs/assets, malformed intermediate text | Fallback, recovery, partial coverage, stale rejection and no false acceptance |
 | W8 | Same 100-cycle operation on one retained runtime and on separate runtimes | Leases, disposal, memory/worker/listener leaks |
 

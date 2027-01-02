@@ -14,7 +14,7 @@ SBN is a file format. A tool is one way to use it.
 With the default settings and the accepted fonts, an SBN file draws the same on every device and in every implementation.
 
 - **Why:** a diagram that changes shape between programs cannot be shared.
-- **Where:** the rendering rules are the chapters in `standard/presentation/` (start with `rendering-foundations.md`) and `standard/layout/`. The conformance set in `standard/conformance/` lets a program check itself: it holds 2658 cases, each an SBN file in `sbn/` and the scene the reference code draws in `scenes/`, plus `widths.json`, which lists every text width the cases use (28,328 entries), so a different font engine cannot change a layout. How to use the set is in `standard/conformance/README.md`; the generated files are checked by `node tooling/website/build-conformance.mjs --check`, which is part of the test suite.
+- **Where:** the rendering rules are the chapters in `standard/presentation/` (start with `rendering-foundations.md`) and `standard/layout/`. The conformance set in `standard/conformance/` lets a program check itself: it holds <!--count:cases-->2895<!--/count--> cases, each an SBN file in `sbn/` and the scene the reference code draws in `scenes/`, plus `widths.json`, which lists every text width the cases use (<!--count:widths-->55,541<!--/count--> entries), so a different font engine cannot change a layout. How to use the set is in `standard/conformance/README.md`; the generated files are checked by `node tooling/website/build-conformance.mjs --check`, which is part of the test suite.
 - **Not final:** the set is marked a first cut, written for the owner's review, and its "Not covered yet" list is out of date (it carries an annotation saying so).
 - **Rule for change:** the reference viewer's drawn result is the approved behaviour until the owner says otherwise, and the standard is then brought up to date with it ([AGENTS.md](../../AGENTS.md)). A change to behaviour updates the standard in the same change.
 
@@ -65,11 +65,11 @@ Diagrams and tools stay usable for people with low vision or colour-vision diffe
 A tool should start with only what it needs. Diagram families, panels, fonts and languages load when used.
 
 - **Why:** small files load fast and are easier to embed. A growing format must not make every page heavier.
-- **Where:** the ceilings are in `standard/utilities/contracts/budgets.json` and the build code (see [BUILDING.md](BUILDING.md)). The 220 optional profiles are split into 19 packs that load on demand ([MODULAR-DISTRIBUTION.md](MODULAR-DISTRIBUTION.md)). Ceilings have been raised only by recorded owner decisions (the `changes` list in `budgets.json`), and loading a part later is preferred to raising a ceiling. The verifier size target is recorded as still open ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
+- **Where:** the ceilings are in `standard/utilities/contracts/budgets.json` and the build code (see [BUILDING.md](BUILDING.md)). The <!--count:profiles.optional-->245<!--/count--> optional profiles are split into <!--count:packs-->19<!--/count--> packs that load on demand ([MODULAR-DISTRIBUTION.md](MODULAR-DISTRIBUTION.md)). Ceilings have been raised only by recorded owner decisions (the `changes` list in `budgets.json`), and loading a part later is preferred to raising a ceiling. The verifier size target is recorded as still open ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 ## 10. Languages are optional packs
 
-The interface of the tools can be shown in 16 languages besides English.
+The interface of the tools can be shown in <!--count:languages-->16<!--/count--> languages besides English.
 
 - **Why:** a reader should not have to load languages they do not use, and a translation must not change what a diagram draws.
 - **Where:** `standard/presentation/interface-languages.md` (what is and is not translated; the diagram's own text never is). The packs are in `project/sbn/assets/languages/` with `manifest.json`. They are loaded only when chosen and sit outside the size ceilings. Every translation is marked a draft until a person has reviewed it ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
@@ -90,6 +90,8 @@ The notation (`standard/`) and the how-to-build and how-to-use documentation are
 
 ## 13. Stability
 
+The table of every part, its version and whether it can still change is in [the standard](../../standard/README.md#what-is-stable).
+
 - **The notation:** `sbnd_v1.00` is the baseline. It replaced the 0.8 proof of concept, which is retired with no compatibility mode, and there is no backward compatibility before 1.0 ([AGENTS.md](../../AGENTS.md)).
-- **The tools:** the package version is 0.0.0, and no package is released to a registry ([CONTRIBUTING.md](../../CONTRIBUTING.md)). The utility API is called 1.0 and its declarations are in `standard/utilities/contracts`; `node project/sbn/tooling/sync-contracts.mjs --check` fails when they drift. The architecture chapter calls the three public modules stable. Per-function stability tags are being added and are not yet in `main`, so do not rely on them yet.
+- **The tools:** the package version is 0.0.0, and no package is released to a registry ([CONTRIBUTING.md](../../CONTRIBUTING.md)). The utility API is called 1.0 and its declarations are in `standard/utilities/contracts`; `node project/sbn/tooling/sync-contracts.mjs --check` fails when they drift. The architecture chapter calls the three public modules stable. Every name carries a stability word; see [API stability](MODULAR-DISTRIBUTION.md#api-stability).
 - **Not final:** [IMPLEMENTATION.md](IMPLEMENTATION.md) says what remains open. Counts alone do not show conformance or readiness ([CONTRIBUTING.md](../../CONTRIBUTING.md)).

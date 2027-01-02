@@ -1,6 +1,6 @@
 # The SBN status register
 
-The plan for the three releases (1.0.0, 1.1.0, 1.2.0) and for patches, and the gates each release must pass. The public page `status/index.html` on the website is written from these files. **Everything in this folder is published with the repository**, so nothing private may be written here.
+The plan for the three releases (1.0.0, 1.1.0, 1.2.0) and for patches, and the gates each release must pass. The public report `status/` on the website (a summary, the release gates, a page for each area, the issues, the translations and how to read it) and the five figures on the home page are written from these files by `tooling/website/status_page.py`. **Everything in this folder is published with the repository**, so nothing private may be written here.
 
 | File | What it holds |
 |---|---|
@@ -14,6 +14,7 @@ The plan for the three releases (1.0.0, 1.1.0, 1.2.0) and for patches, and the g
 | `profiles.mjs` | Writes `plan/profiles.json`, one item for each diagram type in the schema (`node tooling/status/profiles.mjs`) |
 | `report.mjs` | Makes the report before a push (`bash tooling/run.sh status:report`) |
 | `reporter.mjs`, `collect.mjs` | Record every test of a run, and refuse a run that did not finish |
+| `counts.mjs` | The counts the documents state, each from the list that owns it (`--write` fills them in, `--check` refuses an old or a hand-typed one) |
 | `figures.mjs` | Everything the page counts, in one place (`node tooling/status/figures.mjs`) |
 | `check.mjs` | Checks the register against the code and adds it up (`node tooling/status/check.mjs --summary`); it runs as part of `check` |
 

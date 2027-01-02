@@ -7,6 +7,7 @@ from argparse import ArgumentParser
 import json, re, shutil
 from collections import Counter
 ROOT = Path(__file__).resolve().parents[2]
+PROFILE_COUNT = str(len(json.loads((ROOT / 'standard/codex/profile-contracts.json').read_text(encoding='utf-8'))))
 SITE = ROOT / 'website'
 PUBLIC = 'https://scratchbird-software-inc.github.io/ScratchBird-Notation/'
 
@@ -144,7 +145,7 @@ def build(destination):
         (destination / (alias + '.md')).write_text('# ' + alias.replace('-', ' ') + '\n\nThis page has moved to the current **sbnd_v1.00** documentation: [' + current + '](' + current + ').\n\nThe retired 0.8 language and APIs are available in repository history. [Start with the current guide](SBN-guide-quick-start), [browse all 249 profiles](SBN-gallery) or [read the API documentation](SBN-docs).\n')
     (destination/'Home.md').write_text('''# SBN — ScratchBird Notation
 
-The current language is **sbnd_v1.00**, utility API **1.0**, with **249 bounded profiles**. SBN provides a standalone read-only viewer, a visual designer for local editing, and a verifier shared by both. It works offline without an account, server or commercial subscription.
+The current language is **sbnd_v1.00**, utility API **1.0**, with **''' + PROFILE_COUNT + ''' bounded profiles**. SBN provides a standalone read-only viewer, a visual designer for local editing, and a verifier shared by both. It works offline without an account, server or commercial subscription.
 
 - [Your first diagram](SBN-guide-quick-start) and [language guide](SBN-guide-language).
 - [Field guide](SBN-guide), [gallery](SBN-gallery) and [complete reference](SBN-reference).
@@ -166,7 +167,7 @@ The SBN notation (`standard/`) and the documentation are under the PostgreSQL Li
 - [Quick start](SBN-guide-quick-start)
 - [Language](SBN-guide-language)
 - [Field guide](SBN-guide)
-- [249 profiles](SBN-gallery)
+- [''' + PROFILE_COUNT + ''' profiles](SBN-gallery)
 - [Reference](SBN-reference)
 - [Embedding/API](SBN-docs)
 - [Downloads](SBN-download)

@@ -28,6 +28,29 @@
    ]
   },
   {
+   "id": "pkg-licence-notice",
+   "label": "Every npm package makes its licence clear",
+   "milestone": "1.0.0",
+   "complexity": "simple",
+   "state": "partly",
+   "note": "The README of each package starts with the two licences. Still to do: put the licence texts in each packed package.",
+   "source": "website review passed on by the owner, 2027-01-01",
+   "gates": [
+    "g-packages",
+    "g-licence-split"
+   ],
+   "accepted": false,
+   "built": {
+    "state": "partly",
+    "basis": "the READMEs say it, with a test; the packages do not carry the licence texts yet"
+   },
+   "covers": [
+    "tooling/status/package-licence.md",
+    "project/sbn/packages/*/README.md",
+    "project/tests/sbn/verification/documents.test.mjs"
+   ]
+  },
+  {
    "id": "pkg-deploy-research",
    "label": "Research every possible deployment method",
    "milestone": "1.0.0",

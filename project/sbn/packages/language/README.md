@@ -1,5 +1,16 @@
 # SBN language implementation
 
+<!--licence-->
+> **Two licences. Check which one you need.**
+>
+> | You want to | Licence |
+> | --- | --- |
+> | Read, write or draw SBN with your own code, made from the [standard](https://github.com/scratchbird-software-inc/ScratchBird-Notation/tree/main/standard) | PostgreSQL License. Your program can use any licence. |
+> | Use this package, or copy code from it | **GPL-2.0-or-later**. Check its conditions before you give others software that contains this code, or put it on a web page: a page sends its code to every visitor. |
+>
+> You do not need this package to use SBN. It is part of the pre-release reference implementation libraries; other implementations are welcome. This README is under the PostgreSQL License. This is not legal advice: if you ship closed-source software, have the GPL checked first. [Full licence map](https://github.com/scratchbird-software-inc/ScratchBird-Notation/blob/main/NOTICE.md).
+<!--/licence-->
+
 `decodeSources(sourceSet, {previous?, cancel?, budget?})` reads the new `sbnd_v1.00` indentation dialect. It does not read the proof-of-concept dialect. Its normalized bundle follows the adopted property codex; omitted defaults remain omitted. Lexical property shapes share the verifier's compiled metadata through `@sbn/profiles`.
 
 The result contains the normalized bundle, diagnostics, dependency coverage, physical source documents, declaration/property spans, reference spans, and `syntaxValid`. Missing includes and unresolved references produce partial coverage. Malformed syntax does not authorize replacing a runtime's last valid model. The caller retains the original `SourceSet`; decoding never rewrites source.

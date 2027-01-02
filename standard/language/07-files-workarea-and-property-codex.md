@@ -74,7 +74,7 @@ Each expanded catalogue/element entry needs the following information:
 
 Resolved inheritance may keep the codex maintainable, but the reference for an individual catalogue/element must expose its complete effective property list. It must not force authors to guess which generic properties are supported. Derived diagnostics, internal bookkeeping and read-only results must be distinguished from properties authors can set.
 
-Existing inputs are the [shared property catalogue](../../website/reference/index.html), its [machine-readable entries](../../website/reference/index.html), the [151 profile contracts](../../website/reference/profiles.html), and the [default expansion requirements](01-default-profiles.md). Their 262 shared property definitions and partial role defaults are starting material, not a claim that the complete per-catalogue/per-element codex has been finished. The latest table, notes, document-view and status requirements must be reconciled before those tables can be frozen.
+Existing inputs are the [shared property catalogue](../../website/reference/index.html), its [machine-readable entries](../../website/reference/index.html), the [profile contracts](../../website/reference/profiles.html), and the [default expansion requirements](01-default-profiles.md). Their 262 shared property definitions and partial role defaults are starting material, not a claim that the complete per-catalogue/per-element codex has been finished. The latest table, notes, document-view and status requirements must be reconciled before those tables can be frozen.
 
 ## One-way status conversion
 

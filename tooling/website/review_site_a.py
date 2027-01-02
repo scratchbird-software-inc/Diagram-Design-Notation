@@ -223,7 +223,7 @@ def features_page(old_body):
     more = ('<section class="pg-demo" id="more"><h2>More</h2><div class="grid">' + G['card']('../action/index.html', 'SBN in action', 'Workflows you can follow: one model in many views, checking a file, print and screen, converting from other formats and putting a diagram on your page.') +
             G['card']('../showcase/index.html', 'Showcase', 'A dozen of the most distinctive real examples, shown large.') + G['card']('../icons/index.html', 'Symbol library', 'Every element, connector and end mark, with its meaning and where it is allowed.') +
             G['card']('appearance.html', 'Appearance laboratory', 'Try looks, colours and textures and see the lines that make them.') + G['card']('paper.html', 'Paper laboratory', 'Click a note, a shadow or an attachment and see its source.') + '</div></section>')
-    head = heading('A shared model, many ways to see it.', 'Every feature below is shown, not just described. Where a picture changes when you press a button, the pictures were drawn ahead of time by the site build and the button only switches between them.', 'Features')
+    head = heading('A shared model, many ways to see it.', 'Every feature below is shown, not just described. Where a picture changes when you press a button, the pictures were drawn ahead of time by the site build and the button only switches between them.', 'Features') + G['STATUS_NOTE']
     grid_start = old_body.index('<div class="grid">')
     grid_end = old_body.index('</div>', grid_start) + 6
     cards, after = old_body[grid_start:grid_end], old_body[grid_end:]

@@ -71,6 +71,8 @@ pre code{background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
 .nav-group>summary::after{content:"";width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
 .nav-group[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px)}
 .nav-group>summary:hover,.nav-group[open]>summary{color:var(--link);background:var(--input)}
+.site-nav a.nav-direct{font-size:.95rem;font-weight:500;padding:.45rem .7rem;white-space:nowrap}
+.site-nav a.nav-direct.active{background:none;font-weight:500;box-shadow:inset 0 -2px 0 var(--link);border-radius:4px 4px 0 0}
 .nav-group.active>summary{color:var(--link);box-shadow:inset 0 -2px 0 var(--link);border-radius:4px 4px 0 0}
 .nav-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:40;min-width:15rem;max-width:20rem;display:flex;flex-direction:column;padding:.35rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .nav-group:last-child .nav-menu,.nav-group:nth-last-child(2) .nav-menu{left:auto;right:0}
@@ -846,6 +848,7 @@ details.pg-row[open]>summary{margin-bottom:0}
 .site-header .bar{gap:.4rem;padding-left:1rem;padding-right:1rem;flex-wrap:nowrap}
 .site-nav{gap:0;min-width:0}
 .nav-group>summary{padding:.45rem .45rem;font-size:.86rem;gap:.25rem}
+.site-nav a.nav-direct{padding:.45rem .45rem;font-size:.86rem}
 .header-controls{gap:.3rem;flex-shrink:0}
 .site-search input{width:5.5rem}
 .site-language select{max-width:7rem}
@@ -940,3 +943,15 @@ summary{min-height:24px}
 table.steps{font-size:.78rem}
 table.steps th,table.steps td{padding:.3rem .4rem}
 table.steps thead th{vertical-align:bottom}
+
+/* ===== Status report: its own menu, and the home page's look at it ===== */
+.status-nav{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;border-bottom:1px solid var(--border);margin:0 0 1.6rem;padding-bottom:.5rem}
+.status-nav a{color:var(--muted);text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
+.status-nav a:hover{color:var(--link)}
+.status-nav a[aria-current=page]{color:var(--text);font-weight:600;border-bottom-color:var(--link)}
+.how-far dl{display:grid;max-width:none;grid-template-columns:repeat(5,minmax(0,1fr));margin:1rem 0;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface)}
+.how-far dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.2rem;padding:1rem 1.2rem}
+.how-far dl>div+div{border-left:1px solid var(--border-strong)}
+.how-far dd{margin:0;color:var(--text);font-size:2rem;font-weight:600;line-height:1.1}
+.how-far dt{color:var(--muted);font-weight:400;overflow-wrap:break-word}
+@media(max-width:900px){.how-far dl{grid-template-columns:minmax(0,1fr)}.how-far dl>div{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:1rem;padding:.6rem 1rem}.how-far dd{min-width:4.5rem;font-size:1.5rem}.how-far dl>div+div{border-left:0;border-top:1px solid var(--border-strong)}}

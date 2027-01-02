@@ -4,13 +4,16 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { collect, fingerprint, loadResults, readSuite, TYPE_TESTS } from '../../../../tooling/status/collect.mjs';
 import { evidenceFor, figures, gateResult, matcher, translations } from '../../../../tooling/status/figures.mjs';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { loadRegister, validate, summarise, evidenceHash } from '../../../../tooling/status/check.mjs';
 import { schemaProfiles, slug, groups, build as buildProfiles } from '../../../../tooling/status/profiles.mjs';
 import { synchronise, fromRegister, galleryProblems } from '../../../../tooling/status/gallery.mjs';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const working = register => register.areas[0].items[0];
+
+/** Every page of the status report, one after the other. */
+const report = () => readdirSync('website/status').filter(f => f.endsWith('.html')).sort().map(f => readFileSync('website/status/' + f, 'utf8')).join('\n');
 
 test('the register in the repository is valid', () => {
     assert.deepEqual(validate(), []);
@@ -68,7 +71,7 @@ test('an item cannot claim acceptance without saying who accepted it and when, o
 });
 
 test('the page prints the figures of the register and adds nothing up itself', () => {
-    const html = readFileSync('website/status/index.html', 'utf8'), source = readFileSync('tooling/website/status_page.py', 'utf8');
+    const html = report(), source = readFileSync('tooling/website/status_page.py', 'utf8');
     for (const r of summarise(loadRegister())) assert.ok(html.includes(`id="release-${r.release}"`), r.release);
     for (const m of loadRegister().settings.measures) assert.ok(html.includes(m.word), m.word);
     for (const id of ['measures', 'issues', 'translations']) assert.ok(html.includes(`id="${id}"`), id);
@@ -76,6 +79,23 @@ test('the page prints the figures of the register and adds nothing up itself', (
     assert.match(source, /figures\.mjs/);
     assert.match(html, /project owner declares that/);
     assert.ok(!/\/home\//.test(html), 'no path on a computer');
+});
+
+test('the report is part of the site: its own menu entry on every page, a menu between its pages, and the same figures on the home page', () => {
+    const files = readdirSync('website/status').filter(f => f.endsWith('.html')), home = readFileSync('website/index.html', 'utf8'), summary = readFileSync('website/status/index.html', 'utf8');
+    for (const area of loadRegister().areas) assert.ok(files.includes(['profiles', 'planned-types'].includes(area.id) ? 'diagram-types.html' : area.id + '.html'), area.id);
+    for (const file of files) {
+        const text = readFileSync('website/status/' + file, 'utf8'), menu = text.match(/<nav class="status-nav"[\s\S]*?<\/nav>/)[0];
+        assert.equal((menu.match(/aria-current="page"/g) ?? []).length, 1, file);
+        for (const other of files) assert.ok(menu.includes(`href="${other}"`), `${file} links to ${other}`);
+        for (const [, target, anchor] of text.matchAll(/href="([a-z-]*\.html)?#([^"]+)"/g)) if (!target || files.includes(target)) assert.ok((target ? readFileSync('website/status/' + target, 'utf8') : text).includes(`id="${anchor}"`), `${file}: #${anchor}`);
+    }
+    for (const page of ['index.html', 'gallery/index.html', 'docs/index.html', 'guide/index.html', 'status/issues.html']) assert.match(readFileSync('website/' + page, 'utf8'), /<\/details><a class="nav-direct[^"]*" href="(\.\.\/)*status\/index\.html"/, page);
+    for (const page of ['features', 'download', 'faq', 'adopt']) assert.match(readFileSync(`website/${page}/index.html`, 'utf8').split('<main')[1], /href="\.\.\/status\/index\.html"/, page);
+    assert.match(home, /<a class="cta" href="status\/index\.html"/);
+    const shown = [...home.match(/<section class="how-far"[\s\S]*?<\/section>/)[0].matchAll(/<dd>(\d+)%<\/dd>/g)].map(m => m[1]);
+    const printed = [...summary.match(/<section id="measures">[\s\S]*?<\/section>/)[0].matchAll(/<td><strong>(\d+)%<\/strong><\/td>/g)].map(m => m[1]);
+    assert.equal(shown.length, 5); assert.deepEqual(shown, printed);
 });
 
 test('the five measures are separate: building and testing never raise acceptance, and a gate passes only on a recorded result', () => {
@@ -130,7 +150,7 @@ test('every adopted diagram profile is a line item, once, and the list is writte
     assert.ok(ids.length > 200, 'profiles in the schema: ' + ids.length);
     assert.deepEqual(area.items.map(i => i.profile), ids);
     assert.ok(area.items.every(i => i.facts.contract && i.facts.example), 'each has a contract page and a gallery example');
-    const html = readFileSync('website/status/index.html', 'utf8');
+    const html = report();
     for (const id of ids) assert.ok(html.includes(`<code>${id}</code>`), `${id} is on the page`);
     assert.ok(!ids.includes('options'), 'a schema definition that is not a profile is not listed');
     const missing = clone(register); missing.areas.find(a => a.id === 'profiles').items.pop();
@@ -156,7 +176,7 @@ test('every supported type is in its gallery group, every planned type is in a g
     assert.deepEqual(known.filter(g => g.status === 'planned').map(g => g.id), ['risk', 'science', 'control']);
     const planned = register.areas.find(a => a.id === 'planned-types').items;
     assert.ok(planned.length > 40 && planned.every(i => ids.has(i.group) && i.accepted && i.milestone === 'unscheduled'));
-    const html = readFileSync('website/status/index.html', 'utf8');
+    const html = report();
     for (const item of planned) assert.ok(html.includes(item.label.replace(/&/g, '&amp;')), item.label);
     for (const g of known) assert.ok(html.includes(`id="group-${g.id}"`) || !register.areas.flatMap(a => a.items).some(i => i.group === g.id), g.id);
 });

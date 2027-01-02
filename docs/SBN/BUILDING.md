@@ -27,14 +27,14 @@ node tooling/browser/bootstrap.mjs        # pinned Playwright and Chromium, only
 
 | Target (npm script) | What it does | Output |
 | --- | --- | --- |
-| `check` (`check`), also `test:contracts` | Checks that the tool API declarations match `standard/utilities/contracts` (`project/sbn/tooling/sync-contracts.mjs --check`), then type-checks every package and checks the dependency boundary. The profile generator's `--check` also runs, so profile data that has drifted from the codex fails here | none |
+| `check` (`check`), also `test:contracts` | Checks that the tool API declarations match `standard/utilities/contracts` (`project/sbn/tooling/sync-contracts.mjs --check`) and that the counts in the documents match the lists they come from (`node tooling/status/counts.mjs --check`; `--write` corrects them), then type-checks every package and checks the dependency boundary. The profile generator's `--check` also runs, so profile data that has drifted from the codex fails here | none |
 | `typecheck` | The type check alone | none |
 | `build:open` | Compiles the packages to JavaScript | `.work/builds/sbn` |
-| `build:sbn` (`build`) | Compiles, then builds the distribution: single-file viewer, designer and verifier in two editions (native with 4 profiles, and `complete/` with all 249), the modular tree, font, language and converter packs, and manifests with size reports. Fails on a size regression | `.work/builds/sbn-distribution` |
+| `build:sbn` (`build`) | Compiles, then builds the distribution: single-file viewer, designer and verifier in two editions (native with <!--count:profiles.native-->4<!--/count--> profiles, and `complete/` with all <!--count:profiles-->249<!--/count-->), the modular tree, font, language and converter packs, and manifests with size reports. Fails on a size regression | `.work/builds/sbn-distribution` |
 | `test:sbn` (`test`), also `test:unit` | Compiles, then runs the unit and integration suites in `project/tests/sbn` | test output |
 | `test:sbn:browser` (`test:browser`) | Builds the distribution, then runs the real-browser suites in Chromium | test output |
 | `build:sbn:website` (`build:website`) | Builds the distribution, then regenerates the whole website: symbols, home diagnostic, AI reference and recipes, content pages, offline sources, runtime, and every gallery view | `website/`, reports in `.work/reports/sbn-website` |
-| `status:report` (`status:report`) | The report made before a push: checks, builds, runs every suite side by side, builds again, records the results and writes the status page ([tooling/status](../../tooling/status/README.md)) | `website/status/index.html`, `tooling/status/results.json` |
+| `status:report` (`status:report`) | The report made before a push: checks, builds, runs every suite side by side, builds again, records the results and writes the status page ([tooling/status](../../tooling/status/README.md)) | `website/status/`, the figures on `website/index.html`, `tooling/status/results.json` |
 | `test:sbn:website` (`test:website`) | Runs the website suites: offline tools, local assets, links, converted examples and expected results | test output |
 
 Three settings say how much of the computer a command may use; none of them changes its output: `SBN_TEST_CONCURRENCY` (test files at the same time), `SBN_GALLERY_PAGES` (browser pages that draw the gallery) and `SBN_PARTS` (parts of the conformance and role icon checks).

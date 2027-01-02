@@ -36,7 +36,7 @@ The shells include examples and a local file picker for SBN, included files, sty
 
 Choose **File → New diagram…** in the designer to clear the source, workarea, supplied files/assets and undo history, then pick a diagram method/type and name. **Create diagram** starts a fresh editable view; cancelling leaves an empty document. Download work you want to keep before starting over. Native offers its four profiles; complete and modular editions offer all of them, with modular families loaded on demand.
 
-The interface is English plus 16 translations (17 entries in all). Translations are optional packs in `assets/languages/`, loaded only when chosen, and every one is a machine draft that no person has reviewed yet (made again on 2027-01-01).
+The interface is English plus <!--count:languages-->16<!--/count--> translations. Translations are optional packs in `assets/languages/`, loaded only when chosen, and every one is a machine draft that no person has reviewed yet (made again on 2027-01-01).
 
 The designer starts without an assumed diagram type. Choose **Choose diagram type…**, select a method preview, then a diagram-type preview, and name the view. Use **All diagram methods** to go back, or search the type previews within a method. Creating it applies that profile’s inherited defaults and opens its matching element palette; charts and tables offer their data and projection controls. **File → Open a sample…** offers small starters and the website gallery. Source diagnostics appear below the editor. The source text is live both ways: valid text applies to the diagram after a short pause (Ctrl+Enter applies at once), invalid text shows its diagnostics and leaves the diagram unchanged, and diagram edits rewrite the text. **Copy source** copies it. Ctrl+S downloads the current source, including unapplied text. Edits and supplied local assets are also kept in browser storage when available; the next visit offers Restore or Discard. New, sample loading and file drops confirm before replacing unsaved work. Download copies you want to retain outside browser storage.
 
@@ -76,7 +76,7 @@ offline; system defaults remain unchanged when the pack is omitted.
 
 ## Embed the modules
 
-The short route is the guide [Put a diagram on your page](../../website/guide/embed.html) and the runnable [examples/embed](../../examples/embed/README.md). The converter is a single file for Node 18 or newer and reads ten formats (Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS 1.0, and event logs as CSV and XES; the last three also write out). What follows is the detail.
+The short route is the guide [Put a diagram on your page](../../website/guide/embed.html) and the runnable [examples/embed](../../examples/embed/README.md). The converter is a single file for Node 18 or newer and reads <!--count:formats.read:word-->eleven<!--/count--> formats (Mermaid, DOT, PlantUML, Structurizr, BPMN, GraphML, draw.io, IDS 1.0, event logs as CSV and XES, and BCF issue packages; the last <!--count:formats.write:word-->four<!--/count--> also write out). What follows is the detail.
 
 The build also produces `sbn-viewer.js`, `sbn-visual-designer.js`, `sbn-verifier.js` and their shared `modules/` tree. Keep that directory structure. ESM loading follows the host's ordinary policy; the HTML files provide direct-from-disk use.
 
@@ -125,7 +125,7 @@ const sources = SBN.createSourceSet(text); // { entry: 'main.sbnd', files: [...]
 | `profiles`, `defaults` | Complete compiled codex, profile rules and file > CSS > standard resolution |
 | `execution` | Fingerprints, budgets, cancellation and worker/local execution |
 | `runtime` | Immutable revisions, providers, commands, lifecycle protection and history |
-| `presentation`, `viewer` | All 224 profile scenes, tables, safe Markdown, navigation, inspection and capture |
+| `presentation`, `viewer` | All <!--count:profiles-->249<!--/count--> profile scenes, tables, safe Markdown, navigation, inspection and capture |
 | `designer` | Editing controls using the shared viewer and command service |
 | `verifier`, `standalone` | Staged verification and offline application shells |
 

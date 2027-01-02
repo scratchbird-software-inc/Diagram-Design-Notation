@@ -65,6 +65,7 @@ class Renderer:
         return base if not n else f'{base}-{n + 1}'
 
     def render(self, text, demote=0):
+        text = re.sub(r'<!--/?(?:count|stability|licence)[^>]*-->', '', text)  # the marks of tooling/status/counts.mjs are for the builder, not for a reader
         return self.blocks(text.replace('\r\n', '\n').split('\n'), demote)
 
     def blocks(self, lines, demote=0):
