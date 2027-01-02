@@ -43,7 +43,7 @@ Loading a file does not upload it, write browser storage or edit SBN source. Aft
 
 ## SVG and PNG export
 
-Collect the scene's used text `fontKey` values and call `fontCSS`. Insert the result as `textContent` of an SVG `style` element before serialization. It embeds all installed weight/style faces of the selected families, with local data URLs and any supplied license notices. Unused families are omitted. Standard suite notices are retained automatically. Custom fonts are embedded only when explicitly loaded locally; the adapter never retrieves fonts from CSS URLs or extracts installed operating-system font binaries.
+Collect the fonts the scene's text uses, each as `{family, style}` (a plain `fontKey` is also accepted), and call `fontCSS`. Insert the result as `textContent` of an SVG `style` element before serialization. It embeds the installed faces of the selected families in the styles asked for (a plain key takes every installed style; a style that is not installed takes what there is), sorted by name, with local data URLs and any supplied license notices. Unused families are omitted. Standard suite notices are retained automatically. Custom fonts are embedded only when explicitly loaded locally; the adapter never retrieves fonts from CSS URLs or extracts installed operating-system font binaries.
 
 The same self-contained SVG can be rasterized to PNG. Generic or unknown system fonts cannot be made portable by name alone. A used family must be registered locally to be embedded. The host must await font installation before capturing; text placement was calculated using those metrics.
 

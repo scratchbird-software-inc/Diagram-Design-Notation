@@ -134,3 +134,25 @@ test('selective loading also accepts explicitly supplied page resources without 
  assert.equal(await ensureFontResources(document,[{family:'Local Test',style:'italic'}]),true);assert.equal(added.length,2);
  assert.equal(await ensureFontResources(document,[{family:'Inter'}]),false);
 });
+
+test('an exported picture lists its fonts in the same order, whichever finished loading first', async () => {
+    const fonts = [resource({ family: 'Beta', style: 'italic' }), resource({ family: 'Beta' }), resource({ family: 'Alpha' })], css = [];
+    for (const order of [[0, 1, 2], [2, 1, 0], [1, 2, 0]]) {
+        const { document } = fakeDocument();
+        for (const index of order) await installFontResources(document, [fonts[index]]);
+        css.push(fontCSS(document, ['Alpha', 'Beta']));
+    }
+    assert.equal(new Set(css).size, 1);
+    assert.match(css[0], /"Alpha"[\s\S]*"Beta"[\s\S]*"Beta"/);
+});
+
+test('an exported picture carries only the font styles it uses, whatever else the page has loaded', async () => {
+    const upright = resource({ family: 'Alpha' }), italic = resource({ family: 'Alpha', style: 'italic' }), only = resource({ family: 'Beta' });
+    const export_ = async (loaded, used) => { const { document } = fakeDocument(); await installFontResources(document, loaded); return fontCSS(document, used); };
+    const normal = [{ family: 'Alpha', style: 'normal' }];
+    assert.equal(await export_([upright, italic], normal), await export_([upright], normal));
+    assert.doesNotMatch(await export_([upright, italic], normal), /font-style:italic/);
+    assert.equal((await export_([upright, italic], [...normal, { family: 'Alpha', style: 'italic' }])).match(/@font-face/g).length, 2);
+    assert.match(await export_([only], [{ family: 'Beta', style: 'italic' }]), /"Beta"/, 'a font without an italic is still embedded');
+    assert.equal(await export_([upright], [{ family: 'sans', style: 'normal' }]), '');
+});

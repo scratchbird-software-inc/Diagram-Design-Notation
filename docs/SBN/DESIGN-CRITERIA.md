@@ -6,7 +6,7 @@ These are the rules the project holds itself to, each with the reason and the fi
 
 SBN is a file format. A tool is one way to use it.
 
-- **Why:** other programs must be able to read and write SBN without our code. The tools in `project/sbn` are proof-of-concept examples, not the only way.
+- **Why:** other programs must be able to read and write SBN without our code. The tools in `project/sbn` are a pre-release reference implementation, not the only way.
 - **Where:** `standard/` holds the format. The tools' own README says they "are not the only way to use it" ([project/sbn/README.md](../../project/sbn/README.md)). When another product needs something the format cannot hold, the format is extended; the format is not reshaped around one product ([AGENTS.md](../../AGENTS.md)).
 
 ## 2. The same text draws the same picture everywhere
@@ -72,7 +72,7 @@ A tool should start with only what it needs. Diagram families, panels, fonts and
 The interface of the tools can be shown in 16 languages besides English.
 
 - **Why:** a reader should not have to load languages they do not use, and a translation must not change what a diagram draws.
-- **Where:** `standard/presentation/interface-languages.md` (what is and is not translated; the diagram's own text never is). The packs are in `project/sbn/assets/languages/` with `manifest.json`. They are loaded only when chosen and sit outside the size ceilings. French, German, Spanish and Punjabi have been signed off (2026-12-27); every other translation is still marked a draft until a person has reviewed it ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
+- **Where:** `standard/presentation/interface-languages.md` (what is and is not translated; the diagram's own text never is). The packs are in `project/sbn/assets/languages/` with `manifest.json`. They are loaded only when chosen and sit outside the size ceilings. Every translation is marked a draft until a person has reviewed it ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 ## 11. Documentation is separate from the packages
 
@@ -85,7 +85,7 @@ The standard and the guides are not part of the tool packages.
 
 The notation (`standard/`) and the how-to-build and how-to-use documentation are under the PostgreSQL License. The source code and everything else is GPL-2.0-or-later. [NOTICE.md](../../NOTICE.md) has the licence map.
 
-- **Why:** anyone may implement the notation and reuse the how-to documentation under any terms. The proof-of-concept tools stay free software.
+- **Why:** anyone may implement the notation and reuse the how-to documentation under any terms. The tools stay free software.
 - **Where:** `standard/LICENSE`, `docs/LICENSE`, `LICENSE`, [CONTRIBUTING.md](../../CONTRIBUTING.md) ("documentation under the PostgreSQL License, code under GPL-2.0-or-later"). Third-party fonts and icons keep their own licences ([NOTICE.md](../../NOTICE.md)).
 
 ## 13. Stability

@@ -1,6 +1,6 @@
 # SBN — ScratchBird Notation
 
-SBN is a plain-text file format for diagrams. This repository holds the standard for the format, which anyone may implement, and free proof-of-concept tools that read, check, edit and convert it.
+SBN is a plain-text file format for diagrams. This repository holds the standard for the format, which anyone may implement, and a free pre-release reference implementation: tools that read, check, edit and convert it.
 
 [Website](https://scratchbird-software-inc.github.io/ScratchBird-Notation/) · [Try the designer](https://scratchbird-software-inc.github.io/ScratchBird-Notation/tools/index.html?mode=design) · [Downloads](https://scratchbird-software-inc.github.io/ScratchBird-Notation/download/) · [Wiki](https://github.com/scratchbird-software-inc/ScratchBird-Notation/wiki)
 
@@ -9,7 +9,7 @@ SBN is a plain-text file format for diagrams. This repository holds the standard
 | Path | Contents |
 | --- | --- |
 | [`standard/`](standard/README.md) | The notation: language, codex, rendering rules, conformance set, tool contracts |
-| [`project/sbn/`](project/sbn/README.md) | The proof-of-concept tools: viewer, visual designer, verifier, converter |
+| [`project/sbn/`](project/sbn/README.md) | The pre-release reference implementation: viewer, visual designer, verifier, converter |
 | [`website/`](website/README.md) | The generated site: guides, gallery, reference, downloads |
 | [`docs/`](docs/README.md) | Documentation, [build notes](docs/SBN/BUILDING.md) and [design criteria](docs/SBN/DESIGN-CRITERIA.md) |
 | [`examples/embed/`](examples/embed/README.md) | Small examples that show a diagram, check a file and convert a file |

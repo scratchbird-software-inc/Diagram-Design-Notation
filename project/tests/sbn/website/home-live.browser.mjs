@@ -329,7 +329,7 @@ test('the tabs and the live sheet speak French when the page does', async () => 
     assert.match(await page.locator('.view-caption').textContent(), /^Vue \d+ sur /);
     await line(page, WIP).fill('                    wip abc');
     await page.waitForSelector('.live-problem:not([hidden])', {timeout: 60000});
-    assert.match(await page.locator('.live-problem-lead').textContent(), /^Le vérificateur a trouvé un problème à la ligne \d+ :$/);
+    assert.match(await page.locator('.live-problem-lead').textContent(), /^Le vérificateur a trouvé un problème à la ligne \d+\s:$/);
     await context.close();
 });
 

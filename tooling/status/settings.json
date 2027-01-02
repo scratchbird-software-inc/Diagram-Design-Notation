@@ -4,7 +4,7 @@
   {
    "id": "1.0.0",
    "title": "Initial release",
-   "summary": "The core standard, the proof-of-concept tools, the npm bundles, and examples based on the design and metadata of the Frappe project."
+   "summary": "The core standard, the reference implementation (viewer, designer, verifier and converter), the npm bundles, and examples based on the design and metadata of the Frappe project."
   },
   {
    "id": "1.1.0",
@@ -49,9 +49,9 @@
   },
   {
    "id": "unjudged",
-   "word": "Not judged yet",
+   "word": "Waiting for review",
    "counts": false,
-   "meaning": "Nobody has read the code for this item against the list. No figure includes it."
+   "meaning": "The owner has not reviewed and accepted this item yet. It does not count as accepted, whatever the tests say."
   }
  ],
  "acceptance": {
@@ -105,15 +105,21 @@
   },
   {
    "id": "ruleChecked",
-   "word": "Rule-checked",
+   "word": "Refuses wrong content",
    "how": "From test results",
-   "meaning": "Its negative rule witness passed: a wrong file is refused."
+   "meaning": "The test that is the same for every type passed: an element or a setting that does not belong to the type is refused. The type's own rules are not judged by this step."
+  },
+  {
+   "id": "edits",
+   "word": "Can be edited",
+   "how": "From test results",
+   "meaning": "A view of the type was created with commands, undone, redone and read again."
   },
   {
    "id": "roundTrips",
    "word": "Edits round-trip",
-   "how": "From test results",
-   "meaning": "A change made with commands comes back out as the same text."
+   "how": "No test yet",
+   "meaning": "An edit comes back out as the same text and keeps the identity of every item. The release gate asks for it, and no test proves it for each type yet."
   },
   {
    "id": "visualEditing",
@@ -156,6 +162,33 @@
    "word": "Released in",
    "how": "Recorded",
    "meaning": "The first version that shipped it."
+  }
+ ],
+ "measures": [
+  {
+   "id": "specified",
+   "word": "Specification coverage",
+   "meaning": "Requirements that are formally defined, in the standard or in the project's documents."
+  },
+  {
+   "id": "implemented",
+   "word": "Implementation coverage",
+   "meaning": "Requirements whose whole function exists. Work that is only partly there is not counted."
+  },
+  {
+   "id": "tested",
+   "word": "Automated test coverage",
+   "meaning": "Requirements that are implemented and whose linked tests all passed in the last recorded run."
+  },
+  {
+   "id": "accepted",
+   "word": "Acceptance coverage",
+   "meaning": "Requirements that were formally reviewed and accepted by the owner. Nothing automatic can raise this figure."
+  },
+  {
+   "id": "ready",
+   "word": "Release readiness",
+   "meaning": "Mandatory release gates that have passed. A gate that has no recorded result has not passed."
   }
  ]
 }

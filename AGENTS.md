@@ -12,7 +12,8 @@ them literally.
 ## What SBN is (owner, 2026-12-02)
 
 - **SBN is a family of file formats.** The open-source project is the
-  formats, their specifications and standalone proof-of-concept tools.
+  formats, their specifications and a standalone pre-release
+  reference implementation.
   - **SBN** holds diagrams and graphs: what is displayed and how. Animation
     is minimal (mostly SVG effects).
   - **SBNA** is an optional extension that lets SBN elements be animated.
@@ -30,7 +31,7 @@ them literally.
   does not accept is outside what the standard guarantees.
 - **All diagram types are open.**
 
-## What the proof-of-concept tools are
+## What the reference implementation is
 
 - The viewer, designer and verifier under `project/sbn` are standalone,
   client-rendered, client-only browser tools. The SBN project supports only
@@ -39,7 +40,7 @@ them literally.
   - viewer: renders SBN that is already verified (it verifies only while a
     designer is attached);
   - designer: creates and edits SBN, using the viewer and the verifier.
-- **The proof-of-concept rendering is the approved way to display SBN.**
+- **The reference rendering is the approved way to display SBN.**
   Where the code and the specification differ, the code's displayed result
   is the approved behaviour until the owner says otherwise, and the
   specification must be brought up to date with it.
@@ -95,7 +96,7 @@ them literally.
 
 - Adopted specifications: `standard/` (language, codex, utility contracts).
 - Implementation documentation: `docs/`.
-- Proof-of-concept packages: `project/sbn` (see its `AGENTS.md`).
+- Reference implementation packages: `project/sbn` (see its `AGENTS.md`).
 - Maintained regression suites: `project/tests/sbn`.
 - Website and wiki sources: `website/`, `tooling/website`, `tooling/wiki`.
 - Build, test and validation commands: `README.md` and `CONTRIBUTING.md`.

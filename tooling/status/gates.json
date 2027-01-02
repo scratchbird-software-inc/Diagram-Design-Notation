@@ -189,17 +189,25 @@
    "how": "The readability test of the teaching pages passes",
    "blocking": true,
    "accepted": false,
-   "source": "owner direction 2026-12-15"
+   "source": "owner direction 2026-12-15",
+   "proof": [
+    "project/tests/sbn/website/teaching-pages.test.mjs"
+   ]
   },
   {
    "id": "g-translations",
    "label": "Every language has every key",
    "milestone": "1.0.0",
    "kind": "command",
-   "how": "Each of the 16 language packs has exactly the English keys; machine-made text is labelled until a person has reviewed it",
+   "how": "Each of the 16 language packs has exactly the English keys, and every text was made from the English as it is now; machine-made text is labelled until a person has reviewed it",
    "blocking": true,
    "accepted": false,
-   "source": "owner direction 2026-12-13"
+   "source": "owner direction 2026-12-13",
+   "proof": [
+    "project/tests/sbn/verification/language-catalogues.test.mjs",
+    "project/tests/sbn/verification/indic-languages.test.mjs",
+    "project/tests/sbn/website/website-strings.test.mjs"
+   ]
   },
   {
    "id": "g-packages",

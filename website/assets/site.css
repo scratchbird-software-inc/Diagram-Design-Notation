@@ -163,6 +163,7 @@ td p{margin:0}
 .home-intro{padding:1.6rem 0 0}
 .home-intro h1{font-weight:300;font-size:clamp(2.4rem,6.2vw,3.9rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 .9rem}
 .home-intro .lede{margin-bottom:1.4rem}
+.home-intro>p{max-width:72ch}
 .home-intro .cta-row{margin:0}
 /* The sheet: source lines on the left, the drawn picture on the right, tied together by numbered pins. */
 .sheet{position:relative;margin:2.4rem 0 0;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);padding:1.4rem 1.4rem 3.4rem}
@@ -930,8 +931,8 @@ summary{min-height:24px}
 /* Look laboratory: the direction and the top and bottom lines (assets/lab-live.js) */
 .pg-lab-extra{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin:.2rem 0 1rem}
 .pg-lab-extra[hidden]{display:none}
-.pg-lab-extra label{display:inline-flex;gap:.45rem;align-items:center;font-size:.9rem}
-.pg-lab-extra select{min-height:36px;padding:.25rem .5rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font:inherit}
+.pg-lab-extra label{display:inline-flex;max-width:100%;gap:.45rem;align-items:center;font-size:.9rem}
+.pg-lab-extra select{min-width:0;max-width:100%;min-height:36px;padding:.25rem .5rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font:inherit}
 .pg-lab-check input{width:1.1rem;height:1.1rem}
 .pg-lab-status{color:var(--muted);font-size:.85rem}
 

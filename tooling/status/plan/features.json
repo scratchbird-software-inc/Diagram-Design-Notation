@@ -1,0 +1,506 @@
+{
+ "id": "features",
+ "title": "Features made before this report",
+ "summary": "Work that was finished before the report existed, so that nothing already made is missing from it.",
+ "items": [
+  {
+   "id": "feat-commands",
+   "label": "Changing a diagram with commands: edit, undo, redo, save",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Every change is one command on the source text, checked before it is made.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-designer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/utilities/contracts/**",
+    "project/tests/sbn/runtime/{commands,create-position,delete-and-draft,layout-edit,save,execution}.test.mjs",
+    "project/sbn/packages/runtime/**"
+   ]
+  },
+  {
+   "id": "feat-live-settings",
+   "label": "Settings that change the picture at once",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Live settings, presets and appearance packs, with one undo for each.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-designer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/codex/APPEARANCE-PRESETS-AND-DIALOGS.md",
+    "docs/SBN/APPEARANCE.md",
+    "project/tests/sbn/browser/{live-settings,appearance,presets}.browser.mjs",
+    "project/tests/sbn/browser/presets.test.mjs",
+    "website/features/index.html"
+   ]
+  },
+  {
+   "id": "feat-workers",
+   "label": "Work done beside the page, so it stays usable",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Checking, layout and measuring run in workers, with a fallback when a browser refuses them.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/utilities/01-architecture.md",
+    "project/sbn/packages/execution/**",
+    "project/tests/sbn/execution/*"
+   ]
+  },
+  {
+   "id": "feat-themes",
+   "label": "Themes, colours and the cascade",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "A theme set on the work area, a view, an element or one appearance; the nearest wins.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/codex/APPEARANCE-PRESETS-AND-DIALOGS.md",
+    "project/tests/sbn/verification/theme-cascade.test.mjs",
+    "project/tests/sbn/website/palette-contrast.test.mjs",
+    "project/sbn/packages/presentation/**"
+   ]
+  },
+  {
+   "id": "feat-handdrawn",
+   "label": "Hand-drawn look",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Every shape of every diagram type can be drawn as a sketch.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/presentation/rendering-handdrawn.md",
+    "project/tests/sbn/verification/rendering-handdrawn.test.mjs",
+    "project/tests/sbn/website/sketch-effect.test.mjs",
+    "tooling/website/sketch-effect.mjs"
+   ]
+  },
+  {
+   "id": "feat-look-lab",
+   "label": "Look laboratory and design page",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Try the looks of SBN on one diagram.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "the Design page of the website"
+   },
+   "covers": [
+    "standard/codex/APPEARANCE-PRESETS-AND-DIALOGS.md",
+    "website/{design,action}/index.html",
+    "tooling/website/{review_site_a.py,design-check.mjs,build-review-a-validation.mjs}",
+    "project/tests/sbn/browser/look-lab.browser.mjs",
+    "project/tests/sbn/website/look-lab.test.mjs"
+   ]
+  },
+  {
+   "id": "feat-stationery",
+   "label": "Paper, sticky notes, pins, tape and textures",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Local drawing effects that also come out in exported pictures.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "docs/SBN/APPEARANCE.md",
+    "project/tests/sbn/browser/{stationery,texture}.test.mjs",
+    "project/tests/sbn/browser/{texture,paper-designer}.browser.mjs",
+    "project/tests/sbn/verification/texture-contracts.test.mjs",
+    "website/features/index.html"
+   ]
+  },
+  {
+   "id": "feat-fonts",
+   "label": "Fonts that work without a network",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Seven open fonts load when used.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "docs/SBN/FONTS.md",
+    "project/tests/sbn/browser/fonts.browser.mjs",
+    "project/tests/sbn/browser/fonts.test.mjs",
+    "project/sbn/assets/fonts/**"
+   ]
+  },
+  {
+   "id": "feat-symbols",
+   "label": "Icons, symbols, shapes and their connection points",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Every element role has an icon; named shapes and icons say where a connector may meet them.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/presentation/{element-tiles,symbol-terminals}.md",
+    "website/icons/index.html",
+    "tooling/website/{build-symbols,build-role-icons,build-icon-terminals}.mjs",
+    "project/tests/sbn/verification/{role-icons,icon-terminals,symbol-contracts}.test.mjs",
+    "project/tests/sbn/website/{symbol-gallery,free-assets}.test.mjs",
+    "project/tests/sbn/browser/symbol-*.browser.mjs"
+   ]
+  },
+  {
+   "id": "feat-vision-aids",
+   "label": "Help for readers with low or different colour vision",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "High-contrast themes, patterns and display aids.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/presentation/vision-aids.md",
+    "project/tests/sbn/verification/{vision-aids,display-aids}.test.mjs",
+    "project/tests/sbn/browser/{vision-aids,display-aids}.browser.mjs",
+    "project/sbn/packages/presentation/**"
+   ]
+  },
+  {
+   "id": "feat-grids",
+   "label": "Grid and table settings",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Widths, wrapping, headers, merging, borders and stripes are settings.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/presentation/rendering-grid.md",
+    "docs/SBN/GRID-SETTINGS-DESIGN.md",
+    "project/tests/sbn/verification/{grid-edit,rendering-grid}.test.mjs",
+    "project/sbn/packages/designer/**"
+   ]
+  },
+  {
+   "id": "feat-paper-output",
+   "label": "Publication pages, SVG, PNG and print-size output",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Pages with fixed paper sizes, and pictures that work offline.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-viewer"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/codex/VIEW-SURFACES.md",
+    "project/tests/sbn/browser/{paper-export,paper-integration,embed-chrome}.browser.mjs",
+    "project/tests/sbn/verification/paper-contracts.test.mjs",
+    "project/sbn/packages/viewer/**"
+   ]
+  },
+  {
+   "id": "feat-model-levels",
+   "label": "Modelling levels, selections and continuations",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "One model shown at the conceptual, logical, physical or deployment level, and views that pick their items by rule.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-core-contract"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN/IMPLEMENTATION.md, \"Delivered behavior\""
+   },
+   "covers": [
+    "standard/language/**",
+    "project/tests/sbn/verification/{modelling-levels,continuations,named-selections}.test.mjs",
+    "project/sbn/packages/language/**"
+   ]
+  },
+  {
+   "id": "feat-embedding",
+   "label": "Show a diagram on any web page",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "Copy-and-paste recipes and a modular folder that works from a file.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-offline-distribution"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "examples/embed and the embedding guide"
+   },
+   "covers": [
+    "standard/utilities/05-packaging.md",
+    "examples/**",
+    "project/tests/sbn/browser/{embed-chrome,diagram-only}.browser.mjs",
+    "project/tests/sbn/website/home-live.browser.mjs",
+    "website/guide/index.html"
+   ]
+  },
+  {
+   "id": "feat-website",
+   "label": "The website",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Home, features, questions, tools, projects and contact, written by one build.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-website"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "the published website"
+   },
+   "covers": [
+    "docs/SBN/BUILDING.md",
+    "website/index.html",
+    "website/{features,faq,tools,projects,contact,site-model,status}/index.html",
+    "tooling/website/**",
+    "project/tests/sbn/website/{site,home-live,home-diagnostic,contact-pages,converter-guides,download-sizes,header-tagline,page-layouts}.test.mjs",
+    "project/tests/sbn/website/{site,modern-site,home-live,header-layout,download-sizes}.browser.mjs"
+   ]
+  },
+  {
+   "id": "feat-migration",
+   "label": "Examples moved from the retired format",
+   "milestone": "1.0.0",
+   "complexity": "moderate",
+   "state": "unjudged",
+   "note": "The examples of the retired 0.8 version, rewritten and compared.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/MIGRATION.md"
+   },
+   "covers": [
+    "docs/MIGRATION.md",
+    "docs/SOURCE-INTAKE.json",
+    "tooling/website/migrate-*.mjs",
+    "project/tests/sbn/website/{migration-presentation,migration-graphs,data-migration}.test.mjs"
+   ]
+  },
+  {
+   "id": "feat-build",
+   "label": "Build tools pinned to exact versions",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "One command line builds and tests everything the same way on every machine.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-repro"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "the workflow that runs on every change"
+   },
+   "covers": [
+    "docs/SBN/BUILDING.md",
+    "tooling/{bootstrap,browser,optimizer,workspace}/**",
+    "tooling/run.sh",
+    ".github/workflows/**",
+    "project/tests/sbn/browser/contract-exports.browser.mjs"
+   ]
+  },
+  {
+   "id": "feat-status-report",
+   "label": "This status report",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Made before each push from the register, the recorded test results and the translation files.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-check"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "tooling/status"
+   },
+   "covers": [
+    "docs/SBN/BUILDING.md",
+    "tooling/status/**",
+    "project/tests/sbn/verification/status-register.test.mjs",
+    "website/status/index.html"
+   ]
+  },
+  {
+   "id": "feat-decisions",
+   "label": "Design decisions on record",
+   "milestone": "1.0.0",
+   "complexity": "simple",
+   "state": "unjudged",
+   "note": "Why the notation and the tools are the way they are.",
+   "source": "Merged into main before this report began; recorded here on the owner's direction of 2027-01-01 that the report tracks all earlier work.",
+   "gates": [
+    "g-core-contract"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-01"
+   },
+   "built": {
+    "state": "yes",
+    "basis": "docs/SBN"
+   },
+   "covers": [
+    "docs/SBN/{IMPLEMENTATION,IMPLEMENTATION-DECISIONS,DESIGN-CRITERIA}.md",
+    "standard/codex/{RECONCILIATION,README}.md",
+    "website/docs/index.html"
+   ]
+  }
+ ]
+}

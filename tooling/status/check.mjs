@@ -7,6 +7,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as buildProfiles, schemaProfiles, groups as galleryGroups } from './profiles.mjs';
+import { galleryProblems } from './gallery.mjs';
+import { accountable, coveredBy, isTest, repositoryFiles, summarise } from './figures.mjs';
+
+export { summarise };
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, '../..');
@@ -16,7 +20,7 @@ const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 export function loadRegister(dir = HERE) {
     const settings = readJson(join(dir, 'settings.json')), gates = readJson(join(dir, 'gates.json')).gates;
     const areas = readdirSync(join(dir, 'plan')).filter(f => f.endsWith('.json')).sort().map(f => readJson(join(dir, 'plan', f)));
-    return { settings, gates, areas };
+    return { settings, gates, areas, issues: readJson(join(dir, 'issues.json')).issues };
 }
 
 /** The piece of a file a record was judged against: the line that holds the text and the lines after it. */
@@ -36,7 +40,7 @@ function heldBack() {
 }
 
 export function validate(register = loadRegister(), { root = ROOT } = {}) {
-    const { settings, gates, areas } = register, problems = [];
+    const { settings, gates, areas, issues = [] } = register, problems = [], files = repositoryFiles(root);
     const bad = (where, message) => problems.push(`${where}: ${message}`);
     const milestones = new Set([...settings.milestones.map(m => m.id), 'patch']);
     const states = new Set(settings.states.map(s => s.id)), weights = Object.fromEntries(settings.complexity.map(c => [c.id, c.weight]));
@@ -53,6 +57,7 @@ export function validate(register = loadRegister(), { root = ROOT } = {}) {
         if (!['command', 'test', 'measure', 'manual', 'external'].includes(gate.kind)) bad(where, `unknown kind ${gate.kind}`);
         if (typeof gate.accepted !== 'boolean' || typeof gate.blocking !== 'boolean') bad(where, 'accepted and blocking must be true or false');
         if (!gate.label || !gate.how || !gate.source) bad(where, 'needs a label, how it is run and its source');
+        for (const file of gate.proof ?? []) if (!isTest(file) || !existsSync(join(root, file))) bad(where, `its proof ${file} is not a test in the repository`);
         scan(where, gate);
     }
     for (const area of areas) for (const item of area.items) {
@@ -66,6 +71,8 @@ export function validate(register = loadRegister(), { root = ROOT } = {}) {
         if (item.profile && item.area !== 'profiles' && !schemaProfiles(root).includes(item.profile)) bad(where, `names the profile ${item.profile}, which is not in the schema`);
         for (const id of item.gates ?? []) if (!gates.some(g => g.id === id)) bad(where, `names the gate ${id}, which does not exist`);
         if (item.state === 'working') {
+            // Only the owner accepts finished work. A program, or an assistant, may gather the evidence.
+            if (item.judged?.by !== 'owner' || !/^\d{4}-\d{2}-\d{2}$/.test(item.judged?.on ?? '')) bad(where, 'is Working, and the owner\'s review of it is not recorded');
             if (!item.evidence?.length) bad(where, 'is Working with no evidence');
             if (!item.tests?.length) bad(where, 'is Working with no test that proves it');
         }
@@ -80,7 +87,28 @@ export function validate(register = loadRegister(), { root = ROOT } = {}) {
             const fixed = name?.split('${')[0];
             if (!existsSync(join(root, file)) || (fixed && !readFileSync(join(root, file), 'utf8').includes(fixed))) bad(where, `the test ${t} does not exist`);
         }
+        if (area.id !== 'profiles' && area.id !== 'planned-types') {
+            const built = item.built?.state, mine = coveredBy(item, files);
+            if (!['yes', 'partly', 'no'].includes(built) || !item.built.basis) bad(where, 'must say whether it is built (yes, partly or no) and how that is known');
+            if (built === 'yes' && !mine.some(file => !/^(standard|docs)\//.test(file) && !isTest(file))) bad(where, 'is said to be built, and no file that does the work is linked to it');
+            if (item.state === 'working' && built !== 'yes') bad(where, 'is Working and not fully built');
+            if (item.state === 'unjudged' && built !== 'yes') bad(where, 'is not fully built, so its state is missing or partly');
+            for (const glob of item.covers ?? []) if (!coveredBy({ covers: [glob] }, files).length) bad(where, `is linked to ${glob}, and no file has that name`);
+        }
         scan(where, item);
+    }
+    // Nothing that exists may be missing from the report: every rule file, package, test, document and page belongs to an item.
+    const everyone = { covers: areas.flatMap(a => a.items.flatMap(i => i.covers ?? [])) }, claimed = new Set(coveredBy(everyone, files));
+    for (const file of accountable(files, schemaProfiles(root), root)) if (!claimed.has(file)) bad('register', `${file} belongs to no item; add it to the "covers" of the item it is part of`);
+    const issueIds = new Set();
+    for (const issue of issues) {
+        const where = `issue ${issue.id}`;
+        if (issueIds.has(issue.id)) bad(where, 'duplicate id'); issueIds.add(issue.id);
+        if (!['defect', 'limit', 'gap', 'request'].includes(issue.kind)) bad(where, `unknown kind ${issue.kind}`);
+        if (!issue.title || !issue.source || !issue.note || !/^\d{4}-\d{2}-\d{2}$/.test(issue.opened ?? '')) bad(where, 'needs a title, a note, its source and the day it was recorded');
+        if (issue.state !== 'open' && !(issue.state === 'closed' && issue.closed?.on && issue.closed?.how)) bad(where, 'is open, or closed with the day and what closed it');
+        for (const id of issue.items ?? []) if (!itemIds.has(id)) bad(where, `names the item ${id}, which does not exist`);
+        scan(where, issue);
     }
     for (const gate of gates) if (!areas.some(a => a.items.some(i => (i.gates ?? []).includes(gate.id))) && gate.kind !== 'manual' && !/^g-(check|build|unit|browser|website|wiki|repro)$/.test(gate.id)) bad(`gate ${gate.id}`, 'no item feeds it');
     // Every diagram type, built or planned, sits in a group that exists or is planned; a planned group never reuses the id of a group that exists.
@@ -92,23 +120,9 @@ export function validate(register = loadRegister(), { root = ROOT } = {}) {
     const listed = areas.find(a => a.id === 'profiles');
     if (!listed) bad('profiles', 'the Diagram types area is missing; run node tooling/status/profiles.mjs');
     else if (JSON.stringify(buildProfiles(root, listed.items), null, 1) !== JSON.stringify(listed, null, 1)) bad('profiles', 'the list of diagram types is out of step with the schema or the repository; run node tooling/status/profiles.mjs');
+    // The gallery shows the groups of this register, and only implemented types.
+    for (const problem of galleryProblems(root)) bad('gallery', problem);
     return problems;
-}
-
-/** The figures by release. Only accepted items count. Only Working counts as done. Proposals are counted apart. */
-export function summarise(register = loadRegister()) {
-    const { settings, gates, areas } = register, weights = Object.fromEntries(settings.complexity.map(c => [c.id, c.weight]));
-    const all = areas.flatMap(a => a.items.map(i => ({ ...i, area: a.id })));
-    return [...settings.milestones.map(m => m.id), 'patch'].map(id => {
-        const items = all.filter(i => i.milestone === id), accepted = items.filter(i => i.accepted), total = accepted.reduce((n, i) => n + weights[i.complexity], 0);
-        const done = accepted.filter(i => i.state === 'working').reduce((n, i) => n + weights[i.complexity], 0);
-        const count = state => accepted.filter(i => i.state === state).length, mine = gates.filter(g => g.milestone === id);
-        return {
-            release: id, accepted: accepted.length, proposed: items.length - accepted.length, working: count('working'), partly: count('partly'), missing: count('missing'), unjudged: count('unjudged'),
-            weight: total, done, percent: total ? Math.round(100 * done / total) : 0,
-            gates: mine.length, gatesAccepted: mine.filter(g => g.accepted).length, gatesBlocking: mine.filter(g => g.blocking).length
-        };
-    });
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

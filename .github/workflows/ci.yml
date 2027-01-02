@@ -48,6 +48,9 @@ jobs:
       - name: Generate and validate wiki
         if: ${{ !cancelled() && steps.website_build.outcome == 'success' }}
         run: python3 tooling/wiki/build-wiki.py
+      - name: The status report was made for these sources
+        if: ${{ !cancelled() }}
+        run: node tooling/status/collect.mjs --check
       - name: Verify maintained site is reproducible
         if: ${{ !cancelled() && steps.website_build.outcome == 'success' }}
         run: git diff --exit-code -- website

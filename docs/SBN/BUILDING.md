@@ -34,7 +34,10 @@ node tooling/browser/bootstrap.mjs        # pinned Playwright and Chromium, only
 | `test:sbn` (`test`), also `test:unit` | Compiles, then runs the unit and integration suites in `project/tests/sbn` | test output |
 | `test:sbn:browser` (`test:browser`) | Builds the distribution, then runs the real-browser suites in Chromium | test output |
 | `build:sbn:website` (`build:website`) | Builds the distribution, then regenerates the whole website: symbols, home diagnostic, AI reference and recipes, content pages, offline sources, runtime, and every gallery view | `website/`, reports in `.work/reports/sbn-website` |
+| `status:report` (`status:report`) | The report made before a push: checks, builds, runs every suite side by side, builds again, records the results and writes the status page ([tooling/status](../../tooling/status/README.md)) | `website/status/index.html`, `tooling/status/results.json` |
 | `test:sbn:website` (`test:website`) | Runs the website suites: offline tools, local assets, links, converted examples and expected results | test output |
+
+Three settings say how much of the computer a command may use; none of them changes its output: `SBN_TEST_CONCURRENCY` (test files at the same time), `SBN_GALLERY_PAGES` (browser pages that draw the gallery) and `SBN_PARTS` (parts of the conformance and role icon checks).
 
 Two other scripts are not `run.sh` targets. `python3 tooling/wiki/build-wiki.py` (npm `build:wiki`) writes the wiki to `.work/builds/wiki`, or to `--out`. Deploy that to the separate GitHub wiki repository by hand. `node tooling/website/build-conformance.mjs` writes the conformance set; see below.
 

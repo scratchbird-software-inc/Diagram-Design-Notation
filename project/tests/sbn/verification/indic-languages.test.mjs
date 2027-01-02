@@ -22,8 +22,7 @@ for (const [locale, nameInOwnScript] of [['hi', 'हिन्दी'], ['pa', '�
     test(`${locale}: registered as a draft with a full page catalogue, named in its own script`, () => {
         assert.ok(entry, 'listed in manifest.json');
         assert.equal(entry.name, nameInOwnScript);
-        // Punjabi was signed off by the owner on 2026-12-27 and carries no draft mark; Hindi awaits feedback.
-        assert.equal(entry.draft, locale === 'pa' ? undefined : true, locale === 'pa' ? 'signed off, so not marked draft' : 'marked draft until the native reviewer signs off');
+        assert.equal(entry.draft, true, 'marked draft until the native reviewer signs off');
         assert.equal(entry.content, true, 'carries the page text like fr, de, es and ja');
         assert.equal(entry.direction, undefined, 'left to right');
         assert.ok(fill.SCRIPTS[locale].test(entry.name));
@@ -61,7 +60,7 @@ for (const [locale, nameInOwnScript] of [['hi', 'हिन्दी'], ['pa', '�
             for (const key of Object.keys(messages)) {
                 const id = file + ':' + key;
                 if (listed.has(id)) continue;
-                const found = fill.problemsWith(locale, key, messages[key], own[key], {allowSame: allow.has(id)});
+                const found = fill.problemsWith(locale, key, messages[key], own[key], {allowSame: allow.has(id), general: messages[key.split('#')[0] + '#other']});
                 if (found.length) problems.push(`${id}: ${found.join('; ')}`);
             }
         }
@@ -85,7 +84,7 @@ test('the untranslated list is empty for any language that is not marked draft',
 });
 test('the same-as-english list names real keys', () => {
     const same = JSON.parse(readFileSync(join(assets, 'same-as-english.json'), 'utf8'));
-    for (const locale of ['hi', 'pa']) for (const id of same[locale] ?? []) { const [file, ...rest] = id.split(':'); assert.ok(file in english && rest.join(':') in english[file], id); }
+    for (const locale of manifest.languages.map(entry => entry.locale).filter(locale => locale !== 'en')) for (const id of same[locale] ?? []) { const [file, ...rest] = id.split(':'); assert.ok(file in english && rest.join(':') in english[file], id); }
 });
 test('the exemption rule: a value with no words to translate may stay English; a value with words may not', () => {
     for (const text of ['{count}', 'SVG', '<code>x</code>', 'sbn-viewer.html', '{name} · SBN', 'PNG · SVG']) assert.equal(fill.hasNothingToTranslate(text), true, text);
@@ -102,4 +101,6 @@ test('the checks refuse what a translator must not do', () => {
     assert.match(p('hi', 'c.12345678', 'Read <strong>this</strong>', 'यह पढ़ें').join(), /markup/);
     assert.match(p('hi', 'k', 'About SBN', 'के बारे में').join(), /SBN/);
     assert.deepEqual(p('hi', 'k', 'SBN', 'SBN'), []);
+    assert.deepEqual(fill.problemsWith('hi', 'k#one', 'One item', '{count} आइटम', {general: '{count} items'}), []);
+    assert.match(fill.problemsWith('hi', 'k#one', 'One item', '{total} आइटम', {general: '{count} items'}).join(), /does not have/);
 });

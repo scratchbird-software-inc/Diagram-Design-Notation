@@ -2,9 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { collect, fingerprint, loadResults, readSuite, TYPE_TESTS } from '../../../../tooling/status/collect.mjs';
+import { evidenceFor, figures, gateResult, matcher, translations } from '../../../../tooling/status/figures.mjs';
 import { readFileSync } from 'node:fs';
 import { loadRegister, validate, summarise, evidenceHash } from '../../../../tooling/status/check.mjs';
 import { schemaProfiles, slug, groups, build as buildProfiles } from '../../../../tooling/status/profiles.mjs';
+import { synchronise, fromRegister, galleryProblems } from '../../../../tooling/status/gallery.mjs';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const working = register => register.areas[0].items[0];
@@ -40,15 +43,17 @@ test('a proposal is counted apart and never raises a percentage; only an accepte
 
 test('the checker refuses a Working item with no evidence or test, a stale or missing evidence, and a path on somebody\'s computer', () => {
     const register = clone(loadRegister()), item = working(register);
-    item.state = 'working';
+    item.state = 'working'; item.built = { state: 'yes', basis: 'a test' };
+    assert.match(validate(register).join('\n'), /owner's review of it is not recorded/);
+    item.judged = { by: 'owner', on: '2027-01-01' };
     assert.match(validate(register).join('\n'), /Working with no evidence/);
-    item.evidence = [{ file: 'tooling/status/check.mjs', text: 'export function summarise', hash: '0000000000000000' }]; item.tests = ['project/tests/sbn/verification/status-register.test.mjs::the checker'];
+    item.evidence = [{ file: 'tooling/status/check.mjs', text: 'export function validate', hash: '0000000000000000' }]; item.tests = ['project/tests/sbn/verification/status-register.test.mjs::the checker'];
     assert.match(validate(register).join('\n'), /changed since it was read/);
-    item.evidence[0].hash = evidenceHash('tooling/status/check.mjs', 'export function summarise');
+    item.evidence[0].hash = evidenceHash('tooling/status/check.mjs', 'export function validate');
     assert.deepEqual(validate(register), []);
     item.evidence[0].text = 'text that is not in the file';
     assert.match(validate(register).join('\n'), /no longer holds/);
-    item.evidence[0].text = 'export function summarise'; item.tests = ['project/tests/sbn/verification/status-register.test.mjs::' + ['no', 'such', 'test'].join(' ')];
+    item.evidence[0].text = 'export function validate'; item.tests = ['project/tests/sbn/verification/status-register.test.mjs::' + ['no', 'such', 'test'].join(' ')];
     assert.match(validate(register).join('\n'), /does not exist/);
     item.tests = ['project/tests/sbn/verification/status-register.test.mjs::the checker']; item.note = 'see /home/someone/file';
     assert.match(validate(register).join('\n'), /path on somebody/);
@@ -62,13 +67,62 @@ test('an item cannot claim acceptance without saying who accepted it and when, o
     assert.match(validate(register).join('\n'), /does not exist/);
 });
 
-test('the page shows the same figures as the checker', () => {
-    const python = JSON.parse(execFileSync('python3', ['-c', "import sys,json; sys.path.insert(0,'tooling/website'); import status_page as s; print(json.dumps(s.summarise(*s.load())))"], { encoding: 'utf8' }));
-    assert.deepEqual(python, summarise());
-    const html = readFileSync('website/status/index.html', 'utf8');
-    for (const r of summarise()) assert.ok(html.includes(`id="release-${r.release}"`), r.release);
+test('the page prints the figures of the register and adds nothing up itself', () => {
+    const html = readFileSync('website/status/index.html', 'utf8'), source = readFileSync('tooling/website/status_page.py', 'utf8');
+    for (const r of summarise(loadRegister())) assert.ok(html.includes(`id="release-${r.release}"`), r.release);
+    for (const m of loadRegister().settings.measures) assert.ok(html.includes(m.word), m.word);
+    for (const id of ['measures', 'issues', 'translations']) assert.ok(html.includes(`id="${id}"`), id);
+    for (const issue of loadRegister().issues) assert.ok(html.includes(issue.title), issue.title);
+    assert.match(source, /figures\.mjs/);
     assert.match(html, /project owner declares that/);
     assert.ok(!/\/home\//.test(html), 'no path on a computer');
+});
+
+test('the five measures are separate: building and testing never raise acceptance, and a gate passes only on a recorded result', () => {
+    const register = clone(loadRegister()), before = figures(register).measures[0];
+    assert.equal(before.accepted, register.areas.flatMap(a => a.items).filter(i => i.accepted && i.milestone === '1.0.0' && i.state === 'working').length);
+    const item = { id: 'x', covers: ['a/code.mjs', 'project/tests/a.test.mjs', 'standard/a.md'], built: { state: 'yes' } }, files = ['a/code.mjs', 'project/tests/a.test.mjs', 'standard/a.md'];
+    const ran = (passed, failed, skipped = 0) => ({ files: { 'project/tests/a.test.mjs': { passed, failed, skipped } }, commands: { 'g-unit': 'passed', 'g-wiki': 'failed' }, types: {} });
+    assert.deepEqual(evidenceFor(item, files, ran(3, 0), true), { specified: true, built: 'yes', tests: 1, tested: 'yes' });
+    assert.equal(evidenceFor(item, files, ran(3, 0), false).tested, 'stale', 'results for other sources count for nothing');
+    for (const results of [ran(3, 1), ran(0, 0, 3), null, { files: {}, types: {} }]) assert.equal(evidenceFor(item, files, results, true).tested, 'no');
+    assert.equal(evidenceFor({ ...item, built: { state: 'partly' } }, files, ran(3, 0), true).tested, 'no', 'a part that is not finished is not a tested requirement');
+    assert.equal(gateResult({ id: 'g-unit' }, ran(1, 0), true), 'passed');
+    assert.equal(gateResult({ id: 'g-unit' }, ran(1, 0), false), 'none');
+    assert.equal(gateResult({ id: 'g-wiki' }, ran(1, 0), true), 'failed');
+    assert.equal(gateResult({ id: 'g-other' }, ran(1, 0), true), 'none', 'a gate nothing proves has no result');
+});
+
+test('a run that stopped early, or whose count does not add up, is refused; a type step needs its own passing test', () => {
+    const line = (file, name, result) => JSON.stringify({ file, name, result }) + '\n', end = tests => JSON.stringify({ summary: { tests } }) + '\n';
+    assert.throws(() => readSuite(line('a', 'b', 'passed'), 'unit'), /did not finish/);
+    assert.throws(() => readSuite(line('a', 'b', 'passed') + end(2), 'unit'), /counted 2/);
+    const one = TYPE_TESTS.renders, two = TYPE_TESTS.edits, runs = { unit: line(one.file, one.name('x@1'), 'passed') + line(two.file, two.name('x@1'), 'skipped') + end(2), browser: end(0), website: end(0) };
+    const results = collect(suite => runs[suite], {}, ['x@1', 'y@1'], 'abc');
+    assert.deepEqual(results.types, { 'x@1': { renders: true, ruleChecked: false, edits: false, exportsSvg: false }, 'y@1': { renders: false, ruleChecked: false, edits: false, exportsSvg: false } });
+    assert.deepEqual(results.suites.unit, { tests: 2, passed: 1, failed: 0, skipped: 1 });
+});
+
+test('everything that exists belongs to an item, and an issue is complete', () => {
+    const lost = clone(loadRegister());
+    for (const area of lost.areas) for (const item of area.items) if (item.covers) item.covers = item.covers.filter(g => !matcher(g)('project/tests/sbn/website/wiki.test.mjs'));
+    assert.match(validate(lost).join('\n'), /wiki\.test\.mjs belongs to no item/);
+    const wrong = clone(loadRegister()); wrong.issues[0].items = ['no-such-item']; wrong.issues[1].state = 'closed';
+    assert.match(validate(wrong).join('\n'), /names the item no-such-item/);
+    assert.match(validate(wrong).join('\n'), /closed with the day and what closed it/);
+});
+
+test('each language is counted text by text against the English it was made from', () => {
+    const all = translations();
+    assert.equal(all.rows.length, 16);
+    for (const r of all.rows) assert.equal(r.draft, true, r.locale);
+    assert.ok(all.texts > 2000 && all.pages.translated > 10 && all.pages.englishOnly > 100);
+});
+
+test('the fingerprint of the tested sources leaves out the records the report itself writes', () => {
+    const before = fingerprint(), results = loadResults();
+    assert.match(before, /^[0-9a-f]{16}$/);
+    if (results) for (const suite of Object.values(results.suites)) assert.equal(suite.tests, suite.passed + suite.failed + suite.skipped);
 });
 
 test('every adopted diagram profile is a line item, once, and the list is written from the schema', () => {
@@ -118,4 +172,29 @@ test('the owner\'s review of every adopted profile is recorded, goes stale when 
 test('the catalogue says planned for a diagram type that is not supported yet and out of scope for a process, and the status report says where to look', () => {
     const contracts = JSON.parse(readFileSync('standard/codex/catalogue-contracts.json', 'utf8'));
     for (const id of ['C086', 'C095', 'C100', 'C101']) assert.match(contracts[id].use, /planned; see the current status report on the website/, id);
+});
+
+test('the gallery shows the groups of the register, and a type with no group or an empty group is refused', () => {
+    assert.deepEqual(galleryProblems(), []);
+    const register = fromRegister(), catalogue = JSON.parse(readFileSync('website/gallery/catalogue.json', 'utf8')), one = register.profiles[0];
+    assert.deepEqual(catalogue.audiences, register.groups.gallery);
+    for (const item of register.profiles) assert.equal(catalogue.profiles.find(p => p.id === item.profile)?.audience, item.group, item.profile);
+    const moved = clone(register); moved.profiles[0].group = register.groups.gallery.find(g => g.id !== one.group).id;
+    assert.equal(synchronise(catalogue, moved).profiles.find(p => p.id === one.profile).audience, moved.profiles[0].group, 'the gallery follows the register');
+    const lost = clone(register); delete lost.profiles[0].group;
+    assert.throws(() => synchronise(catalogue, lost), /\(none\)/);
+    const early = clone(register); early.groups.gallery.push({ ...early.groups.planned[0], blurb: '', thumbs: [] });
+    assert.throws(() => synchronise(catalogue, early), /has no diagram type/);
+    const added = buildProfiles(undefined, loadRegister().areas.find(a => a.id === 'profiles').items.slice(1));
+    assert.equal(added.items.find(i => i.profile === one.profile).group, undefined, 'a new type does not take its group from the gallery');
+});
+
+test('planned types and planned groups are on the status page and nowhere on the gallery', () => {
+    const register = loadRegister(), planned = register.areas.find(a => a.id === 'planned-types').items, waiting = groups().filter(g => g.status === 'planned');
+    const catalogue = JSON.parse(readFileSync('website/gallery/catalogue.json', 'utf8')), html = readFileSync('website/gallery/index.html', 'utf8'), script = readFileSync('website/assets/gallery.js', 'utf8');
+    assert.equal(catalogue.planned, undefined);
+    for (const item of planned) assert.ok(!catalogue.profiles.some(p => p.id === item.id), item.id);
+    for (const group of waiting) { assert.ok(!catalogue.audiences.some(a => a.id === group.id), group.id); assert.ok(!html.includes(`audience-${group.id}"`), group.id); }
+    for (const group of catalogue.audiences) assert.ok(catalogue.profiles.some(p => p.audience === group.id), group.id + ' has an implemented type');
+    for (const text of [html.replace(/<(header|footer)\b[\s\S]*?<\/\1>/g, ''), script]) assert.doesNotMatch(text, /not built yet|groups are planned|status\/index\.html/i);
 });

@@ -8,7 +8,7 @@
    "label": "Teaching page for every diagram type, at grade 7",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "Five pages exist today (flowcharts, database tables, project schedules, organisation charts, bar/line/pie charts).",
    "source": "owner direction 2026-12-15",
    "gates": [
@@ -17,7 +17,17 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "partly",
+    "basis": "five teaching pages exist"
+   },
+   "covers": [
+    "website/guide/learn/**",
+    "project/tests/sbn/website/{teaching-pages,learn-restyle,readability}.test.mjs",
+    "project/tests/sbn/website/learn-live.browser.mjs",
+    "tooling/website/readability.mjs"
+   ]
   },
   {
    "id": "doc-reference",
@@ -30,7 +40,18 @@
    "gates": [
     "g-website"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "yes",
+    "basis": "written from the codex at each build"
+   },
+   "covers": [
+    "website/{reference,guide,docs,standard}/index.html",
+    "docs/README.md",
+    "docs/SBN/README.md",
+    "tooling/website/{markdown_html,build-role-reference,build-shape-reference,build-mark-reference,render-doc-figures}.*",
+    "project/tests/sbn/website/{links,rendering-pages}.test.mjs"
+   ]
   },
   {
    "id": "doc-wiki",
@@ -43,14 +64,22 @@
    "gates": [
     "g-wiki"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "yes",
+    "basis": "written from the website"
+   },
+   "covers": [
+    "tooling/wiki/**",
+    "project/tests/sbn/website/wiki.test.mjs"
+   ]
   },
   {
    "id": "doc-translations",
    "label": "Sixteen language packs",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "partly",
    "note": "Machine drafts until a native speaker reviews them. Only the interface and the teaching pages are translated today.",
    "source": "owner direction 2026-12-13",
    "gates": [
@@ -59,20 +88,37 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "all sixteen were made again from the current English, whole (owner, 2027-01-01)"
+   },
+   "covers": [
+    "standard/presentation/interface-languages.md",
+    "project/sbn/assets/languages/**",
+    "project/sbn/tooling/language-*.mjs",
+    "project/tests/sbn/verification/{language-catalogues,indic-languages,interface-languages,language-pack,month-names}.test.mjs",
+    "project/tests/sbn/website/{site-language,website-strings}.test.mjs",
+    "project/tests/sbn/website/{site-language,language-pack,interface-languages}.browser.mjs"
+   ]
   },
   {
    "id": "doc-native-review",
    "label": "Native review of each language",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "No language has been reviewed by a person.",
    "source": "proposed",
    "gates": [
     "g-translations"
    ],
-   "accepted": false
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "no language has been reviewed by a person who speaks it"
+   },
+   "covers": []
   },
   {
    "id": "doc-licences",
@@ -88,14 +134,24 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "NOTICE.md says which licence covers what"
+   },
+   "covers": [
+    "docs/SBN/DESIGN-CRITERIA.md",
+    "website/license/index.html",
+    "project/sbn/NOTICE.md",
+    "project/tests/sbn/website/public-identity.test.mjs"
+   ]
   },
   {
    "id": "doc-diagram-text-translation",
    "label": "Translate the text inside the diagrams",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "So that although SBN is English-based, people can read the example output diagrams in their own language. Release not stated by the owner; placed in 1.0.0 as the first release, for the owner to confirm.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -104,14 +160,19 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "the words inside the example diagrams are English only"
+   },
+   "covers": []
   },
   {
    "id": "doc-keyword-guide",
    "label": "Explain every SBN keyword and command in each language",
    "milestone": "1.0.0",
    "complexity": "major",
-   "state": "unjudged",
+   "state": "missing",
    "note": "So that each person understands what each English command means. Release not stated by the owner; placed in 1.0.0 as the first release, for the owner to confirm.",
    "source": "owner direction 2027-01-01",
    "gates": [
@@ -120,7 +181,12 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
   },
   {
    "id": "doc-ai-reference",
@@ -136,7 +202,17 @@
    "accepted": {
     "by": "owner",
     "on": "2027-01-01"
-   }
+   },
+   "built": {
+    "state": "yes",
+    "basis": "written from the codex at each build"
+   },
+   "covers": [
+    "tooling/website/build-ai-*.py",
+    "project/tests/sbn/website/ai-reference.test.mjs",
+    "project/tests/sbn/website/ai-recipes.browser.mjs",
+    "project/tests/sbn/website/ai-recipes.test.mjs"
+   ]
   },
   {
    "id": "doc-profile-index-complete",
@@ -156,6 +232,68 @@
      "text": "The complete distribution contains all",
      "hash": "8ca5efa3a0a22415"
     }
+   ],
+   "built": {
+    "state": "partly",
+    "basis": "lists 187 of 249 diagram types"
+   },
+   "covers": [
+    "docs/SBN/PROFILE-COVERAGE.md"
+   ]
+  },
+  {
+   "id": "doc-live-demonstrations",
+   "label": "Demonstration area for live and dynamic diagrams",
+   "milestone": "1.1.0",
+   "complexity": "major",
+   "state": "missing",
+   "note": "Live network maps, animated processes, production monitoring, database replication and data flow, logistics, teaching, dashboards and playing back events. It is built only after the functions it shows are implemented and verified.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [
+    "g-sbna-standard"
+   ],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "doc-amendment-process",
+   "label": "How the standard is changed and how an implementation shows it conforms",
+   "milestone": "unscheduled",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Proposing a change, reviewing it, and showing that a program follows the standard.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [],
+   "accepted": false,
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "doc-adoption-page",
+   "label": "Page: use SBN in your software",
+   "milestone": "1.0.0",
+   "complexity": "simple",
+   "state": "unjudged",
+   "note": "What can be added to another program today, what is proposed, and how the standard changes. The page is written; the owner has not reviewed it yet.",
+   "source": "Owner's website review, 2027-01-01.",
+   "gates": [
+    "g-readability"
+   ],
+   "accepted": false,
+   "built": {
+    "state": "yes",
+    "basis": "the page exists and every link on it is checked"
+   },
+   "covers": [
+    "website/adopt/index.html",
+    "project/tests/sbn/website/site.test.mjs"
    ]
   }
  ]

@@ -187,12 +187,16 @@ function sceneSummary(items: readonly SceneItem[]): { title: string; description
     if (relations.length) parts.push('Connections: ' + relations.join('; ') + '.');
     return { title, description: parts.join(' ') };
 }
+/** The fonts a drawing uses, each with the style it is used in. */
+function fontsUsed(items: readonly SceneItem[]): { family: string; style: 'italic' | 'normal' }[] {
+    return items.flatMap(item => item.primitives.flatMap(primitive => primitive.kind === 'text' ? primitive.runs.map(run => ({ family: run.fontKey, style: run.style?.['font-style'] === 'italic' ? 'italic' as const : 'normal' as const })) : []));
+}
 function serializeScene(document: Document, items: readonly SceneItem[], bounds: Bounds, assets: ReadonlyMap<string, LoadedAsset> = new Map(), background = 'transparent', texture?:Json): string {
     const svg = svgElement(document, 'svg', { viewBox: `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`, width: bounds.width, height: bounds.height, role: 'img', 'aria-labelledby': 'sbn-title', 'aria-describedby': 'sbn-desc' });
     // Screen readers (vision aids): the whole picture has a title (its views) and a text summary of what it shows.
     const summary = sceneSummary(items), title = svgElement(document, 'title', { id: 'sbn-title' }), desc = svgElement(document, 'desc', { id: 'sbn-desc' });
     title.textContent = summary.title; desc.textContent = summary.description; svg.append(title, desc);
-    const css=fontCSS(document,items.flatMap(item=>item.primitives.flatMap(p=>p.kind==='text'?p.runs.map(run=>run.fontKey):[])));
+    const css=fontCSS(document,fontsUsed(items));
     if(css){const style=svgElement(document,'style');style.textContent=css;svg.append(style);}
     svg.append(texture
         ? realize(document,backgroundPrimitive(bounds,background,texture),assets,{id:'sbn-export-background',bounds})
@@ -987,7 +991,7 @@ export function createViewer(element: HTMLElement, options: ViewerOptions): View
         const project = () => projectSnapshot(snapshot, { ...(onlyView ? { onlyView } : {}), ...(Object.keys(groupState).length ? { viewState: groupState } : {}), resolve: (target, context) => styledResolve(snapshot, target, context), measure, geography, assetSizes: assetSizes(), ...(preview ? { preview } : {}), supports: profile => availableProjectionProfiles.has(profile) && !!registrations(runtime.registry).profiles?.some(p => p.id === profile) });
         let nextProjection = project();
         if (nextProjection.needsSketch) { await loadHanddrawn(); nextProjection = project(); }
-        const fontRequests=nextProjection.items.flatMap(item=>item.primitives.flatMap(primitive=>primitive.kind==='text'?primitive.runs.map(run=>({family:run.fontKey,style:(run.style?.['font-style']==='italic'?'italic':'normal') as 'italic'|'normal'})):[]));
+        const fontRequests=fontsUsed(nextProjection.items);
         if(await ensureFontResources(document,fontRequests)) {
             if(!current())return;
             nextProjection=project();

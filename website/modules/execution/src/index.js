@@ -107,10 +107,12 @@ function jsonData(value, sorted) {
 export function canonical(value) { return value === undefined ? 'null' : jsonData(value, true); }
 export const fingerprint = (value) => sha256(canonical(value));
 export function clone(value) { return JSON.parse(jsonData(value, false)); }
+/** Objects that freeze() has been through with everything in them: they cannot change, so they are not walked again. */
+const frozenThroughout = new WeakSet();
 export function freeze(value) {
     const seen = new Set();
     const visit = (item) => {
-        if (!item || typeof item !== 'object' || ArrayBuffer.isView(item) || seen.has(item))
+        if (!item || typeof item !== 'object' || ArrayBuffer.isView(item) || seen.has(item) || frozenThroughout.has(item))
             return;
         seen.add(item);
         Object.freeze(item);
@@ -119,7 +121,27 @@ export function freeze(value) {
                 visit(descriptor.value);
     };
     visit(value);
+    for (const item of seen)
+        frozenThroughout.add(item);
     return value;
+}
+function cannotChange(value) {
+    if (!value || typeof value !== 'object' || frozenThroughout.has(value))
+        return true;
+    return Object.isFrozen(value) && Object.values(Object.getOwnPropertyDescriptors(value)).every(descriptor => 'value' in descriptor && cannotChange(descriptor.value));
+}
+const copies = new WeakMap();
+/** freeze(clone(value)), made once for a value that cannot change: the diagram types are installed in every runtime. A value that can still change is copied every time. */
+export function frozenCopy(value) {
+    if (!value || typeof value !== 'object')
+        return freeze(clone(value));
+    if (copies.has(value))
+        return copies.get(value);
+    const copy = freeze(clone(value));
+    copies.set(copy, copy);
+    if (cannotChange(value))
+        copies.set(value, copy);
+    return copy;
 }
 export class ComputationStopped extends Error {
     outcome;

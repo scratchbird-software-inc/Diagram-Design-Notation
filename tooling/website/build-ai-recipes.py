@@ -42,7 +42,9 @@ def build():
         profile = next(p['id'] for p in catalogue['profiles'] if slug(p['id']) == name)
         files[name + '.txt'] = (f'SBN RECIPE {profile}: {r["title"]}\nUSE FOR: {r["use"]}\n\nEXAMPLE (checked with the SBN verifier):\n{r["example"]}\n\nNOTES:\n' + '\n'.join(r['notes']) +
                                 '\n\nRules that always hold: see https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/ai/index.txt. Full reference: https://scratchbird-software-inc.github.io/ScratchBird-Notation/guide/sbn-ai-reference.txt\n')
-    card = (CONTENT / 'ai-quick.txt').read_text(encoding='utf-8').rstrip('\n')
+    # The reference is built just before this, so its size is read from the file, to the nearest 10 KB.
+    size = round((ROOT / 'website/guide/sbn-ai-reference.txt').stat().st_size / 10000) * 10
+    card = (CONTENT / 'ai-quick.txt').read_text(encoding='utf-8').rstrip('\n').replace('{reference_size}', f'{size} KB')
     card += '\n\nAUDIENCES (each file, in the same folder as this card, lists every diagram type for that audience; a * marks types with a recipe)\n'
     for group in catalogue['audiences']:
         members = [p for p in catalogue['profiles'] if p['audience'] == group['id']]
